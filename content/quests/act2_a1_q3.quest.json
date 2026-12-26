@@ -1,0 +1,88 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a1_q3",
+ "title": "Missing locket",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a1_alainne",
+  "hub": "A1",
+  "unit": "A1.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a1_woman",
+   "dialogue": "a2d_a1_woman"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Ask the innkeeper",
+   "objectives": [
+    {
+     "id": "ask",
+     "type": "talk",
+     "title": "Ask the innkeeper",
+     "by_effect": true,
+     "target": {
+      "npc": "a1_keeper"
+     }
+    },
+    {
+     "id": "chain",
+     "type": "inspect",
+     "title": "A broken chain",
+     "by_effect": true,
+     "target": {
+      "room": "a1_square"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Confront the traveller",
+   "objectives": [
+    {
+     "id": "confront",
+     "type": "talk",
+     "title": "Confront the traveller",
+     "by_effect": true,
+     "target": {
+      "npc": "a1_traveller"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Return the locket",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Return the locket",
+     "by_effect": true,
+     "target": {
+      "npc": "a1_woman"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "stolen_locket"
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "A woman in the square has lost a locket.",
+  "completed": "Missing locket: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A1 q3). Reward category: fixed payment (needs crowns); amounts, crowns and items are not set."
+}

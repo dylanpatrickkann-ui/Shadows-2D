@@ -240,6 +240,8 @@ Level, dialogue and artreq formats are unchanged by mechanics v4 (still `/1`).
 - `entry` rules: first match wins. Nodes: speaker, 1–3 lines, then `choices` or `next`. `@end` closes.
 - Wrong answers just end the conversation; the player retries by talking again.
 - `narrator` lines are stage directions written `*like this*`.
+- Trigger key `until_ready: true` (area triggers): a trigger entered while its `if` is false fires as soon as the condition turns true, without
+  leaving and re-entering the area. Used where a quest step becomes due while the hero already stands there.
 - Action choices (things the hero does) are written `*like this*`; spoken choices are shown once as the hero's
   line, so the destination node must not repeat them.
 - Long authored scenes are written as `scenes/<id>.scene.txt` and converted to dialogue JSON with

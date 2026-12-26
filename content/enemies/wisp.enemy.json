@@ -1,0 +1,47 @@
+{
+ "id": "wisp",
+ "name": "Wisp",
+ "family": "elemental",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 60,
+  "attack": 12,
+  "armor": 0,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": true,
+ "behaviour": {
+  "summary": "Small floating spirit: darts and swoops.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "swooper"
+  ]
+ },
+ "render": {
+  "kind": "orb",
+  "color": "#e8d9a0",
+  "accent": "#fff6d0",
+  "w": 16,
+  "h": 30,
+  "death": "disperse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/bestiary/BESTIARY.md (wisp). Stats, timings and look are DRAFT placeholders."
+}

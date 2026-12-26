@@ -1,0 +1,133 @@
+{
+ "id": "a2d_a1_yarth",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "yarth": {
+   "name": "Yarth",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a1_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q2",
+       "id": "game",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q2",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a1_q2",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "quest": {
+     "id": "act2_a1_q6",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "yarth",
+     "text": "Just trust-feel, little wolf."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a1_q2",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The crow thinks it is time he learned where food comes from]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: A Hunter's Instinct*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a1_q2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Something in the cave is not what the villagers think it is]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Something in the Dark*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a1_q6"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The crow finds all of this very funny]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

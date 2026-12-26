@@ -1,0 +1,50 @@
+{
+ "id": "imperial_battlemage",
+ "name": "Imperial Battlemage",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 560,
+  "attack": 18,
+  "armor": 5,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Firebolt, lightning strike, wall of flame, elemental barrier, gust.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "elementalist",
+   "faction_imperial"
+  ]
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#4a4a78",
+  "accent": "#ff9a40",
+  "w": 26,
+  "h": 68
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "faction": "imperial",
+ "uses_mana": true,
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §6. Stats, timings and look are DRAFT placeholders."
+}

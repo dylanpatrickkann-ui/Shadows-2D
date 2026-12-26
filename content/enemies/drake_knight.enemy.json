@@ -1,0 +1,77 @@
+{
+ "id": "drake_knight",
+ "name": "Drake Knight",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 1000,
+  "attack": 23,
+  "armor": 12,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Mounted: charge, bite, tail sweep, flame breath, dive. On foot: lance thrust, sweep, enchanted thrust, braced stance.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "mounted_two_phase",
+   "faction_imperial"
+  ],
+  "states": {
+   "kneel": {
+    "move": {
+     "type": "hold"
+    },
+    "duration": 1.2,
+    "on_enter": [
+     {
+      "ward": false
+     }
+    ],
+    "then": "gone"
+   },
+   "gone": {
+    "move": {
+     "type": "hold"
+    },
+    "on_enter": [
+     {
+      "leave": true
+     }
+    ]
+   }
+  }
+ },
+ "render": {
+  "kind": "brute",
+  "color": "#5a4632",
+  "accent": "#e0c080",
+  "w": 48,
+  "h": 88
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "Mounted drake and knight, dismount, on-foot lance set"
+  ]
+ },
+ "faction": "imperial",
+ "defeat": {
+  "state": "kneel",
+  "text": "The knight kneels, disarmed."
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §15. Stats, timings and look are DRAFT placeholders."
+}

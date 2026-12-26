@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_crow_yarth",
+ "title": "2.05: The crow",
+ "room": "ac_cell",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ac_crow",
+    "objective": "yarth"
+   }
+  },
+  {
+   "set_flag": "power_chronokinesis_alex"
+  }
+ ],
+ "dialogue": "a2d_ac_crow_yarth",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: sigil art; Yarth crow sheet; guards bursting in."
+}

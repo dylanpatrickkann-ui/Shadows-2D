@@ -1,0 +1,130 @@
+{
+ "id": "a2d_a3_yarth",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "yarth": {
+   "name": "Yarth (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a3_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q2",
+       "id": "entity",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q2",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a3_q2",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "quest": {
+     "id": "act2_a3_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Is a place the people, or what they left?]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a3_q2",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The locked part of the house is not empty]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: House of Memories*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a3_q2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: In the woods something keeps happening twice]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: A Matter of Seconds*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a3_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The crow likes this house very much]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -40,6 +40,15 @@ BASE_TOKEN = "/*@asset_base*/'../../'"
 PAGE_LIMIT = 16_000_000
 
 
+def strip_notes(v):
+    """Also drop "notes": the Act II levels and the quest masters document themselves at length; the page needs none of it."""
+    if isinstance(v, dict):
+        return {k: strip_notes(x) for k, x in v.items() if not k.startswith("_") and k != "notes"}
+    if isinstance(v, list):
+        return [strip_notes(x) for x in v]
+    return v
+
+
 def strip_comments(v):
     """Drop "_"-prefixed comment keys so the engine copy stays small."""
     if isinstance(v, dict):
@@ -120,6 +129,8 @@ def inject(code):
             mark_painted_assets(value)
         if name in DATA_ONLY:
             value = strip_comments(value)
+        if name in ("A2LV", "A2LVDLG", "QUESTS"):
+            value = strip_notes(value)
         if kind == "dir" and (opt[0] if opt else "dialogue") == "dialogue" and isinstance(value, dict):
             value = {k: {kk: vv for kk, vv in d.items() if kk != "_layout"} for k, d in value.items()}   # editor-only node positions (Studio Dialogue tab)
         code = code[:k] + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + code[end:]

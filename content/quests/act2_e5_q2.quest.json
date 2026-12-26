@@ -1,0 +1,127 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e5_q2",
+ "title": "The Last Line of Defense",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e5_veyrac",
+  "hub": "E5",
+  "unit": "E5.q2"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e5_q1",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_e5_q1",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Rainoc's order",
+   "objectives": [
+    {
+     "id": "order",
+     "type": "talk",
+     "title": "Rainoc's order",
+     "by_effect": true,
+     "target": {
+      "npc": "e5_rainoc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The hunting party",
+   "objectives": [
+    {
+     "id": "party",
+     "type": "clear_encounter",
+     "title": "The hunting party",
+     "target": {
+      "room": "e5_woods",
+      "encounter": "e5_q2_party"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The knight",
+   "objectives": [
+    {
+     "id": "before",
+     "type": "complete_cinematic",
+     "title": "The knight",
+     "target": {
+      "cinematic": "cine_a2_e5_q2_before"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The Drake Knight",
+   "objectives": [
+    {
+     "id": "knight",
+     "type": "clear_encounter",
+     "title": "The Drake Knight",
+     "target": {
+      "room": "e5_road",
+      "encounter": "e5_q2_knight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Finish it",
+   "objectives": [
+    {
+     "id": "mercy",
+     "type": "complete_cinematic",
+     "title": "Finish it",
+     "target": {
+      "cinematic": "cine_a2_e5_q2_mercy"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Report to Rainoc",
+   "objectives": [
+    {
+     "id": "report",
+     "type": "talk",
+     "title": "Report to Rainoc",
+     "by_effect": true,
+     "target": {
+      "npc": "e5_rainoc"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Somebody is coming for the camp.",
+  "completed": "The Last Line of Defense: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E5 q2). Reward category: core progression; amounts, crowns and items are not set."
+}

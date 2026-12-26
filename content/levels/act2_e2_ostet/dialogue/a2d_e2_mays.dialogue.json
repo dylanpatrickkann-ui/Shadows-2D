@@ -1,0 +1,98 @@
+{
+ "id": "a2d_e2_mays",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_red_eyed_guard": {
+   "name": "Mays (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e2_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q3",
+       "id": "sample",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q3",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_e2_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She asks what it does. He asks if it hurts them]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e2_q3",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Mays wants to know what the Mist did to a grove nearby]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Touch of the Mist*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e2_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Mays keeps her notes face down]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

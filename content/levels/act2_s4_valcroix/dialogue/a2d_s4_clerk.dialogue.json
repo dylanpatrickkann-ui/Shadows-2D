@@ -1,0 +1,178 @@
+{
+ "id": "a2d_s4_clerk",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_03": {
+   "name": "Requisition officer",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s4_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q4",
+       "id": "ledger",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q4",
+       "id": "pantry",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q4",
+       "id": "remedy",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s4_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q2",
+       "id": "reports",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "quest": {
+     "id": "act2_s4_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A warlock is taking the road apart, one post at a time]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s4_q2",
+      "objective": "reports"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: It wins the war, he says, and believes it]*"
+   ],
+   "choices": [
+    {
+     "text": "*Ask him to change the allotment*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q4",
+        "objective": "remedy"
+       }
+      },
+      {
+       "set_flag": "act2_s4_allotment_revised"
+      }
+     ]
+    },
+    {
+     "text": "*Arrange relief from the stores*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q4",
+        "objective": "remedy"
+       }
+      },
+      {
+       "set_flag": "act2_s4_relief_arranged"
+      }
+     ]
+    },
+    {
+     "text": "*Take it to his superior*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q4",
+        "objective": "remedy"
+       }
+      },
+      {
+       "set_flag": "act2_s4_escalated"
+      }
+     ]
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The courier is four days late]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Letters Never Sent*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s4_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: It is all in order. That is what troubles her]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

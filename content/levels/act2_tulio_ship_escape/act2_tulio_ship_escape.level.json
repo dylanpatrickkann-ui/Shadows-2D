@@ -1,0 +1,884 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_tulio_ship_escape",
+ "title": "Off Tulio's ship",
+ "order": "7.04",
+ "status": "draft",
+ "region": "empire",
+ "summary": "Evan paints with smoke, sees trouble before it happens, finds Emera, bluffs a bomb and cuts the rope.",
+ "goal": "Get to Emera.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "hero": "evan",
+  "start_room": "ts_cell",
+  "start_spawn": "start",
+  "disabled": [
+   "board",
+   "attack",
+   "offense"
+  ],
+  "knockout_text": "Caught. Back to the cell.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "awakening_evan",
+   "awakening_alex",
+   "power_telepathy_send_alex",
+   "act1_complete",
+   "power_telepathy_evan"
+  ],
+  "learn": []
+ },
+ "rooms": [
+  {
+   "id": "ts_cell",
+   "name": "Below decks: the cell",
+   "size": {
+    "w": 760,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_hold": {
+     "x": 700,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3b3026",
+      "stripe": "#4a3c2e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 760,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#5a4632"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "ts_escape_smoke",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "lantern smoke"
+    },
+    {
+     "id": "ts_escape_lock",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "sight",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "lock",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "cell lock",
+     "tags": [
+      "telekinesis"
+     ],
+     "telekinesis": {
+      "activate": true,
+      "effects": [
+       {
+        "quest": {
+         "quest": "act2_ts_escape",
+         "objective": "lock"
+        }
+       },
+       {
+        "bark": {
+         "speaker": "narrator",
+         "text": "[Placeholder: The bolt slides without a key]"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 760,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_ts_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_ts_arrival"
+      }
+     ]
+    },
+    {
+     "id": "escape_smoke",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Draw",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "smoke",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_ts_escape",
+        "objective": "smoke"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Lines hang in the air where his fingers were]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "escape_sight",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 760,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "smoke",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "sight",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_ts_escape_sight"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_hold",
+     "kind": "edge",
+     "area": {
+      "x": 748,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "ts_hold",
+     "to_spawn": "from_cell",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "lock",
+       "done": false
+      }
+     },
+     "locked_bark": "Locked."
+    }
+   ],
+   "notes": "GREYBOX (2.07). Scenery: greybox (ship). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "ts_hold",
+   "name": "Below decks: the hold",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_cell": {
+     "x": 60,
+     "y": 300
+    },
+    "from_emcell": {
+     "x": 190,
+     "y": 272
+    },
+    "from_deck": {
+     "x": 1240,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3b3026",
+      "stripe": "#4a3c2e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1300,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#5a4632"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "ts_hold_way_emcell",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 224,
+      "y": 240
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "ts_drunk",
+     "character": "civ_calais_04",
+     "name": "Drunk crewman",
+     "pos": {
+      "x": 980,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_ts_drunk"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cell",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "ts_cell",
+     "to_spawn": "from_hold"
+    },
+    {
+     "id": "to_emcell",
+     "kind": "door",
+     "area": {
+      "x": 164,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "ts_emcell",
+     "to_spawn": "from_hold",
+     "label": "The nicer cell"
+    },
+    {
+     "id": "to_deck",
+     "kind": "edge",
+     "area": {
+      "x": 1288,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "ts_deck",
+     "to_spawn": "from_hold",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "plan",
+       "done": false
+      }
+     },
+     "locked_bark": "Not without Emera."
+    }
+   ],
+   "hazards": [
+    {
+     "id": "board_0",
+     "kind": "collapse",
+     "area": {
+      "x": 300,
+      "y": 236,
+      "w": 54,
+      "h": 104
+     },
+     "cycle": {
+      "period_s": 2.8,
+      "warn_s": 0.6,
+      "active_s": 0.8,
+      "phase_s": 0
+     },
+     "damage_fraction": 0.1,
+     "stagger_s": 0.5
+    },
+    {
+     "id": "board_1",
+     "kind": "collapse",
+     "area": {
+      "x": 560,
+      "y": 236,
+      "w": 54,
+      "h": 104
+     },
+     "cycle": {
+      "period_s": 2.8,
+      "warn_s": 0.6,
+      "active_s": 0.8,
+      "phase_s": 1.0
+     },
+     "damage_fraction": 0.1,
+     "stagger_s": 0.5
+    },
+    {
+     "id": "board_2",
+     "kind": "collapse",
+     "area": {
+      "x": 860,
+      "y": 236,
+      "w": 54,
+      "h": 104
+     },
+     "cycle": {
+      "period_s": 2.8,
+      "warn_s": 0.6,
+      "active_s": 0.8,
+      "phase_s": 1.9
+     },
+     "damage_fraction": 0.1,
+     "stagger_s": 0.5
+    }
+   ],
+   "stealth": {
+    "watchers": [
+     {
+      "ref": "npc:ts_drunk",
+      "turn_s": 4
+     }
+    ],
+    "hide": [
+     {
+      "x": 420,
+      "y": 236,
+      "w": 110,
+      "h": 40
+     },
+     {
+      "x": 700,
+      "y": 236,
+      "w": 110,
+      "h": 40
+     }
+    ],
+    "reset": true
+   },
+   "notes": "GREYBOX (2.07). Scenery: greybox (ship). Stealth with Precognition: it shows hazards and turns before they happen. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "ts_emcell",
+   "name": "The nicer cell",
+   "size": {
+    "w": 760,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_hold": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3b3026",
+      "stripe": "#4a3c2e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 760,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#5a4632"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "ts_emera",
+     "character": "emera",
+     "name": "Emera",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_ts_emera"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_hold",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "ts_hold",
+     "to_spawn": "from_emcell"
+    }
+   ],
+   "notes": "GREYBOX (2.07). Scenery: greybox (ship). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "ts_deck",
+   "name": "On deck",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_hold": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#6f8aa0",
+      "stripe": "#5f7a90"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1300,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6a523a"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "ts_escape_wheel",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "ship's wheel"
+    },
+    {
+     "id": "ts_escape_rope",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "tow rope"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "ts_tulio",
+     "character": "civ_calais_02",
+     "name": "Tulio (stand-in)",
+     "pos": {
+      "x": 1050,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_ts_tulio",
+     "notes": "STAND-IN: Tulio has no approved in-game sheet; civ_calais_02 is borrowed."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "escape_bluff",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "plan",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "bluff",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_ts_escape_bluff"
+      }
+     ]
+    },
+    {
+     "id": "escape_wheel",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Smash it",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "bluff",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "wheel",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_ts_escape",
+        "objective": "wheel"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: A sword through the steering column]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "escape_rope",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Cut it",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "wheel",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "rope",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_ts_escape",
+        "objective": "rope"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Shadow, sharpened]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "escape_aground",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "rope",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "aground",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_ts_escape_aground"
+      }
+     ]
+    }
+   ],
+   "notes": "GREYBOX (2.07). Scenery: greybox (deck). Generated by tools/layout_act2_campaign.py."
+  }
+ ],
+ "notes": "Greybox of 2.07 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

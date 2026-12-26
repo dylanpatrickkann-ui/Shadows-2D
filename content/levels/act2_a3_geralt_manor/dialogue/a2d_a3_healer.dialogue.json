@@ -1,0 +1,108 @@
+{
+ "id": "a2d_a3_healer",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_01": {
+   "name": "Healer",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a3_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q4",
+       "id": "apprentice",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q4",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a3_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q1",
+       "id": "found",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q1",
+       "id": "agree",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She will come. He asks what it costs. Nothing]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a3_q1",
+      "objective": "agree"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Alex is, apparently, amazing]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a3_q4",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She does not ask for money]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

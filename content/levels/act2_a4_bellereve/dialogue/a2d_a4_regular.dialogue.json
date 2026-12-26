@@ -1,0 +1,156 @@
+{
+ "id": "a2d_a4_regular",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_06": {
+   "name": "Tavern regular",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q5",
+       "id": "play",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q5",
+       "id": "round",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q5",
+       "id": "play",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "quest": {
+     "id": "act2_a4_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Imperial dice, explained once, quickly]*"
+   ],
+   "choices": [
+    {
+     "text": "*Play it straight*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_a4_q5",
+        "objective": "play"
+       }
+      },
+      {
+       "set_flag": "act2_a4_dice_honest"
+      }
+     ]
+    },
+    {
+     "text": "*Listen in on them*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_a4_q5",
+        "objective": "play"
+       }
+      },
+      {
+       "set_flag": "act2_a4_dice_cheat"
+      }
+     ]
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: If he listened: they have no idea either. If he didn't: neither does he]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a4_q5",
+      "objective": "round"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: They are a player short]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: One More Round*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a4_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Sit or don't]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

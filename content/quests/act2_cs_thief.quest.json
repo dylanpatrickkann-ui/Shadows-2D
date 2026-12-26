@@ -1,0 +1,175 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_cs_thief",
+ "title": "You can't lie to me, kid",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_couronne_streets",
+  "hub": "2.11",
+  "unit": "2.11"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_cs_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Look for a way home",
+   "objectives": [
+    {
+     "id": "part",
+     "type": "inspect",
+     "title": "Look for a way home",
+     "by_effect": true,
+     "target": {
+      "room": "cs_docks"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "It's gone",
+   "objectives": [
+    {
+     "id": "missing",
+     "type": "complete_cinematic",
+     "title": "It's gone",
+     "target": {
+      "cinematic": "cine_a2_cs_thief_missing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The first corner",
+   "objectives": [
+    {
+     "id": "turn_a",
+     "type": "inspect",
+     "title": "The first corner",
+     "by_effect": true,
+     "target": {
+      "room": "cs_alley"
+     }
+    },
+    {
+     "id": "turn_b",
+     "type": "inspect",
+     "title": "The second corner",
+     "by_effect": true,
+     "target": {
+      "room": "cs_alley"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Trip him (U)",
+   "objectives": [
+    {
+     "id": "snag",
+     "type": "activate",
+     "title": "Trip him (U)",
+     "by_effect": true,
+     "target": {
+      "room": "cs_alley"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Ask him where it is",
+   "objectives": [
+    {
+     "id": "mind",
+     "type": "talk",
+     "title": "Ask him where it is",
+     "by_effect": true,
+     "target": {
+      "npc": "cs_veraken"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The city guard",
+   "objectives": [
+    {
+     "id": "guards",
+     "type": "clear_encounter",
+     "title": "The city guard",
+     "target": {
+      "room": "cs_alley",
+      "encounter": "cs_thief_guards"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Mage",
+   "objectives": [
+    {
+     "id": "run",
+     "type": "complete_cinematic",
+     "title": "Mage",
+     "target": {
+      "cinematic": "cine_a2_cs_thief_run"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Sophetia and the swordsman",
+   "objectives": [
+    {
+     "id": "ritual",
+     "type": "complete_cinematic",
+     "title": "Sophetia and the swordsman",
+     "target": {
+      "cinematic": "cine_a2_cs_thief_ritual"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "And in They poured",
+   "objectives": [
+    {
+     "id": "summoning",
+     "type": "complete_cinematic",
+     "title": "And in They poured",
+     "target": {
+      "cinematic": "cine_a2_cs_thief_summoning"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "end_level": "act2_alainne_inn"
+  }
+ ],
+ "journal": {
+  "summary": "In with the pilgrims, down to the docks, out by night.",
+  "completed": "You can't lie to me, kid: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.11 thief). Reward category: none; amounts, crowns and items are not set."
+}

@@ -1,0 +1,105 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a4_q1",
+ "title": "The Road Ahead",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a4_bellereve",
+  "hub": "A4",
+  "unit": "A4.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_a4_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Ask about the carriage",
+   "objectives": [
+    {
+     "id": "deal",
+     "type": "talk",
+     "title": "Ask about the carriage",
+     "by_effect": true,
+     "target": {
+      "npc": "a4_carter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The crow is impatient",
+   "objectives": [
+    {
+     "id": "pressure",
+     "type": "inspect",
+     "title": "The crow is impatient",
+     "by_effect": true,
+     "target": {
+      "room": "a4_market"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The Mercenary Captain",
+   "objectives": [
+    {
+     "id": "captain",
+     "type": "clear_encounter",
+     "title": "The Mercenary Captain",
+     "target": {
+      "room": "a4_hideout",
+      "encounter": "a4_q1_captain"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The horses",
+   "objectives": [
+    {
+     "id": "horses",
+     "type": "inspect",
+     "title": "The horses",
+     "by_effect": true,
+     "target": {
+      "room": "a4_hideout"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Bring them back",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Bring them back",
+     "by_effect": true,
+     "target": {
+      "npc": "a4_carter"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Rose needs a carriage. The carriage needs horses.",
+  "completed": "The Road Ahead: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A4 q1). Reward category: core progression; amounts, crowns and items are not set."
+}

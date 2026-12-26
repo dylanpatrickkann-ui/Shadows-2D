@@ -1,0 +1,59 @@
+{
+ "id": "a2d_e3_rainoc",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_warlock_coat": {
+   "name": "Rainoc (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e3_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q1",
+       "id": "order",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Reinforcements and supplies come through that pass]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e3_q1",
+      "objective": "order"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rainoc watches the tree line and has time for a question]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

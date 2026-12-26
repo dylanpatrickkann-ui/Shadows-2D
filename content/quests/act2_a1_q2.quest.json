@@ -1,0 +1,71 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a1_q2",
+ "title": "A Hunter's Instinct",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a1_alainne",
+  "hub": "A1",
+  "unit": "A1.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Follow the tracks",
+   "objectives": [
+    {
+     "id": "tracks",
+     "type": "activate",
+     "title": "Follow the tracks",
+     "by_effect": true,
+     "target": {
+      "room": "a1_hunt"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The hunt",
+   "objectives": [
+    {
+     "id": "game",
+     "type": "survive",
+     "title": "The hunt",
+     "target": {
+      "room": "a1_hunt",
+      "encounter": "a1_q2_game"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Ask the crow how that was",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "inspect",
+     "title": "Ask the crow how that was",
+     "by_effect": true,
+     "target": {
+      "room": "a1_fork"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Yarth wants to teach him to hunt.",
+  "completed": "A Hunter's Instinct: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A1 q2). Reward category: ordinary hunting loot (item system); amounts, crowns and items are not set."
+}

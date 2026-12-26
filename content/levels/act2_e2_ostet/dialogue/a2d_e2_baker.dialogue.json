@@ -1,0 +1,66 @@
+{
+ "id": "a2d_e2_baker",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_06": {
+   "name": "Baker",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e2_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q4",
+       "id": "clothes",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q4",
+       "id": "treat",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Still warm]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e2_q4",
+      "objective": "treat"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Everything smells better in here]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

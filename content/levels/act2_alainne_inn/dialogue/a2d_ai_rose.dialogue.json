@@ -1,0 +1,60 @@
+{
+ "id": "a2d_ai_rose",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "rose": {
+   "name": "Rose",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_ai_night",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_ai_night",
+       "id": "seven",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: What the study was, what the aptitude test measured, and that he scored average]*",
+    "*[Placeholder: His father was a mage]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_ai_night",
+      "objective": "seven"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rose has gone quiet]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

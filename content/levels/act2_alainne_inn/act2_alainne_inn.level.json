@@ -1,0 +1,317 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_alainne_inn",
+ "title": "Alainne: the inn",
+ "order": "7.08",
+ "status": "draft",
+ "region": "empire",
+ "summary": "A red moon, a feverish pilot, and the truth about Project Seven.",
+ "goal": "Sit with her.",
+ "player": {
+  "party": [
+   "alex"
+  ],
+  "hero": "alex",
+  "start_room": "ai_room",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash",
+   "powers"
+  ],
+  "roster": "alex",
+  "knockout_text": "Down. Again.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "awakening_evan",
+   "awakening_alex",
+   "power_telepathy_send_alex",
+   "act1_complete",
+   "power_telepathy_evan",
+   "power_chronokinesis_alex"
+  ],
+  "learn": []
+ },
+ "rooms": [
+  {
+   "id": "ai_room",
+   "name": "Alainne: inn room, night",
+   "size": {
+    "w": 700,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#4a3a2c",
+      "stripe": "#3a2d22"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 700,
+      "h": 196
+     },
+     "notes": "placeholder wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6b5136"
+     },
+     "notes": "placeholder floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "ai_room_bg_set_interiors_window_a",
+     "sprite": "imp_set_gothic_window",
+     "layer": "wall",
+     "pos": {
+      "x": -25,
+      "y": 178
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_wardrobe",
+     "sprite": "imp_set_wardrobe",
+     "pos": {
+      "x": 150,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_wash",
+     "sprite": "imp_set_washstand",
+     "pos": {
+      "x": 210,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_cupboard",
+     "sprite": "imp_set_kitchen_cupboard",
+     "pos": {
+      "x": 270,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_cook",
+     "sprite": "imp_set_cooking_hearth",
+     "pos": {
+      "x": 350,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_window_b",
+     "sprite": "imp_set_shutters_open",
+     "layer": "wall",
+     "pos": {
+      "x": 95,
+      "y": 170
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_forge",
+     "sprite": "imp_set_forge",
+     "pos": {
+      "x": 470,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_workbench",
+     "sprite": "imp_set_workbench",
+     "pos": {
+      "x": 570,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_tools",
+     "sprite": "imp_set_tool_rack",
+     "pos": {
+      "x": 640,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_room_bg_set_interiors_alchemy",
+     "sprite": "imp_set_alchemy_station",
+     "pos": {
+      "x": 760,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "ai_yarth",
+     "pos": {
+      "x": 600,
+      "y": 262
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "Yarth (no art yet)"
+    },
+    {
+     "id": "ai_night_torch",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "window"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "ai_rose",
+     "character": "rose",
+     "name": "Rose",
+     "pos": {
+      "x": 420,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_ai_rose"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 700,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_ai_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_ai_arrival"
+      }
+     ]
+    },
+    {
+     "id": "talk_yarth",
+     "area": {
+      "x": 574,
+      "y": 262,
+      "w": 52,
+      "h": 34
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Talk to Yarth",
+     "effects": [
+      {
+       "start_dialogue": "a2d_ai_yarth"
+      }
+     ]
+    },
+    {
+     "id": "night_torch",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Reach out",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ai_night",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ai_night",
+         "id": "destined",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ai_night",
+         "id": "torch",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_ai_night",
+        "objective": "torch"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Far off, like a torch on the horizon: Evan]"
+       }
+      }
+     ]
+    }
+   ],
+   "notes": "GREYBOX (2.14). Scenery: test_settlement:set_interiors. Generated by tools/layout_act2_campaign.py."
+  }
+ ],
+ "notes": "Greybox of 2.14 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

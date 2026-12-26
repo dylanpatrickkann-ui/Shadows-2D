@@ -1,0 +1,56 @@
+{
+ "id": "a2d_a3_mage_b",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_06": {
+   "name": "Hedge mage",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "quest": {
+     "id": "act2_a3_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Their apprentice went for herbs and has not come back]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: The Witch's Apprentice*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a3_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Nobody taught her. She just kept doing it]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

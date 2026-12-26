@@ -1,0 +1,79 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e5_q3",
+ "title": "Some Assembly Required",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e5_veyrac",
+  "hub": "E5",
+  "unit": "E5.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e5_case",
+   "dialogue": "a2d_e5_case"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Machines that no longer know him",
+   "objectives": [
+    {
+     "id": "machines",
+     "type": "clear_encounter",
+     "title": "Machines that no longer know him",
+     "target": {
+      "room": "e5_field",
+      "encounter": "e5_q3_machines"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Recover the parts",
+   "objectives": [
+    {
+     "id": "parts",
+     "type": "acquire",
+     "title": "Recover the parts",
+     "by_effect": true,
+     "target": {
+      "room": "e5_field"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Fix it together",
+   "objectives": [
+    {
+     "id": "fit",
+     "type": "talk",
+     "title": "Fix it together",
+     "by_effect": true,
+     "target": {
+      "npc": "e5_case"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "repair_parts"
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Salvage parts for Case from the battlefield.",
+  "completed": "Some Assembly Required: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E5 q3). Reward category: disc_021 and disc_022 are separate; amounts, crowns and items are not set."
+}

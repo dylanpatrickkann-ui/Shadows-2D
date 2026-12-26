@@ -1,0 +1,91 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a1_q5",
+ "title": "A “Hard Day's Work”",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a1_alainne",
+  "hub": "A1",
+  "unit": "A1.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a1_farmer",
+   "dialogue": "a2d_a1_farmer"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Move the plough",
+   "objectives": [
+    {
+     "id": "plough",
+     "type": "activate",
+     "title": "Move the plough",
+     "by_effect": true,
+     "target": {
+      "room": "a1_farm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Move the harrow",
+   "objectives": [
+    {
+     "id": "harrow",
+     "type": "activate",
+     "title": "Move the harrow",
+     "by_effect": true,
+     "target": {
+      "room": "a1_farm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Move the hay cart",
+   "objectives": [
+    {
+     "id": "hay",
+     "type": "activate",
+     "title": "Move the hay cart",
+     "by_effect": true,
+     "target": {
+      "room": "a1_farm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Collect your pay",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Collect your pay",
+     "by_effect": true,
+     "target": {
+      "npc": "a1_farmer"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "The farmer needs his gear moved.",
+  "completed": "A “Hard Day's Work”: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A1 q5). Reward category: fixed payment (needs crowns); amounts, crowns and items are not set."
+}

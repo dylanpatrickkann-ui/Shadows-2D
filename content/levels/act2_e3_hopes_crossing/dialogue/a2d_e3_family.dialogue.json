@@ -1,0 +1,98 @@
+{
+ "id": "a2d_e3_family",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_04": {
+   "name": "Refugee mother",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e3_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q5",
+       "id": "keepsakes",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q5",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_e3_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She counts them twice and then stops counting]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e3_q5",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: They had to leave the wagon, and what was in it]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: The Things We Carry*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e3_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: They left with what they could carry]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

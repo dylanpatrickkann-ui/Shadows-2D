@@ -323,13 +323,14 @@ let A2EH=null;const encHost=()=>A2EH||(A2EH={get flags(){return S.flags},get lev
 
 // ---------- routes: three campaigns that keep their own place (engine/shared/routefx.js) ----------
 function a2Route(v){
-  if(v.begin){S.routes=RouteFX.make(v.begin,{order:v.order,hubs:v.hubs});S.routes.active=HERO;S.routes.entries=v.entries||{};return true}
+  if(v.begin){S.routes=RouteFX.make(v.begin,{order:v.order,hubs:v.hubs});S.routes.active=HERO;S.routes.entries=JSON.parse(JSON.stringify(v.entries||{}));
+    for(const l in S.routes.entries){const E=S.routes.entries[l],r=E.pockets&&S.rosters&&S.rosters[E.pockets];if(r)Object.assign(E,{inv:r.inv||[],marks:r.marks||0,earned:r.earned||0})}return true}   // "pockets": the group whose belongings that lead brings from before the routes opened
   const R=S.routes;if(!R)return false;
-  if(v.finish_hub){const r=RouteFX.finishHub(R,v.finish_hub===true?HERO:v.finish_hub);evHook('route',{event:'hub'});return r.ok}
+  if(v.finish_hub){const who=v.finish_hub===true?HERO:v.finish_hub,r=RouteFX.finishHub(R,who);if(r.done&&who===HERO)R.leads[who].pockets=JSON.parse(JSON.stringify({inv:S.inv,marks:S.marks,earned:S.earned||0,roster:S.roster}));evHook('route',{event:'hub'});return r.ok}
   if(v.switch){if(!RouteFX.canPlay(R,v.switch)||v.switch===HERO||S.run||S.cine||a2Combat())return false;S.routeTo=v.switch;return true}return false}
 // runs between frames: a switch replaces the whole level state, so it never happens inside an effect list
 function a2RouteSwitch(){const to=S.routeTo;S.routeTo=null;const R=S.routes;S.cp={room:rk,x:p.x,z:p.z};const now=serialize();if(!R.leads[HERO].done)RouteFX.store(R,HERO,now);R.active=to;now.routes=JSON.parse(JSON.stringify(R));
-  const sv=RouteFX.resume(R,to,now,(R.entries||{})[to]);if(!sv)return false;const ok=loadGame(sv);if(ok){fade=1;evHook('route',{event:'switch',lead:to})}return ok}
+  const sv=RouteFX.resume(R,to,now,(R.entries||{})[to]);if(!sv)return false;const ok=loadGame(sv);if(ok){fade=1;saveGame();evHook('route',{event:'switch',lead:to})}return ok}
 // one-time catch-up to the bottom of a level band (GDD §7, G6): never above it, choices stay with the player
 function a2CatchUp(v){const k='catchup:'+HERO+':'+v.id;if(S.flags[k])return false;S.flags[k]=1;const ch=CH(),to=Math.min(v.level,CAMPAIGN.level_cap);if(ch.level>=to)return false;ch.pending+=to-ch.level;ch.level=to;ch.xp=0;refreshStat();return true}
 
@@ -383,8 +384,8 @@ const AI_ACTS_A2={
   rally:(e,v)=>{for(const o of a2Support(e,{...v,all:1})){o.rally={t:v.duration_s??6,speed:v.speed_mult??1.15,rate:v.rate_mult??1.3};aiFire(o,'rallied')}},
   order:(e,v)=>{for(const o of a2Support(e,{...v,all:1}))aiFire(o,'order',{order:v.order})},
   fly:(e,v)=>{e.fly=v!==false;e.ty=e.fly?(v.hover_y??e.ai.hover_y??70):(e.ai.center_y??36);aiFire(e,e.fly?'took_off':'landed')},
-  illusions:(e,v)=>{for(let i=0;i<(v.count??2);i++){const m={id:null,k:e.k,x:e.x+(i%2?1:-1)*(v.spread??90)*(1+(i>>1)),z:e.z+(i%2?18:-18),x0:30,x1:room.w-30};initEnemy(m,{...(e.spawnCfg||{}),boss:null,start_state:null});m.illusion=1;m.illusionOf=e;m.hp=m.max=1;m.boss=null;m.illT=v.duration_s??5;aiClamp(m);room.enemies.push(m);aiAggro(m)}},
-  end_illusions:(e,v)=>{for(const o of room.enemies)if(o.illusionOf===e&&!o.dead){o.dead=true;o.deadT=9;o.gone=1}}};
+  illusions:(e,v)=>{if(e.illusion)return;for(let i=0;i<(v.count??2);i++){const m={id:null,k:e.k,x:e.x+(i%2?1:-1)*(v.spread??90)*(1+(i>>1)),z:e.z+(i%2?18:-18),x0:30,x1:room.w-30};initEnemy(m,{...(e.spawnCfg||{}),boss:null,start_state:null});m.illusion=1;m.illusionOf=e;m.hp=m.max=1;m.boss=null;m.illT=v.duration_s??5;aiClamp(m);room.enemies.push(m);aiAggro(m)}},
+  end_illusions:(e,v)=>{if(e.illusion)return;for(const o of room.enemies)if(o.illusionOf===e&&!o.dead){o.dead=true;o.deadT=9;o.gone=1}}};
 Object.assign(AI_MOVES,AI_MOVES_A2);Object.assign(AI_CONDS,AI_CONDS_A2);Object.assign(AI_ACTS,AI_ACTS_A2);
 // per enemy, before its AI runs: timed support effects. Returns false while it can't act.
 function a2FoePre(e,dt){if(e.absorb&&(e.absorb.t-=dt)<=0)e.absorb=null;if(e.rally&&(e.rally.t-=dt)<=0)e.rally=null;if(e.illusion&&!e.dead&&(e.illT-=dt)<=0){e.dead=true;e.deadT=9;e.gone=1}return !foeMods(e).no_act}

@@ -1,0 +1,91 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e3_q2",
+ "title": "Eyes in the Sky",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e3_hopes_crossing",
+  "hub": "E3",
+  "unit": "E3.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e3_case",
+   "dialogue": "a2d_e3_case"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "First signal station",
+   "objectives": [
+    {
+     "id": "station_a",
+     "type": "clear_encounter",
+     "title": "First signal station",
+     "target": {
+      "room": "e3_valley",
+      "encounter": "e3_q2_station_a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Second signal station",
+   "objectives": [
+    {
+     "id": "station_b",
+     "type": "clear_encounter",
+     "title": "Second signal station",
+     "target": {
+      "room": "e3_vantage",
+      "encounter": "e3_q2_station_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Watch the feed",
+   "objectives": [
+    {
+     "id": "feed",
+     "type": "inspect",
+     "title": "Watch the feed",
+     "by_effect": true,
+     "target": {
+      "room": "e3_vantage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Report to Case",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Report to Case",
+     "by_effect": true,
+     "target": {
+      "npc": "e3_case"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Escort the reconnaissance drone through the valley.",
+  "completed": "Eyes in the Sky: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E3 q2). Reward category: supplies; amounts, crowns and items are not set."
+}

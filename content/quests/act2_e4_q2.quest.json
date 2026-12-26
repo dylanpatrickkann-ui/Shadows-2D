@@ -1,0 +1,117 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e4_q2",
+ "title": "The Burden of Strength",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e4_fourth_camp",
+  "hub": "E4",
+  "unit": "E4.q2"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e4_q0",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_e4_q0",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Ask Case about the antlers",
+   "objectives": [
+    {
+     "id": "ask",
+     "type": "talk",
+     "title": "Ask Case about the antlers",
+     "by_effect": true,
+     "target": {
+      "npc": "e4_case"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Track it",
+   "objectives": [
+    {
+     "id": "scars",
+     "type": "inspect",
+     "title": "Track it",
+     "by_effect": true,
+     "target": {
+      "room": "e4_hunt"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The Thunderstag",
+   "objectives": [
+    {
+     "id": "stag",
+     "type": "clear_encounter",
+     "title": "The Thunderstag",
+     "target": {
+      "room": "e4_den",
+      "encounter": "e4_q2_stag"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Take the antlers",
+   "objectives": [
+    {
+     "id": "antlers",
+     "type": "acquire",
+     "title": "Take the antlers",
+     "by_effect": true,
+     "target": {
+      "room": "e4_den"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Report to Rainoc",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Report to Rainoc",
+     "by_effect": true,
+     "target": {
+      "npc": "e4_rainoc"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "thunderstag_antlers"
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Rainoc offers a hunt that means something.",
+  "completed": "The Burden of Strength: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E4 q2). Reward category: core progression; amounts, crowns and items are not set."
+}

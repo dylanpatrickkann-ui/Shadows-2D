@@ -1,0 +1,60 @@
+{
+ "id": "a2d_a1_rose",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "rose": {
+   "name": "Rose",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a1_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q1",
+       "id": "list",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Food, a carriage if they can, and somewhere to sleep that isn't this]*",
+    "*[Placeholder: He says Evan's name twice without noticing]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a1_q1",
+      "objective": "list"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rose, propped up, giving directions]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

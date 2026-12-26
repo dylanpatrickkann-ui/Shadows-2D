@@ -1,0 +1,126 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e2_q1",
+ "title": "Orders are Orders",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e2_ostet",
+  "hub": "E2",
+  "unit": "E2.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e2_q4",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_e2_q4",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Rainoc's order",
+   "objectives": [
+    {
+     "id": "order",
+     "type": "talk",
+     "title": "Rainoc's order",
+     "by_effect": true,
+     "target": {
+      "npc": "e2_rainoc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Leave for the relay",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Leave for the relay",
+     "by_effect": true,
+     "target": {
+      "room": "e2_camp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Disrupt the relay",
+   "objectives": [
+    {
+     "id": "relay",
+     "type": "inspect",
+     "title": "Disrupt the relay",
+     "by_effect": true,
+     "target": {
+      "room": "e2_mast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The battlemage",
+   "objectives": [
+    {
+     "id": "mage",
+     "type": "clear_encounter",
+     "title": "The battlemage",
+     "target": {
+      "room": "e2_mast",
+      "encounter": "e2_q1_mage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Reported",
+   "objectives": [
+    {
+     "id": "report",
+     "type": "complete_cinematic",
+     "title": "Reported",
+     "target": {
+      "cinematic": "cine_a2_e2_q1_report"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "set_flag": "act2_e2_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "A relay lets the mages of the valley find the camp.",
+  "completed": "Orders are Orders: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E2 q1). Reward category: core progression; amounts, crowns and items are not set."
+}

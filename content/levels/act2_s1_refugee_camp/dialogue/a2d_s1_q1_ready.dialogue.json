@@ -1,0 +1,114 @@
+{
+ "id": "a2d_s1_q1_ready",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {},
+ "entry": [
+  {
+   "if": {
+    "not": {
+     "quest": {
+      "id": "act2_s1_q3",
+      "state": "completed"
+     }
+    }
+   },
+   "node": "first"
+  },
+  {
+   "if": {
+    "any": [
+     {
+      "quest": {
+       "id": "act2_s1_q2",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     },
+     {
+      "quest": {
+       "id": "act2_s1_q4",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     },
+     {
+      "quest": {
+       "id": "act2_s1_q5",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     }
+    ]
+   },
+   "node": "open"
+  },
+  {
+   "node": "go"
+  }
+ ],
+ "nodes": {
+  "go": {
+   "speaker": "narrator",
+   "lines": [
+    "*When the wagons are loaded the camp leaves for Ardenne.*",
+    "*There is no way back to this region afterwards.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s1_q1",
+        "objective": "ready"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet*",
+     "next": "@end"
+    }
+   ]
+  },
+  "open": {
+   "speaker": "narrator",
+   "lines": [
+    "*When the wagons are loaded the camp leaves for Ardenne.*",
+    "*There is unfinished work here, and no way back afterwards.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s1_q1",
+        "objective": "ready"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet*",
+     "next": "@end"
+    }
+   ]
+  },
+  "first": {
+   "speaker": "narrator",
+   "lines": [
+    "*Not before they have the Church's map. Without it they would be leaving with nowhere to go.*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "a2d_s2_townsman",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_10": {
+   "name": "Townsman",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q2",
+       "id": "needs",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q2",
+       "id": "stores",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He grumbles, and signs]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q2",
+      "objective": "stores"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Mages. When the well breaks, suddenly everyone knows one]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

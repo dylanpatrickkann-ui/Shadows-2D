@@ -1,0 +1,69 @@
+{
+ "id": "a2d_s1_tulio",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_02": {
+   "name": "Tulio (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s1_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q3",
+       "id": "map",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q3",
+       "id": "review",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: It says where. It does not say where next]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s1_q3",
+      "objective": "review"
+     }
+    },
+    {
+     "set_flag": "act2_leyline_map"
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Tulio is thinking about Rose and says he is thinking about supplies]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

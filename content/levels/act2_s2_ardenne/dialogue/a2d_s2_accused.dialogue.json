@@ -1,0 +1,56 @@
+{
+ "id": "a2d_s2_accused",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_06": {
+   "name": "Hedge mage",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "quest": {
+     "id": "act2_s2_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: People are ill, and she is the one who lives alone]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: A Mage's Duty*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s2_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She has packed, just in case]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

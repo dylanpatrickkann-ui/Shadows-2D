@@ -1,0 +1,173 @@
+{
+ "id": "a2d_e5_rainoc",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan"
+  },
+  "rainoc": {
+   "name": "Rainoc",
+   "portrait": false
+  },
+  "haven_warlock_coat": {
+   "name": "Rainoc (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e5_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q2",
+       "id": "mercy",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q2",
+       "id": "report",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e5_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q2",
+       "id": "order",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A hunting party, close, and coming this way]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e5_q2",
+      "objective": "order"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "rainoc",
+     "text": "The hunting party?"
+    },
+    {
+     "speaker": "evan",
+     "text": "Taken care of."
+    },
+    {
+     "speaker": "rainoc",
+     "text": "And the knight?"
+    }
+   ],
+   "next": "n1_1"
+  },
+  "n1_1": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "evan",
+     "text": "He's alive."
+    },
+    {
+     "speaker": "rainoc",
+     "text": "Evan."
+    },
+    {
+     "speaker": "evan",
+     "text": "What?"
+    }
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "rainoc",
+     "text": "He may return with reinforcements. You understand that, don't you?"
+    },
+    {
+     "speaker": "evan",
+     "text": "Yeah."
+    },
+    {
+     "speaker": "rainoc",
+     "text": "Then why?"
+    }
+   ],
+   "next": "n1_3"
+  },
+  "n1_3": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "evan",
+     "text": "Because I didn't have to kill him."
+    },
+    {
+     "speaker": "rainoc",
+     "text": "I thought we'd moved past this."
+    },
+    {
+     "speaker": "evan",
+     "text": "So did I."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e5_q2",
+      "objective": "report"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rainoc watches the tree line and has time for a question]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

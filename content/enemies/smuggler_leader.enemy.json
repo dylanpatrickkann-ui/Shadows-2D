@@ -1,0 +1,86 @@
+{
+ "id": "smuggler_leader",
+ "name": "Smuggler leader",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 420,
+  "attack": 18,
+  "armor": 7,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Brigand who throws fire potions.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "guard_fighter"
+  ],
+  "attacks": {
+   "fire_potion": {
+    "range": [
+     110,
+     420
+    ],
+    "weight": 2,
+    "cooldown": 4,
+    "tell": {
+     "duration": 0.7
+    },
+    "active": {
+     "duration": 0.1,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "zone": {
+          "at": "player",
+          "radius": 48,
+          "delay": 0.8,
+          "multiplier": 0.9,
+          "color": "#ff7a30",
+          "duration": 2,
+          "tick": 0.7,
+          "status": "burning"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 0.6
+    }
+   }
+  }
+ },
+ "render": {
+  "kind": "brute",
+  "color": "#5a4636",
+  "accent": "#ff9a40",
+  "w": 32,
+  "h": 74
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "faction": "outlaw",
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/gdd/hub_and_side_quest_design.md §13.4 (A2.q5). Stats, timings and look are DRAFT placeholders."
+}

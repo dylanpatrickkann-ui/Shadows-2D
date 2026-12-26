@@ -2,6 +2,9 @@
 December 8, 2026. Author requested a rough first-pass balance model for playtesting. Values below are proposals, not locked combat numbers or implemented data. Use actual level/encounter measurements to tune them; do not alter approved stat growth, resource rules, story grants, or narrative outcomes. Existing catalog, quest, discovery, checkpoint and dialogue rules remain authoritative.
 
 ## 1. Progression curve and route targets
+> **Author, 2026-12-26: Act II ends at level 12 for all three leads**, not 17. The Hub 1–5 spans and everything after them in the table
+> below predate that and need new numbers; nothing in this proposal is implemented.
+
 Retain the CURRENT placeholder curve from content/rules/mechanics.rules.json as the initial test curve rather than inventing a replacement:
 XP(L → L+1) = 100 + 50 × (L−1).
 Cumulative XP to reach L = 100 × (L−1) + 25 × (L−1) × (L−2).

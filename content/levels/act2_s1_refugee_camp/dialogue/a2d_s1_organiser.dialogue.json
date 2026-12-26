@@ -1,0 +1,56 @@
+{
+ "id": "a2d_s1_organiser",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_04": {
+   "name": "Supply organiser",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "quest": {
+     "id": "act2_s1_q1",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The camp needs what the city left behind]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Scavengers*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s1_q1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Flour, lamp oil, bandages, in that order]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

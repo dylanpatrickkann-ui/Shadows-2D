@@ -1,0 +1,73 @@
+{
+ "id": "a2d_br_emera2",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan"
+  },
+  "emera": {
+   "name": "Emera",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_br_fall",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "vow",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "mindvoice",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "evan",
+     "text": "Play along for now."
+    },
+    "*[Placeholder: Emera answers inside his head: she wants an apology, later, at home]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_br_fall",
+      "objective": "mindvoice"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Emera plays the prisoner]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

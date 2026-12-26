@@ -1,0 +1,56 @@
+{
+ "id": "a2d_a5_yarth",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "yarth": {
+   "name": "Yarth (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "quest": {
+     "id": "act2_a5_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: There is a place nearby where nobody would mind his eyes]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Among Kindred*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a5_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The crow is proud of him]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

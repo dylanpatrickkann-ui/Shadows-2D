@@ -1,0 +1,234 @@
+{
+ "id": "sir_goff",
+ "name": "Sir Goff",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 950,
+  "attack": 22,
+  "armor": 16,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Enchanted armour: heavy slash, two-step advance, glowing charge, ground pulse, guard. A stagger weakens the armour.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "guard_fighter",
+   "faction_imperial"
+  ],
+  "states": {
+   "staggered": {
+    "move": {
+     "type": "hold"
+    },
+    "on_enter": [
+     {
+      "expose": 1.4
+     }
+    ],
+    "on_exit": [
+     {
+      "expose": 1
+     }
+    ],
+    "anim": "stagger"
+   },
+   "kneel": {
+    "move": {
+     "type": "hold"
+    },
+    "duration": 1.2,
+    "on_enter": [
+     {
+      "ward": false
+     }
+    ],
+    "then": "gone"
+   },
+   "gone": {
+    "move": {
+     "type": "hold"
+    },
+    "on_enter": [
+     {
+      "leave": true
+     }
+    ]
+   }
+  },
+  "attacks": {
+   "strike": null,
+   "heavy_slash": {
+    "range": [
+     0,
+     92
+    ],
+    "weight": 3,
+    "cooldown": 1.6,
+    "tell": {
+     "duration": 0.75
+    },
+    "active": {
+     "duration": 0.14,
+     "hit": {
+      "multiplier": 1.2,
+      "reach": 86,
+      "knockback": 260
+     }
+    },
+    "recover": {
+     "duration": 0.9
+    }
+   },
+   "advance_1": {
+    "range": [
+     30,
+     130
+    ],
+    "weight": 2,
+    "cooldown": 4,
+    "tell": {
+     "duration": 0.5
+    },
+    "active": {
+     "duration": 0.14,
+     "hit": {
+      "multiplier": 0.8,
+      "reach": 62,
+      "knockback": 180
+     },
+     "move": {
+      "type": "dash",
+      "speed": 200
+     }
+    },
+    "recover": {
+     "duration": 0.25
+    },
+    "chain": {
+     "to": "advance_2",
+     "chance": 1
+    }
+   },
+   "advance_2": {
+    "range": [
+     0,
+     72
+    ],
+    "weight": 0,
+    "cooldown": 0,
+    "tell": {
+     "duration": 0.35
+    },
+    "active": {
+     "duration": 0.14,
+     "hit": {
+      "multiplier": 1.0,
+      "reach": 66,
+      "knockback": 180
+     },
+     "move": {
+      "type": "dash",
+      "speed": 220
+     }
+    },
+    "recover": {
+     "duration": 1.1
+    }
+   },
+   "enchanted_charge": {
+    "range": [
+     140,
+     480
+    ],
+    "weight": 2,
+    "cooldown": 7,
+    "tell": {
+     "duration": 0.95
+    },
+    "active": {
+     "duration": 0.6,
+     "hit": {
+      "multiplier": 1.4,
+      "reach": 40,
+      "knockback": 420,
+      "shape": "contact"
+     },
+     "move": {
+      "type": "dash",
+      "speed": 420
+     }
+    },
+    "recover": {
+     "duration": 1.1
+    }
+   },
+   "ground_slam": {
+    "range": [
+     0,
+     150
+    ],
+    "weight": 2,
+    "cooldown": 6,
+    "tell": {
+     "duration": 0.9
+    },
+    "active": {
+     "duration": 0.1,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "zone": {
+          "at": "self",
+          "radius": 105,
+          "delay": 0.15,
+          "multiplier": 1.2,
+          "color": "#a9c4ff"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 1.1
+    }
+   }
+  }
+ },
+ "render": {
+  "kind": "brute",
+  "color": "#9aa0a8",
+  "accent": "#8fb0ff",
+  "w": 34,
+  "h": 80
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "Sir Goff: distinctive armour sheet and enchantment effects"
+  ]
+ },
+ "faction": "imperial",
+ "defeat": {
+  "state": "kneel",
+  "text": "The knight goes to one knee."
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §9. Stats, timings and look are DRAFT placeholders."
+}

@@ -1,0 +1,1141 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_couronne_streets",
+ "title": "Couronne",
+ "order": "7.07",
+ "status": "draft",
+ "region": "empire",
+ "summary": "Evan and Emera slip in with the pilgrims, lose their only part to a pickpocket, catch him, and make enemies of the city guard. Above the city the ritual goes wrong.",
+ "goal": "Get through the city unseen.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "hero": "evan",
+  "start_room": "cs_gate",
+  "start_spawn": "start",
+  "disabled": [
+   "board"
+  ],
+  "knockout_text": "Winded. Get up.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "awakening_evan",
+   "awakening_alex",
+   "power_telepathy_send_alex",
+   "act1_complete",
+   "power_telepathy_evan",
+   "power_precognition_evan"
+  ],
+  "learn": []
+ },
+ "rooms": [
+  {
+   "id": "cs_gate",
+   "name": "Pilgrim gate",
+   "size": {
+    "w": 1400,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_docks": {
+     "x": 1340,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_b",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_b_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_b_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_b_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_b_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_b_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_gravel",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_0",
+     "sprite": "imp_set_stone_corner_pillar",
+     "pos": {
+      "x": 76.17,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_1",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 125.14,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_2",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 193.72,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_3",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 262.3,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_4",
+     "sprite": "imp_set_double_gate",
+     "pos": {
+      "x": 328.98,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_5",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 395.65,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_6",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 464.24,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_7",
+     "sprite": "imp_set_collapsed_wall",
+     "pos": {
+      "x": 526.55,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_wall_8",
+     "sprite": "imp_set_ruined_stone_boundary",
+     "pos": {
+      "x": 583.71,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_bg_set_ardenne_entrance",
+     "sprite": "imp_set_ruined_entrance",
+     "pos": {
+      "x": 1200,
+      "y": 236
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_pilgrim",
+     "character": "civ_ardenne_03",
+     "name": "Pilgrim",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_pilgrim"
+    },
+    {
+     "id": "cs_emera",
+     "character": "emera",
+     "name": "Emera",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_emera"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1400,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_cs_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_arrival"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_docks",
+     "kind": "edge",
+     "area": {
+      "x": 1388,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "cs_docks",
+     "to_spawn": "from_gate"
+    }
+   ],
+   "notes": "GREYBOX (2.11). Scenery: test_settlement:set_ardenne. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "cs_docks",
+   "name": "Couronne docks",
+   "size": {
+    "w": 1400,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_gate": {
+     "x": 60,
+     "y": 300
+    },
+    "from_alley": {
+     "x": 1340,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_packed_dirt",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_mud",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "cs_docks_bg_set_calais_bakery",
+     "sprite": "imp_set_bakery",
+     "pos": {
+      "x": 230,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_bg_set_calais_tailor",
+     "sprite": "imp_set_tailor",
+     "pos": {
+      "x": 600,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_bg_set_calais_inn",
+     "sprite": "imp_set_inn",
+     "pos": {
+      "x": 1000,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_thief_part",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "dock stalls"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_sailor",
+     "character": "civ_calais_06",
+     "name": "Sailor",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_sailor"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "thief_part",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "part",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_cs_thief",
+        "objective": "part"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: A silver component worn as a bracelet, a crowd, a boy who bumps into her and apologises]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thief_missing",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1400,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "part",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "missing",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_thief_missing"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_gate",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "cs_gate",
+     "to_spawn": "from_docks"
+    },
+    {
+     "id": "to_alley",
+     "kind": "edge",
+     "area": {
+      "x": 1388,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "cs_alley",
+     "to_spawn": "from_docks",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_cs_thief",
+       "id": "missing",
+       "done": false
+      }
+     },
+     "locked_bark": "Emera first."
+    }
+   ],
+   "notes": "GREYBOX (2.11). Scenery: test_settlement:set_calais. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "cs_alley",
+   "name": "Slum alleys",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_docks": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3f3b3a",
+      "stripe": "#4b4644"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1300,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#55504a"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_thief_turn_a",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "swinging shutter"
+    },
+    {
+     "id": "cs_thief_turn_b",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "wet footprints"
+    },
+    {
+     "id": "cs_thief_snag",
+     "pos": {
+      "x": 425,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "turn_a",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "turn_b",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "snag",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "the running boy",
+     "tags": [
+      "telekinesis"
+     ],
+     "telekinesis": {
+      "activate": true,
+      "effects": [
+       {
+        "quest": {
+         "quest": "act2_cs_thief",
+         "objective": "snag"
+        }
+       },
+       {
+        "bark": {
+         "speaker": "narrator",
+         "text": "[Placeholder: A shadow takes his ankle]"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_veraken",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_veraken",
+     "if": {
+      "objective": {
+       "quest": "act2_cs_thief",
+       "id": "snag",
+       "done": true
+      }
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "thief_turn_a",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "missing",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "turn_a",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_cs_thief",
+        "objective": "turn_a"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: A loose shutter, still swinging]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "thief_turn_b",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "missing",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "turn_b",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_cs_thief",
+        "objective": "turn_b"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Wet footprints, small]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "go_cs_thief_guards",
+     "area": {
+      "x": 286,
+      "y": 236,
+      "w": 650,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "mind",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "guards",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: They know the boy and they start with him; Evan is on the ground before he decides anything]"
+       }
+      },
+      {
+       "start_encounter": "cs_thief_guards"
+      }
+     ]
+    },
+    {
+     "id": "thief_run",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "guards",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "run",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_thief_run"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "cs_thief_guards",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "couronne_guard",
+         "pos": {
+          "x": 760,
+          "y": 270
+         }
+        },
+        {
+         "enemy_type": "couronne_guard",
+         "pos": {
+          "x": 840,
+          "y": 316
+         }
+        },
+        {
+         "enemy_type": "couronne_guard",
+         "pos": {
+          "x": 930,
+          "y": 290
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_docks",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "cs_docks",
+     "to_spawn": "from_alley"
+    }
+   ],
+   "notes": "GREYBOX (2.11). Scenery: greybox (ruin). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "cs_ruin",
+   "name": "The burned temple above the city",
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#2f2730",
+      "stripe": "#3d333e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1000,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#463c42"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "thief_ritual",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "run",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "ritual",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_thief_ritual"
+      }
+     ]
+    },
+    {
+     "id": "thief_summoning",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "ritual",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "summoning",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_thief_summoning"
+      }
+     ]
+    }
+   ],
+   "hide_hero": true,
+   "notes": "GREYBOX (2.11). Scenery: greybox (temple). Cinematic 2.12 (Sophetia against Rainoc) and interlude 2.13. Generated by tools/layout_act2_campaign.py."
+  }
+ ],
+ "notes": "Greybox of 2.11 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

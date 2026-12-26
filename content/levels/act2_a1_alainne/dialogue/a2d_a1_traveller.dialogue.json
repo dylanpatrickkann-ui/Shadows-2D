@@ -1,0 +1,81 @@
+{
+ "id": "a2d_a1_traveller",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_05": {
+   "name": "Traveller",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a1_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q3",
+       "id": "ask",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q3",
+       "id": "chain",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q3",
+       "id": "confront",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He gives it back, if he can walk away]*"
+   ],
+   "choices": [
+    {
+     "text": "*Let him go*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_a1_q3",
+        "objective": "confront"
+       }
+      },
+      {
+       "give_item": "stolen_locket"
+      }
+     ]
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He keeps one hand in his coat]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

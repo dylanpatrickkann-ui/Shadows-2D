@@ -1,0 +1,123 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s5_q4",
+ "title": "An Echo of Couronne",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s5_monte",
+  "hub": "S5",
+  "unit": "S5.q4"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_s5_q1",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_s5_q1",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The scouts' report",
+   "objectives": [
+    {
+     "id": "scouts",
+     "type": "talk",
+     "title": "The scouts' report",
+     "by_effect": true,
+     "target": {
+      "npc": "s5_scoutleader"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A laid table",
+   "objectives": [
+    {
+     "id": "table",
+     "type": "inspect",
+     "title": "A laid table",
+     "by_effect": true,
+     "target": {
+      "room": "s5_settlement"
+     }
+    },
+    {
+     "id": "wall",
+     "type": "inspect",
+     "title": "Handprints",
+     "by_effect": true,
+     "target": {
+      "room": "s5_settlement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The Hollow Choir",
+   "objectives": [
+    {
+     "id": "choir",
+     "type": "clear_encounter",
+     "title": "The Hollow Choir",
+     "target": {
+      "room": "s5_settlement",
+      "encounter": "s5_q4_choir"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The fracture",
+   "objectives": [
+    {
+     "id": "fracture",
+     "type": "inspect",
+     "title": "The fracture",
+     "by_effect": true,
+     "target": {
+      "room": "s5_settlement"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Tell them it's over",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Tell them it's over",
+     "by_effect": true,
+     "target": {
+      "npc": "s5_scoutleader"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Scouts have found a village the Mist touched.",
+  "completed": "An Echo of Couronne: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S5 q4). Reward category: core progression; amounts, crowns and items are not set."
+}

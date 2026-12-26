@@ -1,0 +1,98 @@
+{
+ "id": "a2d_s5_assistant",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_03": {
+   "name": "Research assistant",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s5_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q2",
+       "id": "seal",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q2",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_s5_q2",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: It isn't a fifth element. It is something that doesn't care about the other four]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s5_q2",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Things recovered from the Mist's edge, behaving badly]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: That Which Does Not Belong*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s5_q2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Please don't touch the spoon]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -87,6 +87,7 @@ kbd{font:600 13px Barlow,sans-serif;background:var(--panel);border:1px solid #4a
         <button id="playL5T">Level 5 scenery &amp; perception</button>
         <div class="menu-section">Act II systems (fixtures, not story)</div>
         <span id="a2-tests" hidden></span>
+        <span id="a2-levels" hidden></span>
         <div class="menu-section">Scene previews</div>
         <button id="playI1">Interlude: The Blue Rose</button>
         <button id="play6">Level 6: Hospital infiltration (Rose)</button>
@@ -2962,6 +2963,7 @@ const LCT={};
 const L4={};
 const L4DLG={};
 const LT5={};
+const A2LV={};const A2LVDLG={};   // Act II campaign: prelude, fifteen hubs, crossroads (tools/layout_act2_campaign.py)
 const LA2={};const LA2DLG={};   // Act II systems test arenas (tools/layout_act2_tests.py)
 const LAI={};   // enemy AI test level, master content/levels/test_enemy_ai/ (design/rules/enemy-ai.md)
 const LUT={};
@@ -2990,7 +2992,7 @@ const BAYDLG={};   // emera_drone_bay (tools/layout_hospital_escape.py): Emera's
 const L6={};
 const L6DLG={};
 const ITEMS={};
-const DLGS={...OPENDLG,...HMRNDLG,...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG,...PROLOGUEDLG};
+const DLGS={...OPENDLG,...HMRNDLG,...LUTDLG,...L1DLG,...L2DLG,...L3DLG,...L4DLG,...L5DLG,...INT1DLG,...L6DLG,...PROLOGUEDLG,...A2LVDLG};
 for(const k in DLGS)regDialogue(DLGS[k]);
 function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
   switch(k){case'flag':return!!S.flags[v];case'not_flag':return!S.flags[v];case'marks_gte':return S.marks>=v;case'marks_lt':return S.marks<v;
@@ -3645,6 +3647,7 @@ function updExits(dir){S.atDoor=null;if(S.lbT>0)S.lbT-=FDT;
     takeExit(ex);return}}
 // a trigger with "on":"interact" fires only when E is pressed inside its area (shows an E prompt); others fire on entry
 function updTriggers(){S.atInspect=null;if(S.run)return;evAreas();for(const tr of room.triggers||[]){if(tr.fired&&tr.once!==false)continue;const ins=inArea(tr.area);
+    if(tr.until_ready&&(!cond(tr.if)||dlg.length||S.cine||S.enc||S.finishAfter))continue;   // opt-in: a scene that waits for its turn still starts when the hero already stands there
     if(tr.on==='interact'){if(ins&&cond(tr.if))S.atInspect=tr;tr.inside=ins;continue}
     if(tr.grounded&&!p.on)continue;   // wait (stay "outside") until landed
     if(ins&&!tr.inside&&cond(tr.if)&&!(tr.once===false&&tr.cdT>t)){tr.fired=true;if(tr.once===false)tr.cdT=t+4;runEffects(tr.effects,tr)}tr.inside=ins}}
@@ -4427,7 +4430,12 @@ LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWA
   party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
 LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
 for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-const LEVEL_BY_ID={test_lighting:'littest',fangs_point:'fangs',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',emera_lift_restaurant:'elift',skyway_bar:'skybar',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',test_act2_systems:'act2test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
+// Act II campaign levels are registered as a group from their own files; the key is the level id
+for(const id in A2LV){const J=A2LV[id],P=J.player;LEVELS[id]={rooms:buildLevel(J),goal:P.goal_room||P.start_room,start:P.start_room,spawn:P.start_spawn,goalText:J.goal,title:J.title,dis:P.disabled,party:P.party,hero:P.hero,roster:P.roster,end:J.end||null,
+  tracks:J.tracks||[],investigations:J.investigations||{},koText:P.knockout_text||null,showGoal:!!P.show_goal}}
+// Testing: start a level the way the campaign reaches it, with exactly the powers its scene has
+function beginA2L(id){const J=A2LV[id],d=J.dev_start||{};begin(id);for(const f of d.flags||[])S.flags[f]=1;syncStoryGrants();for(const a of d.learn||[])learn(HERO,a,'art');refreshStat();p.hp=STAT.maxHp}
+const LEVEL_BY_ID={...Object.fromEntries(Object.keys(A2LV).map(id=>[id,id])),test_lighting:'littest',fangs_point:'fangs',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',emera_lift_restaurant:'elift',skyway_bar:'skybar',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',test_act2_systems:'act2test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){
@@ -6802,6 +6810,7 @@ document.getElementById('playIMP').onclick=()=>{HERO='evan';begin('imptest')};
 document.getElementById('playSET').onclick=()=>{HERO='evan';begin('settest')};
 for(const u in FP_UNITS)document.getElementById('playFP_'+u).onclick=()=>beginFP(u);
 for(const u in LA2.arenas){const b=document.createElement('button');b.id='playA2_'+u;b.textContent=LA2.arenas[u].label;b.onclick=()=>beginA2(u);document.getElementById('a2-tests').before(b)}
+for(const id of Object.keys(A2LV).sort((a,b)=>+A2LV[a].order-+A2LV[b].order)){const b=document.createElement('button');b.id='playA2L_'+id;b.textContent='Act II greybox: '+A2LV[id].title;b.onclick=()=>beginA2L(id);document.getElementById('a2-levels').before(b)}
 document.getElementById('playLIT').onclick=()=>{HERO='evan';begin('littest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 {const b=document.getElementById('lquality'),lab=()=>'Lighting: '+LFX.q;b.textContent=lab();b.onclick=()=>{lfxSetQuality(LFX.q==='high'?'low':LFX.q==='low'?'off':'high');b.textContent=lab()}}   // design/rules/room-lighting.md "Quality"

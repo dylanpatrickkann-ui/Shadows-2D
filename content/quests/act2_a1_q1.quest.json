@@ -1,0 +1,146 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a1_q1",
+ "title": "Gathering supplies",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a1_alainne",
+  "hub": "A1",
+  "unit": "A1.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_a1_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Ask Rose what they need",
+   "objectives": [
+    {
+     "id": "list",
+     "type": "talk",
+     "title": "Ask Rose what they need",
+     "by_effect": true,
+     "target": {
+      "npc": "a1_rose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Something to drink",
+   "objectives": [
+    {
+     "id": "bottle",
+     "type": "inspect",
+     "title": "Something to drink",
+     "by_effect": true,
+     "target": {
+      "room": "a1_inn"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Leave with Rose",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Leave with Rose",
+     "by_effect": true,
+     "target": {
+      "room": "a1_room"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Seven minds",
+   "objectives": [
+    {
+     "id": "seven",
+     "type": "complete_cinematic",
+     "title": "Seven minds",
+     "target": {
+      "cinematic": "cine_a2_a1_q1_seven"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Hunger",
+   "objectives": [
+    {
+     "id": "bandits",
+     "type": "clear_encounter",
+     "title": "Hunger",
+     "target": {
+      "room": "a1_road",
+      "encounter": "a1_q1_bandits"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "What am I?",
+   "objectives": [
+    {
+     "id": "after",
+     "type": "complete_cinematic",
+     "title": "What am I?",
+     "target": {
+      "cinematic": "cine_a2_a1_q1_after"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Abandoned supplies",
+   "objectives": [
+    {
+     "id": "supplies",
+     "type": "inspect",
+     "title": "Abandoned supplies",
+     "by_effect": true,
+     "target": {
+      "room": "a1_road"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "set_flag": "act2_a1_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "They need food, money and a way south.",
+  "completed": "Gathering supplies: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A1 q1). Reward category: power_devour_alex; guaranteed provisions; amounts, crowns and items are not set."
+}

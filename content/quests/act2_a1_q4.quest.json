@@ -1,0 +1,94 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a1_q4",
+ "title": "More Ore",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a1_alainne",
+  "hub": "A1",
+  "unit": "A1.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a1_smith",
+   "dialogue": "a2d_a1_smith"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Find the shipment",
+   "objectives": [
+    {
+     "id": "cart",
+     "type": "inspect",
+     "title": "Find the shipment",
+     "by_effect": true,
+     "target": {
+      "room": "a1_orepath"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What did this",
+   "objectives": [
+    {
+     "id": "beast",
+     "type": "clear_encounter",
+     "title": "What did this",
+     "target": {
+      "room": "a1_orepath",
+      "encounter": "a1_q4_beast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Recover the ore",
+   "objectives": [
+    {
+     "id": "ore",
+     "type": "acquire",
+     "title": "Recover the ore",
+     "by_effect": true,
+     "target": {
+      "room": "a1_orepath"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Bring it to the smith",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Bring it to the smith",
+     "by_effect": true,
+     "target": {
+      "npc": "a1_smith"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "ore_shipment"
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "The smith's ore never arrived.",
+  "completed": "More Ore: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A1 q4). Reward category: fixed payment (needs crowns); amounts, crowns and items are not set. BLOCKED: The beast is not chosen: a stoneback stands in"
+}

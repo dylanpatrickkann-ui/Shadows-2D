@@ -1,0 +1,87 @@
+{
+ "id": "a2d_s5_q5_ready",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {},
+ "entry": [
+  {
+   "if": {
+    "any": [
+     {
+      "quest": {
+       "id": "act2_s5_q2",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     },
+     {
+      "quest": {
+       "id": "act2_s5_q3",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     }
+    ]
+   },
+   "node": "open"
+  },
+  {
+   "node": "go"
+  }
+ ],
+ "nodes": {
+  "go": {
+   "speaker": "narrator",
+   "lines": [
+    "*Whatever he says, she will ride tonight.*",
+    "*There is no way back to this region afterwards.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s5_q5",
+        "objective": "ready"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet*",
+     "next": "@end"
+    }
+   ]
+  },
+  "open": {
+   "speaker": "narrator",
+   "lines": [
+    "*Whatever he says, she will ride tonight.*",
+    "*There is unfinished work here, and no way back afterwards.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s5_q5",
+        "objective": "ready"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet*",
+     "next": "@end"
+    }
+   ]
+  }
+ }
+}

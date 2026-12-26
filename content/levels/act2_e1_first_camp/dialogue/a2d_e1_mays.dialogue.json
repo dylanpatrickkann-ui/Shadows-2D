@@ -1,0 +1,98 @@
+{
+ "id": "a2d_e1_mays",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_red_eyed_guard": {
+   "name": "Mays (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e1_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e1_q3",
+       "id": "ashes",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e1_q3",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_e1_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She is a little too interested in how they died]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e1_q3",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Mays needs the ashes of elemental spirits and would rather not get them herself]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Mays quest*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e1_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Mays keeps her notes face down]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

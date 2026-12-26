@@ -1,0 +1,158 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a5_q2",
+ "title": "The Long Way Home",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a5_mireval",
+  "hub": "A5",
+  "unit": "A5.q2"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_a5_q1",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_a5_q1",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Which way?",
+   "objectives": [
+    {
+     "id": "pull",
+     "type": "inspect",
+     "title": "Which way?",
+     "by_effect": true,
+     "target": {
+      "room": "a5_road"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Take the carriage through",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Take the carriage through",
+     "by_effect": true,
+     "target": {
+      "room": "a5_road"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The checkpoint",
+   "objectives": [
+    {
+     "id": "stop",
+     "type": "complete_cinematic",
+     "title": "The checkpoint",
+     "target": {
+      "cinematic": "cine_a2_a5_q2_stop"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The Roadwarden",
+   "objectives": [
+    {
+     "id": "warden",
+     "type": "clear_encounter",
+     "title": "The Roadwarden",
+     "target": {
+      "room": "a5_gate",
+      "encounter": "a5_q2_warden"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The fallen Captain",
+   "objectives": [
+    {
+     "id": "captain",
+     "type": "inspect",
+     "title": "The fallen Captain",
+     "by_effect": true,
+     "target": {
+      "room": "a5_gate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "What Alex does",
+   "objectives": [
+    {
+     "id": "choice",
+     "type": "complete_dialogue",
+     "title": "What Alex does",
+     "by_effect": true
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Little wolf",
+   "objectives": [
+    {
+     "id": "wolf",
+     "type": "complete_cinematic",
+     "title": "Little wolf",
+     "target": {
+      "cinematic": "cine_a2_a5_q2_wolf"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "set_flag": "act2_a5_done"
+  },
+  {
+   "catch_up": {
+    "id": "act2_end",
+    "level": 12
+   }
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Evan is north-west. So is the Imperial army.",
+  "completed": "The Long Way Home: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A5 q2). Reward category: core progression; amounts, crowns and items are not set."
+}

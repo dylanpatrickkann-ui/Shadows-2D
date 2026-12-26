@@ -1,0 +1,59 @@
+{
+ "id": "a2d_a2_rose",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "rose": {
+   "name": "Rose",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a2_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a2_q1",
+       "id": "worse",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She says it's fine in a voice that isn't]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a2_q1",
+      "objective": "worse"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rose, awake, watching the door]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

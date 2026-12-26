@@ -1,0 +1,76 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a5_q4",
+ "title": "Fast Friends",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a5_mireval",
+  "hub": "A5",
+  "unit": "A5.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a5_racer",
+   "dialogue": "a2d_a5_racer"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Race",
+   "objectives": [
+    {
+     "id": "run",
+     "type": "clear_encounter",
+     "title": "Race",
+     "target": {
+      "room": "a5_race",
+      "encounter": "a5_q4_run"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The flag",
+   "objectives": [
+    {
+     "id": "flag",
+     "type": "inspect",
+     "title": "The flag",
+     "by_effect": true,
+     "target": {
+      "room": "a5_race"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Teach them",
+   "objectives": [
+    {
+     "id": "teach",
+     "type": "talk",
+     "title": "Teach them",
+     "by_effect": true,
+     "target": {
+      "npc": "a5_racer"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "The village kids think they can outrun a skateboard.",
+  "completed": "Fast Friends: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A5 q4). Reward category: agreed prize (open); amounts, crowns and items are not set. BLOCKED: Race rules, rivals and the prize are not decided: it is a run against the clock"
+}

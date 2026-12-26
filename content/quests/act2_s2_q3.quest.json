@@ -1,0 +1,91 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s2_q3",
+ "title": "Academic Disagreement",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s2_ardenne",
+  "hub": "S2",
+  "unit": "S2.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s2_rival",
+   "dialogue": "a2d_s2_rival"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "First test: fire and water",
+   "objectives": [
+    {
+     "id": "control_a",
+     "type": "inspect",
+     "title": "First test: fire and water",
+     "by_effect": true,
+     "target": {
+      "room": "s2_guild"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Second test: earth and air",
+   "objectives": [
+    {
+     "id": "control_b",
+     "type": "inspect",
+     "title": "Second test: earth and air",
+     "by_effect": true,
+     "target": {
+      "room": "s2_guild"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Third test: the sample",
+   "objectives": [
+    {
+     "id": "anomaly",
+     "type": "inspect",
+     "title": "Third test: the sample",
+     "by_effect": true,
+     "target": {
+      "room": "s2_guild"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Let them argue",
+   "objectives": [
+    {
+     "id": "argue",
+     "type": "talk",
+     "title": "Let them argue",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_scholar"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Settle an argument at the guild, or at least watch it.",
+  "completed": "Academic Disagreement: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S2 q3). Reward category: knowledge; amounts, crowns and items are not set. BLOCKED: Exact reactions and their wording need worldbuilding review"
+}

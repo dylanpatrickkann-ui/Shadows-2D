@@ -1,0 +1,242 @@
+{
+ "id": "a2d_s2_scholar",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "scholar": {
+   "name": "Guild scholar",
+   "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia"
+  },
+  "civ_ardenne_01": {
+   "name": "Guild scholar",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n3",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q4",
+       "id": "central",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q4",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q3",
+       "id": "anomaly",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q3",
+       "id": "argue",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q1",
+       "id": "evidence",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q1",
+       "id": "report",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q1",
+       "id": "brief",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n4",
+   "if": {
+    "quest": {
+     "id": "act2_s2_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n5"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "scholar",
+     "text": "We've measured it three times. It cannot be doing that."
+    },
+    {
+     "speaker": "sophetia",
+     "text": "And yet it is."
+    },
+    {
+     "speaker": "scholar",
+     "text": "Do you have any idea how much Elysian research the Church destroyed? Gods know how much of it we could have used now."
+    }
+   ],
+   "next": "n0_1"
+  },
+  "n0_1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Their investigator went out nine days ago]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q1",
+      "objective": "brief"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Fort Grossir lies that way. So does everything Haven is throwing at it]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q1",
+      "objective": "report"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Neither theory survives. Neither scholar minds as much as she expected]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q3",
+      "objective": "argue"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Four hundred years, and it only needed someone to read it]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q4",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n4": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The wards under the hill are failing]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Light Beneath the Earth*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s2_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n5": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Three shelves. There used to be a library]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

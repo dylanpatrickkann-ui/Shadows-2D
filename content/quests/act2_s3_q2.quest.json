@@ -1,0 +1,91 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s3_q2",
+ "title": "An Unseen Enemy",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s3_fort_grossir",
+  "hub": "S3",
+  "unit": "S3.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s3_veteran",
+   "dialogue": "a2d_s3_veteran"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "A lamp on the floor",
+   "objectives": [
+    {
+     "id": "lamp",
+     "type": "inspect",
+     "title": "A lamp on the floor",
+     "by_effect": true,
+     "target": {
+      "room": "s3_tunnels"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Something in the pipes",
+   "objectives": [
+    {
+     "id": "ambush",
+     "type": "clear_encounter",
+     "title": "Something in the pipes",
+     "target": {
+      "room": "s3_tunnels",
+      "encounter": "s3_q2_ambush"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The nest",
+   "objectives": [
+    {
+     "id": "nest",
+     "type": "clear_encounter",
+     "title": "The nest",
+     "target": {
+      "room": "s3_stores",
+      "encounter": "s3_q2_nest"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Report",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Report",
+     "by_effect": true,
+     "target": {
+      "npc": "s3_veteran"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Men have gone missing below the fort.",
+  "completed": "An Unseen Enemy: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S3 q2). Reward category: disc_053 is separate; amounts, crowns and items are not set. BLOCKED: The missing soldiers' fates are open and not stated"
+}

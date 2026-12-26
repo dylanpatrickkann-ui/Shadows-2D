@@ -1,0 +1,140 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s4_q2",
+ "title": "The War We Inherited",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s4_valcroix",
+  "hub": "S4",
+  "unit": "S4.q2"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_s4_q1",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_s4_q1",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The reports",
+   "objectives": [
+    {
+     "id": "reports",
+     "type": "talk",
+     "title": "The reports",
+     "by_effect": true,
+     "target": {
+      "npc": "s4_clerk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Go to the outpost",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Go to the outpost",
+     "by_effect": true,
+     "target": {
+      "room": "s4_country"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "He knows who she is",
+   "objectives": [
+    {
+     "id": "gareth",
+     "type": "complete_cinematic",
+     "title": "He knows who she is",
+     "target": {
+      "cinematic": "cine_a2_s4_q2_gareth"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Gareth",
+   "objectives": [
+    {
+     "id": "fight",
+     "type": "clear_encounter",
+     "title": "Gareth",
+     "target": {
+      "room": "s4_outpost",
+      "encounter": "s4_q2_fight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "What he was carrying",
+   "objectives": [
+    {
+     "id": "papers",
+     "type": "inspect",
+     "title": "What he was carrying",
+     "by_effect": true,
+     "target": {
+      "room": "s4_outpost"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Nobody cheers",
+   "objectives": [
+    {
+     "id": "after",
+     "type": "complete_cinematic",
+     "title": "Nobody cheers",
+     "target": {
+      "cinematic": "cine_a2_s4_q2_after"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "set_flag": "act2_s4_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Someone is hunting Imperial soldiers outside Valcroix.",
+  "completed": "The War We Inherited: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S4 q2). Reward category: core progression; amounts, crowns and items are not set. BLOCKED: Gareth's fate after his defeat is open: he yields and leaves"
+}

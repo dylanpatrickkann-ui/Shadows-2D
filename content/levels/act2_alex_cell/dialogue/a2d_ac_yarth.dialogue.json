@@ -1,0 +1,67 @@
+{
+ "id": "a2d_ac_yarth",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "yarth": {
+   "name": "Yarth (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_ac_crow",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_ac_crow",
+       "id": "step",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_ac_crow",
+       "id": "plan",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Lesson one, invisible eyes everywhere, and the problem of the ground]*",
+    "*[Placeholder: He knows exactly where to find a pilot]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_ac_crow",
+      "objective": "plan"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The crow on the rail, pleased with itself]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

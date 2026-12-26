@@ -1,0 +1,59 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e4_q0",
+ "title": "The deer",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e4_fourth_camp",
+  "hub": "E4",
+  "unit": "E4.q0"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_e4_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "A snap in the trees",
+   "objectives": [
+    {
+     "id": "deer",
+     "type": "complete_cinematic",
+     "title": "A snap in the trees",
+     "target": {
+      "cinematic": "cine_a2_e4_q0_deer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Rainoc has something for him",
+   "objectives": [
+    {
+     "id": "after",
+     "type": "talk",
+     "title": "Rainoc has something for him",
+     "by_effect": true,
+     "target": {
+      "npc": "e4_rainoc"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Something moved in the trees.",
+  "completed": "The deer: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E4 q0). Reward category: none; amounts, crowns and items are not set."
+}

@@ -1,0 +1,58 @@
+{
+ "id": "a2d_e5_travel",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {},
+ "entry": [
+  {
+   "node": "a"
+  }
+ ],
+ "nodes": {
+  "a": {
+   "speaker": "narrator",
+   "lines": [
+    "*Leave this road for now and pick up another.*"
+   ],
+   "choices": [
+    {
+     "text": "*Continue with Alex*",
+     "next": "@end",
+     "if": {
+      "route": {
+       "lead": "alex",
+       "playable": true
+      }
+     },
+     "effects": [
+      {
+       "route": {
+        "switch": "alex"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Continue with Sophetia*",
+     "next": "@end",
+     "if": {
+      "route": {
+       "lead": "sophetia",
+       "playable": true
+      }
+     },
+     "effects": [
+      {
+       "route": {
+        "switch": "sophetia"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Stay*",
+     "next": "@end"
+    }
+   ]
+  }
+ }
+}

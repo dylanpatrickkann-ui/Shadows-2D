@@ -1,0 +1,76 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e1_q5",
+ "title": "The Conjuration Site",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e1_first_camp",
+  "hub": "E1",
+  "unit": "E1.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e1_q0",
+   "state": "completed"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The altered stone",
+   "objectives": [
+    {
+     "id": "altar",
+     "type": "inspect",
+     "title": "The altered stone",
+     "by_effect": true,
+     "target": {
+      "room": "e1_temple"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Get out",
+   "objectives": [
+    {
+     "id": "voices",
+     "type": "inspect",
+     "title": "Get out",
+     "by_effect": true,
+     "target": {
+      "room": "e1_temple"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "What stands in the way",
+   "objectives": [
+    {
+     "id": "phantoms",
+     "type": "clear_encounter",
+     "title": "What stands in the way",
+     "target": {
+      "room": "e1_temple",
+      "encounter": "e1_q5_phantoms"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "The ruined streets end at a temple nobody loots.",
+  "completed": "The Conjuration Site: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E1 q5). Reward category: none; amounts, crowns and items are not set."
+}

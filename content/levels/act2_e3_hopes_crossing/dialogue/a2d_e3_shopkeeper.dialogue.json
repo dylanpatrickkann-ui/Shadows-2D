@@ -1,0 +1,66 @@
+{
+ "id": "a2d_e3_shopkeeper",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_06": {
+   "name": "Shopkeeper",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e3_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q4",
+       "id": "tired",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q4",
+       "id": "comforts",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Set aside for him, paid for]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e3_q4",
+      "objective": "comforts"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Prices went up again. He is sorry about it]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

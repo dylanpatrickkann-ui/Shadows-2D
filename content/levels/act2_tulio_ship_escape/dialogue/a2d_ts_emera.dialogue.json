@@ -1,0 +1,73 @@
+{
+ "id": "a2d_ts_emera",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan"
+  },
+  "emera": {
+   "name": "Emera",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_ts_escape",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "lock",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "plan",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Ten kegs of rum, one bomb that does not exist]*",
+    {
+     "speaker": "evan",
+     "text": "They don't know that."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_ts_escape",
+      "objective": "plan"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Emera is already working on the plan]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

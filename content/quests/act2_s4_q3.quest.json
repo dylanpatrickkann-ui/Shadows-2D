@@ -1,0 +1,91 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s4_q3",
+ "title": "The Enemy in the Next Bed",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s4_valcroix",
+  "hub": "S4",
+  "unit": "S4.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s4_physician",
+   "dialogue": "a2d_s4_physician"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "What is hurting him",
+   "objectives": [
+    {
+     "id": "residue",
+     "type": "inspect",
+     "title": "What is hurting him",
+     "by_effect": true,
+     "target": {
+      "room": "s4_hospital"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The physician's list",
+   "objectives": [
+    {
+     "id": "supplies",
+     "type": "inspect",
+     "title": "The physician's list",
+     "by_effect": true,
+     "target": {
+      "room": "s4_hospital"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The man in the next bed",
+   "objectives": [
+    {
+     "id": "talk",
+     "type": "talk",
+     "title": "The man in the next bed",
+     "by_effect": true,
+     "target": {
+      "npc": "s4_captive"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Help finish the round",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Help finish the round",
+     "by_effect": true,
+     "target": {
+      "npc": "s4_physician"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Help at the medical centre.",
+  "completed": "The Enemy in the Next Bed: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S4 q3). Reward category: open; amounts, crowns and items are not set."
+}

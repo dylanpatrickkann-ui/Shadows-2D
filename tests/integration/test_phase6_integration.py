@@ -252,15 +252,15 @@ def campaign_e():
     levels = set(m["levels"])
     leaks = [u["unit_id"] for u in units if u.get("indicator") in ("implemented", "playable", "tested") and not (u.get("level_id") and u["level_id"] in levels)]
     check("E. no register row is treated as built without a real level", not leaks, leaks[:10])
-    later = {u["indicator"] for u in units if str(u.get("act")) in ("2", "3", "4", "5")}
-    check("E. planned Act II-V units stay planning records (not playable)", later <= {"planned", "briefed", "blocked", "deferred"}, sorted(later))
+    later = {u["indicator"] for u in units if str(u.get("act")) in ("3", "4", "5")}   # Act II has playable greyboxes since 2026-12-26
+    check("E. planned Act III-V units stay planning records (not playable)", later <= {"planned", "briefed", "blocked", "deferred"}, sorted(later))
     open_ids = {d["id"] for d in m["decisions"] if d.get("status") == "open"}
-    check("E. unresolved author decisions stay open blockers", {"hub_interleaving", "rose_lockpick_book_one"} <= open_ids, sorted(open_ids))
+    check("E. unresolved author decisions stay open blockers", {"rose_lockpick_book_one"} <= open_ids and "hub_interleaving" not in open_ids, sorted(open_ids))
     closed = [d for d in m["decisions"] if d.get("status") == "decided"]   # blindfold trial and first-hub quests: decided by the author 2026-12-09
     check("E. a decided question records its answer and source, and blocks nothing", closed and all(d.get("decision") and d.get("source") for d in closed)
           and not any(d["id"] in (u.get("decisions") or []) for d in closed for u in units), [d["id"] for d in closed])
-    blocked = [u["unit_id"] for u in units if "hub_interleaving" in (u.get("decisions") or [])]
-    check("E. the decisions are attached to the units they affect", any(b.startswith("E1.") for b in blocked) and any(b.startswith("S1.") for b in blocked), blocked[:8])
+    hub = next(d for d in m["decisions"] if d["id"] == "hub_interleaving")
+    check("E. a decision names the units it affects and is settled in the record", hub["status"] == "decided" and hub["affects"]["group_prefix"] == "Act II hubs", hub)
     check("E. the real campaign has no continuity or model errors", not [f for f in CF.check_model(m, ctx) if f["severity"] == "error"])
     order = m["campaigns"]["book_one"]["levels"]
     check("E. the campaign order comes from the campaign file (Level 2 retired into Level 1's diner)", order[2:5] == ["prologue_party", "level1_errand", "level3_arkham_park"] and "level2_breakfast" not in order and (order[0], order[-1]) == ("opening", "fangs_point"), order)

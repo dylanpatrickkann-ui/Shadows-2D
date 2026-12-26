@@ -1,0 +1,4942 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_s4_valcroix",
+ "title": "Valcroix",
+ "order": "7.44",
+ "status": "draft",
+ "region": "empire",
+ "summary": "A town with a monument to something Sophetia did.",
+ "goal": "Follow the reports.",
+ "player": {
+  "party": [
+   "sophetia"
+  ],
+  "hero": "sophetia",
+  "start_room": "s4_market",
+  "start_spawn": "start",
+  "disabled": [
+   "board"
+  ],
+  "roster": "sophetia",
+  "knockout_text": "Down. Again.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "act1_complete",
+   "act2_prelude_complete",
+   "act2_s1_done",
+   "act2_leyline_map",
+   "act2_s2_done",
+   "act2_s3_done"
+  ],
+  "learn": [
+   "sophetia_light_lance",
+   "sophetia_aegis",
+   "sophetia_sanctuary"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "s4_market",
+   "name": "Valcroix market",
+   "size": {
+    "w": 1800,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_memorial": {
+     "x": 190,
+     "y": 272
+    },
+    "from_records": {
+     "x": 320,
+     "y": 272
+    },
+    "from_hospital": {
+     "x": 60,
+     "y": 300
+    },
+    "from_streets": {
+     "x": 450,
+     "y": 272
+    },
+    "from_country": {
+     "x": 1740,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_packed_dirt",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_mud",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "s4_market_bg_set_calais_bakery",
+     "sprite": "imp_set_bakery",
+     "pos": {
+      "x": 230,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_market_bg_set_calais_tailor",
+     "sprite": "imp_set_tailor",
+     "pos": {
+      "x": 600,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_market_bg_set_calais_inn",
+     "sprite": "imp_set_inn",
+     "pos": {
+      "x": 1000,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_market_bg_set_calais_fountain_w",
+     "sprite": "imp_set_wall_fountain",
+     "pos": {
+      "x": 1830,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_market_way_memorial",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 224,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_market_way_records",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 354,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_market_way_streets",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 484,
+      "y": 240
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "s4_tulio",
+     "character": "civ_calais_02",
+     "name": "Tulio (stand-in)",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s4_tulio",
+     "notes": "STAND-IN: Tulio has no approved in-game sheet; civ_calais_02 is borrowed."
+    },
+    {
+     "id": "s4_gretta",
+     "character": "civ_ardenne_05",
+     "name": "Gretta (stand-in)",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s4_gretta",
+     "notes": "STAND-IN: Gretta has no approved in-game sheet; civ_ardenne_05 is borrowed."
+    },
+    {
+     "id": "s4_merchant",
+     "character": "civ_calais_08",
+     "name": "Merchant",
+     "pos": {
+      "x": 410,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s4_merchant"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1800,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_s4_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_s4_arrival"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_memorial",
+     "kind": "door",
+     "area": {
+      "x": 164,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s4_memorial",
+     "to_spawn": "from_market",
+     "label": "Victory memorial"
+    },
+    {
+     "id": "to_records",
+     "kind": "door",
+     "area": {
+      "x": 294,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s4_records",
+     "to_spawn": "from_market",
+     "label": "Command and records"
+    },
+    {
+     "id": "to_hospital",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_hospital",
+     "to_spawn": "from_market"
+    },
+    {
+     "id": "to_streets",
+     "kind": "door",
+     "area": {
+      "x": 424,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s4_streets",
+     "to_spawn": "from_market",
+     "label": "Residential streets"
+    },
+    {
+     "id": "to_country",
+     "kind": "edge",
+     "area": {
+      "x": 1788,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_country",
+     "to_spawn": "from_market"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_settlement:set_calais. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_memorial",
+   "name": "Victory memorial",
+   "size": {
+    "w": 1100,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_market": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_b",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_b_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_b_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_b_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_b_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_b_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_gravel",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_0",
+     "sprite": "imp_set_stone_corner_pillar",
+     "pos": {
+      "x": 76.17,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_1",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 125.14,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_2",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 193.72,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_3",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 262.3,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_4",
+     "sprite": "imp_set_double_gate",
+     "pos": {
+      "x": 328.98,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_5",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 395.65,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_6",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 464.24,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_7",
+     "sprite": "imp_set_collapsed_wall",
+     "pos": {
+      "x": 526.55,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_memorial_bg_set_ardenne_wall_8",
+     "sprite": "imp_set_ruined_stone_boundary",
+     "pos": {
+      "x": 583.71,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_q1_stone",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_set_healing_shrine"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "s4_elder",
+     "character": "civ_ardenne_10",
+     "name": "Elderly veteran",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s4_elder"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q1_stone",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "stone",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q1",
+        "objective": "stone"
+       }
+      },
+      {
+       "set_flag": "disc_057_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: All of it is true. None of it is what happened]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q1_recall",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1100,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "stone",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "recall",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_s4_q1_recall"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_market",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_market",
+     "to_spawn": "from_memorial"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_settlement:set_ardenne. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_records",
+   "name": "Command and records",
+   "size": {
+    "w": 900,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_market": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#4a3a2c",
+      "stripe": "#3a2d22"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 900,
+      "h": 196
+     },
+     "notes": "placeholder wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6b5136"
+     },
+     "notes": "placeholder floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "s4_records_bg_set_interiors_tools",
+     "sprite": "imp_set_tool_rack",
+     "pos": {
+      "x": -40,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_records_bg_set_interiors_alchemy",
+     "sprite": "imp_set_alchemy_station",
+     "pos": {
+      "x": 80,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_records_bg_set_interiors_enchant",
+     "sprite": "imp_set_enchantment_desk",
+     "pos": {
+      "x": 170,
+      "y": 224
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_records_bg_set_interiors_books",
+     "sprite": "imp_set_bookcase",
+     "pos": {
+      "x": 250,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_records_bg_set_interiors_sphere",
+     "sprite": "imp_set_armillary_sphere",
+     "pos": {
+      "x": 310,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_records_bg_set_interiors_marker",
+     "sprite": "imp_set_guild_marker",
+     "pos": {
+      "x": 380,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_rest",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_med_plain_cot"
+    },
+    {
+     "id": "s4_travel",
+     "pos": {
+      "x": 330,
+      "y": 300
+     },
+     "solid": false,
+     "if": {
+      "route": {
+       "lead": "sophetia",
+       "active": true
+      }
+     },
+     "sprite": "imp_mil_campaign_map_table"
+    },
+    {
+     "id": "s4_q4_ledger",
+     "pos": {
+      "x": 425,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_set_bookcase"
+    },
+    {
+     "id": "s4_q5_rose",
+     "pos": {
+      "x": 520,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_furn_portable_writing_desk"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "s4_clerk",
+     "character": "civ_ardenne_03",
+     "name": "Requisition officer",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s4_clerk"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "rest",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Rest",
+     "effects": [
+      {
+       "checkpoint": true
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Rested. Progress saved."
+       }
+      }
+     ],
+     "notes": "Checkpoint and rest at the hub's home base only. What a rest restores is still open."
+    },
+    {
+     "id": "travel",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Change route",
+     "if": {
+      "route": {
+       "lead": "sophetia",
+       "active": true
+      }
+     },
+     "effects": [
+      {
+       "start_dialogue": "a2d_s4_travel"
+      }
+     ]
+    },
+    {
+     "id": "q4_ledger",
+     "area": {
+      "x": 399,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q4",
+         "id": "ledger",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q4",
+        "objective": "ledger"
+       }
+      },
+      {
+       "set_flag": "disc_059_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Every sack, every signature]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q5_rose",
+     "area": {
+      "x": 494,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Write",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "letter_a",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "letter_b",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "rose",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q5",
+        "objective": "rose"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Three lines. She folds it and puts it away]"
+       }
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_market",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_market",
+     "to_spawn": "from_records"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_settlement:set_interiors. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_hospital",
+   "name": "Medical centre",
+   "size": {
+    "w": 1200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_market": {
+     "x": 1140,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 330
+     }
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 8,
+     "gust_every": [
+      10,
+      16
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "imp_smoke",
+      "area": {
+       "x": 858.05,
+       "y": 300.44,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_steam",
+      "area": {
+       "x": 637.93,
+       "y": 251.76,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "leaves",
+      "rate": 0.6,
+      "cap": 6
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "s4_hospital_bg_ostet_camp_tent_a",
+     "sprite": "imp_tent_patched_ridge",
+     "pos": {
+      "x": 170,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_hospital_bg_ostet_camp_tent_b",
+     "sprite": "imp_tent_emergency_wedge",
+     "pos": {
+      "x": 330,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_hospital_bg_ostet_camp_tent_c",
+     "sprite": "imp_tent_salvaged_family",
+     "pos": {
+      "x": 520,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_hospital_bg_ostet_camp_tent_d",
+     "sprite": "imp_tent_refugee_bell",
+     "pos": {
+      "x": 780,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_hospital_bg_ostet_camp_tent_e",
+     "sprite": "imp_tent_patched_dome",
+     "pos": {
+      "x": 1040,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_hospital_bg_ostet_camp_tent_f",
+     "sprite": "imp_tent_small_wedge_open",
+     "pos": {
+      "x": 1230,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_hospital_bg_ostet_camp_wild_3",
+     "sprite": "wld_tree_decid_young_broadleaf",
+     "pos": {
+      "x": 40,
+      "y": 205
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_hospital_bg_ostet_camp_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 380,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_hospital_bg_ostet_camp_cluster_1",
+     "sprite": "imp_cluster_domestic_workyard",
+     "pos": {
+      "x": 900,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_q3_residue",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "wounded soldier"
+    },
+    {
+     "id": "s4_q3_supplies",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_med_open_physician_kit"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "s4_physician",
+     "character": "civ_ardenne_01",
+     "name": "Physician",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s4_physician"
+    },
+    {
+     "id": "s4_captive",
+     "character": "haven_enlisted_guard",
+     "name": "Captured serviceman",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s4_captive"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q3_residue",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q3",
+         "id": "residue",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q3",
+        "objective": "residue"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Shadow, still in the wound]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q3_supplies",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Fetch",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q3",
+         "id": "residue",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q3",
+         "id": "supplies",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q3",
+        "objective": "supplies"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Third shelf, blue wax]"
+       }
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_market",
+     "kind": "edge",
+     "area": {
+      "x": 1188,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_market",
+     "to_spawn": "from_hospital"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_imperial:imp_ostet_camp. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_streets",
+   "name": "Residential streets",
+   "size": {
+    "w": 1400,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_market": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "s4_streets_bg_set_ostet_store",
+     "sprite": "imp_set_general_store",
+     "pos": {
+      "x": 250,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_streets_bg_set_ostet_home",
+     "sprite": "imp_set_prosperous_home",
+     "pos": {
+      "x": 760,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_streets_bg_set_ostet_apothecary",
+     "sprite": "imp_set_apothecary",
+     "pos": {
+      "x": 1060,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_streets_bg_set_ostet_fence_0",
+     "sprite": "imp_set_split_rail_fence",
+     "pos": {
+      "x": 1220.77,
+      "y": 232
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_streets_bg_set_ostet_fence_1",
+     "sprite": "imp_set_split_rail_fence",
+     "pos": {
+      "x": 1298.32,
+      "y": 232
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_streets_bg_set_ostet_fence_2",
+     "sprite": "imp_set_wooden_gate",
+     "pos": {
+      "x": 1360.61,
+      "y": 232
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_streets_bg_set_ostet_fence_3",
+     "sprite": "imp_set_split_rail_fence",
+     "pos": {
+      "x": 1422.9,
+      "y": 232
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_streets_bg_set_ostet_trellis",
+     "sprite": "imp_set_flower_trellis",
+     "pos": {
+      "x": 450,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_q4_pantry",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_set_kitchen_cupboard"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "s4_mother",
+     "character": "civ_calais_04",
+     "name": "Mother",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s4_mother"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q4_pantry",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q4",
+         "id": "pantry",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q4",
+        "objective": "pantry"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Swept clean, by someone with nothing else to do]"
+       }
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_market",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_market",
+     "to_spawn": "from_streets"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_settlement:set_ostet. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_country",
+   "name": "Countryside",
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_market": {
+     "x": 60,
+     "y": 300
+    },
+    "from_waystation": {
+     "x": 190,
+     "y": 272
+    },
+    "from_outpost": {
+     "x": 1440,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     5,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "s4_country_bg_set_rural_cottage",
+     "sprite": "imp_set_thatched_cottage",
+     "pos": {
+      "x": 220,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_country_bg_set_rural_farmhouse",
+     "sprite": "imp_set_stone_farmhouse",
+     "pos": {
+      "x": 530,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_country_bg_set_rural_woodshed",
+     "sprite": "imp_set_cottage_woodshed",
+     "pos": {
+      "x": 840,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_country_bg_set_rural_weathered",
+     "sprite": "imp_set_weathered_dwelling",
+     "pos": {
+      "x": 1130,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_country_bg_set_rural_timber",
+     "sprite": "imp_set_timber_family_home",
+     "pos": {
+      "x": 1450,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_country_way_waystation",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 224,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_disc_060",
+     "pos": {
+      "x": 235,
+      "y": 300
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "concealed ward"
+    },
+    {
+     "id": "s4_q2_ready",
+     "pos": {
+      "x": 330,
+      "y": 300
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "reports",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "ready",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "Go to the outpost"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "disc_060",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "not_flag": "disc_060_found"
+     },
+     "effects": [
+      {
+       "set_flag": "disc_060_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Someone hid this from everyone but a mage] (Cache: Prism Pendant x1. Items follow with the item system.)"
+       }
+      }
+     ],
+     "notes": "disc_060; reward Prism Pendant x1: draft roster, not granted yet"
+    },
+    {
+     "id": "q2_ready",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Decide",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "reports",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "ready",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_dialogue": "a2d_s4_q2_ready"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_market",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_market",
+     "to_spawn": "from_country"
+    },
+    {
+     "id": "to_waystation",
+     "kind": "door",
+     "area": {
+      "x": 164,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s4_waystation",
+     "to_spawn": "from_country",
+     "label": "Courier road"
+    },
+    {
+     "id": "to_outpost",
+     "kind": "edge",
+     "area": {
+      "x": 1488,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_outpost",
+     "to_spawn": "from_country",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_s4_q2",
+       "id": "ready",
+       "done": false
+      }
+     },
+     "locked_bark": "Not until she knows what she is walking into."
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_settlement:set_rural. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_waystation",
+   "name": "Courier road",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_country": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true,
+     "notes": "separate sky layer (derived gradient, set A)"
+    },
+    {
+     "sprite": "wld_px_a_snow_peaks",
+     "pos": {
+      "x": 0,
+      "y": 122
+     },
+     "motion": {
+      "id": "px_a_0",
+      "travel_factor": 0,
+      "camera_factor": 0.92,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.08 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.18 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.32 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.5 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.65 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_grass",
+     "pos": {
+      "x": 40,
+      "y": 236
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_litter",
+     "pos": {
+      "x": 150,
+      "y": 222
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 318
+     },
+     "notes": "clearing floor"
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 296
+     },
+     "repeat_x": true,
+     "notes": "trail band through the clearing"
+    },
+    {
+     "sprite": "wld_path_straight_path",
+     "pos": {
+      "x": 820,
+      "y": 272
+     },
+     "notes": "side path toward the back (decal; perspective art)"
+    },
+    {
+     "sprite": "wld_decal_patch_moss",
+     "pos": {
+      "x": 980,
+      "y": 238
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_mud",
+     "pos": {
+      "x": 1120,
+      "y": 246
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_gravel",
+     "pos": {
+      "x": 360,
+      "y": 340
+     }
+    },
+    {
+     "sprite": "wld_water_pond_edge",
+     "pos": {
+      "x": 1150,
+      "y": 232
+     },
+     "notes": "static bank art; water collision is the collider \"pond_water\""
+    },
+    {
+     "sprite": "wld_water_lily_pads",
+     "pos": {
+      "x": 1240,
+      "y": 226
+     }
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor); no scenery travel"
+   },
+   "ambient": {
+    "wind": {
+     "x": 10,
+     "gust_every": [
+      9,
+      15
+     ],
+     "gust_mul": 2.5
+    },
+    "emitters": [
+     {
+      "preset": "leaves"
+     },
+     {
+      "preset": "pollen",
+      "rate": 4,
+      "cap": 22
+     },
+     {
+      "preset": "seeds"
+     }
+    ],
+    "notes": "mild wind (handoff D). Quality ?ambient=off|low|high"
+   },
+   "props": [
+    {
+     "id": "s4_waystation_bg_tree_oak_back",
+     "sprite": "wld_tree_decid_old_oak",
+     "pos": {
+      "x": 120,
+      "y": 200
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_tree_pine_back",
+     "sprite": "wld_tree_mixed_scots_pine",
+     "pos": {
+      "x": 300,
+      "y": 196
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_tree_birch_back",
+     "sprite": "wld_tree_decid_birch_cluster",
+     "pos": {
+      "x": 470,
+      "y": 202
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_tree_spruce_back",
+     "sprite": "wld_tree_mixed_dark_spruce",
+     "pos": {
+      "x": 700,
+      "y": 197
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_tree_maple_back",
+     "sprite": "wld_tree_mixed_red_maple",
+     "pos": {
+      "x": 960,
+      "y": 199
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_tree_fir_back",
+     "sprite": "wld_tree_mixed_golden_fir",
+     "pos": {
+      "x": 1080,
+      "y": 196
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_tree_broad_back",
+     "sprite": "wld_tree_decid_broadleaf_tree",
+     "pos": {
+      "x": 1360,
+      "y": 201
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_sapling_mid",
+     "sprite": "wld_sapling_mixed_sapling_b",
+     "pos": {
+      "x": 640,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_shrub_b",
+     "sprite": "wld_shrub_red_berries",
+     "pos": {
+      "x": 600,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_fern_b",
+     "sprite": "wld_grass_lady_fern",
+     "pos": {
+      "x": 940,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_waystation_bg_grass_b",
+     "sprite": "wld_grass_cattails",
+     "pos": {
+      "x": 1300,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_disc_058",
+     "pos": {
+      "x": 235,
+      "y": 300
+     },
+     "solid": false,
+     "sprite": "imp_ruin_collapsed_shelter"
+    },
+    {
+     "id": "s4_q5_bag",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "torn strap"
+    },
+    {
+     "id": "s4_q5_letters",
+     "pos": {
+      "x": 425,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "beast",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "letters",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "courier's satchel"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "disc_058",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "not_flag": "disc_058_found"
+     },
+     "effects": [
+      {
+       "set_flag": "disc_058_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Not the courier's; older than that] (Cache: Rare Manuscript x1, Regeneration draught x1. Items follow with the item system.)"
+       }
+      }
+     ],
+     "notes": "disc_058; reward Rare Manuscript x1, Regeneration draught x1: draft roster, not granted yet"
+    },
+    {
+     "id": "q5_bag",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "bag",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q5",
+        "objective": "bag"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: And a horse that has gone home on its own]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "go_s4_q5_beast",
+     "area": {
+      "x": 286,
+      "y": 236,
+      "w": 650,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "bag",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "beast",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "s4_q5_beast"
+      }
+     ]
+    },
+    {
+     "id": "q5_letters",
+     "area": {
+      "x": 399,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "beast",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q5",
+         "id": "letters",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "undelivered_letters"
+      },
+      {
+       "quest": {
+        "quest": "act2_s4_q5",
+        "objective": "letters"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Dry, mostly]"
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s4_q5_beast",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "direwolf",
+         "pos": {
+          "x": 880,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_country",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_country",
+     "to_spawn": "from_waystation"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_wilderness:wild_clearing. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_outpost",
+   "name": "Imperial outpost",
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_country": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_c",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_c_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_c_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_c_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_c_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_c_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_mud",
+     "pos": {
+      "x": 600,
+      "y": 330
+     }
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 14,
+     "gust_every": [
+      7,
+      12
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "leaves",
+      "rate": 0.8,
+      "cap": 8
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "s4_outpost_bg_abandoned_ruin_tent",
+     "sprite": "imp_ruin_ruined_imperial_tent",
+     "pos": {
+      "x": 260,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_outpost_bg_abandoned_ruin_civ",
+     "sprite": "imp_ruin_ruined_civilian_tent",
+     "pos": {
+      "x": 560,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_outpost_bg_abandoned_shelter",
+     "sprite": "imp_ruin_collapsed_shelter",
+     "pos": {
+      "x": 1000,
+      "y": 228
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_outpost_bg_abandoned_palisade",
+     "sprite": "imp_ruin_broken_palisade",
+     "pos": {
+      "x": 1180,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_outpost_bg_abandoned_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 700,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#a9aeb4",
+      "amount": 0.5
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_q2_papers",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "Gareth's papers"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q2_gareth",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1500,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "ready",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "gareth",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_s4_q2_gareth"
+      }
+     ]
+    },
+    {
+     "id": "go_s4_q2_fight",
+     "area": {
+      "x": 330,
+      "y": 236,
+      "w": 750,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "gareth",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "fight",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "s4_q2_fight"
+      }
+     ]
+    },
+    {
+     "id": "q2_papers",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Read",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "fight",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "papers",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q2",
+        "objective": "papers"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Marching orders. A name on them she was looking for]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2_after",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1500,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "papers",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q2",
+         "id": "after",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_s4_q2_after"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s4_q2_fight",
+     "lock_room": true,
+     "persistence": "permanent",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "gareth",
+         "enemy_type": "gareth",
+         "pos": {
+          "x": 1000,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         },
+         "boss": {
+          "name": "Gareth"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_country",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s4_country",
+     "to_spawn": "from_outpost"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_imperial:imp_abandoned. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_h_march",
+   "name": "Fifteen years ago: the march",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 12,
+     "gust_every": [
+      8,
+      14
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "seeds",
+      "rate": 0.4
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "s4_h_march_bg_refugee_road_wagon_a",
+     "sprite": "imp_vehicle_covered_refugee_wagon",
+     "pos": {
+      "x": 230,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_h_march_bg_refugee_road_lean_to",
+     "sprite": "imp_shelter_furnished_lean_to",
+     "pos": {
+      "x": 610,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_h_march_bg_refugee_road_wagon_home",
+     "sprite": "imp_shelter_salvaged_wagon_home",
+     "pos": {
+      "x": 880,
+      "y": 224
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_h_march_bg_refugee_road_treat_tent",
+     "sprite": "imp_med_refugee_treatment_tent",
+     "pos": {
+      "x": 1150,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_h_march_bg_refugee_road_aframe",
+     "sprite": "imp_shelter_timber_a_frame",
+     "pos": {
+      "x": 1000,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_h_march_bg_refugee_road_aframe_cloth",
+     "sprite": "imp_fx_refugee_fabric_00",
+     "anim": "imp_fx_refugee_fabric",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1000.0,
+      "y": 216.6
+     },
+     "elev": 72.86,
+     "solid": false
+    },
+    {
+     "id": "s4_h_march_bg_refugee_road_cluster_0",
+     "sprite": "imp_cluster_wagon_family",
+     "pos": {
+      "x": 300,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_h_march_bg_refugee_road_cluster_1",
+     "sprite": "imp_cluster_settlement_shack",
+     "pos": {
+      "x": 820,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_h_march_bg_refugee_road_cluster_2",
+     "sprite": "imp_cluster_market_tent",
+     "pos": {
+      "x": 1350,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "s4_q1_comrades",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "marching column"
+    },
+    {
+     "id": "s4_q1_road",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "the road ahead"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q1_comrades",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Walk with them",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "recall",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "comrades",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q1",
+        "objective": "comrades"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Everyone around her is certain. So is she]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q1_road",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Go on",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "comrades",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "road",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q1",
+        "objective": "road"
+       }
+      },
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.4
+         }
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "go": {
+          "room": "s4_h_kingsport",
+          "spawn": "start"
+         }
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 0.6
+         }
+        }
+       ]
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Smoke, a long way off]"
+       }
+      }
+     ]
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: test_imperial:imp_refugee_road. Historical recollection; nothing here can be taken back. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s4_h_kingsport",
+   "name": "Fifteen years ago: Kingsport",
+   "size": {
+    "w": 1280,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242,
+    "tile": "haven_floor_01"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false,
+     "notes": "Day sky-city panorama: one opaque far layer."
+    },
+    {
+     "sprite": "haven_facade_01",
+     "atlas": "haven_env_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Street facade composed at runtime from recipe haven_facade_01 (haven_facades.json)."
+    }
+   ],
+   "props": [
+    {
+     "sprite": "haven_entry_01",
+     "pos": {
+      "x": 180,
+      "y": 195
+     },
+     "w": 96,
+     "h": 140,
+     "label": "apartment entrance",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_kingsport_bg_0",
+     "solid": false
+    },
+    {
+     "sprite": "haven_tech_01",
+     "pos": {
+      "x": 400,
+      "y": 210
+     },
+     "w": 80,
+     "h": 75,
+     "label": "recycling kiosk",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_kingsport_bg_1",
+     "solid": false
+    },
+    {
+     "sprite": "haven_tech_02",
+     "pos": {
+      "x": 700,
+      "y": 207
+     },
+     "w": 45,
+     "h": 90,
+     "label": "transit display",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_kingsport_bg_2",
+     "solid": false
+    },
+    {
+     "sprite": "haven_plant_01",
+     "pos": {
+      "x": 1030,
+      "y": 212
+     },
+     "w": 100,
+     "h": 48,
+     "label": "planter",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_kingsport_bg_3",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_entry_planter",
+     "sprite": "haven_plant_02",
+     "pos": {
+      "x": 65,
+      "y": 205
+     },
+     "w": 34,
+     "h": 34,
+     "label": "entrance planter",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_mailboxes",
+     "sprite": "haven_tech_05",
+     "pos": {
+      "x": 115,
+      "y": 205
+     },
+     "w": 64,
+     "h": 55,
+     "label": "apartment mailboxes",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_bench_west",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 250,
+      "y": 217
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_bin_west",
+     "sprite": "hv_trash_bin",
+     "pos": {
+      "x": 304,
+      "y": 210
+     },
+     "label": "street litter bin",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_potted_plant_west",
+     "sprite": "hv_potted_monstera",
+     "pos": {
+      "x": 468,
+      "y": 204
+     },
+     "label": "potted plant",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.4,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_notice_board",
+     "sprite": "hv_public_notice_board",
+     "pos": {
+      "x": 550,
+      "y": 205
+     },
+     "label": "neighborhood notice board",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_planter_middle",
+     "sprite": "hv_flower_rectangular_planter",
+     "pos": {
+      "x": 597,
+      "y": 215
+     },
+     "label": "raised planter",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_bench_east",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 758,
+      "y": 220
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_bin_east",
+     "sprite": "hv_trash_bin",
+     "pos": {
+      "x": 805,
+      "y": 211
+     },
+     "label": "street litter bin",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_lamp_east",
+     "sprite": "hv_tall_cyan_lamppost",
+     "pos": {
+      "x": 844,
+      "y": 201
+     },
+     "label": "street lamp",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_service_terminal",
+     "sprite": "hv_civic_net_terminal",
+     "pos": {
+      "x": 948,
+      "y": 205
+     },
+     "label": "public service terminal",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_planter_small",
+     "sprite": "haven_plant_02",
+     "pos": {
+      "x": 1094,
+      "y": 205
+     },
+     "w": 34,
+     "h": 34,
+     "label": "entrance planter",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_bench_far",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 1170,
+      "y": 219
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_lamp_west",
+     "sprite": "hv_tall_cyan_lamppost",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 335,
+      "y": 203
+     },
+     "label": "street lamp",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_lantern_east",
+     "sprite": "hv_tall_double_lantern_post",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 1060,
+      "y": 203
+     },
+     "label": "street lamp",
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_bike_rack",
+     "sprite": "hv_bike_rack",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 650,
+      "y": 208
+     },
+     "label": "bike rack",
+     "scale": 1.4,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_bicycle",
+     "sprite": "hv_bicycle",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 657,
+      "y": 210
+     },
+     "label": "parked bicycle",
+     "scale": 1.5,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_postal_box",
+     "sprite": "hv_postal_box",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 150,
+      "y": 230
+     },
+     "label": "postal box",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_recycling",
+     "sprite": "hv_recycling_bin",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 831,
+      "y": 230
+     },
+     "label": "recycling bin",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_kingsport_bg_res_hydrangea",
+     "sprite": "hv_hydrangea_bush",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 1105,
+      "y": 240
+     },
+     "label": "hydrangea",
+     "scale": 1.5,
+     "solid": false
+    },
+    {
+     "id": "s4_q1_toys",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_belong_rag_doll"
+    },
+    {
+     "id": "s4_q1_sky",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "dragons over the city"
+    },
+    {
+     "id": "s4_q1_on",
+     "pos": {
+      "x": 425,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "burning street"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q1_toys",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "road",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "toys",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q1",
+        "objective": "toys"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Shoes, by size]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q1_sky",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Look up",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "road",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "sky",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q1",
+        "objective": "sky"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Dragons, theirs, and what they are doing]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q1_on",
+     "area": {
+      "x": 399,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Go on",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "toys",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "sky",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "on",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q1",
+        "objective": "on"
+       }
+      },
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.4
+         }
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "go": {
+          "room": "s4_h_bastion",
+          "spawn": "start"
+         }
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 0.6
+         }
+        }
+       ]
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: She keeps going]"
+       }
+      }
+     ]
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: level1_errand:residential_street. Old Elysium in the Haven kit (author's reuse rule). Generated by tools/layout_act2_campaign.py.",
+   "style": {
+    "d": "res",
+    "grid": [
+     3,
+     1
+    ]
+   }
+  },
+  {
+   "id": "s4_h_bastion",
+   "name": "Fifteen years ago: the last bastion",
+   "size": {
+    "w": 1280,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242,
+    "tile": "haven_floor_01"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false,
+     "notes": "Day sky-city panorama: one opaque far layer."
+    },
+    {
+     "sprite": "haven_facade_01",
+     "atlas": "haven_env_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Street facade composed at runtime from recipe haven_facade_01 (haven_facades.json)."
+    }
+   ],
+   "props": [
+    {
+     "sprite": "haven_entry_01",
+     "pos": {
+      "x": 180,
+      "y": 195
+     },
+     "w": 96,
+     "h": 140,
+     "label": "apartment entrance",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_bastion_bg_0",
+     "solid": false
+    },
+    {
+     "sprite": "haven_tech_01",
+     "pos": {
+      "x": 400,
+      "y": 210
+     },
+     "w": 80,
+     "h": 75,
+     "label": "recycling kiosk",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_bastion_bg_1",
+     "solid": false
+    },
+    {
+     "sprite": "haven_tech_02",
+     "pos": {
+      "x": 700,
+      "y": 207
+     },
+     "w": 45,
+     "h": 90,
+     "label": "transit display",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_bastion_bg_2",
+     "solid": false
+    },
+    {
+     "sprite": "haven_plant_01",
+     "pos": {
+      "x": 1030,
+      "y": 212
+     },
+     "w": 100,
+     "h": 48,
+     "label": "planter",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_bastion_bg_3",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_entry_planter",
+     "sprite": "haven_plant_02",
+     "pos": {
+      "x": 65,
+      "y": 205
+     },
+     "w": 34,
+     "h": 34,
+     "label": "entrance planter",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_mailboxes",
+     "sprite": "haven_tech_05",
+     "pos": {
+      "x": 115,
+      "y": 205
+     },
+     "w": 64,
+     "h": 55,
+     "label": "apartment mailboxes",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_bench_west",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 250,
+      "y": 217
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_bin_west",
+     "sprite": "hv_trash_bin",
+     "pos": {
+      "x": 304,
+      "y": 210
+     },
+     "label": "street litter bin",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_potted_plant_west",
+     "sprite": "hv_potted_monstera",
+     "pos": {
+      "x": 468,
+      "y": 204
+     },
+     "label": "potted plant",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.4,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_notice_board",
+     "sprite": "hv_public_notice_board",
+     "pos": {
+      "x": 550,
+      "y": 205
+     },
+     "label": "neighborhood notice board",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_planter_middle",
+     "sprite": "hv_flower_rectangular_planter",
+     "pos": {
+      "x": 597,
+      "y": 215
+     },
+     "label": "raised planter",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_bench_east",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 758,
+      "y": 220
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_bin_east",
+     "sprite": "hv_trash_bin",
+     "pos": {
+      "x": 805,
+      "y": 211
+     },
+     "label": "street litter bin",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_lamp_east",
+     "sprite": "hv_tall_cyan_lamppost",
+     "pos": {
+      "x": 844,
+      "y": 201
+     },
+     "label": "street lamp",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_service_terminal",
+     "sprite": "hv_civic_net_terminal",
+     "pos": {
+      "x": 948,
+      "y": 205
+     },
+     "label": "public service terminal",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_planter_small",
+     "sprite": "haven_plant_02",
+     "pos": {
+      "x": 1094,
+      "y": 205
+     },
+     "w": 34,
+     "h": 34,
+     "label": "entrance planter",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_bench_far",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 1170,
+      "y": 219
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_lamp_west",
+     "sprite": "hv_tall_cyan_lamppost",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 335,
+      "y": 203
+     },
+     "label": "street lamp",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_lantern_east",
+     "sprite": "hv_tall_double_lantern_post",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 1060,
+      "y": 203
+     },
+     "label": "street lamp",
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_bike_rack",
+     "sprite": "hv_bike_rack",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 650,
+      "y": 208
+     },
+     "label": "bike rack",
+     "scale": 1.4,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_bicycle",
+     "sprite": "hv_bicycle",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 657,
+      "y": 210
+     },
+     "label": "parked bicycle",
+     "scale": 1.5,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_postal_box",
+     "sprite": "hv_postal_box",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 150,
+      "y": 230
+     },
+     "label": "postal box",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_recycling",
+     "sprite": "hv_recycling_bin",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 831,
+      "y": 230
+     },
+     "label": "recycling bin",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_bastion_bg_res_hydrangea",
+     "sprite": "hv_hydrangea_bush",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 1105,
+      "y": 240
+     },
+     "label": "hydrangea",
+     "scale": 1.5,
+     "solid": false
+    },
+    {
+     "id": "s4_q1_through",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "broken gate"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "go_s4_q1_bastion",
+     "area": {
+      "x": 281,
+      "y": 236,
+      "w": 640,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "on",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "bastion",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Machines, and the people behind them; she is very good at this]"
+       }
+      },
+      {
+       "start_encounter": "s4_q1_bastion"
+      }
+     ]
+    },
+    {
+     "id": "q1_through",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Go on",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "bastion",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "through",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q1",
+        "objective": "through"
+       }
+      },
+      {
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.4
+         }
+        },
+        {
+         "wait": 0.4
+        },
+        {
+         "go": {
+          "room": "s4_h_victory",
+          "spawn": "start"
+         }
+        },
+        {
+         "fade": {
+          "to": 0,
+          "duration": 0.6
+         }
+        }
+       ]
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Ludendorf is next]"
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s4_q1_bastion",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "construct_gunner",
+         "pos": {
+          "x": 800,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "construct_gunner",
+         "pos": {
+          "x": 880,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "bulwark",
+         "pos": {
+          "x": 960,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: level1_errand:residential_street. Generated by tools/layout_act2_campaign.py.",
+   "style": {
+    "d": "res",
+    "grid": [
+     4,
+     1
+    ]
+   }
+  },
+  {
+   "id": "s4_h_victory",
+   "name": "Fifteen years ago: victory",
+   "size": {
+    "w": 1200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242,
+    "tile": "haven_floor_01"
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    }
+   },
+   "background": [
+    {
+     "sprite": "haven_sky_01",
+     "atlas": "haven_env_atlas",
+     "layer": -6,
+     "parallax": 0.25,
+     "repeat_x": false,
+     "notes": "Day sky-city panorama: one opaque far layer."
+    },
+    {
+     "sprite": "haven_facade_01",
+     "atlas": "haven_env_atlas",
+     "layer": -2,
+     "parallax": 1,
+     "repeat_x": false,
+     "notes": "Street facade composed at runtime from recipe haven_facade_01 (haven_facades.json)."
+    }
+   ],
+   "props": [
+    {
+     "sprite": "haven_entry_01",
+     "pos": {
+      "x": 180,
+      "y": 195
+     },
+     "w": 96,
+     "h": 140,
+     "label": "apartment entrance",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_victory_bg_0",
+     "solid": false
+    },
+    {
+     "sprite": "haven_tech_01",
+     "pos": {
+      "x": 400,
+      "y": 210
+     },
+     "w": 80,
+     "h": 75,
+     "label": "recycling kiosk",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_victory_bg_1",
+     "solid": false
+    },
+    {
+     "sprite": "haven_tech_02",
+     "pos": {
+      "x": 700,
+      "y": 207
+     },
+     "w": 45,
+     "h": 90,
+     "label": "transit display",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_victory_bg_2",
+     "solid": false
+    },
+    {
+     "sprite": "haven_plant_01",
+     "pos": {
+      "x": 1030,
+      "y": 212
+     },
+     "w": 100,
+     "h": 48,
+     "label": "planter",
+     "atlas": "haven_env_atlas",
+     "id": "s4_h_victory_bg_3",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_entry_planter",
+     "sprite": "haven_plant_02",
+     "pos": {
+      "x": 65,
+      "y": 205
+     },
+     "w": 34,
+     "h": 34,
+     "label": "entrance planter",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_mailboxes",
+     "sprite": "haven_tech_05",
+     "pos": {
+      "x": 115,
+      "y": 205
+     },
+     "w": 64,
+     "h": 55,
+     "label": "apartment mailboxes",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_bench_west",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 250,
+      "y": 217
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_bin_west",
+     "sprite": "hv_trash_bin",
+     "pos": {
+      "x": 304,
+      "y": 210
+     },
+     "label": "street litter bin",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_potted_plant_west",
+     "sprite": "hv_potted_monstera",
+     "pos": {
+      "x": 468,
+      "y": 204
+     },
+     "label": "potted plant",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.4,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_notice_board",
+     "sprite": "hv_public_notice_board",
+     "pos": {
+      "x": 550,
+      "y": 205
+     },
+     "label": "neighborhood notice board",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_planter_middle",
+     "sprite": "hv_flower_rectangular_planter",
+     "pos": {
+      "x": 597,
+      "y": 215
+     },
+     "label": "raised planter",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_bench_east",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 758,
+      "y": 220
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_bin_east",
+     "sprite": "hv_trash_bin",
+     "pos": {
+      "x": 805,
+      "y": 211
+     },
+     "label": "street litter bin",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_lamp_east",
+     "sprite": "hv_tall_cyan_lamppost",
+     "pos": {
+      "x": 844,
+      "y": 201
+     },
+     "label": "street lamp",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_service_terminal",
+     "sprite": "hv_civic_net_terminal",
+     "pos": {
+      "x": 948,
+      "y": 205
+     },
+     "label": "public service terminal",
+     "atlas": "haven_street_kit_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_planter_small",
+     "sprite": "haven_plant_02",
+     "pos": {
+      "x": 1094,
+      "y": 205
+     },
+     "w": 34,
+     "h": 34,
+     "label": "entrance planter",
+     "atlas": "haven_env_atlas",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_bench_far",
+     "sprite": "hv_deco_bench",
+     "pos": {
+      "x": 1170,
+      "y": 219
+     },
+     "label": "public bench",
+     "atlas": "haven_street_kit_atlas",
+     "scale": 1.6,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_lamp_west",
+     "sprite": "hv_tall_cyan_lamppost",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 335,
+      "y": 203
+     },
+     "label": "street lamp",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_lantern_east",
+     "sprite": "hv_tall_double_lantern_post",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 1060,
+      "y": 203
+     },
+     "label": "street lamp",
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_bike_rack",
+     "sprite": "hv_bike_rack",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 650,
+      "y": 208
+     },
+     "label": "bike rack",
+     "scale": 1.4,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_bicycle",
+     "sprite": "hv_bicycle",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 657,
+      "y": 210
+     },
+     "label": "parked bicycle",
+     "scale": 1.5,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_postal_box",
+     "sprite": "hv_postal_box",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 150,
+      "y": 230
+     },
+     "label": "postal box",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_recycling",
+     "sprite": "hv_recycling_bin",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 831,
+      "y": 230
+     },
+     "label": "recycling bin",
+     "scale": 1.25,
+     "solid": false
+    },
+    {
+     "id": "s4_h_victory_bg_res_hydrangea",
+     "sprite": "hv_hydrangea_bush",
+     "atlas": "haven_street_kit_atlas",
+     "pos": {
+      "x": 1105,
+      "y": 240
+     },
+     "label": "hydrangea",
+     "scale": 1.5,
+     "solid": false
+    },
+    {
+     "id": "s4_q1_room",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_furn_military_mess_table"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q1_room",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "through",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "room",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q1",
+        "objective": "room"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: A table laid for four]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q1_cheer",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1200,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s4_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "room",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s4_q1",
+         "id": "cheer",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_s4_q1_cheer"
+      }
+     ]
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S4). Scenery: level1_errand:residential_street. Generated by tools/layout_act2_campaign.py.",
+   "style": {
+    "d": "res",
+    "grid": [
+     5,
+     1
+    ]
+   }
+  }
+ ],
+ "notes": "Greybox of S4 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

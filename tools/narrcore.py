@@ -209,6 +209,11 @@ def cond(c, st: State, ctx: Ctx | None = None) -> bool:
     if k in ("quest", "objective"):
         import questfx
         return questfx.cond(k, v, st, ctx)
+    if k == "route":
+        return False   # one level at a time: no routes are open in the simulator (engine: S.routes is null)
+    if k == "encounter":
+        won = f"~won:{v.get('room')}/{v.get('id')}" in st.flags or f"~won:{v.get('id')}" in st.flags
+        return won if v.get("state", "cleared") == "cleared" else not won
     return True   # engine: unknown keys pass (the validator reports them)
 
 

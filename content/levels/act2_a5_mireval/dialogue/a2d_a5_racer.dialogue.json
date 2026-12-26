@@ -1,0 +1,98 @@
+{
+ "id": "a2d_a5_racer",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_08": {
+   "name": "Village kid",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a5_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a5_q4",
+       "id": "flag",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a5_q4",
+       "id": "teach",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a5_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He lets go of the kid's hand and the kid does not fall]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a5_q4",
+      "objective": "teach"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: First to the flag]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Fast Friends*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a5_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Is that thing faster than running?]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

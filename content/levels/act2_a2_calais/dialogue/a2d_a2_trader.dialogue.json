@@ -1,0 +1,98 @@
+{
+ "id": "a2d_a2_trader",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_07": {
+   "name": "Trader",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a2_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a2_q5",
+       "id": "cargo",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a2_q5",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a2_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: They were cheating him. He was cheating them. Alex gets paid]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a2_q5",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A shipment, some former partners, and no questions]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: No Questions Asked*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a2_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Business is business]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

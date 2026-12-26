@@ -1,0 +1,111 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_bw_wreck",
+ "title": "Resourceful",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_blue_rose_wreck",
+  "hub": "2.10",
+  "unit": "2.10"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_bw_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The hull",
+   "objectives": [
+    {
+     "id": "hull",
+     "type": "inspect",
+     "title": "The hull",
+     "by_effect": true,
+     "target": {
+      "room": "bw_beach"
+     }
+    },
+    {
+     "id": "prints",
+     "type": "inspect",
+     "title": "Footprints",
+     "by_effect": true,
+     "target": {
+      "room": "bw_beach"
+     }
+    },
+    {
+     "id": "engine",
+     "type": "inspect",
+     "title": "The engine",
+     "by_effect": true,
+     "target": {
+      "room": "bw_beach"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Read the spell on the engine (U)",
+   "objectives": [
+    {
+     "id": "trap",
+     "type": "activate",
+     "title": "Read the spell on the engine (U)",
+     "by_effect": true,
+     "target": {
+      "room": "bw_beach"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Get back",
+   "objectives": [
+    {
+     "id": "blast",
+     "type": "complete_cinematic",
+     "title": "Get back",
+     "target": {
+      "cinematic": "cine_a2_bw_wreck_blast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "A thing she has felt once",
+   "objectives": [
+    {
+     "id": "tear",
+     "type": "complete_cinematic",
+     "title": "A thing she has felt once",
+     "target": {
+      "cinematic": "cine_a2_bw_wreck_tear"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "end_level": "act2_couronne_streets"
+  }
+ ],
+ "journal": {
+  "summary": "Read the wreck before anyone touches it.",
+  "completed": "Resourceful: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.10 wreck). Reward category: none; amounts, crowns and items are not set."
+}

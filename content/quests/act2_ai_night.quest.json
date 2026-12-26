@@ -1,0 +1,80 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_ai_night",
+ "title": "Project Seven",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_alainne_inn",
+  "hub": "2.14",
+  "unit": "2.14"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_ai_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Talk to Rose",
+   "objectives": [
+    {
+     "id": "seven",
+     "type": "talk",
+     "title": "Talk to Rose",
+     "by_effect": true,
+     "target": {
+      "npc": "ai_rose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Listen to the crow",
+   "objectives": [
+    {
+     "id": "destined",
+     "type": "inspect",
+     "title": "Listen to the crow",
+     "by_effect": true,
+     "target": {
+      "room": "ai_room"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Look out of the window",
+   "objectives": [
+    {
+     "id": "torch",
+     "type": "inspect",
+     "title": "Look out of the window",
+     "by_effect": true,
+     "target": {
+      "room": "ai_room"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "end_level": "act2_couronne_mist"
+  }
+ ],
+ "journal": {
+  "summary": "She can't sleep either.",
+  "completed": "Project Seven: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.14 night). Reward category: none; amounts, crowns and items are not set."
+}

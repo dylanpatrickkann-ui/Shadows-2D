@@ -1,0 +1,44 @@
+{
+ "id": "a2d_a1_arrival",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "alex": {
+   "name": "Alex"
+  },
+  "rose": {
+   "name": "Rose"
+  }
+ },
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: morning at the inn; the bill, the food, the looks]*",
+    {
+     "speaker": "alex",
+     "text": "Yo, how much is that in real money?"
+    },
+    {
+     "speaker": "rose",
+     "text": "That is real money."
+    }
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "alex",
+     "text": "Yeah, no, I know. But, like, how much?"
+    }
+   ],
+   "next": "@end"
+  }
+ }
+}

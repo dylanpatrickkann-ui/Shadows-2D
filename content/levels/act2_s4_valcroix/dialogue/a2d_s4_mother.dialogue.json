@@ -1,0 +1,140 @@
+{
+ "id": "a2d_s4_mother",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_04": {
+   "name": "Mother",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n2",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s4_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q5",
+       "id": "letters",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q5",
+       "id": "letter_a",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s4_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q4",
+       "id": "remedy",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q4",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_s4_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: It is a start, and it has a seal on it]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s4_q4",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Everything they took was legal]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: In the Name of the Empress*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s4_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She reads it standing up]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s4_q5",
+      "objective": "letter_a"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: They took the flour, politely]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

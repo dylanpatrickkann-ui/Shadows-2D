@@ -1,0 +1,36 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_av_arrival_table",
+ "title": "2.08: The tavern",
+ "room": "av_tavern",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_av_arrival",
+    "objective": "table"
+   }
+  }
+ ],
+ "dialogue": "a2d_av_arrival_table",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: seated tavern poses; writhing shadow."
+}

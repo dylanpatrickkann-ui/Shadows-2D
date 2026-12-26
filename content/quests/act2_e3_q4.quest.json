@@ -1,0 +1,98 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e3_q4",
+ "title": "Somewhere Quiet",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e3_hopes_crossing",
+  "hub": "E3",
+  "unit": "E3.q4"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_e3_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Emera is tired",
+   "objectives": [
+    {
+     "id": "tired",
+     "type": "talk",
+     "title": "Emera is tired",
+     "by_effect": true,
+     "target": {
+      "npc": "e3_emera"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Blankets, clean clothes, something nice",
+   "objectives": [
+    {
+     "id": "comforts",
+     "type": "talk",
+     "title": "Blankets, clean clothes, something nice",
+     "by_effect": true,
+     "target": {
+      "npc": "e3_shopkeeper"
+     }
+    },
+    {
+     "id": "glen",
+     "type": "talk",
+     "title": "Hear about the glen",
+     "by_effect": true,
+     "target": {
+      "npc": "e3_rumour"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Drawing with Veraken",
+   "objectives": [
+    {
+     "id": "school",
+     "type": "talk",
+     "title": "Drawing with Veraken",
+     "by_effect": true,
+     "target": {
+      "npc": "e3_veraken"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The glen",
+   "objectives": [
+    {
+     "id": "night",
+     "type": "complete_cinematic",
+     "title": "The glen",
+     "target": {
+      "cinematic": "cine_a2_e3_q4_night"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Emera needs one evening that isn't the war.",
+  "completed": "Somewhere Quiet: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E3 q4). Reward category: none; amounts, crowns and items are not set."
+}

@@ -1,0 +1,89 @@
+{
+ "id": "a2d_e1_veraken",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan"
+  },
+  "veraken": {
+   "name": "Veraken"
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e1_q0",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e1_q0",
+       "id": "ask",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e1_q0",
+       "id": "food",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "veraken",
+     "text": "What do I have to do for it?"
+    },
+    {
+     "speaker": "evan",
+     "text": "Eat it, preferably."
+    },
+    {
+     "speaker": "veraken",
+     "text": "No, I mean after."
+    }
+   ],
+   "next": "n0_1"
+  },
+  "n0_1": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "evan",
+     "text": "Nothing, buddy. It's dinner."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e1_q0",
+      "objective": "food"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Veraken has questions about how things in Haven work]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

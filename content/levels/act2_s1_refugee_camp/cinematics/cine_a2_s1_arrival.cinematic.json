@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_s1_arrival",
+ "title": "S1: arrival",
+ "room": "s1_camp",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "act2_s1_arrived"
+  },
+  {
+   "catch_up": {
+    "id": "act2_hub1",
+    "level": 5
+   }
+  }
+ ],
+ "dialogue": "a2d_s1_arrival",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: refugee camp dressing."
+}

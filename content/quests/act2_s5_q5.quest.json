@@ -1,0 +1,116 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s5_q5",
+ "title": "Twenty Thousand",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s5_monte",
+  "hub": "S5",
+  "unit": "S5.q5"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_s5_q4",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_s5_q4",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Ask to see the Captain",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Ask to see the Captain",
+     "by_effect": true,
+     "target": {
+      "room": "s5_command"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The sergeant",
+   "objectives": [
+    {
+     "id": "sergeant",
+     "type": "talk",
+     "title": "The sergeant",
+     "by_effect": true,
+     "target": {
+      "npc": "s5_sergeant"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The map table",
+   "objectives": [
+    {
+     "id": "map",
+     "type": "complete_cinematic",
+     "title": "The map table",
+     "target": {
+      "cinematic": "cine_a2_s5_q5_map"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Kantsville",
+   "objectives": [
+    {
+     "id": "ride",
+     "type": "complete_cinematic",
+     "title": "Kantsville",
+     "target": {
+      "cinematic": "cine_a2_s5_q5_ride"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "set_flag": "act2_s5_done"
+  },
+  {
+   "catch_up": {
+    "id": "act2_end",
+    "level": 12
+   }
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Captain Monte has a map.",
+  "completed": "Twenty Thousand: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S5 q5). Reward category: none; amounts, crowns and items are not set."
+}

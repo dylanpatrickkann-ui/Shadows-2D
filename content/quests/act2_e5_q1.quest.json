@@ -1,0 +1,44 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e5_q1",
+ "title": "An Invitation",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e5_veyrac",
+  "hub": "E5",
+  "unit": "E5.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_e5_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Mays's tent",
+   "objectives": [
+    {
+     "id": "pitch",
+     "type": "complete_cinematic",
+     "title": "Mays's tent",
+     "target": {
+      "cinematic": "cine_a2_e5_q1_pitch"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Mays wants a word.",
+  "completed": "An Invitation: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E5 q1). Reward category: none; amounts, crowns and items are not set."
+}

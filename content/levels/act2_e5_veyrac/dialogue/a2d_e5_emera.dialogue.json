@@ -1,0 +1,66 @@
+{
+ "id": "a2d_e5_emera",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "emera": {
+   "name": "Emera",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e5_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q5",
+       "id": "guard",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q5",
+       "id": "emera",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Punishing himself will not bring anyone back. She does not forgive him either]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e5_q5",
+      "objective": "emera"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Emera on camp life, unimpressed]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

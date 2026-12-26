@@ -1,0 +1,248 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a4_q2",
+ "title": "Not Like Last Time",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a4_bellereve",
+  "hub": "A4",
+  "unit": "A4.q2"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_a4_q1",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_a4_q1",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Say goodnight to Rose",
+   "objectives": [
+    {
+     "id": "talk",
+     "type": "talk",
+     "title": "Say goodnight to Rose",
+     "by_effect": true,
+     "target": {
+      "npc": "a4_rose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Go to sleep",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Go to sleep",
+     "by_effect": true,
+     "target": {
+      "room": "a4_inn"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Sleep",
+   "objectives": [
+    {
+     "id": "sleep",
+     "type": "complete_cinematic",
+     "title": "Sleep",
+     "target": {
+      "cinematic": "cine_a2_a4_q2_sleep"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Darcy at the door",
+   "objectives": [
+    {
+     "id": "darcy",
+     "type": "inspect",
+     "title": "Darcy at the door",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The door",
+   "objectives": [
+    {
+     "id": "door",
+     "type": "inspect",
+     "title": "The door",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Dry the glasses",
+   "objectives": [
+    {
+     "id": "glasses",
+     "type": "inspect",
+     "title": "Dry the glasses",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d2"
+     }
+    },
+    {
+     "id": "chairs",
+     "type": "inspect",
+     "title": "Put up the chairs",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Say sorry",
+   "objectives": [
+    {
+     "id": "crystal",
+     "type": "inspect",
+     "title": "Say sorry",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The teacher",
+   "objectives": [
+    {
+     "id": "teacher",
+     "type": "inspect",
+     "title": "The teacher",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d3"
+     }
+    },
+    {
+     "id": "desk",
+     "type": "inspect",
+     "title": "Unfinished work",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The end of the corridor",
+   "objectives": [
+    {
+     "id": "hall",
+     "type": "inspect",
+     "title": "The end of the corridor",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "The bench",
+   "objectives": [
+    {
+     "id": "bench",
+     "type": "inspect",
+     "title": "The bench",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Wait",
+   "objectives": [
+    {
+     "id": "chase",
+     "type": "inspect",
+     "title": "Wait",
+     "by_effect": true,
+     "target": {
+      "room": "a4_d4"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Crimson Sun",
+   "objectives": [
+    {
+     "id": "sun",
+     "type": "complete_cinematic",
+     "title": "Crimson Sun",
+     "target": {
+      "cinematic": "cine_a2_a4_q2_sun"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "set_flag": "act2_a4_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "One night at the inn.",
+  "completed": "Not Like Last Time: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A4 q2). Reward category: power_pull_alex (tracking pull); amounts, crowns and items are not set. BLOCKED: How Rose's later fever (Ch14/Ch16) fits with her healing in A3 is an open continuity question; nothing here mentions it"
+}

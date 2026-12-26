@@ -1,0 +1,69 @@
+{
+ "id": "a2d_ai_yarth",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "yarth": {
+   "name": "Yarth",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_ai_night",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_ai_night",
+       "id": "seven",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_ai_night",
+       "id": "destined",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "yarth",
+     "text": "Very special-unique, Alex. Destined."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_ai_night",
+      "objective": "destined"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Yarth, on the sill, being patient]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

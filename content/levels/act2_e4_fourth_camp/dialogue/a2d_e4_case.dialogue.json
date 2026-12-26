@@ -1,0 +1,156 @@
+{
+ "id": "a2d_e4_case",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_officer": {
+   "name": "Case (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e4_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q4",
+       "id": "install",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q4",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e4_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q2",
+       "id": "ask",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "quest": {
+     "id": "act2_e4_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: They would boost the radio. They are attached to something]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e4_q2",
+      "objective": "ask"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: It was for the finale of Air Force]*"
+   ],
+   "choices": [
+    {
+     "text": "*Stay and watch it*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_e4_q4",
+        "objective": "back"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: fifteen seconds of Air Force]"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Leave him to it*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_e4_q4",
+        "objective": "back"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Case needs a transceiver somewhere high, and would rather not say why]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: TV on the Radio*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e4_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Case has something open on the bench and wants to talk about it]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

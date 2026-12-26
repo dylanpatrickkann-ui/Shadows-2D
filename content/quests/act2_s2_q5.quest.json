@@ -1,0 +1,118 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s2_q5",
+ "title": "A Mage's Duty",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s2_ardenne",
+  "hub": "S2",
+  "unit": "S2.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s2_accused",
+   "dialogue": "a2d_s2_accused"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Speak for her",
+   "objectives": [
+    {
+     "id": "stay",
+     "type": "talk",
+     "title": "Speak for her",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_official"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The shared well",
+   "objectives": [
+    {
+     "id": "well",
+     "type": "inspect",
+     "title": "The shared well",
+     "by_effect": true,
+     "target": {
+      "room": "s2_outskirts"
+     }
+    },
+    {
+     "id": "tracks",
+     "type": "inspect",
+     "title": "Upstream",
+     "by_effect": true,
+     "target": {
+      "room": "s2_water"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "What sleeps in the water",
+   "objectives": [
+    {
+     "id": "beast",
+     "type": "clear_encounter",
+     "title": "What sleeps in the water",
+     "target": {
+      "room": "s2_water",
+      "encounter": "s2_q5_beast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Take proof",
+   "objectives": [
+    {
+     "id": "proof",
+     "type": "acquire",
+     "title": "Take proof",
+     "by_effect": true,
+     "target": {
+      "room": "s2_water"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Clear her name",
+   "objectives": [
+    {
+     "id": "clear",
+     "type": "talk",
+     "title": "Clear her name",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_official"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "contamination_evidence"
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "A hedge mage is accused of poisoning the town.",
+  "completed": "A Mage's Duty: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S2 q5). Reward category: a neighbour kept; amounts, crowns and items are not set. BLOCKED: The creature is not chosen: a stoneback stands in"
+}

@@ -1,0 +1,76 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s3_q3",
+ "title": "A Fortress of Light",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s3_fort_grossir",
+  "hub": "S3",
+  "unit": "S3.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s3_wardmage",
+   "dialogue": "a2d_s3_wardmage"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The tower ward",
+   "objectives": [
+    {
+     "id": "tower",
+     "type": "activate",
+     "title": "The tower ward",
+     "by_effect": true,
+     "target": {
+      "room": "s3_towers"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The heart of it",
+   "objectives": [
+    {
+     "id": "heart",
+     "type": "activate",
+     "title": "The heart of it",
+     "by_effect": true,
+     "target": {
+      "room": "s3_wards"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Tell the ward mage",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Tell the ward mage",
+     "by_effect": true,
+     "target": {
+      "npc": "s3_wardmage"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Restore the fort's wards.",
+  "completed": "A Fortress of Light: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S3 q3). Reward category: visible wards in the siege (no required advantage); amounts, crowns and items are not set."
+}

@@ -1,0 +1,72 @@
+{
+ "id": "a2d_cm_veraken2",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan"
+  },
+  "veraken": {
+   "name": "Veraken",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_cm_mist",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_cm_mist",
+       "id": "run",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_cm_mist",
+       "id": "come",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "evan",
+     "text": "Veraken, come with us."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_cm_mist",
+      "objective": "come"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He has hold of Evan's trouser leg]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "id": "a2d_e4_mays",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_red_eyed_guard": {
+   "name": "Mays (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e4_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q3",
+       "id": "sample",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q3",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_e4_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She will use it for summoning. He keeps thinking about the hands]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e4_q3",
+      "objective": "back"
+     }
+    },
+    {
+     "set_flag": "disc_017_found"
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A guild in town makes a charcoal Mays wants to try]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: An Artist's Touch*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e4_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Mays keeps her notes face down]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

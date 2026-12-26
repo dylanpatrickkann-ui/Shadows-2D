@@ -1,0 +1,109 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e1_q3",
+ "title": "Mays quest",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e1_first_camp",
+  "hub": "E1",
+  "unit": "E1.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e1_q0",
+   "state": "completed"
+  }
+ },
+ "givers": [
+  {
+   "npc": "e1_mays",
+   "dialogue": "a2d_e1_mays"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Ashes from the grove",
+   "objectives": [
+    {
+     "id": "spirits_a",
+     "type": "clear_encounter",
+     "title": "Ashes from the grove",
+     "target": {
+      "room": "e1_grove",
+      "encounter": "e1_q3_spirits_a"
+     }
+    },
+    {
+     "id": "scorch",
+     "type": "inspect",
+     "title": "Study the scorched ring",
+     "by_effect": true,
+     "target": {
+      "room": "e1_grove"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The deeper grove",
+   "objectives": [
+    {
+     "id": "spirits_b",
+     "type": "clear_encounter",
+     "title": "The deeper grove",
+     "target": {
+      "room": "e1_grove",
+      "encounter": "e1_q3_spirits_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Collect the ashes",
+   "objectives": [
+    {
+     "id": "ashes",
+     "type": "acquire",
+     "title": "Collect the ashes",
+     "by_effect": true,
+     "target": {
+      "room": "e1_grove"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Bring the ashes to Mays",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Bring the ashes to Mays",
+     "by_effect": true,
+     "target": {
+      "npc": "e1_mays"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "elemental_ashes"
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Mays wants elemental ashes from the grove.",
+  "completed": "Mays quest: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E1 q3). Reward category: supplies; amounts, crowns and items are not set."
+}

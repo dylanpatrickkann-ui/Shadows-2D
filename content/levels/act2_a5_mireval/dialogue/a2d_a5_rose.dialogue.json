@@ -1,0 +1,66 @@
+{
+ "id": "a2d_a5_rose",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "rose": {
+   "name": "Rose",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a5_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a5_q5",
+       "id": "shadow",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a5_q5",
+       "id": "saw",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He was in control the whole time, he says]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a5_q5",
+      "objective": "saw"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rose looks at him a moment longer than usual]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

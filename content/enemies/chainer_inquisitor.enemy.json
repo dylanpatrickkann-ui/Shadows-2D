@@ -1,0 +1,80 @@
+{
+ "id": "chainer_inquisitor",
+ "name": "Chainer Inquisitor",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 800,
+  "attack": 21,
+  "armor": 10,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Mace, chain lash, binding, a temporary Chain ward and a consecrated blow. Always survives.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "ward_keeper",
+   "faction_imperial"
+  ],
+  "states": {
+   "kneel": {
+    "move": {
+     "type": "hold"
+    },
+    "duration": 1.2,
+    "on_enter": [
+     {
+      "ward": false
+     }
+    ],
+    "then": "gone"
+   },
+   "gone": {
+    "move": {
+     "type": "hold"
+    },
+    "on_enter": [
+     {
+      "leave": true
+     }
+    ]
+   }
+  }
+ },
+ "render": {
+  "kind": "brute",
+  "color": "#5c5648",
+  "accent": "#e8d9a0",
+  "w": 32,
+  "h": 74
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "faction": "church_of_the_chain",
+ "defeat": {
+  "state": "kneel",
+  "text": "He can't go on."
+ },
+ "resist": {
+  "displace": 0.5
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §10. Stats, timings and look are DRAFT placeholders."
+}

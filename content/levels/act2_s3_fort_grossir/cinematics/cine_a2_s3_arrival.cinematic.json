@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_s3_arrival",
+ "title": "S3: arrival",
+ "room": "s3_yard",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "act2_s3_arrived"
+  },
+  {
+   "catch_up": {
+    "id": "act2_hub3",
+    "level": 8
+   }
+  }
+ ],
+ "dialogue": "a2d_s3_arrival",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: fort courtyard."
+}

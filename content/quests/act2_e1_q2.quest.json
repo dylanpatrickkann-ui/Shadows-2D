@@ -1,0 +1,100 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e1_q2",
+ "title": "Case quest",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e1_first_camp",
+  "hub": "E1",
+  "unit": "E1.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e1_q0",
+   "state": "completed"
+  }
+ },
+ "givers": [
+  {
+   "npc": "e1_case",
+   "dialogue": "a2d_e1_case"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Find the wreckage",
+   "objectives": [
+    {
+     "id": "wreckage",
+     "type": "inspect",
+     "title": "Find the wreckage",
+     "by_effect": true,
+     "target": {
+      "room": "e1_wreck"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The bandits who shot it down",
+   "objectives": [
+    {
+     "id": "bandits",
+     "type": "clear_encounter",
+     "title": "The bandits who shot it down",
+     "target": {
+      "room": "e1_wreck",
+      "encounter": "e1_q2_bandits"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Recover the drone",
+   "objectives": [
+    {
+     "id": "drone",
+     "type": "acquire",
+     "title": "Recover the drone",
+     "by_effect": true,
+     "target": {
+      "room": "e1_wreck"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Bring it back to Case",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Bring it back to Case",
+     "by_effect": true,
+     "target": {
+      "npc": "e1_case"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "disabled_drone"
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Case's drone went down in the woods.",
+  "completed": "Case quest: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E1 q2). Reward category: supplies; amounts, crowns and items are not set."
+}

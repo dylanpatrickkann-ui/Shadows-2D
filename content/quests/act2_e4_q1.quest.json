@@ -1,0 +1,110 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e4_q1",
+ "title": "The Night Watch",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e4_fourth_camp",
+  "hub": "E4",
+  "unit": "E4.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e4_q2",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_e4_q2",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Take first watch",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Take first watch",
+     "by_effect": true,
+     "target": {
+      "room": "e4_camp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Veraken",
+   "objectives": [
+    {
+     "id": "rebuke",
+     "type": "complete_cinematic",
+     "title": "Veraken",
+     "target": {
+      "cinematic": "cine_a2_e4_q1_rebuke"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Something in the dark",
+   "objectives": [
+    {
+     "id": "shape",
+     "type": "inspect",
+     "title": "Something in the dark",
+     "by_effect": true,
+     "target": {
+      "room": "e4_watch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The scout",
+   "objectives": [
+    {
+     "id": "scout",
+     "type": "complete_cinematic",
+     "title": "The scout",
+     "target": {
+      "cinematic": "cine_a2_e4_q1_scout"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "set_flag": "act2_e4_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "First watch.",
+  "completed": "The Night Watch: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E4 q1). Reward category: none; amounts, crowns and items are not set."
+}

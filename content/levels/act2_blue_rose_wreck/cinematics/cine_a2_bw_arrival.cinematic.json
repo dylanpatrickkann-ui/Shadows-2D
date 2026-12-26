@@ -1,0 +1,49 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_bw_arrival",
+ "title": "2.10: arrival",
+ "room": "bw_overlook",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "act2_bw_arrived"
+  },
+  {
+   "catch_up": {
+    "id": "act2_2",
+    "level": 2
+   }
+  },
+  {
+   "script": [
+    {
+     "go": {
+      "room": "bw_beach",
+      "spawn": "start"
+     }
+    }
+   ]
+  }
+ ],
+ "dialogue": "a2d_bw_arrival",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: Mays silhouette; Couronne skyline at night."
+}

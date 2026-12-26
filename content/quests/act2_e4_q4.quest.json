@@ -1,0 +1,91 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e4_q4",
+ "title": "TV on the Radio",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e4_fourth_camp",
+  "hub": "E4",
+  "unit": "E4.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e4_case",
+   "dialogue": "a2d_e4_case"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The nave",
+   "objectives": [
+    {
+     "id": "dead",
+     "type": "clear_encounter",
+     "title": "The nave",
+     "target": {
+      "room": "e4_abbey",
+      "encounter": "e4_q4_dead"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The Chainer who stayed",
+   "objectives": [
+    {
+     "id": "necromancer",
+     "type": "clear_encounter",
+     "title": "The Chainer who stayed",
+     "target": {
+      "room": "e4_pinnacle",
+      "encounter": "e4_q4_necromancer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Install the transceiver",
+   "objectives": [
+    {
+     "id": "install",
+     "type": "inspect",
+     "title": "Install the transceiver",
+     "by_effect": true,
+     "target": {
+      "room": "e4_pinnacle"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Tell Case it works",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Tell Case it works",
+     "by_effect": true,
+     "target": {
+      "npc": "e4_case"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Put a transceiver on top of the ruined abbey.",
+  "completed": "TV on the Radio: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E4 q4). Reward category: disc_018 is separate; amounts, crowns and items are not set."
+}

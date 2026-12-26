@@ -1,0 +1,91 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s1_q5",
+ "title": "The Corpse Taker",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s1_refugee_camp",
+  "hub": "S1",
+  "unit": "S1.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s1_widow",
+   "dialogue": "a2d_s1_widow"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The nave",
+   "objectives": [
+    {
+     "id": "dead",
+     "type": "clear_encounter",
+     "title": "The nave",
+     "target": {
+      "room": "s1_cathedral",
+      "encounter": "s1_q5_dead"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The necromancer",
+   "objectives": [
+    {
+     "id": "necromancer",
+     "type": "clear_encounter",
+     "title": "The necromancer",
+     "target": {
+      "room": "s1_crypt",
+      "encounter": "s1_q5_necromancer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Lay them straight",
+   "objectives": [
+    {
+     "id": "rest",
+     "type": "inspect",
+     "title": "Lay them straight",
+     "by_effect": true,
+     "target": {
+      "room": "s1_crypt"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Tell the families",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Tell the families",
+     "by_effect": true,
+     "target": {
+      "npc": "s1_widow"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "The dead are walking near the cathedral.",
+  "completed": "The Corpse Taker: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S1 q5). Reward category: families can mourn; amounts, crowns and items are not set."
+}

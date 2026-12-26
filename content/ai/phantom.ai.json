@@ -1,0 +1,68 @@
+{
+ "id": "phantom",
+ "format": "shadows2d.ai/1",
+ "status": "draft",
+ "summary": "Phantom of the Conjuration Site and the shelter: a Whisperer whose touch takes Sanity and never health; while the warlock is insane, false copies of it appear.",
+ "_notes": "All numbers are DRAFT placeholders. Sanity only: E1.q5 / E3.q3 (design/gdd/hub_and_side_quest_design.md); insanity and visions: author, 2026-12-26.",
+ "use": [
+  "drifting_whisperer"
+ ],
+ "attacks": {
+  "shadow_cast": null,
+  "mind_touch": {
+   "range": [
+    0,
+    84
+   ],
+   "weight": 2,
+   "cooldown": 2.6,
+   "tell": {
+    "duration": 0.9
+   },
+   "active": {
+    "duration": 0.1,
+    "events": [
+     {
+      "at": 0,
+      "do": [
+       {
+        "if": {
+         "all": [
+          {
+           "player_within": 92
+          },
+          {
+           "player_dashing": false
+          }
+         ]
+        },
+        "sanity": -9
+       }
+      ]
+     }
+    ]
+   },
+   "recover": {
+    "duration": 0.9
+   }
+  }
+ },
+ "add_reactions": [
+  {
+   "on": "tick",
+   "if": {
+    "sanity_lte": 0
+   },
+   "cooldown": 9,
+   "do": [
+    {
+     "illusions": {
+      "count": 1,
+      "spread": 120,
+      "duration_s": 5
+     }
+    }
+   ]
+  }
+ ]
+}

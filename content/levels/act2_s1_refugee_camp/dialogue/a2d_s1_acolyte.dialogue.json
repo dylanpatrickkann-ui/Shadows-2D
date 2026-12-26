@@ -1,0 +1,101 @@
+{
+ "id": "a2d_s1_acolyte",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_11": {
+   "name": "Chainer acolyte",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s1_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q2",
+       "id": "chain",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q2",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_s1_q2",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He holds it. Some of the shouting stops. Not all of it]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s1_q2",
+      "objective": "back"
+     }
+    },
+    {
+     "set_flag": "act2_s1_chain_returned"
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: His master's Chain is still in the city]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Illness of the Mind and Soul*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s1_q2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He has not slept, and is polite about it]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "rainoc_trainer",
+ "name": "Rainoc",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 600,
+  "attack": 12,
+  "armor": 4,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Training duel: slow honest cuts, a held blow, a pebble that only staggers. Nobody is hurt.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "sparring_tutor"
+  ]
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#23232c",
+  "accent": "#c8b8a0",
+  "w": 26,
+  "h": 72
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "Rainoc in-game sheet: physical sword slash, thrust, delayed strike, pebble throw, sidestep, salute"
+  ]
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §3. Stats, timings and look are DRAFT placeholders."
+}

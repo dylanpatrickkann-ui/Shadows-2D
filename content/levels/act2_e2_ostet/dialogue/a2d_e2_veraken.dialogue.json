@@ -1,0 +1,108 @@
+{
+ "id": "a2d_e2_veraken",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "veraken": {
+   "name": "Veraken",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e2_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q4",
+       "id": "shirt",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q4",
+       "id": "treat",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q4",
+       "id": "give",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e2_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q4",
+       "id": "clothes",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Dirty clothes, another ration he does not finish, and an apology for it]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e2_q4",
+      "objective": "clothes"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: No price. He looks for one anyway]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e2_q4",
+      "objective": "give"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Veraken has questions about how things in Haven work]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

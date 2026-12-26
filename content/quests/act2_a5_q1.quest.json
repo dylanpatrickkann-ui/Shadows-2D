@@ -1,0 +1,44 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a5_q1",
+ "title": "A Partner, Not a Prisoner",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a5_mireval",
+  "hub": "A5",
+  "unit": "A5.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_a5_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Partner",
+   "objectives": [
+    {
+     "id": "partner",
+     "type": "complete_cinematic",
+     "title": "Partner",
+     "target": {
+      "cinematic": "cine_a2_a5_q1_partner"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Rose wants to talk before they leave.",
+  "completed": "A Partner, Not a Prisoner: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A5 q1). Reward category: none; amounts, crowns and items are not set."
+}

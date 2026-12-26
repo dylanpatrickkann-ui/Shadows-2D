@@ -1,0 +1,66 @@
+{
+ "id": "a2d_s4_captive",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_enlisted_guard": {
+   "name": "Captured serviceman",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s4_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q3",
+       "id": "supplies",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q3",
+       "id": "talk",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Haven, a sister, whether it is true about the dragons]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s4_q3",
+      "objective": "talk"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He is younger than his uniform]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

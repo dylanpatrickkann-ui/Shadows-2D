@@ -1,0 +1,101 @@
+{
+ "id": "a2d_s2_official",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_09": {
+   "name": "Town official",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q5",
+       "id": "proof",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q5",
+       "id": "clear",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q5",
+       "id": "stay",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He will wait. Because it is Sophetia asking]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q5",
+      "objective": "stay"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She unpacks]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q5",
+      "objective": "clear"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He would like this to be simple]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

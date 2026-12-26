@@ -1,0 +1,60 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s5_q0",
+ "title": "Horses",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s5_monte",
+  "hub": "S5",
+  "unit": "S5.q0"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_s5_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The rancher",
+   "objectives": [
+    {
+     "id": "horses",
+     "type": "talk",
+     "title": "The rancher",
+     "by_effect": true,
+     "target": {
+      "npc": "s5_rancher"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Read the water (U)",
+   "objectives": [
+    {
+     "id": "bowl",
+     "type": "activate",
+     "title": "Read the water (U)",
+     "by_effect": true,
+     "target": {
+      "room": "s5_ride"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "They need to go faster.",
+  "completed": "Horses: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S5 q0). Reward category: none; amounts, crowns and items are not set."
+}

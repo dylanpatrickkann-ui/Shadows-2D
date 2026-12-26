@@ -1,0 +1,108 @@
+{
+ "id": "a2d_s2_medic",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_05": {
+   "name": "Aid worker",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q2",
+       "id": "stores",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q2",
+       "id": "message",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q2",
+       "id": "deliver",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s2_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s2_q2",
+       "id": "needs",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Blankets, salve, and word of three people]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q2",
+      "objective": "needs"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: One of the three has been heard of. The other two have not]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s2_q2",
+      "objective": "deliver"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Everyone is alive. That is as far as it goes]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

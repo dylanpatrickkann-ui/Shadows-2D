@@ -164,10 +164,13 @@ fights add roughly one level per act over the main path.
 |---|---|---|---|---|
 | Act I | 3 | 3 | 2 | Act I is the tutorial; Sophetia gets one short segment. |
 | Act II Part 1 | 6 | 6 | 5 | |
-| Act II Part 2 | 9 | 9 | 9 | Part 2 order is free, so required gates should scale only within the band. |
+| Act II Part 2 | 12 | 12 | 12 | [A 2026-12-26; was 9.] Tiered: all three finish hub N before anyone enters hub N+1. Draft floors at the start of hubs 1–5: 6, 7, 8, 10, 11 (Sophetia 5, 6, 8, 9, 11). |
 | Act III | 12 | 12 | 11 | Honeyed Ham and the Rainoc duel are the act's tests. |
 | Act IV | 15 | 13 | 14 | Alex has one stretch in Act IV; catch-up rule needed (G6). |
 | Act V | 18–20 | 15–16 | — | Cap 20 [A campaign]. Sophetia isn't a lead in Act V; the Sophetia vs Case segment (D19) is optional. |
+
+**To re-set:** the rows for Acts III to V predate the Act II target of 12 (Act III ends at 12, 12, 11 here, which would leave no growth in
+Kantsville). They stay as written until the author or the engineer sets new ones.
 
 **Catch-up [A 2026-12-06, G6]:** when a lead returns after a long absence, grant enough XP to reach the bottom of the band for that
 point, once, so a player who skipped optional content on one route isn't stuck. Never above the band.

@@ -1,0 +1,160 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a3_q1",
+ "title": "Sanctuary",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a3_geralt_manor",
+  "hub": "A3",
+  "unit": "A3.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_a3_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Sit with Rose",
+   "objectives": [
+    {
+     "id": "pain",
+     "type": "talk",
+     "title": "Sit with Rose",
+     "by_effect": true,
+     "target": {
+      "npc": "a3_rose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "People in the woods",
+   "objectives": [
+    {
+     "id": "found",
+     "type": "complete_cinematic",
+     "title": "People in the woods",
+     "target": {
+      "cinematic": "cine_a2_a3_q1_found"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Ask for help",
+   "objectives": [
+    {
+     "id": "agree",
+     "type": "talk",
+     "title": "Ask for help",
+     "by_effect": true,
+     "target": {
+      "npc": "a3_healer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Stay a while",
+   "objectives": [
+    {
+     "id": "belong",
+     "type": "talk",
+     "title": "Stay a while",
+     "by_effect": true,
+     "target": {
+      "npc": "a3_mage_a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Rose is healed",
+   "objectives": [
+    {
+     "id": "heal",
+     "type": "complete_cinematic",
+     "title": "Rose is healed",
+     "target": {
+      "cinematic": "cine_a2_a3_q1_heal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Get ready to leave",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Get ready to leave",
+     "by_effect": true,
+     "target": {
+      "room": "a3_village"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "The Inquisitor",
+   "objectives": [
+    {
+     "id": "inquisitor",
+     "type": "clear_encounter",
+     "title": "The Inquisitor",
+     "target": {
+      "room": "a3_village",
+      "encounter": "a3_q1_inquisitor"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Let him see where you go",
+   "objectives": [
+    {
+     "id": "spare",
+     "type": "complete_cinematic",
+     "title": "Let him see where you go",
+     "target": {
+      "cinematic": "cine_a2_a3_q1_spare"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "set_flag": "act2_a3_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Rose can't travel. Someone in the woods might help.",
+  "completed": "Sanctuary: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A3 q1). Reward category: core progression; amounts, crowns and items are not set."
+}

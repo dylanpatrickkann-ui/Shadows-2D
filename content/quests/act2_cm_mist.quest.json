@@ -1,0 +1,138 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_cm_mist",
+ "title": "Kindred",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_couronne_mist",
+  "hub": "2.15",
+  "unit": "2.15"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_cm_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The boy's memory",
+   "objectives": [
+    {
+     "id": "dive",
+     "type": "inspect",
+     "title": "The boy's memory",
+     "by_effect": true,
+     "target": {
+      "room": "cm_shack"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Say sorry",
+   "objectives": [
+    {
+     "id": "deal",
+     "type": "talk",
+     "title": "Say sorry",
+     "by_effect": true,
+     "target": {
+      "npc": "cm_veraken"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The call",
+   "objectives": [
+    {
+     "id": "call",
+     "type": "complete_cinematic",
+     "title": "The call",
+     "target": {
+      "cinematic": "cine_a2_cm_mist_call"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Run to the wall",
+   "objectives": [
+    {
+     "id": "run",
+     "type": "clear_encounter",
+     "title": "Run to the wall",
+     "target": {
+      "room": "cm_slums",
+      "encounter": "cm_mist_run"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Speak to Veraken",
+   "objectives": [
+    {
+     "id": "come",
+     "type": "talk",
+     "title": "Speak to Veraken",
+     "by_effect": true,
+     "target": {
+      "npc": "cm_veraken2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Outlast Tulio",
+   "objectives": [
+    {
+     "id": "tulio",
+     "type": "survive",
+     "title": "Outlast Tulio",
+     "target": {
+      "room": "cm_court",
+      "encounter": "cm_mist_tulio"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Kindred",
+   "objectives": [
+    {
+     "id": "kindred",
+     "type": "complete_cinematic",
+     "title": "Kindred",
+     "target": {
+      "cinematic": "cine_a2_cm_mist_kindred"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "on_complete": [
+  {
+   "end_level": "act2_couronne_outskirts"
+  }
+ ],
+ "journal": {
+  "summary": "He read the boy without asking. Now he has to ask.",
+  "completed": "Kindred: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.15 mist). Reward category: none; amounts, crowns and items are not set."
+}

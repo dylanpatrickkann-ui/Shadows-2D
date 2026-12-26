@@ -1,0 +1,122 @@
+{
+ "id": "a2d_a4_millwright",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_07": {
+   "name": "Millwright",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q4",
+       "id": "gear",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q4",
+       "id": "belt",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q4",
+       "id": "fit",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a4_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Gear, belt, tension, in that order]*"
+   ],
+   "choices": [
+    {
+     "text": "*Gear, then belt, then tension*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_a4_q4",
+        "objective": "fit"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Belt first… no. Start over*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_a4_q4",
+        "objective": "fit"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The mill has stopped and nobody here understands why]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Spare Parts*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a4_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Three generations and it has never made that noise]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

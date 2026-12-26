@@ -1,0 +1,100 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s5_q2",
+ "title": "That Which Does Not Belong",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s5_monte",
+  "hub": "S5",
+  "unit": "S5.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s5_assistant",
+   "dialogue": "a2d_s5_assistant"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The spoon",
+   "objectives": [
+    {
+     "id": "spoon",
+     "type": "inspect",
+     "title": "The spoon",
+     "by_effect": true,
+     "target": {
+      "room": "s5_research"
+     }
+    },
+    {
+     "id": "control",
+     "type": "inspect",
+     "title": "An ordinary spoon",
+     "by_effect": true,
+     "target": {
+      "room": "s5_research"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The scholar's notes",
+   "objectives": [
+    {
+     "id": "notes",
+     "type": "inspect",
+     "title": "The scholar's notes",
+     "by_effect": true,
+     "target": {
+      "room": "s5_lab"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The seal",
+   "objectives": [
+    {
+     "id": "seal",
+     "type": "activate",
+     "title": "The seal",
+     "by_effect": true,
+     "target": {
+      "room": "s5_lab"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Back to the tent",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Back to the tent",
+     "by_effect": true,
+     "target": {
+      "npc": "s5_assistant"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Study objects that break the rules.",
+  "completed": "That Which Does Not Belong: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S5 q2). Reward category: disc_061 is separate; amounts, crowns and items are not set. BLOCKED: The scholar's fate is open and not stated"
+}

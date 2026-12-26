@@ -1,0 +1,101 @@
+{
+ "id": "a2d_s1_volunteer",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_02": {
+   "name": "Volunteer",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s1_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q4",
+       "id": "latch",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q4",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_s1_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: It won't be enough. It is something to hold]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s1_q4",
+      "objective": "back"
+     }
+    },
+    {
+     "set_flag": "act2_s1_volunteers_armed"
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: They would like to be able to stand in front of their children]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Forearmed*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s1_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He used to be a cooper]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a4_q4",
+ "title": "Spare Parts",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a4_bellereve",
+  "hub": "A4",
+  "unit": "A4.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a4_millwright",
+   "dialogue": "a2d_a4_millwright"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Look at the mechanism",
+   "objectives": [
+    {
+     "id": "inspect",
+     "type": "inspect",
+     "title": "Look at the mechanism",
+     "by_effect": true,
+     "target": {
+      "room": "a4_mill"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "A replacement gear",
+   "objectives": [
+    {
+     "id": "gear",
+     "type": "inspect",
+     "title": "A replacement gear",
+     "by_effect": true,
+     "target": {
+      "room": "a4_mill"
+     }
+    },
+    {
+     "id": "belt",
+     "type": "inspect",
+     "title": "A belt from the carriage yard",
+     "by_effect": true,
+     "target": {
+      "room": "a4_yard"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Fit them",
+   "objectives": [
+    {
+     "id": "fit",
+     "type": "talk",
+     "title": "Fit them",
+     "by_effect": true,
+     "target": {
+      "npc": "a4_millwright"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Tell Rose",
+   "objectives": [
+    {
+     "id": "praise",
+     "type": "talk",
+     "title": "Tell Rose",
+     "by_effect": true,
+     "target": {
+      "npc": "a4_rose"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "The mill in Bellereve needs someone who understands machines.",
+  "completed": "Spare Parts: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A4 q4). Reward category: fixed payment (needs crowns); amounts, crowns and items are not set."
+}

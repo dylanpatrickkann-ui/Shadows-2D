@@ -1,0 +1,66 @@
+{
+ "id": "a2d_s5_sergeant",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_10": {
+   "name": "Sergeant (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s5_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q5",
+       "id": "ready",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q5",
+       "id": "sergeant",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The Captain is busy. The sigil says he isn't]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s5_q5",
+      "objective": "sergeant"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The sergeant is protective of the Captain's time]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

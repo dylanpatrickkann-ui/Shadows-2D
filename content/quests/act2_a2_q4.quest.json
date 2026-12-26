@@ -1,0 +1,101 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a2_q4",
+ "title": "Sharpening Claws",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a2_calais",
+  "hub": "A2",
+  "unit": "A2.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Old prey",
+   "objectives": [
+    {
+     "id": "prey",
+     "type": "inspect",
+     "title": "Old prey",
+     "by_effect": true,
+     "target": {
+      "room": "a2_predator"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Its tracks",
+   "objectives": [
+    {
+     "id": "tracks",
+     "type": "activate",
+     "title": "Its tracks",
+     "by_effect": true,
+     "target": {
+      "room": "a2_predator"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The young one",
+   "objectives": [
+    {
+     "id": "pup",
+     "type": "clear_encounter",
+     "title": "The young one",
+     "target": {
+      "room": "a2_predator",
+      "encounter": "a2_q4_pup"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The mother",
+   "objectives": [
+    {
+     "id": "mother",
+     "type": "clear_encounter",
+     "title": "The mother",
+     "target": {
+      "room": "a2_predator",
+      "encounter": "a2_q4_mother"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Talk to the crow",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "inspect",
+     "title": "Talk to the crow",
+     "by_effect": true,
+     "target": {
+      "room": "a2_junction"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [],
+ "journal": {
+  "summary": "Yarth has found him a teacher.",
+  "completed": "Sharpening Claws: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A2 q4). Reward category: ordinary loot; amounts, crowns and items are not set. BLOCKED: The predator is to be picked from the bestiary: a giant spider stands in (never a canid: canids do not fight Alex, BESTIARY §1); the Devour on the offspring is plain combat until staged"
+}
