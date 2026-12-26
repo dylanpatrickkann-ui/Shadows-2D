@@ -2,7 +2,7 @@
 
 Kind: npc · master: `content/npcs/xeras.npc.json` · bio: `design/characters/xeras.md` · speaker: `xeras`
 
-Levels: level5_the_study, test_fangs_point · spoken lines: 10 · tracker: type=npc, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: fangs_point, level5_the_study · spoken lines: 10 · tracker: type=npc, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/xeras.webp`
 

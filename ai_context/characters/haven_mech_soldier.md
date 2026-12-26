@@ -2,7 +2,7 @@
 
 Kind: art_only · master: `None`
 
-Levels: test_fangs_point · spoken lines: 0
+Levels: fangs_point · spoken lines: 0
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/haven_mech_soldier.webp`
 

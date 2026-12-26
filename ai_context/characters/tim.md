@@ -1,4 +1,4 @@
-# Tim (`tim`) — character context
+# Ted (`tim`) — character context
 
 Kind: npc · master: `content/npcs/tim.npc.json` · speaker: `tim`
 

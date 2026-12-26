@@ -6,6 +6,56 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint) · Checkpoint**  
+Room · 26 Dec 2026
+
+[![Checkpoint](thumbs/fangs_point/fp_checkpoint.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint)
+
+**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint-cinematic-cine-fp-split) · Fang's Point: Xeras and the split**  
+Cinematic · 26 Dec 2026
+
+[![Fang's Point: Xeras and the split](thumbs/fangs_point/cinematic--cine_fp_split--1.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint-cinematic-cine-fp-split)
+
+**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint-encounter-fp-guardian) · fp_guardian (guardian)**  
+Encounter · 26 Dec 2026
+
+[![fp_guardian (guardian)](thumbs/fangs_point/encounter--fp_guardian.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint-encounter-fp-guardian)
+
+**[Fang's Point](levels/fangs_point.md#fangs-point-fp-exterior-cinematic-cine-fp-plummet) · Fang's Point: the Blue Rose falls**  
+Cinematic · 26 Dec 2026
+
+[![Fang's Point: the Blue Rose falls](thumbs/fangs_point/cinematic--cine_fp_plummet--1.webp)](levels/fangs_point.md#fangs-point-fp-exterior-cinematic-cine-fp-plummet)
+
+**[Level 3: Pomni Park](levels/level3_arkham_park.md#level3-arkham-park-boulevard) · Empty boulevard**  
+Room · 26 Dec 2026
+
+[![Empty boulevard](thumbs/level3_arkham_park/boulevard.webp)](levels/level3_arkham_park.md#level3-arkham-park-boulevard)
+
+**[Level 3: Pomni Park](levels/level3_arkham_park.md#level3-arkham-park-flyer-lane) · Notice wall**  
+Room · 26 Dec 2026
+
+[![Notice wall](thumbs/level3_arkham_park/flyer_lane.webp)](levels/level3_arkham_park.md#level3-arkham-park-flyer-lane)
+
+**[Level 3: Pomni Park](levels/level3_arkham_park.md#level3-arkham-park-outskirts) · Pomni Park outskirts**  
+Room · 26 Dec 2026
+
+[![Pomni Park outskirts](thumbs/level3_arkham_park/outskirts.webp)](levels/level3_arkham_park.md#level3-arkham-park-outskirts)
+
+**[Level 3: Pomni Park](levels/level3_arkham_park.md#level3-arkham-park-tim-apartment) · Ted’s apartment**  
+Room · 26 Dec 2026
+
+[![Ted’s apartment](thumbs/level3_arkham_park/tim_apartment.webp)](levels/level3_arkham_park.md#level3-arkham-park-tim-apartment)
+
+**[Level 4: Sneaking Out](levels/level4_sneaking_out.md#level4-sneaking-out-opening-street) · Street corner**  
+Room · 26 Dec 2026
+
+[![Street corner](thumbs/level4_sneaking_out/opening_street.webp)](levels/level4_sneaking_out.md#level4-sneaking-out-opening-street)
+
+**[Haven: Skyway Bar](levels/skyway_bar.md#skyway-bar-skyway-bar-room-cinematic-cine-skyway-bar) · Skyway Bar — Awakening**  
+Cinematic · 26 Dec 2026
+
+[![Skyway Bar — Awakening](thumbs/skyway_bar/cinematic--cine_skyway_bar--1.webp)](levels/skyway_bar.md#skyway-bar-skyway-bar-room-cinematic-cine-skyway-bar)
+
 **[Hospital escape](levels/hospital_awakening.md#hospital-awakening-hospital-subject-room) · Hospital subject room**  
 Room · 25 Dec 2026
 
@@ -16,77 +66,27 @@ Room · 25 Dec 2026
 
 [![Maintenance room — 4:12 a.m.](thumbs/maintenance_room/maintenance.webp)](levels/maintenance_room.md#maintenance-room-maintenance)
 
-**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-argument) · The help argument**  
-Cinematic · 25 Dec 2026
-
-[![The help argument](thumbs/maintenance_room/cinematic--cine_mr_argument--1.webp)](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-argument)
-
-**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-cabinet) · Nothing's free**  
-Cinematic · 25 Dec 2026
-
-[![Nothing's free](thumbs/maintenance_room/cinematic--cine_mr_cabinet--1.webp)](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-cabinet)
-
-**[Haven: Maintenance room](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-discovery) · Alex: first magick**  
-Cinematic · 25 Dec 2026
-
-[![Alex: first magick](thumbs/maintenance_room/cinematic--cine_mr_discovery--1.webp)](levels/maintenance_room.md#maintenance-room-maintenance-cinematic-cine-mr-discovery)
-
-**[Haven: mining-drone bay](levels/emera_drone_bay.md#emera-drone-bay-drone-bay) · Mining-drone repair bay**  
-Room · 25 Dec 2026
-
-[![Mining-drone repair bay](thumbs/emera_drone_bay/drone_bay.webp)](levels/emera_drone_bay.md#emera-drone-bay-drone-bay)
-
-**[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md#emera-lift-restaurant-lift-shaft) · Service lift**  
-Room · 25 Dec 2026
-
-[![Service lift](thumbs/emera_lift_restaurant/lift_shaft.webp)](levels/emera_lift_restaurant.md#emera-lift-restaurant-lift-shaft)
-
-**[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md#emera-lift-restaurant-lift-shaft-cinematic-cine-el-ascent) · The lift: industry to farms**  
-Cinematic · 25 Dec 2026
-
-[![The lift: industry to farms](thumbs/emera_lift_restaurant/cinematic--cine_el_ascent--1.webp)](levels/emera_lift_restaurant.md#emera-lift-restaurant-lift-shaft-cinematic-cine-el-ascent)
-
-**[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md#emera-lift-restaurant-uncle-pai) · Uncle Pai's**  
-Room · 25 Dec 2026
-
-[![Uncle Pai's](thumbs/emera_lift_restaurant/uncle_pai.webp)](levels/emera_lift_restaurant.md#emera-lift-restaurant-uncle-pai)
-
-**[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md#emera-lift-restaurant-uncle-pai-cinematic-cine-el-arrival) · Uncle Pai's: arrival**  
-Cinematic · 25 Dec 2026
-
-[![Uncle Pai's: arrival](thumbs/emera_lift_restaurant/cinematic--cine_el_arrival--1.webp)](levels/emera_lift_restaurant.md#emera-lift-restaurant-uncle-pai-cinematic-cine-el-arrival)
-
-**[Level 6: Infiltration](levels/level6_infiltration.md#level6-infiltration-medical-plaza) · New Innsmouth Medical School plaza**  
-Room · 21 Dec 2026
-
-[![New Innsmouth Medical School plaza](thumbs/level6_infiltration/medical_plaza.webp)](levels/level6_infiltration.md#level6-infiltration-medical-plaza)
-
-**[Haven, early morning](levels/haven_morning.md#haven-morning-haven-commercial-cinematic-cine-hm-intervene) · cine hm intervene**  
-Cinematic · 21 Dec 2026
-
-[![cine hm intervene](thumbs/haven_morning/cinematic--cine_hm_intervene--1.webp)](levels/haven_morning.md#haven-morning-haven-commercial-cinematic-cine-hm-intervene)
-
 ## Levels
 
+- **[Haven: Skyway Bar](levels/skyway_bar.md)** · 26 Dec 2026<br>1 room, 1 cinematic
+- **[Level 4: Sneaking Out](levels/level4_sneaking_out.md)** · 26 Dec 2026<br>7 rooms
+- **[Level 3: Pomni Park](levels/level3_arkham_park.md)** · 26 Dec 2026<br>5 rooms
+- **[Fang's Point](levels/fangs_point.md)** · 26 Dec 2026<br>9 rooms, 14 cinematics, 1 encounter
 - **[Haven: Maintenance room](levels/maintenance_room.md)** · 25 Dec 2026<br>1 room, 12 cinematics
 - **[Hospital escape](levels/hospital_awakening.md)** · 25 Dec 2026<br>4 rooms
 - **[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md)** · 25 Dec 2026<br>2 rooms, 4 cinematics
 - **[Haven: mining-drone bay](levels/emera_drone_bay.md)** · 25 Dec 2026<br>1 room
 - **[Level 6: Infiltration](levels/level6_infiltration.md)** · 21 Dec 2026<br>10 rooms
 - **[Haven, early morning](levels/haven_morning.md)** · 21 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
-- **[Haven: Skyway Bar](levels/skyway_bar.md)** · 21 Dec 2026<br>1 room, 1 cinematic
 - **[Opening](levels/opening.md)** · 19 Dec 2026<br>13 rooms, 13 cinematics
-- **[Level 4: Sneaking Out](levels/level4_sneaking_out.md)** · 17 Dec 2026<br>7 rooms
 - **[Level 5: The Study](levels/level5_the_study.md)** · 17 Dec 2026<br>8 rooms
 - **[Prologue: The Party](levels/prologue_party.md)** · 16 Dec 2026<br>4 rooms, 1 cinematic
 - **[Level 2: Breakfast with Dad](levels/level2_breakfast.md)** · 16 Dec 2026<br>1 room, 1 cinematic
 - **[Level 1: The Errand](levels/level1_errand.md)** · 16 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
-- **[Level 3: Arkham Park](levels/level3_arkham_park.md)** · 5 Dec 2026<br>5 rooms
 - **[Interlude: The Blue Rose](levels/interlude_01_blue_rose.md)** · 29 Nov 2026<br>2 rooms
 
 ## Test levels
 
-- **[Test: Fang's Point, level blocking](levels/test_fangs_point.md)** · 25 Dec 2026<br>9 rooms, 14 cinematics, 1 encounter
 - **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 21 Dec 2026<br>3 rooms, 5 encounters
 - **[Test: Settlement kit and Veraken](levels/test_settlement.md)** · 19 Dec 2026<br>7 rooms
 - **[Test: Lighting](levels/test_lighting.md)** · 16 Dec 2026<br>2 rooms

@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/emera.char.json` · bio: `design/characters/emera.md` · speaker: `emera`
 
-Levels: emera_drone_bay, emera_lift_restaurant, level5_the_study, test_fangs_point, test_utilities · spoken lines: 9 · tracker: type=character, written=yes
+Levels: emera_drone_bay, emera_lift_restaurant, fangs_point, level5_the_study, test_utilities · spoken lines: 9 · tracker: type=character, written=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/emera.webp`
 

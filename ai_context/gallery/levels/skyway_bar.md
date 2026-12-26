@@ -24,7 +24,7 @@ On arrival
 
 ### Skyway Bar — Awakening
 
-Cinematic `cine_skyway_bar` · changed 21 Dec 2026
+Cinematic `cine_skyway_bar` · changed 26 Dec 2026
 
 Cinematic 1/3
 

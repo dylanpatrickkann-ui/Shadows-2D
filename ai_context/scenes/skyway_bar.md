@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 6.4 · engine key: `skybar` · master: `content/levels/skyway_bar/skyway_bar.level.json`
 
-Party: alex · start: skyway_bar_room · tracker: type=level, written=yes, art_requested=partial, art_in=partial, integrated=yes, tested=partial
+Party: alex · start: skyway_bar_room · tracker: type=level, written=yes, art_requested=partial, art_in=partial, integrated=yes, tested=yes
 
 **Summary:** Alex, Evan and Rose meet at the Skyway Bar. Rose explains the Awakening; Sophetia arrives and names herself. Chapter Four, pp. 27–29.
 

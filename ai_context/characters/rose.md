@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/rose.char.json` · bio: `design/characters/rose.md` · speaker: `rose`
 
-Levels: hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, skyway_bar, test_fangs_point, test_utilities · spoken lines: 35 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
+Levels: fangs_point, hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, skyway_bar, test_utilities · spoken lines: 35 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/rose.webp`
 

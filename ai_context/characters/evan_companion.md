@@ -2,7 +2,7 @@
 
 Kind: npc · master: `content/npcs/evan_companion.npc.json` · speaker: `evan_companion`
 
-Levels: skyway_bar, test_fangs_point · spoken lines: 0
+Levels: fangs_point, skyway_bar · spoken lines: 0
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/evan_companion.webp`
 

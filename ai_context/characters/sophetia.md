@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/sophetia.char.json` · speaker: `sophetia`
 
-Levels: skyway_bar, test_fangs_point, test_utilities · spoken lines: 11 · tracker: type=character, written=yes, art_requested=partial
+Levels: fangs_point, skyway_bar, test_utilities · spoken lines: 11 · tracker: type=character, written=yes, art_requested=partial
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/sophetia.webp`
 

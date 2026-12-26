@@ -1,27 +1,27 @@
-# Test: Fang's Point, level blocking (`test_fangs_point`) — scene context
+# Fang's Point (`fangs_point`) — scene context
 
-Region: haven · order: test · engine key: `fptest` · master: `content/levels/test_fangs_point/test_fangs_point.level.json` · TEST LEVEL
+Region: haven · order: 6.5 · engine key: `fangs` · master: `content/levels/fangs_point/fangs_point.level.json`
 
 Party: evan · start: fp_skyport · tracker: type=level, written=yes, art_requested=partial, art_in=partial, integrated=yes, tested=yes
 
-**Summary:** Draft blocking of units 1.16 to 1.21 (design/gdd/briefs/fangs_point.md) as connected rooms: skyport concourse, Guardian checkpoint, service corridor, lower dock with the Blue Rose berth, observation corridor. Approved plates and pieces, stand-in poses; missing scenes are named, not faked. Not part of the campaign.
+**Summary:** The Act I finale, units 1.16 to 1.21 (design/gdd/briefs/fangs_point.md) as connected rooms: Evan and the Guardian, Xeras and the split, Sophetia's descent with Evan in tow, Emera and the wrench, Alex at the window, and the fall of the Blue Rose.
 
 **Goal:** Cross the concourse.
 
-Design docs: `design/gdd/briefs/fangs_point.md`
+Design docs: `design/gdd/briefs/fangs_point.md`, `design/levels/fangs_point/INTEGRATION.md`, `design/levels/fangs_point/handoff_continuation/CLAUDE_TASK.md`, `design/levels/fangs_point/handoff_continuation/README.md`, `design/levels/fangs_point/handoff_finale/CLAUDE_TASK.md`, `design/levels/fangs_point/handoff_finale/README.md`, `design/levels/fangs_point/recovered_handoff/HANDOFF_README.md`
 
-Preview: `ai_context/previews/scenes/test_fangs_point.webp` (all rooms); per room `ai_context/previews/rooms/test_fangs_point__<room>.webp`
+Preview: `ai_context/previews/scenes/fangs_point.webp` (all rooms); per room `ai_context/previews/rooms/fangs_point__<room>.webp`
 
 ## Rooms
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `fp_skyport` | Skyport concourse | 569.58×360 |  | fp_checkpoint | 1/1 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_skyport_concourse.png` |
-| `fp_checkpoint` | Checkpoint | 569.58×360 | xeras, sophetia, alex_companion | fp_skyport | 15/2 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_checkpoint_concourse.png` |
+| `fp_skyport` | Skyport concourse | 569.58×360 | alex_companion, sophetia, rose | fp_checkpoint | 1/1 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_skyport_concourse.png` |
+| `fp_checkpoint` | Checkpoint | 569.58×360 | xeras, sophetia, alex_companion, alex_companion, sophetia, rose | fp_skyport | 15/3 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_art_deco_checkpoint_concourse.png` |
 | `fp_floor_overhead` | Checkpoint floor, from above | 659.04×360 |  |  | 4/0 | cinematic | `art/source/fangs_point_continuation_2026_12_24/fp_floor_cut_overhead.png` |
 | `fp_service_corridor` | Service corridor | 477.71×360 | evan_companion |  | 6/2 |  | `art/source/fangs_point_recovered_2026_12_19/fangs_point_industrial_corridor.png` |
 | `fp_lower_dock` | Lower dock | 643.87×360 | sophetia, evan_companion, sophetia, evan_companion, sophetia_fph, emera_fph, evan_fph, xeras, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_ |  | 31/3 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_hangar_over_a_cloudlit_dawn.png` |
-| `fp_observation` | Observation corridor | 493.64×360 | rose_fpw, sadem, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, hav |  | 7/2 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_observation_corridor_at_dawn.png` |
+| `fp_observation` | Observation corridor | 493.64×360 | rose, rose_fpw, sadem, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_mech_soldier, haven_mech_soldie |  | 7/2 |  | `art/source/fangs_point_recovered_2026_12_19/steampunk_observation_corridor_at_dawn.png` |
 | `fp_exterior` | Fang's Point, from outside | 1113×371 | sophetia_fph, emera_fph, evan_fph |  | 15/0 | cinematic | `art/source/fangs_point_finale_2026_12_24/fp_exterior_departure_plate.png` |
 | `fp_open_sky` | Open sky | 654.5×371 | sophetia_fph, emera_fph, evan_fph |  | 22/0 | cinematic | `art/source/fangs_point_recovered_2026_12_19/dawn_above_the_cloud_ocean.png` |
 | `fp_open_sea` | The sea | 1113×371 | sophetia_fph, emera_fph, evan_fph |  | 21/0 | cinematic | `art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png` |
@@ -93,5 +93,5 @@ Cinematic rooms (extra, decoded only while shown): `fp_exterior` +2.2 MB, `fp_fl
 ## Retrieval
 
 - Edit the master JSON above (and dialogue under its folder), never `engine/prototype/index.html`.
-- Room render at game scale: `python tools/render_room.py test_fangs_point <room> -o out.png`.
+- Room render at game scale: `python tools/render_room.py fangs_point <room> -o out.png`.
 - Formats and allowed effects: `ai_context/registry/engine_capabilities.json`.

@@ -1,4 +1,4 @@
-# Level 3: Arkham Park
+# Level 3: Pomni Park
 
 `level3_arkham_park` · [← all levels](../README.md) · [scene notes](../../scenes/level3_arkham_park.md)
 
@@ -6,17 +6,17 @@
 
 <a id="level3-arkham-park-outskirts"></a>
 
-## Arkham Park outskirts
+## Pomni Park outskirts
 
-Room `outskirts` · changed 5 Dec 2026
+Room `outskirts` · changed 26 Dec 2026
 
 On arrival
 
-![Arkham Park outskirts, On arrival](../thumbs/level3_arkham_park/outskirts.webp)
+![Pomni Park outskirts, On arrival](../thumbs/level3_arkham_park/outskirts.webp)
 
 <details><summary>Whole room</summary>
 
-![Arkham Park outskirts, whole room](../../previews/rooms/level3_arkham_park__outskirts.webp)
+![Pomni Park outskirts, whole room](../../previews/rooms/level3_arkham_park__outskirts.webp)
 
 </details>
 
@@ -24,7 +24,7 @@ On arrival
 
 ## Empty boulevard
 
-Room `boulevard` · changed 5 Dec 2026
+Room `boulevard` · changed 26 Dec 2026
 
 On arrival
 
@@ -33,6 +33,38 @@ On arrival
 <details><summary>Whole room</summary>
 
 ![Empty boulevard, whole room](../../previews/rooms/level3_arkham_park__boulevard.webp)
+
+</details>
+
+<a id="level3-arkham-park-tim-apartment"></a>
+
+## Ted’s apartment
+
+Room `tim_apartment` · changed 26 Dec 2026
+
+On arrival
+
+![Ted’s apartment, On arrival](../thumbs/level3_arkham_park/tim_apartment.webp)
+
+<details><summary>Whole room</summary>
+
+![Ted’s apartment, whole room](../../previews/rooms/level3_arkham_park__tim_apartment.webp)
+
+</details>
+
+<a id="level3-arkham-park-flyer-lane"></a>
+
+## Notice wall
+
+Room `flyer_lane` · changed 26 Dec 2026
+
+On arrival
+
+![Notice wall, On arrival](../thumbs/level3_arkham_park/flyer_lane.webp)
+
+<details><summary>Whole room</summary>
+
+![Notice wall, whole room](../../previews/rooms/level3_arkham_park__flyer_lane.webp)
 
 </details>
 
@@ -49,37 +81,5 @@ On arrival
 <details><summary>Whole room</summary>
 
 ![Grey apartment tower, whole room](../../previews/rooms/level3_arkham_park__tower_lobby.webp)
-
-</details>
-
-<a id="level3-arkham-park-flyer-lane"></a>
-
-## Notice wall
-
-Room `flyer_lane` · changed 2 Dec 2026
-
-On arrival
-
-![Notice wall, On arrival](../thumbs/level3_arkham_park/flyer_lane.webp)
-
-<details><summary>Whole room</summary>
-
-![Notice wall, whole room](../../previews/rooms/level3_arkham_park__flyer_lane.webp)
-
-</details>
-
-<a id="level3-arkham-park-tim-apartment"></a>
-
-## Tim’s apartment
-
-Room `tim_apartment` · changed 2 Dec 2026
-
-On arrival
-
-![Tim’s apartment, On arrival](../thumbs/level3_arkham_park/tim_apartment.webp)
-
-<details><summary>Whole room</summary>
-
-![Tim’s apartment, whole room](../../previews/rooms/level3_arkham_park__tim_apartment.webp)
 
 </details>

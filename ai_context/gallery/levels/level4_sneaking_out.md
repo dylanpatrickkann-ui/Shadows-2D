@@ -2,7 +2,23 @@
 
 `level4_sneaking_out` · [← all levels](../README.md) · [scene notes](../../scenes/level4_sneaking_out.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313044133)** (1.1 MB, until 18 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51874902420/artifacts/17884365573)** (1.1 MB, until 25 Jan 2027)
+
+<a id="level4-sneaking-out-opening-street"></a>
+
+## Street corner
+
+Room `opening_street` · changed 26 Dec 2026
+
+On arrival
+
+![Street corner, On arrival](../thumbs/level4_sneaking_out/opening_street.webp)
+
+<details><summary>Whole room</summary>
+
+![Street corner, whole room](../../previews/rooms/level4_sneaking_out__opening_street.webp)
+
+</details>
 
 <a id="level4-sneaking-out-alex-bedroom"></a>
 
@@ -37,22 +53,6 @@ On arrival
 <details><summary>Whole room</summary>
 
 ![Fire escape, whole room](../../previews/rooms/level4_sneaking_out__fire_escape.webp)
-
-</details>
-
-<a id="level4-sneaking-out-opening-street"></a>
-
-## Street corner
-
-Room `opening_street` · changed 4 Dec 2026
-
-On arrival
-
-![Street corner, On arrival](../thumbs/level4_sneaking_out/opening_street.webp)
-
-<details><summary>Whole room</summary>
-
-![Street corner, whole room](../../previews/rooms/level4_sneaking_out__opening_street.webp)
 
 </details>
 

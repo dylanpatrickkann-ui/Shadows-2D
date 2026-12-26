@@ -1,12 +1,12 @@
-# Level 3: Arkham Park (`level3_arkham_park`) — scene context
+# Level 3: Pomni Park (`level3_arkham_park`) — scene context
 
 Region: haven · order: 3 · engine key: `arkham` · master: `content/levels/level3_arkham_park/level3_arkham_park.level.json`
 
 Party: evan · start: outskirts · tracker: type=level, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
-**Summary:** Evan visits Tim and discovers a medical study advertisement.
+**Summary:** Evan visits Ted and discovers a medical study advertisement.
 
-**Goal:** Find Tim, then investigate the notice wall.
+**Goal:** Find Ted, then investigate the notice wall.
 
 Design docs: `content/levels/level3_arkham_park/brief.md`
 
@@ -16,10 +16,10 @@ Preview: `ai_context/previews/scenes/level3_arkham_park.webp` (all rooms); per r
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `outskirts` | Arkham Park outskirts | 1280×360 | arkham_merrit | boulevard | 17/1 |  | `art/rooms/arkham_park/outskirts.webp` |
+| `outskirts` | Pomni Park outskirts | 1280×360 | arkham_merrit | boulevard | 17/1 |  | `art/rooms/arkham_park/outskirts.webp` |
 | `boulevard` | Empty boulevard | 1440×360 | arkham_nessa, arkham_venn, arkham_kit | outskirts, tower_lobby, flyer_lane | 3/3 |  | `art/rooms/arkham_park/crown_tower.webp` |
 | `tower_lobby` | Grey apartment tower | 640×360 |  | boulevard, tim_apartment | 12/0 |  | `art/rooms/arkham_park/tower_lobby.webp` |
-| `tim_apartment` | Tim’s apartment | 240×135 | tim | tower_lobby | 7/0 |  | `art/rooms/arkham_park/tim_apartment.webp` |
+| `tim_apartment` | Ted’s apartment | 240×135 | tim | tower_lobby | 7/0 |  | `art/rooms/arkham_park/tim_apartment.webp` |
 | `flyer_lane` | Notice wall | 800×360 |  | boulevard | 8/3 |  | `art/rooms/arkham_park/flyer_lane.webp` |
 
 

@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/alex.char.json` · bio: `design/characters/alex.md` · speaker: `alex`
 
-Levels: level4_sneaking_out, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_camera_bedroom, test_fangs_point, test_utilities · spoken lines: 151 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
+Levels: fangs_point, level4_sneaking_out, level5_the_study, maintenance_room, opening, prologue_party, skyway_bar, test_camera_bedroom, test_utilities · spoken lines: 151 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/alex.webp`
 

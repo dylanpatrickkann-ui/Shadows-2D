@@ -52,9 +52,9 @@
   {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip gather: parallel on a props track", "heuristic": true},
   {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip cruise: parallel on a props track", "heuristic": true},
   {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip settle: parallel on a props track", "heuristic": true},
-  {"severity": "warning", "code": "crosses_sync", "where": "content/levels/test_fangs_point/cinematics/cine_fp_hostage.cinematic.json", "msg": "clip emera_plate runs past dialogue clip aboard: the dialogue starts when it finishes", "heuristic": true},
-  {"severity": "warning", "code": "crosses_sync", "where": "content/levels/test_fangs_point/cinematics/cine_fp_hostage.cinematic.json", "msg": "clip soph_dock runs past dialogue clip aboard: the dialogue starts when it finishes", "heuristic": true},
-  {"severity": "warning", "code": "crosses_sync", "where": "content/levels/test_fangs_point/cinematics/cine_fp_window.cinematic.json", "msg": "clip s1_back runs past dialogue clip say_doctor: the dialogue starts when it finishes", "heuristic": true},
+  {"severity": "warning", "code": "crosses_sync", "where": "content/levels/fangs_point/cinematics/cine_fp_hostage.cinematic.json", "msg": "clip emera_plate runs past dialogue clip aboard: the dialogue starts when it finishes", "heuristic": true},
+  {"severity": "warning", "code": "crosses_sync", "where": "content/levels/fangs_point/cinematics/cine_fp_hostage.cinematic.json", "msg": "clip soph_dock runs past dialogue clip aboard: the dialogue starts when it finishes", "heuristic": true},
+  {"severity": "warning", "code": "crosses_sync", "where": "content/levels/fangs_point/cinematics/cine_fp_window.cinematic.json", "msg": "clip s1_back runs past dialogue clip say_doctor: the dialogue starts when it finishes", "heuristic": true},
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/haven_morning/cinematics/cine_hm_wake.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_cabinet.cinematic.json", "msg": "cues.n5[7]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_cabinet.cinematic.json", "msg": "cues.n5[12].parallel[0][3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
@@ -126,9 +126,9 @@
    "warnings": 0
   },
   "cine_fp_airship": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_lower_dock",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_airship.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_airship.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_gunship_talk",
    "actors": ["emera", "evan", "g1", "g2", "g3", "g4", "g5", "g6", "lead", "sophetia", "xeras"],
@@ -139,9 +139,9 @@
    "warnings": 0
   },
   "cine_fp_below": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_lower_dock",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_below.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_below.cinematic.json",
    "format": "timeline",
    "dialogue": null,
    "actors": ["emera", "evan", "lead", "sophetia", "xeras"],
@@ -152,9 +152,9 @@
    "warnings": 0
   },
   "cine_fp_doorknob": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_service_corridor",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_doorknob.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_doorknob.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_knob_talk",
    "actors": ["evan", "sophetia"],
@@ -165,22 +165,22 @@
    "warnings": 0
   },
   "cine_fp_fall": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_service_corridor",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_fall.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_fall.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_fall_talk",
    "actors": ["evan", "sophetia"],
-   "steps": {"dialogue": 1, "effects": 2, "hide": 1, "move": 3, "parallel": 2, "place": 3, "pose": 5, "prop": 2, "shake": 1, "shot": 3, "show": 1, "wait": 16},
+   "steps": {"dialogue": 1, "hide": 1, "move": 2, "parallel": 2, "place": 3, "pose": 5, "prop": 2, "shake": 1, "shot": 3, "show": 1, "wait": 13},
    "assets": {"pose_atlases": ["fp_descent_pair"], "costumes": [], "costume_atlases": []},
    "decoded_mb": 0.0,
    "errors": 0,
    "warnings": 0
   },
   "cine_fp_falling": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_open_sky",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_falling.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_falling.cinematic.json",
    "format": "timeline",
    "dialogue": null,
    "actors": ["emera", "evan", "sophetia"],
@@ -191,9 +191,9 @@
    "warnings": 0
   },
   "cine_fp_floor_cut": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_floor_overhead",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_floor_cut.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_floor_cut.cinematic.json",
    "format": "timeline",
    "dialogue": null,
    "actors": [],
@@ -204,9 +204,9 @@
    "warnings": 0
   },
   "cine_fp_hostage": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_lower_dock",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_hostage.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_hostage.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_hostage_talk",
    "actors": ["emera", "evan", "sophetia"],
@@ -217,9 +217,9 @@
    "warnings": 2
   },
   "cine_fp_plummet": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_exterior",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_plummet.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_plummet.cinematic.json",
    "format": "timeline",
    "dialogue": null,
    "actors": ["emera", "evan", "sophetia"],
@@ -230,9 +230,9 @@
    "warnings": 0
   },
   "cine_fp_splashdown": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_open_sea",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_splashdown.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_splashdown.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_sea_talk",
    "actors": ["emera", "evan", "sophetia"],
@@ -243,9 +243,9 @@
    "warnings": 0
   },
   "cine_fp_split": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_checkpoint",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_split.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_split.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_split_talk",
    "actors": ["alex", "evan", "sophetia", "xeras"],
@@ -256,9 +256,9 @@
    "warnings": 0
   },
   "cine_fp_strike": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_observation",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_strike.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_strike.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_strike_talk",
    "actors": ["alex", "rose", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "sadem"],
@@ -269,9 +269,9 @@
    "warnings": 0
   },
   "cine_fp_window": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_observation",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_window.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_window.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_window_talk",
    "actors": ["alex", "rose", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "sadem"],
@@ -282,9 +282,9 @@
    "warnings": 1
   },
   "cine_fp_wrench_throw": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_lower_dock",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_wrench_throw.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_wrench_throw.cinematic.json",
    "format": "timeline",
    "dialogue": null,
    "actors": ["emera", "evan", "sophetia"],
@@ -295,9 +295,9 @@
    "warnings": 0
   },
   "cine_fp_xeras_dock": {
-   "level": "test_fangs_point",
+   "level": "fangs_point",
    "room": "fp_lower_dock",
-   "file": "content/levels/test_fangs_point/cinematics/cine_fp_xeras_dock.cinematic.json",
+   "file": "content/levels/fangs_point/cinematics/cine_fp_xeras_dock.cinematic.json",
    "format": "timeline",
    "dialogue": "fp_dock_talk",
    "actors": ["emera", "evan", "lead", "sophetia", "xeras"],

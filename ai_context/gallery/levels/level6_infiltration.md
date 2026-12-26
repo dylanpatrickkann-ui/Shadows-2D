@@ -2,7 +2,7 @@
 
 `level6_infiltration` · [← all levels](../README.md) · [scene notes](../../scenes/level6_infiltration.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50928866658/artifacts/17491898996)** (1.3 MB, until 20 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51874902420/artifacts/17884285876)** (1.0 MB, until 25 Jan 2027)
 
 <a id="level6-infiltration-medical-plaza"></a>
 
