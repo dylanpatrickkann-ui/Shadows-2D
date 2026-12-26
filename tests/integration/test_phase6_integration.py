@@ -161,8 +161,13 @@ def studio(tmp):
             E("Studio.world.addEncounter('zz_it_fight'); Studio.world.addSpawn('zz_it_fight', 0, 'street_thug', {x: 300, y: 260}); Studio.world.setEncounter('zz_it_fight', e => { e.auto_start = true; })")
             check("F. an unregistered enemy type is refused", E("Studio.world.addSpawn('zz_it_fight', 0, 'invented_monster')") is False)
             E("document.getElementById('save').click()")
-            page.wait_for_timeout(2000)
-            lv = json.loads((tmp / "content/levels/test_enemy_ai/test_enemy_ai.level.json").read_text())
+            # the save runs the validator first, so its duration depends on the machine: wait for the file, not for a fixed time
+            lp = tmp / "content/levels/test_enemy_ai/test_enemy_ai.level.json"
+            for _ in range(120):
+                if "zz_it_fight" in lp.read_text():
+                    break
+                page.wait_for_timeout(500)
+            lv = json.loads(lp.read_text())
             check("F. the encounter saves with its level", any(e["id"] == "zz_it_fight" for r_ in lv["rooms"] for e in r_.get("encounters", [])))
             check("F. no Studio page errors", not errors, errors[:5])
             br.close()
