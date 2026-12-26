@@ -1,0 +1,91 @@
+{
+  "id": "act2_systems",
+  "format": "shadows2d.systems/1",
+  "status": "draft",
+  "_notes": "Tuning for the reusable Act II systems (design/rules/act2-systems.md). Every number is a configurable TEST value: the approved designs leave them open. Distances are room JSON px, times seconds.",
+  "open_values": [
+    "ward",
+    "mist",
+    "hazard",
+    "precognition",
+    "deflect",
+    "stealth",
+    "restrain",
+    "sense",
+    "tracking",
+    "scry",
+    "threat",
+    "ally",
+    "devour_memory"
+  ],
+  "ward": {
+    "bound_refresh_s": 0.6,
+    "edge_px": 4
+  },
+  "mist": {
+    "status_every_s": 2.0,
+    "ward_margin_px": 12
+  },
+  "hazard": {
+    "re_hit_s": 1.0
+  },
+  "precognition": {
+    "environment_lead_scale": 2.0,
+    "ghost_alpha": 0.45,
+    "evade_window_px": 60
+  },
+  "deflect": {
+    "reach_px": 70,
+    "depth_px": 26
+  },
+  "stealth": {
+    "arc_slope": 1.15,
+    "suspicion_s": 1.2,
+    "recovery_s": 2.4,
+    "range": 190,
+    "close_px": 30,
+    "alert_hold_s": 2.0
+  },
+  "restrain": {
+    "owners": [
+      "alex"
+    ],
+    "reach_px": 34,
+    "hold_s": 1.2,
+    "limit_s": 2.4,
+    "_notes": "The restraint can never kill: past limit_s it lets go by itself and runs the authored on_late effects."
+  },
+  "sense": {
+    "utility": "telepathy",
+    "radius_px": 620,
+    "reveal_s": 0.8,
+    "move_scale": 0.4,
+    "blocked_in_combat": true,
+    "repel_px": 220
+  },
+  "tracking": {
+    "near_px": 120
+  },
+  "scry": {
+    "settle_s": 1.6,
+    "devices": {
+      "water_bowl": {
+        "requires": null
+      },
+      "mercury": {
+        "requires": "scry_mercury_sophetia",
+        "_notes": "Kantsville grant; no content sets the flag yet."
+      }
+    }
+  },
+  "threat": {
+    "per_hit": 0.2,
+    "recover_per_s": 0.04
+  },
+  "ally": {
+    "range_px": 520
+  },
+  "devour_memory": {
+    "max_lines": 2
+  }
+}

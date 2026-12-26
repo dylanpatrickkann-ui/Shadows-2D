@@ -265,6 +265,11 @@ All optional; without them an encounter behaves exactly as before.
 - **Summon at 50%**: a phase with `when: {hp_below: 0.5}` and `goto` a state whose `on_enter` has `spawn`.
 - **Boss that won't be stun-locked**: `"use": ["boss_rules"]` (half-length staggers, 4 s immunity after each).
 
+## Act II components (2026-12-25)
+Eleven reusable modules (wards, support casters, flyers, commanders, sparring, false images, two-phase mounts, exhaustion windows,
+shared factions) plus new moves, conditions and actions. Reference: `act2-systems.md`. The `test_*` enemies that use them are
+fixtures with placeholder looks and numbers; they are not the named characters.
+
 ## Adding to the engine
 New move types, conditions or actions are one entry each in `AI_MOVES`, `AI_CONDS` or `AI_ACTS`. Add the name to the
 matching set in `tools/ai_checks.py` and a line in this doc. Enemy art: `render` picks a placeholder (`figure`,

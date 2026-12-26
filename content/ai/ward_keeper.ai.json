@@ -1,0 +1,206 @@
+{
+  "id": "ward_keeper",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Chain Inquisitor kit: sets temporary wards and fights from inside them with a mace; a ward never covers the whole arena, expires and leaves openings.",
+  "_notes": "Engine px and seconds. All numbers are configurable TEST values (no enemy stat curve yet; design/rules/stats.md). Source: design/book_one_boss_planning.md §10",
+  "engage": "press",
+  "fallback": "press",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      }
+    },
+    "press": {
+      "move": {
+        "type": "approach",
+        "range": 54,
+        "speed": 80
+      },
+      "duration": [
+        0.6,
+        1.2
+      ],
+      "exit_if": [
+        {
+          "if": {
+            "all": [
+              {
+                "has_ward": true
+              },
+              {
+                "in_ward": false
+              },
+              {
+                "player_beyond": 90
+              }
+            ]
+          },
+          "to": "back_to_ward"
+        }
+      ]
+    },
+    "back_to_ward": {
+      "move": {
+        "type": "to_ward",
+        "speed": 100
+      },
+      "duration": 1.4,
+      "then": "@attack"
+    }
+  },
+  "attacks": {
+    "mace": {
+      "range": [
+        0,
+        64
+      ],
+      "weight": 3,
+      "cooldown": 1.2,
+      "tell": {
+        "duration": 0.55
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 1.2,
+          "reach": 60,
+          "knockback": 240
+        }
+      },
+      "recover": {
+        "duration": 0.7
+      }
+    },
+    "lash": {
+      "range": [
+        70,
+        300
+      ],
+      "weight": 2,
+      "cooldown": 3.5,
+      "tell": {
+        "duration": 0.65
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 460,
+                  "multiplier": 0.7,
+                  "radius": 9,
+                  "life": 0.7,
+                  "color": "#e8d9a0",
+                  "status": "bound"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.7
+      }
+    },
+    "binding": {
+      "range": [
+        60,
+        320
+      ],
+      "weight": 2,
+      "cooldown": 8,
+      "interruptible": true,
+      "tell": {
+        "duration": 1.2,
+        "anim": "invoke"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "zone": {
+                  "at": "player",
+                  "radius": 44,
+                  "delay": 0.55,
+                  "multiplier": 0.2,
+                  "color": "#e8d9a0",
+                  "status": "rooted"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.9
+      }
+    },
+    "chain_ward": {
+      "range": [
+        0,
+        420
+      ],
+      "weight": 5,
+      "cooldown": 16,
+      "if": {
+        "has_ward": false
+      },
+      "interruptible": true,
+      "tell": {
+        "duration": 1.2,
+        "anim": "invoke"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "ward": {
+                  "radius": 105,
+                  "duration_s": 8,
+                  "at": "self"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.8
+      }
+    },
+    "consecrated": {
+      "range": [
+        0,
+        72
+      ],
+      "weight": 1,
+      "cooldown": 7,
+      "tell": {
+        "duration": 1.0
+      },
+      "active": {
+        "duration": 0.16,
+        "hit": {
+          "multiplier": 1.7,
+          "reach": 70,
+          "knockback": 320,
+          "status": "bound"
+        }
+      },
+      "recover": {
+        "duration": 1.4
+      }
+    }
+  }
+}

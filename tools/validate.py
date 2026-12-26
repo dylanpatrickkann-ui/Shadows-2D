@@ -46,6 +46,12 @@ TYPES = {  # suffix -> (type name, required fields)
     "class": ("class", ["id", "resource"]),
     "campaign": ("campaign", ["id", "level_cap", "levels"]),
     "rules": ("rules", ["id", "format"]),
+    # Act II gameplay foundations (design/rules/act2-systems.md; cross-file rules in tools/act2fx.py)
+    "statuses": ("statuses", ["id", "format", "statuses"]),
+    "factions": ("factions", ["id", "format", "factions", "relations"]),
+    "systems": ("systems", ["id", "format"]),
+    "ally": ("ally_action", ["id", "format", "actor", "trigger", "effect"]),
+    "memory": ("memory", ["id", "format", "fragments"]),
     "level": ("level", ["id", "title", "rooms", "player"]),
     "dialogue": ("dialogue", ["id", "entry", "nodes"]),
     "artreq": ("artreq", ["id", "kind", "grid", "prompt"]),
@@ -961,6 +967,8 @@ def main():
     ce += fe
     cw += fw
     ce += ai_checks(docs)
+    import act2fx
+    ce += act2fx.check_all(docs)
     # authoring cinematics (timelines, templates, staging, markers) are checked as the engine receives them
     try:
         import cinefx

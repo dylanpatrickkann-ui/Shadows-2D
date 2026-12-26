@@ -1,0 +1,372 @@
+{
+  "id": "status_effects",
+  "format": "shadows2d.statuses/1",
+  "status": "draft",
+  "_source": "design/rules/book-one-status-effects.md (approved 2026-12-06). Durations and percentages are that document's initial playtest targets; nothing here adds a status.",
+  "_not_included": "Staggered stays the engine's per-hit stagger. Well Fed and Caffeinated belong to the item runtime (max HP, dash cooldown). Breakdown, Time Stop and the Sanity bands are not statuses.",
+  "tick_s": 1.0,
+  "boss_dot_cap_fraction_per_s": 0.005,
+  "post_control_immunity_s": 4.0,
+  "open_values": [
+    "tick_s",
+    "boss_dot_cap_fraction_per_s",
+    "post_control_immunity_s"
+  ],
+  "_defaults": "Weaker on stronger: ignored. Equal: refreshes. Stronger: replaces. Different statuses multiply. Periodic damage ignores armour. Not saved (cleared by checkpoint reload and knockout).",
+  "statuses": {
+    "bleeding": {
+      "name": "Bleeding",
+      "tags": [
+        "dot",
+        "physical"
+      ],
+      "duration_s": 5,
+      "dot": {
+        "hp_fraction_per_s": 0.02
+      },
+      "immune": [
+        "mechanical"
+      ],
+      "icon": "drop",
+      "color": "#d04a4a"
+    },
+    "poisoned": {
+      "name": "Poisoned",
+      "tags": [
+        "dot"
+      ],
+      "duration_s": 15,
+      "dot": {
+        "hp_fraction_per_s": 0.01
+      },
+      "immune": [
+        "mechanical"
+      ],
+      "icon": "drop",
+      "color": "#6fc25a"
+    },
+    "burning": {
+      "name": "Burning",
+      "tags": [
+        "dot"
+      ],
+      "duration_s": 4,
+      "dot": {
+        "hp_fraction_per_s": 0.03
+      },
+      "icon": "flame",
+      "color": "#ff8a3c"
+    },
+    "electrified": {
+      "name": "Electrified",
+      "tags": [
+        "dot"
+      ],
+      "duration_s": 3,
+      "dot": {
+        "hp_fraction_per_s": 0.02
+      },
+      "mods": {
+        "attack_speed": 0.8
+      },
+      "icon": "bolt",
+      "color": "#8fd0ff"
+    },
+    "slowed": {
+      "name": "Slowed",
+      "tags": [
+        "impair"
+      ],
+      "duration_s": 5,
+      "mods": {
+        "move": 0.7
+      },
+      "icon": "down",
+      "color": "#9fb0c8"
+    },
+    "rooted": {
+      "name": "Rooted",
+      "tags": [
+        "impair",
+        "control"
+      ],
+      "duration_s": 3,
+      "no_move": true,
+      "icon": "root",
+      "color": "#a08a60"
+    },
+    "stunned": {
+      "name": "Stunned",
+      "tags": [
+        "impair",
+        "hard_control"
+      ],
+      "duration_s": 1,
+      "no_move": true,
+      "no_act": true,
+      "icon": "star",
+      "color": "#ffe08a"
+    },
+    "blinded": {
+      "name": "Blinded",
+      "tags": [
+        "impair"
+      ],
+      "duration_s": 5,
+      "mods": {
+        "accuracy": 0.6
+      },
+      "icon": "eye",
+      "color": "#c8c8c8"
+    },
+    "weakened": {
+      "name": "Weakened",
+      "tags": [
+        "impair"
+      ],
+      "duration_s": 8,
+      "mods": {
+        "physical_out": 0.75
+      },
+      "icon": "down",
+      "color": "#b08a8a"
+    },
+    "exposed": {
+      "name": "Exposed",
+      "tags": [
+        "impair"
+      ],
+      "duration_s": 8,
+      "mods": {
+        "damage_in": 1.2
+      },
+      "icon": "shield",
+      "color": "#ffb070"
+    },
+    "silenced": {
+      "name": "Silenced",
+      "tags": [
+        "magical"
+      ],
+      "duration_s": 3,
+      "no_conventional_cast": true,
+      "immune": [
+        "warlock"
+      ],
+      "icon": "mute",
+      "color": "#c0b0e0"
+    },
+    "mana_burn": {
+      "name": "Mana Burn",
+      "tags": [
+        "magical"
+      ],
+      "duration_s": 5,
+      "mana": {
+        "fraction_per_s": 0.03
+      },
+      "requires": "mana",
+      "icon": "drop",
+      "color": "#6a8aff"
+    },
+    "hexed": {
+      "name": "Hexed",
+      "tags": [
+        "magical"
+      ],
+      "duration_s": 10,
+      "mods": {
+        "resource_cost": 1.25
+      },
+      "icon": "hex",
+      "color": "#b07ad0"
+    },
+    "bound": {
+      "name": "Bound",
+      "tags": [
+        "chain"
+      ],
+      "duration_s": 5,
+      "mods": {
+        "eldritch_out": 0.7,
+        "sanity_cost": 1.25
+      },
+      "icon": "chain",
+      "color": "#e8d9a0",
+      "requires": "eldritch_user"
+    },
+    "dread": {
+      "name": "Dread",
+      "tags": [
+        "eldritch"
+      ],
+      "duration_s": 10,
+      "warlock": {
+        "mods": {
+          "sanity_regen": 0.5
+        }
+      },
+      "other": {
+        "mods": {
+          "damage_out": 0.85
+        }
+      },
+      "icon": "eye",
+      "color": "#c0304a"
+    },
+    "reality_fracture": {
+      "name": "Reality Fracture",
+      "tags": [
+        "eldritch"
+      ],
+      "duration_s": 5,
+      "warlock": {
+        "sanity_per_s": -2
+      },
+      "other": {
+        "dot": {
+          "hp_fraction_per_s": 0.02
+        }
+      },
+      "icon": "eye",
+      "color": "#c0304a"
+    },
+    "marked": {
+      "name": "Marked",
+      "tags": [
+        "eldritch"
+      ],
+      "duration_s": 10,
+      "mods": {
+        "eldritch_in": 1.25
+      },
+      "icon": "eye",
+      "color": "#e0405a"
+    },
+    "intoxicated": {
+      "name": "Intoxicated",
+      "tags": [
+        "alcohol"
+      ],
+      "duration_s": 60,
+      "mods": {
+        "sanity_regen": 1.5,
+        "accuracy": 0.85,
+        "dodge": 0.8
+      },
+      "owner": "alex",
+      "then": "hangover",
+      "icon": "cup",
+      "color": "#d8b060"
+    },
+    "hangover": {
+      "name": "Hangover",
+      "tags": [
+        "alcohol"
+      ],
+      "duration_s": 90,
+      "mods": {
+        "sanity_regen": 0.6,
+        "move": 0.95
+      },
+      "owner": "alex",
+      "icon": "cup",
+      "color": "#8a7a60"
+    },
+    "focused": {
+      "name": "Focused",
+      "tags": [
+        "positive"
+      ],
+      "duration_s": null,
+      "needs_magnitude": true,
+      "magnitude_mod": {
+        "key": "mana_cost",
+        "sign": -1
+      },
+      "icon": "up",
+      "color": "#9fe0b0"
+    },
+    "strengthened": {
+      "name": "Strengthened",
+      "tags": [
+        "positive"
+      ],
+      "duration_s": null,
+      "needs_magnitude": true,
+      "magnitude_mod": {
+        "key": "physical_out",
+        "sign": 1
+      },
+      "icon": "up",
+      "color": "#9fe0b0"
+    },
+    "empowered": {
+      "name": "Empowered",
+      "tags": [
+        "positive"
+      ],
+      "duration_s": null,
+      "needs_magnitude": true,
+      "magnitude_mod": {
+        "key": "magic_out",
+        "sign": 1
+      },
+      "icon": "up",
+      "color": "#9fe0b0"
+    },
+    "protected": {
+      "name": "Protected",
+      "tags": [
+        "positive"
+      ],
+      "duration_s": null,
+      "needs_magnitude": true,
+      "magnitude_mod": {
+        "key": "damage_in",
+        "sign": -1
+      },
+      "icon": "up",
+      "color": "#9fe0b0"
+    },
+    "hastened": {
+      "name": "Hastened",
+      "tags": [
+        "positive"
+      ],
+      "duration_s": null,
+      "needs_magnitude": true,
+      "magnitude_mod": {
+        "key": "move",
+        "sign": 1
+      },
+      "icon": "up",
+      "color": "#9fe0b0"
+    },
+    "stabilized": {
+      "name": "Stabilized",
+      "tags": [
+        "positive"
+      ],
+      "duration_s": null,
+      "needs_magnitude": true,
+      "magnitude_mod": {
+        "key": "sanity_regen",
+        "sign": 1
+      },
+      "icon": "up",
+      "color": "#9fe0b0"
+    },
+    "regenerating": {
+      "name": "Regenerating",
+      "tags": [
+        "positive"
+      ],
+      "duration_s": null,
+      "needs_magnitude": true,
+      "heal_from_magnitude": true,
+      "icon": "up",
+      "color": "#9fe0b0"
+    }
+  }
+}

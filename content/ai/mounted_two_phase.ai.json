@@ -1,0 +1,355 @@
+{
+  "id": "mounted_two_phase",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Mounted fighter that loses the mount: a fast charging, sweeping, fire-breathing first phase, then an easier fight on foot behind a braced guard. The phase change is permanent.",
+  "_notes": "Engine px and seconds. All numbers are configurable TEST values (no enemy stat curve yet; design/rules/stats.md). Source: design/book_one_boss_planning.md §15",
+  "engage": "ride",
+  "fallback": "ride",
+  "guard": {
+    "states": [
+      "brace"
+    ],
+    "arc": "front",
+    "reduce": 0.6,
+    "break_after": 4,
+    "break_state": "open",
+    "reset_s": 2.5
+  },
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      }
+    },
+    "ride": {
+      "move": {
+        "type": "strafe",
+        "range": 200,
+        "speed": 190,
+        "depth": 50
+      },
+      "duration": [
+        0.8,
+        1.3
+      ]
+    },
+    "thrown": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": 1.8,
+      "on_enter": [
+        {
+          "shake": {
+            "amp": 5,
+            "t": 0.4
+          }
+        },
+        {
+          "set": {
+            "speed_mult": 0.7
+          }
+        }
+      ],
+      "anim": "stagger",
+      "then": "brace"
+    },
+    "brace": {
+      "move": {
+        "type": "approach",
+        "range": 100,
+        "speed": 60
+      },
+      "duration": [
+        0.9,
+        1.5
+      ],
+      "then": "@attack"
+    },
+    "open": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": 1.2,
+      "then": "brace"
+    }
+  },
+  "attacks": {
+    "charge": {
+      "range": [
+        90,
+        520
+      ],
+      "weight": 3,
+      "cooldown": 3,
+      "tell": {
+        "duration": 0.85
+      },
+      "active": {
+        "duration": 0.55,
+        "super_armor": true,
+        "move": {
+          "type": "dash",
+          "speed": 430
+        },
+        "hit": {
+          "shape": "contact",
+          "multiplier": 1.4,
+          "reach": 44,
+          "knockback": 360
+        }
+      },
+      "recover": {
+        "duration": 1.0
+      }
+    },
+    "bite": {
+      "range": [
+        0,
+        80
+      ],
+      "weight": 2,
+      "cooldown": 1.6,
+      "tell": {
+        "duration": 0.45
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 1.0,
+          "reach": 74,
+          "knockback": 160
+        }
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    },
+    "tail_sweep": {
+      "range": [
+        0,
+        100
+      ],
+      "weight": 2,
+      "cooldown": 3,
+      "tell": {
+        "duration": 0.6
+      },
+      "active": {
+        "duration": 0.2,
+        "hit": {
+          "multiplier": 0.9,
+          "reach": 92,
+          "knockback": 300,
+          "shape": "around"
+        }
+      },
+      "recover": {
+        "duration": 0.7
+      },
+      "if": {
+        "player_facing": true
+      }
+    },
+    "flame_breath": {
+      "range": [
+        60,
+        240
+      ],
+      "weight": 2,
+      "cooldown": 7,
+      "tell": {
+        "duration": 1.0
+      },
+      "active": {
+        "duration": 0.9,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 260,
+                  "multiplier": 0.35,
+                  "count": 3,
+                  "spread": 26,
+                  "radius": 9,
+                  "life": 0.8,
+                  "color": "#ff8a3c",
+                  "status": "burning"
+                }
+              }
+            ]
+          },
+          {
+            "at": 0.3,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 260,
+                  "multiplier": 0.35,
+                  "count": 3,
+                  "spread": 26,
+                  "radius": 9,
+                  "life": 0.8,
+                  "color": "#ff8a3c",
+                  "status": "burning"
+                }
+              }
+            ]
+          },
+          {
+            "at": 0.6,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 260,
+                  "multiplier": 0.35,
+                  "count": 3,
+                  "spread": 26,
+                  "radius": 9,
+                  "life": 0.8,
+                  "color": "#ff8a3c",
+                  "status": "burning"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 1.0
+      }
+    },
+    "dive": {
+      "range": [
+        120,
+        520
+      ],
+      "weight": 1,
+      "cooldown": 9,
+      "tell": {
+        "duration": 0.9
+      },
+      "active": {
+        "duration": 0.7,
+        "move": {
+          "type": "leap",
+          "to": "player",
+          "height": 160
+        },
+        "events": [
+          {
+            "at": 0.68,
+            "do": [
+              {
+                "zone": {
+                  "at": "self",
+                  "radius": 70,
+                  "delay": 0.02,
+                  "multiplier": 1.3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 1.5
+      }
+    },
+    "lance_thrust": {
+      "range": [
+        0,
+        130
+      ],
+      "weight": 3,
+      "cooldown": 1.4,
+      "tell": {
+        "duration": 0.6
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 1.0,
+          "reach": 122,
+          "knockback": 200,
+          "depth": 14
+        }
+      },
+      "recover": {
+        "duration": 0.8
+      }
+    },
+    "lance_sweep": {
+      "range": [
+        0,
+        100
+      ],
+      "weight": 2,
+      "cooldown": 2.4,
+      "tell": {
+        "duration": 0.7
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 1.0,
+          "reach": 92,
+          "knockback": 240
+        }
+      },
+      "recover": {
+        "duration": 0.9
+      }
+    },
+    "bright_thrust": {
+      "range": [
+        0,
+        150
+      ],
+      "weight": 1,
+      "cooldown": 7,
+      "tell": {
+        "duration": 1.1
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 1.6,
+          "reach": 140,
+          "knockback": 320
+        }
+      },
+      "recover": {
+        "duration": 1.2
+      }
+    }
+  },
+  "phases": [
+    {
+      "id": "mounted",
+      "attacks": [
+        "charge",
+        "bite",
+        "tail_sweep",
+        "flame_breath",
+        "dive"
+      ]
+    },
+    {
+      "id": "on_foot",
+      "when": {
+        "hp_below": 0.45
+      },
+      "invulnerable": 1.2,
+      "goto": "thrown",
+      "attacks": [
+        "lance_thrust",
+        "lance_sweep",
+        "bright_thrust"
+      ]
+    }
+  ]
+}

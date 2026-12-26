@@ -1,0 +1,79 @@
+{
+  "id": "test_inquisitor",
+  "name": "Fixture: ward keeper",
+  "family": "human",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn).",
+  "stats": {
+    "hp": 700,
+    "attack": 20,
+    "armor": 10,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Fixture for ward_keeper.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "boss_rules",
+      "ward_keeper",
+      "faction_imperial"
+    ],
+    "states": {
+      "kneel": {
+        "move": {
+          "type": "hold"
+        },
+        "duration": 1.2,
+        "on_enter": [
+          {
+            "ward": false
+          }
+        ],
+        "then": "gone"
+      },
+      "gone": {
+        "move": {
+          "type": "hold"
+        },
+        "on_enter": [
+          {
+            "leave": true
+          }
+        ]
+      }
+    }
+  },
+  "render": {
+    "kind": "brute",
+    "color": "#5c5648",
+    "accent": "#e8d9a0",
+    "w": 32,
+    "h": 74
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet when an art package is approved"
+    ]
+  },
+  "_notes": "NONCANONICAL mechanical fixture for the Act II test arenas: it exercises AI components, it is not the story encounter and sets no balance. All stats are placeholders.",
+  "defeat": {
+    "state": "kneel",
+    "text": "He can't go on."
+  },
+  "resist": {
+    "displace": 0.5
+  }
+}

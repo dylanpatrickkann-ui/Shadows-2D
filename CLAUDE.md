@@ -55,6 +55,9 @@ Read `README.md` for the layout and the four rules. Short version:
   them on its existing cinematic and script runners. Events: `content/levels/<level>/events/*.event.json`. Never put
   persistent effects in staging (outcomes go in `end` / `on_complete`). Check: `python tools/cinefx.py check` (in
   validate.py); runtime probe `tests/regression/cinefx.js`; Studio tab "Director".
+- Act II systems (`design/rules/act2-systems.md`): statuses, factions, followers, wards, Mist, hazards, stealth, drills, scrying,
+  objectives and routes are data on rooms, encounters and `content/rules/`; engine glue `engine/shared/act2_systems.js`. Test arenas:
+  Testing → Act II systems. Reuse these before scripting a one-off.
 - Lighting (LightFX, `design/rules/room-lighting.md`): runtime `engine/shared/lightfx.js` (inlined; edit that file). Rooms with
   `lighting.influence` use the layered model (background multiply + per-entity tint); rooms without it keep the screen
   model. Lighting changes are the `lighting` effect / cinematic step (presentation only). Probe `tests/regression/lightfx.js`,

@@ -1,0 +1,163 @@
+{
+  "id": "chain_support",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Chainer acolyte kit: stays behind its ally, invokes a Chain ward around the fight, lashes from range and reinforces an ally's defences. Both invocations are interruptible; the ward ends with its caster.",
+  "_notes": "Engine px and seconds. All numbers are configurable TEST values (no enemy stat curve yet; design/rules/stats.md). Source: design/book_one_boss_planning.md §16; design/bestiary/BEHAVIOR_REVIEW_2026-12-08.md §7",
+  "engage": "stay_back",
+  "fallback": "stay_back",
+  "stagger": {
+    "cooldown_s": 1.5
+  },
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      }
+    },
+    "stay_back": {
+      "move": {
+        "type": "keep_distance",
+        "range": 190,
+        "speed": 85
+      },
+      "duration": [
+        0.8,
+        1.4
+      ]
+    },
+    "run_off": {
+      "move": {
+        "type": "flee",
+        "speed": 170
+      }
+    }
+  },
+  "attacks": {
+    "chain_ward": {
+      "range": [
+        0,
+        460
+      ],
+      "weight": 4,
+      "cooldown": 14,
+      "if": {
+        "has_ward": false
+      },
+      "magical": true,
+      "dispellable": false,
+      "interruptible": true,
+      "tell": {
+        "duration": 1.3,
+        "anim": "invoke"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "ward": {
+                  "radius": 95,
+                  "duration_s": 9,
+                  "at": "self"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.7
+      }
+    },
+    "chain_lash": {
+      "range": [
+        60,
+        300
+      ],
+      "weight": 3,
+      "cooldown": 3,
+      "tell": {
+        "duration": 0.7
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 420,
+                  "multiplier": 0.6,
+                  "radius": 8,
+                  "life": 0.8,
+                  "color": "#e8d9a0",
+                  "status": "bound"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.7
+      }
+    },
+    "blessing": {
+      "range": [
+        0,
+        600
+      ],
+      "weight": 2,
+      "cooldown": 11,
+      "if": {
+        "allies_gte": 1
+      },
+      "magical": true,
+      "dispellable": false,
+      "interruptible": true,
+      "tell": {
+        "duration": 1.1,
+        "anim": "invoke"
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "shield_ally": {
+                  "hp_fraction": 0.12,
+                  "duration_s": 7
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "interrupted",
+      "do": [
+        {
+          "cooldown": {
+            "chain_ward": 5,
+            "blessing": 5
+          }
+        },
+        {
+          "say": "..."
+        }
+      ]
+    }
+  ]
+}

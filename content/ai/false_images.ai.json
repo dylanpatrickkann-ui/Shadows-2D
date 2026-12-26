@@ -1,0 +1,118 @@
+{
+  "id": "false_images",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Displacement and false images: vanishes, comes back with a warning, and briefly shows copies that cannot hurt anyone (broken outline, gone in one hit). White light forces it to hold one shape and leaves it open.",
+  "_notes": "Engine px and seconds. All numbers are configurable TEST values (no enemy stat curve yet; design/rules/stats.md). Source: design/book_one_boss_planning.md §8, §17",
+  "use": [
+    "ambusher"
+  ],
+  "vars": {
+    "manifest": 0
+  },
+  "states": {
+    "split": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": 0.5,
+      "on_enter": [
+        {
+          "illusions": {
+            "count": 2,
+            "spread": 95,
+            "duration_s": 5
+          }
+        }
+      ],
+      "then": "@attack"
+    },
+    "forced_shape": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": 1.4,
+      "on_enter": [
+        {
+          "end_illusions": true
+        },
+        {
+          "expose": 1.25
+        }
+      ],
+      "on_exit": [
+        {
+          "expose": 1
+        }
+      ],
+      "anim": "stagger"
+    }
+  },
+  "attacks": {
+    "divide": {
+      "range": [
+        0,
+        500
+      ],
+      "weight": 2,
+      "cooldown": 10,
+      "tell": {
+        "duration": 0.7
+      },
+      "active": {
+        "duration": 0.1
+      },
+      "recover": {
+        "duration": 0.1,
+        "then": "split"
+      }
+    },
+    "shadow_bolt": {
+      "range": [
+        110,
+        460
+      ],
+      "weight": 2,
+      "cooldown": 3,
+      "tell": {
+        "duration": 0.7
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 290,
+                  "multiplier": 0.8,
+                  "radius": 8,
+                  "color": "#2a1640",
+                  "status": "marked"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "hurt_light",
+      "if": {
+        "hidden": false
+      },
+      "cooldown": 6,
+      "do": [
+        {
+          "goto": "forced_shape"
+        }
+      ]
+    }
+  ]
+}

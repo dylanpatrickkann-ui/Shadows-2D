@@ -1,0 +1,54 @@
+{
+  "id": "test_dummy",
+  "name": "Fixture: training dummy",
+  "family": "construct",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn).",
+  "stats": {
+    "hp": 400,
+    "attack": 1,
+    "armor": 0,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Stands still. For measuring attacks, statuses and light effects.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [],
+    "start": "idle",
+    "engage": "idle",
+    "states": {
+      "idle": {
+        "move": {
+          "type": "hold"
+        }
+      }
+    }
+  },
+  "render": {
+    "kind": "figure",
+    "color": "#8a6a44",
+    "accent": "#d8c090",
+    "w": 24,
+    "h": 62,
+    "no_hp_bar": false
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet when an art package is approved"
+    ]
+  },
+  "_notes": "NONCANONICAL mechanical fixture for the Act II test arenas: it exercises AI components, it is not the story encounter and sets no balance. All stats are placeholders."
+}

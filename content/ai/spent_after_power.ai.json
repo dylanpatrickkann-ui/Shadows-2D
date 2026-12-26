@@ -1,0 +1,231 @@
+{
+  "id": "spent_after_power",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Exhaustion windows: every powerful electrical act brings the creature closer to a visible rest in which it takes more damage. Never invulnerable outside them.",
+  "_notes": "Engine px and seconds. All numbers are configurable TEST values (no enemy stat curve yet; design/rules/stats.md). Source: design/book_one_boss_planning.md §12 (Thunderstag behaviour; also reusable for other beasts)",
+  "engage": "pace",
+  "fallback": "pace",
+  "vars": {
+    "charge": 0
+  },
+  "states": {
+    "idle": {
+      "move": {
+        "type": "wander",
+        "range": 40
+      }
+    },
+    "pace": {
+      "move": {
+        "type": "strafe",
+        "range": 150,
+        "speed": 110
+      },
+      "duration": [
+        0.8,
+        1.4
+      ]
+    },
+    "spent": {
+      "move": {
+        "type": "hold"
+      },
+      "duration": 2.6,
+      "on_enter": [
+        {
+          "expose": 1.3
+        },
+        {
+          "set": {
+            "charge": 0
+          }
+        }
+      ],
+      "on_exit": [
+        {
+          "expose": 1
+        }
+      ],
+      "anim": "tired"
+    }
+  },
+  "attacks": {
+    "sweep": {
+      "range": [
+        0,
+        90
+      ],
+      "weight": 3,
+      "cooldown": 1.6,
+      "tell": {
+        "duration": 0.6
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 1.0,
+          "reach": 86,
+          "knockback": 240,
+          "status": "electrified"
+        }
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    },
+    "gore": {
+      "range": [
+        90,
+        420
+      ],
+      "weight": 2,
+      "cooldown": 4,
+      "tell": {
+        "duration": 0.8
+      },
+      "active": {
+        "duration": 0.6,
+        "move": {
+          "type": "dash",
+          "speed": 380,
+          "walls": true,
+          "on_blocked": "spent"
+        },
+        "hit": {
+          "shape": "contact",
+          "multiplier": 1.4,
+          "reach": 38,
+          "knockback": 340
+        },
+        "on_start": [
+          {
+            "zone": {
+              "at": "self",
+              "count": 3,
+              "gap": 60,
+              "radius": 26,
+              "delay": 0.3,
+              "duration": 1.6,
+              "tick": 0.8,
+              "multiplier": 0.3,
+              "color": "#8fd0ff",
+              "status": "electrified"
+            }
+          },
+          {
+            "add": {
+              "charge": 1
+            }
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.7
+      }
+    },
+    "discharge": {
+      "range": [
+        0,
+        130
+      ],
+      "weight": 2,
+      "cooldown": 6,
+      "tell": {
+        "duration": 1.1
+      },
+      "active": {
+        "duration": 0.15,
+        "hit": {
+          "shape": "around",
+          "multiplier": 1.5,
+          "reach": 120,
+          "status": "electrified"
+        },
+        "on_start": [
+          {
+            "add": {
+              "charge": 2
+            }
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    },
+    "strike": {
+      "range": [
+        120,
+        460
+      ],
+      "weight": 2,
+      "cooldown": 4,
+      "tell": {
+        "duration": 0.6
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "zone": {
+                  "at": "player",
+                  "radius": 42,
+                  "delay": 0.9,
+                  "multiplier": 1.2,
+                  "jumpable": false,
+                  "color": "#8fd0ff",
+                  "status": "electrified"
+                }
+              },
+              {
+                "add": {
+                  "charge": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "tick",
+      "if": {
+        "all": [
+          {
+            "attacking": false
+          },
+          {
+            "var_gte": {
+              "charge": 4
+            }
+          },
+          {
+            "not": {
+              "state": "spent"
+            }
+          },
+          {
+            "not": {
+              "state": "staggered"
+            }
+          }
+        ]
+      },
+      "cooldown": 3,
+      "do": [
+        {
+          "goto": "spent"
+        }
+      ]
+    }
+  ]
+}

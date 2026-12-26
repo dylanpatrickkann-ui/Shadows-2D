@@ -1,0 +1,49 @@
+{
+  "id": "test_beast",
+  "name": "Fixture: spent after power",
+  "family": "beast",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn).",
+  "stats": {
+    "hp": 800,
+    "attack": 20,
+    "armor": 6,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": false,
+  "behaviour": {
+    "summary": "Fixture for spent_after_power.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "boss_rules",
+      "spent_after_power"
+    ]
+  },
+  "render": {
+    "kind": "beast",
+    "color": "#5a6070",
+    "accent": "#8fd0ff",
+    "w": 72,
+    "h": 60,
+    "death": "collapse"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet when an art package is approved"
+    ]
+  },
+  "_notes": "NONCANONICAL mechanical fixture for the Act II test arenas: it exercises AI components, it is not the story encounter and sets no balance. All stats are placeholders.",
+  "size": "large"
+}

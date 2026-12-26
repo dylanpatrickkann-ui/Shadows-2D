@@ -333,10 +333,154 @@
    },
    "doc": "Screen shake (logical px, seconds). Presentation only."
   },
-  "motes": {"category": "environment", "runner": ["cinematic"], "blocking": "tween", "params": {"at": {"type": "any", "req": true}, "n": {"type": "number"}, "radius": {"type": "number"}, "t": {"type": "number"}, "color": {"type": "string"}, "prism": {"type": "bool"}, "depth": {"type": "number"}, "wait": {"type": "bool"}}, "doc": "Points of light circling a hand {actor, x (forward), h} or a point for t seconds, drawn in code; prism mixes in rose and blue. Presentation only."},
-  "card": {"category": "environment", "runner": ["cinematic"], "blocking": "tween", "params": {"text": {"type": "string", "req": true}, "sub": {"type": "string"}, "t": {"type": "number"}, "wait": {"type": "bool"}}, "doc": "A title card over the picture (use it over black) for t seconds (default 2.5), with a soft fade in and out. Waits unless wait is false."},
-  "rig": {"category": "environment", "runner": ["cinematic"], "blocking": "tween", "params": {"id": {"type": "string", "req": true}, "props": {"type": "any"}, "actors": {"type": "any"}, "drop": {"type": "any"}, "pivot": {"type": "point"}, "x": {"type": "number"}, "h": {"type": "number"}, "rot": {"type": "number"}, "scale": {"type": "number"}, "sway": {"type": "any"}, "t": {"type": "number"}, "ease": {"type": "string"}, "wait": {"type": "bool"}, "release": {"type": "bool"}}, "doc": "One shared transform for a set of props (ids, or a prefix ending in *) and actors: offset x / h (JSON px), rot (degrees, clockwise) and scale about pivot {x, y, h}, tweened over t (ease linear | fall | out | smooth); sway {x, h, rot, period} rocks it. Members keep their own positions, poses, prop_move and depth. Later steps with the same id add members or move it on; drop removes members; release ends it. Presentation only, gone when the cinematic ends."},
-  "beam": {"category": "environment", "runner": ["cinematic"], "blocking": "tween", "params": {"from": {"type": "any", "req": true}, "to": {"type": "point", "req": true}, "sweep": {"type": "point"}, "t": {"type": "number"}, "width": {"type": "number"}, "color": {"type": "string"}, "depth": {"type": "number"}, "wait": {"type": "bool"}}, "doc": "A ray of light drawn in code from a point {x, y, h} or an actor's hand {actor, x (forward), h} to a point; sweep moves its far end there over t seconds (default 0.4). depth (room y) sorts it among the actors, so people nearer than that stand in front of it; without it the ray is drawn over everything. Presentation only."}, "restore_camera": {
+  "motes": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "at": {
+     "type": "any",
+     "req": true
+    },
+    "n": {
+     "type": "number"
+    },
+    "radius": {
+     "type": "number"
+    },
+    "t": {
+     "type": "number"
+    },
+    "color": {
+     "type": "string"
+    },
+    "prism": {
+     "type": "bool"
+    },
+    "depth": {
+     "type": "number"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Points of light circling a hand {actor, x (forward), h} or a point for t seconds, drawn in code; prism mixes in rose and blue. Presentation only."
+  },
+  "card": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "text": {
+     "type": "string",
+     "req": true
+    },
+    "sub": {
+     "type": "string"
+    },
+    "t": {
+     "type": "number"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "A title card over the picture (use it over black) for t seconds (default 2.5), with a soft fade in and out. Waits unless wait is false."
+  },
+  "rig": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "id": {
+     "type": "string",
+     "req": true
+    },
+    "props": {
+     "type": "any"
+    },
+    "actors": {
+     "type": "any"
+    },
+    "drop": {
+     "type": "any"
+    },
+    "pivot": {
+     "type": "point"
+    },
+    "x": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "rot": {
+     "type": "number"
+    },
+    "scale": {
+     "type": "number"
+    },
+    "sway": {
+     "type": "any"
+    },
+    "t": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "wait": {
+     "type": "bool"
+    },
+    "release": {
+     "type": "bool"
+    }
+   },
+   "doc": "One shared transform for a set of props (ids, or a prefix ending in *) and actors: offset x / h (JSON px), rot (degrees, clockwise) and scale about pivot {x, y, h}, tweened over t (ease linear | fall | out | smooth); sway {x, h, rot, period} rocks it. Members keep their own positions, poses, prop_move and depth. Later steps with the same id add members or move it on; drop removes members; release ends it. Presentation only, gone when the cinematic ends."
+  },
+  "beam": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "params": {
+    "from": {
+     "type": "any",
+     "req": true
+    },
+    "to": {
+     "type": "point",
+     "req": true
+    },
+    "sweep": {
+     "type": "point"
+    },
+    "t": {
+     "type": "number"
+    },
+    "width": {
+     "type": "number"
+    },
+    "color": {
+     "type": "string"
+    },
+    "depth": {
+     "type": "number"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "A ray of light drawn in code from a point {x, y, h} or an actor's hand {actor, x (forward), h} to a point; sweep moves its far end there over t seconds (default 0.4). depth (room y) sorts it among the actors, so people nearer than that stand in front of it; without it the ray is drawn over everything. Presentation only."
+  },
+  "restore_camera": {
    "category": "camera",
    "runner": [
     "cinematic"
@@ -1113,7 +1257,43 @@
    },
    "doc": "Script: hero walks (with collision)."
   },
-  "move_to": {"category":"actor","runner":["script"],"blocking":"always","params":{"x":{"type":"number"},"y":{"type":"number"},"h":{"type":"number"},"t":{"type":"number"},"ease":{"type":"string"},"arc":{"type":"number"},"pose":{"type":"id"},"face":{"type":"dir"},"hold":{"type":"bool"}},"doc":"Script: kinematic hero move. hold=true retains kinematic control at the endpoint until another move or script cleanup."},
+  "move_to": {
+   "category": "actor",
+   "runner": [
+    "script"
+   ],
+   "blocking": "always",
+   "params": {
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "h": {
+     "type": "number"
+    },
+    "t": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "arc": {
+     "type": "number"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    },
+    "hold": {
+     "type": "bool"
+    }
+   },
+   "doc": "Script: kinematic hero move. hold=true retains kinematic control at the endpoint until another move or script cleanup."
+  },
   "go": {
    "category": "environment",
    "runner": [
@@ -1505,6 +1685,62 @@
   },
   "lighting": {
    "persistent": false
+  },
+  "follower": {
+   "persistent": true,
+   "doc": "{add: npc, distance?, speed?, transitions?: true|[rooms], if?} | {follow|wait|dismiss: npc} | {goto|place: npc, room?, marker | x, y}. design/rules/followers.md"
+  },
+  "encounter": {
+   "persistent": true,
+   "doc": "{reset: \"room/id\"} (resettable only) | {clear: \"room/id\"} (scripted resolution; rewards once). design/rules/encounter-persistence.md"
+  },
+  "status": {
+   "persistent": false,
+   "doc": "{apply: id, duration?, magnitude?, target?: enemy id} | {cure: [ids] | {tags: [..]}, target?}. design/rules/act2-systems.md"
+  },
+  "ward": {
+   "persistent": false,
+   "doc": "{id, kind, pos, radius, duration_s?, suppress?} | {remove: id}: a ward field for this room visit. design/rules/act2-systems.md"
+  },
+  "allegiance": {
+   "persistent": true,
+   "doc": "{from: faction, toward: faction, is: hostile|neutral|friendly|afraid|null}: a saved story change of relation. design/rules/act2-systems.md"
+  },
+  "mist_command": {
+   "persistent": false,
+   "doc": "{order: hold|retreat|release, target?}: authored story beat; creatures with ai.defies_warlocks refuse. design/rules/act2-systems.md"
+  },
+  "ally_action": {
+   "persistent": false,
+   "doc": "id of a content/ally_actions record, on cue. design/rules/act2-systems.md"
+  },
+  "clue": {
+   "persistent": true,
+   "doc": "{investigation, id}: records one clue once. design/rules/act2-systems.md"
+  },
+  "memory": {
+   "persistent": true,
+   "doc": "id of a content/memories record: plays as soon as the player is free; committed once. design/rules/act2-systems.md"
+  },
+  "devour": {
+   "persistent": true,
+   "doc": "spawn id: the scripted Devour of one named enemy (Alex). design/rules/act2-systems.md"
+  },
+  "drill": {
+   "persistent": false,
+   "doc": "id of a room drill, or \"stop\". design/rules/act2-systems.md"
+  },
+  "blindfold": {
+   "persistent": false,
+   "doc": "true | false: only pencilled previews are drawn. design/rules/act2-systems.md"
+  },
+  "route": {
+   "persistent": true,
+   "doc": "{begin: [leads], hubs?, order?, entries?} | {finish_hub: true|lead} | {switch: lead}. design/rules/act2-systems.md"
+  },
+  "catch_up": {
+   "persistent": true,
+   "doc": "{id, level}: one-time level catch-up of the controlled lead (GDD G6). design/rules/act2-systems.md"
   }
  },
  "conditions": [
@@ -1521,7 +1757,16 @@
   "any",
   "not",
   "quest",
-  "objective"
+  "objective",
+  "follower",
+  "encounter",
+  "route",
+  "status",
+  "suppressed",
+  "in_mist",
+  "relation",
+  "clues_gte",
+  "hero"
  ],
  "triggers": {
   "level_start": {
@@ -1612,6 +1857,135 @@
     "state"
    ],
    "doc": "A quest changes state (active, completed, failed)."
+  },
+  "follower": {
+   "keys": [
+    "npc",
+    "event"
+   ],
+   "doc": "A follower changes state. design/rules/act2-systems.md"
+  },
+  "follower_arrive": {
+   "keys": [
+    "npc",
+    "room",
+    "marker"
+   ],
+   "doc": "A follower arrives in a room with the leader, reaches a goto destination, or enters a named marker while following. design/rules/act2-systems.md"
+  },
+  "encounter_fail": {
+   "keys": [
+    "room",
+    "encounter"
+   ],
+   "doc": "An encounter objective failed (it re-arms). design/rules/act2-systems.md"
+  },
+  "ward": {
+   "keys": [
+    "event"
+   ],
+   "doc": "The hero enters or leaves a ward (enter, leave). design/rules/act2-systems.md"
+  },
+  "mist": {
+   "keys": [
+    "event"
+   ],
+   "doc": "The hero enters or leaves Mist; command. design/rules/act2-systems.md"
+  },
+  "evade": {
+   "keys": [
+    "how",
+    "foreseen"
+   ],
+   "doc": "An enemy attack missed the hero (dash, step, shot). design/rules/act2-systems.md"
+  },
+  "deflect": {
+   "keys": [],
+   "doc": "A projectile was struck down. design/rules/act2-systems.md"
+  },
+  "parry": {
+   "keys": [],
+   "doc": "A parry landed. design/rules/act2-systems.md"
+  },
+  "drill": {
+   "keys": [
+    "drill",
+    "step"
+   ],
+   "doc": "A drill step was completed. design/rules/act2-systems.md"
+  },
+  "sense": {
+   "keys": [
+    "mind"
+   ],
+   "doc": "The mind sweep found an authored mind. design/rules/act2-systems.md"
+  },
+  "trail": {
+   "keys": [
+    "trail",
+    "point"
+   ],
+   "doc": "A trail point was read. design/rules/act2-systems.md"
+  },
+  "scry": {
+   "keys": [
+    "prop"
+   ],
+   "doc": "A scrying device was read. design/rules/act2-systems.md"
+  },
+  "clue": {
+   "keys": [
+    "investigation",
+    "clue"
+   ],
+   "doc": "A clue was recorded. design/rules/act2-systems.md"
+  },
+  "memory": {
+   "keys": [
+    "memory"
+   ],
+   "doc": "A memory dive ended. design/rules/act2-systems.md"
+  },
+  "devour": {
+   "keys": [
+    "enemy",
+    "spawn"
+   ],
+   "doc": "Devour consumed an enemy. design/rules/act2-systems.md"
+  },
+  "stealth": {
+   "keys": [
+    "event",
+    "watcher"
+   ],
+   "doc": "A watcher spotted the hero. design/rules/act2-systems.md"
+  },
+  "restrain": {
+   "keys": [
+    "target",
+    "event"
+   ],
+   "doc": "A restraint ended (released, late, escaped). design/rules/act2-systems.md"
+  },
+  "ally": {
+   "keys": [
+    "ally"
+   ],
+   "doc": "An ally action ran. design/rules/act2-systems.md"
+  },
+  "prop": {
+   "keys": [
+    "prop",
+    "event"
+   ],
+   "doc": "A prop was broken, activated, pressed or released. design/rules/act2-systems.md"
+  },
+  "route": {
+   "keys": [
+    "event",
+    "lead"
+   ],
+   "doc": "A route hub was finished or the lead changed. design/rules/act2-systems.md"
   }
  },
  "track_kinds": {

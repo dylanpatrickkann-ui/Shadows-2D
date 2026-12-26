@@ -136,6 +136,14 @@ MAP = {
     "ENEMIES": ("dir", "content/enemies", "enemy"),
     "AIMOD": ("dir", "content/ai", "ai"),  # enemy AI behaviour modules (design/rules/enemy-ai.md)
     "RULES": ("file", "content/rules/mechanics.rules.json"),
+    # Act II gameplay foundations (design/rules/act2-systems.md)
+    "STATUSES": ("file", "content/rules/status_effects.statuses.json"),
+    "FACTIONS": ("file", "content/rules/factions.factions.json"),
+    "ACT2R": ("file", "content/rules/act2_systems.systems.json"),
+    "ALLYACT": ("dir", "content/ally_actions", "ally"),
+    "MEMORIES": ("dir", "content/memories", "memory"),
+    "LA2": ("file", "content/levels/test_act2_systems/test_act2_systems.level.json"),  # test arenas (tools/layout_act2_tests.py)
+    "LA2DLG": ("dir", "content/levels/test_act2_systems/dialogue"),
     "CAMPAIGN": ("file", "content/campaigns/book_one.campaign.json"),
     "ITEMS": ("dir", "content/items", "item"),  # item names/descriptions for give_item
     "PERC": ("file", "content/rules/perception.presentation.json"),  # perception profiles + cue library (presentation only)
@@ -155,5 +163,5 @@ MAP = {
 
 # Data-only masters (v4): the build strips "_" comment keys from them, and extract_prototype.py
 # never writes them back (the engine copy has no comments, so the repo file stays the master).
-DATA_ONLY = {"COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "PERC", "CINE", "EVENTS", "PORT", "QUESTS", "ACX", "ACFX", "ACP", "ASSET_POLICY"}
+DATA_ONLY = {"STATUSES", "FACTIONS", "ACT2R", "ALLYACT", "MEMORIES", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "PERC", "CINE", "EVENTS", "PORT", "QUESTS", "ACX", "ACFX", "ACP", "ASSET_POLICY"}
 
