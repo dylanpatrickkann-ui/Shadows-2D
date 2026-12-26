@@ -271,6 +271,9 @@
     standIn(T('obs_directory').area); step(DT); updTriggers(); const dirOk = S.atInspect && S.atInspect.id === 'obs_directory';
     standIn(T('obs_airship').area); step(DT); updTriggers(); const airOk = S.atInspect && S.atInspect.id === 'obs_airship';
     ok('Level 5: directory and airship looks still reachable and unambiguous', dirOk && airOk); }
+  // colliders carry their own "art" id: only a ward (art "barrier") is drawn as a ward (hospital walls and alley crates were striped over, fixed 2026-12-25)
+  { const da = drawArtBarrier; let n = 0; drawArtBarrier = () => { n++; }; try { const seen = []; for (const [lv, h, rooms] of [['infil', 'rose', ['staff_corridor', 'records_corridor', 'hospital_cross_corridor']], ['sneak', 'alex', ['alley_residential', 'alley_service', 'opening_street']]]) { HERO = h; begin(lv); for (const r of rooms) { enter(r); if (room.blocks.some(b => b.art)) seen.push(r); draw(); } }
+    ok('no collider is drawn as a light ward', !n && seen.length === 6, { n, seen }); } finally { drawArtBarrier = da; } }
   info.l6_draw_ms = (() => { HERO = 'rose'; begin('infil'); enter('medical_plaza'); const a = []; for (let i = 0; i < 20; i++) { const t0 = performance.now(); draw(); a.push(performance.now() - t0); } a.sort((x, y) => x - y); return +a[10].toFixed(2); })();
   } catch (e) { checks.push({ name: 'probe crashed: ' + e.message, ok: false, got: String(e.stack).slice(0, 400) }); }
   clear();

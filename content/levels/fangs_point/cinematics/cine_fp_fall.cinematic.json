@@ -298,66 +298,6 @@
         "actor": "evan"
        }
       }
-     },
-     {
-      "id": "e_go",
-      "at": {
-       "after": "say",
-       "offset": 0.3
-      },
-      "dur": 2.3,
-      "step": {
-       "move": {
-        "actor": "evan",
-        "x": 309,
-        "y": 211,
-        "t": 2.3,
-        "ease": "linear",
-        "face": "right"
-       }
-      }
-     }
-    ]
-   },
-   {
-    "id": "evan_walk",
-    "kind": "gameplay",
-    "clips": [
-     {
-      "id": "e_walk_on",
-      "at": {
-       "after": "say",
-       "offset": 0.15
-      },
-      "dur": 0,
-      "step": {
-       "effects": [
-        {
-         "npc_anim": {
-          "id": "fp_evan_descent",
-          "anim": "walk"
-         }
-        }
-       ]
-      }
-     },
-     {
-      "id": "e_walk_off",
-      "at": {
-       "after": "e_go",
-       "offset": 0
-      },
-      "dur": 0,
-      "step": {
-       "effects": [
-        {
-         "npc_anim": {
-          "id": "fp_evan_descent",
-          "anim": "idle"
-         }
-        }
-       ]
-      }
      }
     ]
    },
@@ -415,7 +355,7 @@
  },
  "end": [
   {
-   "set_flag": "test_fp_landed"
+   "set_flag": "fp_landed"
   },
   {
    "checkpoint": true

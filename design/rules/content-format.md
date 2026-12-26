@@ -224,6 +224,9 @@ Spawn keys `id`, `ai` (patch), `render` (look patch), `boss`, `stats` {hp_mult, 
 - `phone`: see design/rules/cinematics.md (reels).
 - `objective`: shows "Goal: ..." (text only). `board`: `"on"`/`"off"` puts Alex on/off his board.
 - `end_level`: a level id hands over to that level; `true` ends with the level's `end` text.
+- Every hand-over between campaign levels saves where the next level starts. The next level's own lead takes control with their own HP (2026-12-25).
+- Level `end.next` (2026-12-25): the completion card gets a Continue button into that level, and closing the page on the card continues there.
+  Level `end.completes`: a flag that closes the act; it is set and saved with the card, and Continue shows the card again.
 
 - `sanity`: number; negative = Sanity loss to the controlled warlock (reduced by Resilience), positive = restore.
 - `checkpoint` also autosaves (versioned save, see `content/campaigns/`).
@@ -275,6 +278,15 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
 - NPC `"walk_anim"`: the cast animation played while wandering (e.g. a dockworker carrying a crate).
 - A level that ends on a full cinematic fade opens the next level from black (1.4 s fade-in).
 
+
+## Followers and changing leads (2026-12-25; all optional, absent = old behaviour)
+- NPC `follow: {gap, dy, speed, leash, hold: {x, y, face}}` (JSON px): a story companion who keeps `gap` behind the controlled hero, on the
+  side he is already on, `dy` deeper or nearer. He starts beside the hero in every room and after a load. `hold` is where he stands clear while an
+  encounter runs. Movement only: never a target, never talked to (he cannot take the E key), never saved. Runs with the cast's `run` frames when fast.
+  A cinematic may use him as an actor; it takes over from wherever he stands.
+- Level `player.lead_rosters: {"<character>": "<group>"}`: which group's pockets a lead brings when the `lead` effect gives them control
+  (Fang's Point: Sophetia and Emera have their own). Such a level must not set `player.roster`.
+- Character `utility_requires: {"<utility>": "<flag>"}`: the innate utility opens with that story flag (GDD section 6: Telepathy).
 
 ## Haven morning additions (2026-12-19; all optional, absent = old behaviour)
 - Level `player.entry_from`: `{"<level id>": {"room", "spawn", "cinematic"}}`: where this level starts when that level hands over to it

@@ -263,7 +263,8 @@ st = segment("opening_street", "Street corner", [3, 1], 960, [
       {"objective": "Meet Evan."}]}],
     "notes": "Only required stop. Fires once Alex is grounded (never interrupts an ollie). The approved quiet look-back: Alex stays on the board, looks back toward home and pushes off (alex_scenes lookback0-5)."},
    {"id": "meet_evan_marker", "on": "enter", "once": True, "area": area(X(930), 0, Wt, D), "if": F("l4_guilt_scene_complete"),
-    "effects": [{"end_level": True}], "notes": "Temporary end marker: the Evan meeting is not authored yet."}],
+    "effects": [{"script": [{"fade": {"to": 1, "duration": 0.8}}, {"wait": 0.85}, {"end_level": "level5_the_study"}]}],
+    "notes": "Hands over to Level 5 (the train). The Evan meeting itself is not authored; Level 5 opens with both on board."}],
   {"from_service": at(30, 50)},
   notes="Segment C (release and reflection): bin and optional curb, then a clear stretch (x 520-960) for the guilt beat.")
 ALLEY = [res, ser, st]
@@ -286,8 +287,8 @@ def main():
                         "notes": "Bedroom at night: the approved tank-top outfit until Alex pulls on the charcoal hoodie (take_hoodie)."},
                        {"character": "alex", "if": ALL(F("l4_board_collected"), NF("l4_skate_started")), "carry": "board",
                         "notes": "Board under the arm while walking until the board goes down in the alley."}]}
-    L["end"] = {"title": "Level 4: traversal test complete",
-                "text": "Alex slipped out, survived the dumpster and skated toward Evan. The meeting with Evan isn't authored yet (temporary end marker)."}
+    L["end"] = {"title": "Level 4 complete",
+                "text": "Alex slipped out, survived the dumpster and skated toward Evan. (Fallback only: the level hands over to Level 5.)"}
     L["notes"] = ("Design: design/levels/level4_handoff/ (supersedes design/levels/level4_sneaking_out.md where they differ) and design/levels/level4_bedroom/. "
                   "Dialogue: design/dialogues/level4_sneaking_out_dialogue.md -> dialogue/. Art: interior_kit_atlas (bedroom) + level4_kit_atlas (art/requests/level4_extraction.json). "
                   "Layout: tools/layout_alex_bedroom.py (bedroom) and tools/layout_level4.py (everything else). No repair, scoring, tricks or powers.")

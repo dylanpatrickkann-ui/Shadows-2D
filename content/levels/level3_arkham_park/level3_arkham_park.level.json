@@ -1,10 +1,10 @@
 {
   "format": "shadows2d.level/1",
   "id": "level3_arkham_park",
-  "title": "Level 3: Arkham Park",
+  "title": "Level 3: Pomni Park",
   "order": "3",
-  "summary": "Evan visits Tim and discovers a medical study advertisement.",
-  "goal": "Find Tim, then investigate the notice wall.",
+  "summary": "Evan visits Ted and discovers a medical study advertisement.",
+  "goal": "Find Ted, then investigate the notice wall.",
   "player": {
     "party": [
       "evan"
@@ -22,7 +22,7 @@
   "rooms": [
     {
       "id": "outskirts",
-      "name": "Arkham Park outskirts",
+      "name": "Pomni Park outskirts",
       "size": {
         "w": 1280,
         "h": 360
@@ -461,7 +461,7 @@
           "locked_if": {
             "not_flag": "l3_tim_spoken"
           },
-          "locked_bark": "I should find Tim first."
+          "locked_bark": "I should find Ted first."
         }
       ],
       "triggers": [
@@ -869,7 +869,7 @@
     },
     {
       "id": "tim_apartment",
-      "name": "Tim’s apartment",
+      "name": "Ted’s apartment",
       "size": {
         "w": 240,
         "h": 135
@@ -1215,14 +1215,27 @@
               "set_flag": "l3_departed"
             },
             {
-              "todo": "Finish Level 3 at the east edge; hand over to level4_new_innsmouth (New Innsmouth Hospital) once that level exists."
+              "script": [
+                {
+                  "fade": {
+                    "to": 1,
+                    "duration": 0.8
+                  }
+                },
+                {
+                  "wait": 0.85
+                },
+                {
+                  "end_level": "level4_sneaking_out"
+                }
+              ]
             }
           ],
           "once": true,
           "if": {
             "flag": "l3_flyer_read"
           },
-          "notes": "TRANSITION level4_new_innsmouth is an unresolved hook: shows the Level 3 completion screen until it exists."
+          "notes": "Hands over to Level 4 (the same night, Alex at home). Approved order: design/gdd/campaign_map.md 1.5 -> 1.6."
         },
         {
           "id": "arkham_depart_reminder",

@@ -1,6 +1,6 @@
 # Current art objectives
 
-**Last reviewed:** 2026-12-24 (Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
+**Last reviewed:** 2026-12-25 (Act I plays end to end; visible gaps in play order: [polish backlog](design/levels/act_one_polish_backlog.md), section 2. 2026-12-24: Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
 **Current focus:** Complete and polish Act I / Haven through the fall of the Blue Rose.
 **Purpose:** Read this first when asked what art we need, what to generate next, or where art production left off. This is a short, living priority list, not a duplicate asset registry or a claim that every listed proposal is author-approved.
 
@@ -18,7 +18,7 @@ All character art must match the approved illustrated Evan benchmark (`art/sourc
 
 ## Fang's Point finale: art complete (author, 2026-12-24)
 
-**No new Fang's Point art is requested.** Every beat from Xeras's entrance to the sea plays in the draft level `test_fangs_point` with approved art; in-engine review found no gap that needs a drawing. **Author review of the staging is pending**, so nothing here is DONE. Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [finale](design/levels/fangs_point/finale_2026_12_24_review.webp), [split and descent](design/levels/fangs_point/continuation_2026_12_24_review.webp).
+**No new Fang's Point art is requested.** Every beat from Xeras's entrance to the sea plays in the campaign level `fangs_point` with approved art; in-engine review found no gap that needs a drawing. **Author review of the staging is pending**, so nothing here is DONE. Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [finale](design/levels/fangs_point/finale_2026_12_24_review.webp), [split and descent](design/levels/fangs_point/continuation_2026_12_24_review.webp).
 
 **Status words here:** *source* = approved original filed; *processed* = cut and registered; *integrated* = plays in the engine; *review* = the author has accepted the staging.
 
@@ -48,15 +48,15 @@ Sophetia's light is drawn in code (`beam`, `motes`): never commission light spri
 
 ### Open, no art needed
 
-- [ ] **AUTHOR REVIEW.** Play "Fang's Point blocking" from the Guardian, or start at the window or the gunship.
+- [ ] **AUTHOR REVIEW.** Play the act from New game, or the test menu's "Fang's Point: …" entries.
 - [x] **DECIDED (author, 2026-12-24).** Both forward drive pairs die. The "End of Act I" card stays where it cuts into the fall, for now.
-- [ ] **ENGINE.** Sound; a follower, so Sophetia can pull Evan along below.
+- [x] **ENGINE (2026-12-25).** Followers: Evan behind Sophetia, the party on the concourse, Rose beside Alex. Still open: sound.
 
 ### Optional, only if the author sees it in review
 
-- [ ] **CHECK — Rose, HD single sheet.** Idle, walk and run in the street coat. The finale covers her with key poses; she still has no HD walk for playable scenes. See Rose under P2/P3.
+- [ ] **CHECK — Rose, HD single sheet.** Idle, walk and run in the street coat. Now visible in play: as a follower she walks the concourse and runs to the window at density 1 beside density 4 and 6 figures. See Rose under P2/P3 and the [polish backlog](design/levels/act_one_polish_backlog.md).
 
-Sources: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md), [scene brief](design/gdd/briefs/fangs_point.md). The level is a draft test, not a shipped campaign finale.
+Sources: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md), [scene brief](design/gdd/briefs/fangs_point.md). Since 2026-12-25 it is the campaign's Act I finale; author review of the staging is pending.
 
 ## P1 — Maintenance room (first-magick / telekinesis tutorial)
 
@@ -117,7 +117,7 @@ The bar conversation and background population are implemented. Source: [Skyway 
 - [ ] **CHECK — Tim.** Sale-board beard continuity and distinct half-vial handoff; confirm ichor visual consistency before redraw.
 - [ ] **CHECK — Hospital escape.** Verify paired hospital actions, HD versions of legacy scene overrides and outfit consistency; only supplement confirmed holes.
 - [ ] **CHECK — Opening.** District lights going out, red fluid flow in Project tubes, Haven cyan light reveal and institutional emblem; review only currently unresolved gaps.
-- [ ] **STAGE — Entire Haven route.** Play through and replace visible placeholders; author frame approval, runtime staging and audio are separate from artwork production.
+- [ ] **STAGE — Entire Haven route.** Connected and played end to end 2026-12-25; what still looks unfinished is listed in the [polish backlog](design/levels/act_one_polish_backlog.md); author frame approval, runtime staging and audio are separate from artwork production.
 
 Source: [non-background art status](design/non_background_art_status.md) (older audit; use current packs and integration records instead of treating its old gaps as definitive).
 

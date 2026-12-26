@@ -98,14 +98,14 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 
 ## Follow-up work the decisions create
 1. **D2 two currencies:** engine wallets (`S.marks` today) → dollars and crowns; rename Level 3 prices; merchant data.
-2. **D3 Pomni Park:** player-facing strings in `content/levels/level3_arkham_park/` (id unchanged).
+2. **D3 Pomni Park:** player-facing strings in `content/levels/level3_arkham_park/` (id unchanged). **Applied 2026-12-25.**
 3. **D6 Tim's lines:** needs the manuscript's Ch2 exchange.
 4. **G3, D8:** reflected in [briefs/fangs_point.md](briefs/fangs_point.md).
 5. **D5:** Valeport removed from the campaign map; Gretta's first appearance moves to Act II.
 6. **D11:** the boss tracker and roadmap now say golden locket.
 7. **D21, D25, D26:** recorded in `design/adaptation/decision_log.md` for the bible.
 8. **D22:** roof vision layer in `prologue_party` (Evan sketched-hallucination pool, perception cue at the inhale).
-9. **Ted:** player-facing "Tim" → "Ted" in Level 3 (NPC name, speaker labels, "Tim's apartment"); ids unchanged.
+9. **Ted:** player-facing "Tim" → "Ted" in Level 3 (NPC name, speaker labels, "Tim's apartment"); ids unchanged. **Applied 2026-12-25.**
 10. **Chuck 6 ft 11 in:** rescale Chuck's sprites relative to Evan (5 ft 11 in) in every scene he appears in.
 
 ## Bestiary checkpoint (2026-12-08)

@@ -186,16 +186,16 @@
   // guilt beat: waits for the ground, then the only required stop
   { enter('opening_street'); const g = T('guilt_beat'); Object.assign(p, { x: jx(g.area.x) - 70, z: 50, y: 0, vx: 300, vz: 0, on: true, board: true, face: 1, hurtT: 0 });
     pressed.jump = 1; keys = { right: true, jump: true }; let startedAir = false;
-    for (let i = 0; i < 60; i++) { step(DT); if (S.run && !p.on) startedAir = true; if (p.on && i > 5) break; } keys = {};
+    for (let i = 0; i < 60; i++) { step(DT); if (S.run && !p.on) startedAir = true; if (p.on && i > 5) break; } keys = {}; p.vx = Math.min(p.vx, 110);   // an easy pace: at full speed he rolls on through the two lines and stops at the corner, where the level hands over
     // approved quiet look-back (2026-12-03 art): Alex stays on the board facing the road and turns his head back toward home
     let faced = false, stopped = false; for (let i = 0; i < 2000; i++) { step(DT); if (dlg.length) tick(); if (S.run && S.run.cur && S.run.cur.wait && p.pose && p.pose.n === 'lookback') { faced = true; stopped = Math.hypot(p.vx, p.vz) < 1; } if (S.flags.l4_guilt_scene_complete && !S.run) break; }
     ok('guilt beat never starts mid-ollie (waits for landing)', !startedAir, null);
     ok('quiet stretch: coasts to a stop, looks back, then resumes on the board with control back', faced && stopped && S.flags.l4_guilt_scene_complete && p.board && p.face > 0 && !S.run, { faced, stopped, board: p.board });
     const sv = readSave(); ok('checkpoint after the guilt beat; reload returns control', sv && sv.cp && sv.cp.room === 'opening_street', sv && sv.cp);
-    p.x = jx(g.area.x) - 30; tick(30); p.x = jx(g.area.x + 5); tick(30); ok('guilt beat does not replay', !S.run, null); }
+    for (const x of [jx(g.area.x) - 30, jx(g.area.x + 5)]) { p.x = x; p.vx = 0; for (let i = 0; i < 30; i++) step(DT); } ok('guilt beat does not replay', !S.run && rk === 'opening_street', { rk }); }
   // end marker
-  { const e = T('meet_evan_marker'); p.x = jx(e.area.x) - 10; p.z = 60; keys = { right: true }; for (let i = 0; i < 200 && running; i++) { step(DT); if (dlg.length) tick(); } keys = {};
-    ok('temporary end marker finishes the level with the placeholder text', !running && document.getElementById('endh').textContent.includes('Level 4') && document.getElementById('endtxt').textContent.includes("isn't authored yet"), document.getElementById('endh').textContent); }
+  { const e = T('meet_evan_marker'); p.x = jx(e.area.x) - 10; p.z = 60; keys = { right: true }; const inv = S.inv.length, marks = S.marks; for (let i = 0; i < 300 && LEVEL === 'sneak'; i++) { step(DT); if (dlg.length) tick(); } keys = {};
+    ok('the end of the street hands over to the train as Evan', running && LEVEL === 'study' && HERO === 'evan' && rk === 'air_train' && S.inv.length === inv && S.marks === marks, { LEVEL, HERO, rk }); }
   checks.push({ name: 'measured: ' + JSON.stringify({ run: Math.round(R0), top: Math.round(m60.top), tTop: +(m60.tTop || 0).toFixed(2), coast_s: +m60.coast.toFixed(2), coast_px: Math.round(m60.coastPx), brake_s: +m60.brake.toFixed(2), steer: [Math.round(m60.steer0), Math.round(m60.steerTop)], apex: +m60.apex.toFixed(1), air: +m60.air.toFixed(2), air_px: Math.round(m60.airDist) }), ok: true });
   ok('no marks earned, no items, no powers in Level 4', S.marks === 0 && S.inv.length === 0 && !S.flags.awakening_alex, { marks: S.marks, inv: S.inv });
   running = true;

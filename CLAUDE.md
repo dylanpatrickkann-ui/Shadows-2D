@@ -33,6 +33,9 @@ Read `README.md` for the layout and the four rules. Short version:
 - After any engine change: `python tests/regression/harness.py run` must print OK (it serves the page with the repo's
   artwork via `tools/proto_serve.py`, pins every asset for the probes, then runs the unpinned asset-loading test). A baseline value may only change if
   it is added to `tests/regression/expected_changes.json` with a reason.
+- Whole campaign: `python tests/e2e/campaign.py` plays New Game to the end of Act I through the keyboard (`tests/e2e/README.md`). Run it after
+  any change to hand-overs, checkpoints, leads, cinematics' ends or player input; give a new campaign level its route in `tests/e2e/routes.js`
+  and its place in `content/campaigns/book_one.campaign.json` (the list is the play order; `./shadows campaign check` fails on a gap).
 - The prologue's room master and dialogue, including the rooftop scene, live in
   `content/levels/prologue_party/`. The prototype build injects both through `tools/proto_map.py`.
 - Character appearance, animation and actions (`design/rules/character-appearance.md`): costumes in `content/costumes/`,

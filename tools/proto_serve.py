@@ -59,7 +59,10 @@ def serve(page_html=None, root=ROOT):
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "max-age=3600")
             self.end_headers()
-            self.wfile.write(data)
+            try:
+                self.wfile.write(data)
+            except (BrokenPipeError, ConnectionResetError):   # the page was closed or reloaded while loading
+                pass
 
         def log_message(self, *a):
             pass

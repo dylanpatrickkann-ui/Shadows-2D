@@ -18,7 +18,7 @@
 
   begin('party');
   ok('campaign and runtime lookup both identify the authored prologue',
-    CAMPAIGN.levels[0] === 'prologue_party' && LEVEL_BY_ID.prologue_party === 'party' &&
+    CAMPAIGN.levels[2] === 'prologue_party' && LEVEL_BY_ID.prologue_party === 'party' &&
     PROLOGUE.rooms.length === 4 && serialize().level === 'prologue_party');
   ok('arrival dialogue preserves the speaker order', dlg.map(line => line.who).join(',') === 'Alex,Alex,');
   advance();

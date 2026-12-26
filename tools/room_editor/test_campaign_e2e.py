@@ -78,7 +78,7 @@ def main():
                 check("13. without the register, no planning unit is shown as content (and the tab says why)", "PR #16" in tab)
             real = {x["id"]: x["status"] for x in json.loads((ROOT / "design/gdd/production/open_decisions.json").read_text(encoding="utf-8"))["decisions"]}
             check("author decisions are listed with their recorded status, none resolved by the Studio", {x["id"]: x["status"] for x in d["model"]["decisions"]} == real and real.get("hub_interleaving") == "open", d["model"]["decisions"])
-            check("continuity findings include the approved renames still open in Level 3", any(f.get("rule") == "pomni_park_name" for f in d["findings"]))
+            check("continuity findings show the approved text change still open (dollars), and no longer the applied Level 3 renames", any(f.get("rule") == "haven_dollars" for f in d["findings"]) and not any(f.get("rule") in ("pomni_park_name", "dealer_named_ted") for f in d["findings"]))
             r = A("return await Studio.campaign.simulate(['level2_breakfast', 'emera_drone_bay'], 3000)")
             check("15. the bounded progression search runs from the Studio", [x["verdict"] for x in r["results"]] == ["proven_reachable", "proven_reachable"], r["results"])
             A("await Studio.campaign.openLevel('level3_arkham_park', 'boulevard')")

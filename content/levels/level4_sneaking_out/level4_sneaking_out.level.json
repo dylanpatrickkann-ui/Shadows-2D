@@ -3886,10 +3886,23 @@
      },
      "effects": [
       {
-       "end_level": true
+       "script": [
+        {
+         "fade": {
+          "to": 1,
+          "duration": 0.8
+         }
+        },
+        {
+         "wait": 0.85
+        },
+        {
+         "end_level": "level5_the_study"
+        }
+       ]
       }
      ],
-     "notes": "Temporary end marker: the Evan meeting is not authored yet."
+     "notes": "Hands over to Level 5 (the train). The Evan meeting itself is not authored; Level 5 opens with both on board."
     }
    ],
    "notes": "Segment C (release and reflection): bin and optional curb, then a clear stretch (x 520-960) for the guilt beat."
@@ -3897,7 +3910,7 @@
  ],
  "notes": "Design: design/levels/level4_handoff/ (supersedes design/levels/level4_sneaking_out.md where they differ) and design/levels/level4_bedroom/. Dialogue: design/dialogues/level4_sneaking_out_dialogue.md -> dialogue/. Art: interior_kit_atlas (bedroom) + level4_kit_atlas (art/requests/level4_extraction.json). Layout: tools/layout_alex_bedroom.py (bedroom) and tools/layout_level4.py (everything else). No repair, scoring, tricks or powers.",
  "end": {
-  "title": "Level 4: traversal test complete",
-  "text": "Alex slipped out, survived the dumpster and skated toward Evan. The meeting with Evan isn't authored yet (temporary end marker)."
+  "title": "Level 4 complete",
+  "text": "Alex slipped out, survived the dumpster and skated toward Evan. (Fallback only: the level hands over to Level 5.)"
  }
 }

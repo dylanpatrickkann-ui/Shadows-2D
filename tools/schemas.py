@@ -34,6 +34,7 @@ CHARACTER = obj(
         "trees": {**IDS, "minItems": 3, "maxItems": 3},
         "utilities": {**IDS, "minItems": 1, "maxItems": 2},
         "art_requires_flag": ID, "story_grants": {"type": "array"},
+        "utility_requires": {"type": "object", "additionalProperties": ID},   # innate utility -> story flag that opens it (GDD §6, G1)
         "abilities": {"type": "array"},
     },
 )
@@ -247,6 +248,10 @@ ROOM_PAINTING = obj(["image", "top", "height"], {
     }, extra=False)},
 }, extra=False)
 PAINTED_NPC_CLIP = NUM
+# NPC "follow": a story companion who keeps close to the controlled hero (design/rules/content-format.md "Followers"). JSON px, px/s.
+NPC_FOLLOW = obj([], {"gap": {"type": "number", "minimum": 12, "maximum": 160}, "dy": {"type": "number", "minimum": -60, "maximum": 60},
+                      "speed": {"type": "number", "exclusiveMinimum": 0, "maximum": 400}, "leash": {"type": "number", "minimum": 40},
+                      "hold": obj(["x", "y"], {"x": NUM, "y": NUM, "face": {"enum": ["left", "right"]}}, extra=False)}, extra=False)
 
 # Anchored interactions share the runtime's near-object checks and named room spawns.
 POINT = obj(["x", "y"], {"x": NUM, "y": NUM}, extra=False)
@@ -542,6 +547,7 @@ SCHEMAS = {  # file suffix -> (schema id, schema)
     "control_hint": ("shadows2d.control_hint/1", CONTROL_HINT),
     "room_painting": ("shadows2d.room_painting/1", ROOM_PAINTING),
     "painted_npc_clip": ("shadows2d.painted_npc_clip/1", PAINTED_NPC_CLIP),
+    "npc_follow": ("shadows2d.npc_follow/1", NPC_FOLLOW),
     "room_lighting": ("shadows2d.room_lighting/1", ROOM_LIGHTING),  # fragment, checked per room by validate.py
     "lighting_change": ("shadows2d.lighting_change/1", LIGHTING_CHANGE),  # the "lighting" effect / script / cinematic step
     "presentation": ("shadows2d.perception/1", PERCEPTION),  # content/rules/perception.presentation.json

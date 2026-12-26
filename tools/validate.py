@@ -500,6 +500,38 @@ def painting_checks(docs):
     return errors
 
 
+def story_flow_checks(docs, by_type, flags):
+    """Followers, leads that change inside a level, completion cards that continue, and utilities opened by the story."""
+    errors = []
+    for rel, tname, data in docs:
+        if tname == "character":
+            for uid, flag in (data.get("utility_requires") or {}).items():
+                if uid not in data.get("utilities", []):
+                    errors.append(f"{rel}: utility_requires names {uid!r}, which is not one of the character's utilities")
+                if flag not in flags:
+                    errors.append(f"{rel}: utility_requires.{uid}: unknown flag {flag!r}")
+        if tname != "level" or str(data.get("id", "")).startswith("__"):
+            continue
+        player, end = data.get("player") or {}, data.get("end") or {}
+        for c in player.get("lead_rosters") or {}:
+            if c not in by_type["character"]:
+                errors.append(f"{rel}: player.lead_rosters: unknown character {c!r}")
+        if player.get("lead_rosters") and player.get("roster"):
+            errors.append(f"{rel}: a level with player.lead_rosters must not set player.roster (a save made with another lead would come back as the first one)")
+        if end.get("next") and end["next"] not in by_type["level"]:
+            errors.append(f"{rel}: end.next: unknown level {end['next']!r}")
+        if end.get("completes") and end["completes"] not in flags:
+            errors.append(f"{rel}: end.completes: unknown flag {end['completes']!r}")
+        for room in data.get("rooms", []):
+            for npc in room.get("npcs", []):
+                if "follow" in npc:
+                    where = f"{rel}: room {room.get('id')}: NPC {npc.get('id')}: follow"
+                    errors += schema_errors(where, "npc_follow", npc["follow"])
+                    if npc.get("dialogue") or npc.get("wander") or npc.get("cinematic"):
+                        errors.append(f"{where}: a follower cannot be talked to and cannot wander")
+    return errors
+
+
 def lighting_checks(docs):
     """rooms[].lighting objects: schema fragment + unique source ids + prop bindings that resolve."""
     errors = []
@@ -920,6 +952,7 @@ def main():
     ce += visual_scale_checks(docs)
     ce += lighting_checks(docs)
     ce += painting_checks(docs)
+    ce += story_flow_checks(docs, by_type, flags)
     ce += scene_content_checks(docs)
     ce += hero_seating_checks(docs)
     ce += infiltration_checks(docs, flags)

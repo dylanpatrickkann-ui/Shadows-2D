@@ -1,0 +1,48 @@
+name: Play the campaign end to end
+# New Game to the end of Act I through the keyboard, in several ways (tests/e2e/README.md): read, skipped, closed and continued,
+# every fight lost once. About ten minutes. Artwork is read from the checkout, nothing is committed.
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - 'content/**'
+      - 'art/atlases/**'
+      - 'engine/**'
+      - 'tools/build_prototype.py'
+      - 'tools/proto_map.py'
+      - 'tools/cinefx.py'
+      - 'tests/e2e/**'
+      - '.github/workflows/campaign-e2e.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: campaign-e2e-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright pillow numpy jsonschema
+      - run: python tools/validate.py
+      - run: python tools/campaignfx.py check
+      - run: python tools/build_prototype.py
+      - name: Play Act I
+        env:
+          CHROME_EXECUTABLE: /usr/bin/google-chrome
+        run: python tests/e2e/campaign.py --shots build/e2e_shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-e2e
+          path: |
+            build/e2e_campaign_latest.json
+            build/e2e_shots/
+          retention-days: 14
