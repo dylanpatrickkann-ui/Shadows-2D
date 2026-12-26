@@ -8,13 +8,19 @@ Lead: Alex. Rooms: 14. Quests: 5. State: playable greybox; all text marked `[Pla
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| A4.q1 | The Road Ahead (`act2_a4_q1`) | mandatory | 5 | core progression |  |
-| A4.q2 | Not Like Last Time (`act2_a4_q2`) | mandatory | 14 | power_pull_alex (tracking pull) | How Rose's later fever (Ch14/Ch16) fits with her healing in A3 is an open continuity question; nothing here mentions it |
-| A4.q3 | The Shortest Distance (`act2_a4_q3`) | optional | 4 | disc_037 |  |
-| A4.q4 | Spare Parts (`act2_a4_q4`) | optional | 5 | fixed payment (needs crowns) |  |
-| A4.q5 | One More Round (`act2_a4_q5`) | optional | 3 | none | Dice rules and any stake are not decided: the game is a conversation for now |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| A4.q1 | The Road Ahead (`act2_a4_q1`) | mandatory | 5 | 255 | core progression |  |
+| A4.q2 | Not Like Last Time (`act2_a4_q2`) | mandatory | 14 | 115 | power_pull_alex (tracking pull) | How Rose's later fever (Ch14/Ch16) fits with her healing in A3 is an open continuity question; nothing here mentions it |
+| A4.q3 | The Shortest Distance (`act2_a4_q3`) | optional | 4 | 120 | disc_037 |  |
+| A4.q4 | Spare Parts (`act2_a4_q4`) | optional | 5 | 120 | fixed payment (needs crowns) |  |
+| A4.q5 | One More Round (`act2_a4_q5`) | optional | 3 | 120 | none | Dice rules and any stake are not decided: the game is a conversation for now |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `a4_ruin_a`: What is left of the company. 45 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -49,10 +55,10 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
-| `mercenary_captain` | code-drawn placeholder | none: bestiary entry only |  |
 | `swordsman` | code-drawn placeholder | A12 |  |
-| `spearman` | code-drawn placeholder | A12 |  |
 | `archer` | code-drawn placeholder | A12 |  |
+| `mercenary_captain` | code-drawn placeholder | none: bestiary entry only |  |
+| `spearman` | code-drawn placeholder | A12 |  |
 
 ### Props and story objects
 

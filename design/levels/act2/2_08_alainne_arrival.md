@@ -8,9 +8,9 @@ Lead: Alex. Rooms: 3. Quests: 1. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.08 | Slow us down is all (`act2_av_arrival`) | mandatory | 5 | none | Conspicuousness (eye glow in the dark, E12) has no approved mechanic: only the lantern beat is playable |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.08 | Slow us down is all (`act2_av_arrival`) | mandatory | 5 | 150 | none | Conspicuousness (eye glow in the dark, E12) has no approved mechanic: only the lantern beat is playable |
 
 ## Rooms and scenery
 

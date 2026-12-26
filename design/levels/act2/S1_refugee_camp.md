@@ -8,13 +8,19 @@ Lead: Sophetia. Rooms: 10. Quests: 5. State: playable greybox; all text marked `
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| S1.q3 | The Leylines (`act2_s1_q3`) | mandatory | 5 | the leyline map |  |
-| S1.q1 | Scavengers (`act2_s1_q1`) | mandatory | 7 | core progression |  |
-| S1.q2 | Illness of the Mind and Soul (`act2_s1_q2`) | optional | 3 | a calmer tent |  |
-| S1.q4 | Forearmed (`act2_s1_q4`) | optional | 4 | a guarded perimeter |  |
-| S1.q5 | The Corpse Taker (`act2_s1_q5`) | optional | 4 | families can mourn |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| S1.q3 | The Leylines (`act2_s1_q3`) | mandatory | 5 | 130 | the leyline map |  |
+| S1.q1 | Scavengers (`act2_s1_q1`) | mandatory | 7 | 170 | core progression |  |
+| S1.q2 | Illness of the Mind and Soul (`act2_s1_q2`) | optional | 3 | 60 | a calmer tent |  |
+| S1.q4 | Forearmed (`act2_s1_q4`) | optional | 4 | 60 | a guarded perimeter |  |
+| S1.q5 | The Corpse Taker (`act2_s1_q5`) | optional | 4 | 60 | families can mourn |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `s1_crypt`: The unquiet crypt. 30 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -46,14 +52,14 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `shambler` | code-drawn placeholder | none: bestiary entry only |  |
+| `skeleton` | code-drawn placeholder | none: bestiary entry only |  |
 | `witch_hunter` | code-drawn placeholder | none: bestiary entry only | Witch Hunter sheet (shared human sword set, long coat) |
 | `bandit` | code-drawn placeholder | A11 |  |
 | `highwayman` | code-drawn placeholder | A11 |  |
 | `couronne_horror` | code-drawn placeholder | A13 (Maw at boss scale) | none by default: scale the Maw sheet when it exists |
 | `brigand` | code-drawn placeholder | A11 |  |
 | `poacher` | code-drawn placeholder | A11 |  |
-| `shambler` | code-drawn placeholder | none: bestiary entry only |  |
-| `skeleton` | code-drawn placeholder | none: bestiary entry only |  |
 | `animator` | code-drawn placeholder | none: bestiary entry only |  |
 
 ### Props and story objects

@@ -54,7 +54,7 @@ TYPES = {
 # requested but NOT exposed: no engine mechanic exists yet (design/rules/narrative.md "Unsupported objective types")
 UNSUPPORTED = {}   # Phase 7A: escort and protect are supported through the follower framework
 TRIGGERS = ["room_enter", "npc", "dialogue_node", "flag", "item", "encounter_clear", "utility", "cinematic_end", "event_end", "follower_arrive"]   # objectives use complete_quest for other quests
-REWARD_EFFECTS = {"give_item", "add_marks", "transfer_marks", "set_flag", "objective", "quest", "bark"}   # values are authored, never defaulted
+REWARD_EFFECTS = {"give_item", "add_marks", "transfer_marks", "xp", "set_flag", "objective", "quest", "bark"}   # values are authored, never defaulted
 BOOK_ONE_LEADS = {"evan", "alex", "sophetia"}
 
 

@@ -32,7 +32,7 @@ AI_ACTS = {"goto", "attack", "set", "add", "say", "bark", "heal", "invulnerable"
            "status", "self_status", "expose", "ward", "barrier", "shield_ally", "heal_ally", "rally", "order", "fly", "illusions", "end_illusions"}
 DISPOSITIONS = {"hostile", "neutral", "afraid", "friendly"}
 LEVEL_EFFECTS = {"follower", "encounter", "allegiance", "mist_command", "ally_action", "clue", "memory", "devour", "drill", "blindfold", "route",
-                 "catch_up", "event", "quest", "cinematic", "set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "bark",
+                 "catch_up", "event", "quest", "cinematic", "set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "xp", "sanity", "bark",
                  "anim", "unlock_exit", "start_dialogue", "start_encounter", "end_level", "checkpoint", "todo", "script",
                  "npc_anim", "enemy_anim", "objective", "board", "perception", "perception_clear", "intrusion"}
 EVENTS = {"spawn", "aggro", "hurt", "ally_hurt", "staggered", "attack_start", "hit_player", "player_evaded", "blocked",

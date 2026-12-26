@@ -656,6 +656,30 @@
      ]
     },
     {
+     "id": "back_s2_catacombs_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "s2_catacombs",
+       "id": "s2_catacombs_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "s2_catacombs/s2_catacombs_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q3_control_a",
      "area": {
       "x": 399,
@@ -2049,6 +2073,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 45
+      }
      ]
     }
    ],
@@ -2195,6 +2224,30 @@
    ],
    "triggers": [
     {
+     "id": "go_s2_catacombs_patrol",
+     "area": {
+      "x": 585,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "s2_catacombs",
+        "id": "s2_catacombs_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "s2_catacombs_patrol"
+      }
+     ]
+    },
+    {
      "id": "go_s2_q4_dead",
      "area": {
       "x": 286,
@@ -2229,6 +2282,56 @@
     }
    ],
    "encounters": [
+    {
+     "id": "s2_catacombs_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "shambler",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 35
+      }
+     ],
+     "notes": "PATROL: The restless dead. Optional and repeatable."
+    },
     {
      "id": "s2_q4_dead",
      "lock_room": true,
@@ -2267,6 +2370,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 30
       }
      ]
     }
@@ -3500,6 +3608,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 200
       }
      ]
     }

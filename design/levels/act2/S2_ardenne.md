@@ -8,13 +8,19 @@ Lead: Sophetia. Rooms: 9. Quests: 5. State: playable greybox; all text marked `[
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| S2.q1 | The Trail of Ash (`act2_s2_q1`) | mandatory | 8 | core progression | The missing investigator's fate is open and never stated |
-| S2.q2 | Those We Saved (`act2_s2_q2`) | optional | 4 | a better quarter |  |
-| S2.q3 | Academic Disagreement (`act2_s2_q3`) | optional | 4 | knowledge | Exact reactions and their wording need worldbuilding review |
-| S2.q4 | Light Beneath the Earth (`act2_s2_q4`) | optional | 4 | disc_049 and disc_050 |  |
-| S2.q5 | A Mage's Duty (`act2_s2_q5`) | optional | 6 | a neighbour kept | The creature is not chosen: a stoneback stands in |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| S2.q1 | The Trail of Ash (`act2_s2_q1`) | mandatory | 8 | 350 | core progression | The missing investigator's fate is open and never stated |
+| S2.q2 | Those We Saved (`act2_s2_q2`) | optional | 4 | 80 | a better quarter |  |
+| S2.q3 | Academic Disagreement (`act2_s2_q3`) | optional | 4 | 80 | knowledge | Exact reactions and their wording need worldbuilding review |
+| S2.q4 | Light Beneath the Earth (`act2_s2_q4`) | optional | 4 | 80 | disc_049 and disc_050 |  |
+| S2.q5 | A Mage's Duty (`act2_s2_q5`) | optional | 6 | 80 | a neighbour kept | The creature is not chosen: a stoneback stands in |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `s2_catacombs`: The restless dead. 35 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -45,9 +51,9 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
-| `ardenne_stalker` | code-drawn placeholder | A16 (Stalker plus one arm effect) | none by default: Stalker sheet plus a stretch effect for the arm |
 | `skeleton` | code-drawn placeholder | none: bestiary entry only |  |
 | `shambler` | code-drawn placeholder | none: bestiary entry only |  |
+| `ardenne_stalker` | code-drawn placeholder | A16 (Stalker plus one arm effect) | none by default: Stalker sheet plus a stretch effect for the arm |
 | `stoneback` | code-drawn placeholder | none: bestiary entry only |  |
 
 ### Props and story objects

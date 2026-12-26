@@ -8,13 +8,19 @@ Lead: Sophetia. Rooms: 11. Quests: 5. State: playable greybox; all text marked `
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| S3.q1 | Death from Above (`act2_s3_q1`) | mandatory | 6 | core progression |  |
-| S3.q2 | An Unseen Enemy (`act2_s3_q2`) | optional | 4 | disc_053 is separate | The missing soldiers' fates are open and not stated |
-| S3.q3 | A Fortress of Light (`act2_s3_q3`) | optional | 3 | visible wards in the siege (no required advantage) |  |
-| S3.q4 | The Price of Courage (`act2_s3_q4`) | optional | 4 | disc_056 is separate; the survivors come home |  |
-| S3.q5 | Intelligence and Intent (`act2_s3_q5`) | optional | 4 | understanding |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| S3.q1 | Death from Above (`act2_s3_q1`) | mandatory | 6 | 400 | core progression |  |
+| S3.q2 | An Unseen Enemy (`act2_s3_q2`) | optional | 4 | 100 | disc_053 is separate | The missing soldiers' fates are open and not stated |
+| S3.q3 | A Fortress of Light (`act2_s3_q3`) | optional | 3 | 100 | visible wards in the siege (no required advantage) |  |
+| S3.q4 | The Price of Courage (`act2_s3_q4`) | optional | 4 | 100 | disc_056 is separate; the survivors come home |  |
+| S3.q5 | Intelligence and Intent (`act2_s3_q5`) | optional | 4 | 100 | understanding |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `s3_tunnels`: Machines in the tunnels. 40 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -47,11 +53,11 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `tick` | code-drawn placeholder | A15 |  |
 | `construct_drone_swarm` | drone_illustrated_atlas (in game) | none: bestiary entry only |  |
 | `shrike` | code-drawn placeholder | A15 |  |
 | `swordsman` | code-drawn placeholder | A12 |  |
 | `spearman` | code-drawn placeholder | A12 |  |
-| `tick` | code-drawn placeholder | A15 |  |
 | `construct_gunner` | code-drawn placeholder | none: bestiary entry only |  |
 | `warhawk` | code-drawn placeholder | none: bestiary entry only | Warhawk sheet: hover, land, take off, cannon, claw, Tick release, exposed machinery |
 

@@ -8,9 +8,9 @@ Lead: Evan. Rooms: 3. Quests: 1. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.01 | Below (`act2_br_fall`) | mandatory | 7 | power_telepathy_evan |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.01 | Below (`act2_br_fall`) | mandatory | 7 | 100 | power_telepathy_evan |  |
 
 ## Rooms and scenery
 

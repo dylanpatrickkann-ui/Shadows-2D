@@ -10,6 +10,7 @@ OPEN items to run at all; those numbers are **placeholders**, listed in `open_va
 | HP regen | 5 % max HP/s after 1 s out of combat | `rules/mechanics.rules.json` → `hp_regen` |
 | Combat exit | 2 s linger after the last hostile | `combat_state.linger_s` |
 | XP curve | to next level = 100 + 50 × (L − 1) | `progression.xp_curve` |
+| Fight and quest XP | Act II draft: `book-one-xp.md`; per-kill XP stays 0 | `tools/act2/xp.py` |
 | Enemy XP | 0 (keeps Level 1 balance identical until a curve is chosen) | `progression.default_enemy_xp`, drone `rewards.xp` |
 | Banked choices | not banked: the choice prompt opens as soon as combat ends | `progression.bank_choices` |
 | Respec cost | 0 marks; safe locations not defined (no level field yet) | `respec` |

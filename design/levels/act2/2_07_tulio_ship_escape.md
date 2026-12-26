@@ -8,9 +8,9 @@ Lead: Evan. Rooms: 4. Quests: 1. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.07 | They don't know that (`act2_ts_escape`) | mandatory | 8 | power_precognition_evan (with the Blade form) |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.07 | They don't know that (`act2_ts_escape`) | mandatory | 8 | 200 | power_precognition_evan (with the Blade form) |  |
 
 ## Rooms and scenery
 

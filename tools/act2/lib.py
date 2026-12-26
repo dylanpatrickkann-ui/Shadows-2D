@@ -12,6 +12,8 @@ Conventions
 import json
 from pathlib import Path
 
+from . import xp
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 TOP, BOT = 236, 340
 HQ = "design/gdd/hub_and_side_quest_design.md"
@@ -327,13 +329,17 @@ class Level:
             self.rooms[room]["R"]["props"].append({"id": f"{self.rid(room)}_set_{len(self.rooms[room]['R']['props'])}", "sprite": f, "pos": {"x": x, "y": y}, "solid": False})
         return self
 
-    def wild(self, room, foes, x=None):
-        """Ordinary enemies of an area: beaten once per visit, back after leaving it (book-one-checkpoints-rest-and-defeat.md)."""
-        r = self.rooms[room]
-        eid = f"{self.rid(room)}_wild"
-        r["R"]["encounters"].append({"id": eid, "lock_room": True, "persistence": "resettable", "reset_on": ["level_start"], "waves": [{"spawns": foes}]})
-        r["R"]["triggers"].append({"id": f"go_{eid}", "area": full(x or int(r["w"] * .3), 40), "once": False, "if": {"not": {"encounter": {"room": self.rid(room), "id": eid}}}, "effects": [{"start_encounter": eid}]})
+    def patrol(self, room, title, *foes, x=None, when=None):
+        """The region's respawning fight, off the main road: beaten once per outing, back after a return to the home base (the "leaving the
+        area" of book-one-checkpoints-rest-and-defeat.md). It pays XP every time (tools/act2/xp.py)."""
+        r, H = self.rooms[room], self.rooms[self.home]["R"]
+        eid, ref = f"{self.rid(room)}_patrol", {"room": self.rid(room), "id": f"{self.rid(room)}_patrol"}
+        r["R"]["encounters"].append({"id": eid, "lock_room": True, "persistence": "resettable", "reset_on": ["level_start"], "waves": [{"spawns": list(foes)}], "on_clear": [{"xp": xp.PATROL[self.hub - 1]}], "notes": f"PATROL: {title}. Optional and repeatable."})
+        fresh = {"not": {"encounter": ref}}
+        r["R"]["triggers"].append({"id": f"go_{eid}", "area": full(x or int(r["w"] * .45), 60), "once": False, "until_ready": True, "if": {"all": [fresh, when]} if when else fresh, "effects": [{"start_encounter": eid}]})
+        H["triggers"].append({"id": f"back_{eid}", "area": full(0, self.rooms[self.home]["w"]), "once": False, "until_ready": True, "if": {"encounter": ref}, "effects": [{"encounter": {"reset": f"{self.rid(room)}/{eid}"}}]})
         self._foes(foes)
+        self.patrols = getattr(self, "patrols", []) + [(self.rid(room), title, xp.PATROL[self.hub - 1])]
         return self
 
     def _foes(self, foes):
@@ -419,11 +425,11 @@ class Level:
         J["stages"] = stages
         if items:
             J["items"] = items
-        J["rewards"] = []
+        J["rewards"] = [{"xp": Q["xp"]}] if Q.get("xp") else []
         if Q["on_done"]:
             J["on_complete"] = Q["on_done"]
         J["journal"] = {"summary": Q["summary"] or Q["title"], "completed": Q["done"] or f"{Q['title']}: done."}
-        J["notes"] = f"GREYBOX from {HQ} ({self.unit} {Q['n']}). Reward category: {Q['reward'] or 'none'}; amounts, crowns and items are not set." + (f" BLOCKED: {Q['blocked']}" if Q["blocked"] else "")
+        J["notes"] = f"GREYBOX from {HQ} ({self.unit} {Q['n']}). Reward category: {Q['reward'] or 'none'}; XP is a draft (tools/act2/xp.py); crowns and items are not set." + (f" BLOCKED: {Q['blocked']}" if Q["blocked"] else "")
         return J
 
     def _emit_step(self, Q, s, gate, items):
@@ -492,6 +498,8 @@ class Level:
             if k["fx"]:
                 E["on_clear"] = k["fx"]
             E.update(k["enc"])
+            if k.get("xp"):
+                E["rewards"] = [{"xp": k["xp"]}]
             R["encounters"].append(E)
             for w_ in E["waves"]:
                 self._foes(w_["spawns"])
@@ -588,6 +596,7 @@ class Level:
                           "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing." + (f" Needs: {'; '.join(needs)}." if needs else "")}
         self.art.append(("cinematic", "Arrival", cid, list(needs)))
         R["triggers"].insert(0, {"id": "arrival", "area": full(0, self.rooms[self.start]["w"]), "once": False, "until_ready": True, "if": {"not_flag": flag}, "effects": [{"cinematic": cid}]})
+        xp.assign(self)
         quests = [self._emit_quest(self.quests[q]) for q in self.order_q]
         for key, P in self.people.items():
             for c, ln in P.get("reacts", []):

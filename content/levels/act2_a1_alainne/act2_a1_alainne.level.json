@@ -334,6 +334,30 @@
      ]
     },
     {
+     "id": "back_a1_orepath_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 760,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "a1_orepath",
+       "id": "a1_orepath_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "a1_orepath/a1_orepath_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q1_ready",
      "area": {
       "x": 399,
@@ -2905,7 +2929,12 @@
       "ends": "leave",
       "text": "Take what you can"
      },
-     "ambient": false
+     "ambient": false,
+     "rewards": [
+      {
+       "xp": 20
+      }
+     ]
     }
    ],
    "exits": [
@@ -3384,6 +3413,30 @@
      "notes": "disc_026; reward Animal Hide x2, Bandages x2: draft roster, not granted yet"
     },
     {
+     "id": "go_a1_orepath_patrol",
+     "area": {
+      "x": 585,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "a1_orepath",
+        "id": "a1_orepath_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "a1_orepath_patrol"
+      }
+     ]
+    },
+    {
      "id": "q4_cart",
      "area": {
       "x": 304,
@@ -3522,6 +3575,56 @@
    ],
    "encounters": [
     {
+     "id": "a1_orepath_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "poacher",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 30
+      }
+     ],
+     "notes": "PATROL: Bandits on the ore road. Optional and repeatable."
+    },
+    {
      "id": "a1_q4_beast",
      "lock_room": true,
      "persistence": "once",
@@ -3539,6 +3642,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 20
       }
      ]
     }
@@ -4504,6 +4612,11 @@
          "devour": "leader"
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 160
       }
      ]
     }

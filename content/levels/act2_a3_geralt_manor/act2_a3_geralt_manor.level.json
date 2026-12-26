@@ -519,6 +519,30 @@
      ]
     },
     {
+     "id": "back_a3_trail_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 900,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "a3_trail",
+       "id": "a3_trail_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "a3_trail/a3_trail_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q5_rubble_hand",
      "area": {
       "x": 399,
@@ -2388,6 +2412,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 40
+      }
      ]
     }
    ],
@@ -2833,6 +2862,30 @@
    ],
    "triggers": [
     {
+     "id": "go_a3_trail_patrol",
+     "area": {
+      "x": 585,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "a3_trail",
+        "id": "a3_trail_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "a3_trail_patrol"
+      }
+     ]
+    },
+    {
      "id": "q4_basket",
      "area": {
       "x": 209,
@@ -2968,6 +3021,36 @@
    ],
    "encounters": [
     {
+     "id": "a3_trail_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "giant_spider",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 40
+      }
+     ],
+     "notes": "PATROL: Something with too many legs. Optional and repeatable."
+    },
+    {
      "id": "a3_q4_beast",
      "lock_room": true,
      "persistence": "once",
@@ -2985,6 +3068,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 40
       }
      ]
     }
@@ -3563,6 +3651,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 190
       }
      ]
     }

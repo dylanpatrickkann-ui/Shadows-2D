@@ -904,6 +904,30 @@
      ]
     },
     {
+     "id": "back_s4_waystation_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 900,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "s4_waystation",
+       "id": "s4_waystation_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "s4_waystation/s4_waystation_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q4_ledger",
      "area": {
       "x": 399,
@@ -2452,6 +2476,30 @@
      "notes": "disc_058; reward Rare Manuscript x1, Regeneration draught x1: draft roster, not granted yet"
     },
     {
+     "id": "go_s4_waystation_patrol",
+     "area": {
+      "x": 585,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "s4_waystation",
+        "id": "s4_waystation_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "s4_waystation_patrol"
+      }
+     ]
+    },
+    {
      "id": "q5_bag",
      "area": {
       "x": 304,
@@ -2590,6 +2638,56 @@
    ],
    "encounters": [
     {
+     "id": "s4_waystation_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "highwayman",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 45
+      }
+     ],
+     "notes": "PATROL: Robbers at the waystation. Optional and repeatable."
+    },
+    {
      "id": "s4_q5_beast",
      "lock_room": true,
      "persistence": "once",
@@ -2607,6 +2705,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 45
       }
      ]
     }
@@ -3014,6 +3117,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 180
       }
      ]
     }

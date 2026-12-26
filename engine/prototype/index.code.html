@@ -3001,7 +3001,7 @@ function cond(c){if(!c)return true;const[k,v]=Object.entries(c)[0];
 // Studio dialogue preview (S.preview.sandbox, Phase 6A; design/rules/narrative.md): the conversation runs on a private copy
 // of the state that the bridge restores afterwards. State effects apply to that copy so later branches see them; effects
 // that would start something outside the conversation are listed, never run. Saves are refused while any preview runs.
-const SANDBOX_APPLY=new Set(['set_flag','clear_flag','give_item','take_item','add_marks','transfer_marks','sanity','objective','quest','expression']);
+const SANDBOX_APPLY=new Set(['set_flag','clear_flag','give_item','take_item','add_marks','transfer_marks','xp','sanity','objective','quest','expression']);
 const SANDBOX_LIST=new Set(['script','cinematic','event','cancel_event','start_encounter','end_level','checkpoint']);
 function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entries(ef)[0];
   if(S.preview&&S.preview.sandbox&&(SANDBOX_LIST.has(k)||(CVOC.effects[k]&&CVOC.effects[k].persistent&&!SANDBOX_APPLY.has(k)))){S.preview.suppressed.push(ef);continue}
@@ -3013,6 +3013,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='sanity')sanityChange(HERO,+v||0,'external');
   else if(k==='transfer_marks')S.marks+=v;
   else if(k==='add_marks'){S.marks+=v;S.earned=(S.earned||0)+v;toast={t:2.2,s:'+'+v+' marks'}}
+  else if(k==='xp'){toast={t:2.2,s:'+'+v+' XP'};grantXP(v)}
   else if(k==='bark'){if(v.now){bq=[];bcur=null}queueBark(v.speaker,v.text)}   // now: replaces whatever is being said (a tutorial hint that must match the action)
   else if(k==='checkpoint'){const q0=S.cine?S.cine.p0:p;S.cp={room:S.cine?S.cine.room:rk,x:q0.x,z:q0.z,...(room.painting?{layout:'painted'}:{})};if(LEVEL==='infil')S.safeStealth=JSON.parse(JSON.stringify(serialize()));saveGame()}
   else if(k==='start_encounter')startEncounter(v,src);
@@ -3647,7 +3648,7 @@ function updExits(dir){S.atDoor=null;if(S.lbT>0)S.lbT-=FDT;
     takeExit(ex);return}}
 // a trigger with "on":"interact" fires only when E is pressed inside its area (shows an E prompt); others fire on entry
 function updTriggers(){S.atInspect=null;if(S.run)return;evAreas();for(const tr of room.triggers||[]){if(tr.fired&&tr.once!==false)continue;const ins=inArea(tr.area);
-    if(tr.until_ready&&(!cond(tr.if)||dlg.length||S.cine||S.enc||S.finishAfter))continue;   // opt-in: a scene that waits for its turn still starts when the hero already stands there
+    if(tr.until_ready){const c=cond(tr.if);if(!c)tr.inside=false;if(!c||dlg.length||S.cine||S.enc||S.finishAfter)continue}   // opt-in: a scene that waits for its turn still starts when the hero already stands there
     if(tr.on==='interact'){if(ins&&cond(tr.if))S.atInspect=tr;tr.inside=ins;continue}
     if(tr.grounded&&!p.on)continue;   // wait (stay "outside") until landed
     if(ins&&!tr.inside&&cond(tr.if)&&!(tr.once===false&&tr.cdT>t)){tr.fired=true;if(tr.once===false)tr.cdT=t+4;runEffects(tr.effects,tr)}tr.inside=ins}}
@@ -4435,7 +4436,8 @@ for(const id in A2LV){const J=A2LV[id],P=J.player;LEVELS[id]={rooms:buildLevel(J
   tracks:J.tracks||[],investigations:J.investigations||{},koText:P.knockout_text||null,showGoal:!!P.show_goal}}
 // Testing: start a level the way the campaign reaches it, with exactly the powers its scene has
 function beginA2L(id){const J=A2LV[id],d=J.dev_start||{};begin(id);for(const f of d.flags||[])S.flags[f]=1;syncStoryGrants();for(const a of d.learn||[])learn(HERO,a,'art');refreshStat();p.hp=STAT.maxHp}
-const LEVEL_BY_ID={...Object.fromEntries(Object.keys(A2LV).map(id=>[id,id])),test_lighting:'littest',fangs_point:'fangs',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',emera_lift_restaurant:'elift',skyway_bar:'skybar',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',test_act2_systems:'act2test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};
+const LEVEL_BY_ID={test_lighting:'littest',fangs_point:'fangs',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',emera_lift_restaurant:'elift',skyway_bar:'skybar',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',test_act2_systems:'act2test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};for(const id in A2LV)LEVEL_BY_ID[id]=id;   // the literal above stays plain JSON-like: tools/roomrender reads it
+
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
   if(reward){

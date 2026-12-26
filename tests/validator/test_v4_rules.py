@@ -97,7 +97,7 @@ CASES = [
     ("AI: unknown reaction event", BOSS, lambda d: d["ai"]["reactions"][0].__setitem__("on", "player_dodge"), "unknown event 'player_dodge'"),
     ("AI: unknown condition", BOSS, lambda d: d["ai"]["reactions"][0].__setitem__("if", {"player_near": 50}), "unknown condition 'player_near'"),
     ("AI: unknown action", BOSS, lambda d: d["ai"]["reactions"][0].__setitem__("do", [{"explode": 1}]), "unknown action 'explode'"),
-    ("AI: summon unknown enemy", BOSS, lambda d: d["ai"]["states"]["roar"]["on_enter"][1]["spawn"].__setitem__("enemy_type", "ghost"), "unknown enemy_type 'ghost'"),
+    ("AI: summon unknown enemy", BOSS, lambda d: d["ai"]["states"]["roar"]["on_enter"][1]["spawn"].__setitem__("enemy_type", "no_such_enemy"), "unknown enemy_type 'no_such_enemy'"),
     ("AI: unthrottled tick reaction", BOSS, lambda d: d["ai"]["reactions"][1].pop("cooldown"), "tick reaction needs"),
     ("AI: hit outside active", BOSS, lambda d: d["ai"]["attacks"]["slam"]["tell"].__setitem__("hit", {"multiplier": 1}), "belong in 'active'"),
     ("AI: unknown anchor in encounter", AIL, lambda d: d["rooms"][1]["encounters"][0].__setitem__("anchors", {}), "anchor 'gantry'"),

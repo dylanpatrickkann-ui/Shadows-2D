@@ -8,13 +8,19 @@ Lead: Sophetia. Rooms: 12. Quests: 5. State: playable greybox; all text marked `
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| S4.q1 | The War We Won (`act2_s4_q1`) | mandatory | 11 | none | The temporary historical kit (stronger light, younger Sophetia) is not specified: her current kit is used; no loot or progress comes from the past |
-| S4.q2 | The War We Inherited (`act2_s4_q2`) | mandatory | 6 | core progression | Gareth's fate after his defeat is open: he yields and leaves |
-| S4.q3 | The Enemy in the Next Bed (`act2_s4_q3`) | optional | 4 | open |  |
-| S4.q4 | In the Name of the Empress (`act2_s4_q4`) | optional | 4 | visible relief |  |
-| S4.q5 | Letters Never Sent (`act2_s4_q5`) | optional | 6 | the letters arrive | The courier's fate and the creature are open: a direwolf stands in |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| S4.q1 | The War We Won (`act2_s4_q1`) | mandatory | 11 | 135 | none | The temporary historical kit (stronger light, younger Sophetia) is not specified: her current kit is used; no loot or progress comes from the past |
+| S4.q2 | The War We Inherited (`act2_s4_q2`) | mandatory | 6 | 315 | core progression | Gareth's fate after his defeat is open: he yields and leaves |
+| S4.q3 | The Enemy in the Next Bed (`act2_s4_q3`) | optional | 4 | 120 | open |  |
+| S4.q4 | In the Name of the Empress (`act2_s4_q4`) | optional | 4 | 120 | visible relief |  |
+| S4.q5 | Letters Never Sent (`act2_s4_q5`) | optional | 6 | 120 | the letters arrive | The courier's fate and the creature are open: a direwolf stands in |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `s4_waystation`: Robbers at the waystation. 45 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -48,6 +54,8 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `bandit` | code-drawn placeholder | A11 |  |
+| `highwayman` | code-drawn placeholder | A11 |  |
 | `construct_gunner` | code-drawn placeholder | none: bestiary entry only |  |
 | `bulwark` | code-drawn placeholder | none of its own: base from A12 |  |
 | `gareth` | code-drawn placeholder | none: bestiary entry only | Gareth: distinctive sheet; warlock casting set |

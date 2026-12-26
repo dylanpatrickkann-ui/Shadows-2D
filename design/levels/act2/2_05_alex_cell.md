@@ -8,9 +8,9 @@ Lead: Alex. Rooms: 6. Quests: 1. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.05 | The crow (`act2_ac_crow`) | mandatory | 12 | power_chronokinesis_alex (with Shadow Step) |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.05 | The crow (`act2_ac_crow`) | mandatory | 12 | 300 | power_chronokinesis_alex (with Shadow Step) |  |
 
 ## Rooms and scenery
 

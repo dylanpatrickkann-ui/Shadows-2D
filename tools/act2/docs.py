@@ -77,6 +77,10 @@ def table(head, rows):
     return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(str(c).replace("|", "/") for c in r) + " |" for r in rows), ""]
 
 
+def quest_xp(q):
+    return (q.get("xp") or 0) + sum(s.k.get("xp") or 0 for st in q["stages"] for s in st)
+
+
 def page(L):
     return f"{L.unit.replace('.', '_')}_{L.id[5:].removeprefix(L.code + '_')}.md"
 
@@ -87,8 +91,10 @@ def uniq(seq):
 
 def level_doc(L, fr):
     o = [GEN, f"# {L.unit} {L.title}: `{L.id}`", "", f"{L.summary}", "", f"Lead: {L.lead.title()}. Rooms: {len(L.rooms)}. Quests: {len(L.quests)}. State: playable greybox; all text marked `[Placeholder: ...]` is still to be written.", ""]
-    o += ["## Quests", ""] + table(["Unit", "Quest", "Role", "Steps", "Reward category", "Blocked by"], [
-        (f"{L.unit}.{q['n']}" if L.hub and q["n"] != "q0" else L.unit, f"{q['title']} (`{i}`)", "mandatory" if q["mandatory"] else "optional", sum(len(s) for s in q["stages"]), q["reward"] or "none", q["blocked"] or "") for i, q in L.quests.items()])
+    o += ["## Quests", ""] + table(["Unit", "Quest", "Role", "Steps", "XP", "Reward category", "Blocked by"], [
+        (f"{L.unit}.{q['n']}" if L.hub and q["n"] != "q0" else L.unit, f"{q['title']} (`{i}`)", "mandatory" if q["mandatory"] else "optional", sum(len(s) for s in q["stages"]), quest_xp(q), q["reward"] or "none", q["blocked"] or "") for i, q in L.quests.items()])
+    if getattr(L, "patrols", None):
+        o += ["XP counts the quest and its fights together.", "", "## Patrol", ""] + [f"- `{r}`: {t}. {n} XP every time; it is back after a return to the home base." for r, t, n in L.patrols] + [""]
     o += ["## Rooms and scenery", ""]
     rows = []
     for r in L.rooms.values():
@@ -154,7 +160,7 @@ def write(levels):
     o += ["### Enemies", ""] + table(["Enemy", "Levels", "Package or request"], [(f"`{n}`", ", ".join(uniq(u)), RUNTIME.get(n) or BEASTS.get(n) or ("CH-035" if n == "boss_tulio" else "CH-039" if n == "rainoc_trainer" else "none: bestiary entry only")) for n, u in sorted(foe_use.items(), key=lambda x: -len(set(x[1])))])
     o += ["## Blockers and author decisions", "", "The surrounding structure is in place for each of these. Nothing was decided here.", "",
           "- **Later acts' levels**: main path (author, 2026-12-26): about 10 at the end of Act II, 13 at the end of Kantsville, 16 at the end of the book; side quests and optional fights can reach 20. Some draft item levels sit above these targets.",
-          "- **XP**: no fight or quest gives any yet, so each region lifts its lead to a draft floor (hubs 1 to 5: 6, 7, 8, 8, 9; Sophetia 5, 6, 7, 8, 9) and the last one to 10.",
+          "- **XP is a draft**: amounts in `tools/act2/xp.py`, reasoning and the plan for the later acts in `design/rules/book-one-xp.md`. The main road alone ends Act II at level 10; every region has one respawning patrol.",
           "- **Crowns, items, shops**: discoveries record that they were found, shops only talk. They wait for the item system.",
           "- **Evan's belongings** stay in the pockets he shares with Alex from Act I; Alex and Sophetia have their own from here.",
           *[f"- **{u} {t}**: {w}." for L in levels for u, t, w in L.blockers], "",

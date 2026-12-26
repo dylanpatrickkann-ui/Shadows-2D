@@ -8,13 +8,19 @@ Lead: Alex. Rooms: 9. Quests: 5. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| A3.q1 | Sanctuary (`act2_a3_q1`) | mandatory | 8 | core progression |  |
-| A3.q2 | House of Memories (`act2_a3_q2`) | optional | 5 | disc_033 | The family's history and the entity's identity are not chosen |
-| A3.q3 | A Matter of Seconds (`act2_a3_q3`) | optional | 3 | disc_034 | The adapted creature is not chosen: a stoneback stands in (never a canid) |
-| A3.q4 | The Witch's Apprentice (`act2_a3_q4`) | optional | 4 | aid | The hostile creature and the apprentice's name and age are not chosen |
-| A3.q5 | Home Improvement (`act2_a3_q5`) | optional | 5 | disc_035: the room itself |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| A3.q1 | Sanctuary (`act2_a3_q1`) | mandatory | 8 | 340 | core progression |  |
+| A3.q2 | House of Memories (`act2_a3_q2`) | optional | 5 | 100 | disc_033 | The family's history and the entity's identity are not chosen |
+| A3.q3 | A Matter of Seconds (`act2_a3_q3`) | optional | 3 | 100 | disc_034 | The adapted creature is not chosen: a stoneback stands in (never a canid) |
+| A3.q4 | The Witch's Apprentice (`act2_a3_q4`) | optional | 4 | 100 | aid | The hostile creature and the apprentice's name and age are not chosen |
+| A3.q5 | Home Improvement (`act2_a3_q5`) | optional | 5 | 100 | disc_035: the room itself |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `a3_trail`: Something with too many legs. 40 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -44,9 +50,9 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `giant_spider` | code-drawn placeholder | none: bestiary entry only |  |
 | `chainer_inquisitor` | code-drawn placeholder | none of its own: base from A12 |  |
 | `stoneback` | code-drawn placeholder | none: bestiary entry only |  |
-| `giant_spider` | code-drawn placeholder | none: bestiary entry only |  |
 
 ### Props and story objects
 

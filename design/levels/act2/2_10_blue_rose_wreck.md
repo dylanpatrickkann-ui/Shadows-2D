@@ -8,9 +8,9 @@ Lead: Sophetia. Rooms: 2. Quests: 1. State: playable greybox; all text marked `[
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.10 | Resourceful (`act2_bw_wreck`) | mandatory | 6 | none |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.10 | Resourceful (`act2_bw_wreck`) | mandatory | 6 | 200 | none |  |
 
 ## Rooms and scenery
 

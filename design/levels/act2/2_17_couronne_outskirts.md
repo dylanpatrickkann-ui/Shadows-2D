@@ -8,9 +8,9 @@ Lead: Sophetia. Rooms: 2. Quests: 1. State: playable greybox; all text marked `[
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.17 | Those from beyond (`act2_co_gate`) | mandatory | 5 | none | B11 spider horror stays a cinematic (D10); no optional fight is approved in detail |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.17 | Those from beyond (`act2_co_gate`) | mandatory | 5 | 400 | none | B11 spider horror stays a cinematic (D10); no optional fight is approved in detail |
 
 ## Rooms and scenery
 

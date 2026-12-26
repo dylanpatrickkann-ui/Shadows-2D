@@ -8,9 +8,9 @@ Lead: Alex. Rooms: 1. Quests: 1. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.03 | The debrief (`act2_xd_debrief`) | mandatory | 5 | none |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.03 | The debrief (`act2_xd_debrief`) | mandatory | 5 | 100 | none |  |
 
 ## Rooms and scenery
 

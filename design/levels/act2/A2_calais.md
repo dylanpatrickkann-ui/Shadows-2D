@@ -8,13 +8,19 @@ Lead: Alex. Rooms: 10. Quests: 5. State: playable greybox; all text marked `[Pla
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| A2.q1 | Bitter Medicine (`act2_a2_q1`) | mandatory | 8 | core progression; Rose's treatment |  |
-| A2.q2 | Patchwork the Past (`act2_a2_q2`) | optional | 3 | disc_029 is the reward |  |
-| A2.q3 | Counting Sheep (`act2_a2_q3`) | optional | 7 | fixed payment (needs crowns) |  |
-| A2.q4 | Sharpening Claws (`act2_a2_q4`) | optional | 5 | ordinary loot | The predator is to be picked from the bestiary: a giant spider stands in (never a canid: canids do not fight Alex, BESTIARY §1); the Devour on the offspring is plain combat until staged |
-| A2.q5 | No Questions Asked (`act2_a2_q5`) | optional | 4 | fixed payment (needs crowns) |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| A2.q1 | Bitter Medicine (`act2_a2_q1`) | mandatory | 8 | 310 | core progression; Rose's treatment |  |
+| A2.q2 | Patchwork the Past (`act2_a2_q2`) | optional | 3 | 80 | disc_029 is the reward |  |
+| A2.q3 | Counting Sheep (`act2_a2_q3`) | optional | 7 | 80 | fixed payment (needs crowns) |  |
+| A2.q4 | Sharpening Claws (`act2_a2_q4`) | optional | 5 | 80 | ordinary loot | The predator is to be picked from the bestiary: a giant spider stands in (never a canid: canids do not fight Alex, BESTIARY §1); the Devour on the offspring is plain combat until staged |
+| A2.q5 | No Questions Asked (`act2_a2_q5`) | optional | 4 | 80 | fixed payment (needs crowns) |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `a2_junction`: Bandits in the wood. 35 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -45,11 +51,11 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `bandit` | code-drawn placeholder | A11 |  |
+| `highwayman` | code-drawn placeholder | A11 |  |
 | `salamander` | code-drawn placeholder | none: bestiary entry only |  |
 | `wisp` | code-drawn placeholder | none: bestiary entry only |  |
 | `witch_hunter` | code-drawn placeholder | none: bestiary entry only | Witch Hunter sheet (shared human sword set, long coat) |
-| `bandit` | code-drawn placeholder | A11 |  |
-| `highwayman` | code-drawn placeholder | A11 |  |
 | `giant_spider` | code-drawn placeholder | none: bestiary entry only |  |
 | `smuggler_leader` | code-drawn placeholder | none of its own: base from A11 |  |
 

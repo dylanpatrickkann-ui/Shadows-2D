@@ -8,9 +8,9 @@ Lead: Evan. Rooms: 4. Quests: 1. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.11 | You can't lie to me, kid (`act2_cs_thief`) | mandatory | 10 | none |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.11 | You can't lie to me, kid (`act2_cs_thief`) | mandatory | 10 | 200 | none |  |
 
 ## Rooms and scenery
 

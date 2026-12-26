@@ -8,13 +8,19 @@ Lead: Evan. Rooms: 9. Quests: 5. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| E5.q1 | An Invitation (`act2_e5_q1`) | mandatory | 1 | none |  |
-| E5.q2 | The Last Line of Defense (`act2_e5_q2`) | mandatory | 6 | core progression |  |
-| E5.q5 | The Guy Who Saved Me (`act2_e5_q5`) | mandatory | 7 | none |  |
-| E5.q3 | Some Assembly Required (`act2_e5_q3`) | optional | 3 | disc_021 and disc_022 are separate |  |
-| E5.q4 | The World Outside (`act2_e5_q4`) | optional | 6 | none; an ordinary afternoon |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| E5.q1 | An Invitation (`act2_e5_q1`) | mandatory | 1 | 80 | none |  |
+| E5.q2 | The Last Line of Defense (`act2_e5_q2`) | mandatory | 6 | 235 | core progression |  |
+| E5.q5 | The Guy Who Saved Me (`act2_e5_q5`) | mandatory | 7 | 85 | none |  |
+| E5.q3 | Some Assembly Required (`act2_e5_q3`) | optional | 3 | 140 | disc_021 and disc_022 are separate |  |
+| E5.q4 | The World Outside (`act2_e5_q4`) | optional | 6 | 140 | none; an ordinary afternoon |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `e5_field`: Lost machines. 50 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -46,12 +52,12 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `construct_drone_swarm` | drone_illustrated_atlas (in game) | none: bestiary entry only |  |
+| `construct_gunner` | code-drawn placeholder | none: bestiary entry only |  |
 | `swordsman` | code-drawn placeholder | A12 |  |
 | `spearman` | code-drawn placeholder | A12 |  |
 | `archer` | code-drawn placeholder | A12 |  |
 | `drake_knight` | code-drawn placeholder | none: bestiary entry only | Mounted drake and knight, dismount, on-foot lance set |
-| `construct_drone_swarm` | drone_illustrated_atlas (in game) | none: bestiary entry only |  |
-| `construct_gunner` | code-drawn placeholder | none: bestiary entry only |  |
 
 ### Props and story objects
 

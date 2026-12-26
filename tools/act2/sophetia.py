@@ -69,6 +69,7 @@ def levels():
     L.flags["act2_s1_dead_at_rest"] = "S1.q5: the necromancer is dead (reaction in Ardenne)."
     L.disc(45, "streets", "civilian storage", "No one's, now", "Bandages x2, Lesser Mana draught x1", kit="imp_ruin_spilled_supply_cache")
     L.disc(46, "cathedral", "alcove inscription", "Behind the third saint", "Rune of Focus x1, Bone Fragments x2")
+    L.patrol("crypt", "The unquiet crypt", foe("shambler", 620, 270), foe("skeleton", 720, 316), foe("skeleton", 820, 290))
     out.append(L)
 
     # ================================================================ S2
@@ -123,6 +124,7 @@ def levels():
         talk("official", "clear", "Clear her name", "She unpacks"),
     ], offer="People are ill, and she is the one who lives alone", reward="a neighbour kept", blocked="The creature is not chosen: a stoneback stands in", summary="A hedge mage is accused of poisoning the town.")
     L.disc(49, "deep", "ward recess", "A second lock, for whoever got this far", "Rune of Economy x1, Enchanted Crystal x1").disc(52, "water", "side path", "A fisherman's things, dry", "Healing draught x1, Antidote x1", kit="imp_belong_boots_and_satchel")
+    L.patrol("catacombs", "The restless dead", foe("skeleton", 620, 270), foe("skeleton", 720, 316), foe("shambler", 820, 290))
     out.append(L)
 
     # ================================================================ S3
@@ -174,6 +176,7 @@ def levels():
         talk("officer", "conclude", "What they want", "Not the fort. The people in it, tired and looking the wrong way"),
     ], offer="He has all the pieces and no picture", reward="understanding", summary="Help the command staff read Haven's intentions.")
     L.disc(53, "stores", "maintenance recess", "They were building something out of this", "Military Processor x1, Magitek Components x1").disc(54, "wards", "side ward", "An old mage's private lock", "Rune of Reflection x1").disc(56, "watch", "field supplies", "Left when they ran", "Greater Mana draught x1, Healing draught x1", kit="imp_store_crate_open")
+    L.patrol("tunnels", "Machines in the tunnels", foe("tick", 620, 270), foe("construct_drone_swarm", 720, 316))
     out.append(L)
 
     # ================================================================ S4
@@ -204,6 +207,7 @@ def levels():
     L.flags["disc_057_found"] = "Discovery disc_057 (memorial inscriptions)."
     L.discoveries.append(("disc_057", "memorial", "Lore: official memory of war"))
     S = f"{HQ} §20.4 (suggested)"
+    L.quests["act2_s4_q1"]["no_fight_xp"] = True   # a flashback: the quest pays, its fights do not
     L.quest("q2", "The War We Inherited", None, [
         talk("clerk", "reports", "The reports", "A warlock is taking the road apart, one post at a time"),
         commit("country", "ready", "Go to the outpost", "He is moving. After this, so is she."),
@@ -234,6 +238,7 @@ def levels():
         look("records", "rose", "Write to Rose", "Three lines. She folds it and puts it away", kit="imp_furn_portable_writing_desk", box="writing desk", label="Write"),
     ], offer="The courier is four days late", reward="the letters arrive", blocked="The courier's fate and the creature are open: a direwolf stands in", summary="A courier and his letters never arrived.")
     L.disc(58, "waystation", "abandoned waystation", "Not the courier's; older than that", "Rare Manuscript x1, Regeneration draught x1", kit="imp_ruin_collapsed_shelter").disc(60, "country", "concealed ward", "Someone hid this from everyone but a mage", "Prism Pendant x1")
+    L.patrol("waystation", "Robbers at the waystation", foe("bandit", 620, 270), foe("highwayman", 720, 316), foe("bandit", 820, 290))
     out.append(L)
 
     # ================================================================ S5
@@ -286,5 +291,6 @@ def levels():
     L.flags["disc_062_found"] = "Discovery disc_062 (ritual site pattern)."
     L.discoveries.append(("disc_062", "ridge", "Lore: recurring ritual site pattern"))
     L.disc(61, "lab", "sealed compartment", "He locked this away from himself", "Rune of the Zenith x1, Clarity elixir x1", when={"objective": {"quest": "act2_s5_q2", "id": "seal", "done": True}}).disc(63, "settlement", "abandoned shelter", "Packed, and never picked up", "Greater Mana draught x2, Warding elixir x1", kit="imp_store_crate_open").disc(64, "command", "map-table context", "Where people were, and where they are now", kit="imp_mil_campaign_map_table", when={"quest": {"id": "act2_s5_q1", "state": "completed"}})
+    L.patrol("hills", "Things in the hills", foe("beyond_crawler", 620, 270), foe("beyond_crawler", 720, 316))
     out.append(L)
     return out

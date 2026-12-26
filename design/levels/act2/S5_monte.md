@@ -8,14 +8,20 @@ Lead: Sophetia. Rooms: 9. Quests: 6. State: playable greybox; all text marked `[
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| S5 | Horses (`act2_s5_q0`) | mandatory | 2 | none |  |
-| S5.q1 | A Different Invitation (`act2_s5_q1`) | mandatory | 2 | none |  |
-| S5.q4 | An Echo of Couronne (`act2_s5_q4`) | mandatory | 6 | core progression |  |
-| S5.q5 | Twenty Thousand (`act2_s5_q5`) | mandatory | 4 | none |  |
-| S5.q2 | That Which Does Not Belong (`act2_s5_q2`) | optional | 5 | disc_061 is separate | The scholar's fate is open and not stated |
-| S5.q3 | The Shape of the Wound (`act2_s5_q3`) | optional | 4 | disc_062 |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| S5 | Horses (`act2_s5_q0`) | mandatory | 2 | 35 | none |  |
+| S5.q1 | A Different Invitation (`act2_s5_q1`) | mandatory | 2 | 105 | none |  |
+| S5.q4 | An Echo of Couronne (`act2_s5_q4`) | mandatory | 6 | 245 | core progression |  |
+| S5.q5 | Twenty Thousand (`act2_s5_q5`) | mandatory | 4 | 115 | none |  |
+| S5.q2 | That Which Does Not Belong (`act2_s5_q2`) | optional | 5 | 140 | disc_061 is separate | The scholar's fate is open and not stated |
+| S5.q3 | The Shape of the Wound (`act2_s5_q3`) | optional | 4 | 140 | disc_062 |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `s5_hills`: Things in the hills. 50 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -48,6 +54,7 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `beyond_crawler` | code-drawn placeholder | A13 |  |
 | `hollow_choir` | code-drawn placeholder | none: bestiary entry only | modular faces, arms and shadow masses |
 
 ### Props and story objects

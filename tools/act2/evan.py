@@ -13,10 +13,10 @@ def fin(code, nxt):
 
 
 def floor(code):
-    """Level at the start of a region. Author, 2026-12-26: level 10 at the end of Act II; the steps in between are spread evenly from the
-    approved prelude exit (GDD §7) and are a draft. No fight or quest gives XP yet, so for now these floors are the progression."""
+    """Safety net at the start of a region: never above what the main path's XP has already given (tools/act2/xp.py), so it only lifts a
+    lead whose save or Testing-menu start skipped earlier regions. Author's target: level 10 at the end of Act II (2026-12-26)."""
     a, n = {"e": 6, "a": 6, "s": 5}[code[0]], int(code[1])
-    return {"catch_up": {"id": f"act2_hub{n}", "level": round(a + (BAND_END - a) * (n - 1) / 5)}}
+    return {"catch_up": {"id": f"act2_hub{n}", "level": int(a + (BAND_END - a) * (n - 1) / 5)}}
 
 
 def hub(code, slug, title, goal, order, summary, nxt, prev, band=None):
@@ -94,6 +94,7 @@ def levels():
     ], after=["q0"], found="temple", summary="The ruined streets end at a temple nobody loots.")
     L.disc(5, "wreck", "secondary wreckage", "Loose salvage, away from the drone", "Electronic Components x2, Scrap Metal x3").disc(6, "streets", "collapsed shop", "Someone's shop, someone's till", "Silver Trinket x1, Bandages x2", kit="imp_ruin_broken_crate_pottery_cluster")
     L.disc(7, "outskirts", "artist's satchel", "Another artist dropped this and ran", "Drafting Pencils x1", kit="imp_belong_travel_rucksack").disc(8, "temple", "temple traces", "Stone that has been asked to do something stone does not do")
+    L.patrol("outskirts", "Looters outside Couronne", foe("bandit", 620, 270), foe("bandit", 720, 316), foe("highwayman", 820, 290))
     out.append(L)
 
     # ================================================================ E2
@@ -148,6 +149,7 @@ def levels():
         talk("gossip", "back", "Tell them it's gone", "Nobody asks about the packs"),
     ], offer="There is treasure in the cave. There are also the people who went for it", reward="disc_011 is the reward", blocked="Which bestiary beast haunts the cave is not chosen: a giant spider stands in", summary="Adventurers go into the cave near Ostet and stay there.")
     L.disc(9, "stair", "landing cache", "Someone hid this in a hurry", "Healing draught x1, Copper Ring x1", kit="imp_store_wicker_hamper").disc(11, "cave", "cave treasure", "It is, in fact, treasure", "Artist's Charcoal x1, Enchanted Crystal x1", when={"quest": {"id": "act2_e2_q5", "state": ["active", "completed"]}}).disc(12, "grove", "strange tracks", "Tracks with one toe too many")
+    L.patrol("grove", "Restless spirits", foe("salamander", 620, 270), foe("wisp", 720, 316))
     out.append(L)
 
     # ================================================================ E3
@@ -198,6 +200,7 @@ def levels():
         talk("family", "back", "Bring them back", "She counts them twice and then stops counting"),
     ], offer="They had to leave the wagon, and what was in it", reward="gratitude; no payment", summary="A family's wagon is still out on the road.")
     L.disc(13, "vantage", "valley overlook", "From up here the road looks like a river going the wrong way").disc(14, "wagon", "abandoned cache", "Someone else's, long gone", "Healing draught x1, Silver Trinket x1", kit="imp_store_sack_tied").disc(15, "shelter", "concealed compartment", "Behind the panel the messages point at", "Artist's Pendant x1", when={"objective": {"quest": "act2_e3_q3", "id": "wrong", "done": True}})
+    L.patrol("roadside", "Wolves on the refugee road", foe("wolf", 950, 270), foe("wolf", 1050, 316), x=950)
     out.append(L)
 
     # ================================================================ E4
@@ -252,6 +255,7 @@ def levels():
     L.flags["act2_e4_portrait_paid"] = "Evan accepted the mother's payment (E4.q5)."
     L.discoveries.append(("disc_020", "town", "Character moment"))
     L.disc(18, "abbey", "side crypt", "The masonry gives", "Silverware x1, Soul Residue x1, Regeneration draught x1")
+    L.patrol("abbeyroad", "What walks out of the abbey", foe("skeleton", 620, 270), foe("skeleton", 720, 316), foe("shambler", 820, 290))
     out.append(L)
 
     # ================================================================ E5
@@ -298,5 +302,6 @@ def levels():
         talk("teacher", "thanks", "The teacher", "She thanks him for an ordinary afternoon"),
     ], offer="A school, no books, and more children every week", reward="none; an ordinary afternoon", summary="The school in Veyrac needs almost everything.")
     L.disc(21, "field", "spare parts", "Not the ones Case asked for", "Magitek Components x2, Military Processor x1").disc(22, "field", "damaged field storage", "The lock is melted, which helps", "Cognitive Regulator x1").disc(23, "empty", "classroom alcove", "A register, stopped mid-page", kit="imp_set_bookcase").disc(24, "woods", "roadside cache", "Left by someone faster", "Healing draught x2, Coagulant x1", kit="imp_store_crate_open")
+    L.patrol("field", "Lost machines", foe("construct_drone_swarm", 620, 270), foe("construct_gunner", 720, 316))
     out.append(L)
     return out

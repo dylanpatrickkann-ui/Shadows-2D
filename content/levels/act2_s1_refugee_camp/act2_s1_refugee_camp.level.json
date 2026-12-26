@@ -419,6 +419,30 @@
      ]
     },
     {
+     "id": "back_s1_crypt_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1500,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "s1_crypt",
+       "id": "s1_crypt_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "s1_crypt/s1_crypt_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q1_distribute",
      "area": {
       "x": 0,
@@ -1983,6 +2007,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 35
+      }
      ]
     }
    ],
@@ -2352,6 +2381,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 75
       }
      ]
     }
@@ -2860,6 +2894,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 20
+      }
      ]
     }
    ],
@@ -3075,6 +3114,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 10
+      }
      ]
     }
    ],
@@ -3181,6 +3225,30 @@
    ],
    "triggers": [
     {
+     "id": "go_s1_crypt_patrol",
+     "area": {
+      "x": 495,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "s1_crypt",
+        "id": "s1_crypt_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "s1_crypt_patrol"
+      }
+     ]
+    },
+    {
      "id": "go_s1_q5_necromancer",
      "area": {
       "x": 242,
@@ -3276,6 +3344,56 @@
    ],
    "encounters": [
     {
+     "id": "s1_crypt_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "shambler",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 30
+      }
+     ],
+     "notes": "PATROL: The unquiet crypt. Optional and repeatable."
+    },
+    {
      "id": "s1_q5_necromancer",
      "lock_room": true,
      "persistence": "permanent",
@@ -3297,6 +3415,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 25
       }
      ]
     }
@@ -3503,6 +3626,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 75
       }
      ]
     }

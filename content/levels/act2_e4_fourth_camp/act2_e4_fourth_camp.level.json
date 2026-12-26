@@ -1303,6 +1303,30 @@
       }
      ],
      "notes": "Checkpoint and rest at the hub's home base only. What a rest restores is still open."
+    },
+    {
+     "id": "back_e4_abbeyroad_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "e4_abbeyroad",
+       "id": "e4_abbeyroad_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "e4_abbeyroad/e4_abbeyroad_patrol"
+       }
+      }
+     ]
     }
    ],
    "exits": [
@@ -2723,6 +2747,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 130
+      }
      ]
     }
    ],
@@ -2956,6 +2985,84 @@
      "solid": false
     }
    ],
+   "triggers": [
+    {
+     "id": "go_e4_abbeyroad_patrol",
+     "area": {
+      "x": 450,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "e4_abbeyroad",
+        "id": "e4_abbeyroad_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "e4_abbeyroad_patrol"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "e4_abbeyroad_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "shambler",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 45
+      }
+     ],
+     "notes": "PATROL: What walks out of the abbey. Optional and repeatable."
+    }
+   ],
    "exits": [
     {
      "id": "to_camp",
@@ -3161,6 +3268,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 25
       }
      ]
     }
@@ -3402,6 +3514,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 50
       }
      ]
     }

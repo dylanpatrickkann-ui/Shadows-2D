@@ -355,6 +355,30 @@
      ]
     },
     {
+     "id": "back_a4_ruin_a_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 820,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "a4_ruin_a",
+       "id": "a4_ruin_a_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "a4_ruin_a/a4_ruin_a_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q2_ready",
      "area": {
       "x": 399,
@@ -2039,6 +2063,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 145
+      }
      ]
     }
    ],
@@ -2138,6 +2167,40 @@
    ],
    "triggers": [
     {
+     "id": "go_a4_ruin_a_patrol",
+     "area": {
+      "x": 405,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "not": {
+         "encounter": {
+          "room": "a4_ruin_a",
+          "id": "a4_ruin_a_patrol"
+         }
+        }
+       },
+       {
+        "quest": {
+         "id": "act2_a4_q1",
+         "state": "completed"
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "a4_ruin_a_patrol"
+      }
+     ]
+    },
+    {
      "id": "q3_mark",
      "area": {
       "x": 209,
@@ -2179,6 +2242,58 @@
        }
       }
      ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "a4_ruin_a_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "swordsman",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "swordsman",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "archer",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 45
+      }
+     ],
+     "notes": "PATROL: What is left of the company. Optional and repeatable."
     }
    ],
    "exits": [

@@ -58,19 +58,20 @@ Ordered by how many levels each item unblocks.
 
 | Enemy | Levels | Package or request |
 |---|---|---|
+| `bandit` | E1, A1, A2, A5, S1, S4 | A11 |
+| `highwayman` | E1, A1, A2, S1, S4 | A11 |
 | `stoneback` | E2, E3, A1, A3, S2 | none: bestiary entry only |
 | `archer` | E1, E3, E5, A4 | A12 |
-| `bandit` | E1, A1, A2, S1 | A11 |
-| `highwayman` | E1, A1, A2, S1 | A11 |
+| `brigand` | E1, A1, A5, S1 | A11 |
 | `skeleton` | E2, E4, S1, S2 | none: bestiary entry only |
 | `shambler` | E2, E4, S1, S2 | none: bestiary entry only |
 | `swordsman` | E3, E5, A4, S3 | A12 |
 | `spearman` | E3, E5, A4, S3 | A12 |
-| `brigand` | E1, A1, S1 | A11 |
 | `salamander` | E1, E2, A2 | none: bestiary entry only |
+| `wisp` | E1, E2, A2 | none: bestiary entry only |
 | `giant_spider` | E2, A2, A3 | none: bestiary entry only |
 | `construct_gunner` | E5, S3, S4 | none: bestiary entry only |
-| `wisp` | E1, A2 | none: bestiary entry only |
+| `beyond_crawler` | 2.17, S5 | A13 |
 | `whisperer` | E1, E3 | none: bestiary entry only |
 | `animator` | E4, S1 | none: bestiary entry only |
 | `construct_drone_swarm` | E5, S3 | drone_illustrated_atlas (in game) |
@@ -78,14 +79,13 @@ Ordered by how many levels each item unblocks.
 | `witch_hunter` | A2, S1 | none: bestiary entry only |
 | `couronne_guard` | 2.11 | NPC-006, base from A12 |
 | `boss_tulio` | 2.15 | CH-035 |
-| `beyond_crawler` | 2.17 | A13 |
 | `skitterer` | 2.17 | A13 |
 | `levy` | E1 | A12 |
 | `rainoc_trainer` | E1 | CH-039 |
 | `imperial_battlemage` | E2 | none: bestiary entry only |
 | `ghost` | E2 | none: bestiary entry only |
-| `sir_goff` | E3 | none: bestiary entry only |
 | `wolf` | E3 | A10 |
+| `sir_goff` | E3 | none: bestiary entry only |
 | `thunderstag` | E4 | none: bestiary entry only |
 | `drake_knight` | E5 | none: bestiary entry only |
 | `deer` | A1 | A08 |
@@ -97,8 +97,8 @@ Ordered by how many levels each item unblocks.
 | `chainer_acolyte` | A5 | A12 |
 | `couronne_horror` | S1 | A13 (Maw at boss scale) |
 | `ardenne_stalker` | S2 | A16 (Stalker plus one arm effect) |
-| `shrike` | S3 | A15 |
 | `tick` | S3 | A15 |
+| `shrike` | S3 | A15 |
 | `warhawk` | S3 | none: bestiary entry only |
 | `bulwark` | S4 | none of its own: base from A12 |
 | `gareth` | S4 | none: bestiary entry only |
@@ -110,7 +110,7 @@ Ordered by how many levels each item unblocks.
 The surrounding structure is in place for each of these. Nothing was decided here.
 
 - **Later acts' levels**: main path (author, 2026-12-26): about 10 at the end of Act II, 13 at the end of Kantsville, 16 at the end of the book; side quests and optional fights can reach 20. Some draft item levels sit above these targets.
-- **XP**: no fight or quest gives any yet, so each region lifts its lead to a draft floor (hubs 1 to 5: 6, 7, 8, 8, 9; Sophetia 5, 6, 7, 8, 9) and the last one to 10.
+- **XP is a draft**: amounts in `tools/act2/xp.py`, reasoning and the plan for the later acts in `design/rules/book-one-xp.md`. The main road alone ends Act II at level 10; every region has one respawning patrol.
 - **Crowns, items, shops**: discoveries record that they were found, shops only talk. They wait for the item system.
 - **Evan's belongings** stay in the pockets he shares with Alex from Act I; Alex and Sophetia have their own from here.
 - **2.08 Slow us down is all**: Conspicuousness (eye glow in the dark, E12) has no approved mechanic: only the lantern beat is playable.

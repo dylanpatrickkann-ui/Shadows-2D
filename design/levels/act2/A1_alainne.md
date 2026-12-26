@@ -8,14 +8,20 @@ Lead: Alex. Rooms: 11. Quests: 6. State: playable greybox; all text marked `[Pla
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| A1.q1 | Gathering supplies (`act2_a1_q1`) | mandatory | 7 | power_devour_alex; guaranteed provisions |  |
-| A1.q2 | A Hunter's Instinct (`act2_a1_q2`) | optional | 3 | ordinary hunting loot (item system) |  |
-| A1.q3 | Missing locket (`act2_a1_q3`) | optional | 4 | fixed payment (needs crowns) |  |
-| A1.q4 | More Ore (`act2_a1_q4`) | optional | 4 | fixed payment (needs crowns) | The beast is not chosen: a stoneback stands in |
-| A1.q5 | A “Hard Day's Work” (`act2_a1_q5`) | optional | 4 | fixed payment (needs crowns) |  |
-| A1.q6 | Something in the Dark (`act2_a1_q6`) | optional | 3 | disc_025 | The kindred creature's identity and look are not chosen |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| A1.q1 | Gathering supplies (`act2_a1_q1`) | mandatory | 7 | 280 | power_devour_alex; guaranteed provisions |  |
+| A1.q2 | A Hunter's Instinct (`act2_a1_q2`) | optional | 3 | 60 | ordinary hunting loot (item system) |  |
+| A1.q3 | Missing locket (`act2_a1_q3`) | optional | 4 | 60 | fixed payment (needs crowns) |  |
+| A1.q4 | More Ore (`act2_a1_q4`) | optional | 4 | 60 | fixed payment (needs crowns) | The beast is not chosen: a stoneback stands in |
+| A1.q5 | A “Hard Day's Work” (`act2_a1_q5`) | optional | 4 | 60 | fixed payment (needs crowns) |  |
+| A1.q6 | Something in the Dark (`act2_a1_q6`) | optional | 3 | 60 | disc_025 | The kindred creature's identity and look are not chosen |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `a1_orepath`: Bandits on the ore road. 30 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -47,10 +53,10 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
-| `brigand` | code-drawn placeholder | A11 |  |
 | `bandit` | code-drawn placeholder | A11 |  |
-| `highwayman` | code-drawn placeholder | A11 |  |
 | `poacher` | code-drawn placeholder | A11 |  |
+| `brigand` | code-drawn placeholder | A11 |  |
+| `highwayman` | code-drawn placeholder | A11 |  |
 | `deer` | code-drawn placeholder | A08 |  |
 | `rabbit` | code-drawn placeholder | A09 |  |
 | `stoneback` | code-drawn placeholder | none: bestiary entry only |  |

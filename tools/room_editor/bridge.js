@@ -26,7 +26,7 @@ window.roomEditor = {
       const entry=LEVELS[key];
       entry.rooms=buildLevel(doc,this.buildOpts(doc.id));entry.start=roomId;entry.spawn=Object.keys(doc.rooms.find(r=>r.id===roomId).spawns||{})[0];
       this.source=level;this.roomId=roomId;this.error=null;
-      HERO=doc.player.party[0];begin(key);
+      HERO=(doc.player.party||[doc.player.hero||"evan"])[0];begin(key);
       for(const f of this.previewFlags)S.flags[f]=1;
       enter(roomId);
       if(previous){p.x=previous.x;p.z=previous.z;}else {const spawn=Object.values(room.spawns)[0];if(spawn){p.x=spawn.x;p.z=spawn.z;}}
@@ -39,7 +39,7 @@ window.roomEditor = {
     const key=this.levelKey(levelId);if(!key)return{error:'no LEVELS key'};
     const strip=(o,d=0)=>{if(o==null||typeof o!=='object')return typeof o==='function'?undefined:o;if(d>4)return'…';
       if(o instanceof HTMLElement||o instanceof Image||(typeof HTMLCanvasElement!=='undefined'&&o instanceof HTMLCanvasElement))return'[img]';
-      if(Array.isArray(o))return o.map(x=>strip(x,d+1));const r={};for(const k of Object.keys(o).sort()){const v=strip(o[k],d+1);if(v!==undefined)r[k]=v}return r};
+      if(Array.isArray(o))return o.map(x=>strip(x,d+1));const r={};for(const k of Object.keys(o).sort()){if(k==='notes')continue;/* documentation: tools/build_prototype.py drops it from the page */const v=strip(o[k],d+1);if(v!==undefined)r[k]=v}return r};
     const game=window.__bootRooms&&window.__bootRooms[key];
     const ed=buildLevel(JSON.parse(JSON.stringify(this.source)),this.buildOpts(levelId));
     return{game:game&&game[roomId]?JSON.stringify(strip(game[roomId])):null,editor:JSON.stringify(strip(ed[roomId])),opts:this.buildOpts(levelId)||null};

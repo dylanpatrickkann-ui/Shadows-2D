@@ -230,6 +230,7 @@ Spawn keys `id`, `ai` (patch), `render` (look patch), `boss`, `stats` {hp_mult, 
 - Level `end.next` (2026-12-25): the completion card gets a Continue button into that level, and closing the page on the card continues there.
   Level `end.completes`: a flag that closes the act; it is set and saved with the card, and Continue shows the card again.
 
+- `xp`: number; experience for every available party member. Use it in quest `rewards`, encounter `rewards` (once) or `on_clear` (every time).
 - `sanity`: number; negative = Sanity loss to the controlled warlock (reduced by Resilience), positive = restore.
 - `checkpoint` also autosaves (versioned save, see `content/campaigns/`).
 - `set_flag` on a character's `art_requires_flag` (e.g. `awakening_evan`) unlocks the Art level-up choice.

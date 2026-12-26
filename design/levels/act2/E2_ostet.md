@@ -8,13 +8,19 @@ Lead: Evan. Rooms: 12. Quests: 5. State: playable greybox; all text marked `[Pla
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| E2.q4 | A Piece of Home (`act2_e2_q4`) | mandatory | 5 | none |  |
-| E2.q1 | Orders are Orders (`act2_e2_q1`) | mandatory | 5 | core progression |  |
-| E2.q2 | Dead Signal (`act2_e2_q2`) | optional | 5 | supplies |  |
-| E2.q3 | Touch of the Mist (`act2_e2_q3`) | optional | 6 | supplies |  |
-| E2.q5 | Haunter of the Dark (`act2_e2_q5`) | optional | 3 | disc_011 is the reward | Which bestiary beast haunts the cave is not chosen: a giant spider stands in |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| E2.q4 | A Piece of Home (`act2_e2_q4`) | mandatory | 5 | 90 | none |  |
+| E2.q1 | Orders are Orders (`act2_e2_q1`) | mandatory | 5 | 220 | core progression |  |
+| E2.q2 | Dead Signal (`act2_e2_q2`) | optional | 5 | 80 | supplies |  |
+| E2.q3 | Touch of the Mist (`act2_e2_q3`) | optional | 6 | 80 | supplies |  |
+| E2.q5 | Haunter of the Dark (`act2_e2_q5`) | optional | 3 | 80 | disc_011 is the reward | Which bestiary beast haunts the cave is not chosen: a giant spider stands in |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `e2_grove`: Restless spirits. 35 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -51,11 +57,12 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `salamander` | code-drawn placeholder | none: bestiary entry only |  |
+| `wisp` | code-drawn placeholder | none: bestiary entry only |  |
 | `imperial_battlemage` | code-drawn placeholder | none: bestiary entry only |  |
 | `skeleton` | code-drawn placeholder | none: bestiary entry only |  |
 | `shambler` | code-drawn placeholder | none: bestiary entry only |  |
 | `ghost` | code-drawn placeholder | none: bestiary entry only |  |
-| `salamander` | code-drawn placeholder | none: bestiary entry only |  |
 | `stoneback` | code-drawn placeholder | none: bestiary entry only |  |
 | `giant_spider` | code-drawn placeholder | none: bestiary entry only |  |
 

@@ -8,14 +8,20 @@ Lead: Evan. Rooms: 10. Quests: 6. State: playable greybox; all text marked `[Pla
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| E1 | Warlock (`act2_e1_q0`) | mandatory | 4 | none |  |
-| E1.q1 | Rainoc quest (`act2_e1_q1`) | mandatory | 7 | core progression |  |
-| E1.q2 | Case quest (`act2_e1_q2`) | optional | 4 | supplies |  |
-| E1.q3 | Mays quest (`act2_e1_q3`) | optional | 5 | supplies |  |
-| E1.q4 | Ruins of Couronne (`act2_e1_q4`) | optional | 3 | none |  |
-| E1.q5 | The Conjuration Site (`act2_e1_q5`) | optional | 3 | none |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| E1 | Warlock (`act2_e1_q0`) | mandatory | 4 | 80 | none |  |
+| E1.q1 | Rainoc quest (`act2_e1_q1`) | mandatory | 7 | 200 | core progression |  |
+| E1.q2 | Case quest (`act2_e1_q2`) | optional | 4 | 60 | supplies |  |
+| E1.q3 | Mays quest (`act2_e1_q3`) | optional | 5 | 60 | supplies |  |
+| E1.q4 | Ruins of Couronne (`act2_e1_q4`) | optional | 3 | 60 | none |  |
+| E1.q5 | The Conjuration Site (`act2_e1_q5`) | optional | 3 | 60 | none |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `e1_outskirts`: Looters outside Couronne. 30 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -48,14 +54,14 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `bandit` | code-drawn placeholder | A11 |  |
+| `highwayman` | code-drawn placeholder | A11 |  |
 | `archer` | code-drawn placeholder | A12 |  |
 | `levy` | code-drawn placeholder | A12 |  |
 | `rainoc_trainer` | code-drawn placeholder | CH-039 | Rainoc in-game sheet: physical sword slash, thrust, delayed strike, pebble throw, sidestep, salute |
-| `bandit` | code-drawn placeholder | A11 |  |
 | `brigand` | code-drawn placeholder | A11 |  |
 | `salamander` | code-drawn placeholder | none: bestiary entry only |  |
 | `wisp` | code-drawn placeholder | none: bestiary entry only |  |
-| `highwayman` | code-drawn placeholder | A11 |  |
 | `whisperer` | code-drawn placeholder | none: bestiary entry only |  |
 
 ### Props and story objects

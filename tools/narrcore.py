@@ -27,7 +27,7 @@ VOCAB = ROOT / "engine" / "shared" / "cine_vocabulary.json"
 # Effects the dialogue sandbox applies to its private copy of the state (so later branches of the same conversation
 # see them); every other persistent effect is listed as "would run", never applied. Mirrors SANDBOX_APPLY in the
 # engine (runEffects, S.preview.sandbox).
-SANDBOX_APPLY = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "objective", "quest", "expression"}
+SANDBOX_APPLY = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "xp", "sanity", "objective", "quest", "expression"}
 # Non-persistent effects that would start something outside the conversation: listed, not run, in a dialogue preview.
 SANDBOX_LIST_ONLY = {"script", "cinematic", "event", "cancel_event", "start_encounter", "end_level", "checkpoint"}
 
@@ -298,6 +298,8 @@ def apply_effects(effects, st: State, ctx: Ctx | None = None, mode: str = "sim",
             st.earned += v
         elif k == "transfer_marks":
             st.marks += v
+        elif k == "xp":   # levels are the engine's business (grantXP); the narrative state only logs it
+            st.log.append({"xp": v})
         elif k == "sanity":
             if st.hero in st.warlocks:
                 st.sanity[st.hero] = max(0, min(100, st.sanity.get(st.hero, 100) + (v or 0)))

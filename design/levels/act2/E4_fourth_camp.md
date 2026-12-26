@@ -8,14 +8,20 @@ Lead: Evan. Rooms: 11. Quests: 6. State: playable greybox; all text marked `[Pla
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| E4 | The deer (`act2_e4_q0`) | mandatory | 2 | none |  |
-| E4.q2 | The Burden of Strength (`act2_e4_q2`) | mandatory | 5 | core progression |  |
-| E4.q1 | The Night Watch (`act2_e4_q1`) | mandatory | 4 | none |  |
-| E4.q3 | An Artist's Touch (`act2_e4_q3`) | optional | 3 | disc_017: Enchanted Charcoal x1 (item system) | Stealth and combat ways into the guild need an approved opponent and access route; the conversation route is playable |
-| E4.q4 | TV on the Radio (`act2_e4_q4`) | optional | 4 | disc_018 is separate |  |
-| E4.q5 | A Face to Remember (`act2_e4_q5`) | optional | 3 | fixed payment, only if accepted (needs crowns) |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| E4 | The deer (`act2_e4_q0`) | mandatory | 2 | 30 | none |  |
+| E4.q2 | The Burden of Strength (`act2_e4_q2`) | mandatory | 5 | 230 | core progression |  |
+| E4.q1 | The Night Watch (`act2_e4_q1`) | mandatory | 4 | 110 | none |  |
+| E4.q3 | An Artist's Touch (`act2_e4_q3`) | optional | 3 | 120 | disc_017: Enchanted Charcoal x1 (item system) | Stealth and combat ways into the guild need an approved opponent and access route; the conversation route is playable |
+| E4.q4 | TV on the Radio (`act2_e4_q4`) | optional | 4 | 120 | disc_018 is separate |  |
+| E4.q5 | A Face to Remember (`act2_e4_q5`) | optional | 3 | 120 | fixed payment, only if accepted (needs crowns) |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `e4_abbeyroad`: What walks out of the abbey. 45 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -49,9 +55,9 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
-| `thunderstag` | code-drawn placeholder | none: bestiary entry only | Thunderstag sheet: sweep, paw and charge, discharge, tired, fall |
 | `skeleton` | code-drawn placeholder | none: bestiary entry only |  |
 | `shambler` | code-drawn placeholder | none: bestiary entry only |  |
+| `thunderstag` | code-drawn placeholder | none: bestiary entry only | Thunderstag sheet: sweep, paw and charge, discharge, tired, fall |
 | `animator` | code-drawn placeholder | none: bestiary entry only |  |
 
 ### Props and story objects

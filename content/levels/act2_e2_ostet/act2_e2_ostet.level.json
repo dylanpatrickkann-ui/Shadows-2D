@@ -946,6 +946,30 @@
       }
      ],
      "notes": "Checkpoint and rest at the hub's home base only. What a rest restores is still open."
+    },
+    {
+     "id": "back_e2_grove_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "e2_grove",
+       "id": "e2_grove_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "e2_grove/e2_grove_patrol"
+       }
+      }
+     ]
     }
    ],
    "exits": [
@@ -2296,6 +2320,30 @@
      "notes": "disc_012; reward none (lore, shortcut or character moment): draft roster, not granted yet"
     },
     {
+     "id": "go_e2_grove_patrol",
+     "area": {
+      "x": 585,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "e2_grove",
+        "id": "e2_grove_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "e2_grove_patrol"
+      }
+     ]
+    },
+    {
      "id": "q3_plants",
      "area": {
       "x": 304,
@@ -2534,6 +2582,46 @@
    ],
    "encounters": [
     {
+     "id": "e2_grove_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "salamander",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "wisp",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 35
+      }
+     ],
+     "notes": "PATROL: Restless spirits. Optional and repeatable."
+    },
+    {
      "id": "e2_q3_mutants",
      "lock_room": true,
      "persistence": "once",
@@ -2561,6 +2649,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 30
       }
      ]
     }
@@ -2736,6 +2829,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 15
       }
      ]
     }
@@ -3217,6 +3315,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 35
+      }
      ]
     }
    ],
@@ -3494,6 +3597,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 45
       }
      ]
     }
@@ -4322,6 +4430,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 120
       }
      ]
     }

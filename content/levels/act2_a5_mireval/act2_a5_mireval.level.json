@@ -310,6 +310,30 @@
      ]
     },
     {
+     "id": "back_a5_trails_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 820,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "a5_trails",
+       "id": "a5_trails_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "a5_trails/a5_trails_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q1_partner",
      "area": {
       "x": 0,
@@ -997,6 +1021,82 @@
        "start_dialogue": "a2d_a5_yarth"
       }
      ]
+    },
+    {
+     "id": "go_a5_trails_patrol",
+     "area": {
+      "x": 675,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "a5_trails",
+        "id": "a5_trails_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "a5_trails_patrol"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "a5_trails_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "brigand",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 50
+      }
+     ],
+     "notes": "PATROL: Bandits on the trail. Optional and repeatable."
     }
    ],
    "exits": [
@@ -2713,7 +2813,12 @@
       "or_defeat": true,
       "ends": "leave",
       "text": "Break the Captain"
-     }
+     },
+     "rewards": [
+      {
+       "xp": 160
+      }
+     ]
     }
    ],
    "markers": {

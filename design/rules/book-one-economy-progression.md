@@ -4,7 +4,7 @@ December 8, 2026. Author requested a rough first-pass balance model for playtest
 ## 1. Progression curve and route targets
 > **Author, 2026-12-26: main path about 10 at the end of Act II, 13 at the end of Kantsville, 16 at the end of the book.** Side quests or grinding can
 > reach 20 by the end. The spans and budgets below (17 after hub 5, 20 on the main path) predate that and need new numbers, as does the
-> rule that full exploration stays only 1–2 levels ahead. Nothing in this proposal is implemented.
+> rule that full exploration stays only 1–2 levels ahead. Nothing in this proposal is implemented. **Levels and XP: use [book-one-xp.md](book-one-xp.md) instead of this section.**
 
 Retain the CURRENT placeholder curve from content/rules/mechanics.rules.json as the initial test curve rather than inventing a replacement:
 XP(L → L+1) = 100 + 50 × (L−1).

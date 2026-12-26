@@ -921,6 +921,30 @@
       }
      ],
      "notes": "Checkpoint and rest at the hub's home base only. What a rest restores is still open."
+    },
+    {
+     "id": "back_e3_roadside_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "e3_roadside",
+       "id": "e3_roadside_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "e3_roadside/e3_roadside_patrol"
+       }
+      }
+     ]
     }
    ],
    "exits": [
@@ -1461,6 +1485,74 @@
      "dialogue": "a2d_e3_refugee"
     }
    ],
+   "triggers": [
+    {
+     "id": "go_e3_roadside_patrol",
+     "area": {
+      "x": 950,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "e3_roadside",
+        "id": "e3_roadside_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "e3_roadside_patrol"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "e3_roadside_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "wolf",
+         "pos": {
+          "x": 950,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "wolf",
+         "pos": {
+          "x": 1050,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 40
+      }
+     ],
+     "notes": "PATROL: Wolves on the refugee road. Optional and repeatable."
+    }
+   ],
    "exits": [
     {
      "id": "to_town",
@@ -1914,6 +2006,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 40
       }
      ]
     }
@@ -2397,7 +2494,12 @@
       "seconds": 30,
       "text": "Keep the drone in one piece",
       "fail_text": "Case swears over the radio. Again."
-     }
+     },
+     "rewards": [
+      {
+       "xp": 25
+      }
+     ]
     }
    ],
    "exits": [
@@ -2972,7 +3074,12 @@
       "seconds": 30,
       "text": "Hold until the picture clears",
       "fail_text": "Case swears over the radio. Again."
-     }
+     },
+     "rewards": [
+      {
+       "xp": 25
+      }
+     ]
     }
    ],
    "exits": [
@@ -3408,6 +3515,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 40
       }
      ]
     }
@@ -4167,6 +4279,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 45
+      }
      ]
     },
     {
@@ -4207,6 +4324,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 45
       }
      ]
     }
@@ -4581,6 +4703,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 95
       }
      ]
     }

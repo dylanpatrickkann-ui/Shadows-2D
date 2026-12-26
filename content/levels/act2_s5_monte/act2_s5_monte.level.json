@@ -1085,6 +1085,30 @@
      ]
     },
     {
+     "id": "back_s5_hills_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "s5_hills",
+       "id": "s5_hills_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "s5_hills/s5_hills_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q1_invite",
      "area": {
       "x": 0,
@@ -2204,6 +2228,74 @@
      }
     }
    ],
+   "triggers": [
+    {
+     "id": "go_s5_hills_patrol",
+     "area": {
+      "x": 540,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "s5_hills",
+        "id": "s5_hills_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "s5_hills_patrol"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s5_hills_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "beyond_crawler",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "beyond_crawler",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 50
+      }
+     ],
+     "notes": "PATROL: Things in the hills. Optional and repeatable."
+    }
+   ],
    "exits": [
     {
      "id": "to_camp",
@@ -3252,6 +3344,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 140
       }
      ]
     }

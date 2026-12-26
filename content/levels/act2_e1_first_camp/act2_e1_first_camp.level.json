@@ -503,7 +503,12 @@
       "seconds": 35,
       "ends": "leave",
       "text": "Hold on"
-     }
+     },
+     "rewards": [
+      {
+       "xp": 55
+      }
+     ]
     }
    ],
    "exits": [
@@ -1608,7 +1613,12 @@
       "hp_below": 0.3,
       "ends": "stay",
       "lose_text": "Again. From the start."
-     }
+     },
+     "rewards": [
+      {
+       "xp": 110
+      }
+     ]
     }
    ],
    "exits": [
@@ -2001,6 +2011,30 @@
       }
      ],
      "notes": "Checkpoint and rest at the hub's home base only. What a rest restores is still open."
+    },
+    {
+     "id": "back_e1_outskirts_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "e1_outskirts",
+       "id": "e1_outskirts_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "e1_outskirts/e1_outskirts_patrol"
+       }
+      }
+     ]
     },
     {
      "id": "q1_drawing",
@@ -3045,6 +3079,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 20
+      }
      ]
     }
    ],
@@ -3642,6 +3681,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 15
+      }
      ]
     },
     {
@@ -3682,6 +3726,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 15
       }
      ]
     }
@@ -3935,6 +3984,30 @@
      "notes": "disc_007; reward Drafting Pencils x1: draft roster, not granted yet"
     },
     {
+     "id": "go_e1_outskirts_patrol",
+     "area": {
+      "x": 540,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "e1_outskirts",
+        "id": "e1_outskirts_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "e1_outskirts_patrol"
+      }
+     ]
+    },
+    {
      "id": "q4_gate",
      "area": {
       "x": 304,
@@ -4000,6 +4073,58 @@
        }
       }
      ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "e1_outskirts_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "highwayman",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 30
+      }
+     ],
+     "notes": "PATROL: Looters outside Couronne. Optional and repeatable."
     }
    ],
    "exits": [
@@ -4424,6 +4549,11 @@
         }
        ]
       }
+     ],
+     "rewards": [
+      {
+       "xp": 20
+      }
      ]
     }
    ],
@@ -4822,6 +4952,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 20
       }
      ]
     }

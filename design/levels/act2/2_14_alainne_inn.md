@@ -8,9 +8,9 @@ Lead: Alex. Rooms: 1. Quests: 1. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.14 | Project Seven (`act2_ai_night`) | mandatory | 3 | none |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.14 | Project Seven (`act2_ai_night`) | mandatory | 3 | 200 | none |  |
 
 ## Rooms and scenery
 

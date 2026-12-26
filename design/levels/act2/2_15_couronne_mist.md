@@ -8,9 +8,9 @@ Lead: Evan. Rooms: 3. Quests: 1. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| 2.15 | Kindred (`act2_cm_mist`) | mandatory | 7 | none |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| 2.15 | Kindred (`act2_cm_mist`) | mandatory | 7 | 250 | none |  |
 
 ## Rooms and scenery
 

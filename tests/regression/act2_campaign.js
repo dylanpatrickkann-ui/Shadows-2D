@@ -10,13 +10,14 @@
   const place = (x, y) => { p.x = jx(x); p.z = Math.max(zr()[0], Math.min(zr()[1], jz(y))); p.y = 0; p.vx = p.vz = 0; p.on = true; p.dash = null; p.hurtT = 0; p.inv = 1; };
   let watch = null; const tick = (n = 1) => { for (let i = 0; i < n; i++) { p.hp = Math.max(p.hp, 1); if (CH()) CH().pending = 0; if (watch) watch();   /* level-up choices are not this test's business */
        step(DT); hitstop = 0; } };
+  let xpSum = 0; const G0 = grantXP; grantXP = n => { xpSum += n; G0(n); };
   const lit = o => o.on === 'interact';
   let policy, used, log;
   // what the player could do now, anywhere reachable; each entry: {room, act(), quest}
   function wants(only) {
     const L = [], pass = q => q && QUESTS[q] && (!only || only(QUESTS[q])) && (policy.skip || []).indexOf(q) < 0;
     for (const k in ROOMS) { const R = ROOMS[k];
-      for (const t_ of R.triggers || []) { const q = qOf(t_.if); if (/^(rest|travel|disc_)/.test(t_.id) || !cond(t_.if)) continue; const D = /^talk_/.test(t_.id) && A2LVDLG[t_.effects[0].start_dialogue], e = D && D.entry.find(e => !e.if || cond(e.if)); if (D) { if (pass(qOf(e && e.if))) L.push({ room: k, id: t_.id, quest: qOf(e.if), t: t_ }); continue; }
+      for (const t_ of R.triggers || []) { const q = qOf(t_.if); if (/^(rest|travel|disc_|back_)/.test(t_.id) || /^go_(?!..?_q).*_patrol$/.test(t_.id) || !cond(t_.if)) continue; const D = /^talk_/.test(t_.id) && A2LVDLG[t_.effects[0].start_dialogue], e = D && D.entry.find(e => !e.if || cond(e.if)); if (D) { if (pass(qOf(e && e.if))) L.push({ room: k, id: t_.id, quest: qOf(e.if), t: t_ }); continue; }
         if (t_.id === 'arrival' || pass(q)) L.push({ room: k, id: t_.id, quest: q, t: t_, commit: JSON.stringify(t_.effects).includes('_ready"') }); }
       for (const n of R.npcs || []) { if (n.cond && !cond(n.cond)) continue; const d = A2LVDLG[(n.tree || '').slice(4)]; if (!d) continue; const e = d.entry.find(e => !e.if || cond(e.if)), q = e && qOf(e.if); if (q && pass(q)) L.push({ room: k, id: n.id, quest: q, npc: n }); }
       for (const P of R.props || []) { if (!(P.telekinesis || P.arcane || P.scry) || (P.cond && !cond(P.cond))) continue; const q = qOf(P.cond); if (pass(q)) L.push({ room: k, id: P.id, quest: q, prop: P }); }
@@ -60,14 +61,15 @@
     ok('27 levels less one: the prelude has ten, the hubs fifteen, one crossroads', pre.length === 10 && hubs.length === 15 && A2LV.act2_crossroads, { pre: pre.length, hubs: hubs.length });
     // ---- 1. each hub alone: the mandatory road only, then everything
     for (const id of hubs) { const code = id.split('_')[1];
-      reset0(id); let flags0, r = play({ choose: accept, only: q => q.mandatory, until: () => { flags0 = S.flags; return false; } });
+      reset0(id); xpSum = 0; let flags0, r = play({ choose: accept, only: q => q.mandatory, until: () => { flags0 = S.flags; return false; } });
       const side = Object.values(QUESTS).filter(q => q.scope.level === id && !q.mandatory), main = Object.values(QUESTS).filter(q => q.scope.level === id && q.mandatory);
       ok(code + ': the mandatory road alone finishes the region', r === 'moved' && S.flags['act2_' + code + '_done'], { r, log: log.slice(-4), rk });
       ok(code + ': no optional quest is finished or needed on it', side.every(q => !done(q.id)) && main.every(q => done(q.id)), { side: side.filter(q => done(q.id)).map(q => q.id), main: main.filter(q => !done(q.id)).map(q => q.id) });
-      { settle(); tick(3); const o = A2LVDLG.act2_xr_roads.nodes.a.choices.filter(c => !c.if || cond(c.if)).map(c => c.text), more = o.some(t_ => t_.includes('Go on')); ok(code + ': started alone from the Testing menu, the crossroads leads on', /5$/.test(code) ? !more : more, o); }
-      reset0(id); let left = null; r = play({ choose: accept }); left = Object.values(QUESTS).filter(q => q.scope.level === id && !done(q.id)).map(q => q.id);
+      const mainXp = xpSum; { settle(); tick(3); const o = A2LVDLG.act2_xr_roads.nodes.a.choices.filter(c => !c.if || cond(c.if)).map(c => c.text), more = o.some(t_ => t_.includes('Go on')); ok(code + ': started alone from the Testing menu, the crossroads leads on', /5$/.test(code) ? !more : more, o); }
+      reset0(id); xpSum = 0; let left = null; r = play({ choose: accept }); left = Object.values(QUESTS).filter(q => q.scope.level === id && !done(q.id)).map(q => q.id);
       ok(code + ': every quest of the region can be finished before it closes', r === 'moved' && !left.length, { r, left, log: log.slice(-4), rk });
       out[code] = { quests: side.length + main.length, exits: used.exits.size };
+      ok(code + ': side quests are worth something, the main road most', xpSum > mainXp + 100 && mainXp >= 280, { mainXp, all: xpSum }); out[code].xp = [mainXp, xpSum];
       // quest items are cleaned up, nothing is carried on
       ok(code + ': no quest item is left in the pockets', !S.inv.some(i => (ITEMS[i.id] || {}).kind === 'key'), S.inv.map(i => i.id)); }
     // ---- 2. "not yet" at every point of no return leaves the region open
@@ -104,7 +106,7 @@
     ok('fifteen regions in five tiers, a different order in each, one save', !stuck.length && Object.values(floors).every(f => f.length === 5), { stuck, floors });
     ok('nobody can enter the next region before the other two have finished theirs', !early.length, early);
     ok('every lead keeps only their own belongings all the way', !bags.length, bags);
-    ok('levels climb with the regions', JSON.stringify(floors) === JSON.stringify({ evan: [6, 7, 8, 8, 9], alex: [6, 7, 8, 8, 9], sophetia: [5, 6, 7, 8, 9] }), floors); ok('all three end Act II at level 10', ['evan', 'alex', 'sophetia'].every(l => S.chars[l] && S.chars[l].level === 10), ['evan', 'alex', 'sophetia'].map(l => S.chars[l] && S.chars[l].level));
+    ok('levels climb with the regions', JSON.stringify(floors) === JSON.stringify({ evan: [6, 6, 7, 8, 9], alex: [6, 6, 7, 8, 9], sophetia: [5, 6, 7, 8, 9] }), floors); ok('the main road alone brings all three to exactly level 10, by XP and not by catch-up', ['evan', 'alex', 'sophetia'].every(l => S.chars[l] && S.chars[l].level === 10 && S.chars[l].xp === 0), ['evan', 'alex', 'sophetia'].map(l => S.chars[l] && [S.chars[l].level, S.chars[l].xp]));
     ok('all three routes finished: the barrier opens', gate() && cond({ route: { all_done: true } }), S.routes); ok('a finished lead cannot be taken up again', ['evan', 'alex', 'sophetia'].every(l => !cond({ route: { lead: l, playable: true } })), offers());
     const pk = S.routes.leads; ok('every lead’s belongings are kept for Act III', ['evan', 'alex', 'sophetia'].every(l => pk[l].pockets && pk[l].pockets.inv.some(i => i.id === 'zz_' + (l === 'sophetia' ? 'soph' : l))), pk);
     place(825, 300); tick(2); pressed.use = true; tick(); r = settle(); tick(3); ok('and closes Act II', !running && S.flags.act2_complete && S.flags.act3_convergence_open, { r, running });
@@ -115,10 +117,14 @@
       for (let i = 0; i < 60 * 60 && S.enc; i++) { keys = {}; pressed = {}; const e = room.enemies.find(e => !e.dead && !e.illusion); if (e && i % 40 === 0) { p.x = e.x - 40; p.z = e.z; } dlg = []; step(1 / 60); hitstop = 0; low = Math.min(low, CH().sanity); if (CH().bd > 0) bd = 1; else if (bd && CH().sanity >= 15) rec = 1; if (PC.cues.some(c => c.id === 'insanity') && PC.ents.length) cue = 1; const f = room.enemies.filter(e => e.illusion && !e.dead).length; if (f) fake = 1; most = Math.max(most, f); if (p.hp < hp0) hurt = 1; if (bd && rec && cue && fake) break; }
       ok(id + ': Sanity runs out, never health', low <= 0 && !hurt, { low, hurt, hp: p.hp, hp0 }); ok(id + ': insanity brings visions and false phantoms, then passes', bd && cue && fake && rec && most <= 3, { bd, cue, fake, most, rec });
       for (const e of [...S.enc.mobs]) if (!e.dead) { e.hp = 0; killEnemy(e); } for (let i = 0; i < 240 && S.enc; i++) { dlg = []; step(1 / 60); hitstop = 0; } ok(id + ': and the fight can be won afterwards', !S.enc && running, S.enc && S.enc.mobs.length); }
+    // ---- 4b. patrols: optional, one per region, paid every time, back only after a return to the home base
+    for (const id of hubs) { watch = null; HERO = A2LV[id].player.hero; reset0(id); settle(); tick(4); settle(); const code = id.split('_')[1], rm = Object.keys(ROOMS).find(k => ROOMS[k].encounters.some(e => e.persistence === 'resettable')), en = rm && ROOMS[rm].encounters.find(e => e.persistence === 'resettable'), home = Object.keys(ROOMS).find(k => (ROOMS[k].triggers || []).some(q => q.id === 'back_' + (en || {}).id));
+      if (!rm || !home) { ok(code + ': has a patrol', false, { rm, home }); continue; } if (code === 'a4') S.flags['quest:act2_a4_q1:done'] = 1; policy = { choose: accept }; const t_ = ROOMS[rm].triggers.find(q => q.id === 'go_' + en.id), visit = () => { enter(rm); const a = t_.area, x0 = xpSum; place(a.x > 200 ? a.x - 60 : 400, 300); tick(2); settle(); place(a.x + a.w / 2, 300); tick(4); settle(); tick(4); const got = xpSum - x0; return got; };
+      dlg = []; const base = () => { enter(home); place(200, 300); tick(130); settle(); }; const a = visit(), b = visit(); base(); const c = visit(); base(); const d = visit(); ok(code + ': the patrol pays, stays beaten on this outing, and is back after a return to base', a > 0 && b === 0 && c === a && d === a, { a, b, c, d, rm, home }); }
     // ---- 5. every room can be reached and every spawn named by an exit exists
     const canids = []; for (const id of order.filter(i => A2LV[i].player.hero === 'alex')) for (const r of A2LV[id].rooms) for (const e of r.encounters || []) for (const w of e.waves || []) for (const f of w.spawns || []) if (/wolf|hound|dog|fox/.test(f.enemy_type)) canids.push(r.id + '/' + e.id); ok('no canid ever fights Alex (locked allegiance rule)', !canids.length, canids);
     const bad = []; for (const id of order) { const rooms = LEVELS[id].rooms; for (const k in rooms) for (const x of rooms[k].exits || []) if (!rooms[x.to_room] || !rooms[x.to_room].spawns[x.to_spawn]) bad.push(k + '/' + x.id); } ok('every exit leads to a real place', !bad.length, bad);
   } catch (e) { ok('no engine error', false, { e: String(e && e.stack || e).split('\n').slice(0, 5), at: lid(), rk, log: (log || []).slice(-5) }); }
-  finally { Math.random = R0; keys = {}; pressed = {}; S.utilityModal = null; try { localStorage.removeItem(SAVE_KEY); } catch (e) { } HERO = 'evan'; begin('errand'); }
+  finally { grantXP = G0; Math.random = R0; keys = {}; pressed = {}; S.utilityModal = null; try { localStorage.removeItem(SAVE_KEY); } catch (e) { } HERO = 'evan'; begin('errand'); }
   return { checks, out };
 })()

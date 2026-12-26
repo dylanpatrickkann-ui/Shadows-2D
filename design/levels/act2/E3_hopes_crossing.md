@@ -8,13 +8,19 @@ Lead: Evan. Rooms: 11. Quests: 5. State: playable greybox; all text marked `[Pla
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| E3.q4 | Somewhere Quiet (`act2_e3_q4`) | mandatory | 5 | none |  |
-| E3.q1 | No Way Back (`act2_e3_q1`) | mandatory | 6 | core progression | Sir Goff's fate after his defeat is open: he yields and leaves, nothing more is said |
-| E3.q2 | Eyes in the Sky (`act2_e3_q2`) | optional | 4 | supplies |  |
-| E3.q3 | Residual Effects (`act2_e3_q3`) | optional | 5 | disc_015 is separate |  |
-| E3.q5 | The Things We Carry (`act2_e3_q5`) | optional | 4 | gratitude; no payment |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| E3.q4 | Somewhere Quiet (`act2_e3_q4`) | mandatory | 5 | 70 | none |  |
+| E3.q1 | No Way Back (`act2_e3_q1`) | mandatory | 6 | 270 | core progression | Sir Goff's fate after his defeat is open: he yields and leaves, nothing more is said |
+| E3.q2 | Eyes in the Sky (`act2_e3_q2`) | optional | 4 | 100 | supplies |  |
+| E3.q3 | Residual Effects (`act2_e3_q3`) | optional | 5 | 100 | disc_015 is separate |  |
+| E3.q5 | The Things We Carry (`act2_e3_q5`) | optional | 4 | 100 | gratitude; no payment |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `e3_roadside`: Wolves on the refugee road. 40 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -48,11 +54,11 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `wolf` | code-drawn placeholder | A10 |  |
 | `swordsman` | code-drawn placeholder | A12 |  |
 | `spearman` | code-drawn placeholder | A12 |  |
 | `archer` | code-drawn placeholder | A12 |  |
 | `sir_goff` | code-drawn placeholder | none: bestiary entry only | Sir Goff: distinctive armour sheet and enchantment effects |
-| `wolf` | code-drawn placeholder | A10 |  |
 | `stoneback` | code-drawn placeholder | none: bestiary entry only |  |
 | `whisperer` | code-drawn placeholder | none: bestiary entry only |  |
 

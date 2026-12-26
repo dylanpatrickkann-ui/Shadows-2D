@@ -937,6 +937,30 @@
      "notes": "Checkpoint and rest at the hub's home base only. What a rest restores is still open."
     },
     {
+     "id": "back_e5_field_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1100,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "e5_field",
+       "id": "e5_field_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "e5_field/e5_field_patrol"
+       }
+      }
+     ]
+    },
+    {
      "id": "q5_guard",
      "area": {
       "x": 0,
@@ -2359,6 +2383,30 @@
      "notes": "disc_022; reward Cognitive Regulator x1: draft roster, not granted yet"
     },
     {
+     "id": "go_e5_field_patrol",
+     "area": {
+      "x": 585,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "e5_field",
+        "id": "e5_field_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "e5_field_patrol"
+      }
+     ]
+    },
+    {
      "id": "go_e5_q3_machines",
      "area": {
       "x": 286,
@@ -2453,6 +2501,46 @@
    ],
    "encounters": [
     {
+     "id": "e5_field_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "construct_drone_swarm",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "construct_gunner",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 50
+      }
+     ],
+     "notes": "PATROL: Lost machines. Optional and repeatable."
+    },
+    {
      "id": "e5_q3_machines",
      "lock_room": true,
      "persistence": "once",
@@ -2490,6 +2578,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 55
       }
      ]
     }
@@ -2955,6 +3048,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 50
       }
      ]
     }
@@ -3456,6 +3554,11 @@
          }
         }
        ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 105
       }
      ]
     }

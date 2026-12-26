@@ -8,13 +8,19 @@ Lead: Alex. Rooms: 7. Quests: 5. State: playable greybox; all text marked `[Plac
 
 ## Quests
 
-| Unit | Quest | Role | Steps | Reward category | Blocked by |
-|---|---|---|---|---|---|
-| A5.q1 | A Partner, Not a Prisoner (`act2_a5_q1`) | mandatory | 1 | none |  |
-| A5.q2 | The Long Way Home (`act2_a5_q2`) | mandatory | 7 | core progression |  |
-| A5.q3 | Among Kindred (`act2_a5_q3`) | optional | 3 | disc_041 | Which kindred appear is not chosen; they are placeholders that never fight |
-| A5.q4 | Fast Friends (`act2_a5_q4`) | optional | 3 | agreed prize (open) | Race rules, rivals and the prize are not decided: it is a run against the clock |
-| A5.q5 | Nothing Up My Sleeve (`act2_a5_q5`) | optional | 4 | open |  |
+| Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
+|---|---|---|---|---|---|---|
+| A5.q1 | A Partner, Not a Prisoner (`act2_a5_q1`) | mandatory | 1 | 120 | none |  |
+| A5.q2 | The Long Way Home (`act2_a5_q2`) | mandatory | 7 | 280 | core progression |  |
+| A5.q3 | Among Kindred (`act2_a5_q3`) | optional | 3 | 140 | disc_041 | Which kindred appear is not chosen; they are placeholders that never fight |
+| A5.q4 | Fast Friends (`act2_a5_q4`) | optional | 3 | 140 | agreed prize (open) | Race rules, rivals and the prize are not decided: it is a run against the clock |
+| A5.q5 | Nothing Up My Sleeve (`act2_a5_q5`) | optional | 4 | 140 | open |  |
+
+XP counts the quest and its fights together.
+
+## Patrol
+
+- `a5_trails`: Bandits on the trail. 50 XP every time; it is back after a return to the home base.
 
 ## Rooms and scenery
 
@@ -42,6 +48,8 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
+| `bandit` | code-drawn placeholder | A11 |  |
+| `brigand` | code-drawn placeholder | A11 |  |
 | `roadwarden_captain` | code-drawn placeholder | none: bestiary entry only |  |
 | `chainer_acolyte` | code-drawn placeholder | A12 |  |
 

@@ -67,6 +67,7 @@ def levels():
     L.disc(25, "cave", "adventurer's cache", "They won't be back for it", "No Brakes x1, Gold Trinket x1", when={"quest": {"id": "act2_a1_q6", "state": "completed"}}, kit="imp_store_imperial_trunk").disc(26, "orepath", "hunter's pack", "Hung on a branch and forgotten", "Animal Hide x2, Bandages x2", kit="imp_belong_travel_rucksack").disc(28, "outskirts", "quiet view", "Rose, when she can walk this far, tells him how people here greet each other")
     L.flags["disc_027_found"] = "Discovery disc_027 (hunting ground; ordinary hunting loot)."
     L.discoveries.append(("disc_027", "hunt", "Ordinary hunting loot only"))
+    L.patrol("orepath", "Bandits on the ore road", foe("bandit", 620, 270), foe("bandit", 720, 316), foe("poacher", 820, 290))
     out.append(L)
 
     # ================================================================ A2
@@ -118,6 +119,7 @@ def levels():
     L.flags["disc_031_found"] = "Discovery disc_031 (hideout shortcut) open."
     L.discoveries.append(("disc_031", "smugglers", "Shortcut: hideout exit"))
     L.disc(29, "cache", "hidden cache", "Exactly where he remembers leaving it", "The Highwayman's Mark x1, Uncut Gemstone x1", when={"quest": {"id": "act2_a2_q2", "state": "completed"}}, kit="imp_store_imperial_trunk").disc(30, "smugglers", "smuggler ledge", "A step through the dark and he is on the other side of it", "Silver Trinket x2, Healing draught x1", kit="imp_store_crate_open")
+    L.patrol("junction", "Bandits in the wood", foe("bandit", 620, 270), foe("bandit", 720, 316), foe("highwayman", 820, 290))
     out.append(L)
 
     # ================================================================ A3
@@ -168,6 +170,7 @@ def levels():
     L.discoveries.append(("disc_035", "living", "World state: comfortable room"))
     L.box("living", "a3_restored", "restored room", 520, 256, if_={"flag": "disc_035_found"}, kit="imp_hearth_iron_brazier")
     L.disc(33, "wing", "old belongings", "Nobody has needed these for a long time", "Antique Coin x2, Silverware x1", kit="imp_belong_personal_chest").disc(34, "anomaly", "recess", "It was here before he looked, and also after", "The Wolf's Jaw x1").disc(36, "grounds", "gardener's shed", "Tonics behind the pots", "Healing draught x2, Antidote x1", kit="imp_set_tool_rack")
+    L.patrol("trail", "Something with too many legs", foe("giant_spider", 620, 270))
     out.append(L)
 
     # ================================================================ A4
@@ -228,6 +231,7 @@ def levels():
     L.flags["act2_a4_dice_honest"] = "Alex played the dice game honestly (A4.q5)."
     L.flags["act2_a4_dice_cheat"] = "Alex tried to read the dice players (A4.q5)."
     L.disc(37, "ruin_c", "end chamber cache", "It has been waiting for someone who would take the long way", "The Unbound Road x1, Enchanted Crystal x1", when={"objective": {"quest": "act2_a4_q3", "id": "end", "done": True}}, kit="imp_store_imperial_trunk").disc(40, "hideout", "side cache", "Behind the tack", "Regeneration draught x1, Burn salve x1, Gold Trinket x1", kit="imp_store_crate_open")
+    L.patrol("ruin_a", "What is left of the company", foe("swordsman", 620, 270), foe("swordsman", 720, 316), foe("archer", 820, 290), when={"quest": {"id": "act2_a4_q1", "state": "completed"}})
     out.append(L)
 
     # ================================================================ A5
@@ -280,5 +284,6 @@ def levels():
     L.flags["disc_043_found"] = "Discovery disc_043 (applause, and Rose's concern)."
     L.discoveries.append(("disc_043", "market", "Character moment"))
     L.disc(41, "temple", "abandoned offerings", "Left for them, a long time ago", "The Merry Fool x1, Whispering Crystal x1", when={"quest": {"id": "act2_a5_q3", "state": "completed"}}, kit="imp_store_wicker_hamper").disc(44, "road", "roadside crate", "Fell off something in a hurry", "Healing draught x2, Purification draught x1", kit="imp_store_crate_closed")
+    L.patrol("trails", "Bandits on the trail", foe("bandit", 620, 270), foe("bandit", 720, 316), foe("brigand", 820, 290))
     out.append(L)
     return out

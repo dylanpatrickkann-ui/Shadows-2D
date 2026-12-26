@@ -49,6 +49,18 @@ def strip_notes(v):
     return v
 
 
+def strip_enemy_text(enemies):
+    """Designer text of the enemy files that nothing in the engine reads (summary, art to-do, lore pointers)."""
+    out = {}
+    for k, e in enemies.items():
+        e = {a: b for a, b in e.items() if a not in ("lore", "look", "bestiary_family")}
+        for part, drop in (("behaviour", "summary"), ("sprites", "todo")):
+            if isinstance(e.get(part), dict):
+                e[part] = {a: b for a, b in e[part].items() if a != drop}
+        out[k] = e
+    return out
+
+
 def strip_comments(v):
     """Drop "_"-prefixed comment keys so the engine copy stays small."""
     if isinstance(v, dict):
@@ -129,6 +141,8 @@ def inject(code):
             mark_painted_assets(value)
         if name in DATA_ONLY:
             value = strip_comments(value)
+        if name == "ENEMIES":
+            value = strip_enemy_text(value)
         if name in ("A2LV", "A2LVDLG", "QUESTS"):
             value = strip_notes(value)
         if kind == "dir" and (opt[0] if opt else "dialogue") == "dialogue" and isinstance(value, dict):
