@@ -19,6 +19,7 @@ row points at the document that defines it, and that document stays the authorit
 | Act III Kantsville | K01–K19 | [kantsville_act3_outline.md](../kantsville_act3_outline.md) |
 | Act IV Pursuit | P01–P14 | [pursuit_act4_outline.md](../pursuit_act4_outline.md) |
 | Act V Gate | G01–G19 | [gate_act5_outline.md](../gate_act5_outline.md) |
+| Side quests, Acts III–V | K.q1–K.q9, P.q1–P.q4, G.q1–G.q4 | [acts3-5_side_quests.md](../acts3-5_side_quests.md) |
 
 Unit ids are planning labels, not level ids. A unit gets a `level_id` only when it is registered with `tools/new.py`;
 several units can share one level (the Fang's Point units 1.16–1.21 will, and so does 1.04 inside `level1_errand`).

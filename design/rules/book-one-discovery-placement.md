@@ -80,7 +80,7 @@ December 8, 2026. Author approved the exploration framework and requested concre
 | disc_067 | Kantsville | Evan | K11 Something Worth Saving | Broken route alcove | Use story-available Sketch traversal after K10 | Guardian's Sigil ×1; Healing draught ×1 | Draft | Level 16; no ichor |
 | disc_068 | Kantsville | Alex | K08–K13 | Siege side route | Inspect abandoned accessible container while returning to Rose | Shadowwoven Hoodie ×1; Coagulant ×1 | Draft | Level 16; no diversion endangering Rose or replacement ichor |
 | disc_069 | Kantsville | Sophetia | K17–K19 escape | Ward-protected route | Examine an accessible supply niche while party remains safe | Greater Mana draught ×1; Burn salve ×1 | Draft | No split from escort or early escape |
-| disc_070 | Mouselles | Evan | One Last Sketch | Countryside view | Complete existing quiet activity | Character moment: Veraken and Evan | Existing quest | No automatic XP or item |
+| disc_070 | Mouselles | Evan | One Last Sketch | Countryside view | Complete existing quiet activity | Character moment: Veraken and Evan | Existing quest | Gives quest XP [A 2026-12-26]; no item |
 | disc_071 | Old Elysium | Evan | P10 crossing | Recognizable infrastructure | Observe remains along protected path | Lore: lost homeland | Draft | No prolonged separation or new ichor |
 | disc_072 | Old Elysium | Evan | P10/P12 | Ward-adjacent supply niche | Optional safe detour with companion constraints | Regeneration draught ×1; Ironheart Tincture ×1 | Draft | No merchant-dependent reward |
 | disc_073 | Gate | Evan | G03/G07 Precursor city | Abandoned research recess | Inspect optional compartment along his separated route | Precursor Graphite ×1; Regeneration draught ×1 | Draft | Level 17; no journal spoilers or ichor |

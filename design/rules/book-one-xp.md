@@ -46,14 +46,14 @@ level 12.4, 13.0 and 12.6.
 
 ## Where a player ends up
 
-| | Evan | Alex | Sophetia (last stretch as a lead: Kantsville) |
+| | Evan | Alex | Sophetia at the end of Kantsville |
 |---|---:|---:|---:|
 | Main path only | 16 | 16 | 13 |
 | Plus every Act II side quest | 17.6 | 18.0 | 15.1 |
-| XP still missing for level 20 | 2,280 | 1,900 | |
+| Plus every side quest of Acts III to V | 20 | 20 | 16.2 |
 
-**Gap:** the register lists no optional quest in Acts III to V. Until some exist, the last two levels come from patrols alone: roughly 25 to 30 fights at
-the planned amounts. Side quests worth about 2,000 XP per lead across Acts III to V would let a player reach 20 without grinding.
+The side quests of Acts III to V were approved on 2026-12-26: list and draft amounts in [acts3-5_side_quests.md](../gdd/acts3-5_side_quests.md). They give Evan exactly the
+2,280 XP he is missing and Alex 430 more than his 1,900. Patrols are for players who skip some. Sophetia goes on earning in Acts IV and V while she is in the party.
 
 ## Checks
 
