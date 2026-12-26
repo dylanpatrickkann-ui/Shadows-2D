@@ -1,0 +1,95 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a5_q5",
+ "title": "Nothing Up My Sleeve",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a5_mireval",
+  "hub": "A5",
+  "unit": "A5.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a5_entertainer",
+   "dialogue": "a2d_a5_entertainer"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The floating cup",
+   "objectives": [
+    {
+     "id": "float",
+     "type": "inspect",
+     "title": "The floating cup",
+     "by_effect": true,
+     "target": {
+      "room": "a5_market"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Pick a card",
+   "objectives": [
+    {
+     "id": "guess",
+     "type": "inspect",
+     "title": "Pick a card",
+     "by_effect": true,
+     "target": {
+      "room": "a5_market"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The shadow finale",
+   "objectives": [
+    {
+     "id": "shadow",
+     "type": "inspect",
+     "title": "The shadow finale",
+     "by_effect": true,
+     "target": {
+      "room": "a5_market"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Rose was watching",
+   "objectives": [
+    {
+     "id": "saw",
+     "type": "talk",
+     "title": "Rose was watching",
+     "by_effect": true,
+     "target": {
+      "npc": "a5_rose"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 140
+  }
+ ],
+ "journal": {
+  "summary": "A travelling entertainer needs an assistant.",
+  "completed": "Nothing Up My Sleeve: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A5 q5). Reward category: open; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

@@ -1,0 +1,66 @@
+{
+ "id": "a2d_a2_mage",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_01": {
+   "name": "Hedge mage",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a2_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a2_q1",
+       "id": "worse",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a2_q1",
+       "id": "price",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Not money: ingredients, from things that would rather keep them]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a2_q1",
+      "objective": "price"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Herbs, and a look that says she has seen eyes like his]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

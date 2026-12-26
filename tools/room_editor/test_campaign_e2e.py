@@ -68,7 +68,7 @@ def main():
             units, levels = d["model"]["units"], set(d["model"]["levels"])
             tab = E("document.querySelector('[data-panel=campaign]').textContent")
             if units:
-                later = {u["indicator"] for u in units if str(u["act"]) in ("2", "3", "4", "5")}
+                later = {u["indicator"] for u in units if str(u["act"]) in ("3", "4", "5")}   # Act II has playable greyboxes since 2026-12-26
                 built = [u["unit_id"] for u in units if u["indicator"] in ("implemented", "playable", "tested") and u.get("level_id") not in levels]
                 level_nodes = {n["id"] for n in d["graph"]["nodes"] if str(n.get("id", "")).startswith("level:")}
                 check("13. register units are listed as planning records, never as content",
@@ -77,7 +77,7 @@ def main():
             else:
                 check("13. without the register, no planning unit is shown as content (and the tab says why)", "PR #16" in tab)
             real = {x["id"]: x["status"] for x in json.loads((ROOT / "design/gdd/production/open_decisions.json").read_text(encoding="utf-8"))["decisions"]}
-            check("author decisions are listed with their recorded status, none resolved by the Studio", {x["id"]: x["status"] for x in d["model"]["decisions"]} == real and real.get("hub_interleaving") == "open", d["model"]["decisions"])
+            check("author decisions are listed with their recorded status, none resolved by the Studio", {x["id"]: x["status"] for x in d["model"]["decisions"]} == real and real.get("rose_lockpick_book_one") == "open", d["model"]["decisions"])
             check("continuity findings show the approved text change still open (dollars), and no longer the applied Level 3 renames", any(f.get("rule") == "haven_dollars" for f in d["findings"]) and not any(f.get("rule") in ("pomni_park_name", "dealer_named_ted") for f in d["findings"]))
             r = A("return await Studio.campaign.simulate(['level2_breakfast', 'emera_drone_bay'], 3000)")
             check("15. the bounded progression search runs from the Studio", [x["verdict"] for x in r["results"]] == ["proven_reachable", "proven_reachable"], r["results"])

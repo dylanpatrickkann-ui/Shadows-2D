@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_e5_arrival",
+ "title": "E5: arrival",
+ "room": "e5_camp",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "act2_e5_arrived"
+  },
+  {
+   "catch_up": {
+    "id": "act2_hub5",
+    "level": 9
+   }
+  }
+ ],
+ "dialogue": "a2d_e5_arrival",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: subdued Evan idle."
+}

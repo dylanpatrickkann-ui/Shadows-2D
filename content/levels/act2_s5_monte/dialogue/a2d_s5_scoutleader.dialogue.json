@@ -1,0 +1,101 @@
+{
+ "id": "a2d_s5_scoutleader",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_02": {
+   "name": "Scout",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s5_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q4",
+       "id": "fracture",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q4",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s5_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q4",
+       "id": "scouts",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A small settlement, and fog that stayed]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s5_q4",
+      "objective": "scouts"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She thinks about ten thousand frightened people in one place]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s5_q4",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He doesn't want to go back out there]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

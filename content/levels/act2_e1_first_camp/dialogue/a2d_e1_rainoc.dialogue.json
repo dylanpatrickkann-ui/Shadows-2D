@@ -1,0 +1,101 @@
+{
+ "id": "a2d_e1_rainoc",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_warlock_coat": {
+   "name": "Rainoc (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e1_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e1_q1",
+       "id": "brief",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e1_q0",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e1_q0",
+       "id": "rainoc",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e1_q0",
+       "id": "ask",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Operational security, he says, and says it kindly]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e1_q0",
+      "objective": "ask"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Read, wait, move: what he already does, on purpose this time]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e1_q1",
+      "objective": "brief"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rainoc watches the tree line and has time for a question]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

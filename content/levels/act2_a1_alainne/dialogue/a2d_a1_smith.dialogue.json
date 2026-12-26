@@ -1,0 +1,98 @@
+{
+ "id": "a2d_a1_smith",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_07": {
+   "name": "Blacksmith",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a1_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q4",
+       "id": "ore",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q4",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a1_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He asks about the driver first]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a1_q4",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A cart of ore was due three days ago]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: More Ore*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a1_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Nothing to hammer until the ore comes]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

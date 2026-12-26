@@ -1,0 +1,800 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_couronne_outskirts",
+ "title": "Out of Couronne",
+ "order": "7.10",
+ "status": "draft",
+ "region": "empire",
+ "summary": "Sophetia falls back through the outskirts as the Mist comes in, holds the gate with strangers, and meets Gretta.",
+ "goal": "Reach the gate.",
+ "player": {
+  "party": [
+   "sophetia"
+  ],
+  "hero": "sophetia",
+  "start_room": "co_streets",
+  "start_spawn": "start",
+  "disabled": [
+   "board"
+  ],
+  "roster": "sophetia",
+  "knockout_text": "Down. Again.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "awakening_evan",
+   "awakening_alex",
+   "power_telepathy_send_alex",
+   "act1_complete",
+   "power_telepathy_evan",
+   "power_precognition_evan"
+  ],
+  "learn": [
+   "sophetia_light_lance",
+   "sophetia_aegis"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "co_streets",
+   "name": "Falling back",
+   "size": {
+    "w": 1400,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_gate": {
+     "x": 1340,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_b",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_b_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_b_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_b_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_b_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_b_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_gravel",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "co_streets_bg_set_ardenne_wall_0",
+     "sprite": "imp_set_stone_corner_pillar",
+     "pos": {
+      "x": 76.17,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_wall_1",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 125.14,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_wall_2",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 193.72,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_wall_3",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 262.3,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_wall_4",
+     "sprite": "imp_set_double_gate",
+     "pos": {
+      "x": 328.98,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_wall_5",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 395.65,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_wall_6",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 464.24,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_wall_7",
+     "sprite": "imp_set_collapsed_wall",
+     "pos": {
+      "x": 526.55,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_wall_8",
+     "sprite": "imp_set_ruined_stone_boundary",
+     "pos": {
+      "x": 583.71,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_streets_bg_set_ardenne_entrance",
+     "sprite": "imp_set_ruined_entrance",
+     "pos": {
+      "x": 1200,
+      "y": 236
+     },
+     "solid": false
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1400,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_co_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_co_arrival"
+      }
+     ]
+    },
+    {
+     "id": "go_co_gate_crawlers",
+     "area": {
+      "x": 308,
+      "y": 236,
+      "w": 700,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_co_gate",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_co_gate",
+         "id": "crawlers",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "co_gate_crawlers"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "co_gate_crawlers",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "beyond_crawler",
+         "pos": {
+          "x": 720,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "beyond_crawler",
+         "pos": {
+          "x": 820,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "skitterer",
+         "pos": {
+          "x": 900,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_gate",
+     "kind": "edge",
+     "area": {
+      "x": 1388,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "co_gate",
+     "to_spawn": "from_streets",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_co_gate",
+       "id": "crawlers",
+       "done": false
+      }
+     },
+     "locked_bark": "Not with those behind her."
+    }
+   ],
+   "mist": [
+    {
+     "id": "behind",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 90,
+      "h": 104
+     },
+     "status": [
+      "dread"
+     ]
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (2.17). Scenery: test_settlement:set_ardenne. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "co_gate",
+   "name": "The outer gate",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_streets": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 12,
+     "gust_every": [
+      8,
+      14
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "seeds",
+      "rate": 0.4
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "co_gate_bg_refugee_road_wagon_a",
+     "sprite": "imp_vehicle_covered_refugee_wagon",
+     "pos": {
+      "x": 230,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "co_gate_bg_refugee_road_lean_to",
+     "sprite": "imp_shelter_furnished_lean_to",
+     "pos": {
+      "x": 610,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "co_gate_bg_refugee_road_wagon_home",
+     "sprite": "imp_shelter_salvaged_wagon_home",
+     "pos": {
+      "x": 880,
+      "y": 224
+     },
+     "solid": false
+    },
+    {
+     "id": "co_gate_bg_refugee_road_treat_tent",
+     "sprite": "imp_med_refugee_treatment_tent",
+     "pos": {
+      "x": 1150,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "co_gate_bg_refugee_road_aframe",
+     "sprite": "imp_shelter_timber_a_frame",
+     "pos": {
+      "x": 1000,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "co_gate_bg_refugee_road_aframe_cloth",
+     "sprite": "imp_fx_refugee_fabric_00",
+     "anim": "imp_fx_refugee_fabric",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1000.0,
+      "y": 216.6
+     },
+     "elev": 72.86,
+     "solid": false
+    },
+    {
+     "id": "co_gate_bg_refugee_road_cluster_0",
+     "sprite": "imp_cluster_wagon_family",
+     "pos": {
+      "x": 300,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "co_gate_bg_refugee_road_cluster_1",
+     "sprite": "imp_cluster_settlement_shack",
+     "pos": {
+      "x": 820,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "co_gate_bg_refugee_road_cluster_2",
+     "sprite": "imp_cluster_market_tent",
+     "pos": {
+      "x": 1350,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "co_tulio",
+     "character": "civ_calais_02",
+     "name": "Tulio (stand-in)",
+     "pos": {
+      "x": 520,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_co_tulio",
+     "notes": "STAND-IN: Tulio has no approved in-game sheet; civ_calais_02 is borrowed."
+    },
+    {
+     "id": "co_gretta",
+     "character": "civ_ardenne_05",
+     "name": "Gretta (stand-in)",
+     "pos": {
+      "x": 660,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_co_gretta",
+     "notes": "STAND-IN: Gretta has no approved in-game sheet; civ_ardenne_05 is borrowed."
+    },
+    {
+     "id": "co_survivor_a",
+     "character": "civ_ardenne_07",
+     "name": "Survivor",
+     "pos": {
+      "x": 300,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_co_survivor_a",
+     "faction": "civilian"
+    },
+    {
+     "id": "co_survivor_b",
+     "character": "civ_ardenne_08",
+     "name": "Survivor",
+     "pos": {
+      "x": 380,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_co_survivor_b",
+     "faction": "civilian"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "go_co_gate_hold",
+     "area": {
+      "x": 286,
+      "y": 236,
+      "w": 650,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_co_gate",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_co_gate",
+         "id": "crawlers",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_co_gate",
+         "id": "hold",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "co_gate_hold"
+      }
+     ]
+    },
+    {
+     "id": "gate_spider",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_co_gate",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_co_gate",
+         "id": "hold",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_co_gate",
+         "id": "spider",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_co_gate_spider"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "co_gate_hold",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "beyond_crawler",
+         "pos": {
+          "x": 1040,
+          "y": 270
+         },
+         "ai": {
+          "use": [
+           "faction_table"
+          ],
+          "targeting": {
+           "prefer": "npc"
+          }
+         }
+        },
+        {
+         "enemy_type": "beyond_crawler",
+         "pos": {
+          "x": 1100,
+          "y": 316
+         },
+         "ai": {
+          "use": [
+           "faction_table"
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "resolution": {
+      "type": "protect",
+      "npcs": [
+       "co_survivor_a",
+       "co_survivor_b"
+      ],
+      "seconds": 40,
+      "text": "Keep the survivors safe",
+      "fail_text": "They were too close. Again."
+     }
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (2.17). Scenery: test_imperial:imp_refugee_road. Generated by tools/layout_act2_campaign.py."
+  }
+ ],
+ "notes": "Greybox of 2.17 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

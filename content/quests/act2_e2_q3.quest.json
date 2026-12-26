@@ -1,0 +1,116 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e2_q3",
+ "title": "Touch of the Mist",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e2_ostet",
+  "hub": "E2",
+  "unit": "E2.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e2_mays",
+   "dialogue": "a2d_e2_mays"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Compare the plants",
+   "objectives": [
+    {
+     "id": "plants",
+     "type": "inspect",
+     "title": "Compare the plants",
+     "by_effect": true,
+     "target": {
+      "room": "e2_grove"
+     }
+    },
+    {
+     "id": "tree",
+     "type": "inspect",
+     "title": "The looping tree",
+     "by_effect": true,
+     "target": {
+      "room": "e2_grove"
+     }
+    },
+    {
+     "id": "animal",
+     "type": "inspect",
+     "title": "Something that was a deer",
+     "by_effect": true,
+     "target": {
+      "room": "e2_grove"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The ones that aren't docile",
+   "objectives": [
+    {
+     "id": "mutants",
+     "type": "clear_encounter",
+     "title": "The ones that aren't docile",
+     "target": {
+      "room": "e2_grove",
+      "encounter": "e2_q3_mutants"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Take the research evidence",
+   "objectives": [
+    {
+     "id": "sample",
+     "type": "acquire",
+     "title": "Take the research evidence",
+     "by_effect": true,
+     "target": {
+      "room": "e2_grove"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Report to Mays",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Report to Mays",
+     "by_effect": true,
+     "target": {
+      "npc": "e2_mays"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "mist_sample_bundle"
+ ],
+ "rewards": [
+  {
+   "xp": 50
+  }
+ ],
+ "journal": {
+  "summary": "Study the grove the Mist touched.",
+  "completed": "Touch of the Mist: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E2 q3). Reward category: supplies; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

@@ -1,0 +1,213 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_ac_crow",
+ "title": "The crow",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_alex_cell",
+  "hub": "2.05",
+  "unit": "2.05"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_ac_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Look around",
+   "objectives": [
+    {
+     "id": "bed",
+     "type": "inspect",
+     "title": "Look around",
+     "by_effect": true,
+     "target": {
+      "room": "ac_cell"
+     }
+    },
+    {
+     "id": "mirror",
+     "type": "inspect",
+     "title": "The mirror",
+     "by_effect": true,
+     "target": {
+      "room": "ac_cell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The vial",
+   "objectives": [
+    {
+     "id": "ichor",
+     "type": "inspect",
+     "title": "The vial",
+     "by_effect": true,
+     "target": {
+      "room": "ac_cell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Something answers",
+   "objectives": [
+    {
+     "id": "voice",
+     "type": "complete_cinematic",
+     "title": "Something answers",
+     "target": {
+      "cinematic": "cine_a2_ac_crow_voice"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Draw the sigil",
+   "objectives": [
+    {
+     "id": "sigil",
+     "type": "inspect",
+     "title": "Draw the sigil",
+     "by_effect": true,
+     "target": {
+      "room": "ac_cell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The crow",
+   "objectives": [
+    {
+     "id": "yarth",
+     "type": "complete_cinematic",
+     "title": "The crow",
+     "target": {
+      "cinematic": "cine_a2_ac_crow_yarth"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The dark corner",
+   "objectives": [
+    {
+     "id": "step",
+     "type": "inspect",
+     "title": "The dark corner",
+     "by_effect": true,
+     "target": {
+      "room": "ac_cell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Talk to the crow",
+   "objectives": [
+    {
+     "id": "plan",
+     "type": "inspect",
+     "title": "Talk to the crow",
+     "by_effect": true,
+     "target": {
+      "room": "ac_skatepark"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The guard by the bed",
+   "objectives": [
+    {
+     "id": "guard",
+     "type": "inspect",
+     "title": "The guard by the bed",
+     "by_effect": true,
+     "target": {
+      "room": "ac_roserm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Rose",
+   "objectives": [
+    {
+     "id": "rose",
+     "type": "complete_cinematic",
+     "title": "Rose",
+     "target": {
+      "cinematic": "cine_a2_ac_crow_rose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Take the keys and the pistol",
+   "objectives": [
+    {
+     "id": "keys",
+     "type": "acquire",
+     "title": "Take the keys and the pistol",
+     "by_effect": true,
+     "target": {
+      "room": "ac_roserm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "The skiff",
+   "objectives": [
+    {
+     "id": "skiff",
+     "type": "inspect",
+     "title": "The skiff",
+     "by_effect": true,
+     "target": {
+      "room": "ac_roof"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "rose_pistol_key"
+ ],
+ "rewards": [
+  {
+   "xp": 300
+  }
+ ],
+ "on_complete": [
+  {
+   "end_level": "act2_tulio_ship_escape"
+  }
+ ],
+ "journal": {
+  "summary": "No way out of the cell. Then something speaks.",
+  "completed": "The crow: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.05 crow). Reward category: power_chronokinesis_alex (with Shadow Step); XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

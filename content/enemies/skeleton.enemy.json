@@ -1,0 +1,47 @@
+{
+ "id": "skeleton",
+ "name": "Skeleton",
+ "family": "undead",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 80,
+  "attack": 14,
+  "armor": 4,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Quick, brittle swordsman.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "melee_brawler"
+  ]
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#c8c0a8",
+  "accent": "#6a6050",
+  "w": 22,
+  "h": 66,
+  "death": "collapse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/bestiary/BESTIARY.md (skeleton). Stats, timings and look are DRAFT placeholders."
+}

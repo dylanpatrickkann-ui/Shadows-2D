@@ -1,0 +1,140 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a2_q3",
+ "title": "Counting Sheep",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a2_calais",
+  "hub": "A2",
+  "unit": "A2.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a2_shepherd",
+   "dialogue": "a2d_a2_shepherd"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Sheep 1: behind the wall",
+   "objectives": [
+    {
+     "id": "s0a",
+     "type": "inspect",
+     "title": "Sheep 1: behind the wall",
+     "by_effect": true,
+     "target": {
+      "room": "a2_fields"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Sheep 1: at the ditch",
+   "objectives": [
+    {
+     "id": "s0b",
+     "type": "inspect",
+     "title": "Sheep 1: at the ditch",
+     "by_effect": true,
+     "target": {
+      "room": "a2_fields"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Sheep 2: in the hedge",
+   "objectives": [
+    {
+     "id": "s1a",
+     "type": "inspect",
+     "title": "Sheep 2: in the hedge",
+     "by_effect": true,
+     "target": {
+      "room": "a2_fields"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Sheep 2: on the path",
+   "objectives": [
+    {
+     "id": "s1b",
+     "type": "inspect",
+     "title": "Sheep 2: on the path",
+     "by_effect": true,
+     "target": {
+      "room": "a2_fields"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Sheep 3: in the kitchen garden",
+   "objectives": [
+    {
+     "id": "s2a",
+     "type": "inspect",
+     "title": "Sheep 3: in the kitchen garden",
+     "by_effect": true,
+     "target": {
+      "room": "a2_fields"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Sheep 3: halfway there",
+   "objectives": [
+    {
+     "id": "s2b",
+     "type": "inspect",
+     "title": "Sheep 3: halfway there",
+     "by_effect": true,
+     "target": {
+      "room": "a2_fields"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Tell the shepherd",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Tell the shepherd",
+     "by_effect": true,
+     "target": {
+      "npc": "a2_shepherd"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 80
+  }
+ ],
+ "journal": {
+  "summary": "Bring the shepherd's three sheep home.",
+  "completed": "Counting Sheep: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A2 q3). Reward category: fixed payment (needs crowns); XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

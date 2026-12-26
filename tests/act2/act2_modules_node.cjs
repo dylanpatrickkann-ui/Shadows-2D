@@ -151,7 +151,7 @@ const J = JSON.stringify;
   for (const l of ['alex', 'alex', 'sophetia', 'sophetia']) X.finishHub(R, l);
   ok('barrier opens after all three', X.allDone(R) && X.cond(R, { all_done: true }));
   const T = X.make(['evan', 'alex'], { hubs: 3, order: 'tiered' }); X.finishHub(T, 'evan');
-  ok('tiered order (open decision A1) is only a parameter', !X.canPlay(T, 'evan') && X.canPlay(T, 'alex') && X.canPlay(Object.assign({}, T, { order: 'free' }), 'evan'));
+  ok('tiered order (author decision A1) holds a lead back; it stays a parameter', !X.canPlay(T, 'evan') && X.canPlay(T, 'alex') && X.canPlay(Object.assign({}, T, { order: 'free' }), 'evan'));
 }
 // ---------------- light geometry
 {

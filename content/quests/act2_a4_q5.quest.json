@@ -1,0 +1,80 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a4_q5",
+ "title": "One More Round",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a4_bellereve",
+  "hub": "A4",
+  "unit": "A4.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a4_regular",
+   "dialogue": "a2d_a4_regular"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Play",
+   "objectives": [
+    {
+     "id": "play",
+     "type": "talk",
+     "title": "Play",
+     "by_effect": true,
+     "target": {
+      "npc": "a4_regular"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "One more round",
+   "objectives": [
+    {
+     "id": "round",
+     "type": "talk",
+     "title": "One more round",
+     "by_effect": true,
+     "target": {
+      "npc": "a4_regular"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Rose wants a turn",
+   "objectives": [
+    {
+     "id": "wins",
+     "type": "talk",
+     "title": "Rose wants a turn",
+     "by_effect": true,
+     "target": {
+      "npc": "a4_rose"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 120
+  }
+ ],
+ "journal": {
+  "summary": "Dice at the inn.",
+  "completed": "One More Round: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A4 q5). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: Dice rules and any stake are not decided: the game is a conversation for now"
+}

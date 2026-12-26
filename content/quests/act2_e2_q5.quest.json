@@ -1,0 +1,80 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e2_q5",
+ "title": "Haunter of the Dark",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e2_ostet",
+  "hub": "E2",
+  "unit": "E2.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e2_gossip",
+   "dialogue": "a2d_e2_gossip"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Abandoned equipment",
+   "objectives": [
+    {
+     "id": "packs",
+     "type": "inspect",
+     "title": "Abandoned equipment",
+     "by_effect": true,
+     "target": {
+      "room": "e2_cave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What lives here",
+   "objectives": [
+    {
+     "id": "beast",
+     "type": "clear_encounter",
+     "title": "What lives here",
+     "target": {
+      "room": "e2_cave",
+      "encounter": "e2_q5_beast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Tell them it's gone",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Tell them it's gone",
+     "by_effect": true,
+     "target": {
+      "npc": "e2_gossip"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 35
+  }
+ ],
+ "journal": {
+  "summary": "Adventurers go into the cave near Ostet and stay there.",
+  "completed": "Haunter of the Dark: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E2 q5). Reward category: disc_011 is the reward; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: Which bestiary beast haunts the cave is not chosen: a giant spider stands in"
+}

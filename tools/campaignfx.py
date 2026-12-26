@@ -72,7 +72,7 @@ def probes_by_level(root=ROOT):
             out.setdefault(lid, set()).add("e2e")
     for p in sorted((Path(root) / "tests/regression").glob("*.js")):
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        for lid in re.findall(r"['\"]((?:level\d\w*|prologue_party|opening|hospital_awakening|haven_morning|maintenance_room|emera_drone_bay|emera_lift_restaurant|skyway_bar|fangs_point|interlude_\w+))['\"]", txt):
+        for lid in re.findall(r"['\"]((?:level\d\w*|prologue_party|opening|hospital_awakening|haven_morning|maintenance_room|emera_drone_bay|emera_lift_restaurant|skyway_bar|fangs_point|interlude_\w+|act2_\w+))['\"]", txt):
             out.setdefault(lid, set()).add(p.name)
     return out
 
@@ -549,12 +549,25 @@ class Sim:
             self._trel = out
         return self._trel
 
+    @property
+    def memories(self):
+        if not hasattr(self, "_mem"):
+            self._mem = {p.name.split(".")[0]: json.loads(p.read_text(encoding="utf-8")) for p in (Path(self.ctx.root) / "content/memories").glob("*.memory.json")}
+        return self._mem
+
     # state helpers
     def key(self, room, st):
         return (room, frozenset(f for f in st.flags if self._keep(f)), tuple(sorted(i["id"] for i in st.inv)), st.marks, tuple(st.party))
 
     def host(self, st):
         H = self.Q.Host(st, self.ctx, level=self.level)
+        run = H.run
+
+        def ran(effects):   # a quest whose completion ends the level: the hand-over happens inside the quest runtime
+            run(effects)
+            if any(isinstance(e, dict) and "end_level" in e for e in effects or []):
+                H.st.flags["~seen:@end"] = 1
+        H.run = ran
         return H
 
     def settle(self, st, H, hooks=()):
@@ -602,6 +615,9 @@ class Sim:
                         self.manual.add(f"chained dialogue {v} (first path only)")
             elif k == "start_encounter":
                 st.flags[f"~enc:{v}"] = 1
+            elif k == "memory" and v in self.memories:
+                self.manual.add(f"memory {v} (modelled as read to the end)")
+                room = self.apply(self.memories[v].get("effects"), st, room, H, goal)
             elif k == "cinematic":
                 self.manual.add(f"cinematic {v if isinstance(v, str) else v.get('id')}")
                 room = self.cinematic(v if isinstance(v, str) else (v or {}).get("id"), st, room, H, goal)
@@ -745,8 +761,15 @@ class Sim:
         fm = r.get("first_magick")
         if fm and st.flags.get("mr_coached") and not st.flags.get("mr_awakened"):   # engine: hold U, then let go (step())
             acts.append(("first magick", lambda s, rm, c=fm["release"]: self._magick(c, s, rm)))
+        for kind in ("minds", "trails"):   # act2-systems.md: read a mind, follow a trail
+            for m in r.get(kind) or []:
+                if m.get("effects") and not st.flags.get(f"~util:{m.get('id')}:{kind}") and not (m.get("if") and not N.cond(m["if"], st, self.host(st))):
+                    acts.append((f"{kind[:-1]} {m.get('id')}", self._prop_utility({"id": m.get("id"), kind: m}, kind)))
+                    self.manual.add(f"{kind[:-1]} {m.get('id')} (modelled as success)")
         for P in r.get("props") or []:
-            for k in ("telekinesis", "strength", "repair", "arcane", "steal", "sketch"):
+            if P.get("if") and not N.cond(P["if"], st, self.host(st)):
+                continue
+            for k in ("telekinesis", "strength", "repair", "arcane", "steal", "sketch", "scry"):
                 if isinstance(P.get(k), dict) and not st.flags.get(f"~util:{P.get('id')}:{k}"):
                     acts.append((f"{k} {P.get('id')}", self._prop_utility(P, k)))
         for e in r.get("encounters") or []:
@@ -873,6 +896,7 @@ class Sim:
             room, st = states[k]
             for label, fn in self.actions(room, st):
                 for room2, st2, goal in fn(st.copy(), room):
+                    goal = goal or bool(st2.flags.get("~seen:@end"))
                     # quest ticks are idempotent: re-ticking a settled state changes nothing (save / reload consistency)
                     chk = st2.copy()
                     self.Q.tick(self.host(chk))

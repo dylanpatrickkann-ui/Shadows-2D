@@ -1,0 +1,157 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s1_q1",
+ "title": "Scavengers",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s1_refugee_camp",
+  "hub": "S1",
+  "unit": "S1.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "objective": {
+   "quest": "act2_s1_q3",
+   "id": "church",
+   "done": true
+  }
+ },
+ "givers": [
+  {
+   "npc": "s1_organiser",
+   "dialogue": "a2d_s1_organiser"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Food from the storerooms",
+   "objectives": [
+    {
+     "id": "food",
+     "type": "acquire",
+     "title": "Food from the storerooms",
+     "by_effect": true,
+     "target": {
+      "room": "s1_streets"
+     }
+    },
+    {
+     "id": "medicine",
+     "type": "acquire",
+     "title": "Medicine",
+     "by_effect": true,
+     "target": {
+      "room": "s1_streets"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Other people had the same idea",
+   "objectives": [
+    {
+     "id": "looters",
+     "type": "clear_encounter",
+     "title": "Other people had the same idea",
+     "target": {
+      "room": "s1_streets",
+      "encounter": "s1_q1_looters"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Open the last depot",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Open the last depot",
+     "by_effect": true,
+     "target": {
+      "room": "s1_streets"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The Couronne Horror",
+   "objectives": [
+    {
+     "id": "horror",
+     "type": "clear_encounter",
+     "title": "The Couronne Horror",
+     "target": {
+      "room": "s1_depot",
+      "encounter": "s1_q1_horror"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The stores behind it",
+   "objectives": [
+    {
+     "id": "stores",
+     "type": "inspect",
+     "title": "The stores behind it",
+     "by_effect": true,
+     "target": {
+      "room": "s1_depot"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Enough for everyone",
+   "objectives": [
+    {
+     "id": "distribute",
+     "type": "complete_cinematic",
+     "title": "Enough for everyone",
+     "target": {
+      "cinematic": "cine_a2_s1_q1_distribute"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "refugee_provisions",
+  "refugee_medicine"
+ ],
+ "rewards": [
+  {
+   "xp": 60
+  }
+ ],
+ "on_complete": [
+  {
+   "set_flag": "act2_s1_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "The camp is out of almost everything.",
+  "completed": "Scavengers: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S1 q1). Reward category: core progression; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

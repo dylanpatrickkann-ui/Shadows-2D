@@ -1,0 +1,42 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_a2_arrival",
+ "title": "A2: arrival",
+ "room": "a2_room",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "act2_a2_arrived"
+  },
+  {
+   "catch_up": {
+    "id": "act2_hub2",
+    "level": 6
+   }
+  },
+  {
+   "set_flag": "ally_rose_armed"
+  }
+ ],
+ "dialogue": "a2d_a2_arrival",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: Ch12 pp. 90-93 transcription; inn window in sun and dust; pistol handoff hands; Alex crying and asleep; Rose smoking."
+}

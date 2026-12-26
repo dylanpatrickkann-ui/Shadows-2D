@@ -1,0 +1,90 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a4_q3",
+ "title": "The Shortest Distance",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a4_bellereve",
+  "hub": "A4",
+  "unit": "A4.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "A cracked pillar",
+   "objectives": [
+    {
+     "id": "mark",
+     "type": "inspect",
+     "title": "A cracked pillar",
+     "by_effect": true,
+     "target": {
+      "room": "a4_ruin_a"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The same pillar",
+   "objectives": [
+    {
+     "id": "again",
+     "type": "inspect",
+     "title": "The same pillar",
+     "by_effect": true,
+     "target": {
+      "room": "a4_ruin_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Listen for the draught",
+   "objectives": [
+    {
+     "id": "thread",
+     "type": "inspect",
+     "title": "Listen for the draught",
+     "by_effect": true,
+     "target": {
+      "room": "a4_ruin_b"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The end chamber",
+   "objectives": [
+    {
+     "id": "end",
+     "type": "inspect",
+     "title": "The end chamber",
+     "by_effect": true,
+     "target": {
+      "room": "a4_ruin_c"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 120
+  }
+ ],
+ "journal": {
+  "summary": "A ruin near Bellereve doesn't add up.",
+  "completed": "The Shortest Distance: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A4 q3). Reward category: disc_037; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

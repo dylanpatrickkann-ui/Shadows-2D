@@ -57,12 +57,13 @@ def full(g, c):
     diag = g.log("diag")
     c.ok("no missing pose, prop, camera or transition anywhere", not diag, diag[:6])
     sav = g.page.evaluate("JSON.parse(localStorage.getItem('s2d_save_book_one'))")
-    c.ok("the finished act is in the save", sav["flags"].get("act1_complete") == 1 and sav["level"] == "fangs_point", [sav["level"]])
+    c.ok("the finished act is in the save, which goes on in Act II", sav["flags"].get("act1_complete") == 1 and sav["level"] == "act2_blue_rose_fall", [sav["level"]])
+    g.click("#end-next")
+    at = g.ev("({level:levelIdOf(LEVEL),hero:HERO,party:[...S.party],inv:S.inv.map(i=>i.id),marks:S.marks,running})")
+    c.ok("the act's card continues into Act II with Evan, his pockets and his marks", at["running"] and at["level"] == "act2_blue_rose_fall" and at["hero"] == "evan" and "ichor_vial" in at["inv"] and at["marks"] == main[-1]["marks"], at)
     g.open()
     g.click("#cont")
-    c.ok("Continue after the end shows the act's card, not a dead scene", g.ev("!running&&!document.getElementById('end').hidden&&document.getElementById('endh').textContent") == "End of Act I")
-    g.click("#again")
-    c.ok("... and leads back to the title", g.page.is_visible("#start"))
+    c.ok("... and so does Continue after closing the page", g.ev("running&&levelIdOf(LEVEL)") == "act2_blue_rose_fall")
     return {"result": r, "levels": lv, "rooms": rooms, "decoded_mb": mem}
 
 
@@ -94,7 +95,7 @@ def resume(g, c):
     seen, bad, n, last = [], [], 0, None
     while True:
         r = g.play(stopOnSave=True, vials=True, lastSave=last)
-        if r["how"] == "end" and r["at"].get("next"):   # closing the page on the completion card is a resume point too
+        if r["how"] == "end" and r["at"].get("next") and r["at"]["level"] != PLAY_ORDER[-1]:   # closing the page on the completion card is a resume point too
             r["how"] = "saved"
         if r["how"] != "saved":
             break
@@ -125,7 +126,7 @@ def interrupt(g, c):
     waits = [31, 47, 12, 73, 19, 58, 26, 90]
     while n < 60:
         r = g.play(quitAt=waits[n % len(waits)] + 45 * step)
-        if r["how"] == "end" and r["at"].get("next"):
+        if r["how"] == "end" and r["at"].get("next") and r["at"]["level"] != PLAY_ORDER[-1]:
             g.click("#end-next")
             continue
         if r["how"] != "quit":

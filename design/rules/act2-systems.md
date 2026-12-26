@@ -76,6 +76,11 @@ Sanctuary keeps it out. Mist creatures are kin to warlocks (above). Condition `{
 - **Scrying**: prop `scry: {device: water_bowl|mercury, target | direction, confidence, noise, effects}`. It gives a direction and a
   doubt, never a map marker. Mercury needs `scry_mercury_sophetia` (Act III).
 
+## Insanity (phantoms)
+Module `phantom` (on a Whisperer): its touch and its voices take Sanity, never health. At 0 Sanity the existing Breakdown runs; the encounter's
+reaction starts the `insanity` perception cue (the hero's own visions art) and each phantom throws one false copy. It passes with the
+Breakdown and the fight goes on. Only the two phantom encounters use it; other Breakdowns look as before.
+
 ## Objectives
 Encounter `resolution: {type, ends: leave|yield|stay, text?, on_resolve?, on_fail?, fail_after?}`:
 
@@ -93,8 +98,10 @@ Protected people have no health: blows fill a visible threat meter that drains w
 
 ## Three campaigns
 `{"route": {"begin": {...}}}`, `{"route": {"finish_hub": true}}`, `{"route": {"switch": lead}}`; condition `route`. Each lead keeps their own
-place, pockets and followers; story flags are shared. A finished lead can't be re-entered. `order: "free"` or `"tiered"`
-because interleaving (A1) is undecided. `{"catch_up": {id, level}}` lifts a lead to a band's floor once.
+place, pockets and followers; story flags are shared. A finished lead can't be re-entered. `order: "free"` or `"tiered"`; the campaign uses `tiered` (author, 2026-12-26). `{"catch_up": {id, level}}` lifts a lead to a band's floor once.
+  Condition `{"route": {"lead": l, "playable": true}}`: that lead may move on now (always true until they finish when the order is `free`; when it
+  is `tiered`, only while nobody else is behind). `begin` takes entries as `{level, room}` per lead; a finished lead's `pockets` stay in
+  `S.routes.leads` for Act III. A switch saves the game. Every region ends at the crossroads (`act2_crossroads`), where the next one opens when the tier is complete. The campaign itself: `tools/layout_act2_campaign.py`, `design/levels/act2/README.md`.
 
 ## Enemy vocabulary added
 Moves `orbit`, `shield_line`, `to_ward`. Conditions `in_ward`, `player_in_ward`, `has_ward`, `airborne`, `target_is`, `ally_hp_below`,

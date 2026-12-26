@@ -1,0 +1,98 @@
+{
+ "id": "a2d_s5_tulio",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_02": {
+   "name": "Tulio (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s5_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q3",
+       "id": "pattern",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q3",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_s5_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A shape, not yet a place]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s5_q3",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: With the map and the bowl, there may be a pattern]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: The Shape of the Wound*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s5_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Tulio is thinking about Rose and says he is thinking about supplies]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

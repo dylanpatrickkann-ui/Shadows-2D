@@ -1,0 +1,95 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s3_q4",
+ "title": "The Price of Courage",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s3_fort_grossir",
+  "hub": "S3",
+  "unit": "S3.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s3_surgeon",
+   "dialogue": "a2d_s3_surgeon"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Dropped gear",
+   "objectives": [
+    {
+     "id": "gear",
+     "type": "inspect",
+     "title": "Dropped gear",
+     "by_effect": true,
+     "target": {
+      "room": "s3_gate"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Around the watchpost",
+   "objectives": [
+    {
+     "id": "machines",
+     "type": "clear_encounter",
+     "title": "Around the watchpost",
+     "target": {
+      "room": "s3_watch",
+      "encounter": "s3_q4_machines"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Walk them out",
+   "objectives": [
+    {
+     "id": "escort",
+     "type": "clear_encounter",
+     "title": "Walk them out",
+     "target": {
+      "room": "s3_watch",
+      "encounter": "s3_q4_escort"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The infirmary",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "The infirmary",
+     "by_effect": true,
+     "target": {
+      "npc": "s3_surgeon"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 50
+  }
+ ],
+ "journal": {
+  "summary": "Find the patrol that went out to the watchpost.",
+  "completed": "The Price of Courage: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S3 q4). Reward category: disc_056 is separate; the survivors come home; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

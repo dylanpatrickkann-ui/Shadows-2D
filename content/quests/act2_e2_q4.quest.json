@@ -1,0 +1,102 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e2_q4",
+ "title": "A Piece of Home",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e2_ostet",
+  "hub": "E2",
+  "unit": "E2.q4"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_e2_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Look at the state of him",
+   "objectives": [
+    {
+     "id": "clothes",
+     "type": "talk",
+     "title": "Look at the state of him",
+     "by_effect": true,
+     "target": {
+      "npc": "e2_veraken"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Something clean to wear",
+   "objectives": [
+    {
+     "id": "shirt",
+     "type": "talk",
+     "title": "Something clean to wear",
+     "by_effect": true,
+     "target": {
+      "npc": "e2_tailor"
+     }
+    },
+    {
+     "id": "treat",
+     "type": "talk",
+     "title": "Something that isn't a ration",
+     "by_effect": true,
+     "target": {
+      "npc": "e2_baker"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Give them to Veraken",
+   "objectives": [
+    {
+     "id": "give",
+     "type": "talk",
+     "title": "Give them to Veraken",
+     "by_effect": true,
+     "target": {
+      "npc": "e2_veraken"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The dead tree",
+   "objectives": [
+    {
+     "id": "chain",
+     "type": "complete_cinematic",
+     "title": "The dead tree",
+     "target": {
+      "cinematic": "cine_a2_e2_q4_chain"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 90
+  }
+ ],
+ "journal": {
+  "summary": "Veraken needs clothes, and a meal that isn't a ration.",
+  "completed": "A Piece of Home: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E2 q4). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

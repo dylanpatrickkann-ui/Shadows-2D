@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_s2_arrival",
+ "title": "S2: arrival",
+ "room": "s2_market",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "act2_s2_arrived"
+  },
+  {
+   "catch_up": {
+    "id": "act2_hub2",
+    "level": 6
+   }
+  }
+ ],
+ "dialogue": "a2d_s2_arrival",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: returning refugees."
+}

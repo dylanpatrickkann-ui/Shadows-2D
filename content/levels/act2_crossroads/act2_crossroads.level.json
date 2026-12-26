@@ -1,0 +1,421 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_crossroads",
+ "title": "The crossroads",
+ "order": "7.90",
+ "status": "draft",
+ "region": "empire",
+ "summary": "Where each finished region ends. The next one opens when all three leads have finished theirs. Act III opens only when Evan, Alex and Sophetia have each finished their five regions.",
+ "goal": "Choose whose road to follow.",
+ "player": {
+  "start_room": "xr_roads",
+  "start_spawn": "start",
+  "disabled": [
+   "board",
+   "attack",
+   "offense"
+  ],
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "act1_complete",
+   "act2_prelude_complete"
+  ],
+  "learn": []
+ },
+ "rooms": [
+  {
+   "id": "xr_roads",
+   "name": "The crossroads",
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 160,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_c",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_c_snow_peaks",
+     "pos": {
+      "x": 0,
+      "y": 122
+     },
+     "motion": {
+      "id": "px_c_0",
+      "travel_factor": 0,
+      "camera_factor": 0.92,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.08 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_c_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_c_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.18 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_c_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_c_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.32 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_c_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_c_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.65 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_ground_moss",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_rocky",
+     "pos": {
+      "x": 520,
+      "y": 250
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_dirt_small",
+     "pos": {
+      "x": 140,
+      "y": 320
+     }
+    },
+    {
+     "sprite": "wld_decal_trail_litter",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move"
+   },
+   "ambient": {
+    "wind": {
+     "x": 4
+    },
+    "emitters": [
+     {
+      "preset": "fireflies",
+      "area": {
+       "x": 0,
+       "y": 335,
+       "w": 1000,
+       "h": 120
+      }
+     },
+     {
+      "preset": "seeds",
+      "rate": 0.4
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "xr_roads_bg_cliff_left",
+     "sprite": "wld_cliff_a_left_cliff_edge",
+     "pos": {
+      "x": 640,
+      "y": 206
+     },
+     "solid": false
+    },
+    {
+     "id": "xr_roads_bg_cliff_straight",
+     "sprite": "wld_cliff_a_straight_cliff",
+     "pos": {
+      "x": 790,
+      "y": 204
+     },
+     "solid": false
+    },
+    {
+     "id": "xr_roads_bg_rock_crag",
+     "sprite": "wld_rock_c_crag",
+     "pos": {
+      "x": 940,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "xr_roads_bg_spruce_a",
+     "sprite": "wld_tree_conifer_spruce",
+     "pos": {
+      "x": 90,
+      "y": 200
+     },
+     "solid": false
+    },
+    {
+     "id": "xr_roads_bg_spruce_b",
+     "sprite": "wld_tree_mixed_drooping_spruce",
+     "pos": {
+      "x": 250,
+      "y": 206
+     },
+     "solid": false
+    },
+    {
+     "id": "xr_roads_bg_snag",
+     "sprite": "wld_tree_weathered_hollow_snag",
+     "pos": {
+      "x": 420,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "xr_post",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 420,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "xr_gate",
+     "sprite": "imp_fort_palisade_gate_closed",
+     "pos": {
+      "x": 820,
+      "y": 246
+     },
+     "solid": false,
+     "if": {
+      "not": {
+       "all": [
+        {
+         "route": {
+          "all_done": true
+         }
+        },
+        {
+         "flag": "act2_e5_done"
+        },
+        {
+         "flag": "act2_a5_done"
+        },
+        {
+         "flag": "act2_s5_done"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "xr_gate_open",
+     "sprite": "imp_fort_palisade_gate_open",
+     "pos": {
+      "x": 820,
+      "y": 246
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "route": {
+         "all_done": true
+        }
+       },
+       {
+        "flag": "act2_e5_done"
+       },
+       {
+        "flag": "act2_a5_done"
+       },
+       {
+        "flag": "act2_s5_done"
+       }
+      ]
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "roads",
+     "area": {
+      "x": 380,
+      "y": 250,
+      "w": 90,
+      "h": 80
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Choose a road",
+     "if": {
+      "not": {
+       "all": [
+        {
+         "route": {
+          "all_done": true
+         }
+        },
+        {
+         "flag": "act2_e5_done"
+        },
+        {
+         "flag": "act2_a5_done"
+        },
+        {
+         "flag": "act2_s5_done"
+        }
+       ]
+      }
+     },
+     "effects": [
+      {
+       "start_dialogue": "act2_xr_roads"
+      }
+     ]
+    },
+    {
+     "id": "convergence",
+     "area": {
+      "x": 770,
+      "y": 240,
+      "w": 110,
+      "h": 96
+     },
+     "on": "interact",
+     "once": false,
+     "label": "On to Kantsville",
+     "if": {
+      "all": [
+       {
+        "route": {
+         "all_done": true
+        }
+       },
+       {
+        "flag": "act2_e5_done"
+       },
+       {
+        "flag": "act2_a5_done"
+       },
+       {
+        "flag": "act2_s5_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act3_convergence_open"
+      },
+      {
+       "end_level": true
+      }
+     ]
+    },
+    {
+     "id": "convergence_shut",
+     "area": {
+      "x": 770,
+      "y": 240,
+      "w": 110,
+      "h": 96
+     },
+     "on": "interact",
+     "once": false,
+     "label": "The road to Kantsville",
+     "if": {
+      "not": {
+       "all": [
+        {
+         "route": {
+          "all_done": true
+         }
+        },
+        {
+         "flag": "act2_e5_done"
+        },
+        {
+         "flag": "act2_a5_done"
+        },
+        {
+         "flag": "act2_s5_done"
+        }
+       ]
+      }
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Not yet. The others are still on the road."
+       }
+      }
+     ]
+    }
+   ],
+   "notes": "The Act III barrier: opens only when all three routes are finished (design/gdd/act2_three_routes.md §1). Generated by tools/layout_act2_campaign.py."
+  }
+ ],
+ "end": {
+  "title": "End of Act II",
+  "text": "Evan, Alex and Sophetia have each reached the road to Kantsville. Act III is not playable yet.",
+  "completes": "act2_complete"
+ },
+ "notes": "Generated by tools/layout_act2_campaign.py."
+}

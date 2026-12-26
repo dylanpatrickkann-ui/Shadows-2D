@@ -1,0 +1,47 @@
+{
+ "id": "warhawk",
+ "name": "Warhawk",
+ "family": "construct",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 1100,
+  "attack": 22,
+  "armor": 10,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": true,
+ "behaviour": {
+  "summary": "Air and ground states: cannon, bombardment, Ticks; claw, crushing strike, ground cannon, take-off. A stagger opens the machinery.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "air_ground_cycle"
+  ]
+ },
+ "render": {
+  "kind": "drone",
+  "scale": 2.6,
+  "death": "shutdown"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "Warhawk sheet: hover, land, take off, cannon, claw, Tick release, exposed machinery"
+  ]
+ },
+ "faction": "haven_military",
+ "size": "large",
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §11. Stats, timings and look are DRAFT placeholders."
+}

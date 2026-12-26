@@ -1,0 +1,98 @@
+{
+ "id": "a2d_s1_widow",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_08": {
+   "name": "Refugee",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s1_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q5",
+       "id": "rest",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q5",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_s1_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Now they can mourn]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s1_q5",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Her husband died in the city. Someone has seen him walking]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: The Corpse Taker*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s1_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Half a ration, and she gives half of that away]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

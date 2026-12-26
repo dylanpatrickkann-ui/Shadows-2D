@@ -1,0 +1,47 @@
+{
+ "id": "giant_spider",
+ "name": "Giant spider",
+ "family": "beast",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 240,
+  "attack": 17,
+  "armor": 4,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Cave predator that drops out of sight and rises behind.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "ambusher"
+  ]
+ },
+ "render": {
+  "kind": "beast",
+  "color": "#3a3230",
+  "accent": "#c0d060",
+  "w": 60,
+  "h": 34,
+  "death": "collapse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/bestiary/BESTIARY.md (giant spider). Stats, timings and look are DRAFT placeholders."
+}

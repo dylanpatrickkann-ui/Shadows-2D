@@ -1,0 +1,3657 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_s1_refugee_camp",
+ "title": "Refugee Camp",
+ "order": "7.41",
+ "status": "draft",
+ "region": "empire",
+ "summary": "The people who got out of Couronne, what they need, and what is still in there.",
+ "goal": "See them safe.",
+ "player": {
+  "party": [
+   "sophetia"
+  ],
+  "hero": "sophetia",
+  "start_room": "s1_camp",
+  "start_spawn": "start",
+  "disabled": [
+   "board"
+  ],
+  "roster": "sophetia",
+  "knockout_text": "Down. Again.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "act1_complete",
+   "act2_prelude_complete"
+  ],
+  "learn": [
+   "sophetia_light_lance",
+   "sophetia_aegis"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "s1_camp",
+   "name": "Refugee camp",
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_medical": {
+     "x": 190,
+     "y": 272
+    },
+    "from_shelters": {
+     "x": 60,
+     "y": 300
+    },
+    "from_cityroad": {
+     "x": 1440,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 12,
+     "gust_every": [
+      8,
+      14
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "seeds",
+      "rate": 0.4
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "s1_camp_bg_refugee_road_wagon_a",
+     "sprite": "imp_vehicle_covered_refugee_wagon",
+     "pos": {
+      "x": 230,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_lean_to",
+     "sprite": "imp_shelter_furnished_lean_to",
+     "pos": {
+      "x": 610,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_wagon_home",
+     "sprite": "imp_shelter_salvaged_wagon_home",
+     "pos": {
+      "x": 880,
+      "y": 224
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_treat_tent",
+     "sprite": "imp_med_refugee_treatment_tent",
+     "pos": {
+      "x": 1150,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_kitchen",
+     "sprite": "imp_kitchen_tarp_field_kitchen",
+     "pos": {
+      "x": 1440,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_aframe",
+     "sprite": "imp_shelter_timber_a_frame",
+     "pos": {
+      "x": 1000,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_aframe_cloth",
+     "sprite": "imp_fx_refugee_fabric_00",
+     "anim": "imp_fx_refugee_fabric",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1000.0,
+      "y": 216.6
+     },
+     "elev": 72.86,
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_cluster_0",
+     "sprite": "imp_cluster_wagon_family",
+     "pos": {
+      "x": 300,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_cluster_1",
+     "sprite": "imp_cluster_settlement_shack",
+     "pos": {
+      "x": 820,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_bg_refugee_road_cluster_2",
+     "sprite": "imp_cluster_market_tent",
+     "pos": {
+      "x": 1350,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_camp_way_medical",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 224,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_rest",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_med_plain_cot"
+    },
+    {
+     "id": "s1_travel",
+     "pos": {
+      "x": 330,
+      "y": 300
+     },
+     "solid": false,
+     "if": {
+      "route": {
+       "lead": "sophetia",
+       "active": true
+      }
+     },
+     "sprite": "imp_mil_campaign_map_table"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "s1_tulio",
+     "character": "civ_calais_02",
+     "name": "Tulio (stand-in)",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s1_tulio",
+     "notes": "STAND-IN: Tulio has no approved in-game sheet; civ_calais_02 is borrowed."
+    },
+    {
+     "id": "s1_gretta",
+     "character": "civ_ardenne_05",
+     "name": "Gretta (stand-in)",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s1_gretta",
+     "notes": "STAND-IN: Gretta has no approved in-game sheet; civ_ardenne_05 is borrowed."
+    },
+    {
+     "id": "s1_organiser",
+     "character": "civ_ardenne_04",
+     "name": "Supply organiser",
+     "pos": {
+      "x": 410,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s1_organiser"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1500,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_s1_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_s1_arrival"
+      }
+     ]
+    },
+    {
+     "id": "rest",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Rest",
+     "effects": [
+      {
+       "checkpoint": true
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Rested. Progress saved."
+       }
+      }
+     ],
+     "notes": "Checkpoint and rest at the hub's home base only. What a rest restores is still open."
+    },
+    {
+     "id": "travel",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Change route",
+     "if": {
+      "route": {
+       "lead": "sophetia",
+       "active": true
+      }
+     },
+     "effects": [
+      {
+       "start_dialogue": "a2d_s1_travel"
+      }
+     ]
+    },
+    {
+     "id": "back_s1_crypt_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1500,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "s1_crypt",
+       "id": "s1_crypt_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "s1_crypt/s1_crypt_patrol"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q1_distribute",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1500,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "stores",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "distribute",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_s1_q1_distribute"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_medical",
+     "kind": "door",
+     "area": {
+      "x": 164,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s1_medical",
+     "to_spawn": "from_camp",
+     "label": "Medical tents and chapel"
+    },
+    {
+     "id": "to_shelters",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_shelters",
+     "to_spawn": "from_camp"
+    },
+    {
+     "id": "to_cityroad",
+     "kind": "edge",
+     "area": {
+      "x": 1488,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_cityroad",
+     "to_spawn": "from_camp"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: test_imperial:imp_refugee_road. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_medical",
+   "name": "Medical tents and chapel",
+   "size": {
+    "w": 1100,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_camp": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 330
+     }
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 8,
+     "gust_every": [
+      10,
+      16
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "imp_smoke",
+      "area": {
+       "x": 858.05,
+       "y": 300.44,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_steam",
+      "area": {
+       "x": 637.93,
+       "y": 251.76,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "leaves",
+      "rate": 0.6,
+      "cap": 6
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "s1_medical_bg_ostet_camp_tent_a",
+     "sprite": "imp_tent_patched_ridge",
+     "pos": {
+      "x": 170,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_medical_bg_ostet_camp_tent_b",
+     "sprite": "imp_tent_emergency_wedge",
+     "pos": {
+      "x": 330,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_medical_bg_ostet_camp_tent_c",
+     "sprite": "imp_tent_salvaged_family",
+     "pos": {
+      "x": 520,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_medical_bg_ostet_camp_tent_d",
+     "sprite": "imp_tent_refugee_bell",
+     "pos": {
+      "x": 780,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_medical_bg_ostet_camp_tent_e",
+     "sprite": "imp_tent_patched_dome",
+     "pos": {
+      "x": 1040,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_medical_bg_ostet_camp_wild_3",
+     "sprite": "wld_tree_decid_young_broadleaf",
+     "pos": {
+      "x": 40,
+      "y": 205
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_medical_bg_ostet_camp_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 380,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_medical_bg_ostet_camp_cluster_1",
+     "sprite": "imp_cluster_domestic_workyard",
+     "pos": {
+      "x": 900,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "s1_acolyte",
+     "character": "civ_ardenne_11",
+     "name": "Chainer acolyte",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s1_acolyte"
+    },
+    {
+     "id": "s1_patient",
+     "character": "civ_ardenne_07",
+     "name": "Wounded refugee",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s1_patient"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_camp",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_camp",
+     "to_spawn": "from_medical"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: test_imperial:imp_ostet_camp. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_shelters",
+   "name": "Shelters",
+   "size": {
+    "w": 1200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_camp": {
+     "x": 1140,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 12,
+     "gust_every": [
+      8,
+      14
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "seeds",
+      "rate": 0.4
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "s1_shelters_bg_refugee_road_wagon_a",
+     "sprite": "imp_vehicle_covered_refugee_wagon",
+     "pos": {
+      "x": 230,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_shelters_bg_refugee_road_lean_to",
+     "sprite": "imp_shelter_furnished_lean_to",
+     "pos": {
+      "x": 610,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_shelters_bg_refugee_road_wagon_home",
+     "sprite": "imp_shelter_salvaged_wagon_home",
+     "pos": {
+      "x": 880,
+      "y": 224
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_shelters_bg_refugee_road_treat_tent",
+     "sprite": "imp_med_refugee_treatment_tent",
+     "pos": {
+      "x": 1150,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_shelters_bg_refugee_road_aframe",
+     "sprite": "imp_shelter_timber_a_frame",
+     "pos": {
+      "x": 1000,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_shelters_bg_refugee_road_aframe_cloth",
+     "sprite": "imp_fx_refugee_fabric_00",
+     "anim": "imp_fx_refugee_fabric",
+     "anim_phase": "random",
+     "pos": {
+      "x": 1000.0,
+      "y": 216.6
+     },
+     "elev": 72.86,
+     "solid": false
+    },
+    {
+     "id": "s1_shelters_bg_refugee_road_cluster_0",
+     "sprite": "imp_cluster_wagon_family",
+     "pos": {
+      "x": 300,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_shelters_bg_refugee_road_cluster_1",
+     "sprite": "imp_cluster_settlement_shack",
+     "pos": {
+      "x": 820,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.38
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "s1_volunteer",
+     "character": "civ_ardenne_02",
+     "name": "Volunteer",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s1_volunteer"
+    },
+    {
+     "id": "s1_widow",
+     "character": "civ_ardenne_08",
+     "name": "Refugee",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_s1_widow"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_camp",
+     "kind": "edge",
+     "area": {
+      "x": 1188,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_camp",
+     "to_spawn": "from_shelters"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: test_imperial:imp_refugee_road. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_cityroad",
+   "name": "Road to Couronne",
+   "size": {
+    "w": 1100,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_camp": {
+     "x": 60,
+     "y": 300
+    },
+    "from_streets": {
+     "x": 1040,
+     "y": 300
+    },
+    "from_barracks": {
+     "x": 190,
+     "y": 272
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_c",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_c_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_c_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_c_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_c_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_c_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_mud",
+     "pos": {
+      "x": 600,
+      "y": 330
+     }
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 14,
+     "gust_every": [
+      7,
+      12
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "leaves",
+      "rate": 0.8,
+      "cap": 8
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "s1_cityroad_bg_abandoned_ruin_tent",
+     "sprite": "imp_ruin_ruined_imperial_tent",
+     "pos": {
+      "x": 260,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_cityroad_bg_abandoned_ruin_civ",
+     "sprite": "imp_ruin_ruined_civilian_tent",
+     "pos": {
+      "x": 560,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_cityroad_bg_abandoned_shelter",
+     "sprite": "imp_ruin_collapsed_shelter",
+     "pos": {
+      "x": 1000,
+      "y": 228
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_cityroad_bg_abandoned_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 700,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#a9aeb4",
+      "amount": 0.5
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_camp",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_camp",
+     "to_spawn": "from_cityroad"
+    },
+    {
+     "id": "to_streets",
+     "kind": "edge",
+     "area": {
+      "x": 1088,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_streets",
+     "to_spawn": "from_cityroad"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: test_imperial:imp_abandoned. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_streets",
+   "name": "Ruined streets",
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_cityroad": {
+     "x": 60,
+     "y": 300
+    },
+    "from_annex": {
+     "x": 190,
+     "y": 272
+    },
+    "from_barracks": {
+     "x": 320,
+     "y": 272
+    },
+    "from_cathedral": {
+     "x": 450,
+     "y": 272
+    },
+    "from_depot": {
+     "x": 1440,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_b",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_b_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_b_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_b_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_b_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_b_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_gravel",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_0",
+     "sprite": "imp_set_stone_corner_pillar",
+     "pos": {
+      "x": 76.17,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_1",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 125.14,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_2",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 193.72,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_3",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 262.3,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_4",
+     "sprite": "imp_set_double_gate",
+     "pos": {
+      "x": 328.98,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_5",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 395.65,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_6",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 464.24,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_7",
+     "sprite": "imp_set_collapsed_wall",
+     "pos": {
+      "x": 526.55,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_wall_8",
+     "sprite": "imp_set_ruined_stone_boundary",
+     "pos": {
+      "x": 583.71,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_bg_set_ardenne_entrance",
+     "sprite": "imp_set_ruined_entrance",
+     "pos": {
+      "x": 1200,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_way_annex",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 224,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_way_barracks",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 354,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_streets_way_cathedral",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 484,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_disc_045",
+     "pos": {
+      "x": 235,
+      "y": 300
+     },
+     "solid": false,
+     "sprite": "imp_ruin_spilled_supply_cache"
+    },
+    {
+     "id": "s1_q1_food",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "food",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "imp_food_provision_basket"
+    },
+    {
+     "id": "s1_q1_medicine",
+     "pos": {
+      "x": 425,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "medicine",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "imp_med_medical_satchel"
+    },
+    {
+     "id": "s1_q1_ready",
+     "pos": {
+      "x": 520,
+      "y": 300
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "looters",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "ready",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "Open the last depot"
+    },
+    {
+     "id": "s1_q2_witness",
+     "pos": {
+      "x": 615,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "marked street"
+    },
+    {
+     "id": "s1_q2_chain",
+     "pos": {
+      "x": 710,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q2",
+         "id": "witness",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q2",
+         "id": "chain",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "a Chain in the rubble"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "disc_045",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "not_flag": "disc_045_found"
+     },
+     "effects": [
+      {
+       "set_flag": "disc_045_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: No one's, now] (Cache: Bandages x2, Lesser Mana draught x1. Items follow with the item system.)"
+       }
+      }
+     ],
+     "notes": "disc_045; reward Bandages x2, Lesser Mana draught x1: draft roster, not granted yet"
+    },
+    {
+     "id": "q1_food",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "food",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "refugee_provisions"
+      },
+      {
+       "quest": {
+        "quest": "act2_s1_q1",
+        "objective": "food"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Untouched. Whoever stored it isn't coming back]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q1_medicine",
+     "area": {
+      "x": 399,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "medicine",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "refugee_medicine"
+      },
+      {
+       "quest": {
+        "quest": "act2_s1_q1",
+        "objective": "medicine"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Enough for the worst of them]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "go_s1_q1_looters",
+     "area": {
+      "x": 330,
+      "y": 236,
+      "w": 750,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "food",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "medicine",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "looters",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "s1_q1_looters"
+      }
+     ]
+    },
+    {
+     "id": "q1_ready",
+     "area": {
+      "x": 494,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Decide",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "looters",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "ready",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_dialogue": "a2d_s1_q1_ready"
+      }
+     ]
+    },
+    {
+     "id": "q2_witness",
+     "area": {
+      "x": 589,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q2",
+         "id": "witness",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s1_q2",
+        "objective": "witness"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: A sandal, a prayer book, a smear]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2_chain",
+     "area": {
+      "x": 684,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q2",
+         "id": "witness",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q2",
+         "id": "chain",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "chainers_chain"
+      },
+      {
+       "quest": {
+        "quest": "act2_s1_q2",
+        "objective": "chain"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Heavier than it looks]"
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s1_q1_looters",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 900,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 980,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "highwayman",
+         "pos": {
+          "x": 1080,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 35
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cityroad",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_cityroad",
+     "to_spawn": "from_streets"
+    },
+    {
+     "id": "to_annex",
+     "kind": "door",
+     "area": {
+      "x": 164,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s1_annex",
+     "to_spawn": "from_streets",
+     "label": "Witch Hunter annex"
+    },
+    {
+     "id": "to_barracks",
+     "kind": "door",
+     "area": {
+      "x": 294,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s1_barracks",
+     "to_spawn": "from_streets",
+     "label": "Ruined barracks"
+    },
+    {
+     "id": "to_cathedral",
+     "kind": "door",
+     "area": {
+      "x": 424,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s1_cathedral",
+     "to_spawn": "from_streets",
+     "label": "Cathedral"
+    },
+    {
+     "id": "to_depot",
+     "kind": "edge",
+     "area": {
+      "x": 1488,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_depot",
+     "to_spawn": "from_streets",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_s1_q1",
+       "id": "ready",
+       "done": false
+      }
+     },
+     "locked_bark": "Not alone with that in there. Not yet."
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: test_settlement:set_ardenne. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_annex",
+   "name": "Witch Hunter annex",
+   "size": {
+    "w": 1200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_streets": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     5,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3a3a40",
+      "stripe": "#46464e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1200,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#4c4a48"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "s1_q3_records",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "broken ward"
+    },
+    {
+     "id": "s1_q3_map",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q3",
+         "id": "hunter",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q3",
+         "id": "map",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "archive chest"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q3_records",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q3",
+         "id": "church",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q3",
+         "id": "records",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s1_q3",
+        "objective": "records"
+       }
+      },
+      {
+       "set_flag": "disc_047_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Someone broke this from the inside]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "go_s1_q3_hunter",
+     "area": {
+      "x": 264,
+      "y": 236,
+      "w": 600,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q3",
+         "id": "records",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q3",
+         "id": "hunter",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: He is guarding it from everyone, including her]"
+       }
+      },
+      {
+       "start_encounter": "s1_q3_hunter"
+      }
+     ]
+    },
+    {
+     "id": "q3_map",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q3",
+         "id": "hunter",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q3",
+         "id": "map",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "leyline_map"
+      },
+      {
+       "quest": {
+        "quest": "act2_s1_q3",
+        "objective": "map"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Lines, and a city on one of them]"
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s1_q3_hunter",
+     "lock_room": true,
+     "persistence": "permanent",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "hunter",
+         "enemy_type": "witch_hunter",
+         "pos": {
+          "x": 800,
+          "y": 290
+         },
+         "ai": {
+          "vars": {
+           "speed_mult": 1.1
+          },
+          "disposition": null
+         },
+         "stats": {
+          "hp_mult": 0.8
+         },
+         "boss": {
+          "name": "Maddened Witch Hunter"
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 75
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_streets",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_streets",
+     "to_spawn": "from_annex"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: greybox (stone). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_barracks",
+   "name": "Ruined barracks",
+   "size": {
+    "w": 1200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_streets": {
+     "x": 60,
+     "y": 300
+    },
+    "from_cityroad": {
+     "x": 190,
+     "y": 272
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_b",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_b_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_b_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_b_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_b_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_b_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 10
+    },
+    "emitters": [
+     {
+      "preset": "imp_smoke",
+      "area": {
+       "x": 318.02,
+       "y": 312.82,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_embers",
+      "area": {
+       "x": 857.87,
+       "y": 294.55,
+       "w": 4,
+       "h": 2
+      }
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "s1_barracks_bg_garrison_pal_0",
+     "sprite": "imp_fort_palisade_corner",
+     "pos": {
+      "x": 80,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_pal_1",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 143.73,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_pal_2",
+     "sprite": "imp_fort_palisade_reinforced_banner",
+     "pos": {
+      "x": 213.39,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_pal_3",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 282.04,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_gate",
+     "sprite": "imp_fort_palisade_gate_closed",
+     "pos": {
+      "x": 363.16,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_pal2_0",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 438.66,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_pal2_1",
+     "sprite": "imp_fort_palisade_straight",
+     "pos": {
+      "x": 506.71,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_pal2_2",
+     "sprite": "imp_fort_palisade_corner",
+     "pos": {
+      "x": 567.55,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_gate_lever",
+     "sprite": "imp_vehicle_hitching_rail",
+     "pos": {
+      "x": 444.82,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_cluster_0",
+     "sprite": "imp_cluster_infantry_row",
+     "pos": {
+      "x": 400,
+      "y": 190
+     },
+     "scale": 0.5,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.4
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_bg_garrison_cluster_1",
+     "sprite": "imp_cluster_logistics",
+     "pos": {
+      "x": 1000,
+      "y": 190
+     },
+     "scale": 0.5,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.4
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_barracks_way_cityroad",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 224,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "s1_q4_arms",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q4",
+         "id": "squatters",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q4",
+         "id": "arms",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "imp_mil_melee_weapon_rack"
+    },
+    {
+     "id": "s1_q4_latch",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "side latch"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "go_s1_q4_squatters",
+     "area": {
+      "x": 264,
+      "y": 236,
+      "w": 600,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q4",
+         "id": "squatters",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "s1_q4_squatters"
+      }
+     ]
+    },
+    {
+     "id": "q4_arms",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q4",
+         "id": "squatters",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q4",
+         "id": "arms",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "weapon_shipment"
+      },
+      {
+       "quest": {
+        "quest": "act2_s1_q4",
+        "objective": "arms"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Imperial issue, never opened]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q4_latch",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Unlatch",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q4",
+         "id": "arms",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q4",
+         "id": "latch",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s1_q4",
+        "objective": "latch"
+       }
+      },
+      {
+       "set_flag": "disc_048_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Shorter this way]"
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s1_q4_squatters",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "brigand",
+         "pos": {
+          "x": 820,
+          "y": 280
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 900,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "poacher",
+         "pos": {
+          "x": 1040,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 20
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_streets",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_streets",
+     "to_spawn": "from_barracks"
+    },
+    {
+     "id": "to_cityroad",
+     "kind": "door",
+     "area": {
+      "x": 164,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "s1_cityroad",
+     "to_spawn": "from_barracks",
+     "label": "Side latch: back to the road",
+     "locked_if": {
+      "not_flag": "disc_048_found"
+     },
+     "locked_bark": "Latched from this side."
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: test_imperial:imp_garrison. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_cathedral",
+   "name": "Cathedral",
+   "size": {
+    "w": 1200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_streets": {
+     "x": 60,
+     "y": 300
+    },
+    "from_crypt": {
+     "x": 1140,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#2f2730",
+      "stripe": "#3d333e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1200,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#463c42"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "s1_disc_046",
+     "pos": {
+      "x": 235,
+      "y": 300
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "alcove inscription"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "disc_046",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "not_flag": "disc_046_found"
+     },
+     "effects": [
+      {
+       "set_flag": "disc_046_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Behind the third saint] (Cache: Rune of Focus x1, Bone Fragments x2. Items follow with the item system.)"
+       }
+      }
+     ],
+     "notes": "disc_046; reward Rune of Focus x1, Bone Fragments x2: draft roster, not granted yet"
+    },
+    {
+     "id": "go_s1_q5_dead",
+     "area": {
+      "x": 264,
+      "y": 236,
+      "w": 600,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q5",
+         "id": "dead",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "s1_q5_dead"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s1_q5_dead",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "shambler",
+         "pos": {
+          "x": 760,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "shambler",
+         "pos": {
+          "x": 840,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 940,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 10
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_streets",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_streets",
+     "to_spawn": "from_cathedral"
+    },
+    {
+     "id": "to_crypt",
+     "kind": "edge",
+     "area": {
+      "x": 1188,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_crypt",
+     "to_spawn": "from_cathedral"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: greybox (temple). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_crypt",
+   "name": "Cathedral crypt",
+   "size": {
+    "w": 1100,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_cathedral": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#22242c",
+      "stripe": "#2d303a"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1100,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#3a3a40"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "s1_q5_rest",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "the disturbed dead"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "go_s1_crypt_patrol",
+     "area": {
+      "x": 495,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "s1_crypt",
+        "id": "s1_crypt_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "s1_crypt_patrol"
+      }
+     ]
+    },
+    {
+     "id": "go_s1_q5_necromancer",
+     "area": {
+      "x": 242,
+      "y": 236,
+      "w": 550,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q5",
+         "id": "dead",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q5",
+         "id": "necromancer",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "s1_q5_necromancer"
+      }
+     ]
+    },
+    {
+     "id": "q5_rest",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Kneel",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q5",
+         "id": "necromancer",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q5",
+         "id": "rest",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s1_q5",
+        "objective": "rest"
+       }
+      },
+      {
+       "set_flag": "act2_s1_dead_at_rest"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: It is all she can do for them]"
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s1_crypt_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "shambler",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "skeleton",
+         "pos": {
+          "x": 820,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 30
+      }
+     ],
+     "notes": "PATROL: The unquiet crypt. Optional and repeatable."
+    },
+    {
+     "id": "s1_q5_necromancer",
+     "lock_room": true,
+     "persistence": "permanent",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "necromancer",
+         "enemy_type": "animator",
+         "pos": {
+          "x": 760,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         },
+         "boss": {
+          "name": "The corpse taker"
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 25
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cathedral",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_cathedral",
+     "to_spawn": "from_crypt"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: greybox (crypt). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "s1_depot",
+   "name": "Supply depot",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_streets": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3f3b3a",
+      "stripe": "#4b4644"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1300,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#55504a"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "s1_q1_stores",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_vehicle_imperial_supply_wagon"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "go_s1_q1_horror",
+     "area": {
+      "x": 286,
+      "y": 236,
+      "w": 650,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "ready",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "horror",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "s1_q1_horror"
+      }
+     ]
+    },
+    {
+     "id": "q1_stores",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Load up",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_s1_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "horror",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_s1_q1",
+         "id": "stores",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s1_q1",
+        "objective": "stores"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Enough]"
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "s1_q1_horror",
+     "lock_room": true,
+     "persistence": "permanent",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "horror",
+         "enemy_type": "couronne_horror",
+         "pos": {
+          "x": 860,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         },
+         "boss": {
+          "name": "Couronne Horror"
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 75
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_streets",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "s1_streets",
+     "to_spawn": "from_depot"
+    }
+   ],
+   "hero_sprite": "sophetia_standin",
+   "notes": "GREYBOX (S1). Scenery: greybox (ruin). Generated by tools/layout_act2_campaign.py."
+  }
+ ],
+ "notes": "Greybox of S1 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

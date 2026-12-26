@@ -1,0 +1,147 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_co_gate",
+ "title": "Those from beyond",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_couronne_outskirts",
+  "hub": "2.17",
+  "unit": "2.17"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_co_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Clear the street",
+   "objectives": [
+    {
+     "id": "crawlers",
+     "type": "clear_encounter",
+     "title": "Clear the street",
+     "target": {
+      "room": "co_streets",
+      "encounter": "co_gate_crawlers"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Hold the gate",
+   "objectives": [
+    {
+     "id": "hold",
+     "type": "clear_encounter",
+     "title": "Hold the gate",
+     "target": {
+      "room": "co_gate",
+      "encounter": "co_gate_hold"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The child-faced thing",
+   "objectives": [
+    {
+     "id": "spider",
+     "type": "complete_cinematic",
+     "title": "The child-faced thing",
+     "target": {
+      "cinematic": "cine_a2_co_gate_spider"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Meet Gretta",
+   "objectives": [
+    {
+     "id": "gretta",
+     "type": "talk",
+     "title": "Meet Gretta",
+     "by_effect": true,
+     "target": {
+      "npc": "co_gretta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Leave with them",
+   "objectives": [
+    {
+     "id": "leave",
+     "type": "talk",
+     "title": "Leave with them",
+     "by_effect": true,
+     "target": {
+      "npc": "co_tulio"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 400
+  }
+ ],
+ "on_complete": [
+  {
+   "set_flag": "act2_prelude_complete"
+  },
+  {
+   "route": {
+    "begin": [
+     "evan",
+     "alex",
+     "sophetia"
+    ],
+    "hubs": 5,
+    "order": "tiered",
+    "entries": {
+     "evan": {
+      "level": "act2_e1_first_camp",
+      "cp": null,
+      "goal": "Find your feet among the warlocks.",
+      "pockets": "main"
+     },
+     "alex": {
+      "level": "act2_a1_alainne",
+      "cp": null,
+      "goal": "Get enough together to leave.",
+      "pockets": "alex"
+     },
+     "sophetia": {
+      "level": "act2_s1_refugee_camp",
+      "cp": null,
+      "goal": "See them safe.",
+      "pockets": "sophetia"
+     }
+    }
+   }
+  },
+  {
+   "end_level": "act2_s1_refugee_camp"
+  }
+ ],
+ "journal": {
+  "summary": "Get out ahead of the Mist, with whoever can still walk.",
+  "completed": "Those from beyond: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.17 gate). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: B11 spider horror stays a cinematic (D10); no optional fight is approved in detail"
+}

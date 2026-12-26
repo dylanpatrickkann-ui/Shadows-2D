@@ -1,0 +1,80 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e1_q4",
+ "title": "Ruins of Couronne",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e1_first_camp",
+  "hub": "E1",
+  "unit": "E1.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e1_q0",
+   "state": "completed"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Go back to the city",
+   "objectives": [
+    {
+     "id": "gate",
+     "type": "inspect",
+     "title": "Go back to the city",
+     "by_effect": true,
+     "target": {
+      "room": "e1_outskirts"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The looters",
+   "objectives": [
+    {
+     "id": "looters",
+     "type": "clear_encounter",
+     "title": "The looters",
+     "target": {
+      "room": "e1_streets",
+      "encounter": "e1_q4_looters"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The empty street",
+   "objectives": [
+    {
+     "id": "street",
+     "type": "inspect",
+     "title": "The empty street",
+     "by_effect": true,
+     "target": {
+      "room": "e1_streets"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 40
+  }
+ ],
+ "journal": {
+  "summary": "Evan wants to see what is left of Couronne.",
+  "completed": "Ruins of Couronne: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E1 q4). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

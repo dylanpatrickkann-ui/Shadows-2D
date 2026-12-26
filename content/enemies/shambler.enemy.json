@@ -1,0 +1,50 @@
+{
+ "id": "shambler",
+ "name": "Shambler",
+ "family": "undead",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 90,
+  "attack": 14,
+  "armor": 2,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Slow reanimated body: closes in, heavy swing.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "melee_brawler"
+  ],
+  "vars": {
+   "speed_mult": 0.6
+  }
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#5a6458",
+  "accent": "#b8c0a0",
+  "w": 26,
+  "h": 66,
+  "death": "collapse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/bestiary/BESTIARY.md (shambler). Stats, timings and look are DRAFT placeholders."
+}

@@ -1,0 +1,59 @@
+{
+ "id": "a2d_s1_gretta",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_05": {
+   "name": "Gretta (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s1_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s1_q3",
+       "id": "church",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The ritual sat on a leyline, and the Church keeps lists of those]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s1_q3",
+      "objective": "church"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Gretta sees to whatever is nearest and needs seeing to]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

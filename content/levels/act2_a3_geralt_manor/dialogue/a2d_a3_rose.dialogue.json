@@ -1,0 +1,133 @@
+{
+ "id": "a2d_a3_rose",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "rose": {
+   "name": "Rose",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a3_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q5",
+       "id": "hearth",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q5",
+       "id": "done",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a3_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q1",
+       "id": "pain",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "quest": {
+     "id": "act2_a3_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She makes a joke halfway through and doesn't finish it]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a3_q1",
+      "objective": "pain"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Evan would like it here, he says. She has noticed]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a3_q5",
+      "objective": "done"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: If they are staying, she would like a floor]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Home Improvement*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a3_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rose by the cold hearth]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

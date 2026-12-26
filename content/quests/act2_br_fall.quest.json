@@ -1,0 +1,140 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_br_fall",
+ "title": "Below",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_blue_rose_fall",
+  "hub": "2.01",
+  "unit": "2.01"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_br_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Reach the engine rail",
+   "objectives": [
+    {
+     "id": "rail",
+     "type": "inspect",
+     "title": "Reach the engine rail",
+     "by_effect": true,
+     "target": {
+      "room": "br_deck"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Emera hot-wires the engine",
+   "objectives": [
+    {
+     "id": "repair",
+     "type": "complete_cinematic",
+     "title": "Emera hot-wires the engine",
+     "target": {
+      "cinematic": "cine_a2_br_fall_repair"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The stand-off",
+   "objectives": [
+    {
+     "id": "standoff",
+     "type": "complete_cinematic",
+     "title": "The stand-off",
+     "target": {
+      "cinematic": "cine_a2_br_fall_standoff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "See the coast",
+   "objectives": [
+    {
+     "id": "coast",
+     "type": "inspect",
+     "title": "See the coast",
+     "by_effect": true,
+     "target": {
+      "room": "br_adrift"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Tulio finds them",
+   "objectives": [
+    {
+     "id": "tulio",
+     "type": "complete_cinematic",
+     "title": "Tulio finds them",
+     "target": {
+      "cinematic": "cine_a2_br_fall_tulio"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Prisoners",
+   "objectives": [
+    {
+     "id": "vow",
+     "type": "complete_cinematic",
+     "title": "Prisoners",
+     "target": {
+      "cinematic": "cine_a2_br_fall_vow"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Send Emera a thought",
+   "objectives": [
+    {
+     "id": "mindvoice",
+     "type": "talk",
+     "title": "Send Emera a thought",
+     "by_effect": true,
+     "target": {
+      "npc": "br_emera2"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 100
+  }
+ ],
+ "on_complete": [
+  {
+   "end_level": "act2_xeras_debrief"
+  }
+ ],
+ "journal": {
+  "summary": "The Blue Rose is going down.",
+  "completed": "Below: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.01 fall). Reward category: power_telepathy_evan; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

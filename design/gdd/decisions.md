@@ -83,6 +83,21 @@ Author approvals in [hub and side quest design](hub_and_side_quest_design.md) §
 |---|---|---|
 | A5 | Painted plates of `tim_apartment` and `flyer_lane`, and `tim_apartment`'s lighting: **approved as they are in the game** | Record: `content/levels/level3_arkham_park/brief.md`; probes `level3.js` and `lighting.js` now require them |
 
+## Author answers, 2026-12-26 (Act II) [A]
+
+| # | Question | Answer | Where it lives |
+|---|---|---|---|
+| A1 | Order of the fifteen Act II hubs | Up to the player inside a tier; nobody moves into the next hub until the other two leads have finished theirs (Evan 3 and Sophetia 3 before Alex 4) | `ROUTE_ORDER` in `tools/layout_act2_campaign.py`; every region ends at `act2_crossroads` |
+| A8 | What happens when Sanity runs out against the phantoms (E1.q5, E3.q3) | Insanity and horrifying visions | The existing Breakdown (temporary, recovers) plus the `insanity` vision cue and false phantoms. Health is never touched and nobody is knocked out |
+| A9 | Levels along the main path | About 10 at the end of Act II, 13 at the end of Kantsville, 16 at the end of the book; side quests or grinding can reach 20 by the end (an earlier answer the same day said 12 for Act II) | `BAND_END` in `tools/act2/evan.py`; band table in [README.md](README.md) §7 |
+| A10 | Side quests or grinding in Acts III to V | Side quests; all seventeen on the list kept (six from the act outlines, eleven new) | [acts3-5_side_quests.md](acts3-5_side_quests.md), register units `K.q1` to `G.q4` |
+| A11 | Miniboss of The Smuggler's Passage | A buffed mercenary | same document |
+| A12 | One Last Sketch gives XP | Yes | same document; `disc_070` |
+
+XP that follows from A9 is drafted in `design/rules/book-one-xp.md` [P] (Act II in the game). Still to follow: draft discovery items
+above the main-path level of their region: disc_037 (11), disc_060 (12), disc_017 (13), disc_022 (14), disc_041 and disc_061 (15) in Act II;
+disc_067 and disc_068 (16) in Kantsville; disc_073, disc_074 (17) and disc_075 (18) at the Gate.
+
 ## Still open
 Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary docs.
 
@@ -91,7 +106,6 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 
 | # | Question | Where it bites | Options on file |
 |---|---|---|---|
-| A1 | How the fifteen Act II hubs interleave across the three routes | Register order, barriers, level bands | Proposal H1 (PR #16 commit `041380d`): five tiers, all leads finish hub N before N+1, free order within a tier. Not approved on record |
 | A4 | Rose's lockpick on Level 6 (`staff_corridor`, `records_corridor` exits) | `level6_infiltration.md` (author-confirmed 2026-11-29: Lockpick tutorial in her first level) conflicts with `book-one-environmental-interactions.md` (approved 2026-12-06: Rose's Lockpick is Book Two onward, report conflicts) | Keep as an approved Level 6 exception · replace with authored scene / key / ordinary route · move Level 6 to Book Two |
 | A6 | The three Level 3 side quests (`arkham_last_mile`, `arkham_technical_difficulties`, `arkham_forgotten_towers_quest`) are tagged [P] | Quest masters' design tag | Confirm as [A] · keep [P] |
 | A7 | Discovery rewards, counters and placements; local reputation groups | Deferred engine/Studio features | Proposals in `design/rules/book-one-discovery-placement.md`, `design/rules/book-one-dialogue-consequences.md` |

@@ -1,0 +1,154 @@
+{
+ "id": "a2d_e5_teacher",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_06": {
+   "name": "Teacher",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e5_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q4",
+       "id": "draw",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q4",
+       "id": "thanks",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e5_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q4",
+       "id": "books",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q4",
+       "id": "paper",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q4",
+       "id": "benches",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e5_q4",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "quest": {
+     "id": "act2_e5_q4",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Someone sits on a bench at once]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e5_q4",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She thanks him for an ordinary afternoon]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e5_q4",
+      "objective": "thanks"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A school, no books, and more children every week]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: The World Outside*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e5_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Sums, then letters, then noise]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

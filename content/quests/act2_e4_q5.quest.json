@@ -1,0 +1,80 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e4_q5",
+ "title": "A Face to Remember",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e4_fourth_camp",
+  "hub": "E4",
+  "unit": "E4.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e4_mother",
+   "dialogue": "a2d_e4_mother"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Find a quiet spot",
+   "objectives": [
+    {
+     "id": "spot",
+     "type": "inspect",
+     "title": "Find a quiet spot",
+     "by_effect": true,
+     "target": {
+      "room": "e4_town"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Draw the recruit",
+   "objectives": [
+    {
+     "id": "sit",
+     "type": "talk",
+     "title": "Draw the recruit",
+     "by_effect": true,
+     "target": {
+      "npc": "e4_recruit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Give her the portrait",
+   "objectives": [
+    {
+     "id": "give",
+     "type": "talk",
+     "title": "Give her the portrait",
+     "by_effect": true,
+     "target": {
+      "npc": "e4_mother"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 120
+  }
+ ],
+ "journal": {
+  "summary": "A mother wants a picture of her son before he goes.",
+  "completed": "A Face to Remember: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E4 q5). Reward category: fixed payment, only if accepted (needs crowns); XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

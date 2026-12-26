@@ -1,0 +1,344 @@
+{
+ "id": "gareth",
+ "name": "Gareth",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 820,
+  "attack": 20,
+  "armor": 6,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Shadow bolts, a pulling tendril, thrown objects, a barrier that light undoes, and a finite number of conjured creatures.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "conventional_caster"
+  ],
+  "vars": {
+   "calls": 0
+  },
+  "attacks": {
+   "bolt": null,
+   "eruption": null,
+   "shove": null,
+   "shadow_bolts": {
+    "range": [
+     90,
+     460
+    ],
+    "weight": 3,
+    "cooldown": 2.6,
+    "tell": {
+     "duration": 0.7
+    },
+    "active": {
+     "duration": 0.6,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "projectile": {
+          "speed": 300,
+          "multiplier": 0.6,
+          "radius": 8,
+          "color": "#2a1640"
+         }
+        }
+       ]
+      },
+      {
+       "at": 0.25,
+       "do": [
+        {
+         "projectile": {
+          "speed": 300,
+          "multiplier": 0.6,
+          "radius": 8,
+          "color": "#2a1640"
+         }
+        }
+       ]
+      },
+      {
+       "at": 0.5,
+       "do": [
+        {
+         "projectile": {
+          "speed": 300,
+          "multiplier": 0.6,
+          "radius": 8,
+          "color": "#2a1640"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 0.7
+    },
+    "magical": true
+   },
+   "tendril": {
+    "range": [
+     60,
+     300
+    ],
+    "weight": 2,
+    "cooldown": 5,
+    "tell": {
+     "duration": 0.75
+    },
+    "active": {
+     "duration": 0.1,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "push_player": {
+          "x": -260,
+          "z": 0
+         }
+        }
+       ]
+      },
+      {
+       "at": 0,
+       "do": [
+        {
+         "projectile": {
+          "speed": 520,
+          "multiplier": 0.7,
+          "radius": 9,
+          "color": "#2a1640",
+          "life": 0.6
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 0.7
+    }
+   },
+   "thrown_object": {
+    "range": [
+     120,
+     460
+    ],
+    "weight": 2,
+    "cooldown": 4.5,
+    "tell": {
+     "duration": 0.9
+    },
+    "active": {
+     "duration": 0.1,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "projectile": {
+          "speed": 420,
+          "multiplier": 1.0,
+          "radius": 13,
+          "color": "#8a7a60"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 0.7
+    }
+   },
+   "barrier": {
+    "range": [
+     0,
+     500
+    ],
+    "weight": 1,
+    "cooldown": 13,
+    "tell": {
+     "duration": 0.7
+    },
+    "active": {
+     "duration": 0.1,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "barrier": {
+          "hp_fraction": 0.14,
+          "duration_s": 6
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 0.7
+    },
+    "magical": true,
+    "if": {
+     "has_barrier": false
+    }
+   },
+   "conjure": {
+    "range": [
+     0,
+     600
+    ],
+    "weight": 3,
+    "cooldown": 12,
+    "tell": {
+     "duration": 1.1
+    },
+    "active": {
+     "duration": 0.1,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "spawn": {
+          "enemy_type": "beyond_crawler",
+          "count": 1,
+          "max_alive": 2,
+          "spread": 90,
+          "ai": {
+           "disposition": null
+          }
+         }
+        }
+       ]
+      },
+      {
+       "at": 0,
+       "do": [
+        {
+         "spawn": {
+          "enemy_type": "skitterer",
+          "count": 1,
+          "max_alive": 3,
+          "spread": 120,
+          "ai": {
+           "disposition": null
+          }
+         }
+        }
+       ]
+      },
+      {
+       "at": 0,
+       "do": [
+        {
+         "add": {
+          "calls": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 0.7
+    },
+    "magical": true,
+    "interruptible": true,
+    "if": {
+     "all": [
+      {
+       "allies_lte": 1
+      },
+      {
+       "var_lte": {
+        "calls": 4
+       }
+      }
+     ]
+    }
+   }
+  },
+  "reactions": [
+   {
+    "on": "hurt_light",
+    "if": {
+     "has_barrier": true
+    },
+    "do": [
+     {
+      "barrier": {
+       "hp_fraction": 0.001,
+       "duration_s": 0.1
+      }
+     }
+    ]
+   }
+  ],
+  "states": {
+   "kneel": {
+    "move": {
+     "type": "hold"
+    },
+    "duration": 1.2,
+    "on_enter": [
+     {
+      "ward": false
+     }
+    ],
+    "then": "gone"
+   },
+   "gone": {
+    "move": {
+     "type": "hold"
+    },
+    "on_enter": [
+     {
+      "leave": true
+     }
+    ]
+   }
+  }
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#1e1a26",
+  "accent": "#c0304a",
+  "w": 26,
+  "h": 72
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "Gareth: distinctive sheet; warlock casting set"
+  ]
+ },
+ "faction": "haven_military",
+ "defeat": {
+  "state": "kneel",
+  "text": "Gareth can't lift his hands."
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §14. Stats, timings and look are DRAFT placeholders."
+}

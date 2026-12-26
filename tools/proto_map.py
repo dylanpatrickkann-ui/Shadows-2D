@@ -144,6 +144,8 @@ MAP = {
     "MEMORIES": ("dir", "content/memories", "memory"),
     "LA2": ("file", "content/levels/test_act2_systems/test_act2_systems.level.json"),  # test arenas (tools/layout_act2_tests.py)
     "LA2DLG": ("dir", "content/levels/test_act2_systems/dialogue"),
+    "A2LV": ("glob", "content/levels/act2_*", "level"),   # Act II campaign levels {id: level} (tools/layout_act2_campaign.py): registered as a group
+    "A2LVDLG": ("glob", "content/levels/act2_*/dialogue", "dialogue"),
     "CAMPAIGN": ("file", "content/campaigns/book_one.campaign.json"),
     "ITEMS": ("dir", "content/items", "item"),  # item names/descriptions for give_item
     "PERC": ("file", "content/rules/perception.presentation.json"),  # perception profiles + cue library (presentation only)

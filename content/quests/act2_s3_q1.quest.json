@@ -1,0 +1,136 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s3_q1",
+ "title": "Death from Above",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s3_fort_grossir",
+  "hub": "S3",
+  "unit": "S3.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_s3_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Command briefing",
+   "objectives": [
+    {
+     "id": "brief",
+     "type": "talk",
+     "title": "Command briefing",
+     "by_effect": true,
+     "target": {
+      "npc": "s3_officer"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Take your place on the wall",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Take your place on the wall",
+     "by_effect": true,
+     "target": {
+      "room": "s3_command"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The first wave",
+   "objectives": [
+    {
+     "id": "first",
+     "type": "survive",
+     "title": "The first wave",
+     "target": {
+      "room": "s3_siege",
+      "encounter": "s3_q1_first"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The gate crew",
+   "objectives": [
+    {
+     "id": "second",
+     "type": "clear_encounter",
+     "title": "The gate crew",
+     "target": {
+      "room": "s3_siege",
+      "encounter": "s3_q1_second"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The Warhawk",
+   "objectives": [
+    {
+     "id": "warhawk",
+     "type": "clear_encounter",
+     "title": "The Warhawk",
+     "target": {
+      "room": "s3_arena",
+      "encounter": "s3_q1_warhawk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Quiet",
+   "objectives": [
+    {
+     "id": "after",
+     "type": "complete_cinematic",
+     "title": "Quiet",
+     "target": {
+      "cinematic": "cine_a2_s3_q1_after"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 115
+  }
+ ],
+ "on_complete": [
+  {
+   "set_flag": "act2_s3_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Something bigger is coming for the fort.",
+  "completed": "Death from Above: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S3 q1). Reward category: core progression; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

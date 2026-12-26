@@ -1,0 +1,96 @@
+{
+ "id": "a2d_e3_veraken",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan"
+  },
+  "veraken": {
+   "name": "Veraken"
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e3_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q4",
+       "id": "comforts",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q4",
+       "id": "glen",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q4",
+       "id": "school",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "veraken",
+     "text": "Do they really have schools where you just learn how to draw?"
+    },
+    {
+     "speaker": "evan",
+     "text": "Yeah. Well, there's a little more to it than that."
+    },
+    {
+     "speaker": "veraken",
+     "text": "Sounds better than learning how to fight."
+    }
+   ],
+   "next": "n0_1"
+  },
+  "n0_1": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "evan",
+     "text": "Yeah. It is."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e3_q4",
+      "objective": "school"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Veraken has questions about how things in Haven work]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

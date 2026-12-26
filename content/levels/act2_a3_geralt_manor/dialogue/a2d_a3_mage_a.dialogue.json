@@ -1,0 +1,66 @@
+{
+ "id": "a2d_a3_mage_a",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_03": {
+   "name": "Hedge mage",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a3_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q1",
+       "id": "agree",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a3_q1",
+       "id": "belong",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: What it was like, growing up as the odd one. He laughs more than he has in weeks]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a3_q1",
+      "objective": "belong"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He learned from a book with half its pages missing]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

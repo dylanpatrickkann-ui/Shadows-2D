@@ -1,0 +1,56 @@
+{
+ "id": "a2d_s2_rival",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_03": {
+   "name": "Guild researcher",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "quest": {
+     "id": "act2_s2_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Two scholars, one sample, no agreement]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Academic Disagreement*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s2_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He has a theory. It is the wrong one, says the scholar]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e5_q4",
+ "title": "The World Outside",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e5_veyrac",
+  "hub": "E5",
+  "unit": "E5.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e5_teacher",
+   "dialogue": "a2d_e5_teacher"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Books",
+   "objectives": [
+    {
+     "id": "books",
+     "type": "acquire",
+     "title": "Books",
+     "by_effect": true,
+     "target": {
+      "room": "e5_empty"
+     }
+    },
+    {
+     "id": "paper",
+     "type": "acquire",
+     "title": "Paper and pencils",
+     "by_effect": true,
+     "target": {
+      "room": "e5_empty"
+     }
+    },
+    {
+     "id": "benches",
+     "type": "activate",
+     "title": "The benches (U)",
+     "by_effect": true,
+     "target": {
+      "room": "e5_empty"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Bring everything back",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Bring everything back",
+     "by_effect": true,
+     "target": {
+      "npc": "e5_teacher"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Draw something for them",
+   "objectives": [
+    {
+     "id": "draw",
+     "type": "inspect",
+     "title": "Draw something for them",
+     "by_effect": true,
+     "target": {
+      "room": "e5_school"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The teacher",
+   "objectives": [
+    {
+     "id": "thanks",
+     "type": "talk",
+     "title": "The teacher",
+     "by_effect": true,
+     "target": {
+      "npc": "e5_teacher"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "school_books",
+  "writing_materials"
+ ],
+ "rewards": [
+  {
+   "xp": 140
+  }
+ ],
+ "journal": {
+  "summary": "The school in Veyrac needs almost everything.",
+  "completed": "The World Outside: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E5 q4). Reward category: none; an ordinary afternoon; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

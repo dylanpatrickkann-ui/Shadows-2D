@@ -1,0 +1,168 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a2_q1",
+ "title": "Bitter Medicine",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a2_calais",
+  "hub": "A2",
+  "unit": "A2.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_a2_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Check on Rose",
+   "objectives": [
+    {
+     "id": "worse",
+     "type": "talk",
+     "title": "Check on Rose",
+     "by_effect": true,
+     "target": {
+      "npc": "a2_rose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Ask the hedge mage",
+   "objectives": [
+    {
+     "id": "price",
+     "type": "talk",
+     "title": "Ask the hedge mage",
+     "by_effect": true,
+     "target": {
+      "npc": "a2_mage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Elementals",
+   "objectives": [
+    {
+     "id": "elementals",
+     "type": "clear_encounter",
+     "title": "Elementals",
+     "target": {
+      "room": "a2_ground",
+      "encounter": "a2_q1_elementals"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Gather the ingredients",
+   "objectives": [
+    {
+     "id": "herbs",
+     "type": "acquire",
+     "title": "Gather the ingredients",
+     "by_effect": true,
+     "target": {
+      "room": "a2_ground"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Go back to the cottage",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Go back to the cottage",
+     "by_effect": true,
+     "target": {
+      "room": "a2_ground"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The man with the sword",
+   "objectives": [
+    {
+     "id": "caught",
+     "type": "complete_cinematic",
+     "title": "The man with the sword",
+     "target": {
+      "cinematic": "cine_a2_a2_q1_caught"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "The Witch Hunter",
+   "objectives": [
+    {
+     "id": "hunter",
+     "type": "clear_encounter",
+     "title": "The Witch Hunter",
+     "target": {
+      "room": "a2_cottage",
+      "encounter": "a2_q1_hunter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Bitter medicine",
+   "objectives": [
+    {
+     "id": "treat",
+     "type": "complete_cinematic",
+     "title": "Bitter medicine",
+     "target": {
+      "cinematic": "cine_a2_a2_q1_treat"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "elemental_reagents"
+ ],
+ "rewards": [
+  {
+   "xp": 110
+  }
+ ],
+ "on_complete": [
+  {
+   "set_flag": "act2_a2_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Rose is getting worse.",
+  "completed": "Bitter Medicine: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A2 q1). Reward category: core progression; Rose's treatment; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

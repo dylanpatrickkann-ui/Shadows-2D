@@ -1,0 +1,114 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_av_arrival",
+ "title": "Slow us down is all",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_alainne_arrival",
+  "hub": "2.08",
+  "unit": "2.08"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_av_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Help Rose walk",
+   "objectives": [
+    {
+     "id": "carry",
+     "type": "talk",
+     "title": "Help Rose walk",
+     "by_effect": true,
+     "target": {
+      "npc": "av_rose"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Your eyes",
+   "objectives": [
+    {
+     "id": "eyes",
+     "type": "complete_dialogue",
+     "title": "Your eyes",
+     "by_effect": true
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Stand in the lantern light",
+   "objectives": [
+    {
+     "id": "lantern",
+     "type": "inspect",
+     "title": "Stand in the lantern light",
+     "by_effect": true,
+     "target": {
+      "room": "av_village"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The tavern",
+   "objectives": [
+    {
+     "id": "table",
+     "type": "complete_cinematic",
+     "title": "The tavern",
+     "target": {
+      "cinematic": "cine_a2_av_arrival_table"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The stairs",
+   "objectives": [
+    {
+     "id": "stairs",
+     "type": "complete_cinematic",
+     "title": "The stairs",
+     "target": {
+      "cinematic": "cine_a2_av_arrival_stairs"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 150
+  }
+ ],
+ "on_complete": [
+  {
+   "follower": {
+    "dismiss": "av_rose"
+   }
+  },
+  {
+   "end_level": "act2_blue_rose_wreck"
+  }
+ ],
+ "journal": {
+  "summary": "Rose needs a bed. Alex needs everyone to stop staring.",
+  "completed": "Slow us down is all: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.08 arrival). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: Conspicuousness (eye glow in the dark, E12) has no approved mechanic: only the lantern beat is playable"
+}

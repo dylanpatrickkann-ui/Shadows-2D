@@ -1,0 +1,66 @@
+{
+ "id": "a2d_s4_elder",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_10": {
+   "name": "Elderly veteran",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s4_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q5",
+       "id": "letters",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q5",
+       "id": "letter_b",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He asks her to read it to him]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s4_q5",
+      "objective": "letter_b"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He straightens up when she passes]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

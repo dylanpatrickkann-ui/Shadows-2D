@@ -1,0 +1,145 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e3_q1",
+ "title": "No Way Back",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e3_hopes_crossing",
+  "hub": "E3",
+  "unit": "E3.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e3_q4",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_e3_q4",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Rainoc's order",
+   "objectives": [
+    {
+     "id": "order",
+     "type": "talk",
+     "title": "Rainoc's order",
+     "by_effect": true,
+     "target": {
+      "npc": "e3_rainoc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Leave for the pass",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Leave for the pass",
+     "by_effect": true,
+     "target": {
+      "room": "e3_camp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The defenders",
+   "objectives": [
+    {
+     "id": "defenders",
+     "type": "clear_encounter",
+     "title": "The defenders",
+     "target": {
+      "room": "e3_approach",
+      "encounter": "e3_q1_defenders"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The second line",
+   "objectives": [
+    {
+     "id": "second",
+     "type": "clear_encounter",
+     "title": "The second line",
+     "target": {
+      "room": "e3_approach",
+      "encounter": "e3_q1_second"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Sir Goff",
+   "objectives": [
+    {
+     "id": "goff",
+     "type": "clear_encounter",
+     "title": "Sir Goff",
+     "target": {
+      "room": "e3_pass",
+      "encounter": "e3_q1_goff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "What the pass was for",
+   "objectives": [
+    {
+     "id": "wagons",
+     "type": "complete_cinematic",
+     "title": "What the pass was for",
+     "target": {
+      "cinematic": "cine_a2_e3_q1_wagons"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 85
+  }
+ ],
+ "on_complete": [
+  {
+   "set_flag": "act2_e3_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Rainoc wants the mountain pass.",
+  "completed": "No Way Back: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E3 q1). Reward category: core progression; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: Sir Goff's fate after his defeat is open: he yields and leaves, nothing more is said"
+}

@@ -1,0 +1,161 @@
+{
+ "id": "a2d_s3_officer",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "officer": {
+   "name": "Imperial officer",
+   "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia"
+  },
+  "civ_ardenne_09": {
+   "name": "Imperial officer",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s3_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s3_q5",
+       "id": "report_a",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s3_q5",
+       "id": "report_b",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s3_q5",
+       "id": "device",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s3_q5",
+       "id": "conclude",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s3_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s3_q1",
+       "id": "brief",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "quest": {
+     "id": "act2_s3_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "officer",
+     "text": "They've not even tried to take the fort."
+    },
+    {
+     "speaker": "sophetia",
+     "text": "Then perhaps taking it was never their intention."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s3_q1",
+      "objective": "brief"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Not the fort. The people in it, tired and looking the wrong way]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s3_q5",
+      "objective": "conclude"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He has all the pieces and no picture]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Intelligence and Intent*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s3_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Reports in piles, by how bad they are]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

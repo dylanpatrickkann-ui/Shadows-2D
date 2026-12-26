@@ -1,0 +1,50 @@
+{
+ "id": "ghost",
+ "name": "Ghost",
+ "family": "undead",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 120,
+  "attack": 15,
+  "armor": 0,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Fades out, returns with a warning, casts from range.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "false_images"
+  ],
+  "attacks": {
+   "divide": null
+  }
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#8aa0b8",
+  "accent": "#e8f0ff",
+  "w": 24,
+  "h": 72,
+  "death": "disperse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/bestiary/BESTIARY.md (ghost). Stats, timings and look are DRAFT placeholders."
+}

@@ -1,0 +1,100 @@
+{
+ "id": "animator",
+ "name": "Animator",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 320,
+  "attack": 16,
+  "armor": 4,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Necromancer: bolts from range, raises a limited number of dead.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "conventional_caster"
+  ],
+  "vars": {
+   "calls": 0
+  },
+  "attacks": {
+   "raise_dead": {
+    "range": [
+     0,
+     600
+    ],
+    "weight": 3,
+    "cooldown": 9,
+    "tell": {
+     "duration": 1.2
+    },
+    "active": {
+     "duration": 0.1,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "spawn": {
+          "enemy_type": "shambler",
+          "count": 1,
+          "max_alive": 2,
+          "spread": 90
+         }
+        }
+       ]
+      },
+      {
+       "at": 0,
+       "do": [
+        {
+         "add": {
+          "calls": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 0.7
+    },
+    "magical": true,
+    "interruptible": true,
+    "if": {
+     "var_lte": {
+      "calls": 4
+     }
+    }
+   }
+  }
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#2e3a34",
+  "accent": "#9fd08a",
+  "w": 26,
+  "h": 68
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/bestiary/BESTIARY.md (animator). Stats, timings and look are DRAFT placeholders."
+}

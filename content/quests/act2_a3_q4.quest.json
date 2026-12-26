@@ -1,0 +1,102 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a3_q4",
+ "title": "The Witch's Apprentice",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a3_geralt_manor",
+  "hub": "A3",
+  "unit": "A3.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "available_if": {
+  "objective": {
+   "quest": "act2_a3_q1",
+   "id": "agree",
+   "done": true
+  }
+ },
+ "givers": [
+  {
+   "npc": "a3_mage_b",
+   "dialogue": "a2d_a3_mage_b"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "An abandoned basket",
+   "objectives": [
+    {
+     "id": "basket",
+     "type": "inspect",
+     "title": "An abandoned basket",
+     "by_effect": true,
+     "target": {
+      "room": "a3_trail"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The thing by the tree",
+   "objectives": [
+    {
+     "id": "beast",
+     "type": "clear_encounter",
+     "title": "The thing by the tree",
+     "target": {
+      "room": "a3_trail",
+      "encounter": "a3_q4_beast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The apprentice",
+   "objectives": [
+    {
+     "id": "apprentice",
+     "type": "inspect",
+     "title": "The apprentice",
+     "by_effect": true,
+     "target": {
+      "room": "a3_trail"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Bring the apprentice home",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Bring the apprentice home",
+     "by_effect": true,
+     "target": {
+      "npc": "a3_healer"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 60
+  }
+ ],
+ "journal": {
+  "summary": "A young apprentice is missing in the woods.",
+  "completed": "The Witch's Apprentice: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A3 q4). Reward category: aid; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: The hostile creature and the apprentice's name and age are not chosen"
+}

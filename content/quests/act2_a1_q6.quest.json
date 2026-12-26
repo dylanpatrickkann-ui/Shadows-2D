@@ -1,0 +1,75 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a1_q6",
+ "title": "Something in the Dark",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a1_alainne",
+  "hub": "A1",
+  "unit": "A1.q6"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Abandoned belongings",
+   "objectives": [
+    {
+     "id": "gear",
+     "type": "inspect",
+     "title": "Abandoned belongings",
+     "by_effect": true,
+     "target": {
+      "room": "a1_cave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Stand still",
+   "objectives": [
+    {
+     "id": "still",
+     "type": "inspect",
+     "title": "Stand still",
+     "by_effect": true,
+     "target": {
+      "room": "a1_cave"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Let it come closer",
+   "objectives": [
+    {
+     "id": "near",
+     "type": "inspect",
+     "title": "Let it come closer",
+     "by_effect": true,
+     "target": {
+      "room": "a1_cave"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 60
+  }
+ ],
+ "journal": {
+  "summary": "Something lives in the cave.",
+  "completed": "Something in the Dark: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A1 q6). Reward category: disc_025; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: The kindred creature's identity and look are not chosen"
+}

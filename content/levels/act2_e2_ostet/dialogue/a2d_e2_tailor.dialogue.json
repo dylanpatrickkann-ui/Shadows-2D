@@ -1,0 +1,66 @@
+{
+ "id": "a2d_e2_tailor",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_03": {
+   "name": "Tailor",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e2_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q4",
+       "id": "clothes",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q4",
+       "id": "shirt",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Clothes in roughly the right size, paid for already]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e2_q4",
+      "objective": "shirt"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Good cloth, honest price, no questions]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

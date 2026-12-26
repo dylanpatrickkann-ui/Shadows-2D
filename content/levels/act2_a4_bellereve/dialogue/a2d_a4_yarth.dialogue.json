@@ -1,0 +1,112 @@
+{
+ "id": "a2d_a4_yarth",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "alex": {
+   "name": "Alex"
+  },
+  "yarth": {
+   "name": "Yarth",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q1",
+       "id": "deal",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q1",
+       "id": "pressure",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a4_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    {
+     "speaker": "alex",
+     "text": "Yo, what am I supposed to do? Just leave her here?"
+    },
+    {
+     "speaker": "yarth",
+     "text": "And who is tending Evan-friend?"
+    },
+    {
+     "speaker": "alex",
+     "text": "...Shut up."
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a4_q1",
+      "objective": "pressure"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: There is a ruin that is bigger than itself]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: The Shortest Distance*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a4_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The crow would like to leave now]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

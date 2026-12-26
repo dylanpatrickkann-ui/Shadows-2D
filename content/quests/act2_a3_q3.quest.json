@@ -1,0 +1,75 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a3_q3",
+ "title": "A Matter of Seconds",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a3_geralt_manor",
+  "hub": "A3",
+  "unit": "A3.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Falling leaves",
+   "objectives": [
+    {
+     "id": "leaves",
+     "type": "inspect",
+     "title": "Falling leaves",
+     "by_effect": true,
+     "target": {
+      "room": "a3_anomaly"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What lives between",
+   "objectives": [
+    {
+     "id": "beast",
+     "type": "clear_encounter",
+     "title": "What lives between",
+     "target": {
+      "room": "a3_anomaly",
+      "encounter": "a3_q3_beast"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The middle of it",
+   "objectives": [
+    {
+     "id": "centre",
+     "type": "inspect",
+     "title": "The middle of it",
+     "by_effect": true,
+     "target": {
+      "room": "a3_anomaly"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 60
+  }
+ ],
+ "journal": {
+  "summary": "Time is not behaving in the woods.",
+  "completed": "A Matter of Seconds: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A3 q3). Reward category: disc_034; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: The adapted creature is not chosen: a stoneback stands in (never a canid)"
+}

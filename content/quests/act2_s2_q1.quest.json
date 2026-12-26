@@ -1,0 +1,155 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s2_q1",
+ "title": "The Trail of Ash",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s2_ardenne",
+  "hub": "S2",
+  "unit": "S2.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_s2_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The guild's briefing",
+   "objectives": [
+    {
+     "id": "brief",
+     "type": "talk",
+     "title": "The guild's briefing",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_scholar"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The investigator's camp",
+   "objectives": [
+    {
+     "id": "camp",
+     "type": "inspect",
+     "title": "The investigator's camp",
+     "by_effect": true,
+     "target": {
+      "room": "s2_trail"
+     }
+    },
+    {
+     "id": "ash",
+     "type": "inspect",
+     "title": "Ash",
+     "by_effect": true,
+     "target": {
+      "room": "s2_trail"
+     }
+    },
+    {
+     "id": "boots",
+     "type": "inspect",
+     "title": "Boot prints",
+     "by_effect": true,
+     "target": {
+      "room": "s2_trail"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Go on to the site",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Go on to the site",
+     "by_effect": true,
+     "target": {
+      "room": "s2_trail"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "What was left behind",
+   "objectives": [
+    {
+     "id": "entity",
+     "type": "clear_encounter",
+     "title": "What was left behind",
+     "target": {
+      "room": "s2_site",
+      "encounter": "s2_q1_entity"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The warlocks' notes",
+   "objectives": [
+    {
+     "id": "evidence",
+     "type": "inspect",
+     "title": "The warlocks' notes",
+     "by_effect": true,
+     "target": {
+      "room": "s2_site"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Report to the guild",
+   "objectives": [
+    {
+     "id": "report",
+     "type": "talk",
+     "title": "Report to the guild",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_scholar"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 150
+  }
+ ],
+ "on_complete": [
+  {
+   "set_flag": "act2_s2_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "The guild has lost an investigator, and measured something impossible.",
+  "completed": "The Trail of Ash: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S2 q1). Reward category: core progression; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: The missing investigator's fate is open and never stated"
+}

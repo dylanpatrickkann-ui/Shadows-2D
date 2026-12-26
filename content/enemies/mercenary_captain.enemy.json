@@ -1,0 +1,94 @@
+{
+ "id": "mercenary_captain",
+ "name": "Mercenary Captain",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 720,
+  "attack": 21,
+  "armor": 10,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Glowing sword strike, three-part advance, block and counter, rally, coordinated assault.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "squad_leader"
+  ],
+  "attacks": {
+   "enchanted_strike": {
+    "range": [
+     0,
+     88
+    ],
+    "weight": 2,
+    "cooldown": 6,
+    "tell": {
+     "duration": 0.95
+    },
+    "active": {
+     "duration": 0.14,
+     "hit": {
+      "multiplier": 1.6,
+      "reach": 82,
+      "knockback": 300
+     }
+    },
+    "recover": {
+     "duration": 1.0
+    }
+   }
+  },
+  "reactions": [
+   {
+    "on": "guarded",
+    "if": {
+     "all": [
+      {
+       "attacking": false
+      },
+      {
+       "player_within": 80
+      }
+     ]
+    },
+    "chance": 0.6,
+    "cooldown": 2.5,
+    "do": [
+     {
+      "attack": "bash"
+     }
+    ]
+   }
+  ]
+ },
+ "render": {
+  "kind": "brute",
+  "color": "#6a4a3a",
+  "accent": "#ffd060",
+  "w": 32,
+  "h": 76
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "faction": "outlaw",
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §13. Stats, timings and look are DRAFT placeholders."
+}

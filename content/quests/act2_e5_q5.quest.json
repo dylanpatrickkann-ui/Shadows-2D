@@ -1,0 +1,163 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e5_q5",
+ "title": "The Guy Who Saved Me",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e5_veyrac",
+  "hub": "E5",
+  "unit": "E5.q5"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e5_q2",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_e5_q2",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Go and sit down",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Go and sit down",
+     "by_effect": true,
+     "target": {
+      "room": "e5_camp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Veraken plays guard",
+   "objectives": [
+    {
+     "id": "guard",
+     "type": "complete_cinematic",
+     "title": "Veraken plays guard",
+     "target": {
+      "cinematic": "cine_a2_e5_q5_guard"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Emera",
+   "objectives": [
+    {
+     "id": "emera",
+     "type": "talk",
+     "title": "Emera",
+     "by_effect": true,
+     "target": {
+      "npc": "e5_emera"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Case",
+   "objectives": [
+    {
+     "id": "case",
+     "type": "talk",
+     "title": "Case",
+     "by_effect": true,
+     "target": {
+      "npc": "e5_case"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The skatepark",
+   "objectives": [
+    {
+     "id": "skatepark",
+     "type": "complete_cinematic",
+     "title": "The skatepark",
+     "target": {
+      "cinematic": "cine_a2_e5_q5_skatepark"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "What Veraken brought",
+   "objectives": [
+    {
+     "id": "gift",
+     "type": "complete_cinematic",
+     "title": "What Veraken brought",
+     "target": {
+      "cinematic": "cine_a2_e5_q5_gift"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Purpose",
+   "objectives": [
+    {
+     "id": "decide",
+     "type": "complete_cinematic",
+     "title": "Purpose",
+     "target": {
+      "cinematic": "cine_a2_e5_q5_decide"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 85
+  }
+ ],
+ "on_complete": [
+  {
+   "set_flag": "act2_e5_done"
+  },
+  {
+   "catch_up": {
+    "id": "act2_end",
+    "level": 10
+   }
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Evan has run out of people to report to.",
+  "completed": "The Guy Who Saved Me: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E5 q5). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

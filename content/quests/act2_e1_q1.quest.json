@@ -1,0 +1,160 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e1_q1",
+ "title": "Rainoc quest",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e1_first_camp",
+  "hub": "E1",
+  "unit": "E1.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_e1_q0",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_e1_q0",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Report to Rainoc",
+   "objectives": [
+    {
+     "id": "brief",
+     "type": "talk",
+     "title": "Report to Rainoc",
+     "by_effect": true,
+     "target": {
+      "npc": "e1_rainoc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The pebbles",
+   "objectives": [
+    {
+     "id": "pebbles",
+     "type": "clear_encounter",
+     "title": "The pebbles",
+     "target": {
+      "room": "e1_ground",
+      "encounter": "e1_q1_pebbles"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The blindfold",
+   "objectives": [
+    {
+     "id": "blindfold",
+     "type": "clear_encounter",
+     "title": "The blindfold",
+     "target": {
+      "room": "e1_ground",
+      "encounter": "e1_q1_blindfold"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The drawing of Alex",
+   "objectives": [
+    {
+     "id": "drawing",
+     "type": "inspect",
+     "title": "The drawing of Alex",
+     "by_effect": true,
+     "target": {
+      "room": "e1_living"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Tell Rainoc you're ready",
+   "objectives": [
+    {
+     "id": "ready",
+     "type": "inspect",
+     "title": "Tell Rainoc you're ready",
+     "by_effect": true,
+     "target": {
+      "room": "e1_ground"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Spar with Rainoc",
+   "objectives": [
+    {
+     "id": "duel",
+     "type": "clear_encounter",
+     "title": "Spar with Rainoc",
+     "target": {
+      "room": "e1_ground",
+      "encounter": "e1_q1_duel"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Well done",
+   "objectives": [
+    {
+     "id": "praise",
+     "type": "complete_cinematic",
+     "title": "Well done",
+     "target": {
+      "cinematic": "cine_a2_e1_q1_praise"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 90
+  }
+ ],
+ "on_complete": [
+  {
+   "set_flag": "act2_e1_done"
+  },
+  {
+   "route": {
+    "finish_hub": true
+   }
+  },
+  {
+   "end_level": "act2_crossroads"
+  }
+ ],
+ "journal": {
+  "summary": "Rainoc wants to see what he can do.",
+  "completed": "Rainoc quest: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E1 q1). Reward category: core progression; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

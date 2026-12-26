@@ -104,7 +104,7 @@ class Model(unittest.TestCase):
             (tmp / CF.REGISTER).write_text(REGISTER)
             dec = json.loads((tmp / CF.DECISIONS).read_text())             # own statuses: the author closes the real ones over time
             for d in dec["decisions"]:
-                d["status"] = {"blindfold_trial": "open", "first_hub_mandatory_quests": "decided"}.get(d["id"], d["status"])
+                d["status"] = {"blindfold_trial": "open", "hub_interleaving": "open", "first_hub_mandatory_quests": "decided"}.get(d["id"], d["status"])
             (tmp / CF.DECISIONS).write_text(json.dumps(dec))
             ctx = N.Ctx(tmp)
             m = CF.model(ctx)

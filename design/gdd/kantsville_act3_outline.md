@@ -44,7 +44,7 @@ Proposed topology (approved as a design direction, not exact canonical geography
 Smaller in scope than a regional hub. Available before the siege trigger; no mandatory story information or ability requires completion. Warn before the irreversible transition. Exact reward and scene details TBD.
 - The Soldiers' Song (Sophetia): young recruits celebrating expected victory.
 - Familiar Territory (Alex): market exploration, discover shortcuts, enjoy familiar urban life.
-- The Smuggler's Passage (Alex): concealed route between districts; reuse the previously approved optional shortcut miniboss, conventional defeat. Identity TBD.
+- The Smuggler's Passage (Alex): concealed route between districts; reuse the previously approved optional shortcut miniboss, conventional defeat. The miniboss is a buffed mercenary [A 2026-12-26].
 - Last Letters (Sophetia): help a soldier find a courier to family.
 Reuse NPCs during the siege where sensible; do not promise every optional NPC survives. Optional discoveries do not leak lead-specific information.
 
@@ -142,7 +142,7 @@ Proposed checkpoints at lead handoff, before/after each major encounter, and saf
 
 ### Optional content and discoveries
 
-Retain approved four smaller intact-town activities: Soldiers' Song (Sophetia), Familiar Territory (Alex), Smuggler's Passage (Alex, optional shortcut miniboss identity TBD), Last Letters (Sophetia). No additional hub or required story information. Suggested short conversations/recon rather than five more large quests. Existing discovery roster: disc_065 market shortcut; disc_066 permitted/abandoned merchant cache Healing draught ×1 and Greater Mana draught ×1; disc_067 K11 Guardian's Sigil ×1 and Healing draught ×1 (level 16); disc_068 Alex siege side route Shadowwoven Hoodie ×1 and Coagulant ×1 (level 16); disc_069 ward-safe escape niche Greater Mana draught ×1 and Burn salve ×1. All draft placements, one-time, no duplicated quest/boss rewards, no replacement ichor or inventory cross-transfer. Exact access, reward eligibility and optional miniboss identity remain open.
+Retain approved four smaller intact-town activities: Soldiers' Song (Sophetia), Familiar Territory (Alex), Smuggler's Passage (Alex, optional shortcut miniboss: a buffed mercenary [A 2026-12-26]), Last Letters (Sophetia). No additional hub or required story information. Suggested short conversations/recon rather than five more large quests. Five further side quests approved 2026-12-26: [acts3-5_side_quests.md](acts3-5_side_quests.md). Existing discovery roster: disc_065 market shortcut; disc_066 permitted/abandoned merchant cache Healing draught ×1 and Greater Mana draught ×1; disc_067 K11 Guardian's Sigil ×1 and Healing draught ×1 (level 16); disc_068 Alex siege side route Shadowwoven Hoodie ×1 and Coagulant ×1 (level 16); disc_069 ward-safe escape niche Greater Mana draught ×1 and Burn salve ×1. All draft placements, one-time, no duplicated quest/boss rewards, no replacement ichor or inventory cross-transfer. Exact access, reward eligibility and eligibility details remain open.
 
 ### Dependencies and decisions for production
 

@@ -1,0 +1,75 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a2_q2",
+ "title": "Patchwork the Past",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a2_calais",
+  "hub": "A2",
+  "unit": "A2.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Whose memory is this?",
+   "objectives": [
+    {
+     "id": "flash",
+     "type": "inspect",
+     "title": "Whose memory is this?",
+     "by_effect": true,
+     "target": {
+      "room": "a2_junction"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The split tree",
+   "objectives": [
+    {
+     "id": "tree",
+     "type": "inspect",
+     "title": "The split tree",
+     "by_effect": true,
+     "target": {
+      "room": "a2_junction"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The ones who stayed behind",
+   "objectives": [
+    {
+     "id": "rest",
+     "type": "clear_encounter",
+     "title": "The ones who stayed behind",
+     "target": {
+      "room": "a2_cache",
+      "encounter": "a2_q2_rest"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 50
+  }
+ ],
+ "journal": {
+  "summary": "One of the men he ate knew a place.",
+  "completed": "Patchwork the Past: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A2 q2). Reward category: disc_029 is the reward; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

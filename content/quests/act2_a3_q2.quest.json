@@ -1,0 +1,93 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a3_q2",
+ "title": "House of Memories",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a3_geralt_manor",
+  "hub": "A3",
+  "unit": "A3.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "A family at dinner",
+   "objectives": [
+    {
+     "id": "dinner",
+     "type": "inspect",
+     "title": "A family at dinner",
+     "by_effect": true,
+     "target": {
+      "room": "a3_wing"
+     }
+    },
+    {
+     "id": "hall",
+     "type": "inspect",
+     "title": "An argument",
+     "by_effect": true,
+     "target": {
+      "room": "a3_wing"
+     }
+    },
+    {
+     "id": "bed",
+     "type": "inspect",
+     "title": "A bedroom",
+     "by_effect": true,
+     "target": {
+      "room": "a3_wing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What feeds on it",
+   "objectives": [
+    {
+     "id": "entity",
+     "type": "inspect",
+     "title": "What feeds on it",
+     "by_effect": true,
+     "target": {
+      "room": "a3_wing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Ask the crow",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "inspect",
+     "title": "Ask the crow",
+     "by_effect": true,
+     "target": {
+      "room": "a3_hall"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 100
+  }
+ ],
+ "journal": {
+  "summary": "Something is still living in the sealed wing.",
+  "completed": "House of Memories: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A3 q2). Reward category: disc_033; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: The family's history and the entity's identity are not chosen"
+}

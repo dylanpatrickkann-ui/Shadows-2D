@@ -40,6 +40,27 @@ BASE_TOKEN = "/*@asset_base*/'../../'"
 PAGE_LIMIT = 16_000_000
 
 
+def strip_notes(v):
+    """Also drop "notes": the Act II levels and the quest masters document themselves at length; the page needs none of it."""
+    if isinstance(v, dict):
+        return {k: strip_notes(x) for k, x in v.items() if not k.startswith("_") and k != "notes"}
+    if isinstance(v, list):
+        return [strip_notes(x) for x in v]
+    return v
+
+
+def strip_enemy_text(enemies):
+    """Designer text of the enemy files that nothing in the engine reads (summary, art to-do, lore pointers)."""
+    out = {}
+    for k, e in enemies.items():
+        e = {a: b for a, b in e.items() if a not in ("lore", "look", "bestiary_family")}
+        for part, drop in (("behaviour", "summary"), ("sprites", "todo")):
+            if isinstance(e.get(part), dict):
+                e[part] = {a: b for a, b in e[part].items() if a != drop}
+        out[k] = e
+    return out
+
+
 def strip_comments(v):
     """Drop "_"-prefixed comment keys so the engine copy stays small."""
     if isinstance(v, dict):
@@ -120,6 +141,10 @@ def inject(code):
             mark_painted_assets(value)
         if name in DATA_ONLY:
             value = strip_comments(value)
+        if name == "ENEMIES":
+            value = strip_enemy_text(value)
+        if name in ("A2LV", "A2LVDLG", "QUESTS"):
+            value = strip_notes(value)
         if kind == "dir" and (opt[0] if opt else "dialogue") == "dialogue" and isinstance(value, dict):
             value = {k: {kk: vv for kk, vv in d.items() if kk != "_layout"} for k, d in value.items()}   # editor-only node positions (Studio Dialogue tab)
         code = code[:k] + json.dumps(value, ensure_ascii=False, separators=(",", ":")) + code[end:]

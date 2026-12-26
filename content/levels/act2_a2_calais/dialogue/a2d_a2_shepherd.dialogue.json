@@ -1,0 +1,98 @@
+{
+ "id": "a2d_a2_shepherd",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_04": {
+   "name": "Shepherd",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a2_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a2_q3",
+       "id": "s2b",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a2_q3",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a2_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She counts them again, to be sure]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a2_q3",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Three of hers are somewhere they shouldn't be]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Counting Sheep*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a2_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Three short. Always three short]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

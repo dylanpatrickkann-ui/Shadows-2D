@@ -1,0 +1,98 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e3_q5",
+ "title": "The Things We Carry",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e3_hopes_crossing",
+  "hub": "E3",
+  "unit": "E3.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e3_family",
+   "dialogue": "a2d_e3_family"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Find the wagon",
+   "objectives": [
+    {
+     "id": "wagon",
+     "type": "inspect",
+     "title": "Find the wagon",
+     "by_effect": true,
+     "target": {
+      "room": "e3_wagon"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Something is living in it",
+   "objectives": [
+    {
+     "id": "beasts",
+     "type": "clear_encounter",
+     "title": "Something is living in it",
+     "target": {
+      "room": "e3_wagon",
+      "encounter": "e3_q5_beasts"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Take the family's things",
+   "objectives": [
+    {
+     "id": "keepsakes",
+     "type": "acquire",
+     "title": "Take the family's things",
+     "by_effect": true,
+     "target": {
+      "room": "e3_wagon"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Bring them back",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Bring them back",
+     "by_effect": true,
+     "target": {
+      "npc": "e3_family"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "family_keepsakes"
+ ],
+ "rewards": [
+  {
+   "xp": 60
+  }
+ ],
+ "journal": {
+  "summary": "A family's wagon is still out on the road.",
+  "completed": "The Things We Carry: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E3 q5). Reward category: gratitude; no payment; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

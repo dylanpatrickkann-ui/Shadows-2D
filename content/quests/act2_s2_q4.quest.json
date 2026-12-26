@@ -1,0 +1,95 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s2_q4",
+ "title": "Light Beneath the Earth",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s2_ardenne",
+  "hub": "S2",
+  "unit": "S2.q4"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s2_scholar",
+   "dialogue": "a2d_s2_scholar"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The restless dead",
+   "objectives": [
+    {
+     "id": "dead",
+     "type": "clear_encounter",
+     "title": "The restless dead",
+     "target": {
+      "room": "s2_catacombs",
+      "encounter": "s2_q4_dead"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The first ward",
+   "objectives": [
+    {
+     "id": "node",
+     "type": "activate",
+     "title": "The first ward",
+     "by_effect": true,
+     "target": {
+      "room": "s2_catacombs"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The central ward",
+   "objectives": [
+    {
+     "id": "central",
+     "type": "activate",
+     "title": "The central ward",
+     "by_effect": true,
+     "target": {
+      "room": "s2_deep"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Tell the scholar",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Tell the scholar",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_scholar"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 50
+  }
+ ],
+ "journal": {
+  "summary": "Restore the old wards in the catacombs.",
+  "completed": "Light Beneath the Earth: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S2 q4). Reward category: disc_049 and disc_050; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

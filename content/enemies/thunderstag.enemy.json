@@ -1,0 +1,49 @@
+{
+ "id": "thunderstag",
+ "name": "Thunderstag",
+ "family": "beast",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 850,
+  "attack": 21,
+  "armor": 6,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Antler sweep, charging gore with an electrified trail, discharge, lightning strike; exhausted after its strongest acts.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "spent_after_power"
+  ]
+ },
+ "render": {
+  "kind": "beast",
+  "color": "#5a6070",
+  "accent": "#8fd0ff",
+  "w": 78,
+  "h": 70,
+  "death": "collapse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "Thunderstag sheet: sweep, paw and charge, discharge, tired, fall"
+  ]
+ },
+ "size": "large",
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §12. Stats, timings and look are DRAFT placeholders."
+}

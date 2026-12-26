@@ -1,0 +1,59 @@
+{
+ "id": "a2d_e3_emera",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "emera": {
+   "name": "Emera",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e3_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q4",
+       "id": "tired",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Of tents, of rations, of being brave about it]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e3_q4",
+      "objective": "tired"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Emera on camp life, unimpressed]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

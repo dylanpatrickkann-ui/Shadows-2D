@@ -1,0 +1,101 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_xd_debrief",
+ "title": "The debrief",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_xeras_debrief",
+  "hub": "2.03",
+  "unit": "2.03"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_xd_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Try the bar",
+   "objectives": [
+    {
+     "id": "drink",
+     "type": "inspect",
+     "title": "Try the bar",
+     "by_effect": true,
+     "target": {
+      "room": "xd_chamber"
+     }
+    },
+    {
+     "id": "door",
+     "type": "inspect",
+     "title": "Try the door",
+     "by_effect": true,
+     "target": {
+      "room": "xd_chamber"
+     }
+    },
+    {
+     "id": "window",
+     "type": "inspect",
+     "title": "Look out",
+     "by_effect": true,
+     "target": {
+      "room": "xd_chamber"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Reach out for minds (hold V)",
+   "objectives": [
+    {
+     "id": "sweep",
+     "type": "activate",
+     "title": "Reach out for minds (hold V)",
+     "by_effect": true,
+     "target": {
+      "room": "xd_chamber"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "What the hospital was for",
+   "objectives": [
+    {
+     "id": "truth",
+     "type": "complete_cinematic",
+     "title": "What the hospital was for",
+     "target": {
+      "cinematic": "cine_a2_xd_debrief_truth"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 100
+  }
+ ],
+ "on_complete": [
+  {
+   "end_level": "act2_alex_cell"
+  }
+ ],
+ "journal": {
+  "summary": "They want something from him.",
+  "completed": "The debrief: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.03 debrief). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

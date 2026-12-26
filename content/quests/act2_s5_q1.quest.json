@@ -1,0 +1,72 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s5_q1",
+ "title": "A Different Invitation",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s5_monte",
+  "hub": "S5",
+  "unit": "S5.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "available_if": {
+  "quest": {
+   "id": "act2_s5_q0",
+   "state": "completed"
+  }
+ },
+ "start": {
+  "when": {
+   "quest": {
+    "id": "act2_s5_q0",
+    "state": "completed"
+   }
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Gretta on warlocks",
+   "objectives": [
+    {
+     "id": "gretta",
+     "type": "talk",
+     "title": "Gretta on warlocks",
+     "by_effect": true,
+     "target": {
+      "npc": "s5_gretta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What she owes him",
+   "objectives": [
+    {
+     "id": "invite",
+     "type": "complete_cinematic",
+     "title": "What she owes him",
+     "target": {
+      "cinematic": "cine_a2_s5_q1_invite"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 105
+  }
+ ],
+ "journal": {
+  "summary": "If they find Evan, what then?",
+  "completed": "A Different Invitation: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S5 q1). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

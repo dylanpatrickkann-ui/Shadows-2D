@@ -1,0 +1,98 @@
+{
+ "id": "a2d_s4_physician",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_01": {
+   "name": "Physician",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s4_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q3",
+       "id": "talk",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s4_q3",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_s4_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Half the ward would like him moved. The physician does not hear them]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s4_q3",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Magick wounds, and more patients than hands]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: The Enemy in the Next Bed*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s4_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Beds, then water, then names]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

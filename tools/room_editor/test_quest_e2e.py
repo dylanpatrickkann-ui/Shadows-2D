@@ -98,7 +98,7 @@ def main():
             page.wait_for_function("Studio.doc && Studio.doc.id === 'level3_arkham_park' && Studio.bridge() && Studio.bridge().source", timeout=60000)
             eng = lambda js: E(f"Studio.bridge().peek({json.dumps('(()=>{' + js + '})()')})")
             check("the engine page carries the implemented quests (planning records are not injected)",
-                  eng("return Object.keys(QUESTS).sort().join(',')") == "arkham_forgotten_towers_quest,arkham_last_mile,arkham_technical_difficulties")
+                  eng("return Object.keys(QUESTS).filter(k=>!k.startsWith('act2_')).sort().join(',')") == "arkham_forgotten_towers_quest,arkham_last_mile,arkham_technical_difficulties")
             st = eng("S.flags.arkham_delivery_started=1;addItem('arkham_sealed_parcel','Sealed parcel','',null);QuestFX.tick(questHost());return [QuestFX.state('arkham_last_mile',questHost()),QuestFX.objectives('arkham_last_mile',questHost()).filter(o=>o.done).map(o=>o.id)]")
             check("engine: the quest starts from its flag and latches the carried parcel", st == ["active", ["carry_parcel"]], st)
             st = eng("window.__sv=JSON.stringify(serialize());S.flags.arkham_delivery_delivered=1;QuestFX.tick(questHost());return QuestFX.state('arkham_last_mile',questHost())")

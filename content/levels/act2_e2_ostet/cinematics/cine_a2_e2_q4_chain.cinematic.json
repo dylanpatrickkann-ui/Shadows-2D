@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_e2_q4_chain",
+ "title": "E2: The dead tree",
+ "room": "e2_crest",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_e2_q4",
+    "objective": "chain"
+   }
+  },
+  {
+   "set_flag": "act2_chain_kept"
+  }
+ ],
+ "dialogue": "a2d_e2_q4_chain",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: crest at night with dead tree; Veraken knife poses; silver chain close-up; Ch13 pp. 104-105 transcription."
+}

@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_s5_q5_map",
+ "title": "S5: The map table",
+ "room": "s5_command",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_s5_q5",
+    "objective": "map"
+   }
+  },
+  {
+   "set_flag": "act2_kantsville_known_sophetia"
+  }
+ ],
+ "dialogue": "a2d_s5_q5_map",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: map table and red tokens; Monte sheet; Ch13 transcription."
+}

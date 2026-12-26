@@ -1,0 +1,615 @@
+{
+ "id": "act2_xr_roads",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {},
+ "entry": [
+  {
+   "node": "a"
+  }
+ ],
+ "nodes": {
+  "a": {
+   "speaker": "narrator",
+   "lines": [
+    "*Choose a road. The next region opens once Evan, Alex and Sophetia have each finished this one.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on: Second Camp, near Ostet*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "evan",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "evan"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "evan",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_e1_done"
+       },
+       {
+        "not_flag": "act2_e2_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_e2_ostet"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Third Camp, near Hope's Crossing*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "evan",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "evan"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "evan",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_e2_done"
+       },
+       {
+        "not_flag": "act2_e3_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_e3_hopes_crossing"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Fourth Camp*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "evan",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "evan"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "evan",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_e3_done"
+       },
+       {
+        "not_flag": "act2_e4_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_e4_fourth_camp"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Fifth Camp, near Veyrac*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "evan",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "evan"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "evan",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_e4_done"
+       },
+       {
+        "not_flag": "act2_e5_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_e5_veyrac"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Calais*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "alex",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "alex"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "alex",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_a1_done"
+       },
+       {
+        "not_flag": "act2_a2_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_a2_calais"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Abandoned Geralt Manor*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "alex",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "alex"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "alex",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_a2_done"
+       },
+       {
+        "not_flag": "act2_a3_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_a3_geralt_manor"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Bellereve*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "alex",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "alex"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "alex",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_a3_done"
+       },
+       {
+        "not_flag": "act2_a4_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_a4_bellereve"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Mireval*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "alex",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "alex"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "alex",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_a4_done"
+       },
+       {
+        "not_flag": "act2_a5_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_a5_mireval"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Ardenne*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "sophetia",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "sophetia"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "sophetia",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_s1_done"
+       },
+       {
+        "not_flag": "act2_s2_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_s2_ardenne"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Fort Grossir*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "sophetia",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "sophetia"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "sophetia",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_s2_done"
+       },
+       {
+        "not_flag": "act2_s3_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_s3_fort_grossir"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Valcroix*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "sophetia",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "sophetia"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "sophetia",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_s3_done"
+       },
+       {
+        "not_flag": "act2_s4_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_s4_valcroix"
+      }
+     ]
+    },
+    {
+     "text": "*Go on: Captain Monte's Encampment*",
+     "next": "@end",
+     "if": {
+      "all": [
+       {
+        "any": [
+         {
+          "route": {
+           "lead": "sophetia",
+           "active": true,
+           "playable": true
+          }
+         },
+         {
+          "all": [
+           {
+            "hero": "sophetia"
+           },
+           {
+            "not": {
+             "route": {
+              "lead": "sophetia",
+              "hub_gte": 0
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "flag": "act2_s4_done"
+       },
+       {
+        "not_flag": "act2_s5_done"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "end_level": "act2_s5_monte"
+      }
+     ]
+    },
+    {
+     "text": "*Continue with Evan*",
+     "next": "@end",
+     "if": {
+      "route": {
+       "lead": "evan",
+       "playable": true
+      }
+     },
+     "effects": [
+      {
+       "route": {
+        "switch": "evan"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Continue with Alex*",
+     "next": "@end",
+     "if": {
+      "route": {
+       "lead": "alex",
+       "playable": true
+      }
+     },
+     "effects": [
+      {
+       "route": {
+        "switch": "alex"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Continue with Sophetia*",
+     "next": "@end",
+     "if": {
+      "route": {
+       "lead": "sophetia",
+       "playable": true
+      }
+     },
+     "effects": [
+      {
+       "route": {
+        "switch": "sophetia"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Wait*",
+     "next": "@end"
+    }
+   ]
+  }
+ }
+}

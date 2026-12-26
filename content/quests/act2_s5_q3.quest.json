@@ -1,0 +1,95 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s5_q3",
+ "title": "The Shape of the Wound",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s5_monte",
+  "hub": "S5",
+  "unit": "S5.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s5_tulio",
+   "dialogue": "a2d_s5_tulio"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "First reading (U)",
+   "objectives": [
+    {
+     "id": "west",
+     "type": "activate",
+     "title": "First reading (U)",
+     "by_effect": true,
+     "target": {
+      "room": "s5_hills"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Second reading (U)",
+   "objectives": [
+    {
+     "id": "ridge",
+     "type": "activate",
+     "title": "Second reading (U)",
+     "by_effect": true,
+     "target": {
+      "room": "s5_ridge"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Compare them",
+   "objectives": [
+    {
+     "id": "pattern",
+     "type": "inspect",
+     "title": "Compare them",
+     "by_effect": true,
+     "target": {
+      "room": "s5_ridge"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Show Tulio the map",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Show Tulio the map",
+     "by_effect": true,
+     "target": {
+      "npc": "s5_tulio"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 140
+  }
+ ],
+ "journal": {
+  "summary": "Compare readings along the leylines.",
+  "completed": "The Shape of the Wound: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S5 q3). Reward category: disc_062; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

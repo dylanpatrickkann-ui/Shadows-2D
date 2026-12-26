@@ -37,6 +37,9 @@ def main():
 
     ok("page size (bytes)", HTML.stat().st_size, B["page_bytes"])
     campaign = json.loads((SB.ROOT / "content/campaigns/book_one.campaign.json").read_text(encoding="utf-8"))["levels"]
+    if "--levels" in sys.argv:   # levels outside the campaign list, by id prefix: --levels act2_
+        pre = sys.argv[sys.argv.index("--levels") + 1]
+        campaign = sorted(p.name for p in (SB.ROOT / "content/levels").iterdir() if p.name.startswith(pre))
     SB.PROFILES["desktop"].update(mbps=2000, ms=0, scale=1)   # loads as fast as they come: only bytes are judged here
     SB.PROFILES["mobile"].update(mbps=2000, ms=0, cpu=1, scale=1)
     with sync_playwright() as pw:

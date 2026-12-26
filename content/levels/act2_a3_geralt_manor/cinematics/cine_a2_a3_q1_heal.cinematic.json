@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_a3_q1_heal",
+ "title": "A3: Rose is healed",
+ "room": "a3_village",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_a3_q1",
+    "objective": "heal"
+   }
+  },
+  {
+   "set_flag": "act2_rose_healed"
+  }
+ ],
+ "dialogue": "a2d_a3_q1_heal",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: healing scene."
+}

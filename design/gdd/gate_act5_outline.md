@@ -103,6 +103,8 @@ Book One ends with canonical Haven fallout. This approval completes the detailed
 
 Expanded design after Act IV detailed approval. Existing G01–G19 registered units, character splits, manuscript outcomes and approved boss contracts remain [A/C]. Author approved the remaining design proposals in chat on 2026-12-10 ("Proposals approved"). Room connectivity, checkpoints, audiovisual staging and interaction direction are approved working design; exact implementation remains open. Sources: Act V adaptation §§23.1–26.4; production G01–G19; boss planning §§21–25; discovery roster disc_073–076; detailed Act IV exit. Exact manuscript dialogue, room IDs and numerical tuning require individual production briefs. No runtime changes or actual asset audit.
 
+Four short side quests along the leads' routes were approved on 2026-12-26: [acts3-5_side_quests.md](acts3-5_side_quests.md).
+
 ### Shared final dungeon
 
 Working connectivity: Elysian research labs -> excavation tunnel -> elevated city reveal/bridge -> authored collapse into distinct lead routes -> central Gate avenues/dais. Evan travels with Rose/Tulio in lower district; Alex alone along obsidian avenues; Sophetia with Gretta in upper district. Emera/Veraken stay in research labs until Yarth takes them; Yarth initially stays at entrance. Lower/upper labels are adaptation topology, not literal manuscript geography. Gate visible or perceptible from principal districts. No open-world reunion, optional hub or sequence bypass. Gate dais reused for G12–G17 with staged seal/character states. Haven epilogue reuses Act I street kit, not new city architecture.

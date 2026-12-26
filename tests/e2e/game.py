@@ -87,10 +87,11 @@ def new_game(g):
 
 
 def play_on(g, **o):
-    """Play until the act ends, pressing the completion card's Continue button when there is one."""
+    """Play until Act I ends, pressing the completion card's Continue button between its levels. Act I's own card also continues (into the
+    Act II greybox): that hand-over is checked in scenarios.main and the levels behind it by tests/regression/act2_campaign.js."""
     while True:
         r = g.play(**o)
-        if r["how"] == "end" and r["at"].get("next"):
+        if r["how"] == "end" and r["at"].get("next") and r["at"]["level"] != PLAY_ORDER[-1]:
             g.click("#end-next")
             continue
         return r

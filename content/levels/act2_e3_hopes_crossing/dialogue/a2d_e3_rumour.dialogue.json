@@ -1,0 +1,66 @@
+{
+ "id": "a2d_e3_rumour",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_02": {
+   "name": "Traveller",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e3_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q4",
+       "id": "tired",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q4",
+       "id": "glen",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Lights in the water, and nothing that bites]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e3_q4",
+      "objective": "glen"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Machines in the hills, warlocks behind them]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

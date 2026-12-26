@@ -103,7 +103,7 @@ Other optional quests include ordinary fights, hunts, stealth, research, puzzles
 
 | Act / location | Quest | Encounter | Classification / open decision |
 |---|---|---|---|
-| III / Kantsville | The Smuggler's Passage | Shortcut miniboss | Previously approved optional conventional defeat, identity TBD; not a new mandatory encounter. |
+| III / Kantsville | The Smuggler's Passage | Shortcut miniboss | Previously approved optional conventional defeat; a buffed mercenary [A 2026-12-26]; not a new mandatory encounter. |
 
 ## Legacy references and retired placements
 
@@ -186,7 +186,7 @@ These are brainstorming directions, not locked movesets. Develop encounters one 
 - **B07 / K10 serpent [A]:** recognizes Evan as kin, targets Veraken. Crisis extends Precognition and grants combat Sketch sword/shield/spear; authored tutorial within protect encounter. Corrosive pus destroys stored ichor in a fixed story event; Evan knocked aside; Veraken's first Chain manifestation injures creature and sickens Evan; Emera's rifle kills it. [E] Prior 25% transition remains a proposed trigger to validate, not a locked number. [P] Readable four-arm attack arcs, protection lanes, shield intercept and spear recovery; keep companion positioning authored, no offscreen escort death.
 - **B03 / K12 Rainoc [A]:** recursive Precognition duel; he reacts to committed attacks and counters predictable behavior; Evan uses barriers/whips and survives while protecting Emera/Veraken. Second sword, scripted overwhelming loss, crows and Yarth intervene; continuation mandatory. [P] Show prediction revisions, not arbitrary invulnerability; award checkpoint/progression for surviving the authored sequence rather than defeating Rainoc.
 - **K14 Honeyed Ham horror [A]:** infant-faced man-sized spider, targets civilians/Gretta rather than warlock Alex; Alex redirects with TK/shadows, Gretta's axe unaffected by acid. Authored handoff to Evan at entrance, shadow spear finisher then kiss/reunion. [P] Acid threat and readable target markers create protection loop; no separate HP bar for Evan's finishing segment.
-- **Other Act III challenges [A]:** optional Smuggler's Passage miniboss identity unassigned; ritual sabotage fixed partial failure; crab siege breach cinematic then defense/traversal; park hound-pack focal set piece ends through Veraken's Chain, not another boss. Numerous ordinary Beyond enemies throughout siege.
+- **Other Act III challenges [A]:** optional Smuggler's Passage miniboss is a buffed mercenary [A 2026-12-26]; ritual sabotage fixed partial failure; crab siege breach cinematic then defense/traversal; park hound-pack focal set piece ends through Veraken's Chain, not another boss. Numerous ordinary Beyond enemies throughout siege.
 
 ### Act IV — The Pursuit
 

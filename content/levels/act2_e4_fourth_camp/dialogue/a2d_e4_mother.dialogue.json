@@ -1,0 +1,118 @@
+{
+ "id": "a2d_e4_mother",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_04": {
+   "name": "Older woman",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e4_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q5",
+       "id": "sit",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q5",
+       "id": "give",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_e4_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She holds it by the edges]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take the payment she offers*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_e4_q5",
+        "objective": "give"
+       }
+      },
+      {
+       "set_flag": "act2_e4_portrait_paid"
+      }
+     ]
+    },
+    {
+     "text": "*Don't take it*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_e4_q5",
+        "objective": "give"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A portrait costs more than she has, and he leaves soon]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: A Face to Remember*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e4_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Her son leaves on the first of the month]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

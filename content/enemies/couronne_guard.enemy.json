@@ -1,0 +1,76 @@
+{
+ "id": "couronne_guard",
+ "name": "City guard",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 90,
+  "attack": 12,
+  "armor": 6,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "City guard with a spear used as a staff. Beaten, never killed.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "melee_brawler",
+   "faction_imperial"
+  ],
+  "states": {
+   "kneel": {
+    "move": {
+     "type": "hold"
+    },
+    "duration": 1.2,
+    "on_enter": [
+     {
+      "ward": false
+     }
+    ],
+    "then": "gone"
+   },
+   "gone": {
+    "move": {
+     "type": "hold"
+    },
+    "on_enter": [
+     {
+      "leave": true
+     }
+    ]
+   }
+  }
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#6e6250",
+  "accent": "#b8a070",
+  "w": 26,
+  "h": 68
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "faction": "imperial",
+ "defeat": {
+  "state": "kneel",
+  "text": "He stays down."
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/adaptation/chapters/act2_empire.md §8.4. Stats, timings and look are DRAFT placeholders."
+}

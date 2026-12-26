@@ -158,16 +158,20 @@ the story event it is. Rule kept from the roadmap: story content never requires 
 ## 7. Progression and pacing
 
 **Level bands [A 2026-12-06, G5: draft targets for the engineer to balance against].** Each lead keeps their own XP. Optional
-fights add roughly one level per act over the main path.
+fights add roughly one level per act over the main path; side quests and grinding together can reach 20 by the end (2026-12-26).
 
 | End of | Evan | Alex | Sophetia | Notes |
 |---|---|---|---|---|
 | Act I | 3 | 3 | 2 | Act I is the tutorial; Sophetia gets one short segment. |
 | Act II Part 1 | 6 | 6 | 5 | |
-| Act II Part 2 | 9 | 9 | 9 | Part 2 order is free, so required gates should scale only within the band. |
-| Act III | 12 | 12 | 11 | Honeyed Ham and the Rainoc duel are the act's tests. |
-| Act IV | 15 | 13 | 14 | Alex has one stretch in Act IV; catch-up rule needed (G6). |
-| Act V | 18–20 | 15–16 | — | Cap 20 [A campaign]. Sophetia isn't a lead in Act V; the Sophetia vs Case segment (D19) is optional. |
+| Act II Part 2 | 10 | 10 | 10 | [A 2026-12-26; was 9.] Tiered: all three finish hub N before anyone enters hub N+1. Draft floors at the start of hubs 1–5: 6, 7, 8, 8, 9 (Sophetia 5, 6, 7, 8, 9). |
+| Act III | 13 | 13 | 13 | [A 2026-12-26, "like 13"; was 12, 12, 11.] Honeyed Ham and the Rainoc duel are the act's tests. |
+| Act IV | 14–15 | 14–15 | 14–15 | [P] Interpolated between the author's 13 and 16. Alex has one stretch in Act IV; catch-up rule needed (G6). |
+| Act V | 16 | 16 | — | [A 2026-12-26, "like 16"; was 18–20 and 15–16.] Sophetia isn't a lead in Act V; the Sophetia vs Case segment (D19) is optional. |
+
+**Main path and cap [A 2026-12-26]:** the numbers from Act II on are what the main path gives. Side quests and grinding can take a lead to the cap of
+20 by the end. [P] What follows from it: XP awards leave room above the main path, ordinary enemies that come back stay worth fighting, and
+no required fight assumes more than the main-path level.
 
 **Catch-up [A 2026-12-06, G6]:** when a lead returns after a long absence, grant enough XP to reach the bottom of the band for that
 point, once, so a player who skipped optional content on one route isn't stuck. Never above the band.

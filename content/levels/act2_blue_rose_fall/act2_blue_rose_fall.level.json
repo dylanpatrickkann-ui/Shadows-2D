@@ -1,0 +1,703 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_blue_rose_fall",
+ "title": "The Blue Rose falls",
+ "order": "7.01",
+ "status": "draft",
+ "region": "empire",
+ "summary": "Evan rides the Blue Rose down into the sea, stands off Sophetia on the wet deck, sees the coast, and learns two-way telepathy under Tulio's eyes.",
+ "goal": "Hold on.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "hero": "evan",
+  "start_room": "br_deck",
+  "start_spawn": "start",
+  "disabled": [
+   "board",
+   "offense",
+   "attack"
+  ],
+  "knockout_text": "A crate takes his legs. Again.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "awakening_evan",
+   "awakening_alex",
+   "power_telepathy_send_alex",
+   "act1_complete"
+  ],
+  "learn": []
+ },
+ "rooms": [
+  {
+   "id": "br_deck",
+   "name": "The Blue Rose, falling",
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_adrift": {
+     "x": 1440,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#6f8aa0",
+      "stripe": "#5f7a90"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1500,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6a523a"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "br_fall_rail",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "engine rail"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1500,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_br_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_br_arrival"
+      }
+     ]
+    },
+    {
+     "id": "fall_rail",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Hold on",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "rail",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_br_fall",
+        "objective": "rail"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Evan gets a hand on the rail by the engine]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fall_repair",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1500,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "rail",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "repair",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_br_fall_repair"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_adrift",
+     "kind": "edge",
+     "area": {
+      "x": 1488,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "br_adrift",
+     "to_spawn": "from_deck",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "repair",
+       "done": false
+      }
+     },
+     "locked_bark": "Hold on first."
+    }
+   ],
+   "hazards": [
+    {
+     "id": "crate_0",
+     "kind": "falling",
+     "area": {
+      "x": 320,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "cycle": {
+      "period_s": 3.0,
+      "warn_s": 0.9,
+      "active_s": 0.5,
+      "phase_s": 0
+     },
+     "damage_fraction": 0.12,
+     "stagger_s": 0.4,
+     "shake": 3
+    },
+    {
+     "id": "crate_1",
+     "kind": "falling",
+     "area": {
+      "x": 560,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "cycle": {
+      "period_s": 3.0,
+      "warn_s": 0.9,
+      "active_s": 0.5,
+      "phase_s": 1.1
+     },
+     "damage_fraction": 0.12,
+     "stagger_s": 0.4,
+     "shake": 3
+    },
+    {
+     "id": "crate_2",
+     "kind": "falling",
+     "area": {
+      "x": 800,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "cycle": {
+      "period_s": 3.0,
+      "warn_s": 0.9,
+      "active_s": 0.5,
+      "phase_s": 2.0
+     },
+     "damage_fraction": 0.12,
+     "stagger_s": 0.4,
+     "shake": 3
+    },
+    {
+     "id": "crate_3",
+     "kind": "falling",
+     "area": {
+      "x": 1040,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "cycle": {
+      "period_s": 3.0,
+      "warn_s": 0.9,
+      "active_s": 0.5,
+      "phase_s": 0.6
+     },
+     "damage_fraction": 0.12,
+     "stagger_s": 0.4,
+     "shake": 3
+    }
+   ],
+   "notes": "GREYBOX (2.01). Scenery: greybox (deck). Reactive hazards only; no combat. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "br_adrift",
+   "name": "Waterlogged deck",
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_deck": {
+     "x": 60,
+     "y": 300
+    },
+    "from_tow": {
+     "x": 940,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#6f8aa0",
+      "stripe": "#5f7a90"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1000,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6a523a"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "br_fall_coast",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "the coastline"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "br_emera",
+     "character": "emera",
+     "name": "Emera",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_br_emera"
+    },
+    {
+     "id": "br_sophetia",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_br_sophetia"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "fall_standoff",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "repair",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "standoff",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_br_fall_standoff"
+      }
+     ]
+    },
+    {
+     "id": "fall_coast",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Look",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "standoff",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_br_fall",
+        "objective": "coast"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Mountains. Evan has never seen anything that size stand still]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fall_tulio",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "tulio",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_br_fall_tulio"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_tow",
+     "kind": "edge",
+     "area": {
+      "x": 988,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "br_tow",
+     "to_spawn": "from_adrift",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "tulio",
+       "done": false
+      }
+     },
+     "locked_bark": "Not yet."
+    }
+   ],
+   "notes": "GREYBOX (2.01). Scenery: greybox (deck). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "br_tow",
+   "name": "Under tow: Tulio's ship",
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_adrift": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3b3026",
+      "stripe": "#4a3c2e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1000,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#5a4632"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "br_tulio",
+     "character": "civ_calais_02",
+     "name": "Tulio (stand-in)",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_br_tulio",
+     "notes": "STAND-IN: Tulio has no approved in-game sheet; civ_calais_02 is borrowed."
+    },
+    {
+     "id": "br_emera2",
+     "character": "emera",
+     "name": "Emera",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_br_emera2"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "fall_vow",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "tulio",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "vow",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_br_fall_vow"
+      }
+     ]
+    }
+   ],
+   "notes": "GREYBOX (2.01). Scenery: greybox (ship). Generated by tools/layout_act2_campaign.py."
+  }
+ ],
+ "notes": "Greybox of 2.01 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

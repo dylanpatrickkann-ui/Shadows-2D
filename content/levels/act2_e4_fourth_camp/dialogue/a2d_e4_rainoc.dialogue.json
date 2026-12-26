@@ -1,0 +1,108 @@
+{
+ "id": "a2d_e4_rainoc",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_warlock_coat": {
+   "name": "Rainoc (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e4_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q2",
+       "id": "antlers",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q2",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e4_q0",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q0",
+       "id": "deer",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q0",
+       "id": "after",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Real work, and the first watch tonight]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e4_q0",
+      "objective": "after"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: This time it was dangerous. That is supposed to help]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e4_q2",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rainoc watches the tree line and has time for a question]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

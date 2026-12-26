@@ -230,6 +230,7 @@ Spawn keys `id`, `ai` (patch), `render` (look patch), `boss`, `stats` {hp_mult, 
 - Level `end.next` (2026-12-25): the completion card gets a Continue button into that level, and closing the page on the card continues there.
   Level `end.completes`: a flag that closes the act; it is set and saved with the card, and Continue shows the card again.
 
+- `xp`: number; experience for every available party member. Use it in quest `rewards`, encounter `rewards` (once) or `on_clear` (every time).
 - `sanity`: number; negative = Sanity loss to the controlled warlock (reduced by Resilience), positive = restore.
 - `checkpoint` also autosaves (versioned save, see `content/campaigns/`).
 - `set_flag` on a character's `art_requires_flag` (e.g. `awakening_evan`) unlocks the Art level-up choice.
@@ -240,6 +241,8 @@ Level, dialogue and artreq formats are unchanged by mechanics v4 (still `/1`).
 - `entry` rules: first match wins. Nodes: speaker, 1–3 lines, then `choices` or `next`. `@end` closes.
 - Wrong answers just end the conversation; the player retries by talking again.
 - `narrator` lines are stage directions written `*like this*`.
+- Trigger key `until_ready: true` (area triggers): a trigger entered while its `if` is false fires as soon as the condition turns true, without
+  leaving and re-entering the area. Used where a quest step becomes due while the hero already stands there.
 - Action choices (things the hero does) are written `*like this*`; spoken choices are shown once as the hero's
   line, so the destination node must not repeat them.
 - Long authored scenes are written as `scenes/<id>.scene.txt` and converted to dialogue JSON with

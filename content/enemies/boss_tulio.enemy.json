@@ -1,0 +1,274 @@
+{
+ "id": "boss_tulio",
+ "name": "Tulio",
+ "family": "human",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 900,
+  "attack": 20,
+  "armor": 8,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Survival duel: quick thrusts, a long lunge, wind blades, a guarded riposte and a gust to disengage.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "melee_brawler"
+  ],
+  "engage": "measure",
+  "fallback": "measure",
+  "states": {
+   "measure": {
+    "move": {
+     "type": "strafe",
+     "range": 110,
+     "speed": 150,
+     "depth": 30
+    },
+    "duration": [
+     0.6,
+     1.1
+    ]
+   },
+   "riposte_guard": {
+    "move": {
+     "type": "hold"
+    },
+    "duration": 1.1,
+    "then": "measure"
+   },
+   "gust_away": {
+    "move": {
+     "type": "retreat",
+     "range": 240,
+     "speed": 420
+    },
+    "duration": 0.4,
+    "then": "measure"
+   }
+  },
+  "guard": {
+   "states": [
+    "riposte_guard"
+   ],
+   "arc": "all",
+   "reduce": 0.8,
+   "break_after": 5,
+   "break_state": "staggered",
+   "reset_s": 2
+  },
+  "attacks": {
+   "jab": null,
+   "lunge": null,
+   "rapier_thrust": {
+    "range": [
+     0,
+     90
+    ],
+    "weight": 3,
+    "cooldown": 1.2,
+    "tell": {
+     "duration": 0.4
+    },
+    "active": {
+     "duration": 0.14,
+     "hit": {
+      "multiplier": 0.9,
+      "reach": 84,
+      "knockback": 180,
+      "depth": 12
+     }
+    },
+    "recover": {
+     "duration": 0.5
+    }
+   },
+   "lunging_thrust": {
+    "range": [
+     90,
+     360
+    ],
+    "weight": 2,
+    "cooldown": 3.5,
+    "tell": {
+     "duration": 0.75
+    },
+    "active": {
+     "duration": 0.35,
+     "hit": {
+      "multiplier": 1.2,
+      "reach": 44,
+      "knockback": 180,
+      "shape": "contact"
+     },
+     "move": {
+      "type": "dash",
+      "speed": 480
+     }
+    },
+    "recover": {
+     "duration": 0.9
+    }
+   },
+   "wind_blade": {
+    "range": [
+     130,
+     460
+    ],
+    "weight": 2,
+    "cooldown": 3,
+    "tell": {
+     "duration": 0.7
+    },
+    "active": {
+     "duration": 0.1,
+     "events": [
+      {
+       "at": 0,
+       "do": [
+        {
+         "projectile": {
+          "speed": 380,
+          "multiplier": 0.9,
+          "radius": 12,
+          "color": "#cfe6f0"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "recover": {
+     "duration": 0.7
+    }
+   },
+   "flourish": {
+    "range": [
+     0,
+     90
+    ],
+    "weight": 2,
+    "cooldown": 5,
+    "tell": {
+     "duration": 0.8
+    },
+    "active": {
+     "duration": 0.2,
+     "hit": {
+      "multiplier": 1.1,
+      "reach": 96,
+      "knockback": 260,
+      "shape": "around"
+     }
+    },
+    "recover": {
+     "duration": 1.2
+    }
+   },
+   "stance": {
+    "range": [
+     0,
+     160
+    ],
+    "weight": 1,
+    "cooldown": 7,
+    "tell": {
+     "duration": 0.3
+    },
+    "active": {
+     "duration": 0.05
+    },
+    "recover": {
+     "duration": 0.05,
+     "then": "riposte_guard"
+    }
+   },
+   "bash": {
+    "range": [
+     0,
+     86
+    ],
+    "weight": 0,
+    "cooldown": 1,
+    "tell": {
+     "duration": 0.22
+    },
+    "active": {
+     "duration": 0.14,
+     "hit": {
+      "multiplier": 1.0,
+      "reach": 80,
+      "knockback": 180
+     }
+    },
+    "recover": {
+     "duration": 0.6
+    }
+   }
+  },
+  "reactions": [
+   {
+    "on": "guarded",
+    "if": {
+     "all": [
+      {
+       "attacking": false
+      },
+      {
+       "player_within": 80
+      }
+     ]
+    },
+    "chance": 0.6,
+    "cooldown": 2.5,
+    "do": [
+     {
+      "attack": "bash"
+     }
+    ]
+   },
+   {
+    "on": "hurt",
+    "if": {
+     "player_within": 70
+    },
+    "chance": 0.25,
+    "cooldown": 6,
+    "do": [
+     {
+      "goto": "gust_away"
+     }
+    ]
+   }
+  ]
+ },
+ "render": {
+  "kind": "figure",
+  "color": "#5a3a34",
+  "accent": "#c8502c",
+  "w": 26,
+  "h": 72
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "Tulio in-game sheet: rapier thrust, lunge, flourish, guard, riposte, retreat"
+  ]
+ },
+ "faction": "outlaw",
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §2. Stats, timings and look are DRAFT placeholders."
+}

@@ -1,0 +1,95 @@
+{
+ "id": "a2d_s2_family",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_07": {
+   "name": "Refugee",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "quest": {
+     "id": "act2_s2_q2",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "flag": "act2_s1_chain_returned"
+   }
+  },
+  {
+   "node": "n2",
+   "if": {
+    "flag": "act2_s1_volunteers_armed"
+   }
+  },
+  {
+   "node": "n3",
+   "if": {
+    "flag": "act2_s1_dead_at_rest"
+   }
+  },
+  {
+   "node": "n4"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: They are safe here. There are still things nobody has time for]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Those We Saved*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s2_q2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The boy with the Chain is with the sick ones now. It is quieter]*"
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The cooper stands guard at night. He has stopped apologising for it]*"
+   ],
+   "next": "@end"
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Her husband has a grave]*"
+   ],
+   "next": "@end"
+  },
+  "n4": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She remembers Sophetia. She isn't sure how to say it]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

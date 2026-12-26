@@ -1,0 +1,98 @@
+{
+ "id": "a2d_e2_gossip",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_08": {
+   "name": "Resident",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e2_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q5",
+       "id": "beast",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e2_q5",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_e2_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Nobody asks about the packs]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e2_q5",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: There is treasure in the cave. There are also the people who went for it]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Haunter of the Dark*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e2_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The cave again]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a2_q5",
+ "title": "No Questions Asked",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a2_calais",
+  "hub": "A2",
+  "unit": "A2.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a2_trader",
+   "dialogue": "a2d_a2_trader"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The guards",
+   "objectives": [
+    {
+     "id": "guards",
+     "type": "clear_encounter",
+     "title": "The guards",
+     "target": {
+      "room": "a2_smugglers",
+      "encounter": "a2_q5_guards"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The leader",
+   "objectives": [
+    {
+     "id": "leader",
+     "type": "clear_encounter",
+     "title": "The leader",
+     "target": {
+      "room": "a2_smugglers",
+      "encounter": "a2_q5_leader"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Take the shipment",
+   "objectives": [
+    {
+     "id": "cargo",
+     "type": "acquire",
+     "title": "Take the shipment",
+     "by_effect": true,
+     "target": {
+      "room": "a2_smugglers"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Deliver it",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Deliver it",
+     "by_effect": true,
+     "target": {
+      "npc": "a2_trader"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "smuggled_shipment"
+ ],
+ "rewards": [
+  {
+   "xp": 30
+  }
+ ],
+ "journal": {
+  "summary": "Get a merchant's goods back from smugglers.",
+  "completed": "No Questions Asked: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A2 q5). Reward category: fixed payment (needs crowns); XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

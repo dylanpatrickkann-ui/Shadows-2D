@@ -1,0 +1,66 @@
+{
+ "id": "a2d_e4_recruit",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_01": {
+   "name": "Recruit",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e4_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q5",
+       "id": "spot",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e4_q5",
+       "id": "sit",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He wants to be useful. So did Evan]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e4_q5",
+      "objective": "sit"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: He says he isn't nervous]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

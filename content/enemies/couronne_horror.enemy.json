@@ -1,0 +1,53 @@
+{
+ "id": "couronne_horror",
+ "name": "Couronne Horror",
+ "family": "horror",
+ "eldritch": true,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 800,
+  "attack": 22,
+  "armor": 4,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "An oversized Maw: expanding bite, submerged approach, tendril sweep, shadow burst. White light hurts it most.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "boss_rules",
+   "maw_kit"
+  ]
+ },
+ "render": {
+  "kind": "brute",
+  "color": "#0c0810",
+  "accent": "#ff4060",
+  "w": 92,
+  "h": 86,
+  "death": "disperse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "none by default: scale the Maw sheet when it exists"
+  ]
+ },
+ "faction": "beyond",
+ "damage_types": {
+  "light": 1.4
+ },
+ "size": "large",
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §5. Stats, timings and look are DRAFT placeholders."
+}

@@ -1,0 +1,56 @@
+{
+ "id": "a2d_a5_entertainer",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_09": {
+   "name": "Entertainer",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "quest": {
+     "id": "act2_a5_q5",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A volunteer from the audience]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Nothing Up My Sleeve*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a5_q5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Magick, says the sign, and it is lying]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "a2d_a5_q2_ready",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {},
+ "entry": [
+  {
+   "if": {
+    "any": [
+     {
+      "quest": {
+       "id": "act2_a5_q3",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     },
+     {
+      "quest": {
+       "id": "act2_a5_q4",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     },
+     {
+      "quest": {
+       "id": "act2_a5_q5",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     }
+    ]
+   },
+   "node": "open"
+  },
+  {
+   "node": "go"
+  }
+ ],
+ "nodes": {
+  "go": {
+   "speaker": "narrator",
+   "lines": [
+    "*The road to Kantsville is closed. They are going down it anyway.*",
+    "*There is no way back to this region afterwards.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_a5_q2",
+        "objective": "ready"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet*",
+     "next": "@end"
+    }
+   ]
+  },
+  "open": {
+   "speaker": "narrator",
+   "lines": [
+    "*The road to Kantsville is closed. They are going down it anyway.*",
+    "*There is unfinished work here, and no way back afterwards.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_a5_q2",
+        "objective": "ready"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet*",
+     "next": "@end"
+    }
+   ]
+  }
+ }
+}

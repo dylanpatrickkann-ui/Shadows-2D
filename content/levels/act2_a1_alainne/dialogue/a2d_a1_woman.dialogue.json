@@ -1,0 +1,98 @@
+{
+ "id": "a2d_a1_woman",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_02": {
+   "name": "Woman in the square",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a1_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q3",
+       "id": "confront",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q3",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_a1_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She closes her hand on it before he can say anything]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a1_q3",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Someone took her locket and she can describe the coat he wore]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Missing locket*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a1_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She is still looking at the ground as she walks]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

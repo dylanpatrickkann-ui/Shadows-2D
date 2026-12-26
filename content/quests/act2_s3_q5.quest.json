@@ -1,0 +1,83 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s3_q5",
+ "title": "Intelligence and Intent",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s3_fort_grossir",
+  "hub": "S3",
+  "unit": "S3.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s3_officer",
+   "dialogue": "a2d_s3_officer"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "A report: couriers",
+   "objectives": [
+    {
+     "id": "report_a",
+     "type": "inspect",
+     "title": "A report: couriers",
+     "by_effect": true,
+     "target": {
+      "room": "s3_command"
+     }
+    },
+    {
+     "id": "report_b",
+     "type": "inspect",
+     "title": "A report: villages",
+     "by_effect": true,
+     "target": {
+      "room": "s3_command"
+     }
+    },
+    {
+     "id": "device",
+     "type": "inspect",
+     "title": "A captured device",
+     "by_effect": true,
+     "target": {
+      "room": "s3_command"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What they want",
+   "objectives": [
+    {
+     "id": "conclude",
+     "type": "talk",
+     "title": "What they want",
+     "by_effect": true,
+     "target": {
+      "npc": "s3_officer"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 100
+  }
+ ],
+ "journal": {
+  "summary": "Help the command staff read Haven's intentions.",
+  "completed": "Intelligence and Intent: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S3 q5). Reward category: understanding; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

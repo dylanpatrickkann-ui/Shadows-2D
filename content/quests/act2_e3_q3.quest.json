@@ -1,0 +1,104 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e3_q3",
+ "title": "Residual Effects",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e3_hopes_crossing",
+  "hub": "E3",
+  "unit": "E3.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e3_mays",
+   "dialogue": "a2d_e3_mays"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Messages on the wall",
+   "objectives": [
+    {
+     "id": "messages",
+     "type": "inspect",
+     "title": "Messages on the wall",
+     "by_effect": true,
+     "target": {
+      "room": "e3_shelter"
+     }
+    },
+    {
+     "id": "furniture",
+     "type": "inspect",
+     "title": "The furniture",
+     "by_effect": true,
+     "target": {
+      "room": "e3_shelter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Look again",
+   "objectives": [
+    {
+     "id": "wrong",
+     "type": "inspect",
+     "title": "Look again",
+     "by_effect": true,
+     "target": {
+      "room": "e3_shelter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Voices",
+   "objectives": [
+    {
+     "id": "phantoms",
+     "type": "clear_encounter",
+     "title": "Voices",
+     "target": {
+      "room": "e3_shelter",
+      "encounter": "e3_q3_phantoms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Report to Mays",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Report to Mays",
+     "by_effect": true,
+     "target": {
+      "npc": "e3_mays"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 60
+  }
+ ],
+ "journal": {
+  "summary": "Look into the shelter where travellers lost themselves.",
+  "completed": "Residual Effects: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E3 q3). Reward category: disc_015 is separate; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

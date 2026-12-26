@@ -1,0 +1,156 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_ts_escape",
+ "title": "They don't know that",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_tulio_ship_escape",
+  "hub": "2.07",
+  "unit": "2.07"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_ts_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Draw in the smoke",
+   "objectives": [
+    {
+     "id": "smoke",
+     "type": "inspect",
+     "title": "Draw in the smoke",
+     "by_effect": true,
+     "target": {
+      "room": "ts_cell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Extra eyes",
+   "objectives": [
+    {
+     "id": "sight",
+     "type": "complete_cinematic",
+     "title": "Extra eyes",
+     "target": {
+      "cinematic": "cine_a2_ts_escape_sight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Work the lock (U)",
+   "objectives": [
+    {
+     "id": "lock",
+     "type": "activate",
+     "title": "Work the lock (U)",
+     "by_effect": true,
+     "target": {
+      "room": "ts_cell"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Find Emera",
+   "objectives": [
+    {
+     "id": "plan",
+     "type": "talk",
+     "title": "Find Emera",
+     "by_effect": true,
+     "target": {
+      "npc": "ts_emera"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "The bluff",
+   "objectives": [
+    {
+     "id": "bluff",
+     "type": "complete_cinematic",
+     "title": "The bluff",
+     "target": {
+      "cinematic": "cine_a2_ts_escape_bluff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "The wheel",
+   "objectives": [
+    {
+     "id": "wheel",
+     "type": "inspect",
+     "title": "The wheel",
+     "by_effect": true,
+     "target": {
+      "room": "ts_deck"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "The tow rope",
+   "objectives": [
+    {
+     "id": "rope",
+     "type": "inspect",
+     "title": "The tow rope",
+     "by_effect": true,
+     "target": {
+      "room": "ts_deck"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "Aground",
+   "objectives": [
+    {
+     "id": "aground",
+     "type": "complete_cinematic",
+     "title": "Aground",
+     "target": {
+      "cinematic": "cine_a2_ts_escape_aground"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 200
+  }
+ ],
+ "on_complete": [
+  {
+   "end_level": "act2_alainne_arrival"
+  }
+ ],
+ "journal": {
+  "summary": "Find Emera and get off this ship.",
+  "completed": "They don't know that: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.07 escape). Reward category: power_precognition_evan (with the Blade form); XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

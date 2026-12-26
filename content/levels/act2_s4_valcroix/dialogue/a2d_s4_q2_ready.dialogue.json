@@ -1,0 +1,96 @@
+{
+ "id": "a2d_s4_q2_ready",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {},
+ "entry": [
+  {
+   "if": {
+    "any": [
+     {
+      "quest": {
+       "id": "act2_s4_q3",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     },
+     {
+      "quest": {
+       "id": "act2_s4_q4",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     },
+     {
+      "quest": {
+       "id": "act2_s4_q5",
+       "state": [
+        "available",
+        "active"
+       ]
+      }
+     }
+    ]
+   },
+   "node": "open"
+  },
+  {
+   "node": "go"
+  }
+ ],
+ "nodes": {
+  "go": {
+   "speaker": "narrator",
+   "lines": [
+    "*He is moving. After this, so is she.*",
+    "*There is no way back to this region afterwards.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q2",
+        "objective": "ready"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet*",
+     "next": "@end"
+    }
+   ]
+  },
+  "open": {
+   "speaker": "narrator",
+   "lines": [
+    "*He is moving. After this, so is she.*",
+    "*There is unfinished work here, and no way back afterwards.*"
+   ],
+   "choices": [
+    {
+     "text": "*Go on*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_s4_q2",
+        "objective": "ready"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet*",
+     "next": "@end"
+    }
+   ]
+  }
+ }
+}

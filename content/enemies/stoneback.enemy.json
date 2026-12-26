@@ -1,0 +1,50 @@
+{
+ "id": "stoneback",
+ "name": "Stoneback",
+ "family": "beast",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn).",
+ "stats": {
+  "hp": 220,
+  "attack": 18,
+  "armor": 12,
+  "pierce": 0,
+  "move_speed": 1.0
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Slow armoured beast.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "melee_brawler"
+  ],
+  "vars": {
+   "speed_mult": 0.7
+  }
+ },
+ "render": {
+  "kind": "beast",
+  "color": "#7a7468",
+  "accent": "#c8b888",
+  "w": 60,
+  "h": 44,
+  "death": "collapse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet when an art package is approved"
+  ]
+ },
+ "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/bestiary/BESTIARY.md (stoneback). Stats, timings and look are DRAFT placeholders."
+}

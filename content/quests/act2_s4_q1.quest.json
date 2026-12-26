@@ -1,0 +1,191 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s4_q1",
+ "title": "The War We Won",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s4_valcroix",
+  "hub": "S4",
+  "unit": "S4.q1"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_s4_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The inscription",
+   "objectives": [
+    {
+     "id": "stone",
+     "type": "inspect",
+     "title": "The inscription",
+     "by_effect": true,
+     "target": {
+      "room": "s4_memorial"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "She would rather remember",
+   "objectives": [
+    {
+     "id": "recall",
+     "type": "complete_cinematic",
+     "title": "She would rather remember",
+     "target": {
+      "cinematic": "cine_a2_s4_q1_recall"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The march",
+   "objectives": [
+    {
+     "id": "comrades",
+     "type": "inspect",
+     "title": "The march",
+     "by_effect": true,
+     "target": {
+      "room": "s4_h_march"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "The road to Kingsport",
+   "objectives": [
+    {
+     "id": "road",
+     "type": "inspect",
+     "title": "The road to Kingsport",
+     "by_effect": true,
+     "target": {
+      "room": "s4_h_march"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "A doorstep",
+   "objectives": [
+    {
+     "id": "toys",
+     "type": "inspect",
+     "title": "A doorstep",
+     "by_effect": true,
+     "target": {
+      "room": "s4_h_kingsport"
+     }
+    },
+    {
+     "id": "sky",
+     "type": "inspect",
+     "title": "The sky",
+     "by_effect": true,
+     "target": {
+      "room": "s4_h_kingsport"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Keep going",
+   "objectives": [
+    {
+     "id": "on",
+     "type": "inspect",
+     "title": "Keep going",
+     "by_effect": true,
+     "target": {
+      "room": "s4_h_kingsport"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "The last bastion",
+   "objectives": [
+    {
+     "id": "bastion",
+     "type": "clear_encounter",
+     "title": "The last bastion",
+     "target": {
+      "room": "s4_h_bastion",
+      "encounter": "s4_q1_bastion"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "The gate is open",
+   "objectives": [
+    {
+     "id": "through",
+     "type": "inspect",
+     "title": "The gate is open",
+     "by_effect": true,
+     "target": {
+      "room": "s4_h_bastion"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "An ordinary room",
+   "objectives": [
+    {
+     "id": "room",
+     "type": "inspect",
+     "title": "An ordinary room",
+     "by_effect": true,
+     "target": {
+      "room": "s4_h_victory"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Victory",
+   "objectives": [
+    {
+     "id": "cheer",
+     "type": "complete_cinematic",
+     "title": "Victory",
+     "target": {
+      "cinematic": "cine_a2_s4_q1_cheer"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 135
+  }
+ ],
+ "journal": {
+  "summary": "Valcroix remembers her.",
+  "completed": "The War We Won: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S4 q1). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: The temporary historical kit (stronger light, younger Sophetia) is not specified: her current kit is used; no loot or progress comes from the past"
+}

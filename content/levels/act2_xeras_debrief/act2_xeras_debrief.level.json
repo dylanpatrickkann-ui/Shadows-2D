@@ -1,0 +1,405 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_xeras_debrief",
+ "title": "The debrief",
+ "order": "7.02",
+ "status": "draft",
+ "region": "empire",
+ "summary": "Alex wakes to a drink and a view, sweeps the building for minds, finds Xeras, and hears what he was for.",
+ "goal": "Find out what they want.",
+ "player": {
+  "party": [
+   "alex"
+  ],
+  "hero": "alex",
+  "start_room": "xd_chamber",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "offense",
+   "board",
+   "dash"
+  ],
+  "roster": "alex",
+  "knockout_text": "Down. Again.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "awakening_evan",
+   "awakening_alex",
+   "power_telepathy_send_alex",
+   "act1_complete",
+   "power_telepathy_evan"
+  ],
+  "learn": []
+ },
+ "rooms": [
+  {
+   "id": "xd_chamber",
+   "name": "A chamber over the clouds",
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#2e2430",
+      "stripe": "#3c2f3e"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1000,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#4a3a34"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "xd_debrief_drink",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "drinks cabinet"
+    },
+    {
+     "id": "xd_debrief_door",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "door"
+    },
+    {
+     "id": "xd_debrief_window",
+     "pos": {
+      "x": 425,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "window"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "xd_xeras",
+     "character": "xeras",
+     "name": "Xeras",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_xd_xeras",
+     "if": {
+      "objective": {
+       "quest": "act2_xd_debrief",
+       "id": "sweep",
+       "done": true
+      }
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_xd_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_xd_arrival"
+      }
+     ]
+    },
+    {
+     "id": "debrief_drink",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_xd_debrief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "drink",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_xd_debrief",
+        "objective": "drink"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: A bottle bursts in his hand; the aide says it happens all the time]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "debrief_door",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_xd_debrief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "door",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_xd_debrief",
+        "objective": "door"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Locked, politely]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "debrief_window",
+     "area": {
+      "x": 399,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_xd_debrief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "window",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_xd_debrief",
+        "objective": "window"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Clouds below, no city]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "debrief_truth",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1000,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_xd_debrief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "sweep",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "truth",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_xd_debrief_truth"
+      }
+     ]
+    }
+   ],
+   "notes": "GREYBOX (2.03). Scenery: greybox (chamber). Generated by tools/layout_act2_campaign.py.",
+   "minds": [
+    {
+     "id": "debrief_sweep",
+     "kind": "repel",
+     "pos": {
+      "x": 600,
+      "y": 268
+     },
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_xd_debrief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "drink",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "door",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "window",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_xd_debrief",
+         "id": "sweep",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_xd_debrief",
+        "objective": "sweep"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: So many are like his own; one of them notices and shuts him out]"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": "Greybox of 2.03 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

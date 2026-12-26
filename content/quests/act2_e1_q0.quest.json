@@ -1,0 +1,93 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e1_q0",
+ "title": "Warlock",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e1_first_camp",
+  "hub": "E1",
+  "unit": "E1.q0"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_e1_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The patrol",
+   "objectives": [
+    {
+     "id": "patrol",
+     "type": "survive",
+     "title": "The patrol",
+     "target": {
+      "room": "e1_road",
+      "encounter": "e1_q0_patrol"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The man in the black coat",
+   "objectives": [
+    {
+     "id": "rainoc",
+     "type": "complete_cinematic",
+     "title": "The man in the black coat",
+     "target": {
+      "cinematic": "cine_a2_e1_q0_rainoc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Ask Rainoc about the Mist",
+   "objectives": [
+    {
+     "id": "ask",
+     "type": "talk",
+     "title": "Ask Rainoc about the Mist",
+     "by_effect": true,
+     "target": {
+      "npc": "e1_rainoc"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Veraken hasn't eaten",
+   "objectives": [
+    {
+     "id": "food",
+     "type": "talk",
+     "title": "Veraken hasn't eaten",
+     "by_effect": true,
+     "target": {
+      "npc": "e1_veraken"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 25
+  }
+ ],
+ "journal": {
+  "summary": "Someone found them before the Empire did.",
+  "completed": "Warlock: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E1 q0). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

@@ -1,0 +1,110 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e2_q2",
+ "title": "Dead Signal",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e2_ostet",
+  "hub": "E2",
+  "unit": "E2.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e2_case",
+   "dialogue": "a2d_e2_case"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "The lower rooms",
+   "objectives": [
+    {
+     "id": "dead",
+     "type": "clear_encounter",
+     "title": "The lower rooms",
+     "target": {
+      "room": "e2_tower",
+      "encounter": "e2_q2_dead"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The wizard's ghost",
+   "objectives": [
+    {
+     "id": "wizard",
+     "type": "clear_encounter",
+     "title": "The wizard's ghost",
+     "target": {
+      "room": "e2_top",
+      "encounter": "e2_q2_wizard"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Install the relay",
+   "objectives": [
+    {
+     "id": "install",
+     "type": "inspect",
+     "title": "Install the relay",
+     "by_effect": true,
+     "target": {
+      "room": "e2_top"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Open the latch",
+   "objectives": [
+    {
+     "id": "latch",
+     "type": "inspect",
+     "title": "Open the latch",
+     "by_effect": true,
+     "target": {
+      "room": "e2_top"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Report to Case",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Report to Case",
+     "by_effect": true,
+     "target": {
+      "npc": "e2_case"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 30
+  }
+ ],
+ "journal": {
+  "summary": "Put Case's relay on top of the old tower.",
+  "completed": "Dead Signal: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E2 q2). Reward category: supplies; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

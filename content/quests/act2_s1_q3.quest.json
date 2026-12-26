@@ -1,0 +1,112 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s1_q3",
+ "title": "The Leylines",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s1_refugee_camp",
+  "hub": "S1",
+  "unit": "S1.q3"
+ },
+ "category": "main",
+ "mandatory": true,
+ "notify": true,
+ "start": {
+  "when": {
+   "flag": "act2_s1_arrived"
+  }
+ },
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Ask Gretta what the Church knows",
+   "objectives": [
+    {
+     "id": "church",
+     "type": "talk",
+     "title": "Ask Gretta what the Church knows",
+     "by_effect": true,
+     "target": {
+      "npc": "s1_gretta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The damaged ward",
+   "objectives": [
+    {
+     "id": "records",
+     "type": "inspect",
+     "title": "The damaged ward",
+     "by_effect": true,
+     "target": {
+      "room": "s1_annex"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "The last man in the archive",
+   "objectives": [
+    {
+     "id": "hunter",
+     "type": "clear_encounter",
+     "title": "The last man in the archive",
+     "target": {
+      "room": "s1_annex",
+      "encounter": "s1_q3_hunter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Take the leyline map",
+   "objectives": [
+    {
+     "id": "map",
+     "type": "acquire",
+     "title": "Take the leyline map",
+     "by_effect": true,
+     "target": {
+      "room": "s1_annex"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Look at it together",
+   "objectives": [
+    {
+     "id": "review",
+     "type": "talk",
+     "title": "Look at it together",
+     "by_effect": true,
+     "target": {
+      "npc": "s1_tulio"
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  "leyline_map"
+ ],
+ "rewards": [
+  {
+   "xp": 55
+  }
+ ],
+ "journal": {
+  "summary": "Church records might say where Rainoc goes next.",
+  "completed": "The Leylines: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S1 q3). Reward category: the leyline map; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

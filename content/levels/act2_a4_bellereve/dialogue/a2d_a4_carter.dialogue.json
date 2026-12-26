@@ -1,0 +1,101 @@
+{
+ "id": "a2d_a4_carter",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_04": {
+   "name": "Carriage owner",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q1",
+       "id": "horses",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q1",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q1",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q1",
+       "id": "deal",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Mercenaries took the horses. Get them back and he will take Rose anywhere]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a4_q1",
+      "objective": "deal"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The carriage is theirs, first thing tomorrow]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a4_q1",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Fine carriage. No horses]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

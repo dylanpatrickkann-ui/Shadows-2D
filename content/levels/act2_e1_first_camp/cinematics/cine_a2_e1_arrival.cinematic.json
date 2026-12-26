@@ -1,0 +1,39 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_e1_arrival",
+ "title": "E1: arrival",
+ "room": "e1_road",
+ "portraits": false,
+ "skippable": true,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  }
+ },
+ "intro": [
+  {
+   "letterbox": true
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "act2_e1_arrived"
+  },
+  {
+   "catch_up": {
+    "id": "act2_hub1",
+    "level": 6
+   }
+  }
+ ],
+ "dialogue": "a2d_e1_arrival",
+ "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: forest camp without a camp."
+}

@@ -19,6 +19,7 @@ row points at the document that defines it, and that document stays the authorit
 | Act III Kantsville | K01–K19 | [kantsville_act3_outline.md](../kantsville_act3_outline.md) |
 | Act IV Pursuit | P01–P14 | [pursuit_act4_outline.md](../pursuit_act4_outline.md) |
 | Act V Gate | G01–G19 | [gate_act5_outline.md](../gate_act5_outline.md) |
+| Side quests, Acts III–V | K.q1–K.q9, P.q1–P.q4, G.q1–G.q4 | [acts3-5_side_quests.md](../acts3-5_side_quests.md) |
 
 Unit ids are planning labels, not level ids. A unit gets a `level_id` only when it is registered with `tools/new.py`;
 several units can share one level (the Fang's Point units 1.16–1.21 will, and so does 1.04 inside `level1_errand`).
@@ -27,7 +28,7 @@ several units can share one level (the Fang's Point units 1.16–1.21 will, and 
 
 | Column | Meaning |
 |---|---|
-| `seq` | Play order (increasing). Act II hubs are listed route by route; the play interleaving is still open (see below). |
+| `seq` | Play order (increasing). Act II hubs are listed route by route; they are played in five tiers (see below). |
 | `unit_id`, `act`, `group` | As above. |
 | `lead` | Who the player controls (`—` for cinematics; Emera/Rose/Gretta for vignettes). |
 | `kind` | level · hub · quest · boss · cinematic · vignette · dialogue · interlude · group scene · cut (a `/` joins two). |
@@ -53,6 +54,10 @@ several units can share one level (the Fang's Point units 1.16–1.21 will, and 
 
 `content/campaigns/book_one.campaign.json` still lists three levels. Syncing it with the built chain is engine work
 (GDD §11 step 2) and is not changed here.
+
+**Act II (2026-12-26):** all 17 prelude units, 15 hubs and 76 hub quests are playable greyboxes, so they are `partial`:
+placeholder text, stand-in characters and enemies, draft numbers. They become `built` when their art and dialogue are in. Coverage,
+art needs and blockers per level: [design/levels/act2/](../../levels/act2/README.md).
 
 ## Superseded rows in the campaign map
 
@@ -87,18 +92,16 @@ outlines decide):
 
 ## Open questions this register does not settle
 
-- **Act II play order.** Part 1 is fixed; how the fifteen hubs interleave across the three routes is open
-  ([mardenne_five_hub_structure.md](../mardenne_five_hub_structure.md), planning questions). Hubs are listed by route.
+- **Act II play order: decided 2026-12-26.** Five tiers; the player picks the order inside a tier and nobody enters hub N+1 before
+  all three leads have finished hub N. Hubs are listed by route here.
 - **Role of first-hub quests** (E1, A1, S1): the outline does not say which besides the boss quest are mandatory.
 - **Shared Couronne geography** between routes, and the blindfold trial's fate (hub outline, integration questions).
 
 These are recorded once, as blockers, in [open_decisions.json](open_decisions.json) (`hub_interleaving`,
 `first_hub_mandatory_quests`, `blindfold_trial`); `./shadows campaign check` reports them on the units they affect and
-never resolves them. **Proposal awaiting the author (2026-12-07, PR #16 commit `041380d`, not integrated):** H1 hubs in
+never resolves them. All three are decided now (2026-12-09 and 2026-12-26). **History: proposal (2026-12-07, PR #16 commit `041380d`, not integrated):** H1 hubs in
 five tiers (all three leads finish hub N before hub N+1, any order within a tier); H2 blindfold trial folded into E1.q1;
-H3 only the boss quest mandatory in E1, A1 and S1. No approval record was found on `main` or on the campaign whiteboard
-(last changed 2026-12-06), so the register keeps `tbd` roles and the trial open. If the author confirms, apply that
-commit's `units.csv` roles and tier notes, add H1–H3 to `decisions.md` and set the three decisions to `decided`.
+H3 only the boss quest mandatory in E1, A1 and S1. The author has since approved H1 in chat; H2 and H3 were settled on 2026-12-09, with S1.q3 mandatory as well.
 
 ## Boss encounters
 

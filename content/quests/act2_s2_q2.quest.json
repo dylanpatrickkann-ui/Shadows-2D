@@ -1,0 +1,89 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_s2_q2",
+ "title": "Those We Saved",
+ "status": "implemented",
+ "design": "A",
+ "lead": "sophetia",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_s2_ardenne",
+  "hub": "S2",
+  "unit": "S2.q2"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "s2_family",
+   "dialogue": "a2d_s2_family"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Ask what's missing",
+   "objectives": [
+    {
+     "id": "needs",
+     "type": "talk",
+     "title": "Ask what's missing",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_medic"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The civic stores",
+   "objectives": [
+    {
+     "id": "stores",
+     "type": "talk",
+     "title": "The civic stores",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_townsman"
+     }
+    },
+    {
+     "id": "message",
+     "type": "inspect",
+     "title": "The list of names",
+     "by_effect": true,
+     "target": {
+      "room": "s2_quarter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Deliver it",
+   "objectives": [
+    {
+     "id": "deliver",
+     "type": "talk",
+     "title": "Deliver it",
+     "by_effect": true,
+     "target": {
+      "npc": "s2_medic"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 80
+  }
+ ],
+ "journal": {
+  "summary": "Look in on the people from the camp.",
+  "completed": "Those We Saved: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (S2 q2). Reward category: a better quarter; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

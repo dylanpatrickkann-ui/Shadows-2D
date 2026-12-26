@@ -1,0 +1,58 @@
+{
+ "id": "a2d_s4_travel",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {},
+ "entry": [
+  {
+   "node": "a"
+  }
+ ],
+ "nodes": {
+  "a": {
+   "speaker": "narrator",
+   "lines": [
+    "*Leave this road for now and pick up another.*"
+   ],
+   "choices": [
+    {
+     "text": "*Continue with Evan*",
+     "next": "@end",
+     "if": {
+      "route": {
+       "lead": "evan",
+       "playable": true
+      }
+     },
+     "effects": [
+      {
+       "route": {
+        "switch": "evan"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Continue with Alex*",
+     "next": "@end",
+     "if": {
+      "route": {
+       "lead": "alex",
+       "playable": true
+      }
+     },
+     "effects": [
+      {
+       "route": {
+        "switch": "alex"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Stay*",
+     "next": "@end"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_e4_q3",
+ "title": "An Artist's Touch",
+ "status": "implemented",
+ "design": "A",
+ "lead": "evan",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_e4_fourth_camp",
+  "hub": "E4",
+  "unit": "E4.q3"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "e4_mays",
+   "dialogue": "a2d_e4_mays"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Look at the work",
+   "objectives": [
+    {
+     "id": "works",
+     "type": "inspect",
+     "title": "Look at the work",
+     "by_effect": true,
+     "target": {
+      "room": "e4_guild"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Get a sample of the charcoal",
+   "objectives": [
+    {
+     "id": "sample",
+     "type": "talk",
+     "title": "Get a sample of the charcoal",
+     "by_effect": true,
+     "target": {
+      "npc": "e4_artisan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Bring it to Mays",
+   "objectives": [
+    {
+     "id": "back",
+     "type": "talk",
+     "title": "Bring it to Mays",
+     "by_effect": true,
+     "target": {
+      "npc": "e4_mays"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 120
+  }
+ ],
+ "journal": {
+  "summary": "Get a sample of the guild's charcoal.",
+  "completed": "An Artist's Touch: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E4 q3). Reward category: disc_017: Enchanted Charcoal x1 (item system); XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: Stealth and combat ways into the guild need an approved opponent and access route; the conversation route is playable"
+}

@@ -1,0 +1,98 @@
+{
+ "id": "a2d_e3_case",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "haven_officer": {
+   "name": "Case (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_e3_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q2",
+       "id": "feed",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_e3_q2",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_e3_q2",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Numbers, for Case. Faces, for Evan]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e3_q2",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Case needs a drone walked through a valley that eats signals]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: Eyes in the Sky*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e3_q2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Case has something open on the bench and wants to talk about it]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

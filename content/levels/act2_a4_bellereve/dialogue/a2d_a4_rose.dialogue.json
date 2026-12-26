@@ -1,0 +1,146 @@
+{
+ "id": "a2d_a4_rose",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "rose": {
+   "name": "Rose",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n2",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q5",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q5",
+       "id": "round",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q5",
+       "id": "wins",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q4",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q4",
+       "id": "fit",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q4",
+       "id": "praise",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a4_q2",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a4_q2",
+       "id": "talk",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n3"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She thinks he is good at looking after people. He changes the subject]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a4_q2",
+      "objective": "talk"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: You're good at this, she says. He looks for the joke]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a4_q4",
+      "objective": "praise"
+     }
+    },
+    {
+     "set_flag": "disc_039_found"
+    }
+   ],
+   "next": "@end"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: She has done this before]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a4_q5",
+      "objective": "wins"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n3": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Rose, tired, not ill, and firm about the difference]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

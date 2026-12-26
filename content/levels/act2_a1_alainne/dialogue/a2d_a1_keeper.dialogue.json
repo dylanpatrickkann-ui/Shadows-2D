@@ -1,0 +1,59 @@
+{
+ "id": "a2d_a1_keeper",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_07": {
+   "name": "Innkeeper",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_a1_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_a1_q3",
+       "id": "ask",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A traveller paid for his room with someone else's silver]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a1_q3",
+      "objective": "ask"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Room, board, and no questions before noon]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

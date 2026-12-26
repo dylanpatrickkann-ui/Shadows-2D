@@ -1,0 +1,59 @@
+{
+ "id": "a2d_s5_rancher",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ostet_05": {
+   "name": "Rancher",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s5_q0",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s5_q0",
+       "id": "horses",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: A letter of compensation, a seal, and no real choice for him; she knows]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s5_q0",
+      "objective": "horses"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The letter is very official. The horses were very good]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

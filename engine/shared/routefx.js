@@ -30,7 +30,7 @@ const RouteFX = (() => {
   }
   const allDone = R => Object.values(R.leads).every(l => l.done);
   const cond = (R, v) => { if (!R) return false; if (v.all_done != null) return allDone(R) === !!v.all_done; const L = R.leads[v.lead]; if (!L) return false;
-    if (v.done != null && L.done !== !!v.done) return false; if (v.hub_gte != null && L.hub < v.hub_gte) return false; if (v.active != null && (R.active === v.lead) !== !!v.active) return false; return true; };
+    if (v.done != null && L.done !== !!v.done) return false; if (v.hub_gte != null && L.hub < v.hub_gte) return false; if (v.playable != null && canPlay(R, v.lead) !== !!v.playable) return false; if (v.active != null && (R.active === v.lead) !== !!v.active) return false; return true; };
   return { FIELDS, make, snapshot, canPlay, playable, store, resume, finishHub, allDone, cond };
 })();
 if (typeof module !== 'undefined') module.exports = RouteFX;

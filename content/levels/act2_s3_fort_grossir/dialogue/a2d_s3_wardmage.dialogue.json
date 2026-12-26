@@ -1,0 +1,98 @@
+{
+ "id": "a2d_s3_wardmage",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_ardenne_01": {
+   "name": "Ward mage",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_s3_q3",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s3_q3",
+       "id": "heart",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_s3_q3",
+       "id": "back",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1",
+   "if": {
+    "quest": {
+     "id": "act2_s3_q3",
+     "state": "available"
+    }
+   }
+  },
+  {
+   "node": "n2"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Every window on the east side lights up at once]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s3_q3",
+      "objective": "back"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Half the wards are out and she has one pair of hands]*"
+   ],
+   "choices": [
+    {
+     "text": "*Take it on: A Fortress of Light*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s3_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not now*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Holding. Just]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

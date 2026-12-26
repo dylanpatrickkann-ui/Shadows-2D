@@ -1,0 +1,66 @@
+{
+ "id": "a2d_co_tulio",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "civ_calais_02": {
+   "name": "Tulio (stand-in)",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0",
+   "if": {
+    "all": [
+     {
+      "quest": {
+       "id": "act2_co_gate",
+       "state": "active"
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_co_gate",
+       "id": "gretta",
+       "done": true
+      }
+     },
+     {
+      "objective": {
+       "quest": "act2_co_gate",
+       "id": "leave",
+       "done": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "n1"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The refugees are moving; she is needed there before she is needed anywhere else]*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_co_gate",
+      "objective": "leave"
+     }
+    }
+   ],
+   "next": "@end"
+  },
+  "n1": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: Tulio is counting his crew, and stopping early]*"
+   ],
+   "next": "@end"
+  }
+ }
+}

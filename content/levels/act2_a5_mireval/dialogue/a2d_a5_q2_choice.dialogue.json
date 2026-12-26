@@ -1,0 +1,49 @@
+{
+ "id": "a2d_a5_q2_choice",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {},
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*[Placeholder: The Captain looks up at him]*"
+   ],
+   "choices": [
+    {
+     "text": "*Leave him*",
+     "next": "@end",
+     "effects": [
+      {
+       "set_flag": "act2_a5_warden_spared"
+      }
+     ]
+    },
+    {
+     "text": "*Devour him*",
+     "next": "@end",
+     "effects": [
+      {
+       "set_flag": "act2_a5_warden_devoured"
+      },
+      {
+       "memory": "act2_roadwarden"
+      }
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a5_q2",
+      "objective": "choice"
+     }
+    }
+   ]
+  }
+ }
+}

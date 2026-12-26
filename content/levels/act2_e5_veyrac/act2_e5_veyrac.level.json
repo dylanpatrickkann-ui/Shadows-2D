@@ -1,0 +1,3584 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "act2_e5_veyrac",
+ "title": "Fifth Camp, near Veyrac",
+ "order": "7.25",
+ "status": "draft",
+ "region": "empire",
+ "summary": "Mays names the Gate, a knight refuses to turn around, and a boy decides who Evan is.",
+ "goal": "Work out what you want.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "hero": "evan",
+  "start_room": "e5_camp",
+  "start_spawn": "start",
+  "disabled": [
+   "board"
+  ],
+  "knockout_text": "Down. Again.",
+  "show_goal": true
+ },
+ "dev_start": {
+  "flags": [
+   "awakening_evan",
+   "awakening_alex",
+   "power_telepathy_send_alex",
+   "power_telepathy_evan",
+   "power_precognition_evan",
+   "act1_complete",
+   "act2_prelude_complete",
+   "evan_with_rainoc",
+   "act2_e1_done",
+   "act2_e2_done",
+   "act2_e3_done",
+   "act2_e4_done"
+  ],
+  "learn": []
+ },
+ "rooms": [
+  {
+   "id": "e5_camp",
+   "name": "Fifth Camp: clearing",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_veyrac": {
+     "x": 1240,
+     "y": 300
+    },
+    "from_living": {
+     "x": 190,
+     "y": 272
+    },
+    "from_tent": {
+     "x": 320,
+     "y": 272
+    },
+    "from_field": {
+     "x": 450,
+     "y": 272
+    },
+    "from_woods": {
+     "x": 580,
+     "y": 272
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 330
+     }
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 8,
+     "gust_every": [
+      10,
+      16
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "imp_smoke",
+      "area": {
+       "x": 858.05,
+       "y": 300.44,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_steam",
+      "area": {
+       "x": 637.93,
+       "y": 251.76,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "leaves",
+      "rate": 0.6,
+      "cap": 6
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "e5_camp_bg_ostet_camp_tent_a",
+     "sprite": "imp_tent_patched_ridge",
+     "pos": {
+      "x": 170,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_bg_ostet_camp_tent_b",
+     "sprite": "imp_tent_emergency_wedge",
+     "pos": {
+      "x": 330,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_bg_ostet_camp_tent_c",
+     "sprite": "imp_tent_salvaged_family",
+     "pos": {
+      "x": 520,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_bg_ostet_camp_tent_d",
+     "sprite": "imp_tent_refugee_bell",
+     "pos": {
+      "x": 780,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_bg_ostet_camp_tent_e",
+     "sprite": "imp_tent_patched_dome",
+     "pos": {
+      "x": 1040,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_bg_ostet_camp_tent_f",
+     "sprite": "imp_tent_small_wedge_open",
+     "pos": {
+      "x": 1230,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_bg_ostet_camp_wild_3",
+     "sprite": "wld_tree_decid_young_broadleaf",
+     "pos": {
+      "x": 40,
+      "y": 205
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_bg_ostet_camp_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 380,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_bg_ostet_camp_cluster_1",
+     "sprite": "imp_cluster_domestic_workyard",
+     "pos": {
+      "x": 900,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_way_living",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 224,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_way_tent",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 354,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_way_field",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 484,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_way_woods",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 614,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_set_13",
+     "sprite": "imp_mil_campaign_map_table",
+     "pos": {
+      "x": 260,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_set_14",
+     "sprite": "imp_set_workbench",
+     "pos": {
+      "x": 420,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_set_15",
+     "sprite": "imp_furn_portable_writing_desk",
+     "pos": {
+      "x": 560,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_camp_set_16",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 700,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_travel",
+     "pos": {
+      "x": 235,
+      "y": 300
+     },
+     "solid": false,
+     "if": {
+      "route": {
+       "lead": "evan",
+       "active": true
+      }
+     },
+     "sprite": "imp_mil_campaign_map_table"
+    },
+    {
+     "id": "e5_q5_ready",
+     "pos": {
+      "x": 330,
+      "y": 300
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "ready",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "Go and sit down"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "e5_rainoc",
+     "character": "haven_warlock_coat",
+     "name": "Rainoc (stand-in)",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_e5_rainoc",
+     "notes": "STAND-IN: Rainoc has no approved in-game sheet; haven_warlock_coat is borrowed."
+    },
+    {
+     "id": "e5_case",
+     "character": "haven_officer",
+     "name": "Case (stand-in)",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_e5_case",
+     "notes": "STAND-IN: Case has no approved in-game sheet; haven_officer is borrowed."
+    },
+    {
+     "id": "e5_mays",
+     "character": "haven_red_eyed_guard",
+     "name": "Mays (stand-in)",
+     "pos": {
+      "x": 410,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_e5_mays",
+     "notes": "STAND-IN: Mays has no approved in-game sheet; haven_red_eyed_guard is borrowed."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "arrival",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_e5_arrived"
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_e5_arrival"
+      }
+     ]
+    },
+    {
+     "id": "travel",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Change route",
+     "if": {
+      "route": {
+       "lead": "evan",
+       "active": true
+      }
+     },
+     "effects": [
+      {
+       "start_dialogue": "a2d_e5_travel"
+      }
+     ]
+    },
+    {
+     "id": "q5_ready",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Decide",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "ready",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_dialogue": "a2d_e5_q5_ready"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_veyrac",
+     "kind": "edge",
+     "area": {
+      "x": 1288,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_veyrac",
+     "to_spawn": "from_camp"
+    },
+    {
+     "id": "to_living",
+     "kind": "door",
+     "area": {
+      "x": 164,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "e5_living",
+     "to_spawn": "from_camp",
+     "label": "Living quarters"
+    },
+    {
+     "id": "to_tent",
+     "kind": "door",
+     "area": {
+      "x": 294,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "e5_tent",
+     "to_spawn": "from_camp",
+     "label": "Mays's tent"
+    },
+    {
+     "id": "to_field",
+     "kind": "door",
+     "area": {
+      "x": 424,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "e5_field",
+     "to_spawn": "from_camp",
+     "label": "Battlefield wreckage"
+    },
+    {
+     "id": "to_woods",
+     "kind": "door",
+     "area": {
+      "x": 554,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "e5_woods",
+     "to_spawn": "from_camp",
+     "label": "Woodland road",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_e5_q2",
+       "id": "order",
+       "done": false
+      }
+     },
+     "locked_bark": "Nobody has sent him that way."
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: test_imperial:imp_ostet_camp. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "e5_living",
+   "name": "Living quarters",
+   "size": {
+    "w": 1100,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_camp": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 330
+     }
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 300
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 8,
+     "gust_every": [
+      10,
+      16
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "imp_smoke",
+      "area": {
+       "x": 858.05,
+       "y": 300.44,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "imp_steam",
+      "area": {
+       "x": 637.93,
+       "y": 251.76,
+       "w": 4,
+       "h": 2
+      }
+     },
+     {
+      "preset": "leaves",
+      "rate": 0.6,
+      "cap": 6
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "e5_living_bg_ostet_camp_tent_a",
+     "sprite": "imp_tent_patched_ridge",
+     "pos": {
+      "x": 170,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_bg_ostet_camp_tent_b",
+     "sprite": "imp_tent_emergency_wedge",
+     "pos": {
+      "x": 330,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_bg_ostet_camp_tent_c",
+     "sprite": "imp_tent_salvaged_family",
+     "pos": {
+      "x": 520,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_bg_ostet_camp_tent_d",
+     "sprite": "imp_tent_refugee_bell",
+     "pos": {
+      "x": 780,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_bg_ostet_camp_tent_e",
+     "sprite": "imp_tent_patched_dome",
+     "pos": {
+      "x": 1040,
+      "y": 230
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_bg_ostet_camp_wild_3",
+     "sprite": "wld_tree_decid_young_broadleaf",
+     "pos": {
+      "x": 40,
+      "y": 205
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_bg_ostet_camp_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 380,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_bg_ostet_camp_cluster_1",
+     "sprite": "imp_cluster_domestic_workyard",
+     "pos": {
+      "x": 900,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#c3c9cf",
+      "amount": 0.32
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_set_8",
+     "sprite": "imp_tent_infantry_wedge",
+     "pos": {
+      "x": 240,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_set_9",
+     "sprite": "imp_hearth_military_fire_ring",
+     "pos": {
+      "x": 460,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_living_set_10",
+     "sprite": "imp_bed_military_bedroll",
+     "pos": {
+      "x": 640,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_rest",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "imp_bed_military_bedroll"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "e5_emera",
+     "character": "emera",
+     "name": "Emera",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_e5_emera"
+    },
+    {
+     "id": "e5_veraken",
+     "character": "veraken",
+     "name": "Veraken",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_e5_veraken"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "rest",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Rest",
+     "effects": [
+      {
+       "checkpoint": true
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "Rested. Progress saved."
+       }
+      }
+     ],
+     "notes": "Checkpoint and rest at the hub's home base only. What a rest restores is still open."
+    },
+    {
+     "id": "back_e5_field_patrol",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1100,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "encounter": {
+       "room": "e5_field",
+       "id": "e5_field_patrol"
+      }
+     },
+     "effects": [
+      {
+       "encounter": {
+        "reset": "e5_field/e5_field_patrol"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q5_guard",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1100,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "ready",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "guard",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_e5_q5_guard"
+      }
+     ]
+    },
+    {
+     "id": "q5_skatepark",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1100,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "case",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "skatepark",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_e5_q5_skatepark"
+      }
+     ]
+    },
+    {
+     "id": "q5_gift",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1100,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "skatepark",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "gift",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_e5_q5_gift"
+      }
+     ]
+    },
+    {
+     "id": "q5_decide",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1100,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q5",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "gift",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q5",
+         "id": "decide",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_e5_q5_decide"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_camp",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_camp",
+     "to_spawn": "from_living"
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: test_imperial:imp_ostet_camp. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "e5_tent",
+   "name": "Mays's tent",
+   "size": {
+    "w": 760,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_camp": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#4a3a2c",
+      "stripe": "#3a2d22"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 760,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6b5136"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "e5_mays2",
+     "character": "haven_red_eyed_guard",
+     "name": "Mays (stand-in)",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_e5_mays2",
+     "notes": "STAND-IN: Mays has no approved in-game sheet; haven_red_eyed_guard is borrowed."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q1_pitch",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 760,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q1",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q1",
+         "id": "pitch",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_e5_q1_pitch"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_camp",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_camp",
+     "to_spawn": "from_tent"
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: greybox (interior). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "e5_veyrac",
+   "name": "Veyrac",
+   "size": {
+    "w": 1600,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_camp": {
+     "x": 60,
+     "y": 300
+    },
+    "from_school": {
+     "x": 190,
+     "y": 272
+    },
+    "from_empty": {
+     "x": 1540,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "props": [
+    {
+     "id": "e5_veyrac_bg_set_rural_cottage",
+     "sprite": "imp_set_thatched_cottage",
+     "pos": {
+      "x": 220,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_veyrac_bg_set_rural_farmhouse",
+     "sprite": "imp_set_stone_farmhouse",
+     "pos": {
+      "x": 530,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_veyrac_bg_set_rural_woodshed",
+     "sprite": "imp_set_cottage_woodshed",
+     "pos": {
+      "x": 840,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_veyrac_bg_set_rural_weathered",
+     "sprite": "imp_set_weathered_dwelling",
+     "pos": {
+      "x": 1130,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_veyrac_bg_set_rural_timber",
+     "sprite": "imp_set_timber_family_home",
+     "pos": {
+      "x": 1450,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_veyrac_way_school",
+     "sprite": "wld_trail_signpost",
+     "pos": {
+      "x": 224,
+      "y": 240
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_camp",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_camp",
+     "to_spawn": "from_veyrac"
+    },
+    {
+     "id": "to_school",
+     "kind": "door",
+     "area": {
+      "x": 164,
+      "y": 236,
+      "w": 52,
+      "h": 22
+     },
+     "to_room": "e5_school",
+     "to_spawn": "from_veyrac",
+     "label": "Village school"
+    },
+    {
+     "id": "to_empty",
+     "kind": "edge",
+     "area": {
+      "x": 1588,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_empty",
+     "to_spawn": "from_veyrac"
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: test_settlement:set_rural. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "e5_school",
+   "name": "Village school",
+   "size": {
+    "w": 760,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_veyrac": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#4a3a2c",
+      "stripe": "#3a2d22"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 760,
+      "h": 196
+     },
+     "notes": "placeholder wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6b5136"
+     },
+     "notes": "placeholder floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "e5_school_bg_set_interiors_window_a",
+     "sprite": "imp_set_gothic_window",
+     "layer": "wall",
+     "pos": {
+      "x": -25,
+      "y": 178
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_wardrobe",
+     "sprite": "imp_set_wardrobe",
+     "pos": {
+      "x": 150,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_wash",
+     "sprite": "imp_set_washstand",
+     "pos": {
+      "x": 210,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_cupboard",
+     "sprite": "imp_set_kitchen_cupboard",
+     "pos": {
+      "x": 270,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_cook",
+     "sprite": "imp_set_cooking_hearth",
+     "pos": {
+      "x": 350,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_window_b",
+     "sprite": "imp_set_shutters_open",
+     "layer": "wall",
+     "pos": {
+      "x": 95,
+      "y": 170
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_forge",
+     "sprite": "imp_set_forge",
+     "pos": {
+      "x": 470,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_workbench",
+     "sprite": "imp_set_workbench",
+     "pos": {
+      "x": 570,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_tools",
+     "sprite": "imp_set_tool_rack",
+     "pos": {
+      "x": 640,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_school_bg_set_interiors_alchemy",
+     "sprite": "imp_set_alchemy_station",
+     "pos": {
+      "x": 760,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_q4_draw",
+     "pos": {
+      "x": 235,
+      "y": 304
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "blackboard"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "e5_teacher",
+     "character": "civ_ostet_06",
+     "name": "Teacher",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_e5_teacher"
+    },
+    {
+     "id": "e5_child",
+     "character": "civ_ostet_08",
+     "name": "Child",
+     "pos": {
+      "x": 290,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_e5_child"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q4_draw",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Draw",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q4",
+         "id": "back",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q4",
+         "id": "draw",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_e5_q4",
+        "objective": "draw"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: A dragon, by popular demand. One of them is about the right age]"
+       }
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_veyrac",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_veyrac",
+     "to_spawn": "from_school"
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: test_settlement:set_interiors. Safe: nothing hostile here. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "e5_empty",
+   "name": "Abandoned building",
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_veyrac": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     5,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#3f3b3a",
+      "stripe": "#4b4644"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1000,
+      "h": 196
+     },
+     "notes": "greybox wall"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#55504a"
+     },
+     "notes": "greybox floor"
+    }
+   ],
+   "props": [
+    {
+     "id": "e5_disc_023",
+     "pos": {
+      "x": 235,
+      "y": 300
+     },
+     "solid": false,
+     "sprite": "imp_set_bookcase"
+    },
+    {
+     "id": "e5_q4_books",
+     "pos": {
+      "x": 330,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q4",
+         "id": "books",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "school books"
+    },
+    {
+     "id": "e5_q4_paper",
+     "pos": {
+      "x": 425,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q4",
+         "id": "paper",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "writing materials"
+    },
+    {
+     "id": "e5_q4_benches",
+     "pos": {
+      "x": 520,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q4",
+         "id": "benches",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "imp_furn_short_bench",
+     "tags": [
+      "telekinesis"
+     ],
+     "telekinesis": {
+      "activate": true,
+      "effects": [
+       {
+        "quest": {
+         "quest": "act2_e5_q4",
+         "objective": "benches"
+        }
+       },
+       {
+        "bark": {
+         "speaker": "narrator",
+         "text": "[Placeholder: They scrape across the floor by themselves]"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "triggers": [
+    {
+     "id": "disc_023",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "not_flag": "disc_023_found"
+     },
+     "effects": [
+      {
+       "set_flag": "disc_023_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: A register, stopped mid-page]"
+       }
+      }
+     ],
+     "notes": "disc_023; reward none (lore, shortcut or character moment): draft roster, not granted yet"
+    },
+    {
+     "id": "q4_books",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q4",
+         "id": "books",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "school_books"
+      },
+      {
+       "quest": {
+        "quest": "act2_e5_q4",
+        "objective": "books"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Damp, readable]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q4_paper",
+     "area": {
+      "x": 399,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q4",
+         "id": "paper",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "writing_materials"
+      },
+      {
+       "quest": {
+        "quest": "act2_e5_q4",
+        "objective": "paper"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Enough for a week]"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q4_benches_hand",
+     "area": {
+      "x": 494,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "By hand",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q4",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q4",
+         "id": "benches",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "quest": {
+        "quest": "act2_e5_q4",
+        "objective": "benches"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "The slow way."
+       }
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_veyrac",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_veyrac",
+     "to_spawn": "from_empty"
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: greybox (ruin). Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "e5_field",
+   "name": "Battlefield wreckage",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_camp": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_c",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "wld_px_c_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_c_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_c_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_c_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_c_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_mud",
+     "pos": {
+      "x": 600,
+      "y": 330
+     }
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "ambient": {
+    "wind": {
+     "x": 14,
+     "gust_every": [
+      7,
+      12
+     ]
+    },
+    "emitters": [
+     {
+      "preset": "leaves",
+      "rate": 0.8,
+      "cap": 8
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "e5_field_bg_abandoned_ruin_tent",
+     "sprite": "imp_ruin_ruined_imperial_tent",
+     "pos": {
+      "x": 260,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_field_bg_abandoned_ruin_civ",
+     "sprite": "imp_ruin_ruined_civilian_tent",
+     "pos": {
+      "x": 560,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_field_bg_abandoned_shelter",
+     "sprite": "imp_ruin_collapsed_shelter",
+     "pos": {
+      "x": 1000,
+      "y": 228
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_field_bg_abandoned_palisade",
+     "sprite": "imp_ruin_broken_palisade",
+     "pos": {
+      "x": 1180,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_field_bg_abandoned_cluster_0",
+     "sprite": "imp_cluster_refugee_tent",
+     "pos": {
+      "x": 700,
+      "y": 192
+     },
+     "scale": 0.62,
+     "haze": {
+      "color": "#a9aeb4",
+      "amount": 0.5
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_disc_021",
+     "pos": {
+      "x": 235,
+      "y": 300
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "spare parts"
+    },
+    {
+     "id": "e5_disc_022",
+     "pos": {
+      "x": 330,
+      "y": 300
+     },
+     "solid": false,
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "damaged field storage"
+    },
+    {
+     "id": "e5_q3_parts",
+     "pos": {
+      "x": 425,
+      "y": 304
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q3",
+         "id": "machines",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q3",
+         "id": "parts",
+         "done": false
+        }
+       }
+      ]
+     },
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "usable parts"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "disc_021",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "not_flag": "disc_021_found"
+     },
+     "effects": [
+      {
+       "set_flag": "disc_021_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Not the ones Case asked for] (Cache: Magitek Components x2, Military Processor x1. Items follow with the item system.)"
+       }
+      }
+     ],
+     "notes": "disc_021; reward Magitek Components x2, Military Processor x1: draft roster, not granted yet"
+    },
+    {
+     "id": "disc_022",
+     "area": {
+      "x": 304,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "not_flag": "disc_022_found"
+     },
+     "effects": [
+      {
+       "set_flag": "disc_022_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: The lock is melted, which helps] (Cache: Cognitive Regulator x1. Items follow with the item system.)"
+       }
+      }
+     ],
+     "notes": "disc_022; reward Cognitive Regulator x1: draft roster, not granted yet"
+    },
+    {
+     "id": "go_e5_field_patrol",
+     "area": {
+      "x": 585,
+      "y": 236,
+      "w": 60,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not": {
+       "encounter": {
+        "room": "e5_field",
+        "id": "e5_field_patrol"
+       }
+      }
+     },
+     "effects": [
+      {
+       "start_encounter": "e5_field_patrol"
+      }
+     ]
+    },
+    {
+     "id": "go_e5_q3_machines",
+     "area": {
+      "x": 286,
+      "y": 236,
+      "w": 650,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q3",
+         "id": "machines",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Sparking, half blind, firing at everything]"
+       }
+      },
+      {
+       "start_encounter": "e5_q3_machines"
+      }
+     ]
+    },
+    {
+     "id": "q3_parts",
+     "area": {
+      "x": 399,
+      "y": 284,
+      "w": 52,
+      "h": 44
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Take",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q3",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q3",
+         "id": "machines",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q3",
+         "id": "parts",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "give_item": "repair_parts"
+      },
+      {
+       "quest": {
+        "quest": "act2_e5_q3",
+        "objective": "parts"
+       }
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Two good couplings and a bad one]"
+       }
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "e5_field_patrol",
+     "lock_room": true,
+     "persistence": "resettable",
+     "reset_on": [
+      "level_start"
+     ],
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "construct_drone_swarm",
+         "pos": {
+          "x": 620,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "construct_gunner",
+         "pos": {
+          "x": 720,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "xp": 50
+      }
+     ],
+     "notes": "PATROL: Lost machines. Optional and repeatable."
+    },
+    {
+     "id": "e5_q3_machines",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "construct_drone_swarm",
+         "pos": {
+          "x": 760,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "construct_drone_swarm",
+         "pos": {
+          "x": 840,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "construct_gunner",
+         "pos": {
+          "x": 980,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 55
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_camp",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_camp",
+     "to_spawn": "from_field"
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: test_imperial:imp_abandoned. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "e5_woods",
+   "name": "Woodland road",
+   "size": {
+    "w": 1300,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_camp": {
+     "x": 60,
+     "y": 300
+    },
+    "from_road": {
+     "x": 1240,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true,
+     "notes": "separate sky layer (derived gradient, set A)"
+    },
+    {
+     "sprite": "wld_px_a_snow_peaks",
+     "pos": {
+      "x": 0,
+      "y": 122
+     },
+     "motion": {
+      "id": "px_a_0",
+      "travel_factor": 0,
+      "camera_factor": 0.92,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.08 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.18 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.32 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.5 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.65 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_grass",
+     "pos": {
+      "x": 40,
+      "y": 236
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_litter",
+     "pos": {
+      "x": 150,
+      "y": 222
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 318
+     },
+     "notes": "clearing floor"
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 296
+     },
+     "repeat_x": true,
+     "notes": "trail band through the clearing"
+    },
+    {
+     "sprite": "wld_path_straight_path",
+     "pos": {
+      "x": 820,
+      "y": 272
+     },
+     "notes": "side path toward the back (decal; perspective art)"
+    },
+    {
+     "sprite": "wld_decal_patch_moss",
+     "pos": {
+      "x": 980,
+      "y": 238
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_mud",
+     "pos": {
+      "x": 1120,
+      "y": 246
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_gravel",
+     "pos": {
+      "x": 360,
+      "y": 340
+     }
+    },
+    {
+     "sprite": "wld_water_pond_edge",
+     "pos": {
+      "x": 1150,
+      "y": 232
+     },
+     "notes": "static bank art; water collision is the collider \"pond_water\""
+    },
+    {
+     "sprite": "wld_water_lily_pads",
+     "pos": {
+      "x": 1240,
+      "y": 226
+     }
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor); no scenery travel"
+   },
+   "ambient": {
+    "wind": {
+     "x": 10,
+     "gust_every": [
+      9,
+      15
+     ],
+     "gust_mul": 2.5
+    },
+    "emitters": [
+     {
+      "preset": "leaves"
+     },
+     {
+      "preset": "pollen",
+      "rate": 4,
+      "cap": 22
+     },
+     {
+      "preset": "seeds"
+     }
+    ],
+    "notes": "mild wind (handoff D). Quality ?ambient=off|low|high"
+   },
+   "props": [
+    {
+     "id": "e5_woods_bg_tree_oak_back",
+     "sprite": "wld_tree_decid_old_oak",
+     "pos": {
+      "x": 120,
+      "y": 200
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_tree_pine_back",
+     "sprite": "wld_tree_mixed_scots_pine",
+     "pos": {
+      "x": 300,
+      "y": 196
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_tree_birch_back",
+     "sprite": "wld_tree_decid_birch_cluster",
+     "pos": {
+      "x": 470,
+      "y": 202
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_tree_spruce_back",
+     "sprite": "wld_tree_mixed_dark_spruce",
+     "pos": {
+      "x": 700,
+      "y": 197
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_tree_maple_back",
+     "sprite": "wld_tree_mixed_red_maple",
+     "pos": {
+      "x": 960,
+      "y": 199
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_tree_fir_back",
+     "sprite": "wld_tree_mixed_golden_fir",
+     "pos": {
+      "x": 1080,
+      "y": 196
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_tree_broad_back",
+     "sprite": "wld_tree_decid_broadleaf_tree",
+     "pos": {
+      "x": 1360,
+      "y": 201
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_sapling_mid",
+     "sprite": "wld_sapling_mixed_sapling_b",
+     "pos": {
+      "x": 640,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_shrub_b",
+     "sprite": "wld_shrub_red_berries",
+     "pos": {
+      "x": 600,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_fern_b",
+     "sprite": "wld_grass_lady_fern",
+     "pos": {
+      "x": 940,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_woods_bg_grass_b",
+     "sprite": "wld_grass_cattails",
+     "pos": {
+      "x": 1300,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_disc_024",
+     "pos": {
+      "x": 235,
+      "y": 300
+     },
+     "solid": false,
+     "sprite": "imp_store_crate_open"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "disc_024",
+     "area": {
+      "x": 209,
+      "y": 284,
+      "w": 52,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Examine",
+     "if": {
+      "not_flag": "disc_024_found"
+     },
+     "effects": [
+      {
+       "set_flag": "disc_024_found"
+      },
+      {
+       "bark": {
+        "speaker": "narrator",
+        "text": "[Placeholder: Left by someone faster] (Cache: Healing draught x2, Coagulant x1. Items follow with the item system.)"
+       }
+      }
+     ],
+     "notes": "disc_024; reward Healing draught x2, Coagulant x1: draft roster, not granted yet"
+    },
+    {
+     "id": "go_e5_q2_party",
+     "area": {
+      "x": 286,
+      "y": 236,
+      "w": 650,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q2",
+         "id": "order",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q2",
+         "id": "party",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "e5_q2_party"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "e5_q2_party",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "enemy_type": "swordsman",
+         "pos": {
+          "x": 760,
+          "y": 270
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "spearman",
+         "pos": {
+          "x": 840,
+          "y": 316
+         },
+         "ai": {
+          "disposition": null
+         }
+        },
+        {
+         "enemy_type": "archer",
+         "pos": {
+          "x": 1040,
+          "y": 280
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 50
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_camp",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_camp",
+     "to_spawn": "from_woods"
+    },
+    {
+     "id": "to_road",
+     "kind": "edge",
+     "area": {
+      "x": 1288,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_road",
+     "to_spawn": "from_woods"
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: test_wilderness:wild_clearing. Generated by tools/layout_act2_campaign.py."
+  },
+  {
+   "id": "e5_road",
+   "name": "The road",
+   "size": {
+    "w": 1400,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 242
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 70,
+     "y": 300
+    },
+    "from_woods": {
+     "x": 60,
+     "y": 300
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "background": [
+    {
+     "sprite": "wld_sky_a",
+     "pos": {
+      "x": 0,
+      "y": 190
+     },
+     "repeat_x": true,
+     "notes": "separate sky layer (derived gradient, set A)"
+    },
+    {
+     "sprite": "wld_px_a_snow_peaks",
+     "pos": {
+      "x": 0,
+      "y": 122
+     },
+     "motion": {
+      "id": "px_a_0",
+      "travel_factor": 0,
+      "camera_factor": 0.92,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.08 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
+     },
+     "motion": {
+      "id": "px_a_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.18 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_a_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.32 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_a_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.5 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_px_a_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_a_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     },
+     "notes": "parallax 0.65 (handoff C); camera_factor = 1 - parallax"
+    },
+    {
+     "sprite": "wld_ground_grass",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_patch_grass",
+     "pos": {
+      "x": 40,
+      "y": 236
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_litter",
+     "pos": {
+      "x": 150,
+      "y": 222
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 560,
+      "y": 318
+     },
+     "notes": "clearing floor"
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 296
+     },
+     "repeat_x": true,
+     "notes": "trail band through the clearing"
+    },
+    {
+     "sprite": "wld_path_straight_path",
+     "pos": {
+      "x": 820,
+      "y": 272
+     },
+     "notes": "side path toward the back (decal; perspective art)"
+    },
+    {
+     "sprite": "wld_decal_patch_moss",
+     "pos": {
+      "x": 980,
+      "y": 238
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_mud",
+     "pos": {
+      "x": 1120,
+      "y": 246
+     }
+    },
+    {
+     "sprite": "wld_decal_patch_gravel",
+     "pos": {
+      "x": 360,
+      "y": 340
+     }
+    },
+    {
+     "sprite": "wld_water_pond_edge",
+     "pos": {
+      "x": 1150,
+      "y": 232
+     },
+     "notes": "static bank art; water collision is the collider \"pond_water\""
+    },
+    {
+     "sprite": "wld_water_lily_pads",
+     "pos": {
+      "x": 1240,
+      "y": 226
+     }
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor); no scenery travel"
+   },
+   "ambient": {
+    "wind": {
+     "x": 10,
+     "gust_every": [
+      9,
+      15
+     ],
+     "gust_mul": 2.5
+    },
+    "emitters": [
+     {
+      "preset": "leaves"
+     },
+     {
+      "preset": "pollen",
+      "rate": 4,
+      "cap": 22
+     },
+     {
+      "preset": "seeds"
+     }
+    ],
+    "notes": "mild wind (handoff D). Quality ?ambient=off|low|high"
+   },
+   "props": [
+    {
+     "id": "e5_road_bg_tree_oak_back",
+     "sprite": "wld_tree_decid_old_oak",
+     "pos": {
+      "x": 120,
+      "y": 200
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_tree_pine_back",
+     "sprite": "wld_tree_mixed_scots_pine",
+     "pos": {
+      "x": 300,
+      "y": 196
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_tree_birch_back",
+     "sprite": "wld_tree_decid_birch_cluster",
+     "pos": {
+      "x": 470,
+      "y": 202
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_tree_spruce_back",
+     "sprite": "wld_tree_mixed_dark_spruce",
+     "pos": {
+      "x": 700,
+      "y": 197
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_tree_maple_back",
+     "sprite": "wld_tree_mixed_red_maple",
+     "pos": {
+      "x": 960,
+      "y": 199
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_tree_fir_back",
+     "sprite": "wld_tree_mixed_golden_fir",
+     "pos": {
+      "x": 1080,
+      "y": 196
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_tree_broad_back",
+     "sprite": "wld_tree_decid_broadleaf_tree",
+     "pos": {
+      "x": 1360,
+      "y": 201
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_sapling_mid",
+     "sprite": "wld_sapling_mixed_sapling_b",
+     "pos": {
+      "x": 640,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_shrub_b",
+     "sprite": "wld_shrub_red_berries",
+     "pos": {
+      "x": 600,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_fern_b",
+     "sprite": "wld_grass_lady_fern",
+     "pos": {
+      "x": 940,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_road_bg_grass_b",
+     "sprite": "wld_grass_cattails",
+     "pos": {
+      "x": 1300,
+      "y": 236
+     },
+     "solid": false
+    }
+   ],
+   "triggers": [
+    {
+     "id": "q2_before",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1400,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q2",
+         "id": "party",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q2",
+         "id": "before",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_e5_q2_before"
+      }
+     ]
+    },
+    {
+     "id": "go_e5_q2_knight",
+     "area": {
+      "x": 308,
+      "y": 236,
+      "w": 700,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q2",
+         "id": "before",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q2",
+         "id": "knight",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "e5_q2_knight"
+      }
+     ]
+    },
+    {
+     "id": "q2_mercy",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1400,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_e5_q2",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q2",
+         "id": "knight",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_e5_q2",
+         "id": "mercy",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_e5_q2_mercy"
+      }
+     ]
+    }
+   ],
+   "encounters": [
+    {
+     "id": "e5_q2_knight",
+     "lock_room": true,
+     "persistence": "permanent",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "knight",
+         "enemy_type": "drake_knight",
+         "pos": {
+          "x": 960,
+          "y": 290
+         },
+         "ai": {
+          "disposition": null
+         },
+         "boss": {
+          "name": "Drake Knight"
+         }
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "xp": 105
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_woods",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 12,
+      "h": 104
+     },
+     "to_room": "e5_woods",
+     "to_spawn": "from_road"
+    }
+   ],
+   "notes": "GREYBOX (E5). Scenery: test_wilderness:wild_clearing. Generated by tools/layout_act2_campaign.py."
+  }
+ ],
+ "notes": "Greybox of E5 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+}

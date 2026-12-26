@@ -1,0 +1,98 @@
+{
+ "format": "shadows2d.quest/1",
+ "id": "act2_a3_q5",
+ "title": "Home Improvement",
+ "status": "implemented",
+ "design": "A",
+ "lead": "alex",
+ "scope": {
+  "campaign": "book_one",
+  "level": "act2_a3_geralt_manor",
+  "hub": "A3",
+  "unit": "A3.q5"
+ },
+ "category": "side",
+ "mandatory": false,
+ "notify": true,
+ "givers": [
+  {
+   "npc": "a3_rose",
+   "dialogue": "a2d_a3_rose"
+  }
+ ],
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Firewood",
+   "objectives": [
+    {
+     "id": "wood",
+     "type": "inspect",
+     "title": "Firewood",
+     "by_effect": true,
+     "target": {
+      "room": "a3_grounds"
+     }
+    },
+    {
+     "id": "bed",
+     "type": "activate",
+     "title": "A bed (U)",
+     "by_effect": true,
+     "target": {
+      "room": "a3_storage"
+     }
+    },
+    {
+     "id": "rubble",
+     "type": "activate",
+     "title": "Clear the floor (U)",
+     "by_effect": true,
+     "target": {
+      "room": "a3_living"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Light the hearth",
+   "objectives": [
+    {
+     "id": "hearth",
+     "type": "inspect",
+     "title": "Light the hearth",
+     "by_effect": true,
+     "target": {
+      "room": "a3_living"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Show Rose",
+   "objectives": [
+    {
+     "id": "done",
+     "type": "talk",
+     "title": "Show Rose",
+     "by_effect": true,
+     "target": {
+      "npc": "a3_rose"
+     }
+    }
+   ]
+  }
+ ],
+ "rewards": [
+  {
+   "xp": 100
+  }
+ ],
+ "journal": {
+  "summary": "Make one room of the manor habitable.",
+  "completed": "Home Improvement: done."
+ },
+ "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (A3 q5). Reward category: disc_035: the room itself; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+}

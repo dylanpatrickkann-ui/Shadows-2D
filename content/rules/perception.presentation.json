@@ -34,6 +34,13 @@
   },
   "cues": {
     "skyway_attention": {"channels": {"vignette": 0.62, "desaturate": 0.2, "muffle": 0.65}, "attack_s": 0.3, "release_s": 0.85, "priority": 3, "_notes": "Skyway Bar: Alex feels the room; never readable thoughts or a granted utility."},
+    "insanity": {
+      "channels": {"vignette": 0.8, "tint": 0.45, "desaturate": 0.5, "distortion": 0.4, "haze": 0.15, "whispers_gain": 1, "muffle": 0.5},
+      "tint_color": "#3a1a4a", "attack_s": 0.6, "release_s": 1.6, "cooldown_s": 9, "priority": 5, "scope": "room",
+      "intrusions": [{"pool": "viewpoint", "role": "vista", "kind": "vista", "alpha": 0.6, "attack_s": 0.8, "release_s": 1.2}, {"pool": "viewpoint", "role": "figure", "edge": "left", "at": 0.35, "alpha": 0.85},
+        {"pool": "viewpoint", "role": "eye", "edge": "right", "at": 0.25, "alpha": 0.9}, {"pool": "viewpoint", "role": "creature", "edge": "right", "at": 0.8, "alpha": 0.85}, {"pool": "viewpoint", "role": "tendril", "edge": "left", "at": 0.85, "alpha": 0.8}],
+      "_notes": "Sanity at 0 against the phantoms (E1.q5, E3.q3): insanity and horrifying visions (author, 2026-12-26). Approved Level 5 visions art; the state itself is the existing Breakdown."
+    },
     "debug_preview": {
       "channels": {"vignette": 0.7, "tint": 0.4, "desaturate": 0.3, "haze": 0.3, "distortion": 0.3, "whispers_gain": 0.6, "muffle": 0.4},
       "tint_color": "#4a3a7a", "attack_s": 1.0, "release_s": 1.0, "scope": "scene",
