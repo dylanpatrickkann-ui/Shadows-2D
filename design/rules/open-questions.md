@@ -121,3 +121,12 @@ root/slow ×0.5, displacement immune).
 **Balance notes (playtest, level 1 vs. construct drone, `build/book_one_combat_report.json`):** Evan combo 4 hits,
 Shadow Strike 3, Bolt 4, Lance 3, Cleave/Falling Weight 2; Alex combo 6, Strike 5, Maw 4, Rush 4; Sophetia Light Bolt
 7, Light Lance 3. Body vs. Mind builds don't change warlock damage (Strength growth only).
+
+## Act II systems (2026-12-25, `act2-systems.md`)
+- All numbers in `content/rules/act2_systems.systems.json`, `status_effects.statuses.json` and the new AI modules are test values.
+- A1: may the player interleave the five hubs freely, or in tiers? `order` supports both; nothing is chosen.
+- Does the Mist harm warlocks? The E2 canon note says no; the environment rules list Dread, Fracture or Sanity loss. Default: no.
+- Do Chain wards hurt Beyond creatures? Supported, off.
+- Can Alex Devour constructs? Unchanged and still open.
+- Devour memory flashes are a proposal in the GDD: opt-in per spawn, no content uses them outside the fixtures.
+- Should `phase7a-runtime`'s wallets (dollars, crowns) and journal screen be merged, and what happens to 7B and 7C?

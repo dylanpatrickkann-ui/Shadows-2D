@@ -1,0 +1,198 @@
+{
+  "id": "sparring_tutor",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Teaching swordsman: slow honest cuts, a long thrust that asks for a step in depth, a held blow that punishes early dodges, a thrown pebble that only staggers, and now and then he has already moved. Never kills; use with an encounter resolution of type spar.",
+  "_notes": "Engine px and seconds. All numbers are configurable TEST values (no enemy stat curve yet; design/rules/stats.md). Source: design/book_one_boss_planning.md §3 (E1 training duel)",
+  "engage": "measure",
+  "fallback": "measure",
+  "states": {
+    "idle": {
+      "move": {
+        "type": "hold"
+      }
+    },
+    "measure": {
+      "move": {
+        "type": "approach",
+        "range": 58,
+        "speed": 60
+      },
+      "duration": [
+        1.0,
+        1.6
+      ]
+    },
+    "sidestep": {
+      "move": {
+        "type": "strafe",
+        "range": 60,
+        "speed": 220,
+        "depth": 46,
+        "rate": 4
+      },
+      "duration": 0.35,
+      "then": "attack:light_counter"
+    }
+  },
+  "attacks": {
+    "slash": {
+      "range": [
+        0,
+        66
+      ],
+      "weight": 3,
+      "cooldown": 1.4,
+      "tell": {
+        "duration": 0.75
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 0.35,
+          "reach": 60,
+          "knockback": 120
+        }
+      },
+      "recover": {
+        "duration": 1.0
+      }
+    },
+    "thrust": {
+      "range": [
+        50,
+        130
+      ],
+      "weight": 2,
+      "cooldown": 2.4,
+      "tell": {
+        "duration": 0.7
+      },
+      "active": {
+        "duration": 0.16,
+        "hit": {
+          "multiplier": 0.35,
+          "reach": 112,
+          "knockback": 140,
+          "depth": 12
+        }
+      },
+      "recover": {
+        "duration": 1.0
+      }
+    },
+    "delayed": {
+      "range": [
+        0,
+        70
+      ],
+      "weight": 2,
+      "cooldown": 3.5,
+      "tell": {
+        "duration": 1.35
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 0.45,
+          "reach": 64,
+          "knockback": 160
+        }
+      },
+      "recover": {
+        "duration": 1.1
+      }
+    },
+    "pebble": {
+      "range": [
+        70,
+        420
+      ],
+      "weight": 2,
+      "cooldown": 3,
+      "tell": {
+        "duration": 0.5
+      },
+      "active": {
+        "duration": 0.1,
+        "events": [
+          {
+            "at": 0,
+            "do": [
+              {
+                "projectile": {
+                  "speed": 300,
+                  "multiplier": 0.02,
+                  "radius": 4,
+                  "color": "#b8b0a0",
+                  "deflect": "foreseen"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "recover": {
+        "duration": 0.6
+      }
+    },
+    "light_counter": {
+      "range": [
+        0,
+        90
+      ],
+      "weight": 0,
+      "cooldown": 0,
+      "tell": {
+        "duration": 0.2
+      },
+      "active": {
+        "duration": 0.14,
+        "hit": {
+          "multiplier": 0.25,
+          "reach": 60,
+          "knockback": 90
+        }
+      },
+      "recover": {
+        "duration": 0.8
+      }
+    }
+  },
+  "reactions": [
+    {
+      "on": "player_attack",
+      "if": {
+        "all": [
+          {
+            "player_within": 80
+          },
+          {
+            "attacking": false
+          },
+          {
+            "not": {
+              "state": "staggered"
+            }
+          }
+        ]
+      },
+      "chance": 0.25,
+      "cooldown": 7,
+      "do": [
+        {
+          "goto": "sidestep"
+        }
+      ]
+    },
+    {
+      "on": "shot_deflected",
+      "cooldown": 3,
+      "do": [
+        {
+          "say": "Good."
+        }
+      ]
+    }
+  ]
+}

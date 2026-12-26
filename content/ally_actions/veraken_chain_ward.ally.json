@@ -1,0 +1,25 @@
+{
+  "id": "veraken_chain_ward",
+  "format": "shadows2d.ally_action/1",
+  "name": "Chain ward",
+  "actor": "veraken",
+  "status": "draft",
+  "_source": "design/gdd/README.md §6 row 14: story flag veraken_chain at the serpent (Act III). Registered as the reusable ward ally action; unreachable before that flag.",
+  "requires": {
+    "flag": "veraken_chain"
+  },
+  "trigger": {
+    "type": "cue"
+  },
+  "effect": {
+    "type": "ward",
+    "ward": {
+      "kind": "chain",
+      "radius": 120,
+      "duration_s": 5
+    }
+  },
+  "open_values": [
+    "effect"
+  ]
+}

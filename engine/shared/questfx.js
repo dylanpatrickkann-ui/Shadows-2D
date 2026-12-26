@@ -16,6 +16,7 @@
  *   quest:<id>:archived          archived in the journal
  *   quest:<id>:ev:<item>         readable evidence archived when its key item was cleaned up
  *   quest:<id>:run:<n>           completed runs (repeatable quests)
+ *   quest:<id>:retry:<objective> an objective's fail_if fired and its retry ran (cleared when fail_if stops holding)
  * Derived states: unavailable | available | active | ready (to turn in) | completed | failed | archived.
  *
  * Host interface H: {quests, flags, cond(c), runEffects(list), hasItem(id), takeItem(id), party: [ids], level: id,
@@ -41,6 +42,11 @@ const QuestFX = (() => {
     complete_cinematic: { on: t => t.cinematic ? ['cinematic_end', { cinematic: t.cinematic }] : null },
     complete_quest: { cond: t => t.quest ? { quest: { id: t.quest, state: 'completed' } } : null },
     condition: {},
+    // Phase 7A (followers, design/rules/followers.md): escort completes when the follower arrives (room, optional marker);
+    // protect completes on the encounter clear only while the follower is still with the leader (no NPC health exists).
+    escort: { on: t => t.npc && t.room ? ['follower_arrive', Object.assign({ npc: t.npc, room: t.room }, t.marker ? { marker: t.marker } : {})] : null },
+    protect: { on: t => t.room ? ['encounter_clear', Object.assign({ room: t.room }, t.encounter ? { encounter: t.encounter } : {})] : null,
+               guard: t => t.npc ? { follower: { id: t.npc, with_leader: true } } : null },
   };
 
   const host = H => { if (!H.set) H.set = f => { H.flags[f] = 1; }; if (!H.clear) H.clear = f => { delete H.flags[f]; }; return H; };
@@ -52,6 +58,8 @@ const QuestFX = (() => {
   const objDone = (H, q, oid) => on(H, K(q.id, 'obj:' + oid));
   const triggerOf = o => o.on || (TYPES[o.type] && TYPES[o.type].on && o.target ? TYPES[o.type].on(o.target) : null);
   const condOf = o => o.complete_if || (TYPES[o.type] && TYPES[o.type].cond && o.target ? TYPES[o.type].cond(o.target) : null);
+  // a trigger completes the objective only while its guard holds (`while`, or the one its type derives)
+  const guardOf = o => o.while || (TYPES[o.type] && TYPES[o.type].guard && o.target ? TYPES[o.type].guard(o.target) : null);
 
   // a stage is satisfied when every required objective outside a group is done and every group has a done member
   function stageSatisfied(H, q, s) {
@@ -149,6 +157,17 @@ const QuestFX = (() => {
     const s = state(q.id, H);
     if (s !== 'active' && s !== 'ready') return;
     if (q.fail_if && H.cond(q.fail_if)) { fail(q.id, H); return; }
+    // objective-level failure (Phase 7A): `retry` runs on_fail once per failure and keeps the objective open; otherwise the
+    // quest fails (only where designed: can_fail). The retry latch clears when fail_if stops holding.
+    for (const o of allObjectives(q)) {
+      if (!o.fail_if) continue;
+      const rk = K(q.id, 'retry:' + o.id);
+      if (!objectiveOpen(H, q, o)) { if (on(H, rk)) H.clear(rk); continue; }
+      if (!H.cond(o.fail_if)) { if (on(H, rk)) H.clear(rk); continue; }
+      if (on(H, rk)) continue;
+      H.set(rk); notify(H, 'objective_failed', { quest: q.id, objective: o.id, retry: !!o.retry }); runEffects(H, o.on_fail);
+      if (!o.retry && fail(q.id, H)) return;
+    }
     let changed = true, guard = 0;
     while (changed && guard++ < 32) {
       changed = false;
@@ -179,7 +198,7 @@ const QuestFX = (() => {
     for (const id in H.quests || {}) {
       const q = H.quests[id]; if (!leadOk(q, H)) continue;
       const s = state(id, H); if (s !== 'active' && s !== 'ready') continue;
-      for (const o of allObjectives(q)) { const tr = triggerOf(o); if (tr && tr[0] === type && match(tr, data) && objectiveOpen(H, q, o)) completeObjective(id, o.id, H); }
+      for (const o of allObjectives(q)) { const tr = triggerOf(o), g = guardOf(o); if (tr && tr[0] === type && match(tr, data) && objectiveOpen(H, q, o) && (!g || H.cond(g))) completeObjective(id, o.id, H); }
       progress(H, q);
     }
   }
@@ -235,7 +254,38 @@ const QuestFX = (() => {
     }
     return out;
   }
-  return { VERSION, STATES, TYPES: Object.keys(TYPES), key: K, state, start, completeObjective, complete, fail, archive, reset, tick, hook, effect, cond, explain, force,
-    objectives, summary, stages: stagesOf, allObjectives, triggerOf, condOf };
+  /* Player-facing journal (Phase 7A; design/rules/quest-journal.md). Derived from quest state only: no second store.
+   * Shows started quests (active, ready, completed, failed, archived) of leads in the party; never available or
+   * unavailable ones (undiscovered), never later stages, never `hidden` objectives before they complete, never the
+   * alternatives a choice closed. opts: {tracked: quest id}. */
+  function journal(H, opts) {
+    host(H); opts = opts || {}; const out = [];
+    for (const id in H.quests || {}) {
+      const q = H.quests[id], s = state(id, H);
+      if (s === 'available' || s === 'unavailable' || !leadOk(q, H)) continue;
+      const cur = currentStage(H, q), fin = s === 'completed' || s === 'failed' || s === 'archived', stg = stagesOf(q);
+      const objs = [];
+      for (const o of allObjectives(q)) {
+        const d = objDone(H, q, o.id), op = !fin && objectiveOpen(H, q, o);
+        if (o.si > cur && !d) continue;
+        if (o.hidden && !d) continue;
+        if (fin && !d) continue;
+        if (!d && !op) { if (o.group || (o.requires || []).some(r => !objDone(H, q, r))) continue; }
+        objs.push({ id: o.id, title: o.title || o.id, stage: o.stage, done: d, open: op, optional: !!o.optional, type: o.type });
+      }
+      const J = q.journal || {}, sc = q.scope || {};
+      out.push({ id, title: q.title || id, state: s, section: s === 'ready' ? 'active' : s, category: q.category || 'side',
+        mandatory: !!q.mandatory || q.category === 'main', lead: q.lead || null, hub: sc.hub || null, level: sc.level || null,
+        stage: stg[Math.min(cur, stg.length - 1)] && !fin ? (stg[Math.min(cur, stg.length - 1)].title || null) : null,
+        text: (s === 'completed' || s === 'archived') ? (J.completed || J.summary || '') : s === 'failed' ? (J.failed || J.summary || '') : (J.summary || ''),
+        objectives: objs, items: (q.items || []).map(i => typeof i === 'string' ? i : i.id).filter(i => H.hasItem && H.hasItem(i)),
+        evidence: (q.items || []).filter(i => typeof i === 'object' && i.evidence && on(H, K(id, 'ev:' + i.id))).map(i => i.id),
+        tracked: opts.tracked === id, turn_in: s === 'ready' });
+    }
+    const rank = { active: 0, completed: 1, failed: 2, archived: 3 };
+    return out.sort((a, b) => rank[a.section] - rank[b.section] || (b.mandatory - a.mandatory) || String(a.hub || '').localeCompare(String(b.hub || '')) || a.title.localeCompare(b.title));
+  }
+  return { VERSION, STATES, TYPES: Object.keys(TYPES), key: K, state, journal, start, completeObjective, complete, fail, archive, reset, tick, hook, effect, cond, explain, force,
+    objectives, summary, stages: stagesOf, allObjectives, triggerOf, condOf, guardOf };
 })();
 if (typeof module !== 'undefined') module.exports = QuestFX;

@@ -75,14 +75,15 @@ UTILITY = obj(["id", "name", "owners", "status", "intent"],
                    {"id": ID, "name": {"type": "string"}, "meaning": {"type": "string"}}, extra=False)}})
 
 # Optional authored utility fragments on level props/NPCs. Tuning stays in utility masters.
-PROP_TELEKINESIS = obj([], {"target": ID, "placement": {"type": "boolean"}, "effects": {"type": "array"}}, extra=False)
+PROP_TELEKINESIS = obj([], {"target": ID, "placement": {"type": "boolean"}, "effects": {"type": "array"},
+                            "activate": {"type": "boolean"}, "repeat": {"type": "boolean"}, "stagger_s": {"type": "number", "minimum": 0}}, extra=False)
 PROP_SKETCH = obj(["construct"], {"construct": {"enum": ["platform", "bridge", "steps", "tool", "key", "weight", "part"]},
     "requires": ID, "required": {"type": "boolean"}, "effects": {"type": "array"}}, extra=False)
 PROP_STRENGTH = obj(["mode"], {"mode": {"enum": ["push", "mash"]},
     "mash_presses": {"type": "integer", "minimum": 1}, "effects": {"type": "array"}}, extra=False)
 NPC_TELEPATHY = obj(["dialogue"], {"dialogue": ID,
     "window_fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
-    "effects": {"type": "array"}}, extra=False)
+    "memory": ID, "effects": {"type": "array"}}, extra=False)
 NPC_CHARM = obj(["dialogue", "difficulty"], {"dialogue": ID,
     "difficulty": {"type": "integer", "minimum": 2, "maximum": 6},
     "label": {"type": "string"}, "effects": {"type": "array"}}, extra=False)

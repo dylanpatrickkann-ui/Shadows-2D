@@ -48,10 +48,12 @@ TYPES = {
     "complete_cinematic": {"mechanic": "cinematic end (evHook cinematic_end)", "target": ["cinematic"], "auto": "on"},
     "complete_quest": {"mechanic": "another quest's state", "target": ["quest"], "auto": "cond"},
     "condition": {"mechanic": "any condition", "target": [], "auto": None},
+    "escort": {"mechanic": "follower arrival (evHook follower_arrive; engine/shared/followfx.js)", "target": ["npc", "room"], "auto": "on"},
+    "protect": {"mechanic": "encounter clear while the follower is with the leader (guard; no NPC health exists)", "target": ["npc", "room"], "auto": "on"},
 }
 # requested but NOT exposed: no engine mechanic exists yet (design/rules/narrative.md "Unsupported objective types")
-UNSUPPORTED = {"protect": "no NPC health / follower mechanic in the engine", "escort": "no follower mechanic in the engine"}
-TRIGGERS = ["room_enter", "npc", "dialogue_node", "flag", "item", "encounter_clear", "utility", "cinematic_end", "event_end"]   # objectives use complete_quest for other quests
+UNSUPPORTED = {}   # Phase 7A: escort and protect are supported through the follower framework
+TRIGGERS = ["room_enter", "npc", "dialogue_node", "flag", "item", "encounter_clear", "utility", "cinematic_end", "event_end", "follower_arrive"]   # objectives use complete_quest for other quests
 REWARD_EFFECTS = {"give_item", "add_marks", "transfer_marks", "set_flag", "objective", "quest", "bark"}   # values are authored, never defaulted
 BOOK_ONE_LEADS = {"evan", "alex", "sophetia"}
 
@@ -88,7 +90,19 @@ def trigger_of(o):
             "reach": lambda: ["room_enter", {"room": t["room"], **({"level": t["level"]} if t.get("level") else {})}] if t.get("room") else None,
             "use_utility": lambda: ["utility", {"utility": t["utility"]}] if t.get("utility") else None,
             "defeat": enc, "clear_encounter": enc, "survive": enc, "complete_dialogue": dn,
-            "complete_cinematic": lambda: ["cinematic_end", {"cinematic": t["cinematic"]}] if t.get("cinematic") else None}.get(typ, lambda: None)()
+            "complete_cinematic": lambda: ["cinematic_end", {"cinematic": t["cinematic"]}] if t.get("cinematic") else None,
+            "escort": lambda: ["follower_arrive", {"npc": t["npc"], "room": t["room"], **({"marker": t["marker"]} if t.get("marker") else {})}] if t.get("npc") and t.get("room") else None,
+            "protect": enc}.get(typ, lambda: None)()
+
+
+def guard_of(o):
+    """A trigger completes the objective only while this holds (`while`, or protect's follower-with-leader guard)."""
+    if o.get("while"):
+        return o["while"]
+    t = o.get("target") or {}
+    if o.get("type") == "protect" and t.get("npc"):
+        return {"follower": {"id": t["npc"], "with_leader": True}}
+    return None
 
 
 def cond_of(o):
@@ -308,6 +322,21 @@ def progress(H, q):
     if q.get("fail_if") and H.cond(q["fail_if"]):
         fail(q["id"], H)
         return
+    for o in all_objectives(q):   # objective-level failure / retry (Phase 7A; engine questfx.js progress())
+        if not o.get("fail_if"):
+            continue
+        rk = K(q["id"], "retry:" + o["id"])
+        if not objective_open(H, q, o) or not H.cond(o["fail_if"]):
+            if H.on(rk):
+                H.clear(rk)
+            continue
+        if H.on(rk):
+            continue
+        H.set(rk)
+        H.notify("objective_failed", {"quest": q["id"], "objective": o["id"], "retry": bool(o.get("retry"))})
+        H.run(o.get("on_fail"))
+        if not o.get("retry") and fail(q["id"], H):
+            return
     changed, guard = True, 0
     while changed and guard < 32:
         changed, guard = False, guard + 1
@@ -334,7 +363,8 @@ def hook(typ, data, H):
             continue
         for o in all_objectives(q):
             tr = trigger_of(o)
-            if tr and tr[0] == typ and all(data.get(k) == v for k, v in (tr[1] or {}).items()) and objective_open(H, q, o):
+            g = guard_of(o)
+            if tr and tr[0] == typ and all(data.get(k) == v for k, v in (tr[1] or {}).items()) and objective_open(H, q, o) and (not g or H.cond(g)):
                 complete_objective(qid, o["id"], H)
         progress(H, q)
 
@@ -539,6 +569,14 @@ def validate(q, ctx=None, path=None):
             F.append(_f("error", "unknown_trigger", ow, f"unknown trigger {trig[0]!r} (one of {', '.join(TRIGGERS)})"))
         t = o.get("target") or {}
         F += _check_target(t, ow, ctx, refsev, lvl)
+        if typ in ("escort", "protect") and not t.get("npc"):
+            F.append(_f("error", "missing_follower", ow, f"{typ} needs target.npc: the follower (design/rules/followers.md)"))
+        if o.get("fail_if"):
+            F += _check_conds(o["fail_if"], ow, ctx, refsev)
+            if not o.get("retry") and not q.get("can_fail"):
+                F.append(_f("error", "fail_not_designed", ow, "objective fail_if without retry fails the quest: set can_fail (only where designed) or retry: true"))
+        if o.get("retry") and not o.get("fail_if"):
+            F.append(_f("warning", "retry_without_failure", ow, "retry has no effect without fail_if"))
         if typ == "repair" or (trig and trig[0] == "utility" and (t.get("utility") in ("repair", "strength", "charm", "steal", "lockpick"))):
             if camp == "book_one":
                 F.append(_f("warning", "book_two_utility", ow, "Book Two utility in a Book One quest (book-one-environmental-interactions.md: dormant in Book One)"))

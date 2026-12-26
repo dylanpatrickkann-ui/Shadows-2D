@@ -1,0 +1,45 @@
+{
+  "id": "faction_table",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Allegiance from the shared faction table (content/rules/factions.factions.json): hostile only to those its faction is hostile to, including other enemies and people the player protects; anyone who strikes it is an enemy. List it last in use.",
+  "_notes": "Engine px and seconds. All numbers are configurable TEST values (no enemy stat curve yet; design/rules/stats.md). Source: design/gdd/act2_three_routes.md §1; bestiary S04.",
+  "disposition": {
+    "table": true,
+    "rules": {
+      "struck_back": {
+        "order": 20,
+        "if": {
+          "provoked": true
+        },
+        "is": "hostile"
+      },
+      "sophetia_ally": null,
+      "warlock_kin": null
+    },
+    "states": {
+      "neutral": "at_ease",
+      "friendly": "at_ease",
+      "afraid": "scatter"
+    }
+  },
+  "targeting": {
+    "range": 420
+  },
+  "states": {
+    "at_ease": {
+      "move": {
+        "type": "wander",
+        "range": 30,
+        "speed": 25
+      }
+    },
+    "scatter": {
+      "move": {
+        "type": "flee",
+        "speed": 150,
+        "leave": false
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "factions",
+  "format": "shadows2d.factions/1",
+  "status": "draft",
+  "_source": "Relations: locked Act II faction rules (design/gdd/act2_three_routes.md §1), design/bestiary/BESTIARY.md §1. Only enemies that opt in (module faction_table) read this table; every other enemy keeps its own disposition rules.",
+  "factions": [
+    "haven_fugitive",
+    "imperial",
+    "church_of_the_chain",
+    "outlaw",
+    "civilian",
+    "haven_civil",
+    "haven_military",
+    "beyond",
+    "wildlife"
+  ],
+  "heroes": {
+    "evan": {
+      "default": "haven_fugitive",
+      "rules": [
+        {
+          "if": {
+            "flag": "evan_with_rainoc"
+          },
+          "is": "haven_military"
+        }
+      ]
+    },
+    "alex": {
+      "default": "haven_fugitive"
+    },
+    "sophetia": {
+      "default": "imperial"
+    }
+  },
+  "enemies": {
+    "levy": "imperial",
+    "swordsman": "imperial",
+    "spearman": "imperial",
+    "archer": "imperial",
+    "knight": "imperial",
+    "chainer_acolyte": "church_of_the_chain",
+    "test_inquisitor": "church_of_the_chain",
+    "test_captain": "imperial",
+    "bandit": "outlaw",
+    "brigand": "outlaw",
+    "highwayman": "outlaw",
+    "poacher": "outlaw",
+    "street_thug": "outlaw",
+    "haven_tough": "outlaw",
+    "beyond_lost": "civilian",
+    "maintenance_construct": "haven_civil",
+    "loader": "haven_civil",
+    "welder": "haven_civil",
+    "construct_drone": "haven_military",
+    "construct_drone_swarm": "haven_military",
+    "construct_gunner": "haven_military",
+    "tick": "haven_military",
+    "shrike": "haven_military",
+    "bulwark": "haven_military",
+    "marshal": "haven_military",
+    "test_warhawk": "haven_military",
+    "beyond_crawler": "beyond",
+    "beyond_stalker": "beyond",
+    "beyond_watcher": "beyond",
+    "maw": "beyond",
+    "tendril": "beyond",
+    "skitterer": "beyond",
+    "shrieker": "beyond",
+    "whisperer": "beyond",
+    "many_limbed_horror": "beyond"
+  },
+  "default_relation": "neutral",
+  "relations": {
+    "imperial": {
+      "haven_fugitive": "hostile",
+      "haven_military": "hostile",
+      "beyond": "hostile",
+      "outlaw": "hostile",
+      "civilian": "friendly",
+      "church_of_the_chain": "friendly"
+    },
+    "church_of_the_chain": {
+      "haven_fugitive": "hostile",
+      "haven_military": "hostile",
+      "beyond": "hostile",
+      "civilian": "friendly",
+      "imperial": "friendly"
+    },
+    "outlaw": {
+      "haven_fugitive": "hostile",
+      "imperial": "hostile",
+      "civilian": "hostile",
+      "haven_military": "hostile"
+    },
+    "haven_military": {
+      "haven_fugitive": "hostile",
+      "imperial": "hostile",
+      "church_of_the_chain": "hostile",
+      "beyond": "neutral"
+    },
+    "haven_civil": {},
+    "beyond": {
+      "haven_fugitive": "hostile",
+      "imperial": "hostile",
+      "civilian": "hostile",
+      "outlaw": "hostile",
+      "church_of_the_chain": "hostile",
+      "wildlife": "hostile"
+    },
+    "civilian": {
+      "beyond": "afraid",
+      "outlaw": "afraid"
+    },
+    "wildlife": {
+      "beyond": "afraid"
+    }
+  },
+  "warlock_kin": {
+    "factions": [
+      "beyond"
+    ],
+    "is": "neutral",
+    "_notes": "Locked: Beyond manifestations ignore warlocks (Evan, Alex) unless attacked. A spawn exception sets targeting.warlock_kin false."
+  }
+}

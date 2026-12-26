@@ -1,0 +1,31 @@
+{
+  "id": "takes_orders",
+  "format": "shadows2d.ai/1",
+  "status": "draft",
+  "summary": "Adds a soldier's answer to a commander's order: melee soldiers close in at once, ranged soldiers loose a covering shot. Patch onto a spawn that has a squad_leader.",
+  "_notes": "Engine px and seconds. All numbers are configurable TEST values (no enemy stat curve yet; design/rules/stats.md). Source: design/book_one_boss_planning.md §13",
+  "states": {
+    "answer_advance": {
+      "move": {
+        "type": "approach",
+        "range": 46,
+        "speed": 150
+      },
+      "duration": 1.2,
+      "then": "@attack"
+    }
+  },
+  "reactions": [
+    {
+      "on": "order",
+      "if": {
+        "attacking": false
+      },
+      "do": [
+        {
+          "goto": "answer_advance"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "test_warhawk",
+  "name": "Fixture: air / ground construct",
+  "family": "construct",
+  "eldritch": false,
+  "status": "draft",
+  "look": "PLACEHOLDER (code-drawn).",
+  "stats": {
+    "hp": 900,
+    "attack": 20,
+    "armor": 8,
+    "pierce": 0,
+    "move_speed": 1.0
+  },
+  "flies": true,
+  "behaviour": {
+    "summary": "Fixture for air_ground_cycle.",
+    "weak_to": [],
+    "resists": []
+  },
+  "ai": {
+    "use": [
+      "boss_rules",
+      "air_ground_cycle"
+    ]
+  },
+  "render": {
+    "kind": "drone",
+    "scale": 2.4,
+    "death": "shutdown"
+  },
+  "rewards": {
+    "marks": 0,
+    "items": [],
+    "xp": 0
+  },
+  "sprites": {
+    "atlas": "code",
+    "frames": [],
+    "todo": [
+      "sheet when an art package is approved"
+    ]
+  },
+  "_notes": "NONCANONICAL mechanical fixture for the Act II test arenas: it exercises AI components, it is not the story encounter and sets no balance. All stats are placeholders.",
+  "size": "large"
+}

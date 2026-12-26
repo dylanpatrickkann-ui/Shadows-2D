@@ -163,7 +163,9 @@ Spawn keys `id`, `ai` (patch), `render` (look patch), `boss`, `stats` {hp_mult, 
 
 ## Conditions (single key)
 `flag`, `not_flag`, `has_item`, `not_item`, `inventory_empty`, `marks_gte`, `marks_lt`, `sanity_lte`, `in_party`, `quest`,
-`objective`, `all`, `any`, `not`
+`objective`, `follower`, `encounter`, `status`, `suppressed`, `in_mist`, `relation`, `clues_gte`, `route`, `hero`, `all`, `any`, `not`
+
+- `follower`: `followers.md`. `encounter`: `encounter-persistence.md`. The seven after them: `act2-systems.md`.
 
 - `quest`: `{"id", "state"}` (state or list of states: unavailable, available, active, ready, completed, failed, archived;
   default completed). `objective`: `{"quest", "id", "done"}`. Quests: `design/rules/narrative.md`.
@@ -287,6 +289,14 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
 - Level `player.lead_rosters: {"<character>": "<group>"}`: which group's pockets a lead brings when the `lead` effect gives them control
   (Fang's Point: Sophetia and Emera have their own). Such a level must not set `player.roster`.
 - Character `utility_requires: {"<utility>": "<flag>"}`: the innate utility opens with that story flag (GDD section 6: Telepathy).
+
+## Act II systems (2026-12-25; all optional, absent = old behaviour)
+- Room `wards`, `mist`, `hazards`, `plates`, `stealth`, `minds`, `trails`, `drills`; level `investigations`; prop `breakable`, `scry`,
+  `telekinesis.activate`, `placeholder_box`; encounter `persistence`, `resolution`; NPC `telepathy.memory`; spawn `devour_memory`.
+  Reference: `act2-systems.md`, `encounter-persistence.md`, `followers.md`.
+- Effects `status`, `ward`, `allegiance`, `mist_command`, `ally_action`, `clue`, `memory`, `devour`, `drill`, `blindfold`, `route`,
+  `catch_up`, `follower`, `encounter`: same references.
+- Room `floor.walk_top`: the highest walkable line when the painted floor starts higher than people may walk.
 
 ## Haven morning additions (2026-12-19; all optional, absent = old behaviour)
 - Level `player.entry_from`: `{"<level id>": {"room", "spawn", "cinematic"}}`: where this level starts when that level hands over to it

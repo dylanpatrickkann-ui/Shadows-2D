@@ -1,0 +1,25 @@
+{
+  "id": "rose_covering_shot",
+  "format": "shadows2d.ally_action/1",
+  "name": "Covering shot",
+  "actor": "rose",
+  "status": "draft",
+  "_source": "design/gdd/act2_three_routes.md (ally actions after the pistol, Calais); design/book_one_boss_planning.md §16 (may interrupt the acolyte, never required).",
+  "requires": {
+    "flag": "ally_rose_armed"
+  },
+  "trigger": {
+    "type": "prompt",
+    "cooldown_s": 8
+  },
+  "effect": {
+    "type": "shot",
+    "multiplier": 1.0,
+    "interrupts": true
+  },
+  "prefer": "casting",
+  "open_values": [
+    "trigger",
+    "effect"
+  ]
+}

@@ -11,33 +11,41 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-MOVES = {"hold", "wander", "approach", "keep_distance", "retreat", "strafe", "to_anchor", "dash", "leap", "flee", "follow"}
+A2_ENGINE = ROOT / "engine/shared/act2_systems.js"   # Act II components: AI_MOVES_A2 / AI_CONDS_A2 / AI_ACTS_A2 (merged into the engine tables)
+MOVES = {"orbit", "shield_line", "to_ward", "hold", "wander", "approach", "keep_distance", "retreat", "strafe", "to_anchor", "dash", "leap", "flee", "follow"}
 AI_CONDS = {"player_within", "player_beyond", "player_x_within", "player_depth_within", "hp_below", "hp_above",
             "player_hp_below", "player_attacking", "player_dashing", "player_casting", "player_airborne",
             "player_elevated", "player_behind_cover", "near_cover", "player_facing", "player_in_area", "phase", "state",
             "attacking", "attack_phase", "var_gte", "var_lte", "allies_gte", "allies_lte", "time_in_state_gte",
             "fight_time_gte", "hits_taken_gte", "hurt_within", "cooldown_ready", "chance", "aggro", "all", "any", "not",
             # allegiance, guard and vanish (bestiary S04/S06/S11/S12, 2026-12-21)
-            "hero", "hero_warlock", "provoked", "provoked_by", "disposition", "player_speed_gte", "hidden", "guarding"}
-LEVEL_CONDS = {"flag", "not_flag", "has_item", "not_item", "marks_gte", "marks_lt", "sanity_lte", "in_party",
+            "hero", "hero_warlock", "provoked", "provoked_by", "disposition", "player_speed_gte", "hidden", "guarding",
+            # Act II components (design/rules/enemy-ai.md)
+            "in_ward", "player_in_ward", "has_ward", "airborne", "target_is", "ally_hp_below", "has_status", "player_status", "has_barrier",
+            "relation_to_hero", "foreseen"}
+LEVEL_CONDS = {"follower", "encounter", "route", "status", "suppressed", "in_mist", "relation", "clues_gte", "quest", "objective", "flag", "not_flag", "has_item", "not_item", "marks_gte", "marks_lt", "sanity_lte", "in_party",
                "inventory_empty", "all", "any", "not"}
 ENC_CONDS = {"alive_lte", "elapsed_gte", "wave_cleared", "boss_hp_below"} | LEVEL_CONDS
 AI_ACTS = {"goto", "attack", "set", "add", "say", "bark", "heal", "invulnerable", "cooldown", "face_player", "aggro",
            "sparks", "teleport", "push_player", "hit", "projectile", "zone", "spawn", "die", "leave", "buff", "shake", "hitstop", "vfx",
-           "disposition", "guard", "hide", "emerge"}
+           "disposition", "guard", "hide", "emerge",
+           "status", "self_status", "expose", "ward", "barrier", "shield_ally", "heal_ally", "rally", "order", "fly", "illusions", "end_illusions"}
 DISPOSITIONS = {"hostile", "neutral", "afraid", "friendly"}
-LEVEL_EFFECTS = {"set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "bark",
+LEVEL_EFFECTS = {"follower", "encounter", "allegiance", "mist_command", "ally_action", "clue", "memory", "devour", "drill", "blindfold", "route",
+                 "catch_up", "event", "quest", "cinematic", "set_flag", "clear_flag", "give_item", "take_item", "add_marks", "transfer_marks", "sanity", "bark",
                  "anim", "unlock_exit", "start_dialogue", "start_encounter", "end_level", "checkpoint", "todo", "script",
                  "npc_anim", "enemy_anim", "objective", "board", "perception", "perception_clear", "intrusion"}
 EVENTS = {"spawn", "aggro", "hurt", "ally_hurt", "staggered", "attack_start", "hit_player", "player_evaded", "blocked",
           "shot_blocked", "phase", "death", "ally_died", "tick", "player_attack", "player_dash", "player_cast",
           "player_jump", "yield", "ally_yielded",
-          "disposition", "guarded", "guard_break", "hidden", "emerged", "fled"}
+          "disposition", "guarded", "guard_break", "hidden", "emerged", "fled",
+          "hurt_light", "barrier_broken", "illusion_broken", "interrupted", "rallied", "order", "took_off", "landed", "shot_deflected",
+          "warlock_command", "command_refused"}
 ENC_EVENTS = {"start", "wave", "tick", "enemy_died", "clear"}
 PHASES = ("tell", "active", "recover")
 ANCHORS = {"player", "self", "home", "behind_player", "front_of_player", "cover"}
 STATE_KEYS = {"move", "duration", "then", "exit_if", "on_enter", "on_exit", "anim", "y"}
-ATTACK_KEYS = {"range", "weight", "cooldown", "if", "tell", "active", "recover", "then", "chain", "depth_max", "magical", "dispellable", "sprite"}
+ATTACK_KEYS = {"range", "weight", "cooldown", "if", "tell", "active", "recover", "then", "chain", "depth_max", "magical", "dispellable", "interruptible", "sprite"}
 PHASE_KEYS = {"duration", "move", "hit", "events", "on_start", "on_end", "super_armor", "stagger_immune", "anim", "y",
               "face", "then"}
 
@@ -383,7 +391,9 @@ def engine_vocab_mismatches(code):
         if not m:
             out.append(f"{name} not found in the engine")
             continue
-        keys = set(re.findall(r"(?:^|[,{\s])(\w+):\(e,", m.group(1)))
+        body = m.group(1)
+        extra = re.search(r"const " + name + r"_A2=\{(.*?)\n(?:const |Object)", A2_ENGINE.read_text(encoding="utf-8"), re.S) if A2_ENGINE.is_file() else None
+        keys = set(re.findall(r"(?:^|[,{\s])(\w+):\(e,", body + ("\n" + extra.group(1) if extra else "")))
         if keys != mine:
             out.append(f"{name}: engine only {sorted(keys - mine)}, validator only {sorted(mine - keys)}")
     return out
