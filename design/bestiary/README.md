@@ -6,10 +6,14 @@
 **Status:** planning only. No enemy, AI module, level, engine code or art was changed by this pass.
 **AI pass (2026-12-21):** Book One roster AI (engine S02/S04/S05/S06/S11/S12 partial, 24 modules, 42 enemy files, draft numbers): [AI_PASS_2026-12-21.md](AI_PASS_2026-12-21.md).
 
+**Detailed attack/animation review (2026-12-26):** [ATTACK_ANIMATION_REVIEW_2026-12-26.md](ATTACK_ANIMATION_REVIEW_2026-12-26.md) is the newer author-approved checkpoint for 55 existing archetypes (seven complete families plus Shambler, Revenant, Skeleton); supersedes conflicting individual attack/animation proposals, not existing named boss outcomes or lore gates. [Whisper library](whisper_library.json) holds approved exact quote text and event-gating requirements. All changes in this pass are design-only. Earlier integration audit below is historical, not a current implementation inventory; see the new checkpoint and Act II systems/greybox for updated coverage.
+
 ## How to read this folder
 | File | What it is | Authority |
 |---|---|---|
 | `BESTIARY.md` | The approved roster, lore rules and production notes | **Canon for enemy design.** Read §1 before touching any enemy. |
+| `ATTACK_ANIMATION_REVIEW_2026-12-26.md` | Latest approved attacks, AI, animation estimates, shared rendering/FX and review progress | Newest detailed review for its 55 entries |
+| `whisper_library.json` | Approved centralized quote bank, source and gating policy | Planning data; never load as-is |
 | `enemy_catalog.json` | The same roster as data | Planning aid only. **Never loaded by the engine or used as a registry.** |
 | `catalog_mapping.csv` | Each of the 178 entries → phase, priority, Book One use, runtime id, existing art, reusable parts, engine systems, art package | This pass's recommendation; edit as decisions land. |
 | `engine_systems.csv` | Reusable engine capabilities S01–S19 | Proposal |

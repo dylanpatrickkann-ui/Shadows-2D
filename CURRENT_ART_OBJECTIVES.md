@@ -1,8 +1,10 @@
 # Current art objectives
 
 **Last reviewed:** 2026-12-25 (Act I plays end to end; visible gaps in play order: [polish backlog](design/levels/act_one_polish_backlog.md), section 2. 2026-12-24: Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
-**Current focus:** Complete and polish Act I / Haven through the fall of the Blue Rose.
+**Current focus:** Act II / the Empire; the author accepted the end-to-end Act I pre-alpha vertical slice and deferred broader sprite-style normalization until pose coverage is known. Retain outstanding Act I polish and existing art approvals below.
 **Purpose:** Read this first when asked what art we need, what to generate next, or where art production left off. This is a short, living priority list, not a duplicate asset registry or a claim that every listed proposal is author-approved.
+
+**Enemy production planning (2026-12-26):** [55 approved enemy attack and animation designs](design/bestiary/ATTACK_ANIMATION_REVIEW_2026-12-26.md) now provide the body animation estimates, reusable foundations and procedural rendering requirements for Act II and future books. [Central whisper library](design/bestiary/whisper_library.json) is design-only. Prioritize actual Act II encounter dependencies; audit runtime art before drawing, and reuse elemental, mechanical and combined Beyond FX rather than duplicating effects. No new art was produced or integrated by the review.
 
 ## Status and workflow
 
