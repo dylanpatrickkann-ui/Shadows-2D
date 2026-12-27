@@ -16,7 +16,9 @@ func _initialize() -> void:
 	main.menu = false
 	var w = main.world
 	if a.has("--files"):
-		main.assets.only = JSON.parse_string(FileAccess.get_file_as_string(a[a.find("--files") + 1]))
+		var list: String = a[a.find("--files") + 1]
+		main.assets.only = JSON.parse_string(FileAccess.get_file_as_string(list))
+		w.c.load_bundle(list.get_base_dir().path_join("content.json"))     # the masters the build carries, not the project's
 	w.seeded = true
 	w.hero = T["start"]["hero"]
 	w.rng = float(T["seed"])

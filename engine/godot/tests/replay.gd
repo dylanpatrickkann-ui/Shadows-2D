@@ -1,5 +1,5 @@
 extends SceneTree
-## godot --headless --path engine/godot -s tests/replay.gd -- <repo root> <out.json> [level ...]
+## godot --headless --path engine/godot -s tests/replay.gd -- <repo root> <out.json> [level ...] [--content <content.json of a build>]
 ## Replays the inputs recorded from the page (tools/godot/oracle.py traces) and compares the state after every step.
 
 const Content := preload("res://runtime/content.gd")
@@ -10,9 +10,12 @@ const TOL := 0.002        # logical px; the reference is written with 4 decimals
 func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	var c := Content.new()
-	if not c.load_bundle():
+	var k := a.find("--content")
+	if not (c.load_bundle(a[k + 1]) if k >= 0 else c.load_bundle()):
 		quit(2)
 		return
+	if k >= 0:
+		a = a.slice(0, k)
 	var out := {}
 	var files := Array(DirAccess.get_files_at(a[0] + "/tests/godot/golden")).filter(func(f): return f.ends_with(".trace.json.gz"))
 	for f in files:

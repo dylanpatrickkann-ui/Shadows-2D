@@ -26,18 +26,27 @@ NAME = {"windows": "Shadows2D.exe", "linux": "Shadows2D.x86_64", "macos": "Shado
 
 
 def campaign_only(data):
+    """Drops the levels outside the campaign, with the dialogue and cinematics only they use. What a campaign level names stays, whichever
+    folder it lives in: Level 1 plays the breakfast scene of the retired level2_breakfast."""
     keep = set(data["CAMPAIGN"]["levels"])
+    away = {}
     for d in (ROOT / "content/levels").iterdir():
         if d.name in keep or not d.is_dir():
             continue
         for f in d.rglob("*.json"):
+            kind = {"dialogue": "dialogue", "cinematic": "CINE"}.get(f.name.split(".")[-2])
             i = json.loads(f.read_text(encoding="utf-8")).get("id")
-            kind = f.name.split(".")[-2]
-            if kind in ("dialogue", "cinematic"):
-                data["dialogue" if kind == "dialogue" else "CINE"].pop(i, None)
+            if kind and i in data[kind]:
+                away[kind, i] = data[kind].pop(i)
     data["levels"] = {k: v for k, v in data["levels"].items() if k in keep}
     data["tables"]["levels"] = {k: v for k, v in data["tables"]["levels"].items() if k in keep}
     data["QUESTS"] = {}          # no quest belongs to Act I; the quest runtime is not ported yet
+    text = json.dumps(data) + "".join(f.read_text(encoding="utf-8") for f in (GD / "runtime").glob("*.gd"))
+    while back := [q for q in away if f'"{q[1]}"' in text]:
+        for kind, i in back:
+            data[kind][i] = away.pop((kind, i))
+            text += json.dumps(data[kind][i])
+            print(f"kept for the campaign: {kind} {i}")
     return data
 
 
@@ -56,6 +65,17 @@ def artwork(data):
     return {p for p in bc.assets_of(data) if p not in unused} | named & {p for p in named if (ROOT / p).is_file()}
 
 
+def plays(content):
+    """The recorded campaign, replayed on the masters the build will carry: a line, scene or room left out stops the export."""
+    out = OUT / "replay.json"
+    subprocess.run([GODOT, "--headless", "--path", str(GD), "-s", "tests/replay.gd", "--", str(ROOT), str(out), "act1", "--content", str(content)],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    r = json.loads(out.read_text(encoding="utf-8"))["act1"]
+    if r.get("first"):
+        raise SystemExit(f"the build's content does not play like the page: {json.dumps(r['first'], ensure_ascii=False)[:400]}")
+    print(f"the whole act plays on the build's content ({r['steps']} steps)")
+
+
 def main():
     if not GODOT:
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
@@ -68,6 +88,7 @@ def main():
     data = campaign_only(json.loads((GD / "data/content.json").read_text(encoding="utf-8")))
     packs = json.loads((GD / "data/packs.json").read_text(encoding="utf-8"))
     (OUT / "content.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    plays(OUT / "content.json")
     files = {"data/content.json": OUT / "content.json", "data/packs.json": GD / "data/packs.json"}
     for p in sorted(artwork(data)):
         files["data/" + packs[p][0] if p in packs else p] = GD / "data" / packs[p][0] if p in packs else ROOT / p
