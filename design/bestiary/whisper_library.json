@@ -1,0 +1,529 @@
+{
+  "format": "shadows2d.whisper_library.planning/1",
+  "status": "approved text; planning data only — not an engine schema or loaded content",
+  "scope": "Character-directed fictional dialogue; shared by Beyond entities, whispers, hallucinations, Mist and Sanity slippage. Rare Emissary dialogue encounter-specific.",
+  "selection_contract": {
+    "character": "Use the controlled protagonist (or an explicitly authored recipient). No real-user personalization.",
+    "source": "Author chooses sources and delivery per quote; must respect active manifestation and chapter gate. Never manifest creatures prematurely.",
+    "narrative_gate": "Empty flags on needs_author_event_mapping mean BLOCKED, not unrestricted. The specific event and actual flag IDs need review; do not invent them. General lines still obey contextual source gates.",
+    "sanity": "Sanity thresholds apply only to warlock characters. Unset numeric values remain open. Sophetia receives perceptual/narrative effects.",
+    "frequency": "Support cooldown, common/rare/one-time and avoidance of repetitions. Unset values are not approved tuning.",
+    "delivery": "Audible whisper, spatialized overlapping voices or hallucinated text, with subtitles/accessibility and proximity volume. Essential combat UI stays readable.",
+    "tone": "Suggested classification only, not approved timing.",
+    "safety": "Do not disclose future abilities, identity or plot revelations before authored story gates."
+  },
+  "entries": [
+    {
+      "id": "evan_01",
+      "character": "evan",
+      "quote": "You could paint the world better.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "temptation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_02",
+      "character": "evan",
+      "quote": "Erase your mistakes.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "temptation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_03",
+      "character": "evan",
+      "quote": "You could fix him.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "temptation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_04",
+      "character": "evan",
+      "quote": "Why does it hurt to care?",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_01",
+      "character": "alex",
+      "quote": "Failure.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "mockery",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_02",
+      "character": "alex",
+      "quote": "Waste.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "mockery",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_03",
+      "character": "alex",
+      "quote": "Addict.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "mockery",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_04",
+      "character": "alex",
+      "quote": "He deserves better.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_05",
+      "character": "alex",
+      "quote": "Wouldn't it feel good to stop fighting?",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "temptation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_01",
+      "character": "sophetia",
+      "quote": "You followed orders.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_02",
+      "character": "sophetia",
+      "quote": "Did that make it right?",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_03",
+      "character": "sophetia",
+      "quote": "How many did you save?",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_04",
+      "character": "sophetia",
+      "quote": "You knew.",
+      "approval": "approved_whisperer_review",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_05",
+      "character": "evan",
+      "quote": "You could have prevented it",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_06",
+      "character": "evan",
+      "quote": "Why did you want to die?",
+      "approval": "author_verbatim",
+      "tone_suggested": "revelation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_07",
+      "character": "evan",
+      "quote": "You hate him, don't you?",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_08",
+      "character": "evan",
+      "quote": "You let this happen",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_09",
+      "character": "evan",
+      "quote": "You'll give in, too",
+      "approval": "author_verbatim",
+      "tone_suggested": "temptation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "evan_10",
+      "character": "evan",
+      "quote": "You pulled him back",
+      "approval": "author_verbatim",
+      "tone_suggested": "revelation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_06",
+      "character": "alex",
+      "quote": "You ruined everything",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_07",
+      "character": "alex",
+      "quote": "Alex is pathetic. The Wolf will be magnificent",
+      "approval": "author_verbatim",
+      "tone_suggested": "temptation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_08",
+      "character": "alex",
+      "quote": "You will never get better",
+      "approval": "author_verbatim",
+      "tone_suggested": "mockery",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_09",
+      "character": "alex",
+      "quote": "One more hit, one more drink",
+      "approval": "author_verbatim",
+      "tone_suggested": "temptation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_10",
+      "character": "alex",
+      "quote": "All your fault",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "general_after_authored_source_gate",
+        "required_event_flags": [],
+        "note": "Respect source story gates, protagonist knowledge and context."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "alex_11",
+      "character": "alex",
+      "quote": "Your love is poison",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_05",
+      "character": "sophetia",
+      "quote": "The dead call your name",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_06",
+      "character": "sophetia",
+      "quote": "Will this ease your guilt?",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_07",
+      "character": "sophetia",
+      "quote": "Just following orders",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_08",
+      "character": "sophetia",
+      "quote": "You gave them your life. And what did they offer in return?",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_09",
+      "character": "sophetia",
+      "quote": "You think you can save them?",
+      "approval": "author_verbatim",
+      "tone_suggested": "accusation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "sophetia_10",
+      "character": "sophetia",
+      "quote": "Those boys are doomed",
+      "approval": "author_verbatim",
+      "tone_suggested": "revelation",
+      "source_policy": "shared_beyond_or_sanity_slippage",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    },
+    {
+      "id": "warlock_kin_01",
+      "character": "warlock_kin",
+      "quote": "Little things, dreaming yourselves human.",
+      "approval": "approved_emissary_example",
+      "tone_suggested": "revelation",
+      "source_policy": "emissary_encounter_only",
+      "narrative_gate": {
+        "status": "needs_author_event_mapping",
+        "required_event_flags": [],
+        "note": "Not eligible until the specific narrative prerequisite is reviewed and mapped to real game flags."
+      },
+      "sanity_threshold": null,
+      "frequency": null,
+      "delivery": null
+    }
+  ]
+}
