@@ -2,7 +2,7 @@
 
 **Design baseline:** 6 December 2026. **Completed behavior review:** 8 December 2026 — see [approved behavior passes and pending proposals](BEHAVIOR_REVIEW_2026-12-08.md). **Scope:** reusable enemy archetypes across Books One through Five, neutral creatures, companions, variants, hazards and select boss references. Individual named bosses remain a separate design pass; see the [Book One boss addendum](BOSS_ADDENDUM.md) for the current encounter roster and review queue.
 
-**Newer detailed author review:** [ATTACK_ANIMATION_REVIEW_2026-12-26.md](ATTACK_ANIMATION_REVIEW_2026-12-26.md) (139 entries) and [whisper library](whisper_library.json). Use these for the approved attack/AI and animation refinements where they conflict with older catalog entries, including Flayed Hound, Emissary, and the expanded individual whispers. The roster, lore, story gates and named boss plans are unchanged.
+**Newer detailed author review:** [ATTACK_ANIMATION_REVIEW_2026-12-26.md](ATTACK_ANIMATION_REVIEW_2026-12-26.md) (all 180 entries accounted for: 179 detailed reviews and Guardian retained as implemented) and [whisper library](whisper_library.json). Use these for the approved attack/AI and animation refinements where they conflict with older catalog entries, including Flayed Hound, Emissary, and the expanded individual whispers. The roster, lore, story gates and named boss plans are unchanged.
 
 ## 1. Canon and cross-cutting rules
 
