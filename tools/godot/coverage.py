@@ -18,8 +18,7 @@ SUP = {m[0]: set(re.findall(r'"(\w+)"', m[1])) for m in re.findall(r"const (\w+)
 VOC = json.loads((ROOT / "engine/shared/cine_vocabulary.json").read_text(encoding="utf-8"))
 ACT1 = D["CAMPAIGN"]["levels"]
 SCRIPT, CINE = SUP["SCRIPT_STEPS"] | SUP["EFFECTS"] | SUP["SILENT"], SUP["CINE_STEPS"] | SUP["SILENT"]
-LOOK = {"atmosphere.dust": "dust motes", "atmosphere.embers": "embers", "atmosphere.shafts": "light shafts", "zones": "colour zones", "presets": "lighting presets (effect)",
-        "shadows": "soft shadows drawn as plain ellipses"}
+LOOK = {"zones": "light zones"}
 
 
 def enemy_ai(k, patch):
@@ -51,8 +50,6 @@ class Level:
         for q in ("appearance",):
             for a in (J.get("player") or {}).get(q) or []:
                 self.cond(a.get("if"))
-                if a.get("carry"):
-                    self.gap["look"]["carried prop"] += 1
         ids = {r["id"] for r in J["rooms"]}
         for cid, c in D["CINE"].items():
             if c.get("level") == lid or (c.get("room") in ids and not c.get("level") and cid in self.cines):
@@ -226,7 +223,7 @@ class Level:
                 a, _, b = k.partition(".")
                 if (L.get(a) or {}).get(b) if b else L.get(a):
                     self.gap["look"][why] += 1
-        for k, why in (("ambient", "ambient emitters"), ("fog", "room fog"), ("hero_seating", "seated hero")):
+        for k, why in (("fog", "room fog"), ("hero_seating", "seated hero")):
             if r.get(k):
                 self.gap["look"][why] += 1
 

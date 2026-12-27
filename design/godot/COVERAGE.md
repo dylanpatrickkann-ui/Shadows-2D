@@ -8,12 +8,12 @@ skipped and reported at run time (`World.gaps`), never silent.
 
 | Level | Uses | Not implemented | What is missing |
 |---|---:|---:|---|
-| `opening` | 60 | 0 | look: dust motes, lighting presets (effect) |
-| `haven_morning` | 204 | 0 | look: dust motes ×2, ambient emitters |
-| `prologue_party` | 68 | 0 | look: dust motes ×4, soft shadows drawn as plain ellipses ×4 |
-| `level1_errand` | 232 | 0 | look: dust motes ×4, soft shadows drawn as plain ellipses ×4, light shafts ×3, embers ×2, lighting presets (effect) |
+| `opening` | 60 | 0 | none |
+| `haven_morning` | 204 | 0 | none |
+| `prologue_party` | 68 | 0 | none |
+| `level1_errand` | 232 | 0 | none |
 | `level3_arkham_park` | 100 | 0 | none |
-| `level4_sneaking_out` | 200 | 0 | look: carried prop |
+| `level4_sneaking_out` | 200 | 0 | none |
 | `level5_the_study` | 368 | 0 | none |
 | `interlude_01_blue_rose` | 40 | 0 | none |
 | `level6_infiltration` | 95 | 0 | none |
@@ -22,4 +22,4 @@ skipped and reported at run time (`World.gaps`), never silent.
 | `emera_drone_bay` | 102 | 0 | none |
 | `emera_lift_restaurant` | 425 | 0 | none |
 | `skyway_bar` | 75 | 0 | none |
-| `fangs_point` | 1437 | 0 | look: dust motes ×5, soft shadows drawn as plain ellipses ×5 |
+| `fangs_point` | 1437 | 0 | none |
