@@ -224,9 +224,7 @@ func _prop(R: E.Room, pr: Dictionary) -> void:
 		b.kind = "prop" if ef else str(nn(m.get("block"), "prop"))
 		var w: float = nn(m.get("w"), 0.0)
 		if w == 0.0:
-			# A placeholder block without an authored "w" gets a NaN width on the page: it never touches anyone (15 props of
-			# Level 1). Kept on purpose, so both engines collide alike; see design/godot/COMPATIBILITY.md "Defects found".
-			w = (jx(pr["w"]) if pr.get("w") != null else NAN) if m.get("block") else maxf(16.0, sw * 0.9)
+			w = jx(pr["w"]) if m.get("block") and pr.get("w") != null else maxf(16.0, sw * 0.9)
 		var dep := 40.0 if m.get("block") else 28.0
 		var z := jz(pr["pos"]["y"])
 		b.x = P.cx - w / 2

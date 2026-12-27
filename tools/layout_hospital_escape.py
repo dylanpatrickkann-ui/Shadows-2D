@@ -157,8 +157,8 @@ subject["triggers"] = [
          F("he_awake"), label="IV stand"),
     beat("he_mirror", (86, 0, 130, 22), [{"script": [{"face": "left"}, pose("face"), {"wait": .5}, say("he_mirror"), {"set_flag": "he_mirror_seen"}]}],
          F("he_awake"), label="Mirror"),
-    beat("he_lights", (226, 0, 300, 34), [say("he_lights"), {"set_flag": "he_lights_on"}], ALL(F("he_awake"), NF("he_lights_on")), on="enter"),
-    beat("he_camera", (360, 34, 426, 70), [say("he_camera"), {"set_flag": "he_camera_seen"}], F("he_awake"), label="Camera"),
+    beat("he_lights", (226, 0, 300, 34), [{"start_dialogue": "he_lights"}, {"set_flag": "he_lights_on"}], ALL(F("he_awake"), NF("he_lights_on")), on="enter"),
+    beat("he_camera", (360, 34, 426, 70), [{"start_dialogue": "he_camera"}, {"set_flag": "he_camera_seen"}], F("he_awake"), label="Camera"),
     beat("he_wake_alex", (280, 22, 392, 46), [{"script": [
         walk(318, 30, "right"), pose("reach"), {"wait": .8}, say("he_alex_falls"), {"set_flag": "he_alex_fell"},
         {"move_to": {"x": J(330), "y": FY(40), "t": .2}}, {"face": "right"}, pose("pair_floor"), {"wait": 1.3}, pose("pair_sit"), {"wait": 1.7},

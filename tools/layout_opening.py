@@ -111,19 +111,19 @@ def narr(id_, title, lines, notes="Approved narration (design/general_design_not
 
 
 SHOTS = [  # (room id, name, plate)
-    ("op_elysium", "Elysium before the fall", SRC + "elysium_before_fall.png"),
-    ("op_fall", "The fall of Elysium", SRC + "elysium_fall.png"),
-    ("op_hall", "Imperial victory hall", SRC + "imperial_victory_hall.png"),
-    ("op_haven", "Haven in hiding", SRC + "dusk_sky.png"),
-    ("op_project", "The Project", SRC + "project_corridor.png"),
-    ("op_alarm", "Alex's alarm", SRC + "alex_alarm_bedroom.png"),
-    ("op_phone", "Alex's phone", SRC + "alex_phone_closeup.png"),
-    ("op_waiting", "Evan waits", SRC + "evan_waiting.png"),
-    ("op_emerges", "Alex emerges", SRC + "alex_emerges.png"),
-    ("op_walk", "Morning walk", SRC + "evan_alex_morning_walk_final.png"),
-    ("op_skatepark", "Afternoon: skatepark", EXT + "opening_skatepark.png"),
-    ("op_sunset", "Sunset: overlook", EXT + "opening_sunset_sketch.png"),
-    ("op_evening", "Evening: approach to the party", EXT + "opening_evening_party.png"),
+    ("op_elysium", "Elysium before the fall", SRC + "elysium_before_fall.webp"),
+    ("op_fall", "The fall of Elysium", SRC + "elysium_fall.webp"),
+    ("op_hall", "Imperial victory hall", SRC + "imperial_victory_hall.webp"),
+    ("op_haven", "Haven in hiding", SRC + "dusk_sky.webp"),
+    ("op_project", "The Project", SRC + "project_corridor.webp"),
+    ("op_alarm", "Alex's alarm", SRC + "alex_alarm_bedroom.webp"),
+    ("op_phone", "Alex's phone", SRC + "alex_phone_closeup.webp"),
+    ("op_waiting", "Evan waits", SRC + "evan_waiting.webp"),
+    ("op_emerges", "Alex emerges", SRC + "alex_emerges.webp"),
+    ("op_walk", "Morning walk", SRC + "evan_alex_morning_walk_final.webp"),
+    ("op_skatepark", "Afternoon: skatepark", EXT + "opening_skatepark.webp"),
+    ("op_sunset", "Sunset: overlook", EXT + "opening_sunset_sketch.webp"),
+    ("op_evening", "Evening: approach to the party", EXT + "opening_evening_party.webp"),
 ]
 # Runtime lighting for painted shots (LightFX, design/rules/room-lighting.md). The plates carry baked light, so the
 # background takes little of it; what it adds is emissive glow, cold dust and a scriptable emergency preset. DRAFT values.

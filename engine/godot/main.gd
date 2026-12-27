@@ -31,6 +31,11 @@ var longest_step := 0.033    ## the page's own limit on one step
 
 
 func _ready() -> void:
+	if OS.has_feature("template"):      # a build: masters, fonts and artwork travel in one file beside the program
+		var here := OS.get_executable_path().get_base_dir()
+		for d in [here, here.path_join("../Resources")]:
+			if FileAccess.file_exists(d.path_join("content.pck")):
+				ProjectSettings.load_resource_pack(d.path_join("content.pck"), false)
 	var c := Content.new()
 	if not c.load_bundle():
 		get_tree().quit(2)
@@ -56,6 +61,8 @@ func _ready() -> void:
 
 func _from_arguments() -> bool:
 	var a := OS.get_cmdline_user_args()
+	if a.has("--smoke"):           # build check: draw one level, save the window, leave with 1 if anything was missing
+		_smoke(a[a.find("--smoke") + 1])
 	var i := a.find("--level")
 	if i < 0:
 		return false
@@ -86,6 +93,12 @@ func _reload() -> void:
 		card = null
 		print("content reloaded")
 		_from_arguments()
+
+
+func _smoke(file: String) -> void:
+	await get_tree().create_timer(3.0).timeout
+	get_viewport().get_texture().get_image().save_png(file)
+	get_tree().quit(1 if world.room == null or not assets.missing.is_empty() else 0)
 
 
 func _process(delta: float) -> void:

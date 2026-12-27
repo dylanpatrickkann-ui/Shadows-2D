@@ -429,7 +429,14 @@ func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, sc
 		at = rig * at
 		rot += rig.get_rotation()
 		sc *= rig.get_scale().x
-	list.append([k, h, list.size(), tx, src, flip, Vector2(q["w"] * sc / src.size.x, q["h"] * sc / src.size.y), q.get("nearest", true), rot, at, Color(tint.r, tint.g, tint.b, alpha), q.get("mat")])
+	var sz := Vector2(q["w"] * sc / src.size.x, q["h"] * sc / src.size.y)
+	var T: Array = assets.packed(q["src"], src)
+	if T[0] != src:
+		if T[0].size.x == 0.0:
+			return
+		at += (Vector2(src.size.x - T[1].x - T[0].size.x if flip else T[1].x, T[1].y) * sz).rotated(rot)
+		src = T[0]
+	list.append([k, h, list.size(), tx, src, flip, sz, q.get("nearest", true), rot, at, Color(tint.r, tint.g, tint.b, alpha), q.get("mat")])
 
 
 func _quad(list: Array, k: float, x: float, y: float, a: float, b: float, col: Color) -> void:

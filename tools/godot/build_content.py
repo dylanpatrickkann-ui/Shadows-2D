@@ -3,7 +3,6 @@
 
     python tools/godot/build_content.py            # engine/godot/data/content.json + assets.json (generated, not committed)
     python tools/godot/build_content.py --check    # fail when the generated files are out of date
-    python tools/godot/build_content.py --pack DIR # also copy the artwork the exported levels use (for a standalone export)
 
 There is one content pipeline: every value comes from tools/proto_map.py through the functions of tools/build_prototype.py
 (same files, same transforms, same cinematic compiler), so the two engines can never read different data. No level, room or
@@ -13,7 +12,6 @@ engine_tables.json (tools/godot/oracle.py tables).
 import argparse
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -83,15 +81,62 @@ def assets_of(data):
     return {p: [(ROOT / p).stat().st_size, *bp.image_size(ROOT / p)] for p in paths if (ROOT / p).is_file()}
 
 
+def pack_atlases(paths):
+    """Character sheets without their empty space: data/packs/<name>.webp (lossless) + packs.json {path: [file, cell w, cell h, columns, [x, y, w, h, ox, oy] ...]}.
+
+    The boxes are the page's own trim table (tools/atlas_trim.py), so both engines drop exactly the same transparent pixels."""
+    import atlas_trim
+    import numpy as np
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    out, d = {}, GD / "data" / "packs"
+    d.mkdir(parents=True, exist_ok=True)
+    table, _ = atlas_trim.refresh(write=False)
+    made = 0
+    for rel, e in table.items():
+        if rel not in paths:
+            continue
+        cw, ch, cols, n = e["grid"]
+        B = [e["boxes"][i * 4:i * 4 + 4] for i in range(n)]
+        area = sum(b[2] * b[3] for b in B)
+        if not area or area > 0.6 * cw * ch * cols * -(-n // cols):
+            continue
+        width = min(4096, max(max(b[2] for b in B), -(-int((area * 1.15) ** .5) // 8) * 8))
+        x = y = row = 0
+        at = [None] * n
+        for i in sorted(range(n), key=lambda i: (-B[i][3], i)):      # shelves, tallest first
+            w, h = B[i][2:]
+            if x + w > width:
+                x, y, row = 0, y + row, 0
+            at[i] = (x, y)
+            x, row = x + w, max(row, h)
+        file = f"{Path(rel).stem}.{e['sha256'][:10]}.webp"
+        if not (d / file).exists():
+            im = np.asarray(Image.open(ROOT / rel).convert("RGBA"))
+            page = np.zeros((y + row, width, 4), np.uint8)
+            for i, (bx, by, w, h) in enumerate(B):
+                if w:
+                    X, Y = i % cols * cw + bx, i // cols * ch + by
+                    page[at[i][1]:at[i][1] + h, at[i][0]:at[i][0] + w] = im[Y:Y + h, X:X + w]
+            Image.fromarray(page).save(d / file, lossless=True, exact=True, method=2)
+            made += 1
+        out[rel] = [f"packs/{file}", cw, ch, cols, [[*at[i], b[2], b[3], b[0], b[1]] for i, b in enumerate(B)]]
+    keep = {Path(v[0]).name for v in out.values()}
+    for f in d.glob("*.webp"):
+        if f.name not in keep:
+            f.unlink()
+    return out, made
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--pack", type=Path)
     a = ap.parse_args()
     data = build()
     assets = assets_of(data)
-    out = {"content.json": data, "assets.json": assets}
-    (GD / "data").mkdir(parents=True, exist_ok=True)
+    packs, made = pack_atlases(assets)
+    out = {"content.json": data, "assets.json": assets, "packs.json": packs}
+    (GD / "data" / ".gdignore").touch()       # read as plain files, never imported
     stale = []
     for name, v in out.items():
         text, f = json.dumps(v, ensure_ascii=False, separators=(",", ":")), GD / "data" / name
@@ -103,12 +148,7 @@ def main():
         raise SystemExit("out of date: " + ", ".join(stale) + " (python tools/godot/build_content.py)")
     print(f"Godot bundle: {len(data['levels'])} levels, {len(data['dialogue'])} dialogues, {len(data['CINE'])} cinematics, "
           f"{len(data['frames'])} kit frames, {len(assets)} images ({sum(v[0] for v in assets.values()) / 1e6:.0f} MB)"
-          + ("; wrote " + ", ".join(stale) if stale and not a.check else "; up to date"))
-    if a.pack:
-        for p in assets:
-            (a.pack / p).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(ROOT / p, a.pack / p)
-        print(f"packed {len(assets)} images into {a.pack}")
+          + f", {len(packs)} trimmed sheets" + (f" ({made} new)" if made else "") + ("; wrote " + ", ".join(stale) if stale and not a.check else "; up to date"))
 
 
 if __name__ == "__main__":

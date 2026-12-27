@@ -1,5 +1,5 @@
 extends SceneTree
-## xvfb-run godot --path engine/godot --fixed-fps 30 -s tests/play.gd -- <repo root> <out.json> --level <id>
+## xvfb-run godot --path engine/godot --fixed-fps 30 -s tests/play.gd -- <repo root> <out.json> --trace <id> [--files build/godot/export/files.json]
 ## The real main scene, clock and input map: the recorded keys arrive as InputEventKey, and the level must end where the page's does.
 
 const Replay := preload("res://tests/replay.gd")
@@ -13,14 +13,17 @@ func _initialize() -> void:
 	root.add_child.call_deferred(main)
 	await main.ready
 	main.set_process(false)         # stepped by hand below, so a comparison always follows its own frame
+	main.menu = false
 	var w = main.world
+	if a.has("--files"):
+		main.assets.only = JSON.parse_string(FileAccess.get_file_as_string(a[a.find("--files") + 1]))
 	w.seeded = true
 	w.hero = T["start"]["hero"]
 	w.rng = float(T["seed"])
-	w.start_level(a[3])
+	w.start_level(T["level"])
 	w.rng = float(T["seed"])
 	RenderingServer.render_loop_enabled = false     # with --fixed-fps: 1/30 s of game per frame, nothing drawn until the end
-	var code := {"left": KEY_LEFT, "right": KEY_RIGHT, "up": KEY_UP, "down": KEY_DOWN, "use": KEY_E, "attack": KEY_J, "dash": KEY_SHIFT, "inv": KEY_ESCAPE, "utility": KEY_U, "jump": KEY_SPACE, "board": KEY_B, "switch": KEY_C}
+	var code := {"left": KEY_LEFT, "right": KEY_RIGHT, "up": KEY_UP, "down": KEY_DOWN, "use": KEY_E, "attack": KEY_J, "dash": KEY_SHIFT, "inv": KEY_ESCAPE, "utility": KEY_U, "jump": KEY_SPACE, "board": KEY_B, "switch": KEY_C, "continue_card": KEY_E}
 	var ki := 0
 	var first = null
 	var i := 0
@@ -35,8 +38,11 @@ func _initialize() -> void:
 		main._process(T["dt"])
 		if i % 30 == 0:
 			await process_frame     # lets threaded picture loads finish
-		if w.level != T["level"] or not w.running:
+		if not T["whole"] and (w.level != T["level"] or not w.running):
 			break
+		if not w.running:
+			i += 1
+			continue
 		var why = Replay.diff(w, T, T["states"][i])
 		if why != null:
 			first = {"step": i, "why": why, "room": w.rk}

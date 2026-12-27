@@ -7,23 +7,26 @@ var root := ""              ## folder the repo paths are relative to
 var tex := {}               ## path -> ImageTexture
 var used := {}              ## path -> serial of the last room that needed it
 var serial := 0
-var budget := 512 * 1048576
+var budget := 272 * 1048576   ## artwork only; with about 130 MB of render targets this stays near the 400 MB of engine/shared/asset_policy.json
 var bytes := 0
 var missing := {}
+var only := {}              ## tests: the files a build carries; anything else counts as missing
 var pending := {}           ## path -> [task id, box]
 var regions := {}
+var packs := {}             ## sheet path -> [file, cell w, cell h, columns, boxes]: sheets without their empty space
+var sizes := {}             ## path -> bytes on the graphics card
 
 
 func _init(content) -> void:
 	c = content
-	# in the repo the project sits two folders below the artwork; an exported build has it packed under res://assets
-	root = ProjectSettings.globalize_path("res://").path_join("../..").simplify_path()
-	if not DirAccess.dir_exists_absolute(root.path_join("art")):
-		root = OS.get_executable_path().get_base_dir().path_join("assets")
+	if FileAccess.file_exists("res://data/packs.json"):
+		packs = JSON.parse_string(FileAccess.get_file_as_string("res://data/packs.json"))
+	# in the repo the project sits two folders below the artwork; a build carries it in content.pck under the same paths
+	root = "res://" if OS.has_feature("template") else ProjectSettings.globalize_path("res://").path_join("../..").simplify_path()
 
 
 func _decode(path: String, box: Array) -> void:
-	var im := read(root.path_join(path))
+	var im := read("res://data/" + packs[path][0] if packs.has(path) else root.path_join(path))
 	if im != null:
 		if im.get_format() != Image.FORMAT_RGBA8:
 			im.convert(Image.FORMAT_RGBA8)
@@ -32,7 +35,7 @@ func _decode(path: String, box: Array) -> void:
 		box[0] = im
 
 
-## By content, not by name: 13 plates of the opening are WebP files called .png. Browsers look at the bytes; Image.load does not.
+## By content, not by name: a file's extension is not always its format.
 static func read(file: String) -> Image:
 	var b := FileAccess.get_file_as_bytes(file)
 	if b.size() < 16:
@@ -50,6 +53,9 @@ static func read(file: String) -> Image:
 
 func request(path: String, mip := false) -> void:
 	if path == "" or tex.has(path) or pending.has(path) or missing.has(path):
+		return
+	if not only.is_empty() and not only.has("data/" + packs[path][0] if packs.has(path) else path):
+		missing[path] = true
 		return
 	var box := [null, mip]
 	pending[path] = [WorkerThreadPool.add_task(_decode.bind(path, box)), box]
@@ -72,8 +78,10 @@ func _finish(path: String) -> void:
 		push_error("missing artwork " + path)
 		return
 	tex[path] = ImageTexture.create_from_image(q[1][0])
-	bytes += q[1][0].get_data_size()
-	used[path] = serial
+	sizes[path] = q[1][0].get_data_size()
+	bytes += sizes[path]
+	if not used.has(path):
+		used[path] = serial
 
 
 func texture(path: String, mip := false) -> ImageTexture:
@@ -81,6 +89,8 @@ func texture(path: String, mip := false) -> ImageTexture:
 		if missing.has(path):
 			return null
 		request(path, mip)
+		if missing.has(path):
+			return null
 		_finish(path)
 	return tex.get(path)
 
@@ -98,6 +108,15 @@ func cell(kind: String, sheet: String, frame: String) -> Array:
 		out = [a["src"], Rect2((q[1] % col) * a["cw"], (q[1] / col) * a["cell"], a["cw"], a["cell"]), a["cw"] / a["res"], a["cell"] / a["res"]]
 	regions[key] = out
 	return out
+
+
+## where a cell's drawing sits: [region, offset in the cell]. The cell itself when its sheet is not packed.
+func packed(path: String, src: Rect2) -> Array:
+	var P = packs.get(path)
+	if P == null:
+		return [src, Vector2.ZERO]
+	var b: Array = P[4][int(src.position.y / P[2]) * int(P[3]) + int(src.position.x / P[1])]
+	return [Rect2(b[0], b[1], b[2], b[3]), Vector2(b[4], b[5])]
 
 
 ## what a room shows: paintings, kit atlases and character sheets, read from the content itself
@@ -153,21 +172,29 @@ func enter_room(w) -> void:
 	poll_for(need)
 	for k in need:
 		used[k] = serial
+	_release(budget)
+	if bytes > budget * 0.8:       # a heavy room: what comes next is read when it is entered
+		return
 	var near := {}
 	for ex in w.room.exits:
 		if w.rooms.has(ex.get("to_room")):
 			near.merge(room_art(w, w.rooms[ex["to_room"]]))
 	for k in near:
-		request(k, near[k])
-		used[k] = serial
-	if bytes > budget:
-		var L := tex.keys()
-		L.sort_custom(func(a, b): return used.get(a, 0) < used.get(b, 0))
-		for k in L:
-			if bytes <= budget or used.get(k, 0) >= serial:
-				break
-			bytes -= tex[k].get_image().get_data_size() if tex[k].has_mipmaps() else tex[k].get_width() * tex[k].get_height() * 4
-			tex.erase(k)
+		if not need.has(k):
+			request(k, near[k])
+			used[k] = serial - 0.5
+
+
+func _release(limit: float) -> void:       ## oldest first, never what the present room needs
+	if bytes <= limit:
+		return
+	var L := tex.keys()
+	L.sort_custom(func(a, b): return used.get(a, 0) < used.get(b, 0))
+	for k in L:
+		if bytes <= limit or used.get(k, 0) >= serial:
+			break
+		bytes -= sizes[k]
+		tex.erase(k)
 
 
 func poll_for(need: Dictionary) -> void:

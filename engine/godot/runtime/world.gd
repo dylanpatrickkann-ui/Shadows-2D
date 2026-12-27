@@ -285,7 +285,8 @@ func start_level(id: String, carry = null, from = null) -> bool:
 		cinema.queued = ef["cinematic"]
 	events.hook("level_start")
 	snap_cam()
-	t = 0.0     # last_tap is not cleared, as on the page: see design/godot/COMPATIBILITY.md "Defects found" (dash after a level change)
+	t = 0.0
+	last_tap = {"k": "", "t": -9.0}
 	var gt = LV.get("goalText")
 	if gt:
 		var ti = LV.get("title")

@@ -51,6 +51,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--pictures", action="store_true")
+    ap.add_argument("--build", action="store_true", help="play the whole act with only the files of the last export (tools/godot/export.py)")
     ap.add_argument("--reuse-page-pictures", action="store_true", help="keep build/godot/frames_js from the last run")
     ap.add_argument("--level", action="append", default=[])
     a = ap.parse_args()
@@ -81,9 +82,14 @@ def main():
 
     if a.live:
         lv = (a.level or ["haven_morning"])[0]
-        godot("play.gd", OUT / "play.json", "--level", lv, window=True, flags=("--fixed-fps", "30"))
+        godot("play.gd", OUT / "play.json", "--trace", lv, window=True, flags=("--fixed-fps", "30"))
         p = result(OUT / "play.json")
         check(f"live {lv}", bool(p) and p["first"] is None and p["matched"] >= p["steps"] - 1 and not p["missing"], json.dumps(p))
+    if a.build:
+        (OUT / "play.json").unlink(missing_ok=True)
+        godot("play.gd", OUT / "play.json", "--trace", "act1", "--files", OUT / "export/files.json", window=True, flags=("--fixed-fps", "30"))
+        p = result(OUT / "play.json")
+        check("build files, whole act", bool(p) and p["first"] is None and p["matched"] >= p["steps"] - 1 and not p["missing"], json.dumps(p))
     if a.pictures:
         shutil.rmtree(OUT / "frames_gd", ignore_errors=True)
         if not a.reuse_page_pictures:

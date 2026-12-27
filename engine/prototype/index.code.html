@@ -1851,7 +1851,7 @@ function animPhase(pr){if(pr.anim_phase!=='random')return pr.anim_phase||0;let h
 function addProp(R,pr){const m=PROPMAP[pr.label]||{parts:[],block:'crate'};const cx=jx(pr.pos.x),zf=jz(pr.pos.y);
   let sw=0,sh=0;for(const[r,c]of m.parts){const q=PROPR[r+'_'+c];if(q){sw=Math.max(sw,q[2]*m.s);sh=Math.max(sh,q[3]*m.s)}}
   const ef=pr.sprite&&HENV.frames[pr.sprite],oldH=pr.height!=null?pr.height*K:(m.h||Math.round((sh+(m.pole||0))*.85)||40);if(ef){sw=ef.w;sh=ef.h}
-  const w=m.w||(m.block?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
+  const w=m.w||(m.block&&pr.w!=null?jx(pr.w):Math.max(16,sw*.9)),dep=m.block?40:28;
   const P={ambientMotion:!pr.solid&&pr.ambient_motion?{...pr.ambient_motion,x0:cx,e0:(pr.elev||0)*K}:null,pivotTop:pr.ambient_motion?.pivot==='top',blend:pr.blend||null,anims:pr.anims||(pr.anim&&HANIM[pr.anim]?{[pr.anim]:HANIM[pr.anim]}:null),animName:pr.anim||null,animT:-animPhase(pr),visualScale:pr.scale??1,flipX:!!pr.flip_x,unlit:!!pr.unlit,haze:pr.haze||null,repair:pr.repair||null,arcane:pr.arcane||null,steal:pr.steal||null,examine:pr.examine||null,telekinesis:pr.telekinesis||null,sketch:pr.sketch||null,breakable:pr.breakable||null,scry:pr.scry||null,a2box:!!pr.placeholder_box,strength:pr.strength||null,tags:pr.tags||[],id:pr.id||null,cond:pr.if||null,hid:!!pr.hidden,elev:(pr.elev||0)*K,jxp:pr.pos.x,jyp:pr.pos.y,layer:pr.layer||null,states:pr.states||null,top:pr.on_top?{of:pr.on_top.of,dx:jx(pr.on_top.x||0),inset:(pr.on_top.inset||0)*K}:null,wy:FT+jz(pr.pos.y),label:pr.label,cx,zf:zf+(pr.depth_offset==null?4:jx(pr.depth_offset)),sortOff:jx(pr.sort_offset||0),   // sort_offset: paint order only (room editor), depth_offset also moves the art
     composite:pr.composite?{...pr.composite,image:paintedImage(pr.composite.image)}:null,
     m,sw,sh,solid:pr.solid,env:ef?pr.sprite:null,wall:!!ef&&(ef.role==='entrance'||ef.role==='door')};R.props.push(P);
@@ -4509,7 +4509,7 @@ function reset(carry,from){if(typeof CX!=='undefined'&&CX)cxCancel('reset');   /
   }
   a2Restore(carry,s,sr);S.folInit=true;if(!carry||!carry.restore)EncounterFX.onLevelStart(ROOMS,encHost());
   for(const k in ROOMS)for(const e of ROOMS[k].enemies||[])initEnemy(e);
-  quakeT=0;pcReset();MOT={rk:null};S.evQ=[];enter(sr);S.folInit=false;folSync();if(EF&&EF.cinematic)S.cineQ=EF.cinematic;if(LEVEL==='bossarena'&&arenaConfig.boss==='guardian')gfxNeed();evHook('level_start',{});snapCam();t=0;startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
+  quakeT=0;pcReset();MOT={rk:null};S.evQ=[];enter(sr);S.folInit=false;folSync();if(EF&&EF.cinematic)S.cineQ=EF.cinematic;if(LEVEL==='bossarena'&&arenaConfig.boss==='guardian')gfxNeed();evHook('level_start',{});snapCam();t=0;lastTap={k:'',t:-9};startTime=performance.now();if(LV.goalText)toast={t:LV.title?4.6:3.6,s:(LV.title?LV.title+'  ·  ':'')+'Goal: '+LV.goalText};
 }
 function initEnemy(e,spawn){const es=enemyStats(e);Object.assign(e,{hp:es.hp,max:es.hp,intent:null,y:44,state:'idle',t:0,face:-1,flash:0,kb:0,kbz:0,dead:false,deadT:0,hitDone:false,cvx:0,cvz:0,tw:0,sx:e.sx??e.x,sz:e.sz??e.z});e.x=e.sx;e.z=e.sz;
   e.status=null;e.ctlImm=0;e.absorb=null;e.rally=null;e.expose=0;e.tgt=null;e.nonlethal=0;e.restrained=0;e.deathFired=0;e.encDeath=0;e.killCredited=0;e.yielded=0;e.gone=0;e.root=null;e.pull=null;e.deferred=null;e.vuln=null;if(ENEMIES[e.k]&&ENEMIES[e.k].ai)aiInit(e,spawn)}   // data-driven AI (design/rules/enemy-ai.md)
