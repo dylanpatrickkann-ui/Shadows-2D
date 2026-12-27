@@ -180,7 +180,7 @@ def targets(root=None):
                     ["tools/validate.py", "tools/ai_checks.py", "tools/schemas.py", "tools/charfx.py", "tools/cinefx.py", "engine/shared/cine_vocabulary.json",
                      "tools/narrcore.py", "tools/dialoguefx.py", "tools/flagindex.py", "tools/questfx.py", "tools/worldfx.py", "tools/world_templates.json"], [],
                     cmd=[sys.executable, "tools/validate.py"], after=art_targets, note="content validation (must print OK)"))
-    T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "engine/shared/*.json", "content/**", "content/*", "art/atlases/prototype/*.json",
+    T.append(Target("prototype", "game", ["engine/prototype/index.code.html", "engine/shared/*.js", "engine/shared/*.json", "content/**", "content/*", "art/registry.json", "tools/registry.py", "art/atlases/prototype/*.json",
                                           "@engine_assets"],
                     ["tools/build_prototype.py", "tools/proto_map.py", "tools/extract_prototype.py", "tools/cinefx.py"],
                     ["engine/prototype/index.html", "build/prototype_assets.json"], cmd=[sys.executable, "tools/build_prototype.py", "--report"],
@@ -233,7 +233,7 @@ def targets(root=None):
 def engine_assets(root):
     code = (Path(root) / "engine/prototype/index.code.html").read_text(encoding="utf-8")
     found = set(re.findall(r"@asset:([\w./-]+)", code))
-    for p in list((Path(root) / "content/levels").rglob("*.json")) + list((Path(root) / "art/atlases/prototype").glob("*.json")):
+    for p in list((Path(root) / "content/levels").rglob("*.json")) + list((Path(root) / "art/atlases/prototype").glob("*.json")) + [Path(root) / "art/registry.json"]:
         try:
             found |= set(re.findall(r"@asset:([\w./-]+)", p.read_text(encoding="utf-8")))
             found |= set(re.findall(r'"(art/[\w./-]+\.(?:png|webp|jpg))"', p.read_text(encoding="utf-8")))
