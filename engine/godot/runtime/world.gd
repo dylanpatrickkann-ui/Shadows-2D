@@ -2,7 +2,7 @@ extends RefCounted
 ## The game: one step(dt) per frame, no nodes, no drawing. engine/godot/view draws it, tests replay it without a window.
 ## A port of step() and the systems it calls in engine/prototype/index.code.html, in the same order, because the order is
 ## observable (random numbers, triggers, hand-overs). Numbers come from the content bundle; none are written here that the
-## page does not also hold as code (engine/godot/tables/engine_tables.json holds those).
+## page does not also hold as code (tools/registry.py works those out).
 
 const E := preload("res://runtime/entities.gd")
 const RB := preload("res://runtime/room_builder.gd")
@@ -1102,13 +1102,12 @@ func _go(o: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------ barks, wandering NPCs, followers
-const KEYNAME := {"attack": "J", "dash": "Shift", "jump": "Space", "use": "E", "utility": "U", "inv": "I", "move": "WASD or the arrow keys"}
 
 
-static func key_text(s) -> String:
+func key_text(s) -> String:
 	var out := str(s)
-	for k in KEYNAME:
-		out = out.replace("{key:%s}" % k, KEYNAME[k])
+	for k in c.data["KEYNAME"]:
+		out = out.replace("{key:%s}" % k, c.data["KEYNAME"][k][0])
 	return out
 
 

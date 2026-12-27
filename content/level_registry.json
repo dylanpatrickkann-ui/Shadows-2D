@@ -1,0 +1,40 @@
+{
+ "format": "shadows2d.level_registry/1",
+ "_notes": "What a level's own file cannot say. Every other setting comes from <id>.level.json by one rule (tools/registry.py level_settings; design/rules/art-registry.md). A new level needs no line here. key: short name older saves, tests and the page use; null switches a derived setting off.",
+ "levels": {
+  "test_lighting": {"key": "littest"},
+  "fangs_point": {"key": "fangs"},
+  "haven_morning": {"key": "morning", "freshNext": true, "goalText": null},
+  "prologue_party": {"key": "party", "title": null},
+  "test_utilities": {"key": "utiltest", "goal": null},
+  "hospital_awakening": {"key": "awakening"},
+  "maintenance_room": {"key": "maintenance"},
+  "emera_drone_bay": {"key": "bay"},
+  "emera_lift_restaurant": {"key": "elift", "goalText": null},
+  "skyway_bar": {"key": "skybar"},
+  "interlude_01_blue_rose": {"key": "interlude"},
+  "level6_infiltration": {"key": "infil"},
+  "level5_the_study": {"key": "study"},
+  "test_level5_systems": {"key": "l5test"},
+  "test_enemy_ai": {"key": "aitest"},
+  "test_act2_systems": {"key": "act2test"},
+  "level1_errand": {"key": "errand", "title": null, "goal": "diner"},
+  "level2_breakfast": {"key": "breakfast", "fromSpawn": {"errand": "from_level1"}, "style": {"diner": {"grid": [0, 0]}}},
+  "level3_arkham_park": {"key": "arkham", "goal": "flyer_lane", "topUpMarks": true, "style": {"outskirts": {"grid": [0, 1]}, "boulevard": {"grid": [1, 1]}, "tower_lobby": {"grid": [1, 0]}, "tim_apartment": {"grid": [1, -1]}, "flyer_lane": {"grid": [2, 1]}}},
+  "test_camera_bedroom": {"key": "camtest", "style": {"alex_bedroom_test": {"d": "bedroom", "grid": [0, 0]}, "test_hallway": {"d": "hall", "grid": [1, 0]}, "test_alley": {"d": "res", "grid": [2, 0]}}},
+  "level4_sneaking_out": {"key": "sneak", "style": {"alex_bedroom": {"d": "kit", "grid": [0, 0]}}},
+  "test_wilderness": {"key": "wildtest"},
+  "test_imperial": {"key": "imptest"},
+  "test_settlement": {"key": "settest"},
+  "test_skyrail": {"key": "skyrailtest"},
+  "opening": {"freshNext": true}
+ },
+ "room_styles": {
+  "residential_street": {"d": "res", "grid": [0, 1]},
+  "market_row": {"d": "mkt", "grid": [1, 1]},
+  "market_crossing": {"d": "cross", "grid": [2, 1]},
+  "service_yard": {"d": "yard", "grid": [2, 0]},
+  "diner_district": {"d": "dist", "grid": [3, 1]},
+  "diner": {"d": "diner", "grid": [4, 1]}
+ }
+}

@@ -6,8 +6,7 @@
 
 There is one content pipeline: every value comes from tools/proto_map.py through the functions of tools/build_prototype.py
 (same files, same transforms, same cinematic compiler), so the two engines can never read different data. No level, room or
-scene is written by hand for Godot. Engine-owned tables that are still JavaScript come from engine/godot/tables/
-engine_tables.json (tools/godot/oracle.py tables).
+scene is written by hand for Godot. Which levels, sheets and kits exist comes from the registries (tools/registry.py), as in the page.
 """
 import argparse
 import json
@@ -18,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import build_prototype as bp  # noqa: E402
+import registry  # noqa: E402
 from proto_map import DATA_ONLY, MAP  # noqa: E402
 
 GD = ROOT / "engine" / "godot"
@@ -43,7 +43,7 @@ def levels_and_dialogue():
         if isinstance(v, dict) and v.get("format") == "shadows2d.level/1":
             levels[v["id"]] = v
         elif isinstance(v, dict) and v:
-            for d in v.values():
+            for d in v.values():        # a group of levels or of dialogue
                 if isinstance(d, dict) and d.get("format") == "shadows2d.level/1":
                     levels[d["id"]] = d
                 elif isinstance(d, dict) and str(d.get("format", "")).startswith("shadows2d.dialogue/"):
@@ -51,25 +51,12 @@ def levels_and_dialogue():
     return levels, dialogue
 
 
-def kit_frames(kit_im):
-    """The union the page builds at start-up: every kit's frames, with the kit's image number (engine constant "im")."""
-    frames, facades, floors = {}, {}, {}
-    for name in MAP:
-        v = value_of(name)
-        if isinstance(v, dict) and isinstance(v.get("frames"), dict):
-            for k, f in v["frames"].items():
-                frames[k] = {**f, "im": kit_im.get(name, 0)}
-            facades.update(v.get("facades") or {})
-            floors.update(v.get("floors") or {})
-    return frames, facades, floors
-
-
 def build():
-    tables = json.loads((GD / "tables" / "engine_tables.json").read_text(encoding="utf-8"))
+    tables = registry.runtime_tables(ROOT)
     levels, dialogue = levels_and_dialogue()
-    frames, facades, floors = kit_frames(tables["kit_im"])
+    frames, facades, floors = registry.kit_frames(ROOT)
     names = ["CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "CINE",
-             "EVENTS", "QUESTS", "PORT", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "PROPMAP", "PERC", "AMBP", "STATUSES", "FACTIONS", "GFX"]
+             "EVENTS", "QUESTS", "PORT", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "PROPMAP", "PERC", "AMBP", "STATUSES", "FACTIONS", "GFX", "KEYNAME"]
     data = {n: value_of(n) for n in names if n in MAP}
     data |= {"format": VERSION, "levels": levels, "dialogue": dialogue, "frames": frames, "facades": facades, "floors": floors, "tables": tables}
     return data

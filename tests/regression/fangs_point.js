@@ -195,7 +195,7 @@
     {const W = FP_WORLD, near = (a, b, d) => Math.abs(a - b) <= d;
       ok('spatial frame: window over window, door behind door, landing under the floor cut', near(W.fp_observation + 261, W.fp_lower_dock + 243, 6) && near(W.fp_service_corridor + 385, W.fp_lower_dock + 58, 6)
         && near(W.fp_checkpoint + 353, W.fp_service_corridor + ROOMS.fp_service_corridor.spawns.landing.x / K, 12) && near(W.fp_checkpoint + ROOMS.fp_checkpoint.jw, W.fp_observation, 2), W);}
-    {const bad = []; for (const l in LEVELS) if (l !== 'fangs') for (const r of Object.values(LEVELS[l].rooms || {})) for (const q of r.props || []) if (HFPB.frames[q.env]) bad.push(l + '/' + r.id + '/' + q.id);
+    {const bad = []; for (const l in LEVELS) if (l !== 'fangs') for (const r of Object.values(LEVELS[l].rooms || {})) for (const q of r.props || []) if (KITS.fangs_point_blocking.frames[q.env]) bad.push(l + '/' + r.id + '/' + q.id);
       ok('the blocking kit (with its placeholder ship) is used by the test level only', !bad.length, bad);}
   } catch (e) { ok('probe ran', false, String(e && e.stack || e)); }
   J.end = chain;

@@ -218,6 +218,9 @@ def main():
             kind, rel, *opt = MAP[name]
             suffix = opt[0] if opt else "dialogue"
             target = ROOT / rel
+            if kind == "call":
+                placed.append(f"{name}: worked out from {rel} by tools/registry.py (not written back)")
+                continue
             if name in DATA_ONLY:
                 placed.append(f"{name}: data-only master {rel} kept (engine copy has comments stripped)")
                 continue

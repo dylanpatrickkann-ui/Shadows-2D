@@ -528,8 +528,8 @@ def report_md(rep, qc):
         L += ["", f"## Quality control: {len(qc['errors'])} error(s), {len(qc['warnings'])} warning(s) (qc/REPORT.md)", ""]
         L += [f"- ERROR {e['atlas']}: {e['check']}: {e['detail']}" for e in qc["errors"][:20]]
         L += [f"- warn {w['atlas']}: {w['check']}: {w['detail']}" for w in qc["warnings"][:20]]
-    L += ["", "Engine wiring after approval: new cast atlases must be listed in LAZY_CASTS and new kits in the kit loader "
-          "(engine/prototype/index.code.html) before a level can use them; this pipeline does not edit the engine."]
+    L += ["", "After approval both engines pick up new cast atlases (atlas_meta.json) and kits (the next free \"im\": python tools/registry.py --free) "
+          "by themselves; only a hero sheet or a replacement needs a line in art/registry.json (design/rules/art-registry.md)."]
     return "\n".join(L) + "\n"
 
 
@@ -608,7 +608,7 @@ def approve(pid, root=None, log=print):
     rp.write_text(json.dumps(rep, indent=1, default=str) + "\n", encoding="utf-8")
     res["ok"] = True
     res["next"] = ["python tools/shadows.py build   (prototype, validation and AI context pick up the new metadata)",
-                   "wire new casts/kits in the engine loader before placing them (LAZY_CASTS / kits)"]
+                   "python tools/registry.py   (new casts and kits register themselves; hero sheets: art/registry.json)"]
     for s in res["steps"]:
         log("  " + s)
     return res

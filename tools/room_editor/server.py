@@ -254,14 +254,9 @@ def save_level(rel, revision, document):
 
 # ---------------------------------------------------------------- engine preview (the real game renderer)
 def level_keys(code):
-    """level id -> LEVELS key, read from the engine's own LEVELS definitions (covers levels missing from LEVEL_BY_ID)."""
-    from proto_map import MAP
-    out = {}
-    for a, b, const in re.findall(r"(?:LEVELS\.(\w+)\s*=\s*\{|[{,]\s*(\w+)\s*:\s*\{)[^{}]*?rooms\s*:\s*buildLevel\(\s*(\w+)", code):
-        ent = MAP.get(const)
-        if ent and ent[0] == 'file' and ent[1].endswith('.level.json') and (ROOT / ent[1]).is_file():
-            out[json.loads((ROOT / ent[1]).read_text(encoding='utf-8'))['id']] = a or b
-    return out
+    """level id -> LEVELS key (content/level_registry.json)."""
+    import registry
+    return {i: registry.level_key(i, ROOT) for i in registry.level_files(ROOT)}
 
 
 def interaction_constants(code):

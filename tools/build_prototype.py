@@ -72,6 +72,9 @@ def strip_comments(v):
 
 def master_value(kind, rel, suffix="dialogue"):
     p = ROOT / rel
+    if kind == "call":
+        import registry
+        return getattr(registry, suffix)(ROOT)
     if kind == "file":
         return json.loads(p.read_text(encoding="utf-8"))
     if kind == "glob":
@@ -139,6 +142,9 @@ def inject(code):
             value = TRANSFORMS[name](value)
         if isinstance(value, dict) and value.get("format") == "shadows2d.level/1":
             mark_painted_assets(value)
+        if name == "XLV":
+            for level in value.values():
+                mark_painted_assets(level)
         if name in DATA_ONLY:
             value = strip_comments(value)
         if name == "ENEMIES":
@@ -193,13 +199,11 @@ def asset_info(code):
 def groups(code, info):
     """Static view of the runtime groups (for reports and the dist manifest; the engine decides at run time):
     shared (boot), cached (hero outfit sheets), per level, and per cinematic room (rooms with hide_hero)."""
-    lazy_sheets = set(re.findall(r"src:'@asset:([^']+)'", code[code.find("const LAZY_SHEETS="):code.find("function ensureSheet")]))
-    casts = dict(re.findall(r"(\w+):'@asset:([^']+)'", code[code.find("const LAZY_CASTS="):code.find("const CASTSET=")]))
-    kits = {}
-    for k, src in re.findall(r"\['(\w+)','@asset:([^']+)'\]", code):   # the KITS_12 [k, src] loop
-        kits[k] = src
-    for src, k in re.findall(r"AM\.img\('@asset:([^']+)','level'\);KITS_12\.push\(\{k:'(\w+)'", code):
-        kits[k] = src
+    import registry
+    reg = registry.art(ROOT)
+    lazy_sheets = {q["src"] for q in reg["late_sheets"].values()}
+    casts = reg["casts"]
+    kits = {q["kit"]: q["image"].split("#")[0] for q in reg["kits"] if not q.get("shared")}
     frame_kit = {}
     for k, src in kits.items():
         j = json.loads((ROOT / "art/atlases/prototype" / f"{k}.json").read_text(encoding="utf-8"))
@@ -232,9 +236,7 @@ def groups(code, info):
             elif (ROOT / v).suffix in (".png", ".webp", ".jpg") and v in info:
                 s.add(v)
         return s
-    for name, (kind, rel, *_) in MAP.items():
-        if kind != "file" or not rel.endswith(".level.json"):
-            continue
+    for rel in registry.level_files(ROOT).values():
         L = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         lv, cine_rooms = L["id"], {}
         base = set()
@@ -248,11 +250,10 @@ def groups(code, info):
         if cine_rooms:
             out["cinematics"][lv] = {r: sorted(v - base) for r, v in cine_rooms.items()}
     painted = set()
-    for kind, rel, *_ in MAP.values():   # painted plates / composites, as authored in the level masters
-        if kind == "file" and rel.endswith(".level.json"):
-            L = json.loads((ROOT / rel).read_text(encoding="utf-8"))
-            mark_painted_assets(L)
-            painted |= {v[7:] for v in strings(L) if v.startswith("@asset:")}
+    for rel in registry.level_files(ROOT).values():   # painted plates / composites, as authored in the level masters
+        L = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        mark_painted_assets(L)
+        painted |= {v[7:] for v in strings(L) if v.startswith("@asset:")}
     scoped = set(casts.values()) | set(kits.values()) | painted
     out["shared"] = sorted(a for a in info if a not in scoped and a not in lazy_sheets)
     out["cached"] = sorted(lazy_sheets)

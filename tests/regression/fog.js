@@ -19,8 +19,8 @@
     for (const lv of Object.keys(LEVELS)) { if (lv === 'wildtest') continue;   // Wilderness EDK test level opts in on purpose (wild_mist ground fog)
       try { HERO = LEVELS[lv].hero || 'evan'; begin(lv); } catch (e) { continue; } for (const k in ROOMS) if (ROOMS[k].fog) bad.push(lv + ':' + k); }
     ok('no existing room has fog (opt-in)', !bad.length, bad);
-    ok('fog atlas loaded as ENVIMG[10]', ENVIMG()[10] === FOGIM && FOGIM.complete && !!HF('fog_sheet_screen_01') && HF('fog_bank_near_01').im === 10,
-       { complete: FOGIM.complete, im: HF('fog_bank_near_01') && HF('fog_bank_near_01').im }); }
+    ok('fog atlas loaded as ENVIMG[10]', ENVIMG()[10] === AM.img(REG.kits[10].image) && ENVIMG()[10].complete && !!HF('fog_sheet_screen_01') && HF('fog_bank_near_01').im === 10,
+       { complete: ENVIMG()[10].complete, im: HF('fog_bank_near_01') && HF('fog_bank_near_01').im }); }
 
   // 2. whole-screen front sheet covers every part of the view, including the hero
   arkham(); const base = shot(0);

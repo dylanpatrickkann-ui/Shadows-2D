@@ -2,6 +2,7 @@
 """Regression run of the experimental Godot runtime against the current engine.
 
     python tests/godot/test_godot.py                 # logic: bundle, replay of every Act I recording, room geometry (headless, no GPU)
+    python tests/godot/test_godot.py --tables        # + both engines register the same levels, sheets, casts and kits (Chrome)
     python tests/godot/test_godot.py --live          # + one level played through the real main scene with keyboard events
     python tests/godot/test_godot.py --pictures      # + every Act I room drawn by both engines and compared (Chrome, X or xvfb-run)
     python tests/godot/test_godot.py --level fangs_point
@@ -47,8 +48,31 @@ def result(path):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def tables():
+    """What the running page registered (levels, sheets, casts, kits) against what tools/registry.py works out for Godot."""
+    subprocess.run([sys.executable, str(ROOT / "tools/godot/oracle.py"), "tables"], check=True, stdout=subprocess.DEVNULL)
+    sys.path.insert(0, str(ROOT / "tools"))
+    import registry
+    page = json.loads((OUT / "page_tables.json").read_text(encoding="utf-8"))
+    here = json.loads(json.dumps(registry.runtime_tables()))
+    here |= {"frames": {n: f["im"] for n, f in registry.kit_frames()[0].items()}}
+    page["meta"].pop("sophetia_standin", None)          # a stand-in the page builds from her cast; Godot draws the cast itself
+
+    def sheets(T, k):
+        one = lambda i: {**T["atlases"][i], "skip": sorted(T["atlases"][i]["skip"] or [])}      # noqa: E731
+        return {n: [one(i) for i in L] for n, L in T[k].items()} if isinstance(T[k], dict) else [one(i) for i in T[k]]
+    wrong = [k for k in ("spr", "nsh", "ns", "chk", "castset") if sheets(page, k) != sheets(here, k)]
+    wrong += [k for k in ("meta", "kit_images", "frames", "anims", "propr", "charmap", "charname", "npcgest") if page[k] != here[k]]
+    for i in page["levels"].keys() | here["levels"].keys():
+        a, b = ({k: v for k, v in T["levels"].get(i, {}).items() if k != "style" and v not in (None, False)} for T in (page, here))
+        if a != b:
+            wrong.append(f"level {i}: {sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))}")
+    check("registries", not wrong, f"{len(here['levels'])} levels, {len(here['atlases'])} sheets, {len(here['kit_images'])} kits as in the page" if not wrong else str(wrong)[:600])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tables", action="store_true", help="compare the registries with what the running page registered (Chrome)")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--pictures", action="store_true")
     ap.add_argument("--strip", action="store_true", help="a full frame of every 150th step of all recordings, both engines (about 10 minutes)")
@@ -89,6 +113,8 @@ def main():
     g = result(OUT / "controls.json")
     check("gamepad map", g.get("failed") == 0, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:400])
 
+    if a.tables:
+        tables()
     if a.live:
         lv = (a.level or ["haven_morning"])[0]
         godot("play.gd", OUT / "play.json", "--trace", lv, window=True, flags=("--fixed-fps", "30"))

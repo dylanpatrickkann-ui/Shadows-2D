@@ -428,34 +428,28 @@ function loadSharedAtlas(m,base,illustrated){
 }
 // Evan at twice the resolution (comparison, render-scale.md): ?evan_2x=1|0 or localStorage s2d_evan_2x=1.
 const EVAN_2X=(()=>{let v=null;try{v=new URLSearchParams(location.search).get('evan_2x')}catch(e){}if(v==null&&window.S2D_EVAN_2X!=null)v=window.S2D_EVAN_2X;if(v==null)try{v=localStorage.getItem('s2d_evan_2x')}catch(e){}return !!META.evan_2x&&(v==='1'||v===1||v===true)})();
-const SPR={evan:EVAN_2X?loadAtlas(META.evan_2x,'@asset:art/atlases/prototype/evan_2x_atlas.png'):loadAtlas(META.evan,'@asset:art/atlases/prototype/evan_atlas.png'),alex:loadAtlas(META.alex,'@asset:art/atlases/prototype/alex_atlas.png')},NS=loadAtlas(META.npc,'@asset:art/atlases/prototype/npc_atlas.png');let HERO='evan';
+// Which artwork is loaded, and under which name: art/registry.json (design/rules/art-registry.md; injected through tools/registry.py).
+// SPR hero sheets, NSH story characters, NS / CHK the first pixel boards, CAST the casts that stream with their rooms.
+const REG={};
+const SHEET={},SPR={},NSH={},NS={},CHK={};let HERO='evan';
+{const sets={SPR,NSH};
+ for(const q of REG.sheets||[]){const two=EVAN_2X&&q.sheet==='evan',m=two?META.evan_2x:q.grid||META[q.sheet];if(!m)continue;
+  const into=q.sheet==='npc'?NS:q.as&&q.as[0].startsWith('CHK.')?CHK:{};
+  const SS=SHEET[q.sheet]=q.illustrated?loadSharedAtlas(m,q.image,q.illustrated):loadAtlas(m,two?'@asset:art/atlases/prototype/evan_2x_atlas.png':q.image,into);
+  for(const a of q.as||[]){const[o,k]=a.split('.');if(sets[o])sets[o][k]=SS}
+  if(q.cast)for(const c in m.chars){NSH[c]=SS;META[c]={...m.chars[c],cell:m.cell,ax:m.ax,ay:m.ay}}}
+ // a hero as a story character (when someone else is controlled) plays the hero's own frames, no second sheet
+ for(const k in REG.companions||{}){const q=REG.companions[k],h=q.hero==='evan'&&EVAN_2X?META.evan_2x:META[q.hero];NSH[k]=SPR[q.hero];
+  META[k]={...(q.extends&&META[q.extends]?.chars[k]),anims:q.anims,fps:q.fps,source:q.source,cell:h.cell,ax:h.ax,ay:h.ay}}}
 // Rose (playable from Level 6; tools/cut_character_sheet.py art/requests/rose_sheet.json): same cell/anchor as the heroes,
 // standard hero frame names (idle0-6, walk0-7, run0-7, jump0-3, land0-1, talk0-5, hurt0-1, interact) plus named scene anims.
-if(META.rose_hospital)SPR.rose_hospital=loadAtlas(META.rose_hospital,'@asset:art/atlases/prototype/rose_hospital_atlas.png');
-if(META.rose)SPR.rose=loadAtlas(META.rose,'@asset:art/atlases/prototype/rose_atlas.png');
 // Emera (playable in the mining-drone bay; art/requests/emera_sheet.json) and the hospital escape's paired hero sprite
 // (Evan supporting Alex, art/requests/evan_alex_hospital_sheet.json; a room's "hero_sprite" selects it)
-if(META.emera)SPR.emera=loadAtlas(META.emera,'@asset:art/atlases/prototype/emera_atlas.png');
-if(META.evan_alex_hospital)SPR.evan_alex_hospital=loadAtlas(META.evan_alex_hospital,'@asset:art/atlases/prototype/evan_alex_hospital_atlas.png');
-if(META.rooftop_cine)SPR.rooftop_cine=loadSharedAtlas(META.rooftop_cine,'@asset:art/sheets/prologue_rooftop/rooftop_cine_atlas.png','@asset:art/atlases/prototype/rooftop_cine_evan_illustrated.png');
 // Alex's illustrated package (tools/build_alex_illustrated.py, art/requests/alex_illustrated.json). The hoodie atlas is the
 // default hero sheet above; the tank-top outfit, the Level 4 scene actions and the illustrated NPC sheets that replace the
 // cast's hospital and study Alex load when a level that uses them starts (into: hero sheets SPR / NPC sheets NSH; merge:
 // frames join an existing sheet; replaces: the cast actor whose META/NSH entries switch over together once requested).
-const LAZY_SHEETS={
-  alex_tank_top:{meta:'alex_tank_top',src:'@asset:art/atlases/prototype/alex_tank_top_atlas.png',into:'SPR'},
-  // reusable tank-top contextual actions (seated dialogue, beer, cross-legged prop interaction; 2026-12-17): joins the
-  // tank-top sheet when the costume's actions run (costume sheet.merge) or a level lists it here; not loaded in Level 4
-  alex_tank_top_contextual:{meta:'alex_tank_top_contextual',src:'@asset:art/atlases/prototype/alex_tank_top_contextual_atlas.png',into:'SPR',merge:'alex_tank_top'},
-  alex_scenes:{meta:'alex_scenes',src:'@asset:art/atlases/prototype/alex_scenes_atlas.png',into:'SPR',merge:'alex'},
-  alex_hospital_illustrated:{meta:'alex_hospital_illustrated',src:'@asset:art/atlases/prototype/alex_hospital_atlas.png',into:'NSH',replaces:'alex_hospital',levels:['awakening','maintenance']},
-  alex_study_illustrated:{meta:'alex_study_illustrated',src:'@asset:art/atlases/prototype/alex_study_atlas.png',into:'NSH',replaces:'alex_study',levels:['study','l5test']},
-  // Xeras and Dr. Sadem (tools/build_illustrated_npc.py, art/requests/{xeras,sadem}_illustrated.json) replace their level5_cast actors
-  xeras_illustrated:{meta:'xeras_illustrated',src:'@asset:art/atlases/prototype/xeras_illustrated_atlas.png',into:'NSH',replaces:'xeras',levels:['study','l5test','fangs']},
-  sadem_illustrated:{meta:'sadem_illustrated',src:'@asset:art/atlases/prototype/sadem_illustrated_atlas.png',into:'NSH',replaces:'sadem',levels:['study','l5test','fangs']},
-  // Emera, approved illustrated sheet (tools/build_emera_illustrated.py; same 43 hero keys + work poses): rooms opt in with
-  // hero_sprite "emera_illustrated"; the default emera sheet and the drone bay are unchanged
-  emera_illustrated:{meta:'emera_illustrated',src:'@asset:art/sheets/haven_illustrated/emera/atlas.png',into:'SPR',levels:['fangs','elift']}};
+const LAZY_SHEETS=REG.late_sheets||{};
 function ensureSheet(k,only){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m)return;if(L.done){if(!only){const e=AM.E.get(AM.key(L.src));if(e){e.last=performance.now();e.lv=AM.serial;if(e.state==='idle')AM.request(e)}}return}L.done=1;   // only: register the frames, let the rooms that show them ask for the pixels
   if(!only){ensureSheetReg(k,L,m);AM.request(AM.entry(L.src,'cached'))}else ensureSheetReg(k,L,m)}
 function ensureSheetReg(k,L,m){
@@ -468,23 +462,12 @@ function heroLook(){const A=LEVELS[LEVEL]&&LEVELS[LEVEL].appearance,o={};
   return o}
 const heroName=()=>HERO==='alex'?'Alex':HERO==='evan'?'Evan':(CHARS[HERO]&&CHARS[HERO].name)||HERO;   // dialogue speaker name of the controlled hero
 // story NPC sheets (112 px cells, feet x56 y108; named animations in atlas_meta.json "anims"/"fps")
-const NSH={darcy:loadAtlas(META.darcy,'@asset:art/atlases/prototype/darcy_atlas.png')};const DSPR=[];
+const DSPR=[];
 // Rose can appear as an NPC without duplicating her approved hero atlas.
-if(META.rose)NSH.rose=SPR.rose;
 // Tim: illustrated cast arkham_tim (LAZY_CASTS, 2026-12-05); the x3 stand-in tim_atlas.png is retired.
-if(META.chuck)NSH.chuck=loadAtlas(META.chuck,'@asset:art/atlases/prototype/chuck_illustrated.png');
-if(META.chuck_diner)NSH.chuck_diner=loadAtlas(META.chuck_diner,'@asset:art/atlases/prototype/chuck_diner_illustrated.png');
-if(META.evan_diner)NSH.evan_diner=loadAtlas(META.evan_diner,'@asset:art/atlases/prototype/evan_diner_atlas.png');
 // shared cast atlas (Level 5; tools/cut_cast_sheet.py): one image, many actors. Each actor gets an NSH/META entry
 // with its own anims/fps, the sheet's anchor (ax, ay) and optional hold_last / no_mirror. "<hero>_scene" entries
 // are additive scene poses for the controlled hero (script "pose": anim name); the hero atlases stay untouched.
-if(META.level5_cast){const A=META.level5_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/level5_cast_atlas.png','@asset:art/atlases/prototype/level5_cast_evan_illustrated.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
-// Level 5 companion Alex plays the hero hoodie frames (the cast copy held the legacy pixel cells); same logical anchor.
-if(META.level5_cast&&META.level5_cast.chars.alex_companion&&META.alex.anims){NSH.alex_companion=SPR.alex;
-  META.alex_companion={...META.level5_cast.chars.alex_companion,anims:{idle:META.alex.anims.idle,walk:META.alex.anims.walk,run:META.alex.anims.run,talk:['talk0','talk0','talk1','talk2','talk2','talk3'],interact:['interact']},
-    fps:{idle:5,walk:10,run:11,talk:1},source:'atlas:alex (illustrated hoodie)',cell:META.alex.cell,ax:META.alex.ax,ay:META.alex.ay}}
-// Evan as an NPC (Fang's Point, when someone else is controlled): his own illustrated hero frames, no second sheet
-NSH.evan_companion=SPR.evan;{const M=EVAN_2X?META.evan_2x:META.evan,q=(n,c)=>Array.from({length:c},(_,i)=>n+i);META.evan_companion={anims:{idle:q('idle',7),walk:q('walk',8),run:q('run',8),talk:q('talk',6)},fps:{idle:5,walk:10,run:11,talk:6},source:'atlas:evan',cell:M.cell,ax:M.ax,ay:M.ay}}
 // Sophetia as the controlled lead in Fang's Point: her cast (approved 2026-12-19 design) under hero frame names. Not a full hero sheet:
 // idle, walk, run (6 frames, looped over the hero's 8), reach and hurt; anything else shows idle. Rooms opt in with hero_sprite "sophetia_standin".
 SPR.sophetia_standin=new Proxy({},{get:(_,n)=>{const S_=NSH.sophetia;if(!S_||typeof n!=='string')return undefined;const m=/^(idle|run|walk|interact|hurt)(\d*)$/.exec(n);
@@ -495,72 +478,16 @@ META.sophetia_standin={_cast:'sophetia_cast',role:'hero',get ax(){return META.so
 SPR.evan_hospital_walk=new Proxy({},{get:(_,n)=>{const S_=NSH.evan_hospital_walk;if(!S_||typeof n!=='string')return undefined;if(S_[n])return S_[n];const m=/^(idle|talk|walk)(\d+)$/.exec(n),A=META.evan_hospital_walk?.anims;
   if(!m||!A||+m[2]>(m[1]==='idle'?6:m[1]==='talk'?5:A.walk.length-1))return undefined;return S_[m[1]==='walk'?A.walk[+m[2]]:A.idle[0]]}});
 // Haven lower-district dockworkers (tools/cut_cast_sheet.py art/requests/haven_dockworkers.json): same cast format
-if(META.haven_dock_cast){const A=META.haven_dock_cast,SS=loadAtlas(A,'@asset:art/atlases/prototype/haven_dock_cast_atlas.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // hospital escape cast (tools/cut_cast_sheet.py art/requests/hospital_escape_cast.json): Evan's subject-room scene poses, paired
 // corridor poses (a room's "hero_scene" picks the actor), Alex and Rose NPCs. Same cast format.
-if(META.hospital_escape_cast){const A=META.hospital_escape_cast,SS=loadSharedAtlas(A,'@asset:art/atlases/prototype/hospital_escape_cast_atlas.png','@asset:art/atlases/prototype/hospital_escape_cast_evan_illustrated.png');for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell,ax:A.ax,ay:A.ay}}}
 // Cast atlases cut by tools/build_board_atlas.py (2026-12-04 handoffs). Each actor gets its NSH/META entry at boot (rooms are
 // built from those), but the image is only decoded when a level listed in the meta's "lazy_levels" starts (castsFor), so
 // a level holds only the casts it shows. Sources are listed here because the build only inlines literal asset paths.
-const LAZY_CASTS={
-  prologue_guests_living:'@asset:art/atlases/prototype/prologue_guests_living_atlas.webp',
-  prologue_guests_kitchen:'@asset:art/atlases/prototype/prologue_guests_kitchen_atlas.webp',
-  prologue_guests_walkway:'@asset:art/atlases/prototype/prologue_guests_walkway_atlas.webp',
-  haven_residents_a:'@asset:art/atlases/prototype/haven_residents_a_atlas.webp',
-  haven_residents_b:'@asset:art/atlases/prototype/haven_residents_b_atlas.webp',
-  haven_vendors:'@asset:art/atlases/prototype/haven_vendors_atlas.webp',
-  haven_constructs:'@asset:art/atlases/prototype/haven_constructs_atlas.webp',
-  skyrail_cast:'@asset:art/atlases/prototype/skyrail_cast_atlas.webp',
-  skyrail_pairs:'@asset:art/atlases/prototype/skyrail_pairs_atlas.webp',
-  steamworks_cast:'@asset:art/atlases/prototype/steamworks_cast_atlas.webp',
-  steamworks_pairs:'@asset:art/atlases/prototype/steamworks_pairs_atlas.webp',
-  // 2026-12-05 handoffs
-  arkham_tim:'@asset:art/atlases/prototype/arkham_tim_atlas.webp',
-  medical_staff_cast:'@asset:art/atlases/prototype/medical_staff_cast_atlas.webp',
-  study_group_cast:'@asset:art/atlases/prototype/study_group_cast_atlas.webp',
-  study_physician_cast:'@asset:art/atlases/prototype/study_physician_cast_atlas.webp',
-  study_hero_scene_cast:'@asset:art/atlases/prototype/study_hero_scene_cast_atlas.webp',
-  haven_military_cast:'@asset:art/atlases/prototype/haven_military_cast_atlas.webp',
-  haven_mech_soldier_cast:'@asset:art/atlases/prototype/haven_mech_soldier_cast_atlas.webp',
-  // 2026-12-19 Haven opening: the civilian Evan defends (art/requests/haven_opening_2026_12_19.board_atlas.json)
-  haven_opening_civilian:'@asset:art/atlases/prototype/haven_opening_civilian_atlas.webp',
-  // 2026-12-21 Haven street toughs A and B, the shared look of Haven's generic criminals (art/requests/haven_ruffians_2026_12_21.board_atlas.json)
-  haven_street_tough_cast:'@asset:art/atlases/prototype/haven_street_tough_cast_atlas.webp',
-  // 2026-12-19 Veraken (art/requests/veraken_approved_2026_12_14.board_atlas.json): hood down, hood up + transition, paired scene
-  // poses with Evan and Alex; and the pilot Imperial civilians (tools/imperial_civilians.py; static idle, provisional)
-  veraken_cast:'@asset:art/atlases/prototype/veraken_cast_atlas.webp',
-  veraken_hood_cast:'@asset:art/atlases/prototype/veraken_hood_cast_atlas.webp',
-  veraken_pairs:'@asset:art/atlases/prototype/veraken_pairs_atlas.webp',
-  imperial_civilians:'@asset:art/atlases/prototype/imperial_civilians_atlas.webp',
-  // Sophetia, approved 2026-12-19 design (art/requests/sophetia_fangs_point.board_atlas.json; HD sheets 2026-12-20)
-  sophetia_cast:'@asset:art/atlases/prototype/sophetia_cast_atlas.webp',
-  // 2026-12-20 Fang's Point HD (art/source/fangs_point_hd_2026_12_20, approved): paired cinematic frames, test level only
-  fp_wrench_pairs:'@asset:art/atlases/prototype/fp_wrench_pairs_atlas.webp',
-  fp_hostage_pairs:'@asset:art/atlases/prototype/fp_hostage_pairs_atlas.webp',
-  // Emera's wrench throw, teal jacket (art/requests/emera_wrench_throw.board_atlas.json), approved 2026-12-20
-  emera_throw_cast:'@asset:art/atlases/prototype/emera_throw_cast_atlas.webp',
-  // 2026-12-24 Emera on the lift and at Uncle Pai's (art/requests/emera_lift_restaurant_hd_2026_12_24.board_atlas.json): 24 held key poses
-  emera_lift_cast:'@asset:art/atlases/prototype/emera_lift_cast_atlas.webp',
-  // 2026-12-24 maintenance room (art/requests/maintenance_room_2026_12_24.board_atlas.json): 36 held key poses of Evan, Alex and Rose
-  maintenance_cast:'@asset:art/atlases/prototype/maintenance_cast_atlas.webp',
-  // the same day's supplement: Evan's hospital stand and walk (hero sprite of the subject room and the maintenance room)
-  evan_hospital_walk_cast:'@asset:art/atlases/prototype/evan_hospital_walk_atlas.webp',
-  // 2026-12-24 Fang's Point split, floor cut and descent (art/requests/fangs_point_continuation_2026_12_24.board_atlas.json), approved;
-  // xeras_sweep_cast is registered for later scenes: no level loads it
-  // Fang's Point finale (art/requests/fangs_point_finale_2026_12_24.board_atlas.json): doorknob and window, Sadem's hand on Alex's
-  // shoulder, and the Blue Rose's fall (boards approved 2026-12-20)
-  fp_window_cast:'@asset:art/atlases/prototype/fp_window_cast_atlas.webp',
-  fp_shoulder_cast:'@asset:art/atlases/prototype/fp_shoulder_cast_atlas.webp',
-  fp_fall_cast:'@asset:art/atlases/prototype/fp_fall_cast_atlas.webp',
-  fp_split_cast:'@asset:art/atlases/prototype/fp_split_cast_atlas.webp',
-  fp_split_pairs:'@asset:art/atlases/prototype/fp_split_pairs_atlas.webp',
-  xeras_sweep_cast:'@asset:art/atlases/prototype/xeras_sweep_atlas.webp',
-  // 2026-12-12 Guardian boss (art/requests/guardian_hd.board_atlas.json); requested by the boss arena when the Guardian is picked
-  guardian_hd:'@asset:art/atlases/prototype/guardian_hd.png'};
+const LAZY_CASTS=REG.casts||{};
 const CASTSET={};
 // A redrawn character can keep its previous look under an alias for actors that only borrowed the cell (2026-12-05: the
 // Level 6 guards and employee keep the legacy receptionist while the receptionist herself uses medical_staff_cast).
-const LEGACY_ALIAS={receptionist:'receptionist_legacy'};
+const LEGACY_ALIAS=REG.legacy_alias||{};
 for(const c in LEGACY_ALIAS)if(META[c]&&NSH[c]){META[LEGACY_ALIAS[c]]=META[c];NSH[LEGACY_ALIAS[c]]=NSH[c]}
 for(const k in LAZY_CASTS){const A=META[k];if(!A)continue;const SS=CASTSET[k]={};
   const r=A.res||1;for(const c in A.chars){NSH[c]=SS;META[c]={...A.chars[c],cell:A.cell/r,cw:(A.cw||A.cell)/r,ax:A.ax/r,ay:A.ay/r,_cast:k}}}
@@ -577,7 +504,7 @@ const CINE={};
 // enemy construct drone: the approved malfunctioning inspection drone (tools/build_board_atlas.py, art/requests/haven_cast.board_atlas.json)
 // at density 4; DSPR keeps its 7 engine states (0-3 flight, 4-5 wind-up, 6 disabled). The legacy 48x64 strip (drone.png) was retired 2026-12-04.
 let DRONE_AX=23,DRONE_AY=34;
-if(META.drone_illustrated){const A=META.drone_illustrated,F=loadAtlas(A,'@asset:art/atlases/prototype/drone_illustrated_atlas.webp');DRONE_AX=A.ax;DRONE_AY=A.ay;
+if(META.drone_illustrated){const A=META.drone_illustrated,F=SHEET.drone_illustrated;DRONE_AX=A.ax;DRONE_AY=A.ay;
   const map=['hover0','hover1','hover2','hover3','charge0','charge1','disabled'];
   const fill=()=>{if(!F.hover0)return setTimeout(fill,50);map.forEach((n,i)=>DSPR[i]=F[n]);DSPR.hit=F.hit0;DSPR.fire=F.fire};fill()}
 
@@ -1832,17 +1759,15 @@ const L1DLG={
   "notes": "Reuses Marlowe sprite as a provisional pedestrian; not necessarily the party character in story canon."
  }
 };
-const EVX=loadAtlas(META.evan_attacks,'@asset:art/atlases/prototype/evan_attacks.png');
-SPR.evan_attacks=EVX;   // cinematic poses can name its frames (own line: tools/roomrender reads the line above)
-const CHK=loadAtlas({cell:112,cols:16,names:["idle0", "idle1", "idle2", "idle3", "talk0", "talk1", "talk2", "seated_idle0", "seated_idle1", "seated_idle2", "seated_idle3", "seated_talk0", "seated_talk1", "seated_talk2"]},'@asset:art/atlases/prototype/chuck.png');
-const PROPR={"0_0": [0, 0, 148, 72], "0_1": [150, 0, 86, 84], "0_2": [238, 0, 106, 106], "0_3": [346, 0, 240, 133], "0_4": [588, 0, 236, 214], "1_0": [826, 0, 90, 190], "1_1": [918, 0, 236, 214], "1_2": [1156, 0, 86, 78], "1_3": [1244, 0, 28, 86], "1_4": [1274, 0, 32, 86], "2_0": [1308, 0, 128, 84], "2_1": [1438, 0, 86, 78], "2_2": [1526, 0, 86, 96], "2_3": [1614, 0, 174, 112], "2_4": [1790, 0, 174, 112], "3_0": [1966, 0, 130, 64], "3_1": [2098, 0, 93, 118], "3_2": [2193, 0, 98, 104], "3_3": [2293, 0, 150, 138]};const PIM=AM.img('@asset:art/atlases/prototype/haven_props.png');
+const EVX=SHEET.evan_attacks||{};
+const PROPR=REG.prop_board?.cells||{};const PIM=AM.img(REG.prop_board.image);
 const USE_NEW_ATTACK_FRAMES=true; // Evan's jab/jab/cross + hurt frames
-const CHARMAP={diner_server:'x9',white_jacket_guy:'x7',phone_girl:'c6',white_cap_guy:'x4',tattoo_guy:'x0',chuck:'chuck',
-  arkham_merrit:'a0',arkham_nessa:'a1',arkham_venn:'a2',arkham_kit:'a3'};
+const CHARMAP=REG.npc_cells||{};
 // 4-frame NPC sheets (codes a*): idle/talk/walk loops + gesture frames shown at the start of their lines
-const NPCGEST={a0:['gest1','gest2'],a1:['gest0','gest2','gest3'],a2:['gest2','gest1'],a3:['gest1','gest2','gest3']};
-const CHARNAME={diner_server:'Server',white_jacket_guy:'Commuter',phone_girl:'Girl on her phone',marlowe:'Pedestrian',blue_hair_girl:'Girl with blue hair',white_cap_guy:'Guy in a white cap',dreadlocks_guy:'Guy with dreadlocks',tattoo_guy:'Guy with tattoos',chuck:'Dad',tim:'Tim',arkham_merrit:'Merrit',arkham_nessa:'Nessa',arkham_venn:'Mrs. Venn',arkham_kit:'Kit'};
-const ROOMSTYLE={residential_street:{d:'res',grid:[0,1]},market_row:{d:'mkt',grid:[1,1]},market_crossing:{d:'cross',grid:[2,1]},service_yard:{d:'yard',grid:[2,0]},diner_district:{d:'dist',grid:[3,1]},diner:{d:'diner',grid:[4,1]}};
+const NPCGEST=REG.npc_gestures||{};
+const CHARNAME=REG.npc_names||{};
+const LEVELREG={};   // level settings worked out from the level files + content/level_registry.json (tools/registry.py)
+const ROOMSTYLE=LEVELREG.room_styles||{};
 // master: content/props.json (injected by tools/build_prototype.py). placeholder label -> prop-board cells [row,col,dx,dy], drawing scale, optional block height / pole / wall offset
 const PROPMAP={"apartment entrance":{"parts":[[3,1]],"s":0.95},"recycling kiosk":{"parts":[[0,1]],"s":0.6},"transit display":{"parts":[[0,3]],"s":0.45,"pole":52},"planter":{"parts":[[0,2]],"s":0.65,"h":30},"produce kiosk":{"parts":[[0,4]],"s":0.6},"automated vending machine":{"parts":[[1,0]],"s":0.5},"food stall":{"parts":[[1,1]],"s":0.7},"delivery crates":{"parts":[[1,2,-22,0],[2,1,22,0]],"s":0.5,"h":38,"w":88},"service door":{"parts":[[3,2]],"s":0.95},"warning beacon":{"parts":[[1,3]],"s":0.6,"beacon":1},"bollard":{"parts":[[1,4]],"s":0.45},"stacked delivery totes":{"parts":[[1,2,-24,0],[2,1,22,0],[1,2,-2,38]],"s":0.5,"w":96},"maintenance panel":{"parts":[[2,0]],"s":0.55,"lift":34},"bench":{"parts":[[0,0]],"s":0.62,"h":22},"street tree planter":{"parts":[[2,2]],"s":0.8,"h":30},"diner window and entrance":{"parts":[[3,3]],"s":0.95},"counter":{"block":"counter","h":46,"parts":[[3,0,-60,46]],"s":0.45},"empty booth":{"parts":[[2,3]],"s":0.6,"h":30},"Chuck booth backdrop":{"parts":[]},"jukebox":{"parts":[],"h":70}};
 // anim_phase: seconds into the loop, or "random" (Imperial EDK 2026-12-12): a stable per-instance offset from the prop's
@@ -2963,6 +2888,7 @@ const LCT={};
 const L4={};
 const L4DLG={};
 const LT5={};
+const XLV={};const XLVDLG={};   // levels picked up from their folder (tools/registry.py unlisted_levels)
 const A2LV={};const A2LVDLG={};   // Act II campaign: prelude, fifteen hubs, crossroads (tools/layout_act2_campaign.py)
 const LA2={};const LA2DLG={};   // Act II systems test arenas (tools/layout_act2_tests.py)
 const LAI={};   // enemy AI test level, master content/levels/test_enemy_ai/ (design/rules/enemy-ai.md)
@@ -3535,7 +3461,7 @@ function updPropMoves(dt){if(!room)return;for(const P of room.props||[]){const m
 let bq=[],bcur=null;
 const npcsHere=()=>(room.npcs||[]).filter(n=>(!n.cond||cond(n.cond))&&!n.cineHid);   // cineHid: hidden by a cinematic (restored when it ends)
 // "{key:attack}" in an authored bark becomes the current device's button (keyboard, gamepad or touch pad)
-const KEYNAME={attack:['J',2],dash:['Shift',1],jump:['Space',0],use:['E',0],utility:['U',7],inv:['I',9],move:['WASD or the arrow keys','the left stick']};
+const KEYNAME={};
 const keyText=s=>String(s).replace(/\{key:(\w+)\}/g,(m,k)=>{const n=KEYNAME[k];if(!n)return m;if(PAD.mode==='pad')return typeof n[1]==='string'?n[1]:G(n[1]);const b=matchMedia('(pointer:coarse)').matches&&document.querySelector('.pad button[data-k="'+k+'"]');return b?b.textContent.trim():n[0]});
 function queueBark(who,s){s=keyText(s);bq.push({who,s});if(bq.length>3)bq.shift()}
 // Followers (NPC "follow"; design/rules/content-format.md "Followers"): story companions who keep close to the controlled hero.
@@ -3655,121 +3581,25 @@ function updTriggers(){S.atInspect=null;if(S.run)return;evAreas();for(const tr o
 // ---------- Haven environment library (haven_env_atlas + facade recipes) ----------
 // Frames are native game size (scale 1). Facade recipes are in engine px, y measured up from the wall base (FT).
 const HENV={"frames":{"haven_band_01":{"x":1371,"y":423,"w":34,"h":23,"role":"band"},"haven_band_02":{"x":557,"y":423,"w":63,"h":48,"role":"band"},"haven_cornice_01":{"x":1299,"y":423,"w":22,"h":25,"role":"cornice"},"haven_cornice_02":{"x":244,"y":423,"w":50,"h":59,"role":"cornice"},"haven_crest_01":{"x":1120,"y":423,"w":84,"h":29,"role":"crest"},"haven_crest_02":{"x":780,"y":423,"w":65,"h":34,"role":"crest"},"haven_door_01":{"x":311,"y":302,"w":105,"h":114,"role":"door"},"haven_door_02":{"x":1097,"y":302,"w":39,"h":96,"role":"door"},"haven_door_03":{"x":418,"y":302,"w":73,"h":114,"role":"door"},"haven_door_04":{"x":856,"y":302,"w":56,"h":104,"role":"door"},"haven_entry_01":{"x":493,"y":302,"w":139,"h":114,"role":"entrance"},"haven_entry_02":{"x":634,"y":302,"w":125,"h":114,"role":"entrance"},"haven_entry_03":{"x":761,"y":302,"w":93,"h":113,"role":"entrance"},"haven_entry_04":{"x":1822,"y":0,"w":88,"h":132,"role":"entrance"},"haven_fixture_01":{"x":847,"y":423,"w":11,"h":34,"role":"wall_fixture"},"haven_fixture_02":{"x":1235,"y":423,"w":13,"h":26,"role":"wall_fixture"},"haven_fixture_03":{"x":1323,"y":423,"w":14,"h":24,"role":"wall_fixture"},"haven_fixture_04":{"x":622,"y":423,"w":21,"h":46,"role":"wall_fixture"},"haven_fixture_05":{"x":1206,"y":423,"w":27,"h":28,"role":"wall_fixture"},"haven_fixture_06":{"x":1339,"y":423,"w":30,"h":24,"role":"wall_fixture"},"haven_floor_01":{"x":920,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_02":{"x":970,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_03":{"x":1020,"y":423,"w":48,"h":32,"role":"floor"},"haven_floor_04":{"x":1070,"y":423,"w":48,"h":32,"role":"floor"},"haven_panel_01":{"x":1912,"y":0,"w":116,"h":119,"role":"ground_wall"},"haven_panel_02":{"x":0,"y":302,"w":104,"h":119,"role":"ground_wall"},"haven_panel_03":{"x":106,"y":302,"w":88,"h":119,"role":"ground_wall"},"haven_pilaster_01":{"x":1595,"y":0,"w":26,"h":169,"role":"pilaster","sl":[24,69]},"haven_pilaster_02":{"x":1558,"y":0,"w":35,"h":171,"role":"pilaster","sl":[43,66]},"haven_pilaster_03":{"x":1502,"y":0,"w":54,"h":172,"role":"pilaster","sl":[34,72]},"haven_plant_01":{"x":296,"y":423,"w":100,"h":54,"role":"prop"},"haven_plant_02":{"x":505,"y":423,"w":50,"h":50,"role":"prop"},"haven_plant_03":{"x":1623,"y":0,"w":141,"h":168,"role":"prop"},"haven_plant_04":{"x":1322,"y":0,"w":178,"h":176,"role":"prop"},"haven_plant_05":{"x":220,"y":423,"w":22,"h":62,"role":"prop"},"haven_plinth_01":{"x":860,"y":423,"w":58,"h":34,"role":"plinth"},"haven_shopwin_01":{"x":196,"y":302,"w":113,"h":118,"role":"ground_window"},"haven_shopwin_02":{"x":1138,"y":302,"w":142,"h":96,"role":"storefront"},"haven_shopwin_03":{"x":1282,"y":302,"w":146,"h":96,"role":"storefront"},"haven_sky_01":{"x":0,"y":0,"w":1320,"h":300,"role":"sky"},"haven_street_01":{"x":673,"y":423,"w":61,"h":42,"role":"prop"},"haven_street_02":{"x":1766,"y":0,"w":54,"h":150,"role":"prop"},"haven_street_03":{"x":1250,"y":423,"w":47,"h":26,"role":"prop"},"haven_street_04":{"x":736,"y":423,"w":42,"h":36,"role":"prop"},"haven_street_05":{"x":645,"y":423,"w":26,"h":44,"role":"prop"},"haven_tech_01":{"x":398,"y":423,"w":57,"h":54,"role":"prop"},"haven_tech_02":{"x":1719,"y":302,"w":52,"h":82,"role":"prop"},"haven_tech_03":{"x":143,"y":423,"w":35,"h":74,"role":"prop"},"haven_tech_04":{"x":1643,"y":302,"w":74,"h":88,"role":"prop"},"haven_tech_05":{"x":1908,"y":302,"w":94,"h":80,"role":"prop"},"haven_wall_01":{"x":49,"y":423,"w":92,"h":76,"role":"wall_fill"},"haven_wall_02":{"x":1430,"y":302,"w":128,"h":96,"role":"wall_fill"},"haven_wall_03":{"x":457,"y":423,"w":46,"h":53,"role":"wall_fill"},"haven_window_01":{"x":914,"y":302,"w":82,"h":102,"role":"window"},"haven_window_02":{"x":998,"y":302,"w":97,"h":97,"role":"window"},"haven_window_03":{"x":1773,"y":302,"w":66,"h":82,"role":"window"},"haven_window_04":{"x":1841,"y":302,"w":65,"h":81,"role":"window"},"haven_window_05":{"x":1560,"y":302,"w":81,"h":92,"role":"window"},"haven_window_06":{"x":0,"y":423,"w":47,"h":77,"role":"window"},"haven_window_07":{"x":180,"y":423,"w":38,"h":71,"role":"window"}},"types":{"residential_cream":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":["haven_shopwin_01","haven_panel_02","haven_panel_01","haven_shopwin_01","haven_panel_03"],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":4,"upper_cycle":["haven_window_01","haven_window_01","haven_window_02"],"pilaster":"haven_pilaster_02","cornice":"haven_cornice_01","crest":"haven_crest_01"},"residential_cream_b":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":["haven_shopwin_02",{"gap":20},"haven_door_01",{"gap":20},"haven_shopwin_03"],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":6,"upper_cycle":["haven_window_05","haven_window_04","haven_window_05","haven_window_03"],"pilaster":"haven_pilaster_01","cornice":"haven_cornice_01","crest":null},"civic_tan":{"family":"civic","wall":"haven_wall_02","ground_wall":"haven_wall_03","plinth":null,"ground_h":132,"ground_cycle":["haven_door_04",{"gap":40}],"module_gap":0,"band":"haven_band_02","upper_h":100,"bay":96,"margin":6,"sill":10,"upper_cycle":["haven_window_06","haven_window_07"],"pilaster":"haven_pilaster_03","cornice":"haven_cornice_02","crest":"haven_crest_02"}},"facades":{"haven_facade_01":{"room":"residential_street","buildings":[{"type":"residential_cream","x":-72,"w":584,"floors":1,"seed":0,"crest_x":264,"fixtures":[{"f":"haven_fixture_02","x":346,"y":40},{"f":"haven_fixture_04","x":474,"y":150}]},{"type":"civic_tan","x":512,"w":392,"floors":1,"seed":0,"anchors":[{"f":"haven_entry_04","x":708}],"fixtures":[{"f":"haven_fixture_01","x":556,"y":82},{"f":"haven_fixture_01","x":860,"y":82},{"f":"haven_fixture_06","x":892,"y":118}]},{"type":"residential_cream_b","x":968,"w":488,"floors":1,"seed":1,"fixtures":[{"f":"haven_fixture_03","x":1222,"y":48}]},{"type":"residential_cream","x":1456,"w":320,"floors":0,"seed":2,"ground_cycle":["haven_panel_01","haven_entry_03","haven_panel_01"],"roof":[{"f":"haven_plant_01","x":1530},{"f":"haven_plant_05","x":1616},{"f":"haven_plant_01","x":1702}]}],"decor":[{"f":"haven_plant_04","x":936,"dy":4},{"f":"haven_street_02","x":1828,"dy":2},{"f":"haven_street_02","x":508,"dy":2}]}},"floors":{"haven_floor_01":{"variants":["haven_floor_01","haven_floor_02","haven_floor_03","haven_floor_04"],"back_shadow":22}}};
-const HIM=AM.img('@asset:art/atlases/prototype/haven_env_atlas.png');
-const KIM=AM.img('@asset:art/atlases/prototype/haven_kit_atlas.png');
-// haven_kit_atlas: Diner & Market kit (market storefronts, awnings, signage, stalls, diner fixtures). Same native scale as haven_env_atlas.
-const HKIT={"frames":{"haven_mktfront_01":{"x":0,"y":0,"w":116,"h":132,"role":"storefront","im":1},"haven_mktfront_02":{"x":118,"y":0,"w":115,"h":132,"role":"storefront","im":1},"haven_mktfront_03":{"x":235,"y":0,"w":111,"h":132,"role":"storefront","im":1},"haven_mktfront_04":{"x":348,"y":0,"w":105,"h":132,"role":"storefront","im":1},"haven_mktfront_05":{"x":455,"y":0,"w":157,"h":132,"role":"storefront","im":1},"haven_mktfront_06":{"x":614,"y":0,"w":98,"h":132,"role":"storefront","im":1},"haven_mktpier_01":{"x":714,"y":0,"w":34,"h":132,"role":"pier","im":1},"haven_mktpier_02":{"x":750,"y":0,"w":26,"h":132,"role":"pier","im":1},"haven_bannerpole_01":{"x":778,"y":0,"w":51,"h":132,"role":"prop","im":1},"haven_lamp_01":{"x":831,"y":0,"w":30,"h":128,"role":"prop","im":1},"haven_shopfront_04":{"x":863,"y":0,"w":158,"h":120,"role":"storefront","im":1},"haven_shoppanel_01":{"x":1023,"y":0,"w":116,"h":119,"role":"ground_wall","im":1},"haven_shoppanel_02":{"x":1141,"y":0,"w":104,"h":119,"role":"ground_wall","im":1},"haven_shopfront_03":{"x":1247,"y":0,"w":113,"h":118,"role":"storefront","im":1},"haven_shopdoor_01":{"x":1362,"y":0,"w":105,"h":114,"role":"door","im":1},"haven_shopdoor_02":{"x":1469,"y":0,"w":151,"h":114,"role":"door","im":1},"haven_shopdoor_03":{"x":1622,"y":0,"w":102,"h":114,"role":"door","im":1},"haven_shopfront_01":{"x":1726,"y":0,"w":169,"h":106,"role":"storefront","im":1},"haven_shopfront_02":{"x":0,"y":134,"w":186,"h":106,"role":"storefront","im":1},"haven_stall_01":{"x":188,"y":134,"w":186,"h":104,"role":"prop","im":1},"haven_stall_02":{"x":376,"y":134,"w":141,"h":104,"role":"prop","im":1},"haven_stall_03":{"x":519,"y":134,"w":143,"h":104,"role":"prop","im":1},"haven_stall_04":{"x":664,"y":134,"w":142,"h":104,"role":"prop","im":1},"haven_diner_fridge_01":{"x":808,"y":134,"w":98,"h":102,"role":"prop","im":1},"haven_umbrella_01":{"x":908,"y":134,"w":65,"h":84,"role":"prop","im":1},"haven_umbrella_02":{"x":975,"y":134,"w":65,"h":84,"role":"prop","im":1},"haven_diner_pass_01":{"x":1042,"y":134,"w":169,"h":84,"role":"wall","im":1},"haven_kiosk_02":{"x":1213,"y":134,"w":90,"h":78,"role":"prop","im":1},"haven_board_01":{"x":1305,"y":134,"w":44,"h":78,"role":"prop","im":1},"haven_kiosk_01":{"x":1351,"y":134,"w":102,"h":76,"role":"prop","im":1},"haven_diner_jukebox_01":{"x":1455,"y":134,"w":58,"h":76,"role":"prop","im":1},"haven_kiosk_03":{"x":1515,"y":134,"w":127,"h":69,"role":"prop","im":1},"haven_canopy_03":{"x":1644,"y":134,"w":86,"h":58,"role":"canopy","im":1},"haven_canopy_01":{"x":1732,"y":134,"w":152,"h":57,"role":"canopy","im":1},"haven_canopy_02":{"x":1886,"y":134,"w":107,"h":54,"role":"canopy","im":1},"haven_awning_05":{"x":0,"y":242,"w":67,"h":53,"role":"awning","im":1},"haven_awning_06":{"x":69,"y":242,"w":66,"h":53,"role":"awning","im":1},"haven_mktwall_01":{"x":137,"y":242,"w":53,"h":52,"role":"wall_fill","im":1},"haven_mktwall_02":{"x":192,"y":242,"w":30,"h":52,"role":"wall_fill","im":1},"haven_awning_03":{"x":224,"y":242,"w":87,"h":51,"role":"awning","im":1},"haven_awning_04":{"x":313,"y":242,"w":77,"h":51,"role":"awning","im":1},"haven_awning_01":{"x":392,"y":242,"w":115,"h":48,"role":"awning","im":1},"haven_awning_02":{"x":509,"y":242,"w":112,"h":48,"role":"awning","im":1},"haven_banner_01":{"x":623,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_03":{"x":650,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_04":{"x":677,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_05":{"x":704,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_banner_06":{"x":731,"y":242,"w":25,"h":46,"role":"sign","im":1},"haven_diner_neon_02":{"x":758,"y":242,"w":44,"h":46,"role":"neon","im":1},"haven_holo_01":{"x":804,"y":242,"w":41,"h":44,"role":"sign","im":1},"haven_planter_01":{"x":847,"y":242,"w":60,"h":44,"role":"prop","im":1},"haven_planter_02":{"x":909,"y":242,"w":64,"h":44,"role":"prop","im":1},"haven_diner_neon_04":{"x":975,"y":242,"w":61,"h":44,"role":"neon","im":1},"haven_diner_cart_01":{"x":1038,"y":242,"w":56,"h":44,"role":"prop","im":1},"haven_sign_01":{"x":1096,"y":242,"w":56,"h":43,"role":"sign","im":1},"haven_crates_01":{"x":1154,"y":242,"w":70,"h":42,"role":"prop","im":1},"haven_transom_01":{"x":1226,"y":242,"w":118,"h":41,"role":"transom","im":1},"haven_transom_02":{"x":1346,"y":242,"w":107,"h":41,"role":"transom","im":1},"haven_transom_03":{"x":1455,"y":242,"w":119,"h":41,"role":"transom","im":1},"haven_diner_neon_01":{"x":1576,"y":242,"w":48,"h":40,"role":"neon","im":1},"haven_diner_stove_01":{"x":1626,"y":242,"w":54,"h":40,"role":"prop","im":1},"haven_banner_02":{"x":1682,"y":242,"w":26,"h":39,"role":"sign","im":1},"haven_diner_pastry_01":{"x":1710,"y":242,"w":65,"h":38,"role":"counter_item","im":1},"haven_aframe_01":{"x":1777,"y":242,"w":9,"h":34,"role":"prop","im":1},"haven_diner_neon_03":{"x":1788,"y":242,"w":48,"h":34,"role":"neon","im":1},"haven_dinerfloor_01":{"x":1838,"y":242,"w":48,"h":32,"role":"floor","im":1},"haven_dinerfloor_02":{"x":1888,"y":242,"w":48,"h":32,"role":"floor","im":1},"haven_trim_03":{"x":1938,"y":242,"w":72,"h":31,"role":"trim","im":1},"haven_trim_04":{"x":0,"y":297,"w":82,"h":31,"role":"trim","im":1},"haven_trim_05":{"x":84,"y":297,"w":151,"h":31,"role":"trim","im":1},"haven_bench_01":{"x":237,"y":297,"w":60,"h":30,"role":"prop","im":1},"haven_chair_01":{"x":299,"y":297,"w":18,"h":30,"role":"prop","im":1},"haven_chair_02":{"x":319,"y":297,"w":17,"h":30,"role":"prop","im":1},"haven_lantern_01":{"x":338,"y":297,"w":22,"h":30,"role":"prop","im":1},"haven_diner_coffee_01":{"x":362,"y":297,"w":30,"h":30,"role":"counter_item","im":1},"haven_diner_clock_01":{"x":394,"y":297,"w":44,"h":30,"role":"wall","im":1},"haven_trim_02":{"x":440,"y":297,"w":84,"h":29,"role":"trim","im":1},"haven_diner_espresso_01":{"x":526,"y":297,"w":35,"h":28,"role":"counter_item","im":1},"haven_diner_pies_01":{"x":563,"y":297,"w":38,"h":28,"role":"counter_item","im":1},"haven_cafetable_01":{"x":603,"y":297,"w":22,"h":26,"role":"prop","im":1},"haven_diner_register_01":{"x":627,"y":297,"w":29,"h":26,"role":"counter_item","im":1},"haven_diner_shake_01":{"x":658,"y":297,"w":27,"h":24,"role":"counter_item","im":1},"haven_bunting_01":{"x":687,"y":297,"w":91,"h":22,"role":"sign","im":1},"haven_diner_warmer_01":{"x":780,"y":297,"w":31,"h":22,"role":"counter_item","im":1},"haven_trim_01":{"x":813,"y":297,"w":168,"h":21,"role":"trim","im":1},"haven_diner_blender_01":{"x":983,"y":297,"w":13,"h":20,"role":"counter_item","im":1},"haven_diner_straws_01":{"x":998,"y":297,"w":7,"h":14,"role":"counter_item","im":1},"haven_diner_sauce_01":{"x":1007,"y":297,"w":13,"h":13,"role":"counter_item","im":1},"haven_diner_cruet_01":{"x":1022,"y":297,"w":15,"h":13,"role":"counter_item","im":1},"haven_diner_napkin_01":{"x":1039,"y":297,"w":12,"h":12,"role":"counter_item","im":1},"haven_diner_bread_01":{"x":1053,"y":297,"w":15,"h":12,"role":"counter_item","im":1},"haven_diner_mug_01":{"x":1070,"y":297,"w":9,"h":8,"role":"counter_item","im":1},"haven_diner_counter_01":{"x":0,"y":330,"w":440,"h":94,"role":"prop","im":1}},"types":{"commercial_cream":{"family":"cream","wall":"haven_wall_01","plinth":"haven_plinth_01","ground_h":120,"ground_cycle":[],"module_gap":0,"band":"haven_band_01","upper_h":104,"bay":96,"margin":10,"sill":4,"upper_cycle":["haven_window_05","haven_window_01","haven_window_04"],"pilaster":"haven_pilaster_01","cornice":"haven_cornice_01","crest":null},"market_graphite":{"family":"tech","wall":"haven_mktwall_01","plinth":null,"ground_h":132,"ground_cycle":[],"module_gap":0,"band":null,"upper_h":0,"bay":96,"margin":0,"sill":0,"upper_cycle":[],"pilaster":"haven_pilaster_01","cornice":"haven_trim_05","crest":"haven_trim_02"}},"facades":{"haven_facade_02":{"room":"market_row","buildings":[{"type":"commercial_cream","x":-40,"w":772,"floors":1,"seed":0,"anchors":[{"f":"haven_shopfront_02","x":69},{"f":"haven_shopdoor_01","x":222},{"f":"haven_shopfront_01","x":367},{"f":"haven_shoppanel_02","x":510},{"f":"haven_shopdoor_03","x":619}],"fixtures":[{"f":"haven_awning_03","x":25,"y":86},{"f":"haven_awning_03","x":112,"y":86},{"f":"haven_canopy_01","x":222,"y":104},{"f":"haven_awning_05","x":333,"y":86},{"f":"haven_awning_05","x":401,"y":86},{"f":"haven_sign_01","x":69,"y":126},{"f":"haven_banner_02","x":553,"y":62},{"f":"haven_canopy_02","x":619,"y":104},{"f":"haven_fixture_04","x":560,"y":150}]},{"type":"market_graphite","x":732,"w":593,"floors":0,"seed":0,"anchors":[{"f":"haven_mktpier_01","x":749},{"f":"haven_mktfront_01","x":824},{"f":"haven_mktpier_02","x":895},{"f":"haven_mktfront_02","x":965},{"f":"haven_mktpier_02","x":1036},{"f":"haven_mktfront_03","x":1104},{"f":"haven_mktpier_02","x":1173},{"f":"haven_mktfront_04","x":1238},{"f":"haven_mktpier_01","x":1308}],"fixtures":[{"f":"haven_banner_01","x":895,"y":66},{"f":"haven_banner_04","x":1036,"y":66},{"f":"haven_banner_06","x":1173,"y":66}],"roof":[{"f":"haven_bunting_01","x":780},{"f":"haven_bunting_01","x":872},{"f":"haven_bunting_01","x":964},{"f":"haven_bunting_01","x":1056},{"f":"haven_bunting_01","x":1148},{"f":"haven_bunting_01","x":1240}]},{"type":"commercial_cream","x":1325,"w":591,"floors":2,"seed":1,"anchors":[{"f":"haven_shopfront_04","x":1431},{"f":"haven_shopdoor_02","x":1595},{"f":"haven_shopfront_03","x":1737},{"f":"haven_shoppanel_01","x":1858}],"fixtures":[{"f":"haven_awning_04","x":1392,"y":98},{"f":"haven_awning_04","x":1470,"y":98},{"f":"haven_canopy_03","x":1595,"y":100},{"f":"haven_awning_06","x":1737,"y":98},{"f":"haven_holo_01","x":1737,"y":134},{"f":"haven_fixture_02","x":1503,"y":40},{"f":"haven_fixture_02","x":1687,"y":40}],"crest_x":1595},{"type":"market_graphite","x":1918,"w":490,"floors":0,"seed":0,"anchors":[{"f":"haven_mktpier_01","x":1935},{"f":"haven_mktfront_05","x":2030},{"f":"haven_mktpier_02","x":2122},{"f":"haven_mktfront_06","x":2184},{"f":"haven_mktpier_02","x":2246},{"f":"haven_mktfront_02","x":2316},{"f":"haven_mktpier_01","x":2391}],"fixtures":[{"f":"haven_banner_06","x":2122,"y":66},{"f":"haven_banner_05","x":2246,"y":66}],"roof":[{"f":"haven_planter_02","x":1960},{"f":"haven_planter_02","x":2080},{"f":"haven_planter_02","x":2200},{"f":"haven_planter_02","x":2320}]}],"decor":[{"f":"haven_street_02","x":742,"dy":2},{"f":"haven_bannerpole_01","x":1334,"dy":2},{"f":"haven_street_02","x":1922,"dy":2},{"f":"haven_umbrella_02","x":965,"dy":4},{"f":"haven_chair_01","x":935,"dy":8},{"f":"haven_chair_02","x":995,"dy":8},{"f":"haven_planter_01","x":306,"dy":4},{"f":"haven_board_01","x":1699,"dy":3},{"f":"haven_street_05","x":1168,"dy":4},{"f":"haven_planter_02","x":2290,"dy":4}]},"haven_diner_interior_01":{"room":"diner","kind":"interior","wall":"haven_wall_01","wainscot":[],"wainscot_fill":{"h":66,"color":"#7a2b30","panel":58},"rail":"haven_trim_01","crown":"haven_trim_01","windows":[{"x":690,"w":140},{"x":860,"w":140},{"x":1030,"w":140}],"window_transom":"haven_transom_01","shelf":{"x0":270,"x1":700,"y":50},"wall_items":[{"f":"haven_diner_pass_01","x":484,"y":64},{"f":"haven_diner_clock_01","x":484,"y":196},{"f":"haven_diner_neon_01","x":336,"y":156},{"f":"haven_diner_neon_03","x":632,"y":160},{"f":"haven_diner_neon_02","x":66,"y":128},{"f":"haven_diner_neon_04","x":176,"y":150}],"shelf_items":[{"f":"haven_diner_coffee_01","x":300},{"f":"haven_diner_espresso_01","x":344},{"f":"haven_diner_shake_01","x":626},{"f":"haven_diner_blender_01","x":660},{"f":"haven_diner_mug_01","x":376},{"f":"haven_diner_mug_01","x":388}],"decor":[{"f":"haven_diner_jukebox_01","x":64,"dy":6},{"f":"haven_diner_cart_01","x":742,"dy":6}]},"haven_diner_interior_02":{"room":"diner (level2_breakfast)","kind":"interior","wall":"haven_wall_01","wainscot":[],"wainscot_fill":{"h":66,"color":"#7a2b30","panel":58},"rail":"haven_trim_01","crown":"haven_trim_01","windows":[{"x":690,"w":140},{"x":860,"w":140},{"x":1030,"w":140}],"window_transom":"haven_transom_01","shelf":{"x0":270,"x1":700,"y":50},"wall_items":[{"f":"haven_diner_pass_01","x":484,"y":64},{"f":"haven_diner_clock_01","x":484,"y":196},{"f":"haven_diner_neon_01","x":336,"y":156},{"f":"haven_diner_neon_03","x":632,"y":160},{"f":"haven_diner_neon_02","x":66,"y":128},{"f":"haven_diner_neon_04","x":176,"y":150}],"shelf_items":[{"f":"haven_diner_coffee_01","x":300},{"f":"haven_diner_espresso_01","x":344},{"f":"haven_diner_shake_01","x":626},{"f":"haven_diner_blender_01","x":660},{"f":"haven_diner_mug_01","x":376},{"f":"haven_diner_mug_01","x":388}],"decor":[{"f":"haven_diner_cart_01","x":742,"dy":6}]}},"floors":{"haven_dinerfloor_01":{"variants":["haven_dinerfloor_01"],"back_shadow":18}}};
-for(const k of ['frames','types','facades','floors'])Object.assign(HENV[k],HKIT[k]);
-// interior_kit_atlas: residential interiors + furniture + electronics + belongings (Alex bedroom handoff), native scale, im:2
-const HINT={};
-const BIM=AM.img('@asset:art/atlases/prototype/interior_kit_atlas.png');
-Object.assign(HENV.frames,HINT.frames||{});
-// level4_kit_atlas: Level 4 handoff library (Darcy's room, hallway, fire escape, dumpster states, night alley, skate obstacles), native scale, im:3
-const HL4={};
-const LIM=AM.img('@asset:art/atlases/prototype/level4_kit_atlas.png');
-Object.assign(HENV.frames,HL4.frames||{});
-// level5_kit_atlas: Level 5 handoff library (air-train, station, campus, murals, clinic, medical equipment, drones), native scale, im:4
-const HL5={};
-const L5IM=AM.img('@asset:art/atlases/prototype/level5_kit_atlas.png');
-Object.assign(HENV.frames,HL5.frames||{});
-// level5_fx_atlas: Beyond hallucination pools (frames carry "pool": shared|evan|alex, "kind", "blend"), im:5. Cosmetic only.
-const HL5FX={};
-const L5FX=AM.img('@asset:art/atlases/prototype/level5_fx_atlas.png');
-Object.assign(HENV.frames,HL5FX.frames||{});
-// haven_dock_kit_atlas: Rose / Blue Rose interlude library (lower-district dock kit, Blue Rose exterior, atmosphere with soft alpha, burner phone), im:6
-const HDK={};
-const DKIM=AM.img('@asset:art/atlases/prototype/haven_dock_kit_atlas.png');
-Object.assign(HENV.frames,HDK.frames||{});
-const HREC={};
-const RECIM=AM.img('@asset:art/atlases/prototype/level6_records_atlas.png');
-Object.assign(HENV.frames,HREC.frames||{});
-// hospital_escape_kit_atlas (im:8) / machine_room_kit_atlas (im:9): tools/cut_escape_scenes.py (2026-12-01 handoff). Actor-free painted
-// plates at hero scale (kit-room background entries), aligned state overlays ("place" in their plate) and separate props.
-const HHE={};
-const HEIM=AM.img('@asset:art/atlases/prototype/hospital_escape_kit_atlas.png');
-Object.assign(HENV.frames,HHE.frames||{});
-const HMR={};
-const MRIM=AM.img('@asset:art/atlases/prototype/machine_room_kit_atlas.png');
-Object.assign(HENV.frames,HMR.frames||{});
-// fog_atlas (im:10): generated by tools/fog.py atlas from art/requests/fog_atlas.json. Tileable fog banks, ribbons and
-// whole-screen sheets for room "fog" layers (design/rules/room-fog.md).
-const HFOG={};
-const FOGIM=AM.img('@asset:art/atlases/prototype/fog_atlas.png');
-Object.assign(HENV.frames,HFOG.frames||{});
-// 2026-12-04 handoff kits (tools/build_board_atlas.py; frames carry "res" = atlas px per logical px, see hPart).
-// alex_bedroom_hd (im:11) overrides the interior_kit pixel-board frames with the same ids.
-const HBHD={};
-const BHDIM=AM.img('@asset:art/atlases/prototype/alex_bedroom_hd_atlas.webp');
-Object.assign(HENV.frames,HBHD.frames||{});
-const KITS_12=[];  // later kits (im 12+) register here, in im order: {k, im}
-// haven_street_kit (im:12): stalls, carts, signage, posters, stickers, street furniture, planters, infrastructure, clutter
-const HHV={};
-{const im=AM.img('@asset:art/atlases/prototype/haven_street_kit_atlas.webp','level');KITS_12.push({k:'haven_street_kit',im,a:AM.byImg.get(im)})}
-Object.assign(HENV.frames,HHV.frames||{});
-// skyrail_plates (im:13: carriage + day/night panoramas), skyrail_kit (im:14: air traffic, parallax, doors, carriage props),
-// steamworks_kit (im:15: arms, constructs, machinery, crane and conveyor parts, railing modules), steamworks_fx (im:16: steam,
-// sparks, molten metal, Aether current). tools/build_board_atlas.py; haven_skyrail / haven_steamworks manifests.
-const HSKP={};const HSKK={};const HSTK={};const HSTF={};
-for(const[k,src]of[['skyrail_plates','@asset:art/atlases/prototype/skyrail_plates_atlas.webp'],['skyrail_kit','@asset:art/atlases/prototype/skyrail_kit_atlas.webp'],
-  ['steamworks_kit','@asset:art/atlases/prototype/steamworks_kit_atlas.webp'],['steamworks_fx','@asset:art/atlases/prototype/steamworks_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-for(const J of[HSKP,HSKK,HSTK,HSTF])Object.assign(HENV.frames,J.frames||{});
-// 2026-12-05 handoffs (tools/build_board_atlas.py): haven_weathered_kit (im:17, worn floors, mailboxes, intercom, signpost, fog
-// skyline), arkham_story_kit (im:18, story-gated graffiti + Study flyer), haven_items_kit (im:19, personal items + inventory art),
-// haven_engineering_kit (im:20, Emera's equipment), haven_vfx (im:21, shared explosion/smoke/electric/arcane/welding/light FX),
-// haven_phone_ui (im:22, phone UI components; text drawn at run time), opening_fx (im:23) and opening_backdrops (im:24).
-// Level-scoped: an atlas is fetched only when a frame of it is first drawn or a room lists it in its needs.
+// Every environment kit, in the order of art/registry.json: a frame's "im" is its kit's place in that list, and a later kit wins when two
+// hold the same frame. The first twelve load with the page; the others stream with the rooms that show them. A new kit
+// (art/atlases/prototype/<name>.json with "im" and "atlas") needs no line here (design/rules/art-registry.md).
+const KITS={};
+const KITS_12=[],ENVLIST=[],HANIM={};   // KITS_12: the streamed kits {k, im, a}; HANIM: loops a prop may name without its own "anims"
+(REG.kits||[]).forEach((q,i)=>{const im=q.shared?AM.img(q.image):AM.img(q.image,'level');ENVLIST.push(im);
+  if(!q.shared)KITS_12.push({k:q.kit,im,a:AM.byImg.get(im)});
+  const J=q.kit==='haven_env'?null:q.kit==='alex_combat_fx'?ACFX:KITS[q.kit];if(!J)return;
+  for(const n in J.frames||{})HENV.frames[n]={...J.frames[n],im:i};
+  for(const k of['types','facades','floors'])Object.assign(HENV[k],J[k]);
+  if(q.anims)Object.assign(HANIM,J.anims||{})});
 // Guardian boss FX pieces (art/atlases/prototype/guardian_fx_hd.json): shockwave0-5 + six damage effects, drawn by drawAIVfx.
 const GFX={};const GFXSRC='@asset:art/atlases/prototype/guardian_fx_hd.png';
-const HHW={};const HARK={};const HITM={};const HENG={};const HVFX={};const HPUI={};const HOPF={};const HOPB={};
-for(const[k,src]of[['haven_weathered_kit','@asset:art/atlases/prototype/haven_weathered_kit_atlas.webp'],['arkham_story_kit','@asset:art/atlases/prototype/arkham_story_kit_atlas.webp'],
-  ['haven_items_kit','@asset:art/atlases/prototype/haven_items_kit_atlas.webp'],['haven_engineering_kit','@asset:art/atlases/prototype/haven_engineering_kit_atlas.webp'],
-  ['haven_vfx','@asset:art/atlases/prototype/haven_vfx_atlas.webp'],['haven_phone_ui','@asset:art/atlases/prototype/haven_phone_ui_atlas.webp'],
-  ['opening_fx','@asset:art/atlases/prototype/opening_fx_atlas.webp'],['opening_backdrops','@asset:art/atlases/prototype/opening_backdrops_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-for(const J of[HHW,HARK,HITM,HENG,HVFX,HPUI,HOPF,HOPB])Object.assign(HENV.frames,J.frames||{});
-// Wilderness EDK (2026-12-12; design/levels/wilderness_edk/INTEGRATION.md): im 25-33 from the approved package
-// (art/requests/wilderness_edk_v1.board_atlas.json), im 34-36 derived (tools/derive_wilderness.py). Frames carry their own
-// native density (res); level-scoped like every kit since im 12.
-const HWTR={};const HWUN={};const HWRK={};const HWCL={};const HWDB={};const HWTL={};const HWWA={};const HWFG={};const HWMG={};const HWGR={};const HWPX={};const HWFX={};
-for(const[k,src]of[['wld_trees_kit','@asset:art/atlases/prototype/wld_trees_kit_atlas.webp'],['wld_undergrowth_kit','@asset:art/atlases/prototype/wld_undergrowth_kit_atlas.webp'],['wld_rocks_kit','@asset:art/atlases/prototype/wld_rocks_kit_atlas.webp'],['wld_cliffs_kit','@asset:art/atlases/prototype/wld_cliffs_kit_atlas.webp'],['wld_debris_kit','@asset:art/atlases/prototype/wld_debris_kit_atlas.webp'],['wld_trail_kit','@asset:art/atlases/prototype/wld_trail_kit_atlas.webp'],['wld_water_kit','@asset:art/atlases/prototype/wld_water_kit_atlas.webp'],['wld_foreground_kit','@asset:art/atlases/prototype/wld_foreground_kit_atlas.webp'],['wld_magick_kit','@asset:art/atlases/prototype/wld_magick_kit_atlas.webp'],['wld_ground_kit','@asset:art/atlases/prototype/wld_ground_kit_atlas.webp'],['wld_parallax_kit','@asset:art/atlases/prototype/wld_parallax_kit_atlas.webp'],['wld_particles_kit','@asset:art/atlases/prototype/wld_particles_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-for(const J of[HWTR,HWUN,HWRK,HWCL,HWDB,HWTL,HWWA,HWFG,HWMG,HWGR,HWPX,HWFX])Object.assign(HENV.frames,J.frames||{});
-// Imperial EDK (2026-12-12; design/levels/imperial_edk/INTEGRATION.md): shared Imperial environment library, im 37-52 from
-// the approved package (art/requests/imperial_edk_v1.board_atlas.json). Native density per frame (res); level-scoped.
-// Kit "anims" (six-frame flame/flag loops) form a shared library: a prop naming "anim" without its own "anims" uses them.
-const HIK_TENTS={};const HIK_SHELTERS={};const HIK_FORT={};const HIK_MILITARY={};const HIK_VEHICLES={};const HIK_FURNITURE={};const HIK_MEDICAL={};const HIK_KITCHEN={};const HIK_STORAGE={};const HIK_DOMESTIC={};const HIK_LIGHTING={};const HIK_HERALDRY={};const HIK_RUINS={};const HIK_PARALLAX={};const HIK_FX={};const HIK_ICONS={};
-const HIMPK=[HIK_TENTS,HIK_SHELTERS,HIK_FORT,HIK_MILITARY,HIK_VEHICLES,HIK_FURNITURE,HIK_MEDICAL,HIK_KITCHEN,HIK_STORAGE,HIK_DOMESTIC,HIK_LIGHTING,HIK_HERALDRY,HIK_RUINS,HIK_PARALLAX,HIK_FX,HIK_ICONS];
-for(const[k,src]of[['imp_tents_kit','@asset:art/atlases/prototype/imp_tents_kit_atlas.webp'],['imp_shelters_kit','@asset:art/atlases/prototype/imp_shelters_kit_atlas.webp'],['imp_fort_kit','@asset:art/atlases/prototype/imp_fort_kit_atlas.webp'],['imp_military_kit','@asset:art/atlases/prototype/imp_military_kit_atlas.webp'],['imp_vehicles_kit','@asset:art/atlases/prototype/imp_vehicles_kit_atlas.webp'],['imp_furniture_kit','@asset:art/atlases/prototype/imp_furniture_kit_atlas.webp'],['imp_medical_kit','@asset:art/atlases/prototype/imp_medical_kit_atlas.webp'],['imp_kitchen_kit','@asset:art/atlases/prototype/imp_kitchen_kit_atlas.webp'],['imp_storage_kit','@asset:art/atlases/prototype/imp_storage_kit_atlas.webp'],['imp_domestic_kit','@asset:art/atlases/prototype/imp_domestic_kit_atlas.webp'],['imp_lighting_kit','@asset:art/atlases/prototype/imp_lighting_kit_atlas.webp'],['imp_heraldry_kit','@asset:art/atlases/prototype/imp_heraldry_kit_atlas.webp'],['imp_ruins_kit','@asset:art/atlases/prototype/imp_ruins_kit_atlas.webp'],['imp_parallax_kit','@asset:art/atlases/prototype/imp_parallax_kit_atlas.webp'],['imp_fx_kit','@asset:art/atlases/prototype/imp_fx_kit_atlas.webp'],['imp_icons_kit','@asset:art/atlases/prototype/imp_icons_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-const HANIM={};for(const J of HIMPK){Object.assign(HENV.frames,J.frames||{});Object.assign(HANIM,J.anims||{})}
-// Imperial Settlement Kit v1 (2026-12-19; design/levels/imperial_settlement/INTEGRATION.md): im 53-60 from the approved package
-// (art/requests/imperial_settlement_v1.board_atlas.json), and Veraken's Chain FX pieces, im 61 (art/requests/veraken_approved_2026_12_14.board_atlas.json;
-// presentation only, no ability uses them yet). Native density per frame (res); level-scoped like every kit since im 12.
-const HSET_BUILDINGS={};const HSET_STREET={};const HSET_STRUCTURE={};const HSET_MARKET={};const HSET_TRADES={};const HSET_INTERIOR={};const HSET_CIVIC={};const HSET_DAMAGE={};const HVCF={};
-for(const[k,src]of[['imp_set_buildings_kit','@asset:art/atlases/prototype/imp_set_buildings_kit_atlas.webp'],['imp_set_street_kit','@asset:art/atlases/prototype/imp_set_street_kit_atlas.webp'],['imp_set_structure_kit','@asset:art/atlases/prototype/imp_set_structure_kit_atlas.webp'],['imp_set_market_kit','@asset:art/atlases/prototype/imp_set_market_kit_atlas.webp'],['imp_set_trades_kit','@asset:art/atlases/prototype/imp_set_trades_kit_atlas.webp'],['imp_set_interior_kit','@asset:art/atlases/prototype/imp_set_interior_kit_atlas.webp'],['imp_set_civic_kit','@asset:art/atlases/prototype/imp_set_civic_kit_atlas.webp'],['imp_set_damage_kit','@asset:art/atlases/prototype/imp_set_damage_kit_atlas.webp'],['veraken_chain_fx','@asset:art/atlases/prototype/veraken_chain_fx_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-for(const J of[HSET_BUILDINGS,HSET_STREET,HSET_STRUCTURE,HSET_MARKET,HSET_TRADES,HSET_INTERIOR,HSET_CIVIC,HSET_DAMAGE,HVCF])Object.assign(HENV.frames,J.frames||{});
-// Fang's Point blocking kit (2026-12-20; art/requests/fangs_point_blocking.board_atlas.json): im 62, approved 2026-12-20 (the ship hull is a placeholder), level fangs_point only.
-const HFPB={};const HBRH={};const HBRG={};
-// 2026-12-20 the Blue Rose (art/requests/blue_rose_hd.board_atlas.json): im 63, approved; modular hull, deckhouse, rails, gate, drive states
-// 2026-12-20 the Blue Rose gangplank (art/requests/blue_rose_gangplank_hd.board_atlas.json): im 64, approved; plank + far rail, gate-end plate, near rail
-for(const[k,src]of[['fangs_point_blocking','@asset:art/atlases/prototype/fangs_point_blocking_atlas.webp'],['blue_rose_hd','@asset:art/atlases/prototype/blue_rose_hd_atlas.webp'],['blue_rose_gangplank_hd','@asset:art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-for(const J of[HFPB,HBRH,HBRG])Object.assign(HENV.frames,J.frames||{});
-// 2026-12-24 Emera's lift (im 65) and Uncle Pai's tableware, backpack and phone (im 66); approved package emera_lift_restaurant_hd_2026_12_24
-const HELK={};const HUPK={};
-for(const[k,src]of[['emera_lift_kit','@asset:art/atlases/prototype/emera_lift_kit_atlas.webp'],['uncle_pai_kit','@asset:art/atlases/prototype/uncle_pai_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-for(const J of[HELK,HUPK])Object.assign(HENV.frames,J.frames||{});
-// 2026-12-24 maintenance room props, sketch states and first-magick FX (im 67); approved package maintenance_room_2026_12_24
-const HMRK={};
-for(const[k,src]of[['maintenance_kit','@asset:art/atlases/prototype/maintenance_kit_atlas.webp']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-Object.assign(HENV.frames,HMRK.frames||{});
-// 2026-12-24 Xeras's shadow tide (im 68); approved package fangs_point_continuation_2026_12_24
-const HFPT={};const HFPF={};
-for(const[k,src]of[['fp_shadow_tide','@asset:art/atlases/prototype/fp_shadow_tide_atlas.webp'],['fp_finale_fx','@asset:art/atlases/prototype/fp_finale_fx_atlas.webp'],['alex_combat_fx','@asset:art/atlases/prototype/alex_combat_fx_atlas.webp'+'#props']]){const im=AM.img(src,'level');KITS_12.push({k,im,a:AM.byImg.get(im)})}
-Object.assign(HENV.frames,HFPT.frames||{},HFPF.frames||{});
-for(const k in ACFX.frames||{})HENV.frames[k]={...ACFX.frames[k],im:70};   // Alex's approved combat effects as props (cinematics); same file; '#props' keeps this whole image apart from the entry his combat code slices
 // environment art is ready when the shared kits and everything the current room needs have arrived (AM): background
 // caches are only baked then, so a room never caches missing art.
 const ENVOK=()=>AM.envReady();
-const ENVIMG=()=>[HIM,KIM,BIM,LIM,L5IM,L5FX,DKIM,RECIM,HEIM,MRIM,FOGIM,BHDIM,...KITS_12.map(q=>q.im)];
+const ENVIMG=()=>ENVLIST;
 let ENVC=null;const EPX=i=>{const m=EIM(i);return m&&m.bmp||m};   // the pixels of a kit for 1:1 copies (the bitmap when there is one)
-const EIM=i=>{if(!ENVC||ENVC.length!==12+KITS_12.length)ENVC=ENVIMG();return ENVC[i]};   // the list is built once, not per blit
+const EIM=i=>{if(!ENVC||ENVC.length!==ENVLIST.length)ENVC=ENVIMG();return ENVC[i]};   // the list is built once, not per blit
 const HF=n=>{const f=HENV.frames[n];if(f&&!AM.pinned&&EIM(f.im||0)?.naturalWidth===0)AM.lateFrame(f,n);return f};
 function hPart(g,n,sx,sy_,sw,sh,dx,dy){const f=HF(n);if(!f||sw<=0||sh<=0)return;const r=f.res||1;
   if(r===1)return g.drawImage(g===ctx?EIM(f.im||0):EPX(f.im||0),f.x+sx,f.y+sy_,sw,sh,Math.round(dx),Math.round(dy),sw,sh);
@@ -4365,17 +4195,12 @@ function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(
   const bx=Math.round(x-w/2),byy=Math.round(y-h-10);ctx.fillStyle=col||'rgba(250,246,238,.96)';ctx.fillRect(bx,byy,w,h);ctx.beginPath();ctx.moveTo(x-6,byy+h);ctx.lineTo(x+6,byy+h);ctx.lineTo(x,byy+h+8);ctx.fill();
   ctx.strokeStyle='#2b2230';ctx.lineWidth=2;ctx.strokeRect(bx+1,byy+1,w-2,h-2);ctx.lineWidth=1;ctx.fillStyle='#1d1620';ctx.textAlign='center';ls.forEach((l,i)=>ctx.fillText(l,x,byy+20+i*19))}
 
-const LEVELS={errand:{rooms:buildLevel(L1),goal:'diner',start:L1.player.start_room,spawn:L1.player.start_spawn,goalText:L1.goal,party:L1.player.party,dis:L1.player.disabled},party:{rooms:buildLevel(PROLOGUE),goalText:PROLOGUE.goal,goal:PROLOGUE.player.goal_room,start:PROLOGUE.player.start_room,spawn:PROLOGUE.player.start_spawn,
-    drunk:PROLOGUE.player.status==='drunk',drunkBarks:PROLOGUE.player.drunk_barks,hudMarksSuffix:PROLOGUE.player.hud_marks_suffix,marks:PROLOGUE.player.marks,hero:PROLOGUE.player.hero,
-    party:PROLOGUE.player.party,dis:PROLOGUE.player.disabled,controlHints:PROLOGUE.player.control_hints,end:PROLOGUE.end},
-  breakfast:{rooms:buildLevel(L2,{style:{diner:{grid:[0,0]}}}),goal:'diner',start:L2.player.start_room,spawn:L2.player.start_spawn,fromSpawn:{errand:'from_level1'},goalText:L2.goal,title:L2.title,dis:L2.player.disabled,party:L2.player.party},
-  arkham:{rooms:buildLevel(L3,{style:{outskirts:{grid:[0,1]},boulevard:{grid:[1,1]},tower_lobby:{grid:[1,0]},tim_apartment:{grid:[1,-1]},flyer_lane:{grid:[2,1]}}}),goal:'flyer_lane',start:L3.player.start_room,spawn:L3.player.start_spawn,goalText:L3.goal,title:L3.title,dis:L3.player.disabled,party:L3.player.party,marks:L3.player.marks,topUpMarks:true}};let LEVEL='errand';
-LEVELS.sneak={rooms:buildLevel(L4,{style:{alex_bedroom:{d:'kit',grid:[0,0]}}}),goal:L4.player.goal_room||'alex_bedroom',start:L4.player.start_room,spawn:L4.player.start_spawn,goalText:L4.goal,title:L4.title,dis:L4.player.disabled,party:L4.player.party,end:L4.end||null};
-LEVELS.camtest={rooms:buildLevel(LCT,{style:{alex_bedroom_test:{d:'bedroom',grid:[0,0]},test_hallway:{d:'hall',grid:[1,0]},test_alley:{d:'res',grid:[2,0]}}}),goal:'alex_bedroom_test',start:LCT.player.start_room,spawn:LCT.player.start_spawn,goalText:LCT.goal,title:LCT.title,dis:LCT.player.disabled,party:LCT.player.party};
-LEVELS.skyrailtest={rooms:buildLevel(LSKY),goal:LSKY.player.start_room,start:LSKY.player.start_room,spawn:LSKY.player.start_spawn,goalText:LSKY.goal,title:LSKY.title,dis:LSKY.player.disabled,party:LSKY.player.party};
-if(LWLD.rooms)LEVELS.wildtest={rooms:buildLevel(LWLD),goal:LWLD.player.start_room,start:LWLD.player.start_room,spawn:LWLD.player.start_spawn,goalText:LWLD.goal,title:LWLD.title,dis:LWLD.player.disabled,party:LWLD.player.party};
-if(LLIT.rooms)LEVELS.littest={rooms:buildLevel(LLIT),goal:LLIT.player.start_room,start:LLIT.player.start_room,spawn:LLIT.player.start_spawn,goalText:LLIT.goal,title:LLIT.title,dis:LLIT.player.disabled,party:LLIT.player.party};
-if(LFPT.rooms)LEVELS.fangs={rooms:buildLevel(LFPT),goal:LFPT.player.start_room,start:LFPT.player.start_room,spawn:LFPT.player.start_spawn,goalText:LFPT.goal,title:LFPT.title,dis:LFPT.player.disabled,party:LFPT.player.party,hero:LFPT.player.hero,roster:LFPT.player.roster,leadRosters:LFPT.player.lead_rosters||null,end:LFPT.end||null};
+// Every level, under its short key: rooms from its file, settings from LEVELREG. A level folder no constant names arrives in XLV and
+// needs nothing here (design/rules/art-registry.md).
+const LEVELS={},LEVEL_BY_ID={},LEVEL_FILE={};let LEVEL='errand';
+for(const D of[LA2DLG,AWAKEDLG,BAYDLG,MAINTDLG,SKYBARDLG,LFPTDLG,XLVDLG])for(const d of Object.values(D))regDialogue(d);
+for(const J of[OPEN,HMRN,PROLOGUE,L1,L2,L3,L4,L5,INT1,L6,AWAKE,MAINT,BAY,ELIFT,SKYBAR,LFPT,LCT,LT5,LAI,LA2,LUT,LSKY,LWLD,LIMP,LSET,LLIT,...Object.values(A2LV),...Object.values(XLV)]){if(!J.rooms)continue;
+  const{key,style,...T}=LEVELREG.levels[J.id];LEVEL_BY_ID[J.id]=key;LEVEL_FILE[J.id]=J;LEVELS[key]={rooms:buildLevel(J,style&&{style}),...T}}
 // Start the blocking level at one unit: who leads, where, and what has already happened.
 const FP_UNITS={walk:['evan'],guardian:['evan','fp_checkpoint','from_skyport'],descent:['sophetia','fp_service_corridor','landing',['split']],wrench:['emera','fp_lower_dock','start',['split','door_open']],
   window:['alex','fp_observation','from_checkpoint',['split','door_open','wrench_thrown','boarded','xeras_dock']],
@@ -4385,12 +4210,6 @@ const FP_WORLD={fp_skyport:-1157.2,fp_checkpoint:-587.6,fp_observation:-18,fp_se
 // Act II arenas: [hero, room, flags]; each starts with exactly the powers its scene has (GDD §6), never more
 function beginA2(u){const q=LA2.arenas[u];HERO=q.hero;begin('act2test');for(const f of q.flags||[])S.flags[f]=1;S.party=[q.hero];syncStoryGrants();for(const a of q.learn||[])learn(HERO,a,'art');for(const k of q.toggles||[])CH().toggles[k]=1;const s=ROOMS[q.room].spawns.start;Object.assign(p,{x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true});S.cp={room:q.room,x:s.x,z:s.z};enter(q.room);snapCam();toast={t:4,s:q.goal||''}}
 function beginFP(u){const[h,r,sp,fl]=FP_UNITS[u];begin('fangs');for(const f of fl||[])S.flags['fp_'+f]=1;if(!r)return;setLead(h);const q=ROOMS[r].spawns[sp];Object.assign(p,{x:q.x,z:q.z,y:0,vx:0,vz:0,vy:0,on:true});S.cp={room:r,x:q.x,z:q.z};enter(r);snapCam()}
-if(LIMP.rooms)LEVELS.imptest={rooms:buildLevel(LIMP),goal:LIMP.player.start_room,start:LIMP.player.start_room,spawn:LIMP.player.start_spawn,goalText:LIMP.goal,title:LIMP.title,dis:LIMP.player.disabled,party:LIMP.player.party};
-if(LSET.rooms)LEVELS.settest={rooms:buildLevel(LSET),goal:LSET.player.start_room,start:LSET.player.start_room,spawn:LSET.player.start_spawn,goalText:LSET.goal,title:LSET.title,dis:LSET.player.disabled,party:LSET.player.party};
-LEVELS.l5test={rooms:buildLevel(LT5),goal:LT5.player.goal_room||LT5.player.start_room,start:LT5.player.start_room,spawn:LT5.player.start_spawn,goalText:LT5.goal,title:LT5.title,dis:LT5.player.disabled,party:LT5.player.party,end:LT5.end||null,perc:LT5.perception||null};
-for(const d of Object.values(LA2DLG))regDialogue(d);
-LEVELS.act2test={rooms:buildLevel(LA2),goal:LA2.player.start_room,start:LA2.player.start_room,spawn:LA2.player.start_spawn,goalText:LA2.goal,title:LA2.title,dis:LA2.player.disabled,party:LA2.player.party,end:LA2.end||null,tracks:LA2.tracks||[],investigations:LA2.investigations||{},koText:LA2.player.knockout_text||null};
-LEVELS.aitest={rooms:buildLevel(LAI),goal:LAI.player.goal_room||LAI.player.start_room,start:LAI.player.start_room,spawn:LAI.player.start_spawn,goalText:LAI.goal,title:LAI.title,dis:LAI.player.disabled,party:LAI.player.party,end:LAI.end||null};
 // Standalone, non-campaign combat lab. Reuse the authored Foreman room/AI without modifying the existing AI test.
 const arenaConfig={level:1,build:null,boss:'foreman'};const ARENA_BOSSES={};
 const arenaRoster=()=>Object.keys(CHARS).filter(id=>!id.startsWith('_')&&CHARS[id].class&&CHARS[id].stats);
@@ -4410,33 +4229,9 @@ const arenaRoster=()=>Object.keys(CHARS).filter(id=>!id.startsWith('_')&&CHARS[i
   for(const tr of gf.triggers)for(const ef of tr.effects||[])if(ef.bark&&/Foreman/.test(ef.bark.text))ef.bark={...ef.bark,text:'The breaker slams down. The Guardian overloads: hit it now.'};
   ARENA_BOSSES.guardian={name:'The Guardian',level:{...LEVELS.bossarena,rooms:buildLevel({...LAI,rooms:[gf]}),goalText:'Set your Arts in the Powers menu, then approach the Guardian.'}};
 }
-LEVELS.study={rooms:buildLevel(L5),goal:L5.player.goal_room||L5.player.start_room,start:L5.player.start_room,spawn:L5.player.start_spawn,goalText:L5.goal,title:L5.title,dis:L5.player.disabled,party:L5.player.party,end:L5.end||null,perc:L5.perception||null};
-LEVELS.opening={cine:OPEN.player?.hud===false,freshNext:true,rooms:buildLevel(OPEN),goal:OPEN.player?.start_room,start:OPEN.player?.start_room,spawn:OPEN.player?.start_spawn,goalText:null,title:OPEN.title,dis:OPEN.player?.disabled,party:OPEN.player?.party,hero:OPEN.player?.hero,end:OPEN.end||null};
-LEVELS.opening.entryFrom=OPEN.player?.entry_from||null;   // a level that hands over here can resume the reel at a later shot
-LEVELS.morning={freshNext:true,rooms:buildLevel(HMRN),goal:HMRN.player?.goal_room,start:HMRN.player?.start_room,spawn:HMRN.player?.start_spawn,goalText:null,title:HMRN.title,dis:HMRN.player?.disabled,party:HMRN.player?.party,hero:HMRN.player?.hero,showGoal:!!HMRN.player?.show_goal,koText:HMRN.player?.knockout_text||null,end:HMRN.end||null};
-LEVELS.interlude={cine:INT1.player.hud===false,rooms:buildLevel(INT1),goal:INT1.player.start_room,start:INT1.player.start_room,spawn:INT1.player.start_spawn,goalText:null,title:INT1.title,dis:INT1.player.disabled,party:INT1.player.party,roster:INT1.player.roster,end:INT1.end||null};
-LEVELS.infil={rooms:buildLevel(L6),goal:L6.player.goal_room||L6.player.start_room,start:L6.player.start_room,spawn:L6.player.start_spawn,goalText:L6.goal,title:L6.title,dis:L6.player.disabled,party:L6.player.party,roster:L6.player.roster,end:L6.end||null};
-for(const dialogue of Object.values(AWAKEDLG))regDialogue(dialogue);
-for(const dialogue of Object.values(BAYDLG))regDialogue(dialogue);
-for(const dialogue of Object.values(MAINTDLG))regDialogue(dialogue);
-for(const dialogue of Object.values(SKYBARDLG))regDialogue(dialogue);
-for(const dialogue of Object.values(LFPTDLG))regDialogue(dialogue);
 // Emera's lift ride and Uncle Pai's (tools/layout_emera_lift_restaurant.py): four Director cinematics between the bay and the bar
-LEVELS.elift={cine:ELIFT.player.hud===false,rooms:buildLevel(ELIFT),goal:ELIFT.player.start_room,start:ELIFT.player.start_room,spawn:ELIFT.player.start_spawn,goalText:null,title:ELIFT.title,dis:ELIFT.player.disabled,party:ELIFT.player.party,roster:ELIFT.player.roster,end:ELIFT.end||null};
-LEVELS.skybar={rooms:buildLevel(SKYBAR),goal:SKYBAR.player.start_room,start:SKYBAR.player.start_room,spawn:SKYBAR.player.start_spawn,goalText:SKYBAR.goal,title:SKYBAR.title,dis:SKYBAR.player.disabled,party:SKYBAR.player.party,hero:SKYBAR.player.hero,roster:SKYBAR.player.roster,end:SKYBAR.end};
-LEVELS.maintenance={rooms:buildLevel(MAINT),goal:MAINT.player.start_room,start:MAINT.player.start_room,spawn:MAINT.player.start_spawn,goalText:MAINT.goal,title:MAINT.title,dis:MAINT.player.disabled,party:MAINT.player.party,roster:MAINT.player.roster,end:MAINT.end||null};
-LEVELS.bay={rooms:buildLevel(BAY),goal:BAY.player.start_room,start:BAY.player.start_room,spawn:BAY.player.start_spawn,goalText:BAY.goal,title:BAY.title,dis:BAY.player.disabled,party:BAY.player.party,roster:BAY.player.roster,end:BAY.end||null};
-LEVELS.awakening={rooms:buildLevel(AWAKE),goal:AWAKE.player.start_room,start:AWAKE.player.start_room,
-  spawn:AWAKE.player.start_spawn,goalText:AWAKE.goal,title:AWAKE.title,dis:AWAKE.player.disabled,
-  party:AWAKE.player.party,roster:AWAKE.player.roster,end:AWAKE.end};
-LEVELS.utiltest={rooms:buildLevel(LUT),start:LUT.player.start_room,spawn:LUT.player.start_spawn,party:LUT.player.party,goalText:LUT.goal,title:LUT.title};
-for(const[k,J]of[['party',PROLOGUE],['sneak',L4],['camtest',LCT],['utiltest',LUT]])if(LEVELS[k])LEVELS[k].appearance=J.player.appearance||null;   // hero outfit / carry rules
-// Act II campaign levels are registered as a group from their own files; the key is the level id
-for(const id in A2LV){const J=A2LV[id],P=J.player;LEVELS[id]={rooms:buildLevel(J),goal:P.goal_room||P.start_room,start:P.start_room,spawn:P.start_spawn,goalText:J.goal,title:J.title,dis:P.disabled,party:P.party,hero:P.hero,roster:P.roster,end:J.end||null,
-  tracks:J.tracks||[],investigations:J.investigations||{},koText:P.knockout_text||null,showGoal:!!P.show_goal}}
 // Testing: start a level the way the campaign reaches it, with exactly the powers its scene has
 function beginA2L(id){const J=A2LV[id],d=J.dev_start||{};begin(id);for(const f of d.flags||[])S.flags[f]=1;syncStoryGrants();for(const a of d.learn||[])learn(HERO,a,'art');refreshStat();p.hp=STAT.maxHp}
-const LEVEL_BY_ID={test_lighting:'littest',fangs_point:'fangs',opening:'opening',haven_morning:'morning',prologue_party:'party',test_utilities:'utiltest',hospital_awakening:'awakening',maintenance_room:'maintenance',emera_drone_bay:'bay',emera_lift_restaurant:'elift',skyway_bar:'skybar',interlude_01_blue_rose:'interlude',level6_infiltration:'infil',level5_the_study:'study',test_level5_systems:'l5test',test_enemy_ai:'aitest',test_act2_systems:'act2test',level1_errand:'errand',level2_breakfast:'breakfast',level3_arkham_park:'arkham',test_camera_bedroom:'camtest',level4_sneaking_out:'sneak',test_wilderness:'wildtest',test_imperial:'imptest',test_settlement:'settest'};for(const id in A2LV)LEVEL_BY_ID[id]=id;   // the literal above stays plain JSON-like: tools/roomrender reads it
 
 function addItem(id,name,desc,reward){
   const item=S.inv.find(i=>i.id===id);
@@ -6813,6 +6608,7 @@ document.getElementById('playSET').onclick=()=>{HERO='evan';begin('settest')};
 for(const u in FP_UNITS)document.getElementById('playFP_'+u).onclick=()=>beginFP(u);
 for(const u in LA2.arenas){const b=document.createElement('button');b.id='playA2_'+u;b.textContent=LA2.arenas[u].label;b.onclick=()=>beginA2(u);document.getElementById('a2-tests').before(b)}
 for(const id of Object.keys(A2LV).sort((a,b)=>+A2LV[a].order-+A2LV[b].order)){const b=document.createElement('button');b.id='playA2L_'+id;b.textContent='Act II greybox: '+A2LV[id].title;b.onclick=()=>beginA2L(id);document.getElementById('a2-levels').before(b)}
+for(const id in XLV){const b=document.createElement('button');b.id='playX_'+id;b.textContent=XLV[id].title||id;b.onclick=()=>{HERO=LEVELS[id].hero||(LEVELS[id].party||['evan'])[0];begin(LEVEL_BY_ID[id])};document.getElementById('a2-levels').before(b)}
 document.getElementById('playLIT').onclick=()=>{HERO='evan';begin('littest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 {const b=document.getElementById('lquality'),lab=()=>'Lighting: '+LFX.q;b.textContent=lab();b.onclick=()=>{lfxSetQuality(LFX.q==='high'?'low':LFX.q==='low'?'off':'high');b.textContent=lab()}}   // design/rules/room-lighting.md "Quality"

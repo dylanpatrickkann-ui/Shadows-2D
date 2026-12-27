@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The current JavaScript engine as the reference ("oracle") for the experimental Godot runtime.
 
-    python tools/godot/oracle.py tables                       # engine/godot/tables/engine_tables.json
+    python tools/godot/oracle.py tables                       # build/godot/page_tables.json: what the page registers, to check tools/registry.py against
     python tools/godot/oracle.py traces [level ...]           # tests/godot/golden/<level>.trace.json.gz
     python tools/godot/oracle.py geometry                     # tests/godot/golden/geometry.json.gz (every Act I room)
     python tools/godot/oracle.py frames [level|level__room]   # build/godot/frames_js/*.png (not committed)
@@ -12,9 +12,8 @@
 The built page is loaded in headless Chrome exactly as tests/regression/harness.py does (same hook, same seeded Math.random)
 and is only READ or played through its own input function. Nothing here changes engine/prototype.
 
-tables    What the runtime needs and content/ does not hold yet, because it is written as JavaScript in index.code.html:
-          the level table, atlas registrations, kit image list, prop-board cells, room styles, legacy NPC names. The list is
-          the migration's "move this into content/" backlog.
+tables    Levels, sheets, casts and kits as the running page registered them. tests/godot/test_godot.py --tables compares them with what
+          tools/registry.py works out for Godot from the same masters.
 traces    The campaign player of tests/e2e/player.js plays a level at 30 steps/s through press(); inputs and the state after
           every step are recorded. engine/godot/tests replays the inputs and compares.
 """
@@ -87,8 +86,7 @@ TABLES = r"""(()=>{
  const meta={};for(const k in META){const m=META[k];if(!m||typeof m!=='object'||Array.isArray(m)||(!m.anims&&m.cell==null))continue;const o={};for(const f of ['cell','cw','ax','ay','res','anims','fps','hold_last','no_mirror','no_shadow','restart_on_change','role','seating','eye'])if(m[f]!==undefined)o[f]=m[f];
    if(m._cast)o._cast=m._cast;meta[k]=o}
  return {levels,atlases,spr:sets(SPR),nsh:sets(NSH),ns:sets({npc:NS}).npc||[],chk:sets({chk:CHK}).chk||[],castset:sets(CASTSET),meta,
-   kit_images:ENVIMG().map(i=>AM.byImg.get(i)||null),anims:HANIM,propr:PROPR,charmap:CHARMAP,charname:CHARNAME,npcgest:NPCGEST,keyname:KEYNAME,
-   kit_im:KITQ.reduce((o,[c,n])=>{const f=HENV.frames[n];if(f)o[c]=f.im||0;return o},{}),
+   kit_images:ENVIMG().map(i=>AM.byImg.get(i)||null),anims:HANIM,propr:PROPR,charmap:CHARMAP,charname:CHARNAME,npcgest:NPCGEST,keyname:KEYNAME,frames:Object.fromEntries(Object.entries(HENV.frames).map(([n,f])=>[n,f.im||0])),
    k:{K,FY0,FT,D,W,H,FW,FD,AX,AY,CAM_HEADROOM,CAM_FOLLOW_BODY,CINE_SKIP_HOLD,CINE_WATCHDOG}}
 })()"""
 
@@ -108,15 +106,8 @@ RECORDER = r"""(()=>{const R=window.__REC={on:false,f:0,keys:[],st:[],lines:[],f
 
 
 def do_tables():
-    from build_prototype import master_value
-    from proto_map import MAP
-    kits = []   # which image a kit's frames use is decided in the page: ask it about one frame of every kit
-    for name, (kind, rel, *opt) in MAP.items():
-        v = master_value(kind, rel, *opt) if kind == "file" else None
-        if isinstance(v, dict) and isinstance(v.get("frames"), dict) and v["frames"]:
-            kits.append([name, next(iter(v["frames"]))])
     with page(pin=False) as ev:
-        dump(ROOT / "engine/godot/tables/engine_tables.json", ev(TABLES.replace("KITQ", json.dumps(kits))))
+        dump(OUT / "page_tables.json", ev(TABLES))
 
 
 def bot_code():

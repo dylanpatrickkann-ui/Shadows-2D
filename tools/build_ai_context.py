@@ -170,15 +170,13 @@ def engine_facts():
                      | set(re.findall(r"k==='(\w+)'", body("function cfxEffect(k,v)", "return false}"))))   # character framework effects
     steps = sorted(set(re.findall(r"k==='(\w+)'", body("function scriptStep", "\n// One-shot cinematic camera step")))
                    - set(effects))   # script steps (scriptStep; updScript/scriptRun drive it since Phase 5)
-    charmap = dict(re.findall(r"(\w+):'(\w+)'", body("const CHARMAP=", "};")))
-    lazy_sheets = re.findall(r"^\s*(\w+):\{meta:'(\w+)',src:'@asset:([^']+)'[^}]*?(?:replaces:'(\w+)')?",
-                             body("const LAZY_SHEETS=", "function ensureSheet"), re.M)
-    lazy_casts = dict(re.findall(r"(\w+):'@asset:([^']+)'", body("const LAZY_CASTS=", "const CASTSET=")))
-    level_keys = dict(re.findall(r"(\w+):'(\w+)'", body("const LEVEL_BY_ID=", "};")))
+    import registry
+    reg = registry.art(ROOT)
+    level_keys = {i: registry.level_key(i, ROOT) for i in registry.level_files(ROOT)}
     m = re.search(r"const W=(\d+),H=(\d+)", code)
     return {"code": code, "info": info, "missing": missing, "groups": groups, "conditions": conds,
-            "effects": effects, "script_steps": steps, "charmap": charmap, "lazy_casts": lazy_casts,
-            "lazy_sheets": [{"key": k, "meta": mt, "src": s, "replaces": r or None} for k, mt, s, r in lazy_sheets],
+            "effects": effects, "script_steps": steps, "charmap": reg["npc_cells"], "lazy_casts": reg["casts"],
+            "lazy_sheets": [{"key": k, "meta": q["meta"], "src": q["src"], "replaces": q.get("replaces")} for k, q in reg["late_sheets"].items()],
             "level_keys": level_keys, "logical": [int(m.group(1)), int(m.group(2))] if m else None}
 
 
@@ -837,7 +835,7 @@ def build(out, previews=True, select=None, force=False, jobs=2, log=print):
     unref = sorted(k for k in authored_room_keys if not re.search(rf"[.'\"]{re.escape(k)}\b", eng["code"]))
     caps = {
         "format": "shadows2d.ai_engine_capabilities/1",
-        "_notes": "Read from engine/prototype/index.code.html (cond, runEffects, updScript, LAZY_*, LEVEL_BY_ID), "
+        "_notes": "Read from engine/prototype/index.code.html (cond, runEffects, updScript) and the registries (art/registry.json, content/level_registry.json), "
                   "tools/validate.py TYPES and tools/schemas.py. The engine is the source of truth; docs drift is listed.",
         "logical_canvas": eng["logical"], "render_scale_rule": "design/rules/render-scale.md",
         "conditions": eng["conditions"], "effects": eng["effects"], "script_steps": eng["script_steps"],
