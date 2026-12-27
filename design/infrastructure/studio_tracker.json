@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.infrastructure_tracker/1",
  "_notes": "Status of each Shadows 2D Studio / infrastructure improvement. status (Phase 6D): verified = automated tests include an end-to-end suite (Studio e2e, engine regression or tests/integration) that passed in the latest phase run; tested = covered by unit suites that passed; integrated = on the integrated branch, no automated test; implemented = on a branch, not yet integrated; partial = some of the brief missing (see deferred_because); deferred = deliberately postponed; blocked = waits for an author decision (blocked_by); planned = not started. verified, tested, integrated and implemented count as complete work. Update with each change; tests name the automated checks that cover an item. Phase 2 = room editor upgrade (report: design/infrastructure/studio_phase2_report.md). Production pipeline items (track 'pipeline'; report: design/infrastructure/phase3_report.md). Phase 4 = character and animation framework (track 'characters'; report: design/infrastructure/phase4_report.md). Phase 5 = cinematic director and event scripting (track 'cinematics'; report: design/infrastructure/phase5_report.md). Phase 6 = narrative, quest and campaign framework (track 'narrative'; audit design/infrastructure/phase6_audit.md; reports phase6a_report.md, phase6b_report.md, phase6c_report.md). Phase 6D = integration and stabilization (report: design/infrastructure/phase6d_report.md).",
- "updated": "2026-12-19",
+ "updated": "2026-12-27",
  "items": [
   {
    "id": "ai_context_pipeline",
@@ -1179,6 +1179,36 @@
    ],
    "tests": [
     "tests/regression/harness.py"
+   ]
+  },
+  {
+   "id": "studio_tuning_tab",
+   "phase": "6D",
+   "track": "engine",
+   "status": "verified",
+   "what": "Tuning tab and tools/tuning.py: existing numbers of enemies, AI modules, statuses, faction relations and encounter systems, with per-enemy overrides of inherited values; encounter objective form in the Encounters tab.",
+   "where": [
+    "tools/tuning.py",
+    "tools/room_editor/modules/tuning.js",
+    "tools/room_editor/modules/world.js"
+   ],
+   "tests": [
+    "tools/room_editor/test_studio_server.py (TuningTests)",
+    "tools/room_editor/test_quest_e2e.py"
+   ]
+  },
+  {
+   "id": "godot_phase5_group1",
+   "phase": "6D",
+   "track": "engine",
+   "status": "verified",
+   "what": "Godot runtime: quests, statuses, factions, encounter persistence and objectives, equal to the page in recordings of every archetype without wards and 67 of 84 Act II encounters.",
+   "where": [
+    "engine/godot/runtime/",
+    "design/godot/ARCHITECTURE.md"
+   ],
+   "tests": [
+    "tests/godot/test_godot.py"
    ]
   }
  ]

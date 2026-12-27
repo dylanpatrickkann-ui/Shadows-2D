@@ -81,6 +81,9 @@ Read `README.md` for the layout and the four rules. Short version:
 ## Godot transition (on `main` since 2026-12-26)
 - Author's decisions 2026-12-26: desktop only, Steam-compatible; the transition is finished before anything else (Act II work paused).
   Start at `design/godot/README.md`; runtime `engine/godot/`, exporter and reference recorder `tools/godot/`.
+- Phase 5 (Act II systems) goes in four groups, one branch each: `design/godot/ROADMAP.md`. Modules, extension points and open decisions:
+  `design/godot/ARCHITECTURE.md`. A new word for enemies goes into `runtime/ai_more.gd` and `runtime/support.gd`; a new archetype is data only.
+- Combat numbers: Studio tab "Tuning" or `python tools/tuning.py show|set enemy/<id>` (validated; keeps the file's layout). Numbers are the author's.
 - Any change to page behaviour: fix it in both engines, record again (`tools/godot/oracle.py`), then `python tests/godot/test_godot.py` must print OK.
 - See a change in Godot: `python tools/godot/preview.py <level> [--room r | --cinematic c]`, or the Studio's "Play in Godot" button.
 - Never hand-make a scene, level or resource in Godot: everything comes from `content/` and `art/` through `tools/godot/build_content.py`.

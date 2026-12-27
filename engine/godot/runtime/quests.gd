@@ -8,6 +8,7 @@ const OVER := ["completed", "failed", "archived"]
 
 var h
 var depth := 0
+var listed := {}            ## quest id -> objectives_of(): the quest files never change while the game runs
 
 
 func _init(host) -> void:
@@ -38,6 +39,12 @@ static func objectives_of(q: Dictionary) -> Array:
 		for o in _nn(S[i].get("objectives"), []):
 			out.append([i, S[i].get("id"), o])
 	return out
+
+
+func _all(q: Dictionary) -> Array:
+	if not listed.has(q["id"]):
+		listed[q["id"]] = objectives_of(q)
+	return listed[q["id"]]
 
 
 func _lead_ok(q: Dictionary) -> bool:
@@ -175,7 +182,7 @@ func complete_objective(id: String, oid: String, force := false) -> bool:
 	var q = h.quests.get(id)
 	if q == null or not _running(id):
 		return false
-	var L := objectives_of(q)
+	var L := _all(q)
 	for e in L:
 		var o: Dictionary = e[2]
 		if o["id"] != oid:
@@ -265,7 +272,7 @@ func _progress(q: Dictionary) -> void:
 	if q.get("fail_if") and h.cond(q["fail_if"]):
 		fail(id)
 		return
-	var L := objectives_of(q)
+	var L := _all(q)
 	for e in L:                   # `retry` runs on_fail once per failure and keeps the objective open
 		var o: Dictionary = e[2]
 		if not o.get("fail_if"):
@@ -315,7 +322,7 @@ func hook(type: String, data := {}) -> void:
 		var q: Dictionary = h.quests[id]
 		if not _running(id) or not _lead_ok(q):
 			continue
-		for e in objectives_of(q):
+		for e in _all(q):
 			var on: Variant = trigger_of(e[2])
 			if on == null or on[0] != type or not _match(on, data) or not is_open(q, e):
 				continue
@@ -371,7 +378,7 @@ func force_state(id: String, st: String) -> bool:
 	if st in ["available", "unavailable"]:
 		return true
 	h.put(key(id, "active"))
-	var L := objectives_of(q)
+	var L := _all(q)
 	if st in ["ready", "completed", "archived", "failed"]:
 		for e in L:
 			var o: Dictionary = e[2]
@@ -395,7 +402,7 @@ func journal(tracked = null) -> Array:
 		var fin := OVER.has(s)
 		var S := stages(q)
 		var objs := []
-		for e in objectives_of(q):
+		for e in _all(q):
 			var o: Dictionary = e[2]
 			var d := _done(q, o["id"])
 			var op := not fin and is_open(q, e)
