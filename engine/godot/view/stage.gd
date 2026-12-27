@@ -11,6 +11,7 @@ const Lighting := preload("res://view/lighting.gd")
 const Pose := preload("res://view/pose.gd")
 const Atmosphere := preload("res://view/atmosphere.gd")
 const ArtsView := preload("res://view/arts_view.gd")
+const Facade := preload("res://view/facade.gd")
 const FT := RB.FT
 const D := RB.D
 const W := 960.0
@@ -37,7 +38,12 @@ var backdrop_key = null
 var drawn_room = null
 var light_mat := ShaderMaterial.new()
 var glow_tex: GradientTexture2D
-var baked := {}
+var facade                  ## streets and interiors composed from a recipe
+var facade_now := {}        ## the room's recipe, empty for every other room
+var bake_over: Layer        ## on top of the room's grade
+var sky: SubViewport
+var sky_layer: Layer
+var sky_over: Layer
 var bake: SubViewport       ## a kit room's fixed background at logical size, like the page's cached canvas
 var bake_layer: Layer
 var motion := {}            ## moving scenery of the room: {speed, tw, layers, order, masks, ax, ay}
@@ -83,9 +89,26 @@ func setup(world, a) -> void:
 	bake.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(bake)
 	bake_layer = Layer.new()
-	bake_layer.paint = func(ci): _paint_kit(ci, w.room)
+	bake_layer.paint = func(ci): _paint_kit(ci, w.room) if facade_now.is_empty() else facade.paint(ci, facade_now, w.rk.length() * 7919)
 	bake_layer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	bake.add_child(bake_layer)
+	facade = Facade.new()
+	facade.setup(w, a)
+	bake_over = Layer.new()
+	bake_over.paint = func(ci): if not facade_now.is_empty(): facade.paint_over(ci, facade_now)
+	bake_over.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	bake.add_child(bake_over)
+	sky = SubViewport.new()
+	sky.disable_3d = true
+	sky.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(sky)
+	sky_layer = Layer.new()
+	sky_layer.paint = func(ci): if facade_now.has("sky"): facade.paint_sky(ci, facade_now)
+	sky_layer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	sky.add_child(sky_layer)
+	sky_over = Layer.new()
+	sky_over.paint = func(ci): if facade_now.has("sky"): facade.paint_haze(ci, facade_now)
+	sky.add_child(sky_over)
 	frame = Node2D.new()
 	add_child(frame)
 	backdrop = _layer(_paint_backdrop)
@@ -136,8 +159,17 @@ func render() -> void:
 		lighting.enter_room()
 		backdrop_key = null
 		fill.queue_redraw()
+		facade_now = {} if R.painting else facade.of(R)
 		if not R.painting and motion.is_empty():
 			bake.size = Vector2i(int(maxf(ceilf(R.w), W)), int(H))
+			bake_layer.material = facade.material(facade_now.get("grade"))
+			bake_over.queue_redraw()
+			if facade_now.has("sky"):
+				sky.size = facade.sky_size(facade_now)
+				sky_layer.material = bake_layer.material
+				sky_layer.queue_redraw()
+				sky_over.queue_redraw()
+				sky.render_target_update_mode = SubViewport.UPDATE_ONCE
 			bake_layer.queue_redraw()
 			bake.render_target_update_mode = SubViewport.UPDATE_ONCE
 	if not motion.is_empty():
@@ -154,7 +186,7 @@ func render() -> void:
 	var key := [R]
 	for l in (R.painting["layers"] if R.painting else []):
 		key.append(w.cond(l.get("if")))
-	if not baked.is_empty():
+	if facade_now.has("sky"):
 		key.append(w.V["ox"])
 	if key != backdrop_key:
 		backdrop_key = key
@@ -198,21 +230,9 @@ func _paint_backdrop(ci: Node2D) -> void:
 					if lt:
 						ci.draw_texture_rect(lt, Rect2(l["x"] * s, R.painting["top"] + l["y"] * s, lt.get_width() * s, lt.get_height() * s), false)
 		return
-	var path := "res://data/backdrops/%s__%s.webp" % [w.level, w.rk.replace(",", "_")]
-	if FileAccess.file_exists(path):   # the three rooms whose backdrop is still a drawing routine (tools/godot/oracle.py backdrops)
-		if not baked.has(path):
-			baked[path] = ImageTexture.create_from_image(assets.read(path))
-			var sky := path.replace(".webp", "__sky.webp")
-			if FileAccess.file_exists(sky):
-				baked[sky] = ImageTexture.create_from_image(assets.read(sky))
-			if not baked.has("par"):
-				baked["par"] = JSON.parse_string(FileAccess.get_file_as_string("res://data/backdrops/parallax.json"))
-		var sk = baked.get(path.replace(".webp", "__sky.webp"))
-		if sk:
-			var left: float = -w.V["ox"] / w.V["zoom"]
-			ci.draw_texture_rect(sk, Rect2(left - RB.jsround(left * baked["par"][path.get_file().get_basename()]), 0, sk.get_width() / 2.0, sk.get_height() / 2.0), false)
-		ci.draw_texture_rect(baked[path], Rect2(0, 0, baked[path].get_width() / 2.0, baked[path].get_height() / 2.0), false)
-		return
+	if facade_now.has("sky"):       # behind the street, at its own speed
+		var left: float = -w.V["ox"] / w.V["zoom"]
+		ci.draw_texture(sky.get_texture(), Vector2(left - RB.jsround(left * facade_now["par"]), 0))
 	if motion.is_empty():
 		ci.draw_texture(bake.get_texture(), Vector2.ZERO)
 		for e in R.background:

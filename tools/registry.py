@@ -243,16 +243,17 @@ def runtime_tables(root=ROOT):
 
 
 def kit_frames(root=ROOT):
-    """(frames with their kit's number, facades, floors): the union the engines draw from; a later kit wins."""
+    """(frames with their kit's number, facades, floors, building types): the union the engines draw from; a later kit wins."""
     R = art(root)
-    frames, facades, floors = {}, {}, {}
+    frames, facades, floors, types = {}, {}, {}, {}
     for im, q in enumerate(R["kits"]):
         J = _read(root, f"{PROTO}{q['kit']}.json")
         for k, f in J["frames"].items():
             frames[k] = {**f, "im": im}
         facades.update(J.get("facades") or {})
         floors.update(J.get("floors") or {})
-    return frames, facades, floors
+        types.update(J.get("types") or {})
+    return frames, facades, floors, types
 
 
 def main():

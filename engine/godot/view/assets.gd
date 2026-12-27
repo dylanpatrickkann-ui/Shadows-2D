@@ -128,6 +128,8 @@ func room_art(w, R) -> Dictionary:
 			out[str(l["image"]).trim_prefix("@asset:")] = false
 	for b in R.background:
 		_kit(out, b.get("sprite"))
+		if c.data["facades"].has(b.get("sprite")):      # a composed street: the kits its recipe names
+			_recipe(out, c.data["facades"][b["sprite"]])
 	for P in R.props:
 		_kit(out, P.env)
 		for s in (P.states if P.states else []):
@@ -150,6 +152,19 @@ func room_art(w, R) -> Dictionary:
 	for id in w.party + [w.hero]:
 		_sheet(out, "spr", id)
 	return out
+
+
+func _recipe(out: Dictionary, v) -> void:
+	if v is String:
+		_kit(out, v)
+		if c.data["types"].has(v):
+			_recipe(out, c.data["types"][v])
+	elif v is Dictionary:
+		for k in v:
+			_recipe(out, v[k])
+	elif v is Array:
+		for q in v:
+			_recipe(out, q)
 
 
 func _kit(out: Dictionary, n) -> void:

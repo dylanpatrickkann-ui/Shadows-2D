@@ -81,8 +81,6 @@ def main():
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
     want = [a for a in sys.argv[1:] if not a.startswith("-")] or list(NAME)
     subprocess.run([sys.executable, str(ROOT / "tools/godot/build_content.py")], check=True)
-    if not (GD / "data/backdrops/parallax.json").exists():
-        subprocess.run([sys.executable, str(ROOT / "tools/godot/oracle.py"), "backdrops"], check=True)
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     data = campaign_only(json.loads((GD / "data/content.json").read_text(encoding="utf-8")))
@@ -92,8 +90,7 @@ def main():
     files = {"data/content.json": OUT / "content.json", "data/packs.json": GD / "data/packs.json"}
     for p in sorted(artwork(data)):
         files["data/" + packs[p][0] if p in packs else p] = GD / "data" / packs[p][0] if p in packs else ROOT / p
-    for d in (GD / "data/backdrops", GD / "fonts"):
-        files |= {f.relative_to(GD).as_posix(): f for f in d.iterdir() if f.suffix != ".gdignore" and f.name != ".gdignore"}
+    files |= {f.relative_to(GD).as_posix(): f for f in (GD / "fonts").iterdir() if f.suffix != ".gdignore" and f.name != ".gdignore"}
     (OUT / "files.json").write_text(json.dumps({k: str(v) for k, v in files.items()}))
     subprocess.run([GODOT, "--headless", "--path", str(GD), "-s", "packaging/pack.gd", "--", str(OUT / "files.json"), str(OUT / "content.pck")], check=True, stdout=subprocess.DEVNULL)
     print(f"content.pck: {len(files)} files, {(OUT / 'content.pck').stat().st_size / 1e6:.0f} MB")

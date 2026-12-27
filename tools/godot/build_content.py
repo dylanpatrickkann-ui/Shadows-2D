@@ -54,11 +54,11 @@ def levels_and_dialogue():
 def build():
     tables = registry.runtime_tables(ROOT)
     levels, dialogue = levels_and_dialogue()
-    frames, facades, floors = registry.kit_frames(ROOT)
+    frames, facades, floors, types = registry.kit_frames(ROOT)
     names = ["CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "CINE",
              "EVENTS", "QUESTS", "PORT", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "PROPMAP", "PERC", "AMBP", "STATUSES", "FACTIONS", "GFX", "KEYNAME"]
     data = {n: value_of(n) for n in names if n in MAP}
-    data |= {"format": VERSION, "levels": levels, "dialogue": dialogue, "frames": frames, "facades": facades, "floors": floors, "tables": tables}
+    data |= {"format": VERSION, "levels": levels, "dialogue": dialogue, "frames": frames, "facades": facades, "floors": floors, "types": types, "tables": tables}
     return data
 
 

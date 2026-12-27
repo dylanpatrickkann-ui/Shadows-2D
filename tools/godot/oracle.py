@@ -7,7 +7,6 @@
     python tools/godot/oracle.py frames [level|level__room]   # build/godot/frames_js/*.png (not committed)
     python tools/godot/oracle.py moments                      # build/godot/moments_js/*.png (not committed)
     python tools/godot/oracle.py perf [level ...]             # build/godot/perf_js.json (not committed)
-    python tools/godot/oracle.py backdrops                    # engine/godot/data/backdrops/*.webp (not committed)
 
 The built page is loaded in headless Chrome exactly as tests/regression/harness.py does (same hook, same seeded Math.random)
 and is only READ or played through its own input function. Nothing here changes engine/prototype.
@@ -249,33 +248,6 @@ def do_frames(rooms):
     print(f"{len(jobs)} pictures in {out.relative_to(ROOT)}")
 
 
-BACKDROP = r"""(async()=>{const id=%s,rn=%s,k=LEVEL_BY_ID[id];begin(k);enter(rn);await AM.pinAll();const R=room,bg=drawBg(rn),out={par:0,sky:null};
- const put=(im,k,sm)=>{const c=document.createElement('canvas');c.width=im.width/k*2;c.height=im.height/k*2;const g=c.getContext('2d');g.imageSmoothingEnabled=sm;g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/webp',1)};
- if(DAYFLOOR[R.d]&&R.d!=='diner'){const E=R.env&&R.env.sky;out.par=E?R.env.par:.25;out.sky=put(E?hSky(rn):skyFor(rn),1,true)}
- out.bg=put(bg,bg.res||1,false);return out})()"""
-
-
-def do_backdrops():
-    """Rooms whose backdrop is a drawing routine (facade recipes), not data the runtime can read: baked until the recipes are ported."""
-    import base64
-    tables = json.loads((ROOT / "engine/godot/tables/engine_tables.json").read_text(encoding="utf-8"))["levels"]
-    out = ROOT / "engine/godot/data/backdrops"
-    out.mkdir(parents=True, exist_ok=True)
-    par = {}
-    with page(scale=2) as ev:
-        for lv in CAMPAIGN:
-            J = json.loads((ROOT / f"content/levels/{lv}/{lv}.level.json").read_text(encoding="utf-8"))
-            for r in J["rooms"]:
-                if not r.get("painted") and tables[lv]["styles"][r["id"]]["d"] != "kit":
-                    q = ev(BACKDROP % (json.dumps(lv), json.dumps(r["id"])))
-                    (out / f"{lv}__{r['id']}.webp").write_bytes(base64.b64decode(q["bg"].split(",", 1)[1]))
-                    if q["sky"]:        # moves at its own speed behind the street
-                        (out / f"{lv}__{r['id']}__sky.webp").write_bytes(base64.b64decode(q["sky"].split(",", 1)[1]))
-                    par[f"{lv}__{r['id']}"] = q["par"]
-                    print("baked", lv, r["id"])
-    (out / "parallax.json").write_text(json.dumps(par))
-
-
 # The recorded inputs again, drawing every frame at render scale 2. Raster is asynchronous in Chrome: groups of 30 frames are
 # timed up to a pixel read-back, so "frame" is an amortised mean and has no percentile.
 PERF = r"""(async()=>{const T=%s,every=%d,k=LEVEL_BY_ID[T.level];HERO=T.start.hero;begin(k);window.__seed(T.seed);const R={};let ki=0,last=null,n=0,g=0,cur=null;
@@ -388,7 +360,5 @@ if __name__ == "__main__":
         do_perf(rest)
     elif cmd == "frames":
         do_frames(rest)
-    elif cmd == "backdrops":
-        do_backdrops()
     else:
         raise SystemExit(__doc__)
