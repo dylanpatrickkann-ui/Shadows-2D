@@ -1,6 +1,6 @@
 # The crossroads (`act2_crossroads`) — scene context
 
-Region: unassigned · order: 7.90 · engine key: `None` · master: `content/levels/act2_crossroads/act2_crossroads.level.json`
+Region: unassigned · order: 7.90 · engine key: `act2_crossroads` · master: `content/levels/act2_crossroads/act2_crossroads.level.json`
 
 Party:  · start: xr_roads · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox; where finished routes wait; opens Act III only when all three are done
 
@@ -19,9 +19,17 @@ Preview: `ai_context/previews/scenes/act2_crossroads.webp` (all rooms); per room
 | `xr_roads` | The crossroads | 1000×360 |  |  | 9/3 |  |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (24.11 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/imp_fort_kit_atlas.webp` | 3977×1440 | 5.68 | not_recorded |
+| `art/atlases/prototype/wld_cliffs_kit_atlas.webp` | 3837×388 | 1.57 | not_recorded |
+| `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
+| `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
+| `art/atlases/prototype/wld_rocks_kit_atlas.webp` | 3839×533 | 2.09 | not_recorded |
+| `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
+| `art/atlases/prototype/wld_trees_kit_atlas.webp` | 4072×1043 | 4.36 | not_recorded |
 
 
 ## Environment kits

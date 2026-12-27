@@ -1,6 +1,6 @@
 # Alainne: the inn (`act2_alainne_inn`) — scene context
 
-Region: unassigned · order: 7.08 · engine key: `None` · master: `content/levels/act2_alainne_inn/act2_alainne_inn.level.json`
+Region: unassigned · order: 7.08 · engine key: `act2_alainne_inn` · master: `content/levels/act2_alainne_inn/act2_alainne_inn.level.json`
 
 Party: alex · start: ai_room · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.14, 1 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
 
@@ -19,9 +19,14 @@ Preview: `ai_context/previews/scenes/act2_alainne_inn.webp` (all rooms); per roo
 | `ai_room` | Alainne: inn room, night | 700×360 | rose |  | 12/3 |  |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (12.75 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/imp_set_civic_kit_atlas.webp` | 3887×984 | 4.0 | not_recorded |
+| `art/atlases/prototype/imp_set_interior_kit_atlas.webp` | 3793×809 | 2.55 | not_recorded |
+| `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 3909×1144 | 4.11 | not_recorded |
+| `art/atlases/prototype/imp_set_trades_kit_atlas.webp` | 3838×803 | 2.1 | not_recorded |
 
 
 ## Environment kits

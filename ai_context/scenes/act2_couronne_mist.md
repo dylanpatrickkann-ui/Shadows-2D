@@ -1,6 +1,6 @@
 # The Mist (`act2_couronne_mist`) — scene context
 
-Region: unassigned · order: 7.09 · engine key: `None` · master: `content/levels/act2_couronne_mist/act2_couronne_mist.level.json`
+Region: unassigned · order: 7.09 · engine key: `act2_couronne_mist` · master: `content/levels/act2_couronne_mist/act2_couronne_mist.level.json`
 
 Party: evan · start: cm_shack · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.15, 3 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
 
@@ -21,9 +21,15 @@ Preview: `ai_context/previews/scenes/act2_couronne_mist.webp` (all rooms); per r
 | `cm_court` | Ruined courtyard | 1200×360 | veraken |  | 0/2 |  |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (16.09 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/imp_parallax_kit_atlas.webp` | 4073×611 | 2.22 | not_recorded |
+| `art/atlases/prototype/imp_ruins_kit_atlas.webp` | 3800×741 | 2.38 | not_recorded |
+| `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
+| `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
+| `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 
 
 ## Environment kits

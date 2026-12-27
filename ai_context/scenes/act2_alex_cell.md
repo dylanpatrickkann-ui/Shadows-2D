@@ -1,6 +1,6 @@
 # The crow (`act2_alex_cell`) — scene context
 
-Region: unassigned · order: 7.03 · engine key: `None` · master: `content/levels/act2_alex_cell/act2_alex_cell.level.json`
+Region: unassigned · order: 7.03 · engine key: `act2_alex_cell` · master: `content/levels/act2_alex_cell/act2_alex_cell.level.json`
 
 Party: alex · start: ac_church · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.05, 6 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
 
@@ -24,9 +24,15 @@ Preview: `ai_context/previews/scenes/act2_alex_cell.webp` (all rooms); per room 
 | `ac_roof` | Huxley: skiff dock | 900×360 |  |  | 1/1 |  |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (5.15 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/haven_military_cast_atlas.webp` | 4032×2688 | 1.53 | not_recorded |
+| `art/atlases/prototype/haven_street_kit_atlas.webp` | 4059×1006 | 3.61 | not_recorded |
+
+
+Cinematic rooms (extra, decoded only while shown): `ac_church` +0.0 MB
 
 
 ## Environment kits

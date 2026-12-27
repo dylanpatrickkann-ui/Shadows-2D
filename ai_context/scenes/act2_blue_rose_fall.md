@@ -1,6 +1,6 @@
 # The Blue Rose falls (`act2_blue_rose_fall`) — scene context
 
-Region: unassigned · order: 7.01 · engine key: `None` · master: `content/levels/act2_blue_rose_fall/act2_blue_rose_fall.level.json`
+Region: unassigned · order: 7.01 · engine key: `act2_blue_rose_fall` · master: `content/levels/act2_blue_rose_fall/act2_blue_rose_fall.level.json`
 
 Party: evan · start: br_deck · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.01, 3 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
 
@@ -21,9 +21,12 @@ Preview: `ai_context/previews/scenes/act2_blue_rose_fall.webp` (all rooms); per 
 | `br_tow` | Under tow: Tulio's ship | 1000×360 | civ_calais_02, emera |  | 0/1 |  |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (2.24 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
 
 
 ## Dialogue

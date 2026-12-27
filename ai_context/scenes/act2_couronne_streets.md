@@ -1,6 +1,6 @@
 # Couronne (`act2_couronne_streets`) — scene context
 
-Region: unassigned · order: 7.07 · engine key: `None` · master: `content/levels/act2_couronne_streets/act2_couronne_streets.level.json`
+Region: unassigned · order: 7.07 · engine key: `act2_couronne_streets` · master: `content/levels/act2_couronne_streets/act2_couronne_streets.level.json`
 
 Party: evan · start: cs_gate · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.11, 4 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
 
@@ -22,9 +22,20 @@ Preview: `ai_context/previews/scenes/act2_couronne_streets.webp` (all rooms); pe
 | `cs_ruin` | The burned temple above the city | 1000×360 |  |  | 0/2 | cinematic |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (22.71 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/imp_set_buildings_kit_atlas.webp` | 4059×900 | 3.54 | not_recorded |
+| `art/atlases/prototype/imp_set_damage_kit_atlas.webp` | 4092×872 | 2.92 | not_recorded |
+| `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 3909×1144 | 4.11 | not_recorded |
+| `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
+| `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
+| `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
+
+
+Cinematic rooms (extra, decoded only while shown): `cs_ruin` +0.0 MB
 
 
 ## Environment kits

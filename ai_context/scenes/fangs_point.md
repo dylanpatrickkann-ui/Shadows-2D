@@ -27,10 +27,11 @@ Preview: `ai_context/previews/scenes/fangs_point.webp` (all rooms); per room `ai
 | `fp_open_sea` | The sea | 1113×371 | sophetia_fph, emera_fph, evan_fph |  | 21/0 | cinematic | `art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png` |
 
 
-## Runtime art loaded for this level (66.09 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (67.16 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/alex_combat_fx_atlas.webp` | 4096×676 | 1.07 | not_recorded |
 | `art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp` | 1494×428 | 0.23 | not_recorded |
 | `art/atlases/prototype/blue_rose_hd_atlas.webp` | 3862×1147 | 2.85 | not_recorded |
 | `art/atlases/prototype/emera_throw_cast_atlas.webp` | 2016×960 | 0.49 | not_recorded |

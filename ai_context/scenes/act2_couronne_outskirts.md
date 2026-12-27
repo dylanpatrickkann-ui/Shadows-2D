@@ -1,6 +1,6 @@
 # Out of Couronne (`act2_couronne_outskirts`) — scene context
 
-Region: unassigned · order: 7.10 · engine key: `None` · master: `content/levels/act2_couronne_outskirts/act2_couronne_outskirts.level.json`
+Region: unassigned · order: 7.10 · engine key: `act2_couronne_outskirts` · master: `content/levels/act2_couronne_outskirts/act2_couronne_outskirts.level.json`
 
 Party: sophetia · start: co_streets · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.17, 2 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
 
@@ -20,9 +20,20 @@ Preview: `ai_context/previews/scenes/act2_couronne_outskirts.webp` (all rooms); 
 | `co_gate` | The outer gate | 1300×360 | civ_calais_02, civ_ardenne_05, civ_ardenne_07, civ_ardenne_08 |  | 9/2 |  |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (28.64 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/imp_fx_kit_atlas.webp` | 4060×770 | 2.13 | not_recorded |
+| `art/atlases/prototype/imp_medical_kit_atlas.webp` | 4057×725 | 2.28 | not_recorded |
+| `art/atlases/prototype/imp_parallax_kit_atlas.webp` | 4073×611 | 2.22 | not_recorded |
+| `art/atlases/prototype/imp_set_damage_kit_atlas.webp` | 4092×872 | 2.92 | not_recorded |
+| `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 3909×1144 | 4.11 | not_recorded |
+| `art/atlases/prototype/imp_shelters_kit_atlas.webp` | 4051×822 | 3.21 | not_recorded |
+| `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
+| `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
+| `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 
 
 ## Environment kits

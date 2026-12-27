@@ -1,6 +1,6 @@
 # Off Tulio's ship (`act2_tulio_ship_escape`) — scene context
 
-Region: unassigned · order: 7.04 · engine key: `None` · master: `content/levels/act2_tulio_ship_escape/act2_tulio_ship_escape.level.json`
+Region: unassigned · order: 7.04 · engine key: `act2_tulio_ship_escape` · master: `content/levels/act2_tulio_ship_escape/act2_tulio_ship_escape.level.json`
 
 Party: evan · start: ts_cell · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.07, 4 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
 
@@ -22,9 +22,12 @@ Preview: `ai_context/previews/scenes/act2_tulio_ship_escape.webp` (all rooms); p
 | `ts_deck` | On deck | 1300×360 | civ_calais_02 |  | 2/4 |  |  |
 
 
-## Runtime art loaded for this level (0.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (2.32 MB on disk, plus shared boot art)
 
-_none_
+| asset | px | MB | approval |
+|---|---|---|---|
+| `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
 
 
 ## Environment kits

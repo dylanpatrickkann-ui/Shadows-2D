@@ -2,7 +2,7 @@
 
 `level1_errand` · [← all levels](../README.md) · [scene notes](../../scenes/level1_errand.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928489531)** (12.9 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52055804632/artifacts/17955825890)** (12.9 MB, until 26 Jan 2027)
 
 <a id="level1-errand-residential-street"></a>
 
