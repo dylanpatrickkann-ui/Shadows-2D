@@ -120,6 +120,9 @@ def main():
     print("Created:")
     for p in made:
         print("  ", p.relative_to(ROOT))
+    if a.type == "level":
+        print(f"It can be played now: python tools/godot/build_content.py, then godot --path engine/godot -- --level {a.id}")
+        print("Its place in the story: content/campaigns/book_one.campaign.json")
     print("Next: fill in the TODO fields, add a row to TRACKER.csv, run python tools/validate.py")
 
 

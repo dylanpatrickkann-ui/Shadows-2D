@@ -4200,7 +4200,9 @@ function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(
 const LEVELS={},LEVEL_BY_ID={},LEVEL_FILE={};let LEVEL='errand';
 for(const D of[LA2DLG,AWAKEDLG,BAYDLG,MAINTDLG,SKYBARDLG,LFPTDLG,XLVDLG])for(const d of Object.values(D))regDialogue(d);
 for(const J of[OPEN,HMRN,PROLOGUE,L1,L2,L3,L4,L5,INT1,L6,AWAKE,MAINT,BAY,ELIFT,SKYBAR,LFPT,LCT,LT5,LAI,LA2,LUT,LSKY,LWLD,LIMP,LSET,LLIT,...Object.values(A2LV),...Object.values(XLV)]){if(!J.rooms)continue;
-  const{key,style,...T}=LEVELREG.levels[J.id];LEVEL_BY_ID[J.id]=key;LEVEL_FILE[J.id]=J;LEVELS[key]={rooms:buildLevel(J,style&&{style}),...T}}
+  const{key,style,...T}=LEVELREG.levels[J.id];
+  try{LEVELS[key]={rooms:buildLevel(J,style&&{style}),...T};LEVEL_BY_ID[J.id]=key;LEVEL_FILE[J.id]=J}
+  catch(e){if(!XLV[J.id])throw e;console.error('level '+J.id+' is not ready and was left out: '+(e&&e.message||e))}}   // a half-written new level never stops the game
 // Start the blocking level at one unit: who leads, where, and what has already happened.
 const FP_UNITS={walk:['evan'],guardian:['evan','fp_checkpoint','from_skyport'],descent:['sophetia','fp_service_corridor','landing',['split']],wrench:['emera','fp_lower_dock','start',['split','door_open']],
   window:['alex','fp_observation','from_checkpoint',['split','door_open','wrench_thrown','boarded','xeras_dock']],
@@ -6608,7 +6610,7 @@ document.getElementById('playSET').onclick=()=>{HERO='evan';begin('settest')};
 for(const u in FP_UNITS)document.getElementById('playFP_'+u).onclick=()=>beginFP(u);
 for(const u in LA2.arenas){const b=document.createElement('button');b.id='playA2_'+u;b.textContent=LA2.arenas[u].label;b.onclick=()=>beginA2(u);document.getElementById('a2-tests').before(b)}
 for(const id of Object.keys(A2LV).sort((a,b)=>+A2LV[a].order-+A2LV[b].order)){const b=document.createElement('button');b.id='playA2L_'+id;b.textContent='Act II greybox: '+A2LV[id].title;b.onclick=()=>beginA2L(id);document.getElementById('a2-levels').before(b)}
-for(const id in XLV){const b=document.createElement('button');b.id='playX_'+id;b.textContent=XLV[id].title||id;b.onclick=()=>{HERO=LEVELS[id].hero||(LEVELS[id].party||['evan'])[0];begin(LEVEL_BY_ID[id])};document.getElementById('a2-levels').before(b)}
+for(const id in XLV){if(!LEVEL_BY_ID[id])continue;const b=document.createElement('button');b.id='playX_'+id;b.textContent=XLV[id].title||id;b.onclick=()=>{HERO=LEVELS[id].hero||(LEVELS[id].party||['evan'])[0];begin(LEVEL_BY_ID[id])};document.getElementById('a2-levels').before(b)}
 document.getElementById('playLIT').onclick=()=>{HERO='evan';begin('littest')};
 {const b=document.getElementById('rscale');b.textContent=rsLabel();b.onclick=()=>setRenderScale(RS===2?1:2)}
 {const b=document.getElementById('lquality'),lab=()=>'Lighting: '+LFX.q;b.textContent=lab();b.onclick=()=>{lfxSetQuality(LFX.q==='high'?'low':LFX.q==='low'?'off':'high');b.textContent=lab()}}   // design/rules/room-lighting.md "Quality"
