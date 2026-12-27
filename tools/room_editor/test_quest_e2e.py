@@ -131,6 +131,30 @@ def main():
             r = A("return await Studio.world.check()")
             check("9. findings name the encounter that nothing starts (no auto_start, no start_encounter)", any(f["code"] == "encounter_never_starts" and "zz_e2e_fight" in f["where"] for f in r["findings"]), [f["code"] for f in r["findings"]])
             E("Studio.world.setEncounter('zz_e2e_fight', e => { e.auto_start = true; })")
+            E("Studio.world.setObjective('zz_e2e_fight', {type: 'survive', seconds: 20, text: 'Hold'}); Studio.world.setObjective('zz_e2e_fight', {seconds: 25})")
+            check("9. an encounter's objective is edited field by field", E("Studio.currentRoom().encounters.find(e => e.id === 'zz_e2e_fight').resolution") == {"type": "survive", "seconds": 25, "text": "Hold"})
+            E("Studio.world.setObjective('zz_e2e_fight', {type: null})")
+            check("9. without a type it is an ordinary fight again", E("Studio.currentRoom().encounters.find(e => e.id === 'zz_e2e_fight').resolution === undefined"))
+
+            # ---- tuning: enemy numbers, inherited numbers, refusal
+            page.click("#tabs button[data-tab=tuning]")
+            page.wait_for_function("Studio.tuning.ready && Studio.tuning.cur", timeout=30000)
+            A("await Studio.tuning.open('enemy/street_thug')")
+            f = tmp / "content/enemies/street_thug.enemy.json"
+            hp, inh = json.loads(f.read_text())["stats"]["hp"], E("Studio.tuning.cur.rows.find(r => r.from && r.kind === 'number')")
+            page.locator("[data-panel=tuning] input[style*='text-align']").first.fill(str(hp + 5))
+            page.keyboard.press("Tab")
+            E(f"Studio.tuning.set({json.dumps(inh['path'])}, {inh['value'] + 1})")
+            r = A("return await Studio.tuning.save()")
+            d = json.loads(f.read_text())
+            for k in inh["path"]:
+                got = (got if k != inh["path"][0] else d)[k]
+            check("tuning: a number typed in the tab and an inherited one are saved to the enemy's own file", d["stats"]["hp"] == hp + 5 and got == inh["value"] + 1 and r.get("overrides") == 1, r if "error" in r else [d["stats"], got])
+            E("Studio.tuning.set('stats.hp', -3)")
+            r = A("return await Studio.tuning.save()")
+            check("tuning: a value that does not fit is refused and nothing is written", "error" in r and json.loads(f.read_text())["stats"]["hp"] == hp + 5, r)
+            E("Studio.tuning.revert()")
+            page.click("#tabs button[data-tab=world]")
             E("document.getElementById('save').click()")
             lvp = tmp / "content/levels/test_enemy_ai/test_enemy_ai.level.json"
             for _ in range(80):   # the save validates all content first: wait for the write (up to 20 s), not a fixed 1.5 s

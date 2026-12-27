@@ -66,6 +66,56 @@ class PlayInGodotTests(unittest.TestCase):
         self.assertIn("Downloads", str(e.exception))
 
 
+class TuningTests(unittest.TestCase):
+    """tools/tuning.py on copies: one value changes, the rest of the file keeps its bytes; an inherited value becomes the enemy's own."""
+    def setUp(self):
+        import tuning
+        self.T, self.d = tuning, tempfile.TemporaryDirectory()
+        r = Path(self.d.name)
+        for rel in ("content/enemies/bandit.enemy.json", "content/ai/melee_brawler.ai.json", "content/rules/factions.factions.json"):
+            (r / rel).parent.mkdir(parents=True, exist_ok=True)
+            (r / rel).write_bytes((ROOT / rel).read_bytes())
+        self.r, self.p = r, patch.object(tuning, "ROOT", r)
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+        self.d.cleanup()
+
+    def save(self, ref, *ch, check=None):
+        return self.T.save(ref, self.T.show(ref)["revision"], [{"path": p, "value": v} for p, v in ch], check=check)
+
+    def test_one_number_changes_nothing_else(self):
+        f = self.r / "content/ai/melee_brawler.ai.json"      # laid out by hand
+        before = f.read_text()
+        self.save("ai/melee_brawler", (["attacks", "jab", "weight"], 7), (["states", "close_in", "duration"], [0.6, 1.2]))
+        self.assertEqual(f.read_text(), before.replace('"weight": 3', '"weight": 7', 1).replace("[0.5, 1.1]", "[0.6, 1.2]", 1))
+
+    def test_inherited_value_becomes_the_enemys_own(self):
+        module = (self.r / "content/ai/melee_brawler.ai.json").read_bytes()
+        row = next(q for q in self.T.show("enemy/bandit")["rows"] if q["path"] == ["ai", "attacks", "jab", "cooldown"])
+        self.assertEqual(row["from"], "melee_brawler")
+        self.assertEqual(self.save("enemy/bandit", (row["path"], 0.9))["overrides"], 1)
+        row = next(q for q in self.T.show("enemy/bandit")["rows"] if q["path"] == ["ai", "attacks", "jab", "cooldown"])
+        self.assertEqual((row["value"], row["from"]), (0.9, None))
+        self.assertEqual((self.r / "content/ai/melee_brawler.ai.json").read_bytes(), module)
+
+    def test_refusals(self):
+        f = self.r / "content/enemies/bandit.enemy.json"
+        before = f.read_bytes()
+        for ch in ((["stats", "hp"], "many"), (["stats", "hp"], -1), (["stats", "luck"], 3), (["ai", "states", "close_in", "duration"], [2, 1]), (["ai", "add_reactions", 0, "once"], 1)):
+            with self.assertRaises(self.T.Bad):
+                self.save("enemy/bandit", ch)
+        with self.assertRaises(self.T.Bad):
+            self.save("enemy/bandit", (["stats", "hp"], 500), check=lambda: "not today")
+        with self.assertRaises(self.T.Conflict):
+            self.T.save("enemy/bandit", "old", [], check=None)
+        with self.assertRaises(self.T.Bad):
+            self.save("faction", (["relations", "imperial", "outlaw"], "cross"))
+        self.assertEqual(f.read_bytes(), before)
+        self.save("faction", (["relations", "imperial", "outlaw"], "neutral"))
+
+
 class RoomPatchTests(unittest.TestCase):
     def base(self, L, room="a"):
         return RP.canon_sha(next(r for r in L["rooms"] if r["id"] == room))

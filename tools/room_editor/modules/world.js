@@ -29,6 +29,8 @@
     w.spawns.push({ id: uid(allSpawnIds(), enemy), enemy_type: enemy, pos: p, ...(extra || {}) });
   }, 'encounter');
   W.setEncounter = (eid, fn) => S.edit(() => { const e = encs().find(x => x.id === eid); if (!e) throw Error('no encounter ' + eid); fn(e); }, 'encounter');
+  W.setObjective = (eid, change) => W.setEncounter(eid, e => { const R = { ...(e.resolution || {}) }; for (const [k, v] of Object.entries(change)) if (v == null) delete R[k]; else R[k] = v;
+    if (R.type) e.resolution = R; else delete e.resolution; });
   W.deleteEncounter = eid => S.edit(() => { const r = room(); r.encounters = (r.encounters || []).filter(e => e.id !== eid); if (!r.encounters.length) delete r.encounters; }, 'encounter');
   // interactions: set or remove a utility block on the selected prop / NPC / exit (format checked by the validator)
   W.setInteraction = (path, kind, cfg) => S.edit(() => { const o = S.get(room(), path); if (!o) throw Error('nothing at ' + path.join('/'));
@@ -57,11 +59,25 @@
         i.onchange = () => { try { const v = i.value.trim() ? JSON.parse(i.value) : null; W.setEncounter(e.id, x => { if (v == null) delete x[key]; else x[key] = v; }); } catch (err) { S.note('JSON: ' + err.message); } };
         return $('label', { className: 'hint', style: 'display:block;text-transform:none' }, label, i); };
       const flag = (label, key) => { const c = $('input', { type: 'checkbox', checked: !!e[key] }); c.onchange = () => W.setEncounter(e.id, x => { if (c.checked) x[key] = true; else delete x[key]; }); return $('label', { className: 'hint' }, c, ' ' + label); };
+      // how it ends and whether it comes back (design/rules/act2-systems.md "Objectives", encounter-persistence.md); both engines read the same fields
+      const part = (o, key, label, step, title) => { const i = $('input', { type: 'number', step, value: o[key] ?? '', title: title || '', style: 'width:64px' });
+        i.onchange = () => W.setObjective(e.id, { [key]: i.value === '' ? null : +i.value }); return $('label', { className: 'hint', style: 'text-transform:none' }, label + ' ', i); };
+      const words = (o, key, label) => { const i = $('input', { value: o[key] || '', style: 'width:100%' }); i.onchange = () => W.setObjective(e.id, { [key]: i.value || null }); return $('label', { className: 'hint', style: 'display:block;text-transform:none' }, label, i); };
+      const res = e.resolution || {}, goal = $('select', { title: 'What ends this encounter' }), stay = $('select', { title: 'What a clear means for the next visit' }), ends = $('select', { title: 'What happens to enemies still standing' });
+      opt(goal, [['', 'defeat everyone'], ...['survive', 'protect', 'escort', 'escape', 'investigate', 'spar'].map(t => [t, t])], res.type || ''); goal.onchange = () => W.setObjective(e.id, { type: goal.value || null });
+      opt(stay, [['', 'may start again'], ['once', 'once'], ['repeatable', 'repeatable (rewards once)'], ['resettable', 'resettable'], ['permanent', 'permanent']], e.persistence || '');
+      stay.onchange = () => W.setEncounter(e.id, x => { if (stay.value) x.persistence = stay.value; else delete x.persistence; });
+      opt(ends, [['', 'they leave'], ['yield', 'they yield'], ['stay', 'they stand down']], res.ends || ''); ends.onchange = () => W.setObjective(e.id, { ends: ends.value || null });
+      const T = res.type, objective = $('div', {}, $('div', { className: 'row' }, $('span', { className: 'hint', textContent: 'ends when' }), goal, stay, ...(T ? [ends] : [])),
+        ...(T ? [$('div', { className: 'row' }, ...(['survive', 'protect'].includes(T) ? [part(res, 'seconds', 'hold for s', 1)] : []), part(res, 'fail_after', 'time limit s', 1, 'The fight starts over after this long'),
+          ...(['survive', 'spar'].includes(T) ? [part(res, 'hp_below', 'ends at HP share', .05, 'Of the enemy named in "foe", else the boss')] : []),
+          ...(res.npcs ? [part(res, 'threat_per_hit', 'threat per hit', .05, 'Empty: the shared value in Tuning, Encounter systems'), part(res, 'threat_recover_per_s', 'recovery per s', .01)] : [])),
+          words(res, 'text', 'line on screen'), words(res, 'fail_text', 'line after failing')] : []));
       const spawns = e.waves.flatMap((w, wi) => (w.spawns || []).map((s, si) => $('div', { className: 'hint', style: 'text-transform:none;cursor:pointer', textContent: `w${wi} · ${s.id || '?'} · ${s.enemy_type} @ ${s.pos ? s.pos.x + ',' + s.pos.y : '?'}${s.boss ? ' · boss' : ''}${s.face ? ' · faces ' + s.face : ''}${s.stats ? ' · stats (balance value)' : ''}`,
         onclick: () => S.select(['encounters', encs().indexOf(e), 'waves', wi, 'spawns', si]) })));
       return $('div', { className: 'detail' }, $('div', { className: 'row' }, $('b', { textContent: e.id }), flag('lock room', 'lock_room'), flag('auto start', 'auto_start'), btn('✕', () => W.deleteEncounter(e.id))),
         $('div', { className: 'row' }, enemy, wave, btn('+ spawn', () => W.addSpawn(e.id, +wave.value, enemy.value)), btn('+ wave', () => W.addWave(e.id))),
-        ...spawns, field('on clear (effects; e.g. checkpoint, set_flag, a quest objective)', 'on_clear'), field('reactions (enemy-ai.md: start / wave / enemy_died / tick / clear)', 'reactions'),
+        objective, ...spawns, field('objective, every field (area, npcs, marker, foe, on_resolve, on_fail…)', 'resolution'), field('rewards (effects, paid once per save)', 'rewards'), field('on clear (effects; e.g. checkpoint, set_flag, a quest objective)', 'on_clear'), field('reactions (enemy-ai.md: start / wave / enemy_died / tick / clear)', 'reactions'),
         field('reset effects (knockout)', 'reset_effects'), field('anchors {name:{x,y}}', 'anchors'));
     }));
     // interaction authoring for the selection
