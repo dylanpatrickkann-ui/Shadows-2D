@@ -30,7 +30,7 @@ Audio: neither engine has a backend. Audio steps are accepted and silent.
 
 ## Defects found in the page
 
-Fixed in both engines on this branch; the recordings were made again.
+Fixed in both engines (on `main` since 2026-12-26); the recordings were made again.
 
 | Defect | Fix |
 |---|---|

@@ -1,7 +1,7 @@
 # Godot transition
 
-The game moves from the JavaScript page to Godot 4 (GDScript). Work happens on branch `experiment/godot-runtime`; `main` stays as it is until
-the author says otherwise.
+The game moves from the JavaScript page to Godot 4 (GDScript). The author had it merged into `main` on 2026-12-26; the page stays the reference and the Studio's
+preview engine until the transition is finished ([ROADMAP.md](ROADMAP.md)).
 
 - What is still missing, and defects found: [COMPATIBILITY.md](COMPATIBILITY.md) · content coverage (generated): [COVERAGE.md](COVERAGE.md)
 - Measurements: [PERFORMANCE.md](PERFORMANCE.md) · phases: [ROADMAP.md](ROADMAP.md) · builds and Steam: [STEAM.md](STEAM.md)

@@ -77,7 +77,7 @@ Read `README.md` for the layout and the four rules. Short version:
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).
 
-## Godot transition (branch `experiment/godot-runtime`)
+## Godot transition (on `main` since 2026-12-26)
 - Author's decisions 2026-12-26: desktop only, Steam-compatible; the transition is finished before anything else (Act II work paused).
   Start at `design/godot/README.md`; runtime `engine/godot/`, exporter and reference recorder `tools/godot/`.
 - Any change to page behaviour: fix it in both engines, record again (`tools/godot/oracle.py`), then `python tests/godot/test_godot.py` must print OK.
