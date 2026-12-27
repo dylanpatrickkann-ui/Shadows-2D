@@ -18,6 +18,19 @@ Update this file whenever the author changes priorities, approves a sheet, packa
 
 All character art must match the approved illustrated Evan benchmark (`art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png`) in the project sources, plus the character's own approved identity, clothing, scale and palette. Full bodies, clear separation, clean transparent backgrounds, consistent anchors, separate effect layers where appropriate. Generate one requested animation sheet at a time for author approval; package approved sheets with manifests/instructions. Keep original bytes intact. No new combat stats or unapproved story beats.
 
+## Act II — Tulio's ship and maritime environments (2026-12-26)
+
+**Next art batch authorized for planning and first sheet.** [Tulio ship production plan](design/levels/act2/TULIO_SHIP_ART_PLAN.md) covers the already greyboxed 2.01 rescue/voyage, 2.07 below-deck stealth and escape, and 2.10 wreck. Use the existing Book One asset requests; author review of each new board is required.
+
+- [ ] **DRAW — TS-01 / MV-006:** exterior master first; provisional modest wooden sailing vessel, small aft deckhouse, raised helm and working deck. Master then registered modular hull/deck/rails/masts/sails/stairs/rigging and steering/tow attachments. Author approval before subsequent boards.
+- [ ] **DRAW — TS-02 / BG-036:** playable deck and quarterdeck; **TS-03 / BG-037:** shared timber interior, Evan's storage cell, hold, Emera's nicer cabin.
+- [ ] **CHECK/DRAW — TS-04:** reusable props and interactive states (rum barrels, wheel/column, sword, hatch/locks, loose plank, lanterns). Ten kegs, not ten separate assets. Rope procedural. No physical bomb prop.
+- [ ] **DRAW/CHECK — TS-05 / CH-035, PT-002:** Tulio identity, narrative poses/portraits; defer full combat kit. **TS-06 / NPC-005:** modular sailor cast with shared humanoid animation and accessory/weapon variants; named crew continuity.
+- [ ] **CHECK/DRAW — TS-07 / BG-031, BG-038:** ocean, coast, Couronne vista. **TS-08:** targeted rope traversal/interaction pose gaps. **TS-09 / BG-039:** beach and Blue Rose charred wreck supplement.
+- [ ] **STAGE later:** reuse `blue_rose_hd`, `blue_rose_gangplank_hd`, Fang's Point shared-pivot cinematic rigs, `fp_fall_cast`, `fp_finale_fx`, existing costumes/animations and procedural smoke, water, wake, precognition, shadow and lighting. No Blue Rose redesign, no repeat of Act I fall, no Tulio fight during escape. Generic ship components usable in Total War: Shadows.
+
+Planning estimate 11–17 boards across full sequence, flexible after reuse. No new art is approved, processed or staged by this documentation entry.
+
 ## Fang's Point finale: art complete (author, 2026-12-24)
 
 **No new Fang's Point art is requested.** Every beat from Xeras's entrance to the sea plays in the campaign level `fangs_point` with approved art; in-engine review found no gap that needs a drawing. **Author review of the staging is pending**, so nothing here is DONE. Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [finale](design/levels/fangs_point/finale_2026_12_24_review.webp), [split and descent](design/levels/fangs_point/continuation_2026_12_24_review.webp).
