@@ -8,7 +8,7 @@
 
 ## Hospital subject room
 
-Room `hospital_subject_room` · changed 25 Dec 2026
+Room `hospital_subject_room` · changed 27 Dec 2026
 
 On arrival
 

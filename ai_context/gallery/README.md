@@ -8,6 +8,21 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Hospital escape](levels/hospital_awakening.md#hospital-awakening-hospital-subject-room) · Hospital subject room**  
+Room · 27 Dec 2026
+
+[![Hospital subject room](thumbs/hospital_awakening/hospital_subject_room.webp)](levels/hospital_awakening.md#hospital-awakening-hospital-subject-room)
+
+**[Level 1: The Errand](levels/level1_errand.md#level1-errand-market-row) · Market Row**  
+Room · 27 Dec 2026
+
+[![Market Row](thumbs/level1_errand/market_row.webp)](levels/level1_errand.md#level1-errand-market-row)
+
+**[Level 1: The Errand](levels/level1_errand.md#level1-errand-residential-street) · Residential street**  
+Room · 27 Dec 2026
+
+[![Residential street](thumbs/level1_errand/residential_street.webp)](levels/level1_errand.md#level1-errand-residential-street)
+
 **[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-cave) · Cave**  
 Room · 26 Dec 2026
 
@@ -53,23 +68,11 @@ Room · 26 Dec 2026
 
 [![A matter of seconds](thumbs/act2_a3_geralt_manor/a3_anomaly.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-anomaly)
 
-**[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-anomaly-encounter-a3-q3-beast) · a3_q3_beast (stoneback)**  
-Encounter · 26 Dec 2026
-
-[![a3_q3_beast (stoneback)](thumbs/act2_a3_geralt_manor/encounter--a3_q3_beast.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-anomaly-encounter-a3-q3-beast)
-
-**[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-grounds) · Manor grounds**  
-Room · 26 Dec 2026
-
-[![Manor grounds](thumbs/act2_a3_geralt_manor/a3_grounds.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-grounds)
-
-**[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-hall) · Manor: entrance hall**  
-Room · 26 Dec 2026
-
-[![Manor: entrance hall](thumbs/act2_a3_geralt_manor/a3_hall.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-hall)
-
 ## Levels
 
+- **[Opening](levels/opening.md)** · 27 Dec 2026<br>13 rooms, 13 cinematics
+- **[Level 1: The Errand](levels/level1_errand.md)** · 27 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
+- **[Hospital escape](levels/hospital_awakening.md)** · 27 Dec 2026<br>4 rooms
 - **[The debrief](levels/act2_xeras_debrief.md)** · 26 Dec 2026<br>1 room, 2 cinematics
 - **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 26 Dec 2026<br>4 rooms, 4 cinematics
 - **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 26 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
@@ -101,16 +104,13 @@ Room · 26 Dec 2026
 - **[Level 3: Pomni Park](levels/level3_arkham_park.md)** · 26 Dec 2026<br>5 rooms
 - **[Fang's Point](levels/fangs_point.md)** · 26 Dec 2026<br>9 rooms, 14 cinematics, 1 encounter
 - **[Haven: Maintenance room](levels/maintenance_room.md)** · 25 Dec 2026<br>1 room, 12 cinematics
-- **[Hospital escape](levels/hospital_awakening.md)** · 25 Dec 2026<br>4 rooms
 - **[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md)** · 25 Dec 2026<br>2 rooms, 4 cinematics
 - **[Haven: mining-drone bay](levels/emera_drone_bay.md)** · 25 Dec 2026<br>1 room
 - **[Level 6: Infiltration](levels/level6_infiltration.md)** · 21 Dec 2026<br>10 rooms
 - **[Haven, early morning](levels/haven_morning.md)** · 21 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
-- **[Opening](levels/opening.md)** · 19 Dec 2026<br>13 rooms, 13 cinematics
 - **[Level 5: The Study](levels/level5_the_study.md)** · 17 Dec 2026<br>8 rooms
 - **[Prologue: The Party](levels/prologue_party.md)** · 16 Dec 2026<br>4 rooms, 1 cinematic
 - **[Level 2: Breakfast with Dad](levels/level2_breakfast.md)** · 16 Dec 2026<br>1 room, 1 cinematic
-- **[Level 1: The Errand](levels/level1_errand.md)** · 16 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
 - **[Interlude: The Blue Rose](levels/interlude_01_blue_rose.md)** · 29 Nov 2026<br>2 rooms
 
 ## Test levels

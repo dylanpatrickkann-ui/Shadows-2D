@@ -4,6 +4,38 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928489531)** (12.9 MB, until 25 Jan 2027)
 
+<a id="level1-errand-residential-street"></a>
+
+## Residential street
+
+Room `residential_street` · changed 27 Dec 2026
+
+On arrival
+
+![Residential street, On arrival](../thumbs/level1_errand/residential_street.webp)
+
+<details><summary>Whole room</summary>
+
+![Residential street, whole room](../../previews/rooms/level1_errand__residential_street.webp)
+
+</details>
+
+<a id="level1-errand-market-row"></a>
+
+## Market Row
+
+Room `market_row` · changed 27 Dec 2026
+
+On arrival
+
+![Market Row, On arrival](../thumbs/level1_errand/market_row.webp)
+
+<details><summary>Whole room</summary>
+
+![Market Row, whole room](../../previews/rooms/level1_errand__market_row.webp)
+
+</details>
+
 <a id="level1-errand-diner"></a>
 
 ## The diner
@@ -127,38 +159,6 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![Observation hallway, Cinematic 3/3](../thumbs/level1_errand/cinematic--steamworks_hallway--3.webp)
-
-<a id="level1-errand-residential-street"></a>
-
-## Residential street
-
-Room `residential_street` · changed 10 Dec 2026
-
-On arrival
-
-![Residential street, On arrival](../thumbs/level1_errand/residential_street.webp)
-
-<details><summary>Whole room</summary>
-
-![Residential street, whole room](../../previews/rooms/level1_errand__residential_street.webp)
-
-</details>
-
-<a id="level1-errand-market-row"></a>
-
-## Market Row
-
-Room `market_row` · changed 10 Dec 2026
-
-On arrival
-
-![Market Row, On arrival](../thumbs/level1_errand/market_row.webp)
-
-<details><summary>Whole room</summary>
-
-![Market Row, whole room](../../previews/rooms/level1_errand__market_row.webp)
-
-</details>
 
 <a id="level1-errand-steamworks-entrance"></a>
 

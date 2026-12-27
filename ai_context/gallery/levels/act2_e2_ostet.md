@@ -2,7 +2,7 @@
 
 `act2_e2_ostet` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e2_ostet.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929006901)** (10.8 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52046937299/artifacts/17950169251)** (10.8 MB, until 26 Jan 2027)
 
 <a id="act2-e2-ostet-e2-camp"></a>
 
