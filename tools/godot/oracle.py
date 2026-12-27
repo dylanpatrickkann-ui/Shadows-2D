@@ -316,7 +316,7 @@ def do_arena_shots(names):
         with page(scale=2) as ev:
             ev(RECORDER)
             ev(ARENA_RUN % json.dumps(sets[name] | {"stop": int(i)}))
-            url = ev("(async()=>{const r=window.__rng();draw();await AM.pinAll();draw();draw();window.__seed(r);return cv.toDataURL('image/png')})()")
+            url = ev("(async()=>{const r=window.__rng();LFX.budget=HRS.budget=1e9;draw();await AM.pinAll();draw();draw();window.__seed(r);return cv.toDataURL('image/png')})()")
         (OUT / "arena_js" / f"{q}.png").write_bytes(base64.b64decode(url.split(",", 1)[1]))
         job.append({"name": q, "level": name, "replay": int(i)})
         (OUT / "arena.job.json").write_text(json.dumps(job))
@@ -380,7 +380,7 @@ PERF = r"""(async()=>{const T=%s,every=%d,k=LEVEL_BY_ID[T.level];HERO=T.start.he
 MOMENT = r"""(async()=>{const T=%s,N=%d,k=LEVEL_BY_ID[T.level];HERO=T.start.hero;begin(k);window.__seed(T.seed);let ki=0;
  for(let i=0;i<=N;i++){while(ki<T.keys.length&&T.keys[ki][0]===i){press(T.keys[ki][1],T.keys[ki][2]===1);ki++}
   step(T.dt);updateAmbientProps();camFrame();if(CX&&CX.phase==='out'&&CX.want&&!CX.snap&&S.cine===CX.C)CX.snap={width:0,height:0};if(i>N-12&&!CX){const r=window.__rng();draw();window.__seed(r)}}
- await AM.pinAll();draw();return cv.toDataURL('image/png')})()"""
+ await AM.pinAll();LFX.budget=HRS.budget=1e9;draw();return cv.toDataURL('image/png')})()"""
 
 
 def do_moments():
@@ -415,7 +415,7 @@ def do_saves():
     dump(GOLD / "saves.json.gz", out, gz=True)
 
 
-STRIP = r"""(async()=>{const T=%s,every=%d,k=LEVEL_BY_ID[T.level],out=[];HERO=T.start.hero;begin(k);window.__seed(T.seed);let ki=0;await AM.pinAll();
+STRIP = r"""(async()=>{const T=%s,every=%d,k=LEVEL_BY_ID[T.level],out=[];HERO=T.start.hero;begin(k);window.__seed(T.seed);let ki=0;await AM.pinAll();LFX.budget=HRS.budget=1e9; /* every tint and resample in the frame that needs it, however slow the machine */
  for(let i=0;i<T.n-1;i++){while(ki<T.keys.length&&T.keys[ki][0]===i){press(T.keys[ki][1],T.keys[ki][2]===1);ki++}
   step(T.dt);updateAmbientProps();camFrame();if(CX&&CX.phase==='out'&&CX.want&&!CX.snap&&S.cine===CX.C)CX.snap={width:0,height:0};if(LEVEL!==k||!running)break;
   if(i%%every===every-1&&!CX){const r=window.__rng();draw();await AM.pinAll();draw();window.__seed(r);out.push([i,cv.toDataURL('image/png')]);await new Promise(q=>setTimeout(q,0))}}
