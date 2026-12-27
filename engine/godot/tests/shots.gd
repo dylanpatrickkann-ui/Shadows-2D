@@ -1,0 +1,71 @@
+extends SceneTree
+## xvfb-run godot --path engine/godot -s tests/shots.gd -- <repo root> <job.json> <out dir>
+## job: [{name, level, room, x, z, t, hide_ui, replay (step of the level's trace)}]. Draws the state with the real stage and saves 1920 x 1088 PNGs.
+
+const Content := preload("res://runtime/content.gd")
+const World := preload("res://runtime/world.gd")
+const Assets := preload("res://view/assets.gd")
+const Stage := preload("res://view/stage.gd")
+const Hud := preload("res://view/hud.gd")
+const Replay := preload("res://tests/replay.gd")
+
+
+func _initialize() -> void:
+	var a := OS.get_cmdline_user_args()
+	var c := Content.new()
+	c.load_bundle()
+	var assets := Assets.new(c)
+	var jobs: Array = JSON.parse_string(FileAccess.get_file_as_string(a[1]))
+	var out := []
+	DirAccess.make_dir_recursive_absolute(a[2])
+	for j in jobs:
+		var w
+		if j.has("replay"):
+			var T := Replay.load_gz(a[0] + "/tests/godot/golden/%s.trace.json.gz" % j["level"])
+			w = Replay.begin(c, T)
+			var ki := 0
+			for i in int(j["replay"]) + 1:
+				while ki < T["keys"].size() and int(T["keys"][ki][0]) == i:
+					w.press(T["keys"][ki][1], T["keys"][ki][2] == 1.0)
+					ki += 1
+				w.step(T["dt"])
+				w.after_step()
+		else:
+			w = World.new(c)
+			w.seeded = true
+			w.hero = w.nn(c.level_table(j["level"]).get("party"), ["evan"])[0]
+			w.start_level(j["level"])
+			w.enter_at(j["room"], w.rooms[j["room"]].spawns.values()[0])
+			w.run = null
+			w.dlg = []
+			w.cinema.reset()
+			w.cam_shot = null
+			w.pc_fade = null
+			w.p.x = j["x"]
+			w.p.z = j["z"]
+			w.t = w.nn(j.get("t"), 0.0)
+			w.snap_cam()
+			w.after_step()
+		var root2 := Node2D.new()
+		root2.scale = Vector2(2, 2)
+		root.add_child(root2)
+		var st = Stage.new()
+		root2.add_child(st)
+		st.setup(w, assets)
+		var hd = Hud.new()
+		root2.add_child(hd)
+		hd.setup(w, assets)
+		hd.hidden_ui = w.nn(j.get("hide_ui"), false)
+		st.render()
+		hd.queue_redraw()
+		await process_frame
+		await process_frame
+		root.get_texture().get_image().save_png(a[2] + "/" + j["name"] + ".png")
+		out.append({"name": j["name"], "gaps": w.gaps, "missing": assets.missing.keys(), "texture_mb": assets.bytes / 1048576})
+		root2.queue_free()
+		await process_frame
+		w.dispose()
+	var f := FileAccess.open(a[2] + "/report.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(out))
+	f.close()
+	quit()

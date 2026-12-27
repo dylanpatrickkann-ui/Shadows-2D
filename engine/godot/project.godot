@@ -1,0 +1,19 @@
+; Shadows 2D: experimental Godot 4 runtime (branch experiment/godot-runtime). Read engine/godot/README.md first.
+config_version=5
+
+[application]
+config/name="Shadows 2D (Godot experiment)"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1088
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

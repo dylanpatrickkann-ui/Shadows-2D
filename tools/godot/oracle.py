@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""The current JavaScript engine as the reference ("oracle") for the experimental Godot runtime.
+
+    python tools/godot/oracle.py tables                       # engine/godot/tables/engine_tables.json
+    python tools/godot/oracle.py traces [level ...]           # tests/godot/golden/<level>.trace.json.gz
+    python tools/godot/oracle.py geometry                     # tests/godot/golden/geometry.json.gz (every Act I room)
+    python tools/godot/oracle.py frames [level|level__room]   # build/godot/frames_js/*.png (not committed)
+    python tools/godot/oracle.py moments                      # build/godot/moments_js/*.png (not committed)
+    python tools/godot/oracle.py perf [level ...]             # build/godot/perf_js.json (not committed)
+    python tools/godot/oracle.py backdrops                    # engine/godot/data/backdrops/*.webp (not committed)
+
+The built page is loaded in headless Chrome exactly as tests/regression/harness.py does (same hook, same seeded Math.random)
+and is only READ or played through its own input function. Nothing here changes engine/prototype.
+
+tables    What the runtime needs and content/ does not hold yet, because it is written as JavaScript in index.code.html:
+          the level table, atlas registrations, kit image list, prop-board cells, room styles, legacy NPC names. The list is
+          the migration's "move this into content/" backlog.
+traces    The campaign player of tests/e2e/player.js plays a level at 30 steps/s through press(); inputs and the state after
+          every step are recorded. engine/godot/tests replays the inputs and compares.
+"""
+import gzip
+import json
+import os
+import re
+import sys
+from contextlib import contextmanager
+from pathlib import Path
+from shutil import which
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests" / "regression")]
+from harness import ANCHOR, HOOK, SEED  # noqa: E402
+from proto_serve import PAGE_URL, READY_HOOK, host_args, serve  # noqa: E402
+
+PAGE = ROOT / "engine" / "prototype" / "index.html"
+GOLD = ROOT / "tests" / "godot" / "golden"
+OUT = ROOT / "build" / "godot"
+CAMPAIGN = json.loads((ROOT / "content/campaigns/book_one.campaign.json").read_text(encoding="utf-8"))["levels"]
+ATLAS_HOOK = "function loadAtlas(m,src,out={},skip,scope='shared'){"
+ATLAS_LOG = ATLAS_HOOK + "(window.__atlas=window.__atlas||[]).push({m,src:String(src).replace(/^@asset:/,''),out,skip:skip?[...skip]:null});"
+
+
+@contextmanager
+def page(scale=1, pin=True, args=()):
+    from playwright.sync_api import sync_playwright
+    src = PAGE.read_text(encoding="utf-8")
+    for anchor in (ANCHOR, ATLAS_HOOK):
+        if src.count(anchor) != 1:
+            raise SystemExit(f"anchor not found exactly once in {PAGE}: {anchor[:60]}")
+    src = src.replace(ANCHOR, ANCHOR + HOOK).replace(ATLAS_HOOK, ATLAS_LOG)
+    with serve(src) as srv, sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path=os.environ.get("CHROME_EXECUTABLE") or which("google-chrome") or which("chromium"),
+                                args=["--no-sandbox", *host_args(srv.port), *args])
+        pg = br.new_page(viewport={"width": 1960, "height": 1200})
+        pg.set_default_timeout(1_800_000)
+        pg.route("http*://**", lambda r: r.abort())
+        pg.route("http://study.test/**", lambda r: r.continue_())
+        # the page's own loop never runs: every step is taken by a probe
+        pg.add_init_script(SEED.replace("(()=>{let s=12345;", "(()=>{let s=12345;window.__seed=v=>{s=v};window.__rng=()=>s;")
+                           + f"window.S2D_RENDER_SCALE={scale};window.requestAnimationFrame=()=>0;")
+        pg.on("pageerror", lambda e: print("page error:", e, file=sys.stderr))
+        pg.goto(PAGE_URL)
+        pg.wait_for_function("typeof window.__ev==='function'")
+        if pin:
+            pg.evaluate(READY_HOOK)
+        yield lambda code: pg.evaluate("c=>window.__ev(c)", code)
+        br.close()
+
+
+def dump(path, value, gz=False):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    if gz:
+        path.write_bytes(gzip.compress(text.encode(), 9, mtime=0))
+    else:
+        path.write_text(json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"wrote {path.relative_to(ROOT)} ({path.stat().st_size:,} bytes)")
+
+
+TABLES = r"""(()=>{
+ for(const k in LAZY_SHEETS)ensureSheet(k,true);for(const c in LAZY_CASTS)regCast(c);
+ const calls=window.__atlas,atlases=calls.map(c=>({src:c.src,cell:c.m.acell||c.m.cell,cw:c.m.acw||c.m.cw||c.m.acell||c.m.cell,res:c.m.res||1,cols:c.m.cols,names:c.m.names,skip:c.skip,
+   left:Object.assign({},...Object.values(c.m.chars||{}).map(x=>x.left||{}))}));
+ const sets=o=>{const r={};for(const k in o){const L=[];calls.forEach((c,i)=>{if(c.out===o[k])L.push(i)});if(L.length)r[k]=L}return r};
+ const levels={};for(const id in LEVEL_BY_ID){const L=LEVELS[LEVEL_BY_ID[id]];if(!L)continue;const o={key:LEVEL_BY_ID[id]};for(const k in L)if(k!=='rooms'&&typeof L[k]!=='function'&&L[k]!==undefined&&L[k]!==null)o[k]=L[k];
+   o.styles={};for(const r in L.rooms)o.styles[r]={d:L.rooms[r].d,grid:L.rooms[r].grid};levels[id]=o}
+ const meta={};for(const k in META){const m=META[k];if(!m||typeof m!=='object'||Array.isArray(m)||(!m.anims&&m.cell==null))continue;const o={};for(const f of ['cell','cw','ax','ay','res','anims','fps','hold_last','no_mirror','no_shadow','restart_on_change','role','seating'])if(m[f]!==undefined)o[f]=m[f];
+   if(m._cast)o._cast=m._cast;meta[k]=o}
+ return {levels,atlases,spr:sets(SPR),nsh:sets(NSH),ns:sets({npc:NS}).npc||[],chk:sets({chk:CHK}).chk||[],castset:sets(CASTSET),meta,
+   kit_images:ENVIMG().map(i=>AM.byImg.get(i)||null),anims:HANIM,propr:PROPR,charmap:CHARMAP,charname:CHARNAME,npcgest:NPCGEST,keyname:KEYNAME,
+   kit_im:KITQ.reduce((o,[c,n])=>{const f=HENV.frames[n];if(f)o[c]=f.im||0;return o},{}),
+   k:{K,FY0,FT,D,W,H,FW,FD,AX,AY,CAM_HEADROOM,CAM_FOLLOW_BODY,CINE_SKIP_HOLD,CINE_WATCHDOG}}
+})()"""
+
+RECORDER = r"""(()=>{const R=window.__REC={on:false,f:0,keys:[],st:[],lines:[],flagsets:[]};
+ const press0=press;press=function(k,down){if(R.on&&!!keys[k]!==!!down)R.keys.push([R.f,k,down?1:0]);return press0(k,down)};
+ const idx=(L,v)=>{let i=L.indexOf(v);if(i<0){i=L.length;L.push(v)}return i};
+ const q=v=>Number.isFinite(v)?Math.round(v*1e4)/1e4:null;
+ const step0=step;step=function(dt){if(!R.on)return step0(dt);const s0=window.__rng();const key=LEVEL;step0(dt);
+   // what the page's loop would do next: draw() settles the camera, moves ambient props and lets a dissolve take its snapshot
+   if(running){updateAmbientProps();camFrame();if(CX&&CX.phase==='out'&&CX.want&&!CX.snap&&S.cine===CX.C)CX.snap={width:0,height:0}}
+   const d=dlg[0],E=(room.enemies||[]).map(e=>[q(e.x),q(e.z),q(e.y),Math.round(e.hp*100)/100,e.dead?1:0,String(e.ai?(e.ph?e.atkId+':'+e.ph:e.st):e.state)]),N=npcsHere().map(n=>[n.id,q(n.x),q(n.z),n.face]);
+   R.st.push([idx(R.rooms=R.rooms||[],R.level?rk:levelIdOf(LEVEL)+'/'+rk),q(p.x),q(p.z),q(p.y),q(p.vx),q(p.vz),q(p.vy),p.face,q(p.hp),q(camX),q(camY),q(V.zoom),q(t),
+     d?idx(R.lines,(d.who||'')+'|'+d.s+'|'+(d.sel??'')):-1,S.cine?idx(R.cines=R.cines||[],S.cine.id):-1,idx(R.flagsets,Object.keys(S.flags).sort().join(',')),
+     p.atk?p.atk.n+':'+p.atk.ph:'',p.dash?1:0,bcur?idx(R.barks=R.barks||[],bcur.s):-1,PC&&PC.fade?q(PC.fade.v):0,E,N,window.__rng()]);R.f++;
+   if((R.level&&LEVEL!==R.level)||!running){R.on=false;R.ended=levelIdOf(LEVEL)}};
+ return 1})()"""
+
+
+def do_tables():
+    from build_prototype import master_value
+    from proto_map import MAP
+    kits = []   # which image a kit's frames use is decided in the page: ask it about one frame of every kit
+    for name, (kind, rel, *opt) in MAP.items():
+        v = master_value(kind, rel, *opt) if kind == "file" else None
+        if isinstance(v, dict) and isinstance(v.get("frames"), dict) and v["frames"]:
+            kits.append([name, next(iter(v["frames"]))])
+    with page(pin=False) as ev:
+        dump(ROOT / "engine/godot/tables/engine_tables.json", ev(TABLES.replace("KITQ", json.dumps(kits))))
+
+
+def bot_code():
+    d = ROOT / "tests" / "e2e"
+    routes = (d / "routes.js").read_text(encoding="utf-8")
+    src = (d / "player.js").read_text(encoding="utf-8")
+    # the player shakes itself loose with Math.random(): give it its own stream, so the recorded one is the game's alone
+    own = "let __br=99;const __bot=()=>(__br=(__br*16807)%2147483647)/2147483647;"
+    return src.replace("Math.random()", "__bot()").replace("const DT = 1 / 30,", own + "const DT = 1 / 30,", 1).replace("/*ROUTES*/", routes)
+
+
+def do_traces(levels):
+    """One trace per level (a fresh start, as from the Testing menu) and "act1": New Game to the end card in one run, which
+    also covers what is carried from level to level."""
+    for lv in levels or [*CAMPAIGN, "act1"]:
+        whole = lv == "act1"
+        with page() as ev:   # a page per level: no state survives from the level before
+            ev(RECORDER)
+            ev(bot_code())
+            res = ev(r"""(async()=>{const id=%s,whole=%s,R=window.__REC,k=LEVEL_BY_ID[id];window.__seed(12345);const pl=LEVELS[k];HERO=pl.hero||(pl.party||['evan'])[0];
+              begin(k);window.__seed(12345);R.level=whole?null:k;const start={hero:HERO,room:rk,x:p.x,z:p.z};R.on=true;
+              const o={skip:false,drawEvery:1e9,patience:6,stopWhen:()=>!R.on||R.f>30*3600};let out=await BOT.play(o);
+              // a completion card that leads on (the prologue's): press Continue, as tests/e2e/scenarios.py does
+              while(whole&&!running&&LEVELS[LEVEL].end&&LEVELS[LEVEL].end.next&&!S.flags.act1_complete){R.keys.push([R.f,'continue_card',1]);continueCard();R.on=true;out=await BOT.play(o)}
+              R.on=false;
+              return {level:id,whole,dt:1/30,seed:12345,start,how:out.how,ended:R.ended||null,stuck:out.stuck?JSON.stringify(out.stuck).slice(0,400):null,ko:BOT.L.ko,
+                keys:R.keys,rooms:R.rooms,lines:R.lines,cines:R.cines||[],flagsets:R.flagsets,barks:R.barks||[],
+                fields:['room','x','z','y','vx','vz','vy','face','hp','camx','camy','zoom','t','line','cine','flags','atk','dash','bark','fade','enemies','npcs','rng'],states:R.st}})()""" % (json.dumps(CAMPAIGN[0] if whole else lv), json.dumps(whole)))
+        print(f"{lv}: {len(res['states'])} steps, {res['how']}, ended in {res['ended']}, stuck={res['stuck']}")
+        dump(GOLD / f"{lv}.trace.json.gz", res, gz=True)
+
+
+GEOMETRY = r"""(()=>{const out={};const q=v=>Number.isFinite(v)?Math.round(v*1e4)/1e4:-1e9;
+ for(const id of %s){const k=LEVEL_BY_ID[id];HERO=LEVELS[k].hero||(LEVELS[k].party||['evan'])[0];begin(k);const L=out[id]={};
+  for(const r in ROOMS){dlg=[];S.run=null;S.cineQ=null;S.cine=null;CX=null;enter(r);dlg=[];S.run=null;S.cineQ=null;S.cine=null;camShot=null;const R=room,[z0,z1]=zr(),pts=[];let h=7;const rnd=()=>{h=(h*16807)%%2147483647;return h/2147483647};
+   for(let i=0;i<120;i++){const x=rnd()*RW(),z=z0+rnd()*(z1-z0),y=[0,0,20,60][i%%4];p.x=x;p.z=z;p.y=y;const b=blocker(x,z,y);
+     pts.push([q(x),q(z),y,b?R.blocks.indexOf(b):-1,q(groundAt(x,z,y)),q(topUnder(x,z)),q(camTarget()),q(camTargetY())])}
+   L[r]={w:R.w,zr:[q(z0),q(z1)],floor:R.floorY.map(q),blocks:R.blocks.map(b=>[q(b.x),q(b.z),q(b.w),q(b.d),q(b.h),b.k]),props:R.props.map(P=>[P.id,q(P.cx),q(P.zf),q(P.elev),q(P.wy),q(P.sortOff||0),P.layer||'']),
+     npcs:R.npcs.map(n=>[n.id,n.name,n.code,q(n.x),q(n.z),n.face]),spawns:Object.fromEntries(Object.entries(R.spawns).map(([a,s])=>[a,[q(s.x),q(s.z)]])),things:R.things.map(o=>[o.k,q(o.x),q(o.z),o.label||'']),pts}}}
+ return out})()"""
+
+
+def do_geometry():
+    with page() as ev:
+        dump(GOLD / "geometry.json.gz", ev(GEOMETRY % json.dumps(CAMPAIGN)), gz=True)
+
+
+# World pass only (no HUD, labels, prompts or actors that move on their own), so a picture is a function of room, hero and time.
+FRAME = r"""(async()=>{const id=%s,rn=%s,k=LEVEL_BY_ID[id];HERO=LEVELS[k].hero||(LEVELS[k].party||['evan'])[0];begin(k);
+ const sp=Object.values(ROOMS[rn].spawns)[0];Object.assign(p,{x:sp.x,z:sp.z,y:0,vx:0,vz:0,vy:0,on:true});enter(rn);dlg=[];S.run=null;S.cineQ=null;S.cine=null;CX=null;S.phone=null;camShot=null;PC.fade=null;fade=0;banner=0;toast.t=0;bq=[];bcur=null;
+ t=0;snapCam();await AM.pinAll();if(ROOMS[rn].motion)motionReset();
+ drawUI=()=>{};flushUi=()=>{uiQ=[]};ui=()=>{};bubble=()=>{};lfxParticles=()=>{};drawAmbient=()=>{};drawUtilityWorld=()=>{};LFX.budget=1e9;HRS.budget=1e9;
+ draw();draw();draw();return {x:p.x,z:p.z,url:cv.toDataURL('image/png')}})()"""
+
+
+def do_frames(rooms):
+    """The page's own picture of every Act I room (render scale 2), and the job file that draws the same states in Godot."""
+    import base64
+    levels = {lv: json.loads((ROOT / f"content/levels/{lv}/{lv}.level.json").read_text(encoding="utf-8")) for lv in CAMPAIGN}
+    out, jobs = OUT / "frames_js", []
+    out.mkdir(parents=True, exist_ok=True)
+    with page(scale=2) as ev:
+        for lv, J in levels.items():
+            for r in J["rooms"]:
+                name = f"{lv}__{r['id'].replace(',', '_')}"
+                if rooms and name not in rooms and lv not in rooms:
+                    continue
+                q = ev(FRAME % (json.dumps(lv), json.dumps(r["id"])))
+                (out / f"{name}.png").write_bytes(base64.b64decode(q["url"].split(",", 1)[1]))
+                jobs.append({"name": name, "level": lv, "room": r["id"], "x": q["x"], "z": q["z"], "t": 0, "hide_ui": True})
+    (OUT / "frames.job.json").write_text(json.dumps(jobs, indent=1))
+    print(f"{len(jobs)} pictures in {out.relative_to(ROOT)}")
+
+
+BACKDROP = r"""(async()=>{const id=%s,rn=%s,k=LEVEL_BY_ID[id];begin(k);enter(rn);await AM.pinAll();const R=room,bg=drawBg(rn),w=Math.max(bg.width/(bg.res||1),W),c=document.createElement('canvas');c.width=w*2;c.height=H*2;
+ const g=c.getContext('2d');g.imageSmoothingQuality='high';if(DAYFLOOR[R.d]&&R.d!=='diner'){const sk=R.env&&R.env.sky?hSky(rn):skyFor(rn);g.drawImage(sk,0,0,sk.width*2,sk.height*2)}
+ g.imageSmoothingEnabled=false;g.drawImage(bg,0,0,bg.width/(bg.res||1)*2,bg.height/(bg.res||1)*2);return c.toDataURL('image/webp',1)})()"""
+
+
+def do_backdrops():
+    """Rooms whose backdrop is a drawing routine (facade recipes), not data the runtime can read: baked until the recipes are ported."""
+    import base64
+    tables = json.loads((ROOT / "engine/godot/tables/engine_tables.json").read_text(encoding="utf-8"))["levels"]
+    out = ROOT / "engine/godot/data/backdrops"
+    out.mkdir(parents=True, exist_ok=True)
+    with page(scale=2) as ev:
+        for lv in CAMPAIGN:
+            J = json.loads((ROOT / f"content/levels/{lv}/{lv}.level.json").read_text(encoding="utf-8"))
+            for r in J["rooms"]:
+                if not r.get("painted") and tables[lv]["styles"][r["id"]]["d"] != "kit":
+                    (out / f"{lv}__{r['id']}.webp").write_bytes(base64.b64decode(ev(BACKDROP % (json.dumps(lv), json.dumps(r["id"]))).split(",", 1)[1]))
+                    print("baked", lv, r["id"])
+
+
+# The recorded inputs again, drawing every frame at render scale 2. Raster is asynchronous in Chrome: groups of 30 frames are
+# timed up to a pixel read-back, so "frame" is an amortised mean and has no percentile.
+PERF = r"""(async()=>{const T=%s,every=%d,k=LEVEL_BY_ID[T.level];HERO=T.start.hero;begin(k);window.__seed(T.seed);const R={};let ki=0,last=null,n=0,g=0,cur=null;
+ const flush=()=>{ctx.getImageData(0,0,1,1)};
+ const close=()=>{if(cur&&n){flush();cur.total+=performance.now()-g;cur.n+=n}n=0};
+ for(let i=0;i<T.states.length;i++){while(ki<T.keys.length&&T.keys[ki][0]===i){press(T.keys[ki][1],T.keys[ki][2]===1);ki++}
+  const a=performance.now();step(T.dt);const b=performance.now();if(LEVEL!==k||!running)break;
+  if(rk!==last){close();last=rk;cur=R[rk]||(R[rk]={sim:0,draw:0,total:0,n:0,steps:0});draw();flush();g=performance.now();continue}
+  cur.sim+=b-a;cur.steps++;if(i%%every)continue;if(!n)g=a;const c=performance.now();draw();cur.draw+=performance.now()-c;n++;if(n>=30){close();await new Promise(r=>setTimeout(r,0))}}
+ close();return R})()"""
+
+
+MOMENT = r"""(async()=>{const T=%s,N=%d,k=LEVEL_BY_ID[T.level];HERO=T.start.hero;begin(k);window.__seed(T.seed);let ki=0;
+ for(let i=0;i<=N;i++){while(ki<T.keys.length&&T.keys[ki][0]===i){press(T.keys[ki][1],T.keys[ki][2]===1);ki++}
+  step(T.dt);updateAmbientProps();camFrame();if(CX&&CX.phase==='out'&&CX.want&&!CX.snap&&S.cine===CX.C)CX.snap={width:0,height:0};if(i>N-12&&!CX){const r=window.__rng();draw();window.__seed(r)}}
+ await AM.pinAll();draw();return cv.toDataURL('image/png')})()"""
+
+
+def do_moments():
+    """Both engines at the same step of a recorded playthrough, HUD and all (tests/godot/moments.json)."""
+    import base64
+    for m in json.loads((ROOT / "tests/godot/moments.json").read_text()):
+        T = json.loads(gzip.decompress((GOLD / f"{m['level']}.trace.json.gz").read_bytes()))
+        T = {k: T[k] for k in ("level", "start", "seed", "dt", "keys")}
+        with page(scale=2) as ev:
+            (OUT / "moments_js").mkdir(parents=True, exist_ok=True)
+            (OUT / "moments_js" / f"{m['name']}.png").write_bytes(base64.b64decode(ev(MOMENT % (json.dumps(T), m["replay"])).split(",", 1)[1]))
+        print("moment", m["name"], m["what"])
+
+
+def do_perf(levels):
+    out = {}
+    for lv in levels or ["haven_morning"]:
+        T = json.loads(gzip.decompress((GOLD / f"{lv}.trace.json.gz").read_bytes()))
+        T["states"] = [0] * len(T["states"])
+        with page(scale=2) as ev:
+            R = ev(PERF % (json.dumps(T), 1))
+        out[lv] = {k: {"sim": round(v["sim"] / max(1, v["steps"]), 3), "draw_js": round(v["draw"] / max(1, v["n"]), 2), "frame": round(v["total"] / max(1, v["n"]), 2), "n": v["n"]} for k, v in R.items()}
+        for k, v in out[lv].items():
+            print(lv, k, v)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "perf_js.json").write_text(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    cmd, rest = (sys.argv[1] if len(sys.argv) > 1 else ""), sys.argv[2:]
+    if cmd == "tables":
+        do_tables()
+    elif cmd == "traces":
+        do_traces(rest)
+    elif cmd == "geometry":
+        do_geometry()
+    elif cmd == "moments":
+        do_moments()
+    elif cmd == "perf":
+        do_perf(rest)
+    elif cmd == "frames":
+        do_frames(rest)
+    elif cmd == "backdrops":
+        do_backdrops()
+    else:
+        raise SystemExit(__doc__)

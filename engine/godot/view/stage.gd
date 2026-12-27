@@ -1,0 +1,796 @@
+extends Node2D
+## Draws the world: backdrop, light, contact shadows, depth-sorted actors and props, effects, world-anchored labels.
+##
+## Native: textures and quads (GPU), node transforms, modulate, shaders, clipping.
+## Kept from the page: the oblique projection and the paint order. Order is the pair (depth k, height h), then list order; a
+## Y-sorted node compares only y, so the stage computes the order and hands it to the renderer as draw indices.
+
+const RB := preload("res://runtime/room_builder.gd")
+const Layer := preload("res://view/layer.gd")
+const Lighting := preload("res://view/lighting.gd")
+const Pose := preload("res://view/pose.gd")
+const FT := RB.FT
+const D := RB.D
+const W := 960.0
+const H := 544.0
+const HEADROOM := 80.0
+
+var w
+var assets
+var pose
+var lighting
+var frame: Node2D           ## zoom + camera offset
+var backdrop: Layer
+var bg_light: Layer
+var floor_layer: Layer
+var actors: Node2D
+var front: Layer
+var world_light: Layer
+var glow: Layer
+var mask: Layer
+var walls: Node2D           ## wall-layer props: part of the scenery, under the light map, never tinted
+var pools := {}             ## container -> [sprites, used]
+var backdrop_key = null
+var drawn_room = null
+var light_mat := ShaderMaterial.new()
+var glow_tex: GradientTexture2D
+var baked := {}
+var bake: SubViewport       ## a kit room's fixed background at logical size, like the page's cached canvas
+var bake_layer: Layer
+var motion := {}            ## moving scenery of the room: {speed, tw, layers, order, masks, ax, ay}
+var white: ImageTexture
+var fill: Layer
+var motion_t := 0.0
+
+
+func setup(world, a) -> void:
+	w = world
+	assets = a
+	pose = Pose.new()
+	pose.setup(w, a)
+	lighting = Lighting.new()
+	lighting.w = w
+	light_mat.shader = preload("res://view/light_map.gdshader")
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	g.add_point(0.35, Color(1, 1, 1, 0.45))
+	glow_tex = GradientTexture2D.new()
+	glow_tex.gradient = g
+	glow_tex.fill = GradientTexture2D.FILL_RADIAL
+	glow_tex.fill_from = Vector2(0.5, 0.5)
+	glow_tex.fill_to = Vector2(1.0, 0.5)
+	var px := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+	px.fill(Color.WHITE)
+	white = ImageTexture.create_from_image(px)
+	fill = Layer.new()
+	fill.paint = func(ci): if w.room.cam: ci.draw_rect(Rect2(0, 0, W, H), Color(w.room.cam["fill"]))
+	add_child(fill)
+	bake = SubViewport.new()
+	bake.transparent_bg = true
+	bake.disable_3d = true
+	bake.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(bake)
+	bake_layer = Layer.new()
+	bake_layer.paint = func(ci): _paint_kit(ci, w.room)
+	bake_layer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	bake.add_child(bake_layer)
+	frame = Node2D.new()
+	add_child(frame)
+	backdrop = _layer(_paint_backdrop)
+	walls = Node2D.new()
+	frame.add_child(walls)
+	bg_light = _layer(_paint_light)
+	bg_light.material = light_mat
+	floor_layer = _layer(_paint_floor)
+	actors = Node2D.new()
+	frame.add_child(actors)
+	front = _layer(_paint_front)
+	world_light = _layer(_paint_light)
+	world_light.material = light_mat
+	glow = _layer(_paint_glow)
+	glow.material = CanvasItemMaterial.new()
+	glow.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mask = Layer.new()
+	mask.paint = _paint_mask
+	add_child(mask)
+
+
+func _layer(f: Callable) -> Layer:
+	var l := Layer.new()
+	l.paint = f
+	frame.add_child(l)
+	return l
+
+
+## one drawn frame, after World.after_step()
+func render() -> void:
+	var R = w.room
+	if drawn_room != R:
+		drawn_room = R
+		assets.enter_room(w)
+		lighting.enter_room()
+		backdrop_key = null
+		motion = _motion_of(R)
+		motion_t = w.t
+		fill.queue_redraw()
+		if not R.painting and motion.is_empty():
+			bake.size = Vector2i(int(maxf(ceilf(R.w), W)), int(H))
+			bake_layer.queue_redraw()
+			bake.render_target_update_mode = SubViewport.UPDATE_ONCE
+	if not motion.is_empty():
+		_motion_step(clampf(w.t - motion_t, 0.0, 0.1))
+		motion_t = w.t
+		backdrop.queue_redraw()
+	assets.poll()
+	var q: Dictionary = w.quake
+	var shake := Vector2.ZERO
+	if q["t"] > 0 and w.cinema.cine == null:
+		var a: float = q["a"] * q["t"] / q["d"]
+		shake = Vector2(roundf(sin(w.t * 71.3) * a), roundf(sin(w.t * 53.7 + 1.3) * a * 0.6))
+	var z: float = w.V["zoom"]
+	frame.scale = Vector2(z, z)
+	frame.position = Vector2(w.V["ox"], w.V["oy"]) + shake * z
+	var key := [R]
+	for l in (R.painting["layers"] if R.painting else []):
+		key.append(w.cond(l.get("if")))
+	if key != backdrop_key:
+		backdrop_key = key
+		backdrop.queue_redraw()
+	# camera rooms copy pixels (nearest) unless the plate asks for smoothing; rooms without a camera object always filter
+	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if motion.get("dense", false) or (R.painting and R.painting["smooth"]) \
+		else (CanvasItem.TEXTURE_FILTER_NEAREST if R.cam or not R.painting else CanvasItem.TEXTURE_FILTER_LINEAR)
+	var layered: bool = lighting.layered
+	bg_light.visible = layered and lighting.inf["background"] > 0.02
+	world_light.visible = lighting.screen_model()
+	if bg_light.visible:
+		lighting.apply(light_mat, "bg", lighting.inf["background"])
+	elif world_light.visible:
+		lighting.apply(light_mat, "all", 1.0)
+	_actors()
+	floor_layer.queue_redraw()
+	front.queue_redraw()
+	var C = w.cinema.cine
+	glow.visible = (C != null and not C["beams"].is_empty()) or not lighting.emissive.is_empty() or lighting.src.any(func(L): return L["glow"] > 0)
+	if glow.visible:
+		glow.queue_redraw()
+	mask.queue_redraw()
+
+
+# ------------------------------------------------------------------ backdrop
+func _paint_backdrop(ci: Node2D) -> void:
+	var R = w.room
+	if R.painting:
+		var tx: ImageTexture = assets.texture(R.painting["image"], R.painting["smooth"])
+		if tx:
+			var s: float = R.painting["height"] / tx.get_height()
+			ci.draw_texture_rect(tx, Rect2(0, R.painting["top"], tx.get_width() * s, R.painting["height"]), false)
+			for l in R.painting["layers"]:
+				if w.cond(l.get("if")):
+					var lt: ImageTexture = assets.texture(str(l["image"]).trim_prefix("@asset:"))
+					if lt:
+						ci.draw_texture_rect(lt, Rect2(l["x"] * s, R.painting["top"] + l["y"] * s, lt.get_width() * s, lt.get_height() * s), false)
+		return
+	var path := "res://data/backdrops/%s__%s.webp" % [w.level, w.rk.replace(",", "_")]
+	if FileAccess.file_exists(path):   # the three rooms whose backdrop is still a drawing routine (tools/godot/oracle.py backdrops)
+		if not baked.has(path):
+			baked[path] = ImageTexture.create_from_image(Image.load_from_file(path))
+		ci.draw_texture_rect(baked[path], Rect2(0, 0, baked[path].get_width() / 2.0, baked[path].get_height() / 2.0), false)
+		return
+	if motion.is_empty():
+		ci.draw_texture(bake.get_texture(), Vector2.ZERO)
+		for e in R.background:
+			if e.get("direct"):
+				_entry(ci, e, R)
+	else:
+		_paint_motion(ci, R)
+
+
+## A room assembled from kit pieces: "background" entries in list order (kitBg on the page)
+func _paint_kit(ci: Node2D, R) -> void:
+	var wd := ceilf(R.w)
+	var y0: float = roundf(R.cam["y0"]) if R.cam else 0.0
+	var y1: float = roundf(R.cam["y1"]) if R.cam else H
+	var dark := Color("#17111a")
+	ci.draw_rect(Rect2(0, y0, wd, y1 - y0), dark)
+	for e in R.background:
+		if not e.get("direct"):
+			_entry(ci, e, R)
+	_kit_edges(ci, R)
+
+
+func _kit_edges(ci: Node2D, R) -> void:
+	var wd := ceilf(R.w)
+	var y0: float = roundf(R.cam["y0"]) if R.cam else 0.0
+	var y1: float = roundf(R.cam["y1"]) if R.cam else H
+	var f1 := RB.jsround(R.floor_y[1])
+	var dark := Color("#17111a")
+	ci.draw_rect(Rect2(0, f1, wd, y1 - f1), dark)
+	for q in [Rect2(0, y0, wd, 2), Rect2(0, y0, 2, y1 - y0), Rect2(wd - 2, y0, 2, y1 - y0)]:
+		ci.draw_rect(q, dark)
+
+
+## code-drawn night towers (rooms without a skyline sprite), with the page's own little generator
+func _towers(ci: Node2D, x: float, y: float, ew: float, eh: float) -> void:
+	var seed_ := [int(x * 31 + y)]
+	var r := func() -> float:
+		seed_[0] = fmod(float(seed_[0]) * 16807.0, 2147483647.0)
+		return float(seed_[0]) / 2147483647.0
+	var i := 0.0
+	while i < ew:
+		var bh := RB.jsround(eh * (0.3 + r.call() * 0.45))
+		ci.draw_rect(Rect2(x + i, y - bh, 5, bh), Color("#14122a"))
+		for k in 3:
+			if r.call() < 0.5:
+				var a: float = floorf(r.call() * 3)
+				var b: float = floorf(r.call() * (bh - 5))
+				ci.draw_rect(Rect2(x + i + 1 + a, y - bh + 3 + b, 1, 1), Color(1, 0.784, 0.431, 0.75))
+		i += 6
+
+
+func _entry(ci: Node2D, e: Dictionary, R) -> void:
+	if e.get("placeholder"):
+		return
+	if e.get("exterior"):
+		_exterior(ci, e)
+		return
+	var f = w.c.kit_frame(e.get("sprite"))
+	if f == null:
+		return
+	var wd := ceilf(R.w)
+	var fw: float = f["w"]
+	var fh: float = f["h"]
+	if e.get("floor"):
+		var y := RB.jsround(R.floor_y[0])
+		var f1 := RB.jsround(R.floor_y[1])
+		while y < f1:
+			var x := 0.0
+			while x < wd:
+				_piece(ci, f, x, y, minf(fw, wd - x), minf(fh, f1 - y))
+				x += fw
+			y += fh
+		return
+	if e.get("pos") == null:
+		return
+	var x0 := RB.jsround(RB.jx(e["pos"]["x"]))
+	var yb := RB.jsround(FT + RB.jz(e["pos"]["y"]))
+	for r in int(w.nn(e.get("rows"), 1)):
+		var yr := yb - r * fh
+		if e.get("repeat_x"):
+			var x1: float = RB.jsround(RB.jx(e["to_x"])) if e.get("to_x") != null else wd
+			var x := x0
+			while x < x1:
+				_piece(ci, f, x, yr - fh, minf(fw, x1 - x), fh)
+				x += fw
+		else:
+			_piece(ci, f, x0, yr - fh, fw, fh)
+
+
+# --- moving scenery (background entries with "motion"; design/rules/animated-backgrounds-and-perception.md)
+func _motion_of(R) -> Dictionary:
+	if R.painting or not R.background.any(func(e): return e.get("motion")):
+		return {}
+	var bm: Dictionary = w.nn(R.data.get("background_motion"), {})
+	var masks := {}
+	for id in w.nn(bm.get("masks"), {}):
+		masks[id] = bm["masks"][id].map(func(q):
+			var a := RB.jsround(RB.jx(q["w"]))
+			var b := RB.jsround(RB.jx(q["h"]))
+			return Rect2(RB.jsround(RB.jx(q["x"])), RB.jsround(FT + RB.jz(q["y"])) - b, a, b))
+	var dense: bool = R.background.any(func(e): var f = w.c.kit_frame(e.get("sprite")); return f and w.nn(f.get("res"), 1.0) > 1)
+	return {"dense": dense, "speed": RB.jx(w.nn(bm.get("speed"), 0.0)), "masks": masks, "pause": bm.get("in_dialogue") == "pause", "phase": {}, "tw": null,
+		"ax": RB.jx(bm["camera_anchor_x"]) if bm.get("camera_anchor_x") != null else RB.jsround(R.w) / 2, "ay": FT + RB.jz(bm["camera_anchor_y"]) if bm.get("camera_anchor_y") != null else null}
+
+
+func _motion_step(dt: float) -> void:
+	var q = w.scene_speed       # effect background_speed: {target, duration, ease, t0}
+	if q != null and not is_same(q, motion["tw"]):
+		motion["tw"] = q
+		motion["from"] = motion["speed"]
+	if q != null:
+		var u: float = clampf((w.t - q["t0"]) / q["dur"], 0, 1) if q["dur"] > 0 else 1.0
+		motion["speed"] = lerpf(motion["from"], RB.jx(q["target"]), u if q["linear"] else u * u * (3 - 2 * u))
+	if motion["pause"] and not w.dlg.is_empty():
+		return
+	var i := 0
+	for e in w.room.background:
+		var m = e.get("motion")
+		if m:
+			var v: Dictionary = w.nn(m.get("velocity"), {})
+			var ph: Array = motion["phase"].get(i, [RB.jx(w.nn(m.get("initial_phase"), 0.0)), 0.0])
+			ph[0] += dt * (motion["speed"] * w.nn(m.get("travel_factor"), 1.0) + RB.jx(w.nn(v.get("x"), 0.0)))
+			ph[1] += dt * RB.jx(w.nn(v.get("y"), 0.0))
+			motion["phase"][i] = ph
+		i += 1
+
+
+func _paint_motion(ci: Node2D, R) -> void:
+	var z: float = w.V["zoom"]
+	var top: float = roundf(R.cam["y0"]) if R.cam else 0.0
+	ci.draw_rect(Rect2(0, top, ceilf(R.w), (roundf(R.cam["y1"]) if R.cam else H) - top), Color("#17111a"))
+	var cx: float = (W / 2 - w.V["ox"]) / z - motion["ax"]
+	var cy: float = (H / 2 - w.V["oy"]) / z - motion["ay"] if motion["ay"] != null else 0.0
+	for i in R.background.size():
+		var e: Dictionary = R.background[i]
+		var m = e.get("motion")
+		if not m:
+			_entry(ci, e, R)
+			continue
+		var f = w.c.kit_frame(e.get("sprite"))
+		if f == null:
+			continue
+		var fw: float = f["w"]
+		var fh: float = f["h"]
+		if e.get("size"):
+			fw = maxf(1.0, RB.jsround(RB.jx(e["size"]["w"])))
+			fh = maxf(1.0, RB.jsround(RB.jx(e["size"]["h"])))
+		var per := maxf(1.0, RB.jsround(fw + RB.jx(w.nn(m.get("gap"), 0.0))))
+		var ph: Array = motion["phase"].get(i, [RB.jx(w.nn(m.get("initial_phase"), 0.0)), 0.0])
+		var pos: Dictionary = w.nn(e.get("pos"), {"x": 0.0, "y": RB.FY0})
+		var ox: float = RB.jx(pos["x"]) - ph[0] + cx * w.nn(m.get("camera_factor"), 0.0)
+		var oy: float = RB.jsround(FT + RB.jz(pos["y"]) - fh + ph[1] + cy * w.nn(m.get("camera_factor_y"), 0.0))
+		var rects: Array = motion["masks"].get(m.get("mask"), [Rect2(0, 0, maxf(R.w, W), H)])
+		var bx := INF
+		for q in rects:
+			bx = minf(bx, q.position.x)
+		var rep: bool = m.get("repeat_x") != false
+		if rep:
+			ox = bx + fposmod(ox - bx, per) - per
+		ox = RB.jsround(ox)
+		var col := Color(1, 1, 1, w.nn(m.get("alpha"), 1.0))
+		if m.get("tint"):    # the page recolours the frame pixel by pixel and keeps lit windows; this is its average effect
+			var am: float = m["tint"].get("amount", 0.62) if m["tint"] is Dictionary else 0.62
+			col = Color(lerpf(1, 0.094 * 1.6, am), lerpf(1, 0.137 * 1.6, am), lerpf(1, 0.29 * 1.6, am), col.a)
+		var tx: ImageTexture = assets.texture(w.c.kit_image(f), true)
+		var r: float = w.nn(f.get("res"), 1.0)
+		for q in rects:
+			var x := ox
+			while x < q.end.x:
+				var d := Rect2(x, oy, fw, fh).intersection(q)
+				if d.has_area():
+					var k := Vector2(f["w"] * r / fw, f["h"] * r / fh)
+					ci.draw_texture_rect_region(tx, d, Rect2(Vector2(f["x"], f["y"]) + (d.position - Vector2(x, oy)) * k, d.size * k), col)
+				if not rep:
+					break
+				x += per
+	_kit_edges(ci, R)
+
+
+func _piece(ci: Node2D, f: Dictionary, x: float, y: float, sw: float, sh: float) -> void:
+	var tx: ImageTexture = assets.texture(w.c.kit_image(f), true)
+	if tx:
+		var r: float = w.nn(f.get("res"), 1.0)
+		ci.draw_texture_rect_region(tx, Rect2(RB.jsround(x), RB.jsround(y), sw, sh), Rect2(f["x"], f["y"], sw * r, sh * r))
+
+
+func _exterior(ci: Node2D, e: Dictionary) -> void:
+	if e.get("size") == null:
+		return
+	var x := RB.jsround(RB.jx(e["pos"]["x"]))
+	var y := RB.jsround(FT + RB.jz(e["pos"]["y"]))
+	var ew := RB.jsround(RB.jx(e["size"]["w"]))
+	var eh := RB.jsround(RB.jx(e["size"]["h"]))
+	var a: Array = ["#3a4a7a", "#d08a5a"] if e["exterior"] == "dusk" else ["#9fb8d0", "#e8dcc0"]
+	if e["exterior"] == "night":
+		var m := y - eh * 0.3
+		var c0 := Color("#090b22")
+		var c1 := Color("#1e1a44")
+		var c2 := Color("#3a2a5a")
+		ci.draw_polygon([Vector2(x, y - eh), Vector2(x + ew, y - eh), Vector2(x + ew, m), Vector2(x, m)], [c0, c0, c1, c1])
+		ci.draw_polygon([Vector2(x, m), Vector2(x + ew, m), Vector2(x + ew, y), Vector2(x, y)], [c1, c1, c2, c2])
+	else:
+		ci.draw_polygon([Vector2(x, y - eh), Vector2(x + ew, y - eh), Vector2(x + ew, y), Vector2(x, y)], [Color(a[0]), Color(a[0]), Color(a[1]), Color(a[1])])
+	var f = w.c.kit_frame(e.get("sprite"))
+	if f == null:
+		if e["exterior"] == "night":
+			_towers(ci, x, y, ew, eh)
+		return
+	var box := Rect2(x, y - eh, ew, eh)
+	var tx: ImageTexture = assets.texture(w.c.kit_image(f), true)
+	var r: float = w.nn(f.get("res"), 1.0)
+	var sx: float = x + RB.jsround(RB.jx(w.nn(e.get("sprite_x"), 0.0)))
+	var by: float = y + RB.jsround(RB.jx(w.nn(e.get("sprite_drop"), 0.0))) - f["h"]
+	var xx: float = sx - f["w"] if sx > x else sx
+	while xx < x + ew:
+		var d := Rect2(xx, by, f["w"], f["h"]).intersection(box)
+		if d.has_area():
+			ci.draw_texture_rect_region(tx, d, Rect2(Vector2(f["x"], f["y"]) + (d.position - Vector2(xx, by)) * r, d.size * r))
+		xx += f["w"]
+
+
+# ------------------------------------------------------------------ actors and props
+func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, scale := 1.0, alpha := 1.0, tint := Color.WHITE, rot := 0.0) -> void:
+	if q.is_empty():
+		return
+	if carried != null:
+		q["rig"] = carried
+	var src: Rect2 = q["rect"]
+	var flip: bool = q["flip"]
+	if q.get("left"):
+		var i: Array = assets.cell("nsh", q.get("sheet", ""), q["left"])
+		if not i.is_empty():
+			src = i[1]
+	var tx: ImageTexture = assets.texture(q["src"])
+	if tx == null:
+		return
+	if src.get_area() > 1.5e6:      # plate-sized pieces are never tinted per entity (they are lit as scenery)
+		tint = Color.WHITE
+	var sc: float = scale * q.get("scale", 1.0)
+	var off := Vector2(-q["ax"] * sc, -q["ay"] * sc)
+	var at := Vector2(RB.jsround(x + q.get("dx", 0.0)), RB.jsround(y + q.get("dy", 0.0))) + off.rotated(rot)
+	if rot == 0.0 and sc == 1.0:
+		at = Vector2(RB.jsround(x + off.x + q.get("dx", 0.0)), RB.jsround(y + off.y + q.get("dy", 0.0)))
+	if q.get("exact"):       # smoothed plates are placed between pixels
+		at = Vector2(x, y) + off
+	elif q.get("mirror") and rot == 0.0:      # props with flip_x are mirrored about their own position after rounding
+		at.x = 2 * x - at.x - q["w"] * sc
+	var rig: Variant = q.get("rig")
+	if rig != null:
+		at = rig * at
+		rot += rig.get_rotation()
+		sc *= rig.get_scale().x
+	list.append([k, h, list.size(), tx, src, flip, Vector2(q["w"] * sc / src.size.x, q["h"] * sc / src.size.y), q.get("nearest", true), rot, at, Color(tint.r, tint.g, tint.b, alpha), q.get("mat")])
+
+
+func _quad(list: Array, k: float, x: float, y: float, a: float, b: float, col: Color) -> void:
+	list.append([k, 0.0, list.size(), white, Rect2(0, 0, 1, 1), false, Vector2(a, b), true, 0.0, Vector2(x, y), col, null])
+
+
+## The pool's sprites are taken in paint order, so child order is paint order and nothing has to be re-sorted by the engine.
+func _show(list: Array, into: Node2D) -> void:
+	if not pools.has(into):
+		pools[into] = [[], 0]
+	var pool: Array = pools[into][0]
+	for i in list.size():
+		if i == pool.size():
+			var n := Sprite2D.new()
+			n.centered = false
+			n.region_enabled = true
+			into.add_child(n)
+			pool.append(n)
+		var q: Array = list[i]
+		var s: Sprite2D = pool[i]
+		s.visible = true
+		s.texture = q[3]
+		s.region_rect = q[4]
+		s.flip_h = q[5]
+		s.scale = q[6]
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if q[7] else CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		s.rotation = q[8]
+		s.position = q[9]
+		s.self_modulate = q[10]
+		s.material = q[11]
+	for i in range(list.size(), pools[into][1]):
+		pool[i].visible = false
+	pools[into][1] = list.size()
+
+
+var carried: Variant = null     ## rig transform of the prop or actor being placed
+
+
+func _actors() -> void:
+	var list := []
+	var wall_list := []
+	var p = w.p
+	var R = w.room
+	for b in R.blocks:      # the only collider with a look of its own: placeholder hospital walls, cut low so the guard stays visible
+		if b.art == "hospital_wall":
+			var yt: float = FT + b.z - 26
+			var yf: float = yt + b.d
+			var k: float = b.z + b.d
+			_quad(list, k, b.x, yf, b.w, 26, Color("#556471"))
+			_quad(list, k, b.x, yt, b.w, b.d, Color("#8d9ba9"))
+			_quad(list, k, b.x, yt, b.w, 2, Color(1, 0.88, 0.745, 0.18))
+			_quad(list, k, b.x, yf, b.w, 2, Color(0, 0, 0, 0.35))
+			for q in [[b.x, yt, b.w, 2.0], [b.x, yf + 24, b.w, 2.0], [b.x, yt, 2.0, b.d + 26], [b.x + b.w - 2, yt, 2.0, b.d + 26]]:
+				_quad(list, k, q[0], q[1], q[2], q[3], Color(0.04, 0.024, 0.055, 0.8))
+	for P in R.props:
+		if (P.cond != null and not w.cond(P.cond)) or P.hid or (P.wall and not (P.top or P.states or P.layer == "wall" or P.elev or P.anims or P.haze)):
+			continue
+		carried = w.cinema.rig_of("props", P.id)
+		if P.layer == "wall":
+			_prop(wall_list, P, 0.0)     # list order
+		else:
+			_prop(list, P, P.zf + P.sort_off)
+	carried = null
+	_show(wall_list, walls)
+	for e in R.enemies:
+		if e.gone or (e.dead and e.dead_t > 2.2 and not w.combat.look(e).get("keep_wreck")):
+			continue
+		var y: float = FT + e.z - e.y
+		var t: Color = lighting.tint(e.x, y - 20, "characters")
+		if e.flash > 0 and not e.dead:
+			t = Color(1.8, 1.8, 1.8)
+		if e.ai == null:
+			_drone(list, e, t)
+		else:
+			_put(list, e.z, e.y, pose.enemy(e), RB.jsround(e.x), FT + e.z - (e.y - e.ty), 1.0, 1.0, t)
+	for n in w.npcs_here():
+		var y: float = FT + n.z - n.y
+		carried = w.cinema.rig_of("actors", n.id)
+		_put(list, n.z + (18 if n.sit else 0) + n.sort_off, n.y, pose.npc(n), n.x, y, n.scale, 1.0, lighting.tint(n.x, y - 30, "characters"))
+	carried = w.cinema.rig_of("actors", "hero")
+	if not p.hidden and not R.hide_hero:
+		var q: Dictionary = pose.hero()
+		var y: float = FT + p.z - p.y
+		var k: float = p.z
+		if p.hide_below != null:
+			k = p.hide_below["z"] + 0.5
+		else:
+			for b in w.solids():
+				if w.ov(p.x, p.z, b) and p.y >= b.h - 6:
+					k = maxf(k, b.z + b.d + 0.5)
+		var t: Color = lighting.tint(p.x, y - 30, "characters")
+		if p.dash != null:
+			for i in [0.06, 0.03]:
+				_put(list, k, p.y, q, p.x - p.dash["vx"] * i, y, R.hero_scale, 0.3, t)
+		var rot: float = sin(w.t * 2.1) * 0.07 + (p.lurch["vx"] * 0.0008 if p.lurch != null else 0.0) if w.drunk else 0.0
+		_put(list, k, p.y, q, p.x, y, R.hero_scale, 0.45 if p.inv > 0 and p.dash == null and int(floor(w.t * 16)) % 2 else 1.0, t, rot)
+	list.sort_custom(func(a, b): return a[0] < b[0] if a[0] != b[0] else (a[1] < b[1] if a[1] != b[1] else a[2] < b[2]))
+	carried = null
+	_show(list, actors)
+
+
+func _prop(list: Array, P, k: float) -> void:
+	var y: float = FT + P.zf - P.elev
+	var tint: Color = Color.WHITE if P.unlit or P.layer == "wall" else lighting.tint(P.cx, y - 12, "props")
+	if P.composite:
+		var tx: ImageTexture = assets.texture(str(P.composite["image"]).trim_prefix("@asset:"))
+		if tx == null:
+			return
+		var C: Dictionary = P.composite
+		var cols: float = w.nn(C.get("columns"), 1.0)
+		var cw: float = tx.get_width() / cols
+		var ch: float = tx.get_height() / w.nn(C.get("rows"), 1.0)
+		var pf = w.cinema.cine["prop_frame"] if w.cinema.cine != null else null
+		var i: float = pf["index"] if pf and pf.get("id") == P.id else 0.0
+		var r := Rect2(fmod(i, cols) * cw, floorf(i / cols) * ch, cw, ch)
+		if C.get("crop"):
+			r = Rect2(C["crop"][0], C["crop"][1], C["crop"][2], C["crop"][3])
+		var dw := RB.jx(C["width"])
+		var dh := RB.jx(C["height"])
+		_put(list, k, 0.0, {"src": str(C["image"]).trim_prefix("@asset:"), "rect": r, "w": dw, "h": dh, "ax": dw / 2, "ay": dh, "flip": RB.yes(C.get("flip_x")), "nearest": not C.get("smooth"), "exact": true}, P.cx, y, 1.0, P.alpha, tint)
+		return
+	var n = pose.prop_sprite(P)
+	var f = w.c.kit_frame(n)
+	if f == null:
+		for part in P.m.get("parts", []):   # legacy prop board
+			var q = w.c.tables["propr"].get("%d_%d" % [part[0], part[1]])
+			if q:
+				var s: float = P.m["s"]
+				var dx: float = part[2] * s / 0.5 if part.size() > 2 else 0.0
+				var dy: float = part[3] * s / 0.5 if part.size() > 3 else 0.0
+				_put(list, k, 0.0, {"src": "art/atlases/prototype/haven_props.png", "rect": Rect2(q[0], q[1], q[2], q[3]), "w": q[2] * s, "h": q[3] * s, "ax": q[2] * s / 2, "ay": q[3] * s, "flip": false, "nearest": false},
+					P.cx + dx, y - P.m.get("lift", 0.0) - P.m.get("pole", 0.0) - dy, 1.0, 1.0, tint)
+		return
+	var b: Vector2 = lighting.prop_base(P)
+	var r: float = w.nn(f.get("res"), 1.0)
+	var ax: float = f["w"] / 2.0
+	var ay: float = f["h"]
+	if f.get("pivot") is Array:
+		ax = f["pivot"][0]
+		ay = f["pivot"][1]
+	var yy: float = b.y - P.elev
+	if P.scale != 1.0:       # scaled about its authored floor point, as the page does
+		yy = P.wy - P.elev + (b.y - P.wy) * P.scale
+	_put(list, k, 0.0, {"src": w.c.kit_image(f), "rect": Rect2(f["x"], f["y"], f["w"] * r, f["h"] * r), "w": f["w"], "h": f["h"], "ax": ax, "ay": ay, "flip": P.flip_x, "nearest": r == 1.0, "mat": _special(P), "mirror": P.flip_x}, b.x, yy, P.scale, P.alpha, tint, P.rot)
+
+
+var specials := {}
+
+
+func _special(P) -> Material:      ## grade, haze or blend mode; one material shared by every prop that asks for the same
+	var g = null
+	if w.room.data.get("grade") and not (P.top or P.states or P.layer == "wall" or P.elev or P.anims or P.haze) and w.room.background.any(func(e): return w.c.data["facades"].has(e.get("sprite"))):
+		g = w.room.data["grade"]
+	if not P.haze and not P.blend and not g:
+		return null
+	var key := JSON.stringify([P.haze, P.blend, g])
+	if specials.has(key):
+		return specials[key]
+	if P.blend and not P.haze:
+		var m := CanvasItemMaterial.new()
+		m.blend_mode = {"lighter": CanvasItemMaterial.BLEND_MODE_ADD, "screen": CanvasItemMaterial.BLEND_MODE_ADD, "multiply": CanvasItemMaterial.BLEND_MODE_MUL}.get(P.blend, CanvasItemMaterial.BLEND_MODE_MIX)
+		specials[key] = m
+		return m
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://view/grade.gdshader")
+	var q: Array = lighting.rgb(P.haze.get("color", "#b9c2cc") if P.haze else w.nn(g.get("tint"), "#ffffff"))
+	m.set_shader_parameter("air", Vector3(q[0], q[1], q[2]))
+	m.set_shader_parameter("amount", clampf(w.nn(P.haze.get("amount"), 0.35) if P.haze else w.nn(g.get("tint_alpha"), 0.0), 0, 1))
+	if g:
+		m.set_shader_parameter("saturation", w.nn(g.get("saturate"), 1.0))
+		m.set_shader_parameter("brightness", w.nn(g.get("brightness"), 1.0))
+	specials[key] = m
+	return m
+
+
+func _drone(list: Array, e, tint: Color) -> void:
+	var A = null
+	for a in w.c.tables["atlases"]:
+		if a["src"].ends_with("drone_illustrated_atlas.webp"):
+			A = a
+	if A == null:
+		return
+	var i := 6 if e.dead else ((4 if int(floor(w.t * 14)) % 2 else 5) if e.state == "windup" else int(floor(w.t * 28)) % 4)
+	var names: Array = ["hover0", "hover1", "hover2", "hover3", "charge0", "charge1", "disabled"]
+	var j: int = A["names"].find(names[i])
+	if j < 0:
+		j = i % A["names"].size()
+	var m = w.c.meta("drone_illustrated")
+	var col := int(A["cols"])
+	var q := {"src": A["src"], "rect": Rect2((j % col) * A["cw"], (j / col) * A["cell"], A["cw"], A["cell"]), "w": A["cw"] / A["res"], "h": A["cell"] / A["res"], "ax": m["ax"] if m else 23.0, "ay": m["ay"] if m else 34.0, "flip": e.face <= 0}
+	var rot: float = minf(1.2, e.dead_t * 2) * e.face if e.dead else (0.28 * e.face if e.state == "charge" else (sin(w.t * 20) * 0.12 if e.state == "stall" else sin(w.t * 3) * 0.04))
+	_put(list, e.z, e.y, q, e.x, FT + e.z - e.y, w.room.enemy_scale, maxf(0.0, 1 - (e.dead_t - 1.2)) if e.dead else 1.0, tint, rot)
+
+
+# ------------------------------------------------------------------ floor marks, effects, light
+static func ellipse(ci: Node2D, x: float, y: float, rx: float, ry: float, col: Color) -> void:
+	ci.draw_set_transform(Vector2(x, y), 0.0, Vector2(1.0, ry / rx))
+	ci.draw_circle(Vector2.ZERO, rx, col)
+	ci.draw_set_transform(Vector2.ZERO)
+
+
+func _paint_floor(ci: Node2D) -> void:
+	var p = w.p
+	var R = w.room
+	var hz = lighting.cfg.get("atmosphere", {}).get("haze") if lighting.cfg else null
+	if hz:       # depth haze: strongest at the back plane, fading toward the front of the floor
+		var q := Color(hz.get("color", "#b8c0cc"))
+		var far: float = w.nn(hz.get("far"), 0.25)
+		var x0: float = R.cam["x0"] if R.cam else 0.0
+		var x1: float = R.cam["x1"] if R.cam else maxf(W, R.w)
+		var ys := [minf(0.0, R.cam["y0"] if R.cam else 0.0), FT, FT + D, maxf(H, R.cam["y1"] if R.cam else H)]
+		var al := [w.nn(hz.get("top"), far), far, w.nn(hz.get("near"), 0.0), w.nn(hz.get("near"), 0.0)]
+		for i in 3:
+			ci.draw_polygon([Vector2(x0, ys[i]), Vector2(x1, ys[i]), Vector2(x1, ys[i + 1]), Vector2(x0, ys[i + 1])], [Color(q, al[i]), Color(q, al[i]), Color(q, al[i + 1]), Color(q, al[i + 1])])
+	var sh: Color = Color(0, 0, 0, 0.3)
+	var soft = lighting.cfg.get("shadows") if lighting.cfg else null
+	if soft:
+		sh = Color(soft.get("color", "#000000"))
+		sh.a = w.nn(soft.get("opacity"), 0.48)
+	for n in w.npcs_here():
+		var M = w.c.meta(n.sheet) if n.sheet else null
+		if n.clip_below == null and not pose.staged(n.id) and not (M and w.nn(M.get("no_shadow"), []).has(n.anim)):
+			ellipse(ci, n.x, FT + n.z - n.y, 20.0 if n.sit else 13.0, 4.0, sh)
+	for e in R.enemies:
+		if not e.gone and not (e.dead and e.dead_t > 2.2):
+			var q: Dictionary = w.combat.look(e)
+			var s: float = q.get("shadow", w.nn(q.get("w"), 40.0) * 0.6 if q.get("kind") == "sprite" else 16.0)
+			if soft:      # soft shadows fade and shrink with height
+				var q2 := Color(sh, sh.a * (1 - minf(0.8, e.y / 140)))
+				ellipse(ci, e.x, FT + e.z, maxf(2.0, s * (1 - minf(0.5, e.y / 180))), s / 4, q2)
+			else:
+				ellipse(ci, e.x, FT + e.z, maxf(2.0, s - e.y * 0.08), s / 4, sh)
+	if not p.hidden and not R.hide_hero and p.hide_below == null and not pose.staged("hero"):
+		var gy: float = maxf(0.0, w.ground_at(p.x, p.z, p.y + 1))
+		ellipse(ci, p.x, FT + p.z - gy, 14 - minf(8.0, (p.y - gy) * 0.06), 4.0, Color(sh, 0.35))
+	for z in w.zones:
+		var live: bool = z["t"] >= z["delay"]
+		var u: float = minf(1.0, z["t"] / z["delay"])
+		var q := Color(z["col"])
+		var k: float = 1.0 if live else u
+		ellipse(ci, z["x"], FT + z["z"], maxf(1.0, z["r"] * k), maxf(0.4, z["r"] * 0.42 * k), Color(q, 0.45 if live else 0.22))
+		ci.draw_set_transform(Vector2(z["x"], FT + z["z"]), 0.0, Vector2(1, 0.42))
+		ci.draw_arc(Vector2.ZERO, z["r"], 0, TAU, 40, Color(q, 0.9 if live else 0.55), 2.0)
+		ci.draw_set_transform(Vector2.ZERO)
+	for f in w.vfx:
+		if f["ground"]:
+			_vfx(ci, f)
+
+
+func _vfx(ci: Node2D, f: Dictionary) -> void:
+	var F = w.c.data["GFX"]["frames"].get(f["fr"][mini(f["fr"].size() - 1, int(floor(f["t"] * f["fps"])))])
+	var tx: ImageTexture = assets.texture("art/atlases/prototype/" + w.c.data["GFX"]["atlas"]) if F else null
+	if tx == null:
+		return
+	var r: float = w.nn(F.get("res"), 1.0)
+	var u: float = f["t"] / f["life"]
+	var fw: float = F["w"] * f["sc"]
+	var fh: float = F["h"] * f["sc"] * f["ys"]
+	var y: float = FT + f["z"] - (0.0 if f["ground"] else f["y"] + f["rise"] * u)
+	ci.draw_texture_rect_region(tx, Rect2(f["x"] - fw / 2, y - fh * (0.62 if f["ground"] else 0.5), -fw if f["flip"] else fw, fh), Rect2(F["x"], F["y"], F["w"] * r, F["h"] * r), Color(1, 1, 1, 1.0 if f["ground"] else minf(1.0, (1 - u) * 2.5)))
+
+
+func _paint_front(ci: Node2D) -> void:
+	for f in w.vfx:
+		if not f["ground"]:
+			_vfx(ci, f)
+	for s in w.shots:
+		var y: float = FT + s["z"] - s["y"]
+		ellipse(ci, s["x"], FT + s["z"], s["r"], 2.5, Color(0, 0, 0, 0.25))
+		ci.draw_circle(Vector2(s["x"], y), s["r"] + 3, Color(Color(s["col"]), 0.35))
+		ci.draw_circle(Vector2(s["x"], y), s["r"] * 0.55, Color("#fff6d8"))
+	for f in w.fx:
+		var y: float = FT + f["z"] - f["y"]
+		if f.get("smoke"):
+			ci.draw_circle(Vector2(f["x"] + sin(f["t"] * 4) * 3, y), 4 + (1.6 - f["t"]) * 5, Color(0.784, 0.769, 0.824, clampf(f["t"] * 0.22, 0, 1)))
+		elif f.get("sm"):
+			ci.draw_rect(Rect2(RB.jsround(f["x"]), RB.jsround(y), 1, 1), Color(f["col"]))
+		else:
+			ci.draw_rect(Rect2(f["x"] - 1, y - 1, 3, 3), Color(f["col"]))
+
+
+func _paint_light(ci: Node2D) -> void:
+	var R = w.room
+	var y0: float = R.cam["y0"] if R.cam else 0.0      # like the page: headroom above the bounds stays unlit
+	var y1: float = R.cam["y1"] if R.cam else H
+	var x0: float = R.cam["x0"] if R.cam else 0.0
+	var x1: float = R.cam["x1"] if R.cam else maxf(R.w, W)
+	ci.draw_rect(Rect2(x0, y0, x1 - x0, y1 - y0), Color.WHITE)
+
+
+func _beams(ci: Node2D, C: Dictionary) -> void:
+	for b in C["beams"]:
+		if b["t"] >= b["d"]:
+			continue
+		var v: Dictionary = b["v"]
+		var col := Color(v.get("color", "#ffd890"))
+		if b["k"] == "motes":
+			var A: Variant = w.cinema.beam_point(v.get("at"))
+			if A == null:
+				continue
+			var n := int(w.nn(v.get("n"), 9))
+			var r: float = w.nn(v.get("radius"), 9.0) * RB.K
+			var al := clampf(minf(b["t"] / 0.2, (b["d"] - b["t"]) / 0.2), 0, 1)
+			for i in n:
+				var a: float = b["t"] * (1.6 + (i % 3) * 0.55) + i * 2.399
+				var q: float = r * (0.35 + 0.65 * ((i * 7) % n) / n) * (0.85 + 0.15 * sin(b["t"] * 5 + i))
+				var s: float = (0.75 + (i % 3) * 0.35) * (0.75 + 0.25 * sin(b["t"] * 9 + i * 1.7)) * 3.2
+				var c: Color = Color(["#ffb7d8", "#a8e4ff"][i % 2]) if v.get("prism") and i % 3 else col
+				ci.draw_texture_rect(glow_tex, Rect2(A.x + cos(a) * q - s, A.y + sin(a) * q * 0.72 - s, 2 * s, 2 * s), false, Color(c, al * 0.9))
+			continue
+		var A: Variant = w.cinema.beam_point(v.get("from"))
+		var B0: Variant = w.cinema.beam_point(v.get("to"))
+		if A == null or B0 == null:
+			continue
+		var B1: Variant = w.cinema.beam_point(v["sweep"]) if v.get("sweep") else B0
+		var B: Vector2 = B0.lerp(B1 if B1 != null else B0, b["t"] / b["d"])
+		var al := clampf(minf(b["t"] / 0.05, (b["d"] - b["t"]) / 0.09), 0, 1) * (0.9 + 0.1 * sin(b["t"] * 70))
+		var wd: float = w.nn(v.get("width"), 1.2)
+		for q in [[wd * 5, col, 0.16], [wd * 2.2, col, 0.5], [wd * 0.8, Color("#fffaf0"), 1.0]]:
+			ci.draw_line(A, B, Color(q[1], al * q[2]), q[0])
+		for q in [[A, wd * 3.2], [B, wd * 5]]:
+			ci.draw_texture_rect(glow_tex, Rect2(q[0].x - q[1], q[0].y - q[1], 2 * q[1], 2 * q[1]), false, Color(col, al * 0.9))
+
+
+func _paint_glow(ci: Node2D) -> void:
+	if w.cinema.cine != null:
+		_beams(ci, w.cinema.cine)
+	for E in lighting.emissive:
+		var P = lighting.point(E)
+		if P != null:
+			_dot(ci, P, E["r"], E["col"], lighting.level(E))
+	for L in lighting.src:
+		if L["glow"] > 0 and not L["neg"]:
+			var P = lighting.point(L)
+			var k: float = lighting.level(L)
+			if P != null and k > 0:
+				_dot(ci, P, 6.0, L["col"], L["glow"] * k / L["i"] if L["i"] else 0.0)
+
+
+func _dot(ci: Node2D, P: Vector2, r: float, q: Array, a: float) -> void:
+	ci.draw_texture_rect(glow_tex, Rect2(P.x - r, P.y - r, 2 * r, 2 * r), false, Color(q[0], q[1], q[2], clampf(a, 0, 1)))
+
+
+## outside a camera room's bounds: its fill colour, over everything the world drew there
+func _paint_mask(ci: Node2D) -> void:
+	var g = lighting.cfg.get("atmosphere", {}).get("gradient") if lighting.cfg else null
+	if g:
+		var a := Color(Color(g.get("top", "#000000")), w.nn(g.get("top_alpha"), 0.0))
+		var b := Color(Color(g.get("bottom", "#000000")), w.nn(g.get("bottom_alpha"), 0.0))
+		ci.draw_polygon([Vector2(0, 0), Vector2(W, 0), Vector2(W, H), Vector2(0, H)], [a, a, b, b])
+	if w.room.d == "diner":
+		ci.draw_rect(Rect2(0, 0, W, H), Color(1, 0.745, 0.431, 0.07))
+	var C = w.room.cam
+	if C == null:
+		return
+	var z: float = w.V["zoom"]
+	var x0: float = maxf(0.0, RB.jsround(w.V["ox"] + z * C["x0"]))
+	var y0: float = maxf(0.0, RB.jsround(w.V["oy"] + z * (C["y0"] - HEADROOM)))
+	var x1: float = minf(W, RB.jsround(w.V["ox"] + z * C["x1"]))
+	var y1: float = minf(H, RB.jsround(w.V["oy"] + z * C["y1"]))
+	var q := Color(C["fill"])
+	for r in [Rect2(0, 0, W, y0), Rect2(0, y1, W, H - y1), Rect2(0, 0, x0, H), Rect2(x1, 0, W - x1, H)]:
+		if r.size.x > 0 and r.size.y > 0:
+			ci.draw_rect(r, q)
