@@ -513,6 +513,14 @@ func _do(C: Dictionary, T: Dictionary, k: String, v, instant: bool) -> bool:
 			pass
 		"event":
 			w.events.queue(v)
+		"perception":
+			w.perception.cue(v, "cinematic")
+		"intrusion":
+			w.perception.intrusion(v, null, "cinematic")
+		"perception_clear":
+			w.perception.clear(v)
+		"lighting":
+			w.perception.lighting(v.merged({"t": 0.0}, true) if instant else v, "cinematic")
 		"end_paired":
 			pass
 		_:

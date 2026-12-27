@@ -15,6 +15,30 @@ var layered := false
 var inf := {}
 var ambient := [1.0, 1.0, 1.0]
 var grad = null
+var authored := []
+var changed := false
+
+
+## what the "lighting" effect has changed in this room, taken over once per frame
+func refresh() -> void:
+	if cfg == null or authored.is_empty():
+		return
+	var P = w.perception
+	if P.light.is_empty() and not changed:
+		return
+	changed = not P.light.is_empty()
+	var ai: float = P.value("ambient_intensity", w.nn(cfg.get("ambient_intensity"), 1.0))
+	ambient = P.value("ambient", rgb(cfg.get("ambient", "#ffffff"))).map(func(v): return v * ai)
+	for k in authored[1]:
+		inf[k] = P.value("influence." + k, authored[1][k])
+	if grad:
+		for k in ["top", "bottom"]:
+			grad[k] = P.value("gradient." + k, authored[2][k])
+	for L in src:
+		L["col"] = P.value("light.%s.color" % L.get("id"), L.get_or_add("col0", L["col"]))
+		L["r"] = P.value("light.%s.radius" % L.get("id"), L.get_or_add("r0", L["r"] / K)) * K
+	for L in emissive:
+		L["col"] = P.value("emissive.%s.color" % L.get("id"), L.get_or_add("col0", L["col"]))
 
 
 static func rgb(h) -> Array:
@@ -25,6 +49,8 @@ static func rgb(h) -> Array:
 func enter_room() -> void:
 	src = []
 	emissive = []
+	authored = []
+	changed = false
 	cfg = w.room.light
 	layered = false
 	grad = null
@@ -38,6 +64,7 @@ func enter_room() -> void:
 	if cfg.get("gradient"):
 		var g: Dictionary = cfg["gradient"]
 		grad = {"top": rgb(g.get("top", "#ffffff")), "bottom": rgb(g.get("bottom", "#ffffff")), "from": w.nn(g.get("from"), 0.0), "to": w.nn(g.get("to"), 1.0)}
+	authored = [ambient, inf.duplicate(), grad.duplicate() if grad else null]
 	for s in w.nn(cfg.get("sources"), []):
 		var o := _place(s)
 		var aff: Dictionary = w.nn(s.get("affects"), {})
@@ -103,9 +130,11 @@ func point(L: Dictionary) -> Variant:
 
 func level(L: Dictionary) -> float:   ## intensity now: switch, flicker and pulse
 	var on = w.light_switch.get(L.get("id"))
-	if not L["enabled"] or not (w.cond(L["on_if"]) if on == null else on):
+	var at: String = "%s.%s." % ["light" if L.has("aff") else "emissive", L.get("id")]
+	var ov = w.perception.value(at + "on", null)       # the "lighting" effect may fade a light in or out
+	if ov == null and (not L["enabled"] or not (w.cond(L["on_if"]) if on == null else on)):
 		return 0.0
-	var k: float = L["i"]
+	var k: float = w.perception.value(at + "intensity", L["i"]) * (1.0 if ov == null else ov)
 	var f = L["flicker"]
 	if f:
 		var q: float = w.t * w.nn(f.get("speed"), 5.0) + w.nn(f.get("seed"), 0.0)

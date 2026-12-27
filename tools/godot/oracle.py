@@ -102,7 +102,7 @@ RECORDER = r"""(()=>{const R=window.__REC={on:false,f:0,keys:[],st:[],lines:[],f
    const d=dlg[0],E=(room.enemies||[]).map(e=>[q(e.x),q(e.z),q(e.y),Math.round(e.hp*100)/100,e.dead?1:0,String(e.ai?(e.ph?e.atkId+':'+e.ph:e.st):e.state)]),N=npcsHere().map(n=>[n.id,q(n.x),q(n.z),n.face]);
    R.st.push([idx(R.rooms=R.rooms||[],R.level?rk:levelIdOf(LEVEL)+'/'+rk),q(p.x),q(p.z),q(p.y),q(p.vx),q(p.vz),q(p.vy),p.face,q(p.hp),q(camX),q(camY),q(V.zoom),q(t),
      d?idx(R.lines,(d.who||'')+'|'+d.s+'|'+(d.sel??'')):-1,S.cine?idx(R.cines=R.cines||[],S.cine.id):-1,idx(R.flagsets,Object.keys(S.flags).sort().join(',')),
-     p.atk?p.atk.n+':'+p.atk.ph:'',p.dash?1:0,bcur?idx(R.barks=R.barks||[],bcur.s):-1,PC&&PC.fade?q(PC.fade.v):0,E,N,window.__rng()]);R.f++;
+     p.atk?p.atk.n+':'+p.atk.ph:'',p.dash?1:0,bcur?idx(R.barks=R.barks||[],bcur.s):-1,PC&&PC.fade?q(PC.fade.v):0,E,N,window.__rng(),...(R.extra?[R.extra()]:[])]);R.f++;
    if((R.level&&LEVEL!==R.level)||!running){R.on=false;R.ended=levelIdOf(LEVEL)}};
  return 1})()"""
 
@@ -147,6 +147,73 @@ def do_traces(levels):
                 fields:['room','x','z','y','vx','vz','vy','face','hp','camx','camy','zoom','t','line','cine','flags','atk','dash','bark','fade','enemies','npcs','rng'],states:R.st}})()""" % (json.dumps(CAMPAIGN[0] if whole else lv), json.dumps(whole)))
         print(f"{lv}: {len(res['states'])} steps, {res['how']}, ended in {res['ended']}, stuck={res['stuck']}")
         dump(GOLD / f"{lv}.trace.json.gz", res, gz=True)
+
+
+# Arts: what the story playthrough never presses. A seeded random fighter per loadout, against tough enemies of the AI test level.
+ARTS = {
+    "arts_evan_shadow": ("evan", "ai_yard", "ai_squad", ["shadow_strike", "shadow_bolt", "evan_shadow_cleave", "evan_shadow_counter", "evan_shadow_lance", "evan_sketch_snare"], []),
+    "arts_evan_sketch": ("evan", "ai_foundry", "ai_foreman", ["evan_sketch_ward", "evan_falling_weight", "shadow_strike", "evan_shadow_counter", "shadow_bolt", "evan_shadow_lance"],
+                         ["shadow_blade", "evan_riposte", "evan_shadow_javelin", "evan_heavy_construction", "evan_clarity", "evan_quick_study", "evan_locking_lines", "evan_reinforced_lines"]),
+    "arts_alex_beast": ("alex", "ai_yard", "ai_squad", ["shadow_strike", "alex_gnashing_maw", "alex_savage_rush", "alex_shadow_grasp", "alex_shadow_step", "shadow_bolt"],
+                        ["shadow_claw", "alex_frenzy", "alex_many_hands", "alex_ambush", "devour", "alex_predatory_instinct", "alex_insatiable", "alex_ravenous_maw", "alex_seeking_bolt"]),
+    "arts_alex_time": ("alex", "ai_foundry", "ai_foreman", ["alex_temporal_drag", "time_stop", "shadow_bolt", "alex_savage_rush", "shadow_strike", "alex_shadow_step"], ["alex_embrace_the_beyond", "alex_time_duration"]),
+    "arts_sophetia_light": ("sophetia", "ai_yard", "ai_squad", ["sophetia_light_lance", "sophetia_crystalline_spears", "sophetia_aegis", "sophetia_mirror_ward", "sophetia_prism_beads", "sophetia_sanctuary"], ["sophetia_light_bolt"]),
+    "arts_sophetia_veil": ("sophetia", "ai_yard", "ai_squad", ["sophetia_phantasmal_double", "sophetia_dispel", "sophetia_eclipse", "sophetia_light_lance", "sophetia_aegis", "sophetia_prism_beads"],
+                           ["sophetia_light_bolt", "sophetia_focused_ray", "sophetia_layered_ward", "sophetia_hall_of_mirrors", "sophetia_prism_web", "sophetia_stolen_light", "sophetia_efficient_runes"]),
+}
+ARTS_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID.test_enemy_ai;HERO=A.hero;begin(k);
+ S.party=[A.hero];S.chars[A.hero]=newChar(A.hero);const ch=CH();for(const a of [...A.slots,...A.known])learn(HERO,a,'story');ch.loadout=[...A.slots];STAT=charStat(HERO);
+ enter(A.room);const s=Object.values(ROOMS[A.room].spawns)[0];Object.assign(p,{x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,hp:1e6});S.dis=new Set(['board']);dlg=[];S.run=null;S.cineQ=null;startEncounter(A.enc);
+ for(const e of room.enemies){e.hp=e.max=3000}snapCam();
+ window.__seed(12345);let b=A.seed;const r=()=>(b=(b*16807)%%2147483647)/2147483647;const held={};
+ const set=(q,v)=>{if(!!keys[q]!==!!v)press(q,v)};R.level=k;R.extra=()=>{const W=S.art||{shots:[],fields:[],zones:[],barriers:[],decoys:[],prisms:[]};
+   return [ch.sanity,ch.mana,p.cast?p.cast.aid+':'+p.cast.ph:'',W.shots.length,W.fields.length,W.zones.length,W.barriers.length,W.decoys.length,W.prisms.length,Object.keys(p.buffs||{}).join(),S.freeze?1:0,Object.keys(ch.toggles).length]};R.on=true;
+ for(let i=0;i<A.n&&R.on;i++){const L=(room.enemies||[]).filter(e=>!e.dead),e=L.length?L[Math.floor(i/240)%%L.length]:null;
+   if(i%%9===0){const near=e?Math.abs(e.x-p.x):0,q=r();set('left',e&&(near>90?e.x<p.x:q<.12));set('right',e&&(near>90?e.x>p.x:q>.88));set('up',e&&e.z<p.z-12);set('down',e&&e.z>p.z+12)}
+   if(i%%5===0){const q=r();if(q<.42)press('art'+(1+Math.floor(r()*6)),true);else if(q<.62)press('attack',true);else if(q<.66)press('jump',true);else if(q<.70)press('dash',true);else if(q<.71)press('toggle',true)}
+   step(1/30);for(const q of ['attack','jump','dash','toggle','art1','art2','art3','art4','art5','art6'])if(keys[q])press(q,false);
+   if(i%%600===599){for(const e of room.enemies)if(!e.dead)e.hp=3000}}
+ R.on=false;return{keys:R.keys,rooms:R.rooms,lines:R.lines,cines:R.cines||[],flagsets:R.flagsets,barks:R.barks||[],states:R.st}})()"""
+
+
+# Experience, the level-up choice and the menu: a script of keys, one every fourth step.
+GROWTH_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID.test_enemy_ai;HERO=A.hero;begin(k);
+ S.party=[A.hero];S.chars[A.hero]=newChar(A.hero);const ch=CH();S.flags.awakening_evan=1;for(const a of [...A.slots,...A.known])learn(HERO,a,'story');ch.loadout=[...A.slots,null,null,null,null,null,null].slice(0,6);STAT=charStat(HERO);
+ enter(A.room);const s=Object.values(ROOMS[A.room].spawns)[0];Object.assign(p,{x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,hp:100});S.dis=new Set(['board']);dlg=[];S.run=null;S.cineQ=null;snapCam();for(const i of A.items)addItem(i,ITEMS[i].name,'');grantXP(A.xp);
+ window.__seed(12345);R.level=k;R.extra=()=>[ch.level,ch.pending,ch.xp,STAT.maxHp,STAT.atk,ch.learned.join(),ch.loadout.map(x=>x||'-').join(),S.invOpen?MENU.tab+':'+(MENU.sel[MENU.tab]||0):'',Object.values(ch.equip).map(x=>x||'-').join(),S.inv.map(i=>i.id+(i.qty||1)).join(),S.marks];R.on=true;
+ for(let i=0;i<A.keys.length*4+30;i++){if(i%%4===0&&A.keys[i/4])press(A.keys[i/4],true);step(1/30);if(i%%4===0&&A.keys[i/4])press(A.keys[i/4],false)}
+ R.on=false;return{keys:R.keys,rooms:R.rooms,lines:R.lines,cines:R.cines||[],flagsets:R.flagsets,barks:R.barks||[],states:R.st}})()"""
+
+
+def do_growth():
+    keys = ("use use  down use use  down down use down use use  down down use use use  "       # Body, Mind, the second Art, an Art
+            "inv right right use down use alt_ right down use right down use down use down alt_ left left down use right right inv").replace("alt_", "attack").split()
+    import build_content
+    items = [{"id": k, **v} for k, v in build_content.value_of("ITEMS").items() if isinstance(v, dict)]
+    A = {"hero": "evan", "room": "ai_yard", "enc": None, "slots": ["shadow_strike"], "known": [], "keys": keys, "xp": 700,
+         "items": [i["id"] for i in items if i.get("equip") and (not i["equip"].get("who") or "evan" in i["equip"]["who"])][:3] + ["ichor_vial"]}
+    with page() as ev:
+        ev(RECORDER)
+        res = ev(GROWTH_RUN % json.dumps(A))
+    print("growth", len(res["states"]), "steps; end:", res["states"][-1][23])
+    dump(GOLD / "growth_menu.trace.json.gz", {"level": "test_enemy_ai", "whole": False, "dt": 1 / 30, "seed": 12345, "start": {"hero": "evan"}, "growth": A, "ended": "test_enemy_ai", **res}, gz=True)
+
+
+def do_arts(names):
+    for i, (name, (hero, room, enc, slots, known)) in enumerate(ARTS.items()):
+        if names and name not in names:
+            continue
+        arts = {"hero": hero, "room": room, "enc": enc, "slots": slots, "known": known, "seed": 77 + i, "n": 2400}
+        with page() as ev:
+            ev(RECORDER)
+            res = ev(ARTS_RUN % json.dumps(arts))
+        used = {}
+        for s in res["states"]:
+            a = s[23][2].split(":")
+            if a[-1] == "act":
+                used[a[0]] = used.get(a[0], 0) + 1
+        print(name, len(res["states"]), "steps; cast:", used)
+        dump(GOLD / f"{name}.trace.json.gz", {"level": "test_enemy_ai", "whole": False, "dt": 1 / 30, "seed": 12345, "start": {"hero": hero}, "arts": arts, "ended": "test_enemy_ai", **res}, gz=True)
 
 
 GEOMETRY = r"""(()=>{const out={};const q=v=>Number.isFinite(v)?Math.round(v*1e4)/1e4:-1e9;
@@ -261,6 +328,10 @@ if __name__ == "__main__":
         do_tables()
     elif cmd == "traces":
         do_traces(rest)
+    elif cmd == "growth":
+        do_growth()
+    elif cmd == "arts":
+        do_arts(rest)
     elif cmd == "geometry":
         do_geometry()
     elif cmd == "moments":

@@ -7,6 +7,7 @@ const World := preload("res://runtime/world.gd")
 const Assets := preload("res://view/assets.gd")
 const Stage := preload("res://view/stage.gd")
 const Hud := preload("res://view/hud.gd")
+const Overlay := preload("res://view/overlay.gd")
 const Replay := preload("res://tests/replay.gd")
 
 
@@ -52,11 +53,15 @@ func _initialize() -> void:
 		var st = Stage.new()
 		root2.add_child(st)
 		st.setup(w, assets)
+		var ov = Overlay.new()
+		root2.add_child(ov)
+		ov.setup(w, assets)
 		var hd = Hud.new()
 		root2.add_child(hd)
 		hd.setup(w, assets)
 		hd.hidden_ui = w.nn(j.get("hide_ui"), false)
 		st.render()
+		ov.render()
 		hd.queue_redraw()
 		await process_frame
 		await process_frame

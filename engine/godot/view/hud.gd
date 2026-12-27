@@ -133,14 +133,35 @@ func _status() -> void:
 	if p.dash_cd > 0:
 		rect(24, 49, 212 * (1 - p.dash_cd / w.stat["dash_cd"]), 2, Color(0.624, 0.816, 1, 0.7))
 	var x := 14.0
+	var cy := 60.0
+	var q0: Dictionary = w.chars[w.hero]
+	var D: Dictionary = w.c.data["CHARS"][w.hero]
+	var pool = null       # [filled share, colour]: Sanity once it matters, or mana
+	if w.combat.is_warlock(w.hero) and (w.arts.is_open(w.hero) or q0["sanity"] < w.nn(D.get("max_sanity"), 100.0) or q0["bd"] > 0):
+		pool = [q0["sanity"] / w.nn(D.get("max_sanity"), 100.0), "#d0603c" if q0["bd"] > 0 else "#9a7fd8"]
+		cy = 70.0
+	elif D.get("class") == "wizard" and D.get("max_mana"):
+		pool = [q0["mana"] / D["max_mana"], "#e8d27a"]
+	if pool != null:
+		rect(14, 56, 232, 10, bg)
+		rect(24, 57, 212, 6, "#2a1f30")
+		rect(24, 57, 212 * pool[0], 6, pool[1])
+	var chips: Array = q0["toggles"].keys().map(func(k): return w.c.data["ABILITIES"][k]["name"])
+	if q0["bd"] > 0:
+		chips.append("Breakdown")
+	for s in chips:
+		var q := width(s, "b6", 13) + 16
+		rect(x, cy, q, 20, Color(0.431, 0.314, 0.667, 0.85))
+		text(s, x + 8, cy + 15, "b6", 13, "#ffffff")
+		x += q + 6
 	if w.drunk:
 		var q := width("Drunk", "b6", 13) + 16
-		rect(x, 60, q, 20, Color(0.706, 0.353, 0.588, 0.85))
-		text("Drunk", x + 8, 75, "b6", 13, "#ffffff")
+		rect(x, cy, q, 20, Color(0.706, 0.353, 0.588, 0.85))
+		text("Drunk", x + 8, cy + 15, "b6", 13, "#ffffff")
 		x += q + 6
 	var mk: String = w.num(w.marks) + " marks" + str(w.nn(w.LV.get("hudMarksSuffix"), ""))
-	rect(x, 60, width(mk, "b6", 13) + 16, 20, bg)
-	text(mk, x + 8, 75, "b6", 13, "#d8c8a8")
+	rect(x, cy, width(mk, "b6", 13) + 16, 20, bg)
+	text(mk, x + 8, cy + 15, "b6", 13, "#d8c8a8")
 	if w.banner > 0:
 		var a := minf(1.0, w.banner)
 		var q := width(w.room.name, "o6", 20) + 40

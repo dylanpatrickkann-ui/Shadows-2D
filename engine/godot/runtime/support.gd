@@ -4,13 +4,13 @@ extends RefCounted
 
 const EFFECTS := ["set_flag", "clear_flag", "sanity", "transfer_marks", "add_marks", "xp", "bark", "checkpoint", "start_encounter", "lead", "start_dialogue",
 	"give_item", "take_item", "anim", "end_level", "script", "cinematic", "npc_anim", "enemy_anim", "hero_place", "phone", "closeup", "prop_anim", "objective",
-	"board", "fade", "sparks", "event", "background_speed"]
+	"board", "fade", "sparks", "event", "background_speed", "perception", "perception_clear", "intrusion", "lighting"]
 const CONDITIONS := ["flag", "not_flag", "marks_gte", "marks_lt", "inventory_empty", "has_item", "not_item", "in_party", "hero", "all", "any", "not", "sanity_lte"]
 const SCRIPT_STEPS := ["wait", "walk_to", "move_to", "pose", "face", "go", "prop_move", "hide_hero", "hide_below", "coast_stop", "say", "bark", "branch",
 	"sequence", "parallel", "wait_until", "play", "camera_reveal", "marker", "event"]
 const CINE_STEPS := ["wait", "hold", "shot", "focus", "focus_between", "follow", "walk", "move", "place", "path", "pose", "face", "prop_frame", "letterbox",
 	"portraits", "effects", "end", "sequence", "branch", "parallel", "wait_until", "dialogue", "shake", "restore_camera", "hide", "show", "prop", "prop_move",
-	"fade", "transition", "marker", "card", "event", "rig", "light", "beam", "motes"]
+	"fade", "transition", "marker", "card", "event", "rig", "light", "beam", "motes", "perception", "perception_clear", "intrusion", "lighting"]
 ## Neither engine has an audio backend yet: these are accepted and do nothing, as on the page.
 const SILENT := ["music", "ambience", "sfx", "volume"]
 const AI_MOVES := ["hold", "wander", "approach", "keep_distance", "retreat", "strafe", "to_anchor", "dash", "leap"]

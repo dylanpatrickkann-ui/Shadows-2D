@@ -6493,7 +6493,7 @@ function fireShot(a,h,o){const P=a.projectile,sp=P.speed_px_s||600,n=P.count||1,
       homing:P.homing||null,blocked:P.blocked_by_solids!==false,bonus:o.bonus||1,col:o.col,id:a.id,t:0})}}
 // --- deliveries
 const ART_DELIVERY={
-  strike:{fire:c=>{const h=c.hit;a2SwingProps(h.reach,h.depth||26);for(const e of strikeTargets(p.x,p.z,p.y,p.face,h))artDamage(e,h,{bonus:c.bonus,dir:p.face,kb:p.face*(h.knockback||0),sparks:10,hitstop:.06})},
+  strike:{fire:c=>{const h=c.hit;a2SwingProps(h.reach,h.depth||26);for(const e of strikeTargets(p.x,p.z,p.y,p.face,h))artDamage(e,h,{bonus:c.bonus,dir:p.face,kb:h.knockback||0,sparks:10,hitstop:.06})},
     start:c=>{const pp=c.a.pre_pull;if(!pp)return;for(const e of room.enemies||[]){if(e.dead||shapeDist(e,p.x,p.z,p.y,p.face,{...c.hit,reach:c.hit.reach+pp.tiles*TILE(),shape:'radius'})<0)continue;
       if(resistOf(e,'displace')>=1)continue;const d=Math.hypot(e.x-p.x,e.z-p.z)||1,k=Math.min(pp.tiles*TILE(),Math.max(0,d-24))/d;reactEnemy(e,{pull:{tx:e.x+(p.x-e.x)*k,tz:e.z+(p.z-e.z)*k,t:0,T:Math.max(.05,c.wind)}})}}},
   projectile:{fire:c=>{const a=c.a;fireShot(a,{...a.hit},{bonus:c.bonus});if(a.id==='shadow_bolt')sparks(p.x+p.face*16,p.z,p.y+40,6,'#b48cff')}},

@@ -63,7 +63,7 @@ func _closest() -> E.Prop:
 
 func use() -> bool:
 	var p: E.Hero = w.p
-	if w.stealth.lock != null or w.run != null or p.atk != null or p.dash != null or p.hurt_t > 0:
+	if w.stealth.lock != null or w.run != null or p.atk != null or p.cast != null or p.dash != null or p.hurt_t > 0:
 		return false
 	if not w.combat.is_warlock(w.hero):
 		w.gap("utility", w.hero)

@@ -36,8 +36,51 @@ static func begin(c, T: Dictionary):
 	w.seeded = true
 	w.rng = float(T["seed"])
 	w.start_level(T["level"])
+	if T.has("arts"):
+		_arts(w, T["arts"])
+	if T.has("growth"):
+		_growth(w, T["growth"])
 	w.rng = float(T["seed"])
 	return w
+
+
+## oracle.py growth: experience, gear in the pockets, then keys through the choices and the menu
+static func _growth(w, A: Dictionary) -> void:
+	w.flags["awakening_evan"] = true
+	_arts(w, A.merged({"slots": A["slots"]}, true))
+	var L: Array = A["slots"].duplicate()
+	L.resize(6)
+	w.arts.ch()["loadout"] = L
+	w.p.hp = 100.0
+	for i in A["items"]:
+		w.add_item(i, w.c.data["ITEMS"][i]["name"], "")
+	w.combat.grant_xp(A["xp"])
+
+
+## the fighter of oracle.py arts: every named Art known, tough enemies
+static func _arts(w, A: Dictionary) -> void:
+	w.party = [A["hero"]]
+	w.chars[A["hero"]] = w.combat.new_char(A["hero"])
+	for a in A["slots"] + A["known"]:
+		w.arts.learn(w.hero, a, true)
+	w.arts.ch()["loadout"] = A["slots"].duplicate()
+	w.stat = w.combat.char_stat(w.hero)
+	w._enter(A["room"])
+	var s: Dictionary = w.room.spawns.values()[0]
+	w.p.x = s["x"]
+	w.p.z = s["z"]
+	w.p.y = 0.0
+	w.p.hp = 1e6
+	w.dis = {"board": true}
+	w.dlg = []
+	w.run = null
+	w.cinema.queued = null
+	if A.get("enc"):
+		w.combat.start_encounter(A["enc"], null)
+	for e in w.room.enemies:
+		e.hp = 3000.0
+		e.max_hp = 3000.0
+	w.snap_cam()
 
 
 func replay(c, T: Dictionary) -> Dictionary:
@@ -72,6 +115,10 @@ func replay(c, T: Dictionary) -> Dictionary:
 		var why = diff(w, T, T["states"][i])
 		if rng_first == null and w.rng != T["states"][i][22]:
 			rng_first = i
+		if T.has("arts") and i % 600 == 599:
+			for e in w.room.enemies:
+				if not e.dead:
+					e.hp = 3000.0
 		if why != null:
 			first = {"step": i, "why": why, "room": w.rk, "cine": w.cinema.cine["id"] if w.cinema.cine else null, "run": str(w.run["cur"]).left(200) if w.run else null, "rng_since": rng_first}
 			break
@@ -135,4 +182,16 @@ static func diff(w, T: Dictionary, s: Array):
 		var n = here[j]
 		if not (n.id == s[21][j][0] and near.call(n.x, s[21][j][1]) and near.call(n.z, s[21][j][2]) and n.face == int(s[21][j][3])):
 			return "npc %s (%.3f %.3f) face %d, expected %s" % [n.id, n.x, n.z, n.face, str(s[21][j])]
+	if s.size() > 23:
+		var A = w.arts
+		var q: Dictionary = A.ch()
+		var got := [q["sanity"], q["mana"], "%s:%s" % [p.cast["aid"], p.cast["ph"]] if p.cast != null else "", A.shots.size(), A.fields.size(), A.zones.size(), A.barriers.size(), A.decoys.size(), A.prisms.size(),
+			",".join(p.buffs.keys()), 0 if A.freeze == null else 1, q["toggles"].size()]
+		if T.has("growth"):
+			var j_ := func(a): return ",".join(a.map(func(x): return x if x else "-"))
+			got = [q["level"], q["pending"], q["xp"], w.stat["max_hp"], w.stat["atk"], ",".join(q["learned"]), j_.call(q["loadout"]), "%s:%d" % [w.menu.tab, w.menu.sel.get(w.menu.tab, 0)] if w.menu.is_open else "", j_.call(q["equip"].values()),
+				",".join(w.inv.map(func(i): return "%s%d" % [i["id"], w.nn(i.get("qty"), 1)])), w.marks]
+		for j in got.size():
+			if (absf(got[j] - s[23][j]) > 1e-6) if not got[j] is String else got[j] != s[23][j]:
+				return "state %s, expected %s" % [str(got), str(s[23])]
 	return null

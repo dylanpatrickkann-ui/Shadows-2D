@@ -24,6 +24,14 @@ class Hero:
 	var kbx := 0.0
 	var kbz := 0.0
 	var board := false
+	var cast = null         ## a running Art {aid, a, t, ph, hit, done, wind, act, rec, bonus}
+	var channel = null
+	var lunge = null
+	var parry = null
+	var tp = null           ## Shadow Step in transit {t, inv, x, z, buff}
+	var shield = null
+	var reflect = null
+	var buffs := {}
 	var lurch = null        ## drunk stumble {t, vx, vz}
 	var pose = null         ## {n, t, once, live, hold}
 	var kin := false
@@ -40,6 +48,7 @@ class Block:
 	var d := 0.0
 	var h := 0.0
 	var blocks_drone := false
+	var pass_player := false        ## an Art's construct: stops enemies and their shots, never the hero
 	var cond = null
 	var art = null
 	var prop: Prop = null
@@ -176,6 +185,11 @@ class Enemy:
 	var mv = null
 	var invuln := 0.0
 	var stagger_imm := 0.0
+	var root = null         ## Arts: {t, T}
+	var pull = null
+	var vuln = null
+	var deferred = null     ## reactions waiting for time to resume
+	var speed := 0.0
 	var hits := 0
 	var last_hurt := -9.0
 	var say = null

@@ -11,6 +11,9 @@ const Cinema := preload("res://runtime/cinema.gd")
 const Events := preload("res://runtime/events.gd")
 const Stealth := preload("res://runtime/stealth.gd")
 const Utilities := preload("res://runtime/utilities.gd")
+const Arts := preload("res://runtime/arts.gd")
+const Perception := preload("res://runtime/perception.gd")
+const Menu := preload("res://runtime/menu.gd")
 
 const FT := RB.FT
 const D := RB.D
@@ -33,6 +36,9 @@ var cinema
 var events
 var stealth
 var utilities
+var arts
+var perception
+var menu
 
 # --- world
 var level := ""
@@ -134,6 +140,12 @@ func _init(content):
 	stealth.w = self
 	utilities = Utilities.new()
 	utilities.w = self
+	arts = Arts.new(self)
+	menu = Menu.new()
+	menu.w = self
+	perception = Perception.new()
+	perception.w = self
+	perception.reset()
 
 
 func dispose() -> void:     # RefCounted cycles are not collected
@@ -142,6 +154,9 @@ func dispose() -> void:     # RefCounted cycles are not collected
 	events.w = null
 	stealth.w = null
 	utilities.w = null
+	arts.w = null
+	perception.w = null
+	menu.w = null
 
 
 func rnd() -> float:
@@ -238,6 +253,7 @@ func start_level(id: String, carry = null, from = null) -> bool:
 	for q in party:
 		if not chars.has(q):
 			chars[q] = combat.new_char(q)
+	menu.is_open = false
 	combat_t = 0.0
 	in_combat = false
 	regen_t = 0.0
@@ -280,6 +296,7 @@ func start_level(id: String, carry = null, from = null) -> bool:
 	fade = 0.0
 	toast = {"t": 0.0, "s": ""}
 	quake["t"] = 0.0
+	perception.reset()
 	_enter(sr)
 	if ef and ef.get("cinematic"):
 		cinema.queued = ef["cinematic"]
@@ -299,6 +316,7 @@ func start_level(id: String, carry = null, from = null) -> bool:
 
 
 func _enter(k: String) -> void:
+	arts.clear_room()
 	if cinema.cine != null:
 		cinema.end_cine("abort")
 	events.room_change()
@@ -317,6 +335,7 @@ func _enter(k: String) -> void:
 	vfx = []
 	scene_speed = null
 	light_switch = {}
+	perception.room_enter()
 	stealth.room_enter()
 	shots = []
 	zones = []
@@ -380,14 +399,14 @@ func top_under(x: float, z: float) -> float:
 func ground_at(x: float, z: float, ref: float) -> float:
 	var g := 0.0
 	for b in solids():
-		if ov(x, z, b) and ref >= b.h - 5:
+		if not b.pass_player and ov(x, z, b) and ref >= b.h - 5:
 			g = maxf(g, b.h)
 	return g
 
 
 func blocker(x: float, z: float, y: float) -> E.Block:
 	for b in solids():
-		if ov(x, z, b) and y < b.h - 5:
+		if not b.pass_player and ov(x, z, b) and y < b.h - 5:
 			return b
 	return null
 
@@ -492,6 +511,7 @@ func key(k: String) -> int:
 # ------------------------------------------------------------------ the step
 func step(dt: float) -> void:
 	fdt = dt
+	perception.update_light(dt)
 	cinema.transition_tick(dt)
 	if cinema.cine != null:
 		cinema.step(dt)
@@ -509,6 +529,9 @@ func step(dt: float) -> void:
 	_clock(dt)
 	if p.land > 0:
 		p.land -= dt
+	if menu.is_open:
+		menu.step(dt)
+		return
 	update_presentation(dt)
 	if not dlg.is_empty():
 		if p.pose != null and p.pose["live"]:
@@ -518,7 +541,11 @@ func step(dt: float) -> void:
 		return
 	if stealth.update_lockpick(dt):
 		pressed["use"] = false
-	if not in_combat and not finish_after and combat.choice_prompt():
+	if pressed.get("inv") and run == null:
+		menu.open()
+		pressed = {}
+		return
+	if not in_combat and not finish_after and arts.choice_prompt():
 		pressed = {}
 		return
 	if run == null and cinema.queued != null and cinema.cine == null and dlg.is_empty():
@@ -527,6 +554,8 @@ func step(dt: float) -> void:
 		cinema.start(q)
 	events.tick()
 	if run != null:
+		if arts.freeze != null:
+			arts.thaw()
 		pressed = {}
 		cinema.script_step(dt)
 		if p.kin:
@@ -550,20 +579,30 @@ func step(dt: float) -> void:
 		p.dash_cd -= dt
 	if p.hurt_t > 0:
 		p.hurt_t -= dt
+	if not (arts.freeze != null and c.data["RULES"]["time_freeze"]["pauses_caster_cooldowns"]):
+		var cd: Dictionary = chars[hero]["cds"]
+		for k in cd:
+			if cd[k] > 0:
+				cd[k] = maxf(0.0, cd[k] - dt)
 	_disabled_input()
-	if pressed.get("attack") and p.hurt_t <= 0 and p.dash == null:
+	if pressed.get("attack") and p.hurt_t <= 0 and p.dash == null and p.cast == null:
 		if p.atk == null:
 			combat.start_attack(0)
 		else:
 			p.atk["queued"] = true
 	if pressed.get("dash"):
 		combat.start_dash(R - L, Dn - U)
+	if pressed.get("toggle") and not arts.toggles(hero).is_empty():
+		arts.toggle(arts.toggles(hero)[0])
 	for i in 6:
-		if pressed.get("art%d" % (i + 1)) or pressed.get("toggle"):
-			gap("system", "arts")
+		if pressed.get("art%d" % (i + 1)):
+			arts.use(i)
 	if pressed.get("switch"):
 		combat.switch_char()
 	combat.update_attack(dt)
+	arts.update_cast(dt)
+	arts.update_hero(dt)
+	arts.update_freeze(dt)
 	if pressed.get("board") and hero == "alex" and room.data.get("skate") and not p.board and (not p.on or p.hurt_t > 0):
 		pressed["board"] = false
 	if pressed.get("board") and hero == "alex":
@@ -575,7 +614,7 @@ func step(dt: float) -> void:
 	if stealth.update_observer(dt):
 		return
 	_exits(R - L)          # taking an exit goes on with the new room's triggers in the same step
-	if p.hp > 0:
+	if p.hp > 0 and arts.freeze == null:       # story triggers wait for time to resume
 		_triggers()
 		combat.update_encounter()
 	if finish_after and dlg.is_empty():
@@ -643,6 +682,7 @@ func update_presentation(dt: float) -> void:
 		F["v"] = F["from"] + (F["to"] - F["from"]) * u * u * (3 - 2 * u)
 		if u >= 1 and F["to"] <= 0:
 			pc_fade = null
+	perception.update(dt)
 	_prop_moves(dt)
 
 
@@ -695,7 +735,7 @@ func _move(dt: float, L: int, R: int, U: int, Dn: int) -> void:
 	az /= m
 	var SK = room.data.get("skate") if p.board else null
 	var acc := minf(1.0, dt * (14.0 if p.on else 6.0))
-	var sp: float = (320.0 if p.board else 210.0) * stat["mspd"] * (0.15 if p.atk != null and p.on else 1.0) * (0.88 if drunk else 1.0)
+	var sp: float = (320.0 if p.board else 210.0) * arts.move_speed() * (0.15 if (p.atk != null or p.cast != null) and p.on else 1.0) * (0.88 if drunk else 1.0)
 	if drunk:
 		var th := 0.34 * sin(t * 1.3) + 0.18 * sin(t * 3.7)
 		if ax or az:
@@ -721,6 +761,12 @@ func _move(dt: float, L: int, R: int, U: int, Dn: int) -> void:
 			p.dash = null
 			p.vx *= 0.4
 			p.vz *= 0.4
+	elif p.lunge != null:
+		p.vx = 0.0 if p.lunge["held"] else p.lunge["vx"]
+		p.vz = 0.0
+	elif p.channel != null or p.tp != null:
+		p.vx = 0.0
+		p.vz = 0.0
 	elif p.hurt_t > 0:
 		p.vx = p.kbx
 		p.vz = p.kbz
@@ -731,7 +777,7 @@ func _move(dt: float, L: int, R: int, U: int, Dn: int) -> void:
 	else:
 		p.vx += (ax * sp - p.vx) * acc
 		p.vz += (az * sp * 0.7 - p.vz) * acc
-		if ax and p.atk == null:
+		if ax and p.atk == null and p.cast == null:
 			p.face = 1 if ax > 0 else -1
 		if p.lurch != null:
 			p.vx += (p.lurch["vx"] - p.vx) * 0.25
@@ -765,7 +811,7 @@ func _move(dt: float, L: int, R: int, U: int, Dn: int) -> void:
 
 func _vertical(dt: float) -> void:
 	var SK = room.data.get("skate") if p.board else null
-	if pressed.get("jump") and p.on and p.atk == null and p.hurt_t <= 0:
+	if pressed.get("jump") and p.on and p.atk == null and p.cast == null and p.hurt_t <= 0:
 		p.vy = SK["ollie_v"] * K if SK and SK.get("ollie_v") else 540.0
 		p.on = false
 	var prev := p.y
@@ -792,7 +838,7 @@ func _vertical(dt: float) -> void:
 		p.anim += dt * spd * 0.05
 	if p.pose != null:
 		p.pose["t"] += dt
-		if not (p.pose["hold"] and run != null) and (spd > 20 or not p.on or p.atk != null or (dlg.is_empty() and p.pose["t"] > 4)):
+		if not (p.pose["hold"] and run != null) and (spd > 20 or not p.on or p.atk != null or p.cast != null or (dlg.is_empty() and p.pose["t"] > 4)):
 			p.pose = null
 
 
@@ -1264,7 +1310,7 @@ func _effect(k: String, v, src) -> void:
 			flags.erase(v)
 			events.hook("flag", {"flag": v, "clear": true})
 		"sanity":
-			combat.sanity_change(hero, v)
+			arts.sanity_change(hero, v)
 		"transfer_marks":
 			marks += v
 		"add_marks":
@@ -1359,6 +1405,14 @@ func _effect(k: String, v, src) -> void:
 				dis.erase("board")
 		"fade":
 			set_fade(v)
+		"perception":
+			perception.cue(v)
+		"perception_clear":
+			perception.clear(v)
+		"intrusion":
+			perception.intrusion(v)
+		"lighting":
+			perception.lighting(v)
 		"background_speed":
 			var o: Dictionary = v if v is Dictionary else {"target": v}
 			scene_speed = {"target": nn(o.get("target"), 0.0), "dur": nn(o.get("duration"), 0.0), "linear": o.get("ease") == "linear", "t0": t}
@@ -1498,6 +1552,8 @@ func dlg_input() -> void:
 				_go(q["go"])
 			if q.get("effects"):
 				run_effects(q["effects"])
+			if q.get("call"):
+				q["call"].call()
 			if not q["action"]:
 				dlg.append({"who": hero_name(), "s": q["text"], "pc": hero})
 			if q["next"]:

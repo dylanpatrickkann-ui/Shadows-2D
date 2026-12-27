@@ -140,6 +140,7 @@ func render() -> void:
 	# camera rooms copy pixels (nearest) unless the plate asks for smoothing; rooms without a camera object always filter
 	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if motion.get("dense", false) or (R.painting and R.painting["smooth"]) \
 		else (CanvasItem.TEXTURE_FILTER_NEAREST if R.cam or not R.painting else CanvasItem.TEXTURE_FILTER_LINEAR)
+	lighting.refresh()
 	var layered: bool = lighting.layered
 	bg_light.visible = layered and lighting.inf["background"] > 0.02
 	world_light.visible = lighting.screen_model()

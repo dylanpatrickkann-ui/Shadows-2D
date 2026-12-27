@@ -1,7 +1,7 @@
 extends RefCounted
 ## Character numbers, the basic combo, damage, encounters and the data-driven enemy AI (design/rules/stats.md, combat.md,
 ## enemy-ai.md). Custom logic on purpose: hits are tests on the floor plane plus height, timed by phases in the content, not
-## physics contacts. Arts, statuses, factions, wards and allies are not ported: content that needs them is reported by gap().
+## physics contacts. Arts are in arts.gd. Statuses, factions, wards and allies are not ported: content that needs them is reported by gap().
 
 const E := preload("res://runtime/entities.gd")
 const RB := preload("res://runtime/room_builder.gd")
@@ -9,7 +9,7 @@ const ATTR := {"strength": "str", "agility": "agi", "vigor": "vig", "dexterity":
 const AI_PH := ["tell", "active", "recover"]
 
 var w                       ## World
-var player_was := {"atk": false, "dash": false, "air": false}
+var player_was := {"atk": false, "dash": false, "cast": false, "air": false}
 
 
 # ------------------------------------------------------------------ numbers
@@ -25,25 +25,38 @@ func new_char(id: String) -> Dictionary:
 		"mana": w.nn(q.get("max_mana"), 0.0), "learned": [], "story": [], "mods": [], "loadout": slots, "equip": {}, "toggles": {}, "cds": {}, "bd": 0.0, "bdLock": 0.0, "ko": false}
 
 
-func char_stat(id: String) -> Dictionary:
+func attributes(id: String, inv: Dictionary) -> Dictionary:      ## base, growth by grade, and what was invested or worn
 	var q: Dictionary = w.c.data["CHARS"][id]
-	var ch: Dictionary = w.chars[id]
 	var g: Dictionary = w.c.data["RULES"]["progression"]["growth_grades"]
-	var lv: float = ch["level"]
 	var a := {}
 	for k in ATTR:
 		var s: Dictionary = q["stats"][k]
-		a[ATTR[k]] = s["base"] + g[s["grade"]] * (lv - 1) + ch["inv"].get(k, 0.0)
+		a[ATTR[k]] = s["base"] + g[s["grade"]] * (w.chars[id]["level"] - 1) + inv.get(k, 0.0)
+	return a
+
+
+func char_stat(id: String) -> Dictionary:
+	var q: Dictionary = w.c.data["CHARS"][id]
+	var ch: Dictionary = w.chars[id]
+	var lv: float = ch["level"]
+	var inv: Dictionary = ch["inv"].duplicate()
 	var atk: float = q["base"]["attack"]
 	var arm: float = q["base"]["armor"]
-	for slot in ch["equip"]:
-		var it = w.c.data["ITEMS"].get(ch["equip"][slot])
-		if it and it.get("equip"):
-			w.gap("system", "equipment")
-	return {"max_hp": q["base"]["hp"] + a["vig"] * 8 + lv * 4, "atk": (atk + a["str"] * 2) * q.get("melee_multiplier", 1.0), "pierce": a["str"] / (a["str"] + 150),
+	for iid in ch["equip"].values():       # gear that left the pockets stops counting
+		var it = w.c.data["ITEMS"].get(iid) if iid and w.inv.any(func(i): return i["id"] == iid) else null
+		var S: Dictionary = w.nn(it["equip"].get("stats"), {}) if it and it.get("equip") else {}
+		for k in S:
+			if ATTR.has(k):
+				inv[k] = inv.get(k, 0.0) + S[k]
+			elif k == "attack":
+				atk += S[k]
+			elif k == "armor":
+				arm += S[k]
+	var a := attributes(id, inv)
+	return a.merged({"max_hp": q["base"]["hp"] + a["vig"] * 8 + lv * 4, "atk": (atk + a["str"] * 2) * q.get("melee_multiplier", 1.0), "pierce": a["str"] / (a["str"] + 150),
 		"armor": arm + a["vig"] * 0.25, "aspd": minf(1.5, 1 + a["agi"] * 0.005), "mspd": minf(1.08, 1 + a["agi"] * 0.001), "dodge": minf(40.0, 40 * a["dex"] / (a["dex"] + 80)) / 100,
 		"dash_dist": 2.5 * 32 * q.get("dash_multiplier", 1.0) * minf(1.08, 1 + a["agi"] * 0.001), "dash_inv": minf(0.25, 0.15 + a["dex"] * 0.001),
-		"dash_cd": maxf(0.5, 0.8 * (1 - a["agi"] * 0.003)), "lv": lv, "res": a["res"]}
+		"dash_cd": maxf(0.5, 0.8 * (1 - a["agi"] * 0.003)), "lv": lv})
 
 
 static func damage(atk: float, mult: float, armor: float, pierce: float) -> float:
@@ -63,23 +76,12 @@ func enemy_stats(e) -> Dictionary:
 		"eldritch": RB.yes(d.get("eldritch", false)), "name": d["name"]}
 
 
-func sanity_change(id: String, amt: float) -> void:
-	if not is_warlock(id) or not w.chars.has(id):
-		return
-	var R: Dictionary = w.nn(w.c.data["CLASSES"]["warlock"].get("resilience"), {})
-	if amt < 0:
-		var res: float = char_stat(id)["res"]
-		amt *= 1 - res / (res + R["external_loss_k"])
-	w.chars[id]["sanity"] = clampf(w.chars[id]["sanity"] + amt, 0.0, w.c.data["CHARS"][id].get("max_sanity", 100.0))
-
-
 func sync_story_grants() -> void:
 	for id in w.party:
 		for g in w.nn(w.c.data["CHARS"][id].get("story_grants"), []):
 			if (g.get("on") == "join") if g.get("flag") == null else RB.yes(w.flags.get(g["flag"])):
 				for a in w.nn(g.get("abilities"), []):
-					if not w.chars[id]["story"].has(a) and not w.chars[id]["learned"].has(a):
-						w.chars[id]["story"].append(a)
+					w.arts.learn(id, a, true)
 
 
 func grant_xp(n: float) -> void:
@@ -97,18 +99,14 @@ func grant_xp(n: float) -> void:
 			ch["level"] += 1
 			ch["pending"] += 1
 			if id == w.hero:
-				var old: float = w.stat["max_hp"]
-				w.stat = char_stat(id)
-				w.p.hp = minf(w.p.hp + maxf(0.0, w.stat["max_hp"] - old), w.stat["max_hp"])
+				refresh_stat()
 				w.say_toast("%s reached level %d" % [w.hero_name(), ch["level"]], 2.4)
 
 
-func choice_prompt() -> bool:
-	for id in w.party:
-		if w.chars[id]["pending"] > 0:
-			w.gap("system", "level-up choice")
-			w.chars[id]["pending"] = 0
-	return false
+func refresh_stat() -> void:
+	var old: float = w.stat["max_hp"]
+	w.stat = char_stat(w.hero)
+	w.p.hp = minf(w.p.hp + maxf(0.0, w.stat["max_hp"] - old), w.stat["max_hp"])
 
 
 func set_lead(id: String) -> bool:
@@ -141,6 +139,7 @@ func _take_over() -> void:
 	w.p.hp = w.stat["max_hp"] if ch["hp"] == null else minf(ch["hp"], w.stat["max_hp"])
 	w.p.board = false
 	w.p.atk = null
+	w.p.cast = null
 
 
 func switch_char() -> bool:
@@ -165,7 +164,15 @@ func switch_char() -> bool:
 func start_attack(n: int) -> void:
 	if w.dis.has("offense"):
 		return
-	w.p.atk = {"n": n, "t": 0.0, "hit": false, "queued": false, "ph": "", "a2": false}
+	var B = w.arts.basic()
+	if B != null:
+		if w.p.atk != null:
+			return
+		w.p.atk = {"n": 0, "t": 0.0, "hit": false, "queued": false, "ph": "", "basic": B}
+	else:
+		var b = w.arts.buff_for("basic_melee", null) if n == 0 else null
+		w.arts._spend(b)
+		w.p.atk = {"n": n, "t": 0.0, "hit": false, "queued": false, "ph": "", "a2": false, "bonus": w.nn(b.get("damage_mult"), 1.0) if b else 1.0}
 	w.p.board = false
 	if w.p.on:
 		w.p.vx *= 0.3
@@ -178,7 +185,17 @@ func update_attack(dt: float) -> void:
 		return
 	var p: E.Hero = w.p
 	var B: Dictionary = w.c.data["RULES"]["basic_combo"]
-	a["t"] += dt * w.stat["aspd"]
+	a["t"] += dt * w.arts.attack_speed()
+	if a.has("basic"):
+		var Q: Dictionary = a["basic"]
+		var cs: float = Q["cast_s"] if Q.get("cast_s") else 0.1
+		a["ph"] = "wind" if a["t"] < cs else ("act" if a["t"] < cs + 0.05 else ("rec" if a["t"] < Q["interval_s"] else "done"))
+		if a["ph"] != "wind" and not a["hit"]:
+			a["hit"] = true
+			w.arts.shoot(Q, Q["hit"].duplicate(), 1.0, "#fff2b0")
+		if a["ph"] == "done":
+			p.atk = null
+		return
 	var wind: float = B["wind_s"]
 	var act: float = wind + B["active_s"]
 	var ph := "wind" if a["t"] < wind else ("act" if a["t"] < act else ("rec" if a["t"] < act + B["recovery_s"] else "done"))
@@ -194,18 +211,14 @@ func update_attack(dt: float) -> void:
 			if fxd > -8 and fxd < reach and absf(e.z - p.z) < 22 and absf(e.y - (p.y + 38)) < 34:
 				a["hit"] = true
 				var es := enemy_stats(e)
-				var d := _guarded(e, damage(w.stat["atk"], hd["multiplier"], es["armor"], w.stat["pierce"]), p.x)
+				var d := _guarded(e, damage(w.stat["atk"] * w.arts.vs_mult(e), hd["multiplier"] * a["bonus"], es["armor"], w.stat["pierce"]), p.x)
 				e.hp -= d
 				e.flash = 0.12
 				var fin: bool = a["n"] == 2
 				pop(e.x, e.z, e.y + 26, w.num(d), "#ffd060" if fin else "#ffffff")
 				sparks(e.x - p.face * 6, e.z, e.y, 12 if fin else 6)
 				w.hitstop = 0.09 if fin else 0.05
-				e.kb = p.face * hd["knockback"]
-				if hd.get("stagger_s") and not e.dead:
-					_stagger(e, hd["stagger_s"])
-				if not e.dead and e.hp > 0:
-					_hurt(e, d)
+				w.arts.react(e, {"kb": p.face * hd["knockback"], "stagger": w.nn(hd.get("stagger_s"), 0.0), "hurt": d})
 				if e.hp <= 0:
 					kill(e)
 	if a["queued"] and ph == "rec" and a["n"] < last:
@@ -217,7 +230,7 @@ func update_attack(dt: float) -> void:
 
 func start_dash(dx: float, dz: float) -> void:
 	var p: E.Hero = w.p
-	if w.dis.has("dash") or p.dash_cd > 0 or p.hurt_t > 0:
+	if w.dis.has("dash") or p.dash_cd > 0 or p.hurt_t > 0 or w.arts.busy():
 		return
 	if p.atk != null:
 		if p.atk["ph"] != "rec":
@@ -247,26 +260,40 @@ func sparks(x: float, z: float, y: float, n: int, col = null) -> void:
 		w.fx.append({"x": x, "z": z, "y": y, "vx": a, "vz": b, "vy": u, "t": l, "col": col if col else ("#ffe08a" if w.rnd() < 0.5 else "#ffffff")})
 
 
-func hurt_player(e: E.Enemy, mult: float) -> void:
+func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 	var p: E.Hero = w.p
-	if p.inv > 0 or (p.dash != null and p.dash["inv"] > 0):
+	if p.inv > 0 or (p.dash != null and p.dash["inv"] > 0) or (p.tp != null and p.tp["inv"] > 0):
+		return
+	if w.arts.incoming(e, mult, kind, src):
 		return
 	if w.rnd() < w.stat["dodge"]:
 		pop(p.x, p.z, p.y + 70, "Dodge", "#9fd0ff")
 		p.inv = 0.3
 		return
 	var es := enemy_stats(e)
-	var d := maxf(1.0, RB.jsround(damage(es["atk"], mult, w.stat["armor"], es["pierce"])))
+	var ab: Array = w.arts.absorb(w.arts.mitigate(maxf(1.0, RB.jsround(damage(es["atk"], mult, w.stat["armor"], es["pierce"])))))
+	var d: float = ab[0]
 	p.hp -= d
-	pop(p.x, p.z, p.y + 70, "-" + w.num(d), "#ff7060")
+	if d > 0:
+		pop(p.x, p.z, p.y + 70, "-" + w.num(d), "#ff7060")
 	w.regen_t = 0.0
-	p.hurt_t = 0.32
+	if not ab[1]:          # Layered Ward: the first hit's stagger is absorbed
+		p.inv = 0.8
+		sparks(p.x, p.z, p.y + 40, 8)
+		if p.hp <= 0:
+			knocked_out()
+		return
+	var sr: float = w.arts.ally_mods()[1]
+	p.hurt_t = 0.32 * (1 - sr)
 	p.inv = 0.8
 	p.atk = null
+	p.cast = null
+	p.channel = null
+	p.lunge = null
 	p.board = false
 	var s: int = w.sgn(p.x - e.x)
-	p.kbx = (s if s else -p.face) * 260.0
-	p.kbz = w.sgn(p.z - e.z) * 60.0
+	p.kbx = (s if s else -p.face) * 260.0 * (1 - sr)
+	p.kbz = w.sgn(p.z - e.z) * 60.0 * (1 - sr)
 	w.hitstop = 0.06
 	sparks(p.x, p.z, p.y + 40, 8)
 	if p.hp <= 0:
@@ -275,6 +302,8 @@ func hurt_player(e: E.Enemy, mult: float) -> void:
 
 func knocked_out() -> void:
 	var p: E.Hero = w.p
+	w.arts.clear_room()
+	w.arts.clear_hero()
 	p.hp = w.stat["max_hp"]
 	w.fade = 1.0
 	w.shots = []
@@ -426,12 +455,18 @@ func update_encounter() -> void:
 
 ## everything after the hero has moved: enemies, room projectiles, encounter waves, combat state, regeneration
 func update(dt: float) -> void:
-	_player_events()
+	if w.arts.freeze == null:
+		_player_events()
 	for e in w.room.enemies.duplicate():
-		if e.ai != null:
-			_update_ai(e, dt)
-		else:
-			_update_drone(e, dt)
+		w.arts.update_enemy(e, dt, _update_ai if e.ai != null else _update_drone)
+	if w.arts.freeze == null:
+		_update_scene(dt)
+	w.arts.update_world(dt)
+	w.utilities.update(dt)
+	_update_state_of_play(dt)
+
+
+func _update_scene(dt: float) -> void:       # what waits while time is stopped
 	if w.quake["t"] > 0:
 		w.quake["t"] = maxf(0.0, w.quake["t"] - dt)
 	for f in w.vfx:
@@ -451,7 +486,9 @@ func update(dt: float) -> void:
 			if e.dead and not e.enc_death:
 				e.enc_death = true
 				_enc_fire(en, "enemy_died", e.k)
-	w.utilities.update(dt)
+
+
+func _update_state_of_play(dt: float) -> void:
 	var R: Dictionary = w.c.data["RULES"]
 	if (w.enc != null and w.enc["room"] == w.rk) or w.room.enemies.any(func(e): return not e.dead and (e.aggro if e.ai != null else e.state != "idle")):
 		w.combat_t = R["combat_state"]["linger_s"]
@@ -466,6 +503,7 @@ func update(dt: float) -> void:
 		w.regen_t += dt
 		if w.regen_t >= R["hp_regen"]["delay_s"]:
 			p.hp = minf(w.stat["max_hp"], p.hp + w.stat["max_hp"] * R["hp_regen"]["fraction_of_max_per_s"] * dt)
+	w.arts.update_resources(dt)
 
 
 # ------------------------------------------------------------------ enemies
@@ -762,7 +800,7 @@ func _cond1(e: E.Enemy, k: String, v) -> bool:
 		"player_hp_below": return p.hp < w.stat["max_hp"] * v
 		"player_attacking": return (p.atk != null and p.atk["ph"] != "rec") == RB.yes(v)
 		"player_dashing": return (p.dash != null) == RB.yes(v)
-		"player_casting": return not v
+		"player_casting": return (p.cast != null) == RB.yes(v)
 		"player_airborne": return (not p.on) == RB.yes(v)
 		"player_elevated": return (p.y >= (v if v is float else 8.0)) == (not (v is bool and v == false))
 		"player_behind_cover": return _cover_between(e) == RB.yes(v)
@@ -1074,15 +1112,23 @@ func _update_shots(dt: float) -> void:
 			s["y"] = maxf(0.0, s["y"] + s["vy"] * dt)
 			if s["y"] <= 0:
 				s["life"] = 0.0
-		if s["cover"] and _covers().any(func(b): return s["y"] < b.h + 4 and s["x"] > b.x and s["x"] < b.x + b.w and s["z"] > b.z and s["z"] < b.z + b.d):
+		var cov: Array = _covers().filter(func(b): return s["y"] < b.h + 4 and s["x"] > b.x and s["x"] < b.x + b.w and s["z"] > b.z and s["z"] < b.z + b.d) if s["cover"] else []
+		if not cov.is_empty():
 			s["life"] = 0.0
 			sparks(s["x"], s["z"], s["y"], 6, s["col"])
+			if cov[0].art is Dictionary:
+				w.arts.barrier_hit(cov[0], s["mult"])
 			if not s["owner"].dead:
 				_fire(s["owner"], "shot_blocked")
 			continue
+		var dc: Array = w.arts.decoys.filter(func(d): return absf(d["x"] - s["x"]) < s["r"] + w.FW and absf(d["z"] - s["z"]) < s["r"] * 0.7 + w.FD + 4 and s["y"] < 70)
+		if not dc.is_empty():
+			w.arts.strike_decoy(dc[0])
+			s["life"] = 0.0
+			continue
 		if absf(p.x - s["x"]) < s["r"] + w.FW and absf(p.z - s["z"]) < s["r"] * 0.7 + w.FD + 4 and absf(p.y + 32 - s["y"]) < s["r"] + 30:
 			var hp0 := p.hp
-			hurt_player(s["owner"], s["mult"])
+			hurt_player(s["owner"], s["mult"], "projectile", s)
 			s["life"] = 0.0
 			sparks(s["x"], s["z"], s["y"], 6, s["col"])
 			if p.hp < hp0 and not s["owner"].dead:
@@ -1113,7 +1159,7 @@ func _update_zones(dt: float) -> void:
 		var dz: float = (p.z - z["z"]) / 0.6
 		var in_r: bool = sqrt(dx * dx + dz * dz) <= z["r"] and (not z["jumpable"] or p.y - w.ground_at(p.x, p.z, p.y + 1) < 10)
 		if not z["done"] and in_r:
-			hurt_player(z["owner"], z["mult"])
+			hurt_player(z["owner"], z["mult"], "zone")
 			if not z["tick"]:
 				z["done"] = true
 		if not z["fx"]:
@@ -1193,6 +1239,11 @@ func _hit(e: E.Enemy, h: Dictionary) -> bool:
 		_: ok = (p.x - e.x) * e.face > -10 and (p.x - e.x) * e.face < reach and absf(p.z - e.z) < depth and p.y + 38 - e.y < hgt
 	if not ok:
 		return false
+	var bb = w.arts.barrier_between(e) if not w.arts.barriers.is_empty() else null
+	if bb != null:
+		w.arts.barrier_hit(bb, w.nn(h.get("multiplier"), 1.0))
+		_fire(e, "player_evaded", {"attack": e.atk_id})
+		return true
 	if h.get("status"):
 		w.gap("system", "status effects")
 	var hp0 := p.hp
@@ -1282,20 +1333,29 @@ func kill(e: E.Enemy) -> void:
 	if e.ai != null:
 		if e.ai.get("quiet_death"):
 			w.toast["t"] = 0.0
-		if not e.death_fired:
-			e.death_fired = true
-			var dm = look(e).get("death")
-			if dm == "disperse":
-				sparks(e.x, e.z, e.y + 20, 22, "#2a1030")
-			elif dm == "shutdown":
-				sparks(e.x, e.z, e.y + 20, 8, "#8fd0ff")
-			e.dying = true
-			_fire(e, "death")
-			e.dying = false
-			for o in _allies(e):
-				if o.ai != null:
-					_fire(o, "ally_died")
+	if w.arts.freeze != null and w.arts.resist(e, "time") < 1:
+		w.arts.freeze["deaths"].append(e)
+	else:
+		on_death(e)
 	grant_xp(es["xp"])
+	w.arts.on_kill()
+
+
+func on_death(e: E.Enemy) -> void:
+	if e.ai == null or e.death_fired:
+		return
+	e.death_fired = true
+	var dm = look(e).get("death")
+	if dm == "disperse":
+		sparks(e.x, e.z, e.y + 20, 22, "#2a1030")
+	elif dm == "shutdown":
+		sparks(e.x, e.z, e.y + 20, 8, "#8fd0ff")
+	e.dying = true
+	_fire(e, "death")
+	e.dying = false
+	for o in _allies(e):
+		if o.ai != null:
+			_fire(o, "ally_died")
 
 
 func _clamp(e: E.Enemy) -> void:
@@ -1427,9 +1487,9 @@ func _end_update(e: E.Enemy, dt: float) -> void:
 
 func _player_events() -> void:
 	var p: E.Hero = w.p
-	var now := {"atk": p.atk != null, "dash": p.dash != null, "air": not p.on}
+	var now := {"atk": p.atk != null, "dash": p.dash != null, "cast": p.cast != null, "air": not p.on}
 	var evs := []
-	for q in [["atk", "player_attack"], ["dash", "player_dash"], ["air", "player_jump"]]:
+	for q in [["atk", "player_attack"], ["dash", "player_dash"], ["cast", "player_cast"], ["air", "player_jump"]]:
 		if now[q[0]] and not player_was[q[0]]:
 			evs.append(q[1])
 	player_was = now
