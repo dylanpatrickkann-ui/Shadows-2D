@@ -61,7 +61,7 @@ def main():
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
     want = [a for a in sys.argv[1:] if not a.startswith("-")] or list(NAME)
     subprocess.run([sys.executable, str(ROOT / "tools/godot/build_content.py")], check=True)
-    if len(list((GD / "data/backdrops").glob("*.webp"))) < 3:
+    if not (GD / "data/backdrops/parallax.json").exists():
         subprocess.run([sys.executable, str(ROOT / "tools/godot/oracle.py"), "backdrops"], check=True)
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)

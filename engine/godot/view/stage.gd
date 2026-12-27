@@ -9,6 +9,8 @@ const RB := preload("res://runtime/room_builder.gd")
 const Layer := preload("res://view/layer.gd")
 const Lighting := preload("res://view/lighting.gd")
 const Pose := preload("res://view/pose.gd")
+const Atmosphere := preload("res://view/atmosphere.gd")
+const ArtsView := preload("res://view/arts_view.gd")
 const FT := RB.FT
 const D := RB.D
 const W := 960.0
@@ -27,6 +29,7 @@ var actors: Node2D
 var front: Layer
 var world_light: Layer
 var glow: Layer
+var air: Layer
 var mask: Layer
 var walls: Node2D           ## wall-layer props: part of the scenery, under the light map, never tinted
 var pools := {}             ## container -> [sprites, used]
@@ -39,6 +42,9 @@ var bake: SubViewport       ## a kit room's fixed background at logical size, li
 var bake_layer: Layer
 var motion := {}            ## moving scenery of the room: {speed, tw, layers, order, masks, ax, ay}
 var white: ImageTexture
+var atmosphere
+var arts_view
+var still := false          ## picture tests: nothing that drifts
 var fill: Layer
 var motion_t := 0.0
 
@@ -50,6 +56,10 @@ func setup(world, a) -> void:
 	pose.setup(w, a)
 	lighting = Lighting.new()
 	lighting.w = w
+	atmosphere = Atmosphere.new()
+	atmosphere.setup(w, a, lighting)
+	arts_view = ArtsView.new()
+	arts_view.setup(w, a)
 	light_mat.shader = preload("res://view/light_map.gdshader")
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 1))
@@ -88,6 +98,7 @@ func setup(world, a) -> void:
 	front = _layer(_paint_front)
 	world_light = _layer(_paint_light)
 	world_light.material = light_mat
+	air = _layer(atmosphere.paint)
 	glow = _layer(_paint_glow)
 	glow.material = CanvasItemMaterial.new()
 	glow.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -134,6 +145,8 @@ func render() -> void:
 	var key := [R]
 	for l in (R.painting["layers"] if R.painting else []):
 		key.append(w.cond(l.get("if")))
+	if not baked.is_empty():
+		key.append(w.V["ox"])
 	if key != backdrop_key:
 		backdrop_key = key
 		backdrop.queue_redraw()
@@ -152,7 +165,11 @@ func render() -> void:
 	floor_layer.queue_redraw()
 	front.queue_redraw()
 	var C = w.cinema.cine
-	glow.visible = (C != null and not C["beams"].is_empty()) or not lighting.emissive.is_empty() or lighting.src.any(func(L): return L["glow"] > 0)
+	atmosphere.update()
+	air.visible = not still and not atmosphere.emitters.is_empty()
+	if air.visible:
+		air.queue_redraw()
+	glow.visible = (not still and atmosphere.active()) or (C != null and not C["beams"].is_empty()) or not lighting.emissive.is_empty() or lighting.src.any(func(L): return L["glow"] > 0)
 	if glow.visible:
 		glow.queue_redraw()
 	mask.queue_redraw()
@@ -175,7 +192,16 @@ func _paint_backdrop(ci: Node2D) -> void:
 	var path := "res://data/backdrops/%s__%s.webp" % [w.level, w.rk.replace(",", "_")]
 	if FileAccess.file_exists(path):   # the three rooms whose backdrop is still a drawing routine (tools/godot/oracle.py backdrops)
 		if not baked.has(path):
-			baked[path] = ImageTexture.create_from_image(Image.load_from_file(path))
+			baked[path] = ImageTexture.create_from_image(assets.read(path))
+			var sky := path.replace(".webp", "__sky.webp")
+			if FileAccess.file_exists(sky):
+				baked[sky] = ImageTexture.create_from_image(assets.read(sky))
+			if not baked.has("par"):
+				baked["par"] = JSON.parse_string(FileAccess.get_file_as_string("res://data/backdrops/parallax.json"))
+		var sk = baked.get(path.replace(".webp", "__sky.webp"))
+		if sk:
+			var left: float = -w.V["ox"] / w.V["zoom"]
+			ci.draw_texture_rect(sk, Rect2(left - RB.jsround(left * baked["par"][path.get_file().get_basename()]), 0, sk.get_width() / 2.0, sk.get_height() / 2.0), false)
 		ci.draw_texture_rect(baked[path], Rect2(0, 0, baked[path].get_width() / 2.0, baked[path].get_height() / 2.0), false)
 		return
 	if motion.is_empty():
@@ -437,6 +463,8 @@ func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, sc
 			return
 		at += (Vector2(src.size.x - T[1].x - T[0].size.x if flip else T[1].x, T[1].y) * sz).rotated(rot)
 		src = T[0]
+	if q.get("clip_y") != null and rot == 0.0:      # someone behind a counter: nothing below its edge
+		src.size.y = minf(src.size.y, maxf(0.0, (q["clip_y"] - at.y) / sz.y))
 	list.append([k, h, list.size(), tx, src, flip, sz, q.get("nearest", true), rot, at, Color(tint.r, tint.g, tint.b, alpha), q.get("mat")])
 
 
@@ -516,7 +544,10 @@ func _actors() -> void:
 	for n in w.npcs_here():
 		var y: float = FT + n.z - n.y
 		carried = w.cinema.rig_of("actors", n.id)
-		_put(list, n.z + (18 if n.sit else 0) + n.sort_off, n.y, pose.npc(n), n.x, y, n.scale, 1.0, lighting.tint(n.x, y - 30, "characters"))
+		var q: Dictionary = pose.npc(n)
+		if n.clip_below != null:
+			q["clip_y"] = n.clip_below
+		_put(list, n.z + (18 if n.sit else 0) + n.sort_off, n.y, q, n.x, y, n.scale, 1.0, lighting.tint(n.x, y - 30, "characters"))
 	carried = w.cinema.rig_of("actors", "hero")
 	if not p.hidden and not R.hide_hero:
 		var q: Dictionary = pose.hero()
@@ -654,25 +685,32 @@ func _paint_floor(ci: Node2D) -> void:
 			ci.draw_polygon([Vector2(x0, ys[i]), Vector2(x1, ys[i]), Vector2(x1, ys[i + 1]), Vector2(x0, ys[i + 1])], [Color(q, al[i]), Color(q, al[i]), Color(q, al[i + 1]), Color(q, al[i + 1])])
 	var sh: Color = Color(0, 0, 0, 0.3)
 	var soft = lighting.cfg.get("shadows") if lighting.cfg else null
-	if soft:
-		sh = Color(soft.get("color", "#000000"))
-		sh.a = w.nn(soft.get("opacity"), 0.48)
+	for q in (w.nn(soft.get("props"), []) if soft else []):
+		var P = w.prop(q["prop"])
+		if P and not P.hid:
+			atmosphere.shadow(ci, P.cx, P.zf, 0.0, w.nn(q.get("w"), 30.0) / 2, w.nn(q.get("d"), 8.0) / 2, P.elev, q.get("opacity"))
 	for n in w.npcs_here():
 		var M = w.c.meta(n.sheet) if n.sheet else null
 		if n.clip_below == null and not pose.staged(n.id) and not (M and w.nn(M.get("no_shadow"), []).has(n.anim)):
-			ellipse(ci, n.x, FT + n.z - n.y, 20.0 if n.sit else 13.0, 4.0, sh)
+			if not atmosphere.shadow(ci, n.x, n.z, n.y, 20.0 if n.sit else 13.0, 4.0):
+				ellipse(ci, n.x, FT + n.z - n.y, 20.0 if n.sit else 13.0, 4.0, sh)
 	for e in R.enemies:
 		if not e.gone and not (e.dead and e.dead_t > 2.2):
 			var q: Dictionary = w.combat.look(e)
 			var s: float = q.get("shadow", w.nn(q.get("w"), 40.0) * 0.6 if q.get("kind") == "sprite" else 16.0)
-			if soft:      # soft shadows fade and shrink with height
-				var q2 := Color(sh, sh.a * (1 - minf(0.8, e.y / 140)))
-				ellipse(ci, e.x, FT + e.z, maxf(2.0, s * (1 - minf(0.5, e.y / 180))), s / 4, q2)
-			else:
+			if not atmosphere.shadow(ci, e.x, e.z, 0.0, s, s / 4, e.y):
 				ellipse(ci, e.x, FT + e.z, maxf(2.0, s - e.y * 0.08), s / 4, sh)
 	if not p.hidden and not R.hide_hero and p.hide_below == null and not pose.staged("hero"):
 		var gy: float = maxf(0.0, w.ground_at(p.x, p.z, p.y + 1))
-		ellipse(ci, p.x, FT + p.z - gy, 14 - minf(8.0, (p.y - gy) * 0.06), 4.0, Color(sh, 0.35))
+		if not atmosphere.shadow(ci, p.x, p.z, gy, 14.0, 4.0, p.y - gy):
+			ellipse(ci, p.x, FT + p.z - gy, 14 - minf(8.0, (p.y - gy) * 0.06), 4.0, Color(sh, 0.35))
+	if w.cinema.cine != null:       # a scene's own pose brings a shadow when it asks for one
+		for q in w.npcs_here() + [p]:
+			var A = w.cinema.actor_for("hero" if q == p else q.id)
+			var P = w.nn(w.cinema.cine["J"].get("poses"), {}).get(A["pose"]) if A != null and A["pose"] else null
+			if P and P.get("shadow"):
+				pose_shadow(ci, q, P)
+	arts_view.floor_(ci)
 	for z in w.zones:
 		var live: bool = z["t"] >= z["delay"]
 		var u: float = minf(1.0, z["t"] / z["delay"])
@@ -685,6 +723,10 @@ func _paint_floor(ci: Node2D) -> void:
 	for f in w.vfx:
 		if f["ground"]:
 			_vfx(ci, f)
+
+
+func pose_shadow(ci: Node2D, q, _P: Dictionary) -> void:
+	ellipse(ci, q.x, FT + q.z - q.y, 16.0 * (w.room.hero_scale if q == w.p else q.scale), 4.0, Color(0, 0, 0, 0.3))
 
 
 func _vfx(ci: Node2D, f: Dictionary) -> void:
@@ -701,6 +743,7 @@ func _vfx(ci: Node2D, f: Dictionary) -> void:
 
 
 func _paint_front(ci: Node2D) -> void:
+	arts_view.front(ci)
 	for f in w.vfx:
 		if not f["ground"]:
 			_vfx(ci, f)
@@ -763,6 +806,8 @@ func _beams(ci: Node2D, C: Dictionary) -> void:
 
 
 func _paint_glow(ci: Node2D) -> void:
+	if not still:
+		atmosphere.paint_light(ci)
 	if w.cinema.cine != null:
 		_beams(ci, w.cinema.cine)
 	for E in lighting.emissive:

@@ -42,6 +42,16 @@ func _left(sheet: String, frame: String):   # casts with their own left-facing d
 	return null
 
 
+## Alex keeps one gesture per line: the page's 32-bit hash of the text
+static func _gesture(s: String, k: int) -> int:
+	var h := 0
+	for i in s.length():
+		var c := s.unicode_at(i)
+		for u in ([c] if c < 0x10000 else [0xD800 + ((c - 0x10000) >> 10), 0xDC00 + ((c - 0x10000) & 0x3FF)]):
+			h = (h * 31 + u) & 0xFFFFFFFF
+	return absi(h - 0x100000000 if h >= 0x80000000 else h) % k
+
+
 func _carry() -> bool:      ## level rule player.appearance: the board under the arm
 	for r in w.nn(w.LV.get("appearance"), []):
 		if (not r.get("character") or r["character"] == w.hero) and r.has("carry") and w.cond(r.get("if")):
@@ -69,6 +79,13 @@ func hero() -> Dictionary:
 	if not ca.is_empty():
 		return ca
 	var sheet := hero_sheet()
+	var R = w.room
+	if R.hero_sprite and p.pose == null and not (R.hero_outfit_until and w.flags.get(R.hero_outfit_until)) and not c.tables["spr"].has(R.hero_sprite):
+		var A = c.meta(R.hero_sprite)      # a cast sheet with the role "hero": hospital clothes
+		if A and A.get("role") == "hero":
+			var walking: bool = p.vx * p.vx + p.vz * p.vz > 400 and p.on
+			var fr: Array = A["anims"]["walk" if walking else "idle"]
+			return make("nsh", R.hero_sprite, fr[int(floor(p.anim)) % fr.size() if walking else 0], p.face, A)
 	var S: Dictionary = c.sheet("spr", sheet)
 	if S.is_empty():
 		return {}
@@ -88,6 +105,10 @@ func hero() -> Dictionary:
 	var n := "idle%d" % (int(floor(t * 5)) % 7)
 	if w.hero == "alex" and po != null and po["hold"] and (S.has(po["n"]) or S.has(po["n"] + "0")):   # scripted story poses win over board and air states
 		n = _posed(sheet, po) if S.has(po["n"] + "0") else po["n"]
+	elif w.board_fx != null and p.on and S.has(w.board_fx["n"] + "0") and t - w.board_fx["t0"] < 0.4 and p.vx * p.vx + p.vz * p.vz < 3600:      # board down or up
+		n = w.board_fx["n"] + str(mini(count("spr", sheet, w.board_fx["n"]) - 1, int(floor((t - w.board_fx["t0"]) / 0.2))))
+	elif w.turn_fx != null and S.has("turn0") and not mv and not p.board and p.on and t - w.turn_fx["t0"] < count("spr", sheet, "turn") / 8.0:
+		return make("spr", sheet, "turn%d" % mini(count("spr", sheet, "turn") - 1, int(floor((t - w.turn_fx["t0"]) * 8))), w.turn_fx["to"])
 	elif p.board and w.room.data.get("skate") and not w.sk.is_empty():
 		if not p.on:
 			n = "ollie%d" % (1 if p.vy > 320 else (2 if p.vy > 60 else (3 if p.vy > -200 else 4)))
@@ -106,6 +127,20 @@ func hero() -> Dictionary:
 		n = ["jab1_", "jab2_", "cross"][p.atk["n"]] + str({"wind": 1, "act": 2}.get(p.atk["ph"], 3))
 	elif p.atk != null:
 		n = {"wind": "talk", "act": "interact"}.get(p.atk["ph"], "walk0")
+	elif p.cast != null or p.channel != null or p.lunge != null:
+		var C = p.cast if p.cast != null else p.channel
+		var key = w.nn(C["a"].get("art"), {}).get("hero_anim") if C != null else null
+		if key is Dictionary:
+			key = key.get(w.hero)
+		var ct: float = C["t"] if C != null else 1.0
+		if key and S.has(key + "0"):
+			n = key + str(mini(count("spr", sheet, key) - 1, int(floor(ct * 12))))
+		elif p.lunge != null:
+			n = "run%d" % (int(floor(t * 22)) % 8)
+		elif S.has("cast0"):
+			n = "cast" + str(mini((6 if w.hero == "evan" else count("spr", sheet, "cast")) - 1, int(floor((p.cast["t"] if p.cast != null else 1.0) * 24))))
+		else:
+			n = "interact"
 	elif p.dash != null:
 		n = "run%d" % (int(floor(t * 22)) % 8)
 	elif not p.on:
@@ -123,7 +158,8 @@ func hero() -> Dictionary:
 	elif po != null and S.has(po["n"] + "0"):
 		n = _posed(sheet, po)
 	elif not w.dlg.is_empty() and w.dlg[0]["who"] == w.hero_name() and S.has("talk0"):
-		n = "talk%d" % (int(floor(t * 6)) % count("spr", sheet, "talk"))
+		var k := count("spr", sheet, "talk")
+		n = "talk%d" % (_gesture(w.dlg[0]["s"], k) if w.hero == "alex" else int(floor(t * 6)) % k)
 	elif w.hero == "alex" and _carry() and S.has("carry_idle0"):
 		n = "carry_idle%d" % (int(floor(t * 0.5)) % count("spr", sheet, "carry_idle"))
 	if w.hero == "evan" and c.sheet("spr", "evan_attacks").has(n):
@@ -152,6 +188,9 @@ func staged(ref) -> bool:
 
 
 func npc(n) -> Dictionary:
+	var booth = w.prop(n.booth_prop) if n.booth_prop else null
+	if booth and booth.composite:       # painted together with his booth
+		return {}
 	var ca := cine_pose(w.cinema.actor_for(n.id), n.face)
 	if not ca.is_empty():
 		return ca

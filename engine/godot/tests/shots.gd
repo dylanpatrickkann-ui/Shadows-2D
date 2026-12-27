@@ -60,6 +60,7 @@ func _initialize() -> void:
 		root2.add_child(hd)
 		hd.setup(w, assets)
 		hd.hidden_ui = w.nn(j.get("hide_ui"), false)
+		st.still = hd.hidden_ui
 		st.render()
 		ov.render()
 		hd.queue_redraw()

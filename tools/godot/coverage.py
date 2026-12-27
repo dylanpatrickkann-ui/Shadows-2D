@@ -141,8 +141,6 @@ class Level:
         self.effects(J.get("skip_end"))
         if J.get("dialogue"):
             self.dialogue(J["dialogue"])
-        if any(p.get("booth") for p in (J.get("poses") or {}).values()):
-            self.gap["look"]["seated booth pose"] += 1
 
     def ai(self, d):
         for s in filter(None, (d.get("states") or {}).values()):

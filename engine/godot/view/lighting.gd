@@ -194,6 +194,15 @@ func _reach(L: Dictionary, x: float, y: float) -> float:
 	return f
 
 
+## brightness of the air at a point (dust shows where light falls)
+func sample(x: float, y: float) -> float:
+	var m: float = (ambient[0] + ambient[1] + ambient[2]) / 3
+	for L in src:
+		var k: float = level(L) * _reach(L, x, y)
+		m += -k * m if L["neg"] else (L["col"][0] + L["col"][1] + L["col"][2]) / 3 * k
+	return m
+
+
 ## modulate of one character or prop at a world point
 func tint(x: float, y: float, kind: String) -> Color:
 	if cfg == null:

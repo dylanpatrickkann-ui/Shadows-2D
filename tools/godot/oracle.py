@@ -84,7 +84,7 @@ TABLES = r"""(()=>{
  const sets=o=>{const r={};for(const k in o){const L=[];calls.forEach((c,i)=>{if(c.out===o[k])L.push(i)});if(L.length)r[k]=L}return r};
  const levels={};for(const id in LEVEL_BY_ID){const L=LEVELS[LEVEL_BY_ID[id]];if(!L)continue;const o={key:LEVEL_BY_ID[id]};for(const k in L)if(k!=='rooms'&&typeof L[k]!=='function'&&L[k]!==undefined&&L[k]!==null)o[k]=L[k];
    o.styles={};for(const r in L.rooms)o.styles[r]={d:L.rooms[r].d,grid:L.rooms[r].grid};levels[id]=o}
- const meta={};for(const k in META){const m=META[k];if(!m||typeof m!=='object'||Array.isArray(m)||(!m.anims&&m.cell==null))continue;const o={};for(const f of ['cell','cw','ax','ay','res','anims','fps','hold_last','no_mirror','no_shadow','restart_on_change','role','seating'])if(m[f]!==undefined)o[f]=m[f];
+ const meta={};for(const k in META){const m=META[k];if(!m||typeof m!=='object'||Array.isArray(m)||(!m.anims&&m.cell==null))continue;const o={};for(const f of ['cell','cw','ax','ay','res','anims','fps','hold_last','no_mirror','no_shadow','restart_on_change','role','seating','eye'])if(m[f]!==undefined)o[f]=m[f];
    if(m._cast)o._cast=m._cast;meta[k]=o}
  return {levels,atlases,spr:sets(SPR),nsh:sets(NSH),ns:sets({npc:NS}).npc||[],chk:sets({chk:CHK}).chk||[],castset:sets(CASTSET),meta,
    kit_images:ENVIMG().map(i=>AM.byImg.get(i)||null),anims:HANIM,propr:PROPR,charmap:CHARMAP,charname:CHARNAME,npcgest:NPCGEST,keyname:KEYNAME,
@@ -258,9 +258,10 @@ def do_frames(rooms):
     print(f"{len(jobs)} pictures in {out.relative_to(ROOT)}")
 
 
-BACKDROP = r"""(async()=>{const id=%s,rn=%s,k=LEVEL_BY_ID[id];begin(k);enter(rn);await AM.pinAll();const R=room,bg=drawBg(rn),w=Math.max(bg.width/(bg.res||1),W),c=document.createElement('canvas');c.width=w*2;c.height=H*2;
- const g=c.getContext('2d');g.imageSmoothingQuality='high';if(DAYFLOOR[R.d]&&R.d!=='diner'){const sk=R.env&&R.env.sky?hSky(rn):skyFor(rn);g.drawImage(sk,0,0,sk.width*2,sk.height*2)}
- g.imageSmoothingEnabled=false;g.drawImage(bg,0,0,bg.width/(bg.res||1)*2,bg.height/(bg.res||1)*2);return c.toDataURL('image/webp',1)})()"""
+BACKDROP = r"""(async()=>{const id=%s,rn=%s,k=LEVEL_BY_ID[id];begin(k);enter(rn);await AM.pinAll();const R=room,bg=drawBg(rn),out={par:0,sky:null};
+ const put=(im,k,sm)=>{const c=document.createElement('canvas');c.width=im.width/k*2;c.height=im.height/k*2;const g=c.getContext('2d');g.imageSmoothingEnabled=sm;g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/webp',1)};
+ if(DAYFLOOR[R.d]&&R.d!=='diner'){const E=R.env&&R.env.sky;out.par=E?R.env.par:.25;out.sky=put(E?hSky(rn):skyFor(rn),1,true)}
+ out.bg=put(bg,bg.res||1,false);return out})()"""
 
 
 def do_backdrops():
@@ -269,13 +270,19 @@ def do_backdrops():
     tables = json.loads((ROOT / "engine/godot/tables/engine_tables.json").read_text(encoding="utf-8"))["levels"]
     out = ROOT / "engine/godot/data/backdrops"
     out.mkdir(parents=True, exist_ok=True)
+    par = {}
     with page(scale=2) as ev:
         for lv in CAMPAIGN:
             J = json.loads((ROOT / f"content/levels/{lv}/{lv}.level.json").read_text(encoding="utf-8"))
             for r in J["rooms"]:
                 if not r.get("painted") and tables[lv]["styles"][r["id"]]["d"] != "kit":
-                    (out / f"{lv}__{r['id']}.webp").write_bytes(base64.b64decode(ev(BACKDROP % (json.dumps(lv), json.dumps(r["id"]))).split(",", 1)[1]))
+                    q = ev(BACKDROP % (json.dumps(lv), json.dumps(r["id"])))
+                    (out / f"{lv}__{r['id']}.webp").write_bytes(base64.b64decode(q["bg"].split(",", 1)[1]))
+                    if q["sky"]:        # moves at its own speed behind the street
+                        (out / f"{lv}__{r['id']}__sky.webp").write_bytes(base64.b64decode(q["sky"].split(",", 1)[1]))
+                    par[f"{lv}__{r['id']}"] = q["par"]
                     print("baked", lv, r["id"])
+    (out / "parallax.json").write_text(json.dumps(par))
 
 
 # The recorded inputs again, drawing every frame at render scale 2. Raster is asynchronous in Chrome: groups of 30 frames are
@@ -308,6 +315,32 @@ def do_moments():
         print("moment", m["name"], m["what"])
 
 
+STRIP = r"""(async()=>{const T=%s,every=%d,k=LEVEL_BY_ID[T.level],out=[];HERO=T.start.hero;begin(k);window.__seed(T.seed);let ki=0;await AM.pinAll();
+ for(let i=0;i<T.n-1;i++){while(ki<T.keys.length&&T.keys[ki][0]===i){press(T.keys[ki][1],T.keys[ki][2]===1);ki++}
+  step(T.dt);updateAmbientProps();camFrame();if(CX&&CX.phase==='out'&&CX.want&&!CX.snap&&S.cine===CX.C)CX.snap={width:0,height:0};if(LEVEL!==k||!running)break;
+  if(i%%every===every-1&&!CX){const r=window.__rng();draw();await AM.pinAll();draw();window.__seed(r);out.push([i,cv.toDataURL('image/png')]);await new Promise(q=>setTimeout(q,0))}}
+ return out})()"""
+
+
+def do_strip(levels):
+    """A frame of the page every 150 steps of each recording (build/godot/strip_js), and the job for tests/shots.gd that draws the same
+    steps in Godot: tests/godot/test_godot.py --strip compares them."""
+    import base64
+    import shutil
+    every, job = 150, []
+    shutil.rmtree(OUT / "strip_js", ignore_errors=True)
+    (OUT / "strip_js").mkdir(parents=True)
+    for lv in levels or CAMPAIGN:
+        T = json.loads(gzip.decompress((GOLD / f"{lv}.trace.json.gz").read_bytes()))
+        T = {**{k: T[k] for k in ("level", "start", "seed", "dt", "keys")}, "n": len(T["states"])}
+        with page(scale=2) as ev:
+            for i, url in ev(STRIP % (json.dumps(T), every)):
+                (OUT / "strip_js" / f"{lv}@{i}.png").write_bytes(base64.b64decode(url.split(",", 1)[1]))
+                job.append({"name": f"{lv}@{i}", "level": lv, "replay": i})
+        print("strip", lv, flush=True)
+    (OUT / "strip.job.json").write_text(json.dumps(job))
+
+
 def do_perf(levels):
     out = {}
     for lv in levels or ["haven_morning"]:
@@ -336,6 +369,8 @@ if __name__ == "__main__":
         do_geometry()
     elif cmd == "moments":
         do_moments()
+    elif cmd == "strip":
+        do_strip(rest)
     elif cmd == "perf":
         do_perf(rest)
     elif cmd == "frames":

@@ -102,7 +102,10 @@ func _script_do(Q: Dictionary, R: Dictionary, k: String, v) -> bool:
 		"pose":
 			p.pose = w.make_pose(v, true) if v != null else null
 		"face":
-			p.face = -1 if v == "left" else 1
+			var f := -1 if v == "left" else 1
+			if w.hero == "alex" and f != p.face and p.on and not p.board:
+				w.turn_fx = {"t0": w.t, "to": f}
+			p.face = f
 		"go":
 			var sp = w.rooms[v["room"]].spawns.get(v["spawn"]) if w.rooms.has(v["room"]) else null
 			if sp:

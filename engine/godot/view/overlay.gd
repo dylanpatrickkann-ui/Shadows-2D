@@ -114,8 +114,10 @@ func _figure(e: Dictionary, a: float) -> void:
 			var n = w.npc(e["npc"])
 			if n == null or not w.npcs_here().has(n):
 				return
-			var M: Dictionary = w.nn(w.c.meta(n.sheet) if n.sheet else null, {})
-			var em = M.get("eye") if e["auto"] else null
+			var em = null
+			for k in [n.sheet, n.actor]:
+				if em == null and k and e["auto"]:
+					em = w.nn(w.c.meta(k), {}).get("eye")
 			var s := _at(n.x + n.face * (em[0] if em else 3.0), 300 + n.z - n.y - (em[1] if em else e["dy"]))
 			var c := Color(e["color"] if e["color"] else "#ff3030")
 			draw_texture_rect(glow, Rect2(s.x - 7 * z, s.y - 7 * z, 14 * z, 14 * z), false, Color(c, 0.7 * a))

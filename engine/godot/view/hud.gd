@@ -237,16 +237,25 @@ func _labels(C) -> void:
 		if e.dead and not e.say:
 			continue
 		var h: float = 40.0 if e.ai == null else w.nn(w.combat.look(e).get("h"), 62.0)
-		var at := world(e.x, FT + e.z - (e.y if e.ai == null or e.fly else e.y - e.ty) - h)
-		if not e.dead and e.ph == "tell" and w.combat.look(e).get("tell_mark") != false:
-			text("!", at.x, at.y - 10, "o7", 18, "#ffd060" if int(floor(w.t * 12)) % 2 else "#ff7040", 1)
-		if not e.dead and e.boss == null and not e.yielded and e.hp < e.max_hp and not w.combat.look(e).get("no_hp_bar"):
-			rect(at.x - 21, at.y - 8, 42, 6, Color(0.047, 0.035, 0.07, 0.8))
-			rect(at.x - 20, at.y - 7, 40 * maxf(0.0, e.hp) / e.max_hp, 4, "#d0703c")
+		var z: float = w.V["zoom"]      # marks on an enemy belong to the world and grow with the camera
+		draw_set_transform(world(e.x, FT + e.z - (e.y if e.ai == null or e.fly else e.y - e.ty) - h), 0, Vector2(z, z))
+		if not e.dead:
+			var K: Dictionary = w.combat.look(e)
+			if e.ph == "tell" and K.get("tell_mark") != false:
+				text("!", 0, -10, "o7", 18, "#ffd060" if int(floor(w.t * 12)) % 2 else "#ff7040", 1)
+			if e.ai != null and e.invuln > 0 and not e.yielded:
+				var rx: float = w.nn(K.get("w"), 26.0) * 0.9
+				draw_set_transform(world(e.x, FT + e.z - (e.y if e.fly else e.y - e.ty) - h / 2), 0, Vector2(z, z * h * 0.6 / rx))
+				draw_arc(Vector2.ZERO, rx, 0, TAU, 48, Color(0.706, 0.549, 1, 0.7), 2.0, true)
+				draw_set_transform(world(e.x, FT + e.z - (e.y if e.fly else e.y - e.ty) - h), 0, Vector2(z, z))
+			if e.boss == null and not e.yielded and e.hp < e.max_hp and not K.get("no_hp_bar"):
+				rect(-21, -8, 42, 6, Color(0.047, 0.035, 0.07, 0.8))
+				rect(-20, -7, 40 * maxf(0.0, e.hp) / e.max_hp, 4, "#d0703c")
 		if e.say:
 			var q := width(e.say["s"], "b6", 13) + 14
-			rect(at.x - q / 2, at.y - 40, q, 22, Color(0.047, 0.035, 0.07, 0.85))
-			text(e.say["s"], at.x, at.y - 24, "b6", 13, "#efe6dc", 1)
+			rect(-q / 2, -40, q, 22, Color(0.047, 0.035, 0.07, 0.85))
+			text(e.say["s"], 0, -24, "b6", 13, "#efe6dc", 1)
+		draw_set_transform(Vector2.ZERO)
 	for n in w.npcs_here():
 		if quiet and w.run == null and w.near_npc(n):
 			var at := world(n.x, FT + n.z - (n.y + 46 if n.sit else 76.0))
@@ -296,17 +305,49 @@ func _narrator() -> void:
 		text(ls[i], W / 2, H + 3 - h + i * 22, "b4i", 17, "#e8dccb", 1)
 
 
+## what someone wears, for the portrait: the room's rule for the hero, the level's outfit, else the character's own
+## (design/rules/character-appearance.md). Others only when their costume asks for it.
+func _costume(who: String):
+	var L: Dictionary = w.c.data["COSTUMES"]
+	var mine := L.keys().filter(func(k): return L[k]["character"] == who)
+	var worn := func(field, v): return mine.filter(func(k): return v and w.nn(L[k].get("legacy"), {}).get(field) == v)
+	if who != w.hero:
+		for n in w.npcs_here():
+			for k in mine:
+				if n.actor and w.nn(L[k].get("portraits"), {}).get("from_npc") and w.nn(w.nn(L[k].get("legacy"), {}).get("actors"), []).has(n.actor):
+					return L[k]
+		return null
+	var R = w.room
+	var q: Array = worn.call("hero_sprite", null if R.hero_outfit_until and w.flags.get(R.hero_outfit_until) else R.hero_sprite) + worn.call("hero_outfit", R.hero_outfit)
+	for r in w.nn(w.LV.get("appearance"), []):
+		if q.is_empty() and (not r.get("character") or r["character"] == who) and r.get("outfit") and w.cond(r.get("if")):
+			q = worn.call("outfit", r["outfit"])
+	if q.is_empty():
+		q = mine.filter(func(k): return L[k].get("default"))
+	return L[q[0]] if not q.is_empty() else (L[mine[0]] if not mine.is_empty() else null)
+
+
 func _portrait(d: Dictionary, C):
 	if C != null and not C["portraits"]:
 		return null
-	var set_ = w.c.data["PORT"]["chars"].get(d.get("pc")) if d.get("pc") else null
-	if set_ == null:
+	var who = d.get("pc")
+	var all: Dictionary = w.c.data["PORT"]["chars"]
+	if not who or not all.has(who):
 		return null
 	var x = d.get("pe")
-	if x and set_.has(x):
-		return set_[x]
-	var n = set_.get("neutral")
-	return n if n and not n.get("explicit") else null
+	var cos = _costume(who)
+	var P: Dictionary = w.nn(cos.get("portraits"), {}) if cos else {}
+	var S: Dictionary = w.nn(all.get(w.nn(P.get("set"), who)), {})
+	var plain := func(k): return S[k] if S.has(k) and not S[k].get("explicit") else null
+	if x and P.get("map") and S.has(P["map"].get(x)):
+		return S[P["map"][x]]
+	var pre: String = w.nn(P.get("prefix"), "")
+	if pre and S.has(pre + str(x if x else "neutral")):
+		return S[pre + str(x if x else "neutral")]
+	match P.get("fallback"):
+		"none": return null
+		"costume_neutral": return plain.call(pre + "neutral")
+	return S[x] if x and S.has(x) else plain.call("neutral")
 
 
 func _dialogue(d: Dictionary, C) -> void:
@@ -399,7 +440,8 @@ func _phone(P: Dictionary) -> void:
 	if P.get("frame"):
 		var a: float = q[1][0] - q[0][0]
 		var b: float = q[3][1] - q[0][1]
-		_kit(P["frame"], Rect2(o.x - a * 0.075, o.y - b * 0.055, a * 1.15, b * 1.11))
+		var R = P.get("frame_rect")
+		_kit(P["frame"], Rect2(R[0], R[1], R[2], R[3]) if R else Rect2(o.x - a * 0.075, o.y - b * 0.055, a * 1.15, b * 1.11))
 	draw_set_transform_matrix(Transform2D(ex, ey, o))
 	if P.get("screen"):
 		_kit(P["screen"], Rect2(0, 0, 300, 540))

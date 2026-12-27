@@ -97,6 +97,8 @@ var st_t := 4.0
 var bails := 0
 var wipes := 0
 var sk := {}
+var board_fx = null         ## {n, t0}: Alex puts the board down or picks it up (pictures only)
+var turn_fx = null          ## {t0, to}: a scripted standing turn
 var fx := []
 var pops := []
 var stat := {}
@@ -304,6 +306,8 @@ func start_level(id: String, carry = null, from = null) -> bool:
 	snap_cam()
 	t = 0.0
 	last_tap = {"k": "", "t": -9.0}
+	board_fx = null
+	turn_fx = null
 	var gt = LV.get("goalText")
 	if gt:
 		var ti = LV.get("title")
@@ -607,6 +611,7 @@ func step(dt: float) -> void:
 		pressed["board"] = false
 	if pressed.get("board") and hero == "alex":
 		p.board = not p.board
+		board_fx = {"n": "board_set" if p.board else "board_off", "t0": t}
 		if room.data.get("skate") and p.board:
 			sk = {}
 		say_toast("Board down. Hold a direction to push." if p.board else "Board up.", 1.4)
@@ -1400,7 +1405,10 @@ func _effect(k: String, v, src) -> void:
 			say_toast("Goal: " + str(v), 3.2)
 			events.hook("objective")
 		"board":
-			p.board = v is bool and v or v is String and v == "on"
+			var on: bool = v is bool and v or v is String and v == "on"
+			if on != p.board:
+				board_fx = {"n": "board_set" if on else "board_off", "t0": t}
+			p.board = on
 			if p.board:
 				dis.erase("board")
 		"fade":
