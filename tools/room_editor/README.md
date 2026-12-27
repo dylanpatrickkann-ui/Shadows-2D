@@ -180,6 +180,9 @@ and the room reloads on stop; configurations are saved in `design/playtest/`.
     the file.
   - If the file changed on disk (another tool, a `git pull`), the save is refused: *Export* your draft, *Reload disk*,
     redo.
+- **Play in Godot** opens the room in the real game with your unsaved edits, and leaves it open: press the button again, or save, and it carries on
+  with the new content where the hero stands. In the Director tab, **Godot** plays the saved cinematic. Needs Godot 4.7 or later; an unzipped download in
+  your Downloads folder is found by itself (`python tools/godot/preview.py --find`).
 - **Playtest** runs the room with normal game controls. *Stop* resets the game state and keeps your edits.
 
 ## Source ownership (generated rooms)

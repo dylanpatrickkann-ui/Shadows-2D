@@ -45,8 +45,8 @@ The recordings cover one route through the story and random fights. They do not 
 
 They stay the authoring tools and are unchanged: they write `content/`, and Godot reads the same files.
 
-- Preview in Godot: run `python tools/godot/watch.py` beside `godot --path engine/godot -- --level <id> [--cinematic <id>] --watch`. A save shows in
-  the game about 3 seconds later.
+- Preview in Godot: the Studio's "Play in Godot" button, or `python tools/godot/preview.py <level> [--room r | --cinematic c]`. Unsaved Studio edits are
+  included; the window stays open and follows.
 - Their built-in previews still embed the page, so the page stays in the repository as the preview engine for now (roadmap phase 5).
 
 ## Rules during the transition

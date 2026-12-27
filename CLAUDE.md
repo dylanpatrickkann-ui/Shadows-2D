@@ -21,7 +21,8 @@ Read `README.md` for the layout and the four rules. Short version:
   HTTP from the repo root: `python -m http.server 8000` → `http://localhost:8000/engine/prototype/index.html`.
   `python tools/build_prototype.py --dist build/dist` makes a self-contained folder (page + only the artwork it uses).
 - Read and edit `engine/prototype/index.code.html` instead: the same code before the masters are injected. Name images
-  through the asset manager (`loadAtlas(META.x,'@asset:…')`, `LAZY_CASTS`, `AM.img('@asset:…')`), never `data:` URLs.
+  through the asset manager (`AM.img('@asset:…')`), never `data:` URLs. Levels, sheets, casts and kits are never registered in code:
+  `art/registry.json`, `content/level_registry.json`, `tools/registry.py` (`design/rules/art-registry.md`).
 - Level, dialogue and atlas data are NOT edited inside the engine: their masters are the files listed in
   `tools/proto_map.py` (`content/levels/...`, `art/atlases/prototype/*.json`), and the build injects them.
 - After editing code or masters, run `python tools/build_prototype.py` to rebuild the playable `index.html`.
@@ -81,6 +82,7 @@ Read `README.md` for the layout and the four rules. Short version:
 - Author's decisions 2026-12-26: desktop only, Steam-compatible; the transition is finished before anything else (Act II work paused).
   Start at `design/godot/README.md`; runtime `engine/godot/`, exporter and reference recorder `tools/godot/`.
 - Any change to page behaviour: fix it in both engines, record again (`tools/godot/oracle.py`), then `python tests/godot/test_godot.py` must print OK.
+- See a change in Godot: `python tools/godot/preview.py <level> [--room r | --cinematic c]`, or the Studio's "Play in Godot" button.
 - Never hand-make a scene, level or resource in Godot: everything comes from `content/` and `art/` through `tools/godot/build_content.py`.
 
 ## Workflow

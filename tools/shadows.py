@@ -139,6 +139,7 @@ def cmd_build(a):
 # ---------------------------------------------------------------- test
 SUITES = [  # name, command, quick?
     ("validate", [PY, "tools/validate.py"], True),
+    ("levels and artwork register themselves", [PY, "tests/registry/test_registry.py"], True),
     ("validator rules", [PY, "tests/validator/test_v4_rules.py"], True),
     ("painted camera bounds", [PY, "tests/validator/test_camera_painted_bounds.py"], True),
     ("ai context", [PY, "tests/ai_context/test_build_ai_context.py"], True),

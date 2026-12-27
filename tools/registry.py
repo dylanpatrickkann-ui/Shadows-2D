@@ -169,7 +169,7 @@ def _logical(m):
     return m
 
 
-def runtime_tables(root=ROOT):
+def runtime_tables(root=ROOT, drafts=None):
     """levels, atlases (sheets with their grids), the name -> sheets lists (spr, nsh, ns, chk, castset), character meta and kit images."""
     R, reg = art(root), _read(root, "content/level_registry.json")
     M = {k: v for k, v in _read(root, PROTO + "atlas_meta.json").items()}
@@ -229,7 +229,7 @@ def runtime_tables(root=ROOT):
     keep = ("cell", "cw", "ax", "ay", "res", "anims", "fps", "hold_last", "no_mirror", "no_shadow", "restart_on_change", "role", "seating", "eye", "_cast")
     levels = {}
     for i, f in level_files(root).items():
-        J = _read(root, f)
+        J = (drafts or {}).get(i) or _read(root, f)
         levels[i] = level_settings(J, reg) | {"styles": room_styles(J, reg)}
     kits = kit_data(root, R)
     anims = {}

@@ -12,7 +12,8 @@ must print OK. Launch the Studio with `./shadows studio` (usage: `tools/room_edi
 ## 1. Create a room
 
 - Master: the level file `content/levels/<level>/<level>.level.json`, `rooms[]`. New level: `python tools/new.py level
-  <id> --name "..."` (copies `content/levels/_template_level/`; fill `brief.md` first).
+  <id> --name "..."` (a small street you can play at once; both engines find it by its folder, `design/rules/art-registry.md`; fill `brief.md` first).
+- Try it in the game: Studio button **Play in Godot** (your unsaved edits included).
 - Studio **Rooms** tab: new room from a template, exits and spawns in both directions; **Assets** tab for kit frames;
   **Prefabs** for reusable groups. Rooms owned by a layout generator show their owner: port edits into the generator
   or adopt the room (`python tools/generated_guard.py adopt <file>#room:<id>`).

@@ -239,8 +239,18 @@ $('save').onclick = async () => {
     revision = d.revision; saved = JSON.stringify(doc); flags();
     if (!d.unchanged) { try { const fresh = await api('/api/level?path=' + encodeURIComponent(path)); meta.ownership = fresh.ownership || {}; ownerBadge(); } catch (e) { /* advisory */ } }
     note(d.unchanged ? 'Nothing to save: the file on disk already matches (left untouched).' : 'Saved ' + path + '\nContent validation passed. Review git diff before committing.\n' + d.validation);
+    if (!d.unchanged) godot({ only_if_open: true });
   } catch (e) { note(e.message); } finally { busy = false; $('save').disabled = false; }
 };
+// The real game (Godot) next to the Studio: the open level goes over as it is, saved or not. After that, saving updates the window too.
+async function godot(extra = {}) {
+  if (!doc) return; const quiet = extra.only_if_open; if (!quiet) { $('godot').disabled = true; note('Opening the room in Godot… (the first time takes about a minute)'); }
+  try {
+    const r = await post('/api/godot', { path, level: doc.id, room: $('room').value, document: doc, ...extra });
+    if (r.state !== 'closed') note(r.state === 'opened' ? 'Godot is opening. Leave it open: press the button again or save, and it carries on with the new content.' : 'Godot updated.');
+  } catch (e) { note(e.message); } finally { $('godot').disabled = false; }
+}
+$('godot').onclick = () => godot();
 $('export').onclick = () => download(new Blob([JSON.stringify(doc, null, 2) + '\n'], { type: 'application/json' }), path.split('/').at(-1));
 function download(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 
@@ -610,6 +620,7 @@ window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault()
 
 // ---------- module host (window.Studio): panels for the asset browser, prefabs, rooms, AI tools, and future editors ----------
 const Studio = window.Studio = {
+  godot,
   modules: [], listeners: {},
   on(ev, fn) { (this.listeners[ev] ||= []).push(fn); },
   emit(ev, data) { for (const fn of this.listeners[ev] || []) { try { fn(data); } catch (err) { console.error(err); } } },

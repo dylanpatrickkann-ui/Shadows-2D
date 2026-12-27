@@ -252,6 +252,26 @@ def save_level(rel, revision, document):
     return {'revision': digest(data), 'validation': report}
 
 
+# ---------------------------------------------------------------- the same level in the Godot game
+GODOT_LOCK = threading.Lock()
+
+
+def play_in_godot(req):
+    sys.path.insert(0, str(ROOT / 'tools/godot'))
+    import preview as G
+    doc = req.get('document')
+    if doc is not None:
+        p = level_path(req['path'])
+        check_document(doc, json.loads(p.read_bytes()))
+    with GODOT_LOCK:
+        if req.get('only_if_open') and not G.open_now():
+            return {'state': 'closed'}
+        try:
+            return {'state': G.show(req['level'], req.get('room'), req.get('cinematic'), doc)}
+        except G.NotReady as e:
+            raise ValueError(str(e))
+
+
 # ---------------------------------------------------------------- engine preview (the real game renderer)
 def level_keys(code):
     """level id -> LEVELS key (content/level_registry.json)."""
@@ -933,6 +953,8 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/api/save':
                 with WRITE_LOCK:
                     return self.send(save_level(req['path'], req['revision'], req['document']))
+            if route == '/api/godot':      # the open level, saved or not, in the Godot game (tools/godot/preview.py)
+                return self.send(play_in_godot(req))
             if route == '/api/validate':
                 p = level_path(req['path'])
                 try:

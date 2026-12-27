@@ -19,9 +19,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools/godot")]
 import build_content as bc  # noqa: E402
+from preview import find_godot  # noqa: E402
 
 GD, OUT = ROOT / "engine/godot", ROOT / "build/godot/export"
-GODOT = os.environ.get("GODOT") or shutil.which("godot")
+GODOT = find_godot()
 NAME = {"windows": "Shadows2D.exe", "linux": "Shadows2D.x86_64", "macos": "Shadows2D.zip"}
 
 
@@ -87,6 +88,8 @@ def main():
     packs = json.loads((GD / "data/packs.json").read_text(encoding="utf-8"))
     (OUT / "content.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     plays(OUT / "content.json")
+    if "--content-only" in sys.argv:        # the check alone (CI)
+        return 0
     files = {"data/content.json": OUT / "content.json", "data/packs.json": GD / "data/packs.json"}
     for p in sorted(artwork(data)):
         files["data/" + packs[p][0] if p in packs else p] = GD / "data" / packs[p][0] if p in packs else ROOT / p

@@ -39,6 +39,33 @@ def level():
             ]}
 
 
+class PlayInGodotTests(unittest.TestCase):
+    """The button's server side: the open draft goes to the game, the master is never written (tools/godot/preview.py)."""
+    def test_draft_goes_to_the_game_and_the_file_stays(self):
+        sys.path.insert(0, str(ROOT / "tools/godot"))
+        import preview as G
+        rel = "content/levels/level1_errand/level1_errand.level.json"
+        before = (ROOT / rel).read_bytes()
+        doc = json.loads(before)
+        doc["rooms"][0]["name"] = "Draft"
+        sent = []
+        with patch.object(G, "show", lambda *a: sent.append(a) or "opened"):
+            r = server.play_in_godot({"path": rel, "level": doc["id"], "room": doc["rooms"][0]["id"], "document": doc})
+        self.assertEqual(r, {"state": "opened"})
+        self.assertEqual((sent[0][0], sent[0][3]["rooms"][0]["name"]), (doc["id"], "Draft"))
+        self.assertEqual((ROOT / rel).read_bytes(), before)
+
+    def test_saving_does_not_open_a_window(self):
+        self.assertEqual(server.play_in_godot({"level": "level1_errand", "only_if_open": True}), {"state": "closed"})
+
+    def test_a_missing_godot_is_explained(self):
+        sys.path.insert(0, str(ROOT / "tools/godot"))
+        import preview as G
+        with patch.object(G, "find_godot", lambda: None), self.assertRaises(ValueError) as e:
+            server.play_in_godot({"level": "level1_errand"})
+        self.assertIn("Downloads", str(e.exception))
+
+
 class RoomPatchTests(unittest.TestCase):
     def base(self, L, room="a"):
         return RP.canon_sha(next(r for r in L["rooms"] if r["id"] == room))

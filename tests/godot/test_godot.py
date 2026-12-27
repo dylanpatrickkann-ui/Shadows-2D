@@ -20,7 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GD, OUT = ROOT / "engine/godot", ROOT / "build/godot"
-GODOT = os.environ.get("GODOT") or shutil.which("godot") or shutil.which("godot4")
+sys.path.insert(0, str(ROOT / "tools/godot"))
+from preview import find_godot  # noqa: E402
+
+GODOT = find_godot()
 # content the runtime skips and reports today (design/godot/COMPATIBILITY.md); any other name fails the run. Shorten it as they are ported.
 KNOWN_GAPS: set[str] = set()
 failed = []

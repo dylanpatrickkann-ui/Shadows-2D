@@ -14,6 +14,7 @@ var only := {}              ## tests: the files a build carries; anything else c
 var pending := {}           ## path -> [task id, box]
 var regions := {}
 var packs := {}             ## sheet path -> [file, cell w, cell h, columns, boxes]: sheets without their empty space
+var seen_at := {}           ## path -> time of the file that was read
 var sizes := {}             ## path -> bytes on the graphics card
 
 
@@ -25,8 +26,25 @@ func _init(content) -> void:
 	root = "res://" if OS.has_feature("template") else ProjectSettings.globalize_path("res://").path_join("../..").simplify_path()
 
 
+func _file(path: String) -> String:
+	return "res://data/" + packs[path][0] if packs.has(path) else root.path_join(path)
+
+
+## the content was written again (live preview): forget what was looked up, and the pictures whose file changed
+func fresh() -> void:
+	regions = {}
+	missing = {}
+	if FileAccess.file_exists("res://data/packs.json"):
+		packs = JSON.parse_string(FileAccess.get_file_as_string("res://data/packs.json"))
+	for path in tex.keys():
+		var now := FileAccess.get_modified_time(_file(path))
+		if seen_at.get(path, now) != now:
+			bytes -= sizes[path]
+			tex.erase(path)
+
+
 func _decode(path: String, box: Array) -> void:
-	var im := read("res://data/" + packs[path][0] if packs.has(path) else root.path_join(path))
+	var im := read(_file(path))
 	if im != null:
 		if im.get_format() != Image.FORMAT_RGBA8:
 			im.convert(Image.FORMAT_RGBA8)
@@ -80,6 +98,8 @@ func _finish(path: String) -> void:
 	tex[path] = ImageTexture.create_from_image(q[1][0])
 	sizes[path] = q[1][0].get_data_size()
 	bytes += sizes[path]
+	if not OS.has_feature("template"):
+		seen_at[path] = FileAccess.get_modified_time(_file(path))
 	if not used.has(path):
 		used[path] = serial
 

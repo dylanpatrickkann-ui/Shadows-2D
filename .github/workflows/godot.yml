@@ -1,0 +1,50 @@
+name: Godot runtime
+# The Godot game against the recordings of the page: every Act I level and the whole act step by step, room geometry, saves, gamepad map,
+# and the content a build would carry. Headless, nothing is committed (tests/godot/README.md).
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - 'content/**'
+      - 'art/registry.json'
+      - 'art/atlases/**'
+      - 'engine/**'
+      - 'tools/godot/**'
+      - 'tools/registry.py'
+      - 'tools/build_prototype.py'
+      - 'tools/proto_map.py'
+      - 'tools/cinefx.py'
+      - 'tools/atlas_trim.py'
+      - 'tests/godot/**'
+      - 'tests/registry/**'
+      - '.github/workflows/godot.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: godot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHROME_EXECUTABLE: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow numpy jsonschema playwright
+      - name: Godot 4.7.2
+        run: |
+          curl -sSfL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  godot.zip" | sha256sum -c
+          unzip -q godot.zip -d "$HOME/godot" && rm godot.zip
+          echo "GODOT=$HOME/godot/Godot_v4.7.2-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - run: python tests/registry/test_registry.py
+      - run: python tests/godot/test_godot.py --tables
+      - name: The content of a build plays the whole act
+        run: python tools/godot/export.py --content-only

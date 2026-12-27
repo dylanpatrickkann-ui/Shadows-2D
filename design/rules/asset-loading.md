@@ -24,8 +24,8 @@ overrides the base, for example to point a page at a CDN copy.
 
 ## Authoring stays the same
 
-- Engine code names artwork as `'@asset:<repo path>'`: `loadAtlas(META.x,'@asset:…')`, `LAZY_CASTS`, `LAZY_SHEETS`,
-  `AM.img('@asset:…')` for kits and portraits. The builder no longer inlines these. It checks that every file
+- Sheets, casts and kits are listed in `art/registry.json` ([art-registry.md](art-registry.md)); engine code names the rest as
+  `AM.img('@asset:<repo path>')`. The builder no longer inlines these. It checks that every file
   exists and records `[bytes, width, height]` in `ASSET_INFO`.
 - Level JSON keeps painted plates and composites as plain repo paths (`art/source/...`); the build marks them
   `@asset:`.
@@ -121,10 +121,8 @@ A lean checkout (game, tools, tests; no source boards) is described in `tools/le
 
 ## Adding artwork
 
-- **A new atlas** follows the existing patterns. Use `loadAtlas` for a cast or character sheet, `LAZY_CASTS` for a
-  level cast (rooms that show its characters request it; `lazy_levels` is only an early-fetch hint),
-  or `AM.img(src,'level')` plus `KITS_12.push({k,im,a:AM.byImg.get(im)})` for a kit. The Pillow room renderer
-  (`tools/roomrender/engine.py`) parses these forms.
+- **A new atlas**: casts and kits register themselves, hero sheets get one line in `art/registry.json`
+  ([art-registry.md](art-registry.md)). Rooms that show a cast's characters request it; `lazy_levels` is only an early-fetch hint.
 - **A new painted room** needs nothing extra: its plate is requested when the room or a neighbour is entered.
 
 ## Measurements (2026-12-05, history)

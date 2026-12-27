@@ -4,8 +4,9 @@ extends Node2D
 ##   godot --path engine/godot                          title screen
 ##   godot --path engine/godot -- --level haven_morning  start one level (any id of the bundle)
 ##   godot --path engine/godot -- --level haven_morning --cinematic cine_hm_intervene   preview one cinematic in its room
-##   ... --watch                                         start again whenever data/content.json is rebuilt (Studio preview:
-##                                                      save in the Studio, python tools/godot/watch.py exports, this reloads)
+##   ... --room <id>                                     in that room
+##   ... --watch                                         carry on with the new content whenever the bundle is written again
+##   ... --bundle <file>                                 another bundle than data/content.json (the Studio's: tools/godot/preview.py)
 
 const Content := preload("res://runtime/content.gd")
 const World := preload("res://runtime/world.gd")
@@ -31,6 +32,7 @@ var card = null
 var menu := false            ## the title screen shows
 var watch := -1.0            ## seconds until the bundle is looked at again; < 0 = off
 var stamp := 0
+var bundle := "res://data/content.json"
 var longest_step := 0.033    ## the page's own limit on one step
 var hurt := 0.0
 var meter: Label = null     ## F10: frame times, for the hardware check
@@ -44,7 +46,10 @@ func _ready() -> void:
 			if FileAccess.file_exists(d.path_join("content.pck")):
 				ProjectSettings.load_resource_pack(d.path_join("content.pck"), false)
 	var c := Content.new()
-	if not c.load_bundle():
+	var a := OS.get_cmdline_user_args()
+	if a.has("--bundle"):
+		bundle = a[a.find("--bundle") + 1]
+	if not c.load_bundle(bundle):
 		OS.alert("content.pck is missing or damaged. Verify the game's files and start it again.", "Shadows 2D")
 		get_tree().quit(2)
 		return
@@ -84,7 +89,7 @@ func _ready() -> void:
 			_store()}]
 	if OS.get_cmdline_user_args().has("--watch"):
 		watch = 1.0
-		stamp = FileAccess.get_modified_time("res://data/content.json")
+		stamp = FileAccess.get_modified_time(bundle)
 	menu = not _from_arguments()
 	if menu:
 		_title_rows()
@@ -152,36 +157,60 @@ func _from_arguments() -> bool:
 	var a := OS.get_cmdline_user_args()
 	if a.has("--smoke"):           # build check: draw one level, save the window, leave with 1 if anything was missing
 		_smoke(a[a.find("--smoke") + 1])
-	var i := a.find("--level")
-	if i < 0:
+	var q = world.c.data.get("preview")          # the Studio says what to show inside its bundle
+	if q == null:
+		var arg := func(n): return a[a.find(n) + 1] if a.has(n) else null
+		q = {"level": arg.call("--level"), "room": arg.call("--room"), "cinematic": arg.call("--cinematic")}
+	if q["level"] == null:
 		return false
-	world.autosave = false         # previews never touch the player's save
-	world.hero = world.c.level_table(a[i + 1]).get("party", ["evan"])[0]
-	world.start_level(a[i + 1])
-	var j := a.find("--cinematic")
-	if j >= 0:
-		var id: String = a[j + 1]
-		var J: Dictionary = world.c.data["CINE"][id]
-		world.dlg = []
-		world.run = null
-		world.pc_fade = null
-		world.enter_at(J["room"], world.rooms[J["room"]].spawns.values()[0])
-		world.cinema.queued = null
-		world.cinema.start(id)
+	_preview(q)
 	return true
 
 
+## one room or cinematic, from its start; here: carry on at this place instead (the content changed under the player's feet)
+func _preview(q: Dictionary, here = null) -> void:
+	world.autosave = false         # previews never touch the player's save
+	world.hero = world.c.level_table(q["level"]).get("party", ["evan"])[0]
+	world.start_level(q["level"])
+	if q.get("room") or q.get("cinematic") or here:
+		world.dlg = []
+		world.run = null
+		world.pc_fade = null
+		world.cinema.reset()
+	if q.get("cinematic"):
+		var id: String = q["cinematic"]
+		world.enter_at(world.c.data["CINE"][id]["room"], world.rooms[world.c.data["CINE"][id]["room"]].spawns.values()[0])
+		world.cinema.queued = null
+		world.cinema.start(id)
+	elif here and world.rooms.has(here["room"]):
+		world.enter_at(here["room"], here)
+		world.snap_cam()
+		world.p.face = here["face"]
+	elif q.get("room"):
+		world.enter_at(q["room"], world.rooms[q["room"]].spawns.values()[0])
+		world.snap_cam()
+
+
 func _reload() -> void:
-	var now := FileAccess.get_modified_time("res://data/content.json")
+	var now := FileAccess.get_modified_time(bundle)
 	if now == stamp:
 		return
+	var old = world.c.data.get("preview")
+	if not world.c.load_bundle(bundle):
+		return                       # half-written: looked at again in a second
 	stamp = now
-	if world.c.load_bundle():
-		world.c.frame_index = {}
-		world.c.ai_cache = {}
-		card = null
-		print("content reloaded")
+	world.c.frame_index = {}
+	world.c.ai_cache = {}
+	assets.fresh()
+	card = null
+	menu = false
+	print("content reloaded")
+	var q = world.c.data.get("preview")
+	if q == null:
 		_from_arguments()
+		return
+	var same: bool = old != null and old["level"] == q["level"] and old.get("room") == q.get("room") and not q.get("cinematic")
+	_preview(q, {"room": world.rk, "x": world.p.x, "z": world.p.z, "face": world.p.face} if same else null)
 
 
 func _smoke(file: String) -> void:

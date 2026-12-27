@@ -8,8 +8,8 @@ names is implemented (4,044 of 4,044 uses). Unknown content is skipped and repor
 Nothing known is missing that changes play. Small differences in look:
 
 - Two rooms are over the still-picture limits by sub-pixel resampling (`tests/godot/picture_known.json`).
-- The backdrops of `residential_street`, `market_row` and `diner` are drawing code on the page. They are baked to images by
-  `oracle.py backdrops`; the recipes are not ported.
+- Streets and interiors are drawn from the same recipes as on the page (`view/facade.gd`). Three old test rooms without a recipe
+  (`utility_yard`, `alex_bedroom_test`, `test_hallway`) show a dark background.
 - New in Godot: the menu has a sixth tab, **System** (resume, return to title, quit, full screen, screen distortion, vibration). The title
   screen is plain and needs art.
 - Alex's dedicated combat art is not ported. Alex has no fight in Act I.

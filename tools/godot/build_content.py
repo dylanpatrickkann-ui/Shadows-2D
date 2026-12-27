@@ -36,7 +36,8 @@ def value_of(name):
     return v
 
 
-def levels_and_dialogue():
+def levels_and_dialogue(drafts=None):
+    """drafts: {level id: document} used in place of the saved file (Studio preview)"""
     levels, dialogue = {}, {}
     for name in MAP:
         v = value_of(name)
@@ -48,12 +49,14 @@ def levels_and_dialogue():
                     levels[d["id"]] = d
                 elif isinstance(d, dict) and str(d.get("format", "")).startswith("shadows2d.dialogue/"):
                     dialogue[d["id"]] = {k: x for k, x in d.items() if k != "_layout"}
+    for i, d in (drafts or {}).items():
+        levels[i] = d
     return levels, dialogue
 
 
-def build():
-    tables = registry.runtime_tables(ROOT)
-    levels, dialogue = levels_and_dialogue()
+def build(drafts=None):
+    tables = registry.runtime_tables(ROOT, drafts)
+    levels, dialogue = levels_and_dialogue(drafts)
     frames, facades, floors, types = registry.kit_frames(ROOT)
     names = ["CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "CINE",
              "EVENTS", "QUESTS", "PORT", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "PROPMAP", "PERC", "AMBP", "STATUSES", "FACTIONS", "GFX", "KEYNAME"]
@@ -115,22 +118,27 @@ def pack_atlases(paths):
     return out, made
 
 
+def refresh(check=False):
+    """Everything engine/godot/data holds; returns what the summary needs. check: compare only."""
+    data = build()
+    assets = assets_of(data)
+    packs, made = pack_atlases(assets)
+    (GD / "data" / ".gdignore").touch()       # read as plain files, never imported
+    stale = []
+    for name, v in {"content.json": data, "assets.json": assets, "packs.json": packs}.items():
+        text, f = json.dumps(v, ensure_ascii=False, separators=(",", ":")), GD / "data" / name
+        if not f.exists() or f.read_text(encoding="utf-8") != text:
+            stale.append(name)
+            if not check:
+                f.write_text(text, encoding="utf-8")
+    return data, assets, packs, made, stale
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    data = build()
-    assets = assets_of(data)
-    packs, made = pack_atlases(assets)
-    out = {"content.json": data, "assets.json": assets, "packs.json": packs}
-    (GD / "data" / ".gdignore").touch()       # read as plain files, never imported
-    stale = []
-    for name, v in out.items():
-        text, f = json.dumps(v, ensure_ascii=False, separators=(",", ":")), GD / "data" / name
-        if not f.exists() or f.read_text(encoding="utf-8") != text:
-            stale.append(name)
-            if not a.check:
-                f.write_text(text, encoding="utf-8")
+    data, assets, packs, made, stale = refresh(a.check)
     if a.check and stale:
         raise SystemExit("out of date: " + ", ".join(stale) + " (python tools/godot/build_content.py)")
     print(f"Godot bundle: {len(data['levels'])} levels, {len(data['dialogue'])} dialogues, {len(data['CINE'])} cinematics, "

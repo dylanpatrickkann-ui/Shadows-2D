@@ -335,6 +335,8 @@
       cur.revision = r.revision; cur.saved = JSON.stringify(cur.doc); cur.findings = r.findings; findings(); note('saved ' + cur.id); return r; }
     catch (e) { note('Not saved: ' + e.message); return { error: e.message }; }
   };
+  W.godot = async () => { if (!cur) return; if (JSON.stringify(cur.doc) !== cur.saved) { const r = await W.save(); if (!r || r.error) return; }
+    return S.godot({ cinematic: cur.id }); };
   W.exportContext = async () => {
     let annotated = null; try { annotated = await lightShot(S.bridge().annotate()); } catch (e) { /* no screenshot */ }
     const r = await fetch('/api/cine/context', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': S.token }, body: JSON.stringify({ id: cur.id, annotated }) });
@@ -403,7 +405,7 @@
       $('h3', { textContent: 'Cinematic Director' }),
       $('p', { className: 'hint', textContent: 'Timelines, staging and dialogue sync, previewed with the engine\'s own cinematic runtime. Data is compiled and validated by tools/cinefx.py (the build\'s compiler). Preview never applies persistent effects.' }),
       $('div', { className: 'row' }, el.pick, btn('New…', W.newCinematic), btn('↻', () => cur && open(cur.id), 'Reload from disk')), el.info,
-      $('div', { className: 'row' }, btn('▶', () => W.play(false), 'Play (preview)'), btn('⏸', W.pause, 'Pause / resume'), btn('■', W.stop, 'Stop'), btn('⟲', () => W.play(false), 'Restart'),
+      $('div', { className: 'row' }, btn('▶', () => W.play(false), 'Play (preview)'), btn('⏸', W.pause, 'Pause / resume'), btn('■', W.stop, 'Stop'), btn('⟲', () => W.play(false), 'Restart'), btn('Godot', W.godot, 'Play the saved cinematic in the Godot game'),
         btn('⏭', () => W.frame(1), 'Step one frame'), $('label', {}, auto, ' autoplay dialogue'), markSel),
       el.clock, el.supp, el.diag,
       $('div', { className: 'row' }, $('span', { className: 'hint', textContent: 'zoom' }), el.zoom, btn('↶', W.undo, 'Undo (Ctrl+Z)'), btn('↷', W.redo, 'Redo (Ctrl+Shift+Z)'),
