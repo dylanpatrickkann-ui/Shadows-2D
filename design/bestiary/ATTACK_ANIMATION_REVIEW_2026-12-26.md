@@ -1,6 +1,6 @@
 # Enemy attack, behavior and animation review — December 26, 2026
 
-**Status: author-approved design checkpoint; documentation only.** The author reviewed and approved 55 existing catalog archetypes across this conversation, then explicitly authorized this Git update after Skeleton. Seven families are complete in this detailed pass; lesser/greater undead are partially reviewed (3/9). This is not a new roster, runtime implementation, art completion status, final-cut approval, placement order or numeric combat balance pass. Earlier baseline [BESTIARY.md](BESTIARY.md), [BEHAVIOR_REVIEW_2026-12-08.md](BEHAVIOR_REVIEW_2026-12-08.md) and [Book One approved boss plans](../book_one_boss_planning.md) retain lore/roster/encounter authority. This dated pass supersedes their conflicting *ordinary enemy* attack/animation proposals for reviewed entries. Preserve authored boss/story grants and resolutions; specific boss-kit reconciliation before implementation.
+**Status: author-approved design checkpoint; documentation only.** The author reviewed and approved 55 existing catalog archetypes through Skeleton, then 29 more through Coven Elder, explicitly authorizing Git updates at both checkpoints. Twelve families (84 archetypes) are complete in this detailed pass. This is not a new roster, runtime implementation, art completion status, final-cut approval, placement order or numeric combat balance pass. Earlier baseline [BESTIARY.md](BESTIARY.md), [BEHAVIOR_REVIEW_2026-12-08.md](BEHAVIOR_REVIEW_2026-12-08.md) and [Book One approved boss plans](../book_one_boss_planning.md) retain lore/roster/encounter authority. This dated pass supersedes their conflicting *ordinary enemy* attack/animation proposals for reviewed entries. Preserve authored boss/story grants and resolutions; specific boss-kit reconciliation before implementation.
 
 ## Progress
 
@@ -13,10 +13,14 @@
 | Greater Beyond horrors | 6 | 6 |
 | Spirits and elementals | 6 | 6 |
 | Haven military terror constructs | 11 | 11 |
-| Lesser and greater undead (partial) | 3 | 9 |
-| **Total reviewed** | **55** | **61 across these families** |
+| Lesser and greater undead | 9 | 9 |
+| Spectral undead | 4 | 4 |
+| Necromancers | 5 | 5 |
+| Demons | 8 | 8 |
+| Witches | 6 | 6 |
+| **Total reviewed** | **84** | **84 across 12 families** |
 
-The larger approved series catalog has 180 entries; the remaining 125 have not undergone this second detailed attack/animation review. Next within the current family: Ghoul, Corpse Swarm, Wight, Death Knight, Abomination, Lich. Spectral undead and necromancers have not been reached in this pass.
+The larger approved series catalog has 180 entries; 96 retain the previous baseline rather than this second detailed attack/animation review (including 26 Haven entries for which prior design and runtime work exists). Next: passive wildlife and livestock. This count represents review coverage, not percentage of required Book One art or implementation.
 
 ## Shared decisions and production rules
 
@@ -28,11 +32,14 @@ The larger approved series catalog has 180 entries; the remaining 125 have not u
 - **Conventional magick / elemental FX:** AUTHOR explicitly wants effects reused across general FX and spells when suitable. Keep elemental effects independent; parameterize size, color, direction, duration, intensity. Wind darts/blades/gust/whirlwind/dust/leaves for Tulio, conventional mages and environment; firebolts/flame cones/bursts/trails/embers/Burning for Salamanders, pyromancers, drakes, reactive and environmental effects; water ribbons/waves/jets/barriers/ripples/Wet; rock fragments/cracks/eruptions/shockwaves/barriers. Gnome articulated stone and modular reuse explicitly approved. Preserve separate conventional structured symbolism, elemental spirits vs Beyond, and procedural Sophetia Light (do not commission her white Light sprites). Wisp uses procedural glow only.
 - **Military machines:** Art Deco industrial forms; articulated rigid chassis, components, optics, hydraulics and shared independent machine FX (sparks, smoke, electricity, warning lights, propulsion, explosions, damaged fragments, repair and shielding). Do not replace mechanical soldiers' Book Two combat restriction; cinematic appearances stay. No ordinary bleed/poison/morale/madness, no Devour of purely mechanical constructs; consider existing electric/cold/heat and mass-dependent effects. Tick is strictly airborne, same unit deployed by Warhawk. Mechanical Hounds do not inherit Alex's canine affinity.
 - **Undead:** distinguish existing corporeal remains/spirits and necromantic control from Beyond's impossible anatomy. No repeated XP, loot or Devour farming through reanimation; Devoured/destroyed remains not eligible. Preserve control modes (sustained, autonomous, possessed, independent); Chain has no automatic advantage. No fear/morale for mindless undead; individual intelligent cases differ. Reuse living humanoid rigs and skeletal component art when suitable.
-- **Compatibility:** do not modify existing IDs or generated outputs by hand without respecting generator ownership (e.g. tools/act2/foes.py). Update shared modules only via scoped opt-in or per-enemy override; test existing Haven vertical slice and Act II builds. Add new catalog IDs to runtime only when needed for authored encounters, not wholesale now. Preserve named boss plans, known routes, unlocks and mandatory/optional rules. No blanket authorization to ship 55 new enemies or regenerate any approved art.
+- **Spectral/healing/illusion:** AUTHOR explicitly wants Ghosts rendered from existing NPCs with effects and only a few attack/ability effect assets. Share the Ghost renderer (opacity, desaturation, trails, float, shadows, manifestation) across spectral undead, and reusable designated-prop telekinesis across Poltergeist, Alex, wind and cinematics. AUTHOR explicitly approves procedural Life Drain like Sophetia's beams: reuse beam infrastructure, with distinct necromantic colors and energy flowing toward the caster; no dedicated beam sprite sheet. Use procedural healing channel effects too. Distress-based Banshee Sanity effects concern warlocks only, not universal Sanity. Procedural illusions duplicate existing NPC art, readable false tells, never reverse controls.
+- **Demons, witches and rituals:** demons are beings of connected realms, not Beyond; coherent anatomy and variable affinities, motivations and allegiances. Physical damage, morale, casting interruption and defeat outcomes vary by entity and encounter. Preserve canid affinity with Alex (including Hellhounds; temporary canine allies withdraw at half health). Coven anchors, contract summons and bindings need finite caps, readable tells and interrupt counterplay. Use shared procedural geometric seals, portals, tethers, runes, elemental FX, enchantments and attached anatomy, distinct from the Church's metaphysical Chain. Bindings of manifested Beyond bodies are not assumed to restrain the underlying entities. No new spell stats or blanket implementation; reconcile with existing status/ritual systems.
+- **Cross-project assets:** AUTHOR explicitly identified reuse for the separate Total War: Shadows project. Prefer engine-independent source art, modular parts/rig anchors, animation rows and FX definitions where practical; share infantry, knights, undead, demons, constructs, beasts and conventional/Beyond effects. Treat action-RPG combat timing, collision, hurtboxes, AI, unit scale, formation behavior, balance, and engine-specific integration as separate. Zaiurst and Black Circle references are asset reuse opportunities, not authorization to change their roster or the separate repository. Do not copy whole games or runtime logic automatically.
+- **Compatibility:** do not modify existing IDs or generated outputs by hand without respecting generator ownership (e.g. tools/act2/foes.py). Update shared modules only via scoped opt-in or per-enemy override; test existing Haven vertical slice and Act II builds. Add new catalog IDs to runtime only when needed for authored encounters, not wholesale now. Preserve named boss plans, known routes, unlocks and mandatory/optional rules. No blanket authorization to ship 84 new enemies or regenerate any approved art.
 
 ## Runtime/art gap snapshot
 
-Checked `main` at `2bb611a` (Act II structural greybox landed). The 26 listed exact catalog IDs with enemy JSONs have draft behavior; 29 do not have dedicated exact-ID definitions. Presence does not imply every approved attack, art, movement, phase, balance or placement exists. A generic or named variant may exist separately. No live implementation or art was changed by this review.
+Checked `main` at `2bb611a` (Act II structural greybox landed). The original checkpoint was audited against main at that commit and the second batch against the unmerged review branch (same runtime tree). Across the 84 reviewed IDs, 27 have exact-ID enemy JSONs; 57 do not. One additional reviewed archetype, Animator, has a verified existing runtime file under the alias `animator`. Exact-ID gaps are not necessarily absent implementations. Presence does not imply every approved attack, art, movement, phase, balance or placement exists. A generic or named variant may exist separately. No live implementation or art was changed by this review.
 
 | Family | Existing exact-ID enemy JSONs | No exact-ID runtime file |
 |---|---|---|
@@ -43,7 +50,11 @@ Checked `main` at `2bb611a` (Act II structural greybox landed). The 26 listed ex
 | Greater Beyond horrors | — | `shoggoth`, `beyond_colossus`, `beyond_beholder`, `folded_thing`, `living_fracture`, `beyond_emissary` |
 | Spirits and elementals | `wisp`, `salamander` | `sylph`, `undine`, `earth_gnome`, `greater_elemental` |
 | Haven military terror constructs | `tick`, `shrike`, `warhawk` | `construct_spider`, `leech`, `construct_hound`, `construct_warden`, `bull`, `reaper`, `construct_wraith`, `harvester` |
-| Lesser and greater undead (partial) | `shambler`, `skeleton` | `revenant` |
+| Lesser and greater undead | `shambler`, `skeleton` | `revenant`, `ghoul`, `corpse_swarm`, `wight`, `death_knight`, `abomination`, `lich` |
+| Spectral undead | `ghost` | `spectral_wraith`, `banshee`, `poltergeist` |
+| Necromancers | — | `necromancer_animator` (existing runtime alias `animator`), `necromancer_fleshweaver`, `necromancer_soulbinder`, `necromancer_death_mage`, `necromancer_lord` |
+| Demons | — | `imp`, `hellhound`, `gargoyle`, `fiend`, `ravager`, `infernal_knight`, `tempter`, `archdemon` |
+| Witches | — | `witch_conjurer`, `witch_binder`, `witch_hexer`, `witch_familiar_keeper`, `witch_pact`, `witch_coven_elder` |
 
 Haven civilian construct audit from the opening of this review: Inspection Drone and Guardian have functioning combat and animation coverage; polish/balance remain. Sentinel, Marshal, Security Watcher, Bulwark, Construct Gunner have draft attack logic and missing dedicated combat sheets. Maintenance and Loader have ambient art but incomplete combat art; Welder incomplete. Mechanical soldier has cinematic art only, with combat deferred to Book Two. This is a status observation, not approval to commission all civilian constructs now.
 
@@ -490,7 +501,7 @@ Each animation row is a **planning estimate** (number after each colon). Totals 
 - **Animation estimates:** Airborne idle (6), Forward flight (6), Banking / turning (5), Cannon preparation (5), Cannon recoil (4), Deployment compartment opening (5), Tick release (4), Compartment closing (4), Landing (8), Grounded idle (4), Ground movement (6), Claw Sweep (6), Crushing Strike (6), Advancing Assault (6), Repulsion Pulse (5), Exposed component / stagger (5), Overheated recovery (5), Takeoff (8), Damaged flight (6), Destruction / collapse (10). **Row sum: 114.**
 - **Art, modular rendering and reuse:** Independent fuselage, wing/flight, propulsion, claws, rotating cannon, compartments, damageable plates/core; simultaneous fire/deploy/motion. Shared projectiles/propulsion/warnings/explosions/sparks/debris/shockwaves/smoke and Tick sprites.
 
-### Lesser and greater undead (partial)
+### Lesser and greater undead
 
 #### Shambler (`shambler`)
 
@@ -516,6 +527,251 @@ Each animation row is a **planning estimate** (number after each colon). Totals 
 - **Animation estimates:** Idle (4), Walk (6), Run (6), Basic melee strike (5), Weapon thrust (5), Guard (3), Bow draw and release (6), Hurt (3), Stagger (4), Bone collapse (6), Skeletal reassembly (8). **Row sum: 56.**
 - **Art, modular rendering and reuse:** Articulated skull/ribcage/pelvis/limb bones, interchangeable armor, existing weapons, necromantic joint wisps; fall apart and reassemble. Reuse humanoid pose structures and bone objects.
 
+
+#### Ghoul (`ghoul`)
+
+- **Identity / role:** Fast undead predator; emaciated, feral, hunched humanoid alternates quadrupedal and upright movement; elongated fingers and teeth.
+- **Attacks / abilities:** Rending Claws — rapid alternating; Pounce — crouch then leap; Ravenous Bite — close; Grappling Assault — short pin.
+- **Behavior / counterplay:** Fast on all fours, circles, rises for claws, pursues weakened or isolated opponents, disengages then pounces; staggerable, no ordinary fatigue or fear; independent or controlled.
+- **Animation estimates:** Crouched idle (4), Upright idle (4), Quadrupedal walk (6), Sprint (8), Rising/lowering (4), Rending Claws (8), Pounce preparation (4), Pounce (6), Ravenous Bite (5), Grappling Assault (6), Restraint loop (4), Release (4), Hurt (3), Stagger (3), Collapse (6). **Row sum: 75.**
+- **Art, modular rendering and reuse:** Reuse Crawler and Flayed Hound motion structures while preserving coherent humanoid anatomy, flesh/decay, quadrupedal movement, grasp and claw impacts.
+
+#### Corpse Swarm (`corpse_swarm`)
+
+- **Identity / role:** One logical enemy, assembled from severed animated hands, bones, limbs and fragments.
+- **Attacks / abilities:** Grasping Hands — slow; Clawing Mass — weak repeated; Swarming Advance — converge; Entanglement — brief restraint.
+- **Behavior / counterplay:** Spreads and surrounds to restrict movement, low direct damage, vulnerable to area attacks and knockback; bounded restraint, no morale, scatters inert. Do not assign independent AI/collision to each fragment.
+- **Animation estimates:** Hand crawl (6), Grasping motion (4), Limb drag (5), Bone movement (4), Fragment collapse (3), Reanimation (4). **Row sum: 26.**
+- **Art, modular rendering and reuse:** No full-body sheet. Modular hand/forearm/bones/skulls/decayed tissue plus necromantic overlay; dungeon hazards, summoning, Abomination, animated corpse scenery.
+
+#### Wight (`wight`)
+
+- **Identity / role:** Intelligent ancient undead warrior/elite duelist retaining consciousness, personality and martial expertise; ancient decayed armor and weapons.
+- **Attacks / abilities:** Ancient Blade — disciplined; Relentless Combination — two to three hits; Necrotic Strike — empowered blade; Riposte — parry counter; Withering Touch — weakening; Command the Dead — certain Wights coordinate lesser undead rather than raise them.
+- **Behavior / counterplay:** Deliberate observation, visible stance/parry/counter, coordinated, high fear and stagger resistance; may converse, negotiate, allow passage; individual motives determine hostility.
+- **Animation estimates:** Ancient combat idle (4), Necrotic Strike (6), Withering Touch (6), Command gesture (4), Unnatural recovery (4), Reanimation (6), Defeat/collapse (6). **Row sum: 36.**
+- **Art, modular rendering and reuse:** Reuse living martial sprites, separate necrotic FX, spectral wisps and command gestures; tomb guardians, Death Knights, intelligent servants.
+
+#### Death Knight (`death_knight`)
+
+- **Identity / role:** Armored undead elite emphasizing force and resilience over Wight finesse.
+- **Attacks / abilities:** Grave Cleave — wide; Executioner's Blow — telegraphed overhead guard break; Shield Bash — if shield-equipped; Deathly Counter — defensive empowered retaliation; Necrotic Eruption — surrounding burst; Undying Resolve — temporary armor/stagger resistance.
+- **Behavior / counterplay:** Slow deliberate advance, guarded movement and heavy attacks; high stagger resistance but long recovery; can command lesser undead, retain memory and motives, recur as adversary or neutral guardian.
+- **Animation estimates:** Undead combat idle (4), Grave Cleave (8), Executioner's Blow (8), Deathly Counter (6), Necrotic Eruption (6), Undying Resolve (4), Unnatural recovery (4), Reanimation (6), Armored collapse (8). **Row sum: 54.**
+- **Art, modular rendering and reuse:** Reuse armored humanoids, shields/weapons, independent energy at joints, glowing helmet eyes, separate weapon enchantments, aged/corroded armor. Nearly motionless guard followed by sudden force.
+
+#### Abomination (`abomination`)
+
+- **Identity / role:** Heavy artificially assembled corporeal construct from existing remains, not impossible Beyond anatomy.
+- **Attacks / abilities:** Crushing Sweep — broad knockback; Corpse Hammer — downward localized slam; Crushing Grasp — short restraint; Lumbering Charge — displacement; Frenzied Flailing — several uncoordinated blows; Death Throes — final convulsions.
+- **Behavior / counterplay:** Slow approach, targets groups, considerable stagger/knockback resistance, long recovery, no conventional morale; necromancer repairs, controller-linked collapse where appropriate.
+- **Animation estimates:** Idle (6), Lumbering walk (8), Charge (6), Crushing Sweep (8), Corpse Hammer (8), Crushing Grasp (6), Restraint loop (4), Release (4), Frenzied Flailing (10), Hurt (4), Stagger (4), Reanimation (8), Death Throes and collapse (10). **Row sum: 86.**
+- **Art, modular rendering and reuse:** Interchange oversized torsos, mismatched arms, heads, exposed bone/stitched flesh, crude armor/reinforcement and independent binding FX; shared Zaiurst and Black Circle visual unit.
+
+#### Lich (`lich`)
+
+- **Identity / role:** Intelligent undead archmage preserving consciousness and individual specialties, from well-preserved to skeletal; potentially neutral scholar/noble/ruler.
+- **Attacks / abilities:** Necrotic Bolt; Raise Dead — eligible remains or heal existing undead; Death's Grasp — vitality drain; Unhallowed Ground — strengthen undead/weaken opponents; Bone Spikes — damage/obstruction; Necromantic Ward; Ghost Walk — temporary incorporeal reposition without attacking; Soul Anchor — optional return after physical destruction, not universal.
+- **Behavior / counterplay:** Keeps distance behind servants, restores and controls space, alternates attack/ward, can retreat/negotiate, centuries of memory possible. Anchor only for appropriate authored encounters.
+- **Animation estimates:** Lich idle (6), Levitation loop (6), Directed casting (6), Area casting (8), Sustained channeling (6), Command gesture (4), Ward activation (5), Spectral transition (6), Reconstitution (8), Hurt (3), Physical destruction (8). **Row sum: 66.**
+- **Art, modular rendering and reuse:** Existing mage/skeletal art, modular bodies/robes/crowns/armor/staffs/jewelry, floating ornaments and procedural levitation/spectral lower body, common necromantic spells. Zaiursti lords and necromancer heroes.
+
+
+### Spectral undead
+
+#### Ghost (`ghost`)
+
+- **Identity / role:** Lingering recognizable deceased spirit, conditional combatant or NPC.
+- **Attacks / abilities:** Spectral Strike — briefly manifest; Chilling Touch — light damage/slow; Apparition — sudden manifestation, possible Fear/Dread; Phase Shift — designated obstacles/withdrawal; Fade.
+- **Behavior / counterplay:** Residual (repeat life), distressed (communicate/seek help), territorial, bound or hostile. Resistant to ordinary physical damage while incorporeal; more vulnerable while manifesting/attacking, magick effective.
+- **Animation estimates:** Manifestation (6), Spectral Strike overlay (6), Chilling Touch (5), Dissipation (6), Spectral wisps loop (6). **Row sum: 29.**
+- **Art, modular rendering and reuse:** AUTHOR: use existing NPCs with effects plus a few attack/ability effects, no new dedicated bodies. Adjustable translucency/desaturation, trails, vertical oscillation, silhouette distortion, selective fades, suppress ground shadows; faces/clothing recognizable. Gretta ancestral apparitions, haunted rooms, summons, illusions, deceased character encounters.
+
+#### Spectral Wraith (`spectral_wraith`)
+
+- **Identity / role:** Aggressive spirit, conventional necromancy distinct from Beyond Wraith; incorporeal stalking then sudden manifestation.
+- **Attacks / abilities:** Spectral Rake — elongated hands sweep; Phantom Rush — spectral vapor trail; Deathly Embrace — briefly envelop/drain; Wraith's Passage — designated obstacles; Terrifying Manifestation — Fear/Dread.
+- **Behavior / counterplay:** Stalk, manifest, attack, retreat; isolate vulnerable targets; spectral condensation telegraph, residual vulnerability after attack; physical resistance when incorporeal, independent or controlled.
+- **Animation estimates:** Spectral Rake (6), Phantom Rush trail (6), Deathly Embrace (8), Aggressive manifestation (6), Spectral recoil (4), Violent dissipation (6). **Row sum: 36.**
+- **Art, modular rendering and reuse:** Ghost renderer with existing humanoid/robes/bones, separate tapering lower body, procedural stretch/trails, spectral hand overlays, configurable opacity/color/intensity. Ghosts can become hostile using same source NPC.
+
+#### Banshee (`banshee`)
+
+- **Identity / role:** Distressed/malevolent spirit, sound, terror and disruption; potentially nonhostile warning/omen/grief.
+- **Attacks / abilities:** Piercing Wail — directional wave; Cry of Anguish — expanding radial stagger; Lament — sustained Dread, possible warlock Sanity distress not eldritch truth; Spectral Claw; Vanishing Scream — brief burst then fade/reposition.
+- **Behavior / counterplay:** Medium range; align groups, retreat from melee, interrupt vulnerable casters; head tilt, shoulders and gathering energy tell; vulnerable during sustained cries/recovery.
+- **Animation estimates:** Wail preparation (4), Screaming pose loop (4), Screaming recovery (4), Directional sound wave (8), Radial spectral wave (8), Sustained lament effect (6), Vanishing Scream (6). **Row sum: 40.**
+- **Art, modular rendering and reuse:** NPC bodies + spectral overlays, articulated hair/cloth, procedural rings/air distortion/mouth particles/environment vibration. Shared sonic spells, thunder/shockwaves/dragon roars, strategy morale support.
+
+#### Poltergeist (`poltergeist`)
+
+- **Identity / role:** Environmental controller, mostly unseen, telekinetic rather than direct physical manifestation.
+- **Attacks / abilities:** Violent Displacement — designated prop throw; Debris Barrage — sequence; Orbiting Debris — protective/threatening; Environmental Obstruction — temporarily move debris/furniture; Unseen Force — shove; Manifestation — briefly visible during intensive activity.
+- **Behavior / counterplay:** Hidden/incorporeal, designated object pool, shake/lift/aim tell, vulnerable while sustaining, stagger drops objects, on defeat props fall; mischievous/distressed/malevolent. Alex can intercept/redirect with telekinesis. No general physics simulation.
+- **Animation estimates:** Spectral object-binding effect (6), Telekinetic force burst (6), Partial manifestation (6), Concentration break (4). **Row sum: 22.**
+- **Art, modular rendering and reuse:** No dedicated body; procedural levitation, rotation/trajectory/orbits, attached trails, dust/impact, Ghost shader. Shared Alex TK, air attacks, environmental destruction, hauntings, cinematics, Beyond manifestations.
+
+
+### Necromancers
+
+#### Animator (`necromancer_animator`)
+
+- **Identity / role:** Conventional corporeal summoner/support caster, potentially neutral scholar/healer/animated labor practitioner.
+- **Attacks / abilities:** Raise Dead — eligible Shambler/Skeleton/Revenant or heal undead; Necrotic Bolt; Undead Command; Touch of Death — empowers servant attacks; Bone Barrier — existing bone obstruction.
+- **Behavior / counterplay:** Behind servants, raise available remains, restore damaged servants, retreat when screen collapses, offense/defense commands, interrupted casting, bounded reinforcement; no repeated rewards.
+- **Animation estimates:** Sustained reanimation ritual (8), Command gesture (4), Necrotic projectile (6), Reanimation energy (8), Undead healing effect (6), Touch of Death overlay (6), Bone Barrier emergence (8). **Row sum: 46.**
+- **Art, modular rendering and reuse:** Existing mage/civilian clothing, staffs/ritual implements/books/bone ornaments, common FX and undead rising; no unique body.
+
+#### Fleshweaver (`necromancer_fleshweaver`)
+
+- **Identity / role:** Biological construct and control specialist using existing biological material, never Rip's arbitrary matter-to-flesh transformation.
+- **Attacks / abilities:** Bone Spikes; Grafted Limb — sweep/grasp; Ossified Armor — caster or servant; Flesh Barrier — existing material; Reconstitution — reuse Raise Dead healing, not separate heal system; Assemble Abomination — elite using designated remains.
+- **Behavior / counterplay:** Prefers prepared material/corpses, controls lanes, reinforces allies/self, interrupt substantial construction, versatility decreases as available resources exhausted; designated anchors/simplified resources, no mass simulation.
+- **Animation estimates:** Biological manipulation gesture (6), Bone Spikes emergence (8), Grafted Limb extension (6), Grafted Limb sweep (6), Grafted Limb retraction (5), Ossified Armor formation (6), Flesh Barrier formation (8), Construct assembly effect (8). **Row sum: 53.**
+- **Art, modular rendering and reuse:** Corpse Swarm hands/bones/limbs, Abomination components, procedural bone armor, separate appendages and binding FX; labs, dungeon scenery, organic hazards/constructs.
+
+#### Soulbinder (`necromancer_soulbinder`)
+
+- **Identity / role:** Spirit specialist; binds/communicates with deceased, not bodies.
+- **Attacks / abilities:** Bind Spirit; Spectral Bolt; Soul Shackles — temporary movement restriction; Ghost Walk — phase/reposition without attacking; Spectral Veil — conceal; Spirit Command.
+- **Behavior / counterplay:** Ghosts/Wraiths/occasionally Banshees; immobilizes targets, phases away, concealment, interrupt binding, bounded spirit anchors. Freed spirits may leave, become peaceful, turn on former master if freed before defeat, or remain hostile.
+- **Animation estimates:** Spirit-binding ritual (8), Spectral Bolt (6), Soul Shackles formation (6), Soul Shackles loop (4), Soul Shackles release (4), Spectral Veil (8), Spirit liberation (6). **Row sum: 42.**
+- **Art, modular rendering and reuse:** Existing mage sprites, spectral chains/vapor/wisps, Ghost rendering, floating implements, command gestures. Shackles visually distinct from metaphysical Church Chain. Neutral mediums, investigators, exorcists.
+
+#### Death Mage (`necromancer_death_mage`)
+
+- **Identity / role:** Offensive attrition caster dangerous without servants.
+- **Attacks / abilities:** Bolt of Decay — damage/weakening; Life Drain — channel restores caster health; Withering Curse — combat effectiveness and healing received reduction; Unhallowed Ground — undead buffs/enemy debuffs; Creeping Decay — slows and damages over time; Touch of Death — weapon/melee magick.
+- **Behavior / counterplay:** Medium range, curses first, drains isolated enemies, hazardous zones, distance, minor distracting servants optional, interrupt sustained casting.
+- **Animation estimates:** Bolt of Decay (6), Life Drain initiation (6), Life Drain channel loop (6), Life Drain termination (4), Withering Curse overlay (6), Unhallowed Ground loop (8), Creeping Decay loop (8), Vitality absorption (6). **Row sum: 50.**
+- **Art, modular rendering and reuse:** AUTHOR: Life Drain beam uses Sophetia's existing procedural beam infrastructure with distinct color/particles and flow toward caster, not dedicated beam sprites. Conventional casting/Touch of Death reuse. Desaturation overlays, ground particles, runes, decay clouds; muted violet, gray-green, bone-white, black rather than Beyond red eyes/teeth. Row estimates include conceptual beam states, not new sprites.
+
+#### Necromancer Lord (`necromancer_lord`)
+
+- **Identity / role:** Elite multi-discipline caster/commander, customizable specialties; Wulfric named example, not generic sprite.
+- **Attacks / abilities:** Greater Raise Dead — multiple eligible remains or heal; Death's Dominion — buff controlled undead; Greater Life Drain — interruptible; Soul Prison — containment field; Unhallowed Ground; Necromantic Ward; Greater Conjuration — elite servant aligned to specialty; Signature Spell — named.
+- **Behavior / counterplay:** Coordinates retinue, combines disciplines, capped replenishment, protective ward/servants for channels, adapts as defenses collapse; conventional intelligence/morale/self-preservation; named motivations and personality.
+- **Animation estimates:** Greater ritual casting (8), Overhead command gesture (6), Dominion energy pulse (8), Soul Prison formation (8), Soul Prison loop (6), Soul Prison collapse (6), Greater ward effect (6). **Row sum: 48.**
+- **Art, modular rendering and reuse:** Elaborate interchangeable robes/crowns/armor/staffs, floating books/implements, procedural circles, layered necromancy FX, optional levitation; shared Zaiursti/Black Circle lord/hero templates; drain uses procedural beam.
+
+
+### Demons
+
+#### Imp (`imp`)
+
+- **Identity / role:** Small clever expressive demonic skirmisher/familiar, variable affinity.
+- **Attacks / abilities:** Claw Swipe; Pouncing Scratch — leap and retreat; Minor Magick Bolt — individual element; Wing Dash — if winged; Mischievous Disruption — distraction/interrupt.
+- **Behavior / counterplay:** Scurry, evade sustained melee, attack distracted, retreat when injured, investigate objects, taunt/communicate; familiar/contracted/independent, malicious or merely troublesome.
+- **Animation estimates:** Idle (6), Scurry (6), Flight loop (6), Takeoff and landing (6), Claw Swipe (5), Pouncing Scratch (6), Casting (6), Evasive movement (4), Mischievous gesture (6), Hurt (3), Collapse (6). **Row sum: 60.**
+- **Art, modular rendering and reuse:** Interchange horns/wings/tails/ears, skin palettes, optional clothing/miniature weapons; shared elemental projectiles/compatible wings.
+
+#### Hellhound (`hellhound`)
+
+- **Identity / role:** Supernatural canine, coherent anatomy and individual affinity, distinct from Alex's wolves; guardian/hunting companion/servant.
+- **Attacks / abilities:** Rending Bite; Bounding Lunge — knockdown; Savage Mauling — rapid bites; Elemental Breath — close burst; Elemental Burst — surrounding discharge.
+- **Behavior / counterplay:** Fast pursuit, pack coordination, isolate/circle/lunge, guard or accompany controller, retreat by temperament. Alex canid affinity applies, may become friendly or temporary ally; temporary ally flees at half health.
+- **Animation estimates:** Idle (6), Walk (6), Run (8), Threatening stance (4), Rending Bite (6), Bounding Lunge (8), Savage Mauling (8), Elemental Breath pose (6), Elemental Burst pose (4), Friendly or playful behavior (6), Hurt (3), Collapse (6). **Row sum: 71.**
+- **Art, modular rendering and reuse:** Ordinary wolf/warhound structure, horns/variants of skin and fur, elemental eyes/overlays, procedural fire/frost/electric trails, collars/armor/ritual marks; common elemental FX.
+
+#### Gargoyle (`gargoyle`)
+
+- **Identity / role:** Winged stone-skinned armored guardian/ambusher, disguises as statuary.
+- **Attacks / abilities:** Diving Assault; Stone Claws; Wing Buffet — knockback; Crushing Pounce; Stone Guard — wing shield.
+- **Behavior / counterplay:** Motionless designated perch, glowing eyes/dust/wing tell, dive when space allows, ground/short aerial movements, guard under pressure, returns to perch; contractual guardian possible.
+- **Animation estimates:** Dormant statue (1), Awakening (6), Grounded idle (4), Walk (6), Takeoff (6), Flight loop (6), Diving Assault (8), Stone Claws (8), Wing Buffet (6), Crushing Pounce (6), Stone Guard transition (4), Stone Guard loop (4), Landing (6), Hurt (3), Collapse (8). **Row sum: 82.**
+- **Art, modular rendering and reuse:** Articulated wings, heads/horns/tails, stone textures, earth-elemental crack/dust/stone particles. Dormant sprite doubles as nonanimated statue; wing system for wyvern/griffon/flying demons.
+
+#### Fiend (`fiend`)
+
+- **Identity / role:** Intelligent humanoid demonic infantry, variable anatomy, culture and equipment.
+- **Attacks / abilities:** Rending Combination — claws/weapon; Piercing Thrust; Demonic Rush; Innate Magick Bolt — affinity; Elemental Enchantment — weapon or claws; Guard and Counter.
+- **Behavior / counterplay:** Martial coordination, melee and innate spells, flank opportunities, negotiate/retreat/surrender/refuse orders; contracted/loyal/coerced/independent disposition.
+- **Animation estimates:** Demonic combat idle (4), Rending Combination (8), Demonic Rush (6), Innate casting (6), Elemental Enchantment pose (4), Threatening gesture (6), Natural weapon guard (4), Demonic collapse (6). **Row sum: 44.**
+- **Art, modular rendering and reuse:** Existing humanoid infantry where coherent, modular horns/tails/claws/heads/digitigrade legs, skin/markings, weapons/armor, optional wings, elemental/enchant FX. Avoid uniform red-horned design.
+
+#### Ravager (`ravager`)
+
+- **Identity / role:** Heavy naturally coherent demonic assault creature, not assembled Abomination.
+- **Attacks / abilities:** Sundering Swipe — broad; Brutal Charge — displacement; Crushing Slam — local area; Demonic Grasp — brief restraint; Hurl — throw restrained target; Innate Eruption — magical burst.
+- **Behavior / counterplay:** Aggressive closes distance, targets clusters/exposed defenses, stagger resistance, charges distant opponents, long heavy recovery, retreat or rage by temperament; independent/contracted.
+- **Animation estimates:** Idle (6), Heavy walk (8), Charge preparation (4), Brutal Charge (8), Sundering Swipe (8), Crushing Slam (8), Demonic Grasp (6), Restraint loop (4), Hurl (6), Innate Eruption pose (6), Roar (6), Hurt (4), Stagger (4), Collapse (8). **Row sum: 86.**
+- **Art, modular rendering and reuse:** Oversized humanoid torsos/limbs, horns/tusks/heads, natural armor/equipment, independent tails, shared bursts/impacts. Heavy humanoid motion reusable for trolls/ogre-like creatures.
+
+#### Infernal Knight (`infernal_knight`)
+
+- **Identity / role:** Elite armored disciplined warrior, military order/contract/loyalty, varied affinity (not universal fire).
+- **Attacks / abilities:** Infernal Cleave — empowered; Martial Combination — two to three; Impaling Thrust — armor piercing; Demonic Riposte; Elemental Armament; Aegis; Command the Legion.
+- **Behavior / counterplay:** Observe, guard, attack combinations, parry predictable attacks, coordinate allies, may challenge, negotiate, surrender, honor agreement/resent summoner, high morale not universal fear immunity.
+- **Animation estimates:** Infernal combat idle (4), Infernal Cleave (8), Demonic Riposte (6), Elemental Armament pose (4), Aegis activation (5), Command gesture (4), Formal salute or challenge (6), Armored collapse (8). **Row sum: 45.**
+- **Art, modular rendering and reuse:** Imperial Knight/martial reuse, armor/weapons/helmets/horns/ornaments, optional wings/tails/claws, independent enchantments/inscriptions/wards.
+
+#### Tempter (`tempter`)
+
+- **Identity / role:** Illusion/deception caster; ambition, curiosity, vanity, fear or forbidden knowledge, not necessarily seduction.
+- **Attacks / abilities:** Mirror Images — imitate movement/cast; Phantom Strike — false tell hides genuine attack; Bewilderment — perception/accuracy; Beguiling Ward; Veiled Passage — conceal reposition; Mind Spike — psychic damage.
+- **Behavior / counterplay:** Keeps distance, duplicates, conceal tells/reposition, bargains, retreats/negotiates when deception fails. Readable inconsistent shadows/animation/environment interaction; no forced reversed controls.
+- **Animation estimates:** Illusion casting gesture (6), Mirror Image formation (6), Duplicate dissolution (6), Phantom Strike overlay (6), Bewilderment effect (6), Veiled Passage (6), Mind Spike (6). **Row sum: 42.**
+- **Art, modular rendering and reuse:** No dedicated duplicate bodies: delayed/mirrored playback, variable translucency, color, shadow inconsistencies, distortion/dissolution. Illusionists, hallucinations, disguises, Sanity events. Perceptual deception distinct from actual Beyond reality alteration.
+
+#### Archdemon (`archdemon`)
+
+- **Identity / role:** Individual major supernatural entity, elite boss or significant neutral NPC, personality and native realm.
+- **Attacks / abilities:** Configurable pool: Sovereign Strike; Greater Elemental Manifestation; Demonic Dominion; Greater Conjuration — bounded; Sovereign Ward; Realm Manifestation — conventional local environmental manipulation, not Beyond reality collapse; Signature Ability — bespoke.
+- **Behavior / counterplay:** Individual combat tactics, phases and allies, bargains/contracts/knowledge/help, surrender/retreat/banishment possible. May sense warlocks are wrong without automatically recognizing Heralds.
+- **Animation estimates:** Greater casting (8), Sovereign gesture (6), Greater summoning (8), Ward manifestation (8), Realm manifestation (8), Banishment (8). **Row sum: 46.**
+- **Art, modular rendering and reuse:** Modified/enlarged Fiend/Ravager, articulated wings/tails/horns/ornamental armor, shared elemental/summon FX, procedural auras/environment particles. Bespoke silhouette and authored attacks where needed; no generic new boss requirement.
+
+
+### Witches
+
+#### Conjurer (`witch_conjurer`)
+
+- **Identity / role:** Ritual summoner of contracted demons/spirits, supernatural beings retain personality.
+- **Attacks / abilities:** Conjuration — visible seal then manifestation; Lesser Summoning — imp/hellhound/minor elemental; Greater Summoning — stronger; Summoner's Ward; Command; Banishment — dismiss/disrupt appropriate conjuration; Arcane Bolt.
+- **Behavior / counterplay:** Rituals behind servants, selects contracted entities, keep distance, retreat or bounded resummon, interrupt sustained ritual; not mindless extension.
+- **Animation estimates:** Ritual preparation (8), Conjuration seal activation (8), Summoning portal formation (8), Summoning portal loop (6), Portal collapse (6), Banishment effect (8). **Row sum: 44.**
+- **Art, modular rendering and reuse:** Mage casting, ward/command/projectile reuse. Largely procedural seals using geometry, inscriptions, rotating rings, symbols, particles and discipline colors; reduce sprites where procedural.
+
+#### Binder (`witch_binder`)
+
+- **Identity / role:** Magical containment/restraint, support rather than damage.
+- **Attacks / abilities:** Binding Seal — slow then immobilize; Arcane Shackles — concentration; Seal of Prohibition — obstruct passage; Protective Circle — ward/repel appropriate summons; Sever Binding — disrupt hostile conjuration/restraint; Repulsion — shove.
+- **Behavior / counterplay:** Chokepoints, restrains dangerous foes, targets summons, protected concentration, interrupt loses sustained binding, designated destructible anchors; manifested Beyond form may be restrained without authority over underlying being; exact efficacy unresolved.
+- **Animation estimates:** Binding gesture (6), Sustained concentration (6), Binding restraint formation (6), Restraint loop (4), Restraint release (4), Seal disruption (6), Repulsion effect (6). **Row sum: 38.**
+- **Art, modular rendering and reuse:** Procedural seals/rings/tethers/barriers, Soulbinder restraints, ward/repulsion, existing prop anchors; prisons/puzzles/sanctuaries/cinematics. Not the Church Chain.
+
+#### Hexer (`witch_hexer`)
+
+- **Identity / role:** Debuff and indirect magick, most dangerous supporting allies.
+- **Attacks / abilities:** Hex of Frailty — physical offense reduction; Hex of Vulnerability — defense; Misfortune — accuracy; Binding Hex — movement/evasion; Illusory Distraction; Hex Bolt; Curse Mark — makes compatible subsequent curses more effective.
+- **Behavior / counterplay:** Prioritize dangerous opponents, support servants/allies, complementary curses with defined stacking caps, reposition/illusion distractions, fragile in melee; reuse status system.
+- **Animation estimates:** Hexing gesture (6), Sympathetic casting ritual (6), Curse Mark application (6), Curse Mark loop (4), Hex Bolt (6), Curse activation burst (6), Curse dissolution (6). **Row sum: 40.**
+- **Art, modular rendering and reuse:** Procedural sigils, curse overlays, Tempter illusions, projectiles, talismans/dolls/implements generic props. Neutral blessing, protective charm and curse removal services.
+
+#### Familiar Keeper (`witch_familiar_keeper`)
+
+- **Identity / role:** Persistent companion relationship (friend/partner/contract/captive), not disposable summon.
+- **Attacks / abilities:** Familiar Command — attack/defend/pursue/return; Empower Familiar; Sympathetic Ward; Familiar Restoration — healing channel; Coordinated Assault; Recall — defensive position; Arcane Bolt.
+- **Behavior / counterplay:** Coordinate, maintain distance, protect/heal familiar, interception, autonomous while incapacitated, reacts to familiar defeat by relationship (grief/panic/anger/surrender/indifference); bonded companion may defend unconscious witch.
+- **Animation estimates:** Familiar-directed gesture (4), Empowerment effect (6), Sympathetic Ward (6), Healing initiation gesture (6), Recall effect (6), Friendly interaction gesture (6). **Row sum: 34.**
+- **Art, modular rendering and reuse:** Existing Imp/Hellhound/Gargoyle/Wisp/elementals/Ghosts/animals (e.g. crow, cat, dog; cat reference not roster addition), no dedicated body or exclusive familiar models. Healing beam procedural, companion AI reuse for pets/warhounds/allies/narrative companions.
+
+#### Pact Witch (`witch_pact`)
+
+- **Identity / role:** Transformation hybrid borrowing characteristics of external patron, not archetypal self/liberation.
+- **Attacks / abilities:** Patron's Aspect; Manifested Claws; Borrowed Armor; Patron's Gift — affinity; Borrowed Wings — short aerial/evasive; Aspect Release — local burst/reversion. Configs: Salamander flame, Gnome stone, Sylph wind/movement, Undine water/protection/heal, Infernal Knight armor/weapon, Gargoyle stone/claws/wings.
+- **Behavior / counterplay:** Alternate conventional cast and empowered combat, timing according to affinity, aggressive while empowered, retreat near end as appropriate, interruptible transform/revert.
+- **Animation estimates:** Pact activation gesture (6), Partial transformation (8), Aspect stabilization (4), Patron's Gift casting (6), Aspect Release (8), Reversion (6). **Row sum: 38.**
+- **Art, modular rendering and reuse:** Existing martial/demon/elemental animations; attach claws/wings/tails to humanoid anchors, incremental armor layers, swap parts and elemental overlays. Shared enchanted gear, temporary buffs and character-specific manifestations; lore distinction preserved.
+
+#### Coven Elder (`witch_coven_elder`)
+
+- **Identity / role:** Experienced elite ritual coordinator, preparation and versatility; neutral teacher/authority/quest NPC possible.
+- **Attacks / abilities:** Greater Ritual — configurable prepared effect; Greater Conjuration — contracted demon/elemental; Coven Ward — multiple allies; Hexing Circle; Greater Binding — sustained; Coven Empowerment — witches/familiars; Ritual Reversal — designated opposing seals/wards/conjuration; Signature Ritual — bespoke.
+- **Behavior / counterplay:** Defensive ritual position, allies/servants coordination, combines curse/bind/summon, designated anchor persistence and vulnerability on disruption; negotiate/surrender/retreat; prepared sanctum more dangerous.
+- **Animation estimates:** Elaborate ritual gesture (8), Coven coordination gesture (6), Greater seal activation (8), Ritual anchor disruption (6), Coven Empowerment pulse (6), Ritual collapse (8). **Row sum: 42.**
+- **Art, modular rendering and reuse:** Layered procedural circles, candles/crystals/books/implements, existing mage clothing, animated floating objects/caster-anchor links; cooperative casting, puzzles, cinematics, Black Circle lords/heroes.
+
 ## Remaining review
 
-Resume with Ghoul, Corpse Swarm, Wight, Death Knight, Abomination, Lich. Other unreviewed families remain at their existing earlier baseline, including Spectral undead, Necromancers, other Imperial mages/Church, natural beasts, demons, witches, other Haven families, Alex's pack and environmental hazards. No unreviewed design is implicitly approved in this second pass.
+Resume with Passive wildlife and livestock (12). Earlier baseline designs remain in force for the remaining 96 entries, including 26 Haven entries (civilian/security 11, human combatants 11, manufactured warlocks 4), Imperial mages and Church of the Chain (10), passive wildlife/livestock (12), ordinary hostile wildlife (8), lesser magickal beasts (8), greater magickal beasts and draconic family (12), aquatic magickal beasts (4), ancient/unusual creatures (4), Alex's eldritch wolves (5), humans touched by the Beyond (3), and Beyond environmental hazards (4). No unreviewed design is implicitly approved in this second pass; preserve Book Two pack/mechanical-soldier restrictions and all encounter-specific story gates.
