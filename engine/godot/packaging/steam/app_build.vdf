@@ -1,0 +1,15 @@
+"AppBuild"
+{
+	// Replace APP_ID and the DEPOT_ numbers with the ones Steamworks gives you. Run from this folder:
+	//   steamcmd +login <build account> +run_app_build "%CD%\app_build.vdf" +quit
+	"AppID"       "APP_ID"
+	"Desc"        "City of Shadows"
+	"ContentRoot" "../../../../build/godot/export/"
+	"BuildOutput" "../../../../build/godot/steam/"
+	"Depots"
+	{
+		"DEPOT_WINDOWS" { "FileMapping" { "LocalPath" "windows/*" "DepotPath" "." "recursive" "1" } }
+		"DEPOT_LINUX"   { "FileMapping" { "LocalPath" "linux/*"   "DepotPath" "." "recursive" "1" } }
+		"DEPOT_MACOS"   { "FileMapping" { "LocalPath" "macos/*"   "DepotPath" "." "recursive" "1" } }
+	}
+}

@@ -19,18 +19,26 @@ func _initialize() -> void:
 	var jobs: Array = JSON.parse_string(FileAccess.get_file_as_string(a[1]))
 	var out := []
 	DirAccess.make_dir_recursive_absolute(a[2])
+	var tape := {}          # the recording being played: jobs of one level in rising order play it once
 	for j in jobs:
 		var w
 		if j.has("replay"):
-			var T := Replay.load_gz(a[0] + "/tests/godot/golden/%s.trace.json.gz" % j["level"])
-			w = Replay.begin(c, T)
-			var ki := 0
-			for i in int(j["replay"]) + 1:
-				while ki < T["keys"].size() and int(T["keys"][ki][0]) == i:
-					w.press(T["keys"][ki][1], T["keys"][ki][2] == 1.0)
-					ki += 1
+			if tape.get("level") != j["level"] or tape["at"] > int(j["replay"]):
+				if tape:
+					tape["w"].dispose()
+				var T0 := Replay.load_gz(a[0] + "/tests/godot/golden/%s.trace.json.gz" % j["level"])
+				tape = {"level": j["level"], "T": T0, "w": Replay.begin(c, T0), "ki": 0, "at": 0, "scenery": Stage.new()}
+				tape["scenery"].w = tape["w"]
+			w = tape["w"]
+			var T: Dictionary = tape["T"]
+			for i in range(tape["at"], int(j["replay"]) + 1):
+				while tape["ki"] < T["keys"].size() and int(T["keys"][tape["ki"]][0]) == i:
+					w.press(T["keys"][tape["ki"]][1], T["keys"][tape["ki"]][2] == 1.0)
+					tape["ki"] += 1
 				w.step(T["dt"])
 				w.after_step()
+				tape["scenery"].travel()
+			tape["at"] = int(j["replay"]) + 1
 		else:
 			w = World.new(c)
 			w.seeded = true
@@ -53,6 +61,9 @@ func _initialize() -> void:
 		var st = Stage.new()
 		root2.add_child(st)
 		st.setup(w, assets)
+		if j.has("replay"):
+			for q in ["motion", "motion_room", "motion_t"]:
+				st.set(q, tape["scenery"].get(q))
 		var ov = Overlay.new()
 		root2.add_child(ov)
 		ov.setup(w, assets)
@@ -70,7 +81,8 @@ func _initialize() -> void:
 		out.append({"name": j["name"], "gaps": w.gaps, "missing": assets.missing.keys(), "texture_mb": assets.bytes / 1048576})
 		root2.queue_free()
 		await process_frame
-		w.dispose()
+		if not j.has("replay"):
+			w.dispose()
 	var f := FileAccess.open(a[2] + "/report.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(out))
 	f.close()

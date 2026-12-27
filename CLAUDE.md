@@ -77,6 +77,12 @@ Read `README.md` for the layout and the four rules. Short version:
   `python tools/extract_prototype.py engine/prototype/index.html --apply` to regenerate the code copy,
   the images and the extracted constants (see `build/prototype_extract/REPORT.md`).
 
+## Godot transition (branch `experiment/godot-runtime`)
+- Author's decisions 2026-12-26: desktop only, Steam-compatible; the transition is finished before anything else (Act II work paused).
+  Start at `design/godot/README.md`; runtime `engine/godot/`, exporter and reference recorder `tools/godot/`.
+- Any change to page behaviour: fix it in both engines, record again (`tools/godot/oracle.py`), then `python tests/godot/test_godot.py` must print OK.
+- Never hand-make a scene, level or resource in Godot: everything comes from `content/` and `art/` through `tools/godot/build_content.py`.
+
 ## Workflow
 - One CLI: `./shadows <command>` (`python tools/shadows.py`; `design/infrastructure/production_pipeline.md`). `./shadows
   build` is incremental (hashes of inputs, tools and config; `--explain` says why); `./shadows test` runs the quick

@@ -1,6 +1,6 @@
-# Shadows 2D on Godot (experiment)
+# Shadows 2D on Godot
 
-A second runtime for the same game content. It reads what `content/` and `art/` already hold; **nothing here is a master**. The report,
+The desktop runtime for the game content. It reads what `content/` and `art/` already hold; **nothing here is a master**. The report,
 gaps and roadmap are in [design/godot/](../../design/godot/README.md).
 
 ## Run
@@ -16,17 +16,20 @@ godot --path engine/godot -- --level haven_morning --cinematic cine_hm_intervene
 python tools/godot/watch.py                  # beside it: every save in the Studio is exported and the game reloads
 ```
 
-Keys are the page's: arrows or WASD, Space, E, J attack, Shift dash, U utility, C switch, Esc. A gamepad works through the same actions.
+Keys are the page's: arrows or WASD, Space, E, J attack, Shift dash, U utility, 1–6 Arts, Q toggle, C switch, I or Esc menu. New: F11 full screen,
+F10 frame meter. Gamepad: `design/rules/gamepad.md` (`controls.gd`). Desktop builds: `python tools/godot/export.py`, see
+[STEAM.md](../../design/godot/STEAM.md).
 
 ## Layout
 
 | Path | Holds |
 |---|---|
-| `main.tscn`, `main.gd` | The only scene: clock, input, title and end card |
-| `runtime/` | The game without pictures: rooms from data, movement, combat, enemy AI, scripts, cinematics, saves. Runs headless. |
+| `main.tscn`, `main.gd`, `controls.gd` | The only scene: boot, clock, window, settings, title; keyboard and gamepad |
+| `runtime/` | The game without pictures: rooms from data, movement, combat, Arts, enemy AI, perception, scripts, cinematics, menu, saves. Runs headless. |
 | `runtime/support.gd` | The names of effects, steps and conditions that are implemented. Update it with every addition; COVERAGE.md is made from it. |
-| `view/` | Drawing: image streaming, poses, depth-sorted stage, lighting, HUD |
+| `view/` | Drawing: image streaming, poses, depth-sorted stage, lighting, air and dust, perception, HUD, menu |
 | `tables/engine_tables.json` | Snapshot of data that lives in the page's code (`oracle.py tables`). Goes away in roadmap phase 4. |
+| `packaging/` | Content pack and Steam build script |
 | `tests/` | Programs behind `tests/godot/test_godot.py` |
 
 ## Rules

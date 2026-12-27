@@ -47,6 +47,7 @@ var arts_view
 var still := false          ## picture tests: nothing that drifts
 var fill: Layer
 var motion_t := 0.0
+var motion_room = null
 
 
 func setup(world, a) -> void:
@@ -114,24 +115,32 @@ func _layer(f: Callable) -> Layer:
 	return l
 
 
+## moving scenery follows the game's clock, also while nothing is drawn (tests)
+func travel() -> void:
+	if motion_room != w.room:
+		motion_room = w.room
+		motion = _motion_of(w.room)
+		motion_t = w.t
+	if not motion.is_empty():
+		_motion_step(clampf(w.t - motion_t, 0.0, 0.1))
+		motion_t = w.t
+
+
 ## one drawn frame, after World.after_step()
 func render() -> void:
 	var R = w.room
+	travel()
 	if drawn_room != R:
 		drawn_room = R
 		assets.enter_room(w)
 		lighting.enter_room()
 		backdrop_key = null
-		motion = _motion_of(R)
-		motion_t = w.t
 		fill.queue_redraw()
 		if not R.painting and motion.is_empty():
 			bake.size = Vector2i(int(maxf(ceilf(R.w), W)), int(H))
 			bake_layer.queue_redraw()
 			bake.render_target_update_mode = SubViewport.UPDATE_ONCE
 	if not motion.is_empty():
-		_motion_step(clampf(w.t - motion_t, 0.0, 0.1))
-		motion_t = w.t
 		backdrop.queue_redraw()
 	assets.poll()
 	var q: Dictionary = w.quake
@@ -709,7 +718,7 @@ func _paint_floor(ci: Node2D) -> void:
 			var A = w.cinema.actor_for("hero" if q == p else q.id)
 			var P = w.nn(w.cinema.cine["J"].get("poses"), {}).get(A["pose"]) if A != null and A["pose"] else null
 			if P and P.get("shadow"):
-				pose_shadow(ci, q, P)
+				pose_shadow(ci, q, A["scale"] * (R.hero_scale if q == p else 1.0))
 	arts_view.floor_(ci)
 	for z in w.zones:
 		var live: bool = z["t"] >= z["delay"]
@@ -725,8 +734,8 @@ func _paint_floor(ci: Node2D) -> void:
 			_vfx(ci, f)
 
 
-func pose_shadow(ci: Node2D, q, _P: Dictionary) -> void:
-	ellipse(ci, q.x, FT + q.z - q.y, 16.0 * (w.room.hero_scale if q == w.p else q.scale), 4.0, Color(0, 0, 0, 0.3))
+func pose_shadow(ci: Node2D, q, size: float) -> void:
+	ellipse(ci, q.x, FT + q.z - q.y, 16.0 * size, 4.0, Color(0, 0, 0, 0.3))
 
 
 func _vfx(ci: Node2D, f: Dictionary) -> void:

@@ -1669,11 +1669,12 @@ var autosave := false       ## the game turns this on; tests never touch the pla
 func save_game() -> bool:
 	if not autosave or level.begins_with("test_"):
 		return false
-	var f := FileAccess.open(SAVE_PATH % c.data["CAMPAIGN"]["id"], FileAccess.WRITE)
-	if f == null:
+	var path: String = SAVE_PATH % c.data["CAMPAIGN"]["id"]
+	var f := FileAccess.open(path + ".new", FileAccess.WRITE)      # whole first, then in place: a crash never leaves half a save
+	if f == null or not f.store_string(JSON.stringify(serialize())):
 		return false
-	f.store_string(JSON.stringify(serialize()))
-	return true
+	f.close()
+	return DirAccess.rename_absolute(path + ".new", path) == OK
 
 
 func read_save():
@@ -1691,6 +1692,8 @@ func load_game(sv) -> bool:
 	if not ok:
 		return false
 	goal = sv.get("goal")
+	if not nn(LV.get("party"), [hero]).has(hero):       # the story lead stays alone, as set_lead left it
+		party = [hero]
 	if sv.get("roster"):
 		roster = sv["roster"]
 	var q = sv.get("cp")

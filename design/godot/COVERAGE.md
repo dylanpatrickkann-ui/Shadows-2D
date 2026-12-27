@@ -11,7 +11,7 @@ skipped and reported at run time (`World.gaps`), never silent.
 | `opening` | 60 | 0 | look: dust motes, lighting presets (effect) |
 | `haven_morning` | 204 | 0 | look: dust motes ×2, ambient emitters |
 | `prologue_party` | 68 | 0 | look: dust motes ×4, soft shadows drawn as plain ellipses ×4 |
-| `level1_errand` | 232 | 0 | look: dust motes ×4, soft shadows drawn as plain ellipses ×4, light shafts ×3, embers ×2, seated booth pose, lighting presets (effect) |
+| `level1_errand` | 232 | 0 | look: dust motes ×4, soft shadows drawn as plain ellipses ×4, light shafts ×3, embers ×2, lighting presets (effect) |
 | `level3_arkham_park` | 100 | 0 | none |
 | `level4_sneaking_out` | 200 | 0 | look: carried prop |
 | `level5_the_study` | 368 | 0 | none |

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 GD, OUT = ROOT / "engine/godot", ROOT / "build/godot"
 GODOT = os.environ.get("GODOT") or shutil.which("godot") or shutil.which("godot4")
 # content the runtime skips and reports today (design/godot/COMPATIBILITY.md); any other name fails the run. Shorten it as they are ported.
-KNOWN_GAPS = {"effect:say", "effect:lighting", "cinematic_step:lighting"} | {f"{k}:{n}" for k in ("effect", "cinematic_step", "script_step") for n in ("perception", "perception_clear", "intrusion")}
+KNOWN_GAPS: set[str] = set()
 failed = []
 
 
@@ -51,6 +51,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--pictures", action="store_true")
+    ap.add_argument("--strip", action="store_true", help="a full frame of every 150th step of all recordings, both engines (about 10 minutes)")
     ap.add_argument("--build", action="store_true", help="play the whole act with only the files of the last export (tools/godot/export.py)")
     ap.add_argument("--reuse-page-pictures", action="store_true", help="keep build/godot/frames_js from the last run")
     ap.add_argument("--level", action="append", default=[])
@@ -58,7 +59,7 @@ def main():
     if not GODOT:
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in ("replay.json", "geometry.json", "play.json"):
+    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json"):
         (OUT / f).unlink(missing_ok=True)
     r = subprocess.run([sys.executable, str(ROOT / "tools/godot/build_content.py")], capture_output=True, text=True)
     check("bundle", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
@@ -80,6 +81,14 @@ def main():
     g = result(OUT / "geometry.json")
     check("geometry", g.get("failed") == 0 and g.get("checks", 0) > 0, f"{g.get('rooms')} rooms, {g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:400])
 
+    godot("saves.gd", OUT / "saves.json")
+    g = result(OUT / "saves.json")
+    check("saves of the page", g.get("failed") == 0 and g.get("saves", 0) > 0, f"{g.get('saves')} loaded, {g.get('failed')} differ {g.get('first') or ''}"[:400])
+
+    godot("controls.gd", OUT / "controls.json")
+    g = result(OUT / "controls.json")
+    check("gamepad map", g.get("failed") == 0, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:400])
+
     if a.live:
         lv = (a.level or ["haven_morning"])[0]
         godot("play.gd", OUT / "play.json", "--trace", lv, window=True, flags=("--fixed-fps", "30"))
@@ -90,6 +99,13 @@ def main():
         godot("play.gd", OUT / "play.json", "--trace", "act1", "--files", OUT / "export/files.json", window=True, flags=("--fixed-fps", "30"))
         p = result(OUT / "play.json")
         check("build files, whole act", bool(p) and p["first"] is None and p["matched"] >= p["steps"] - 1 and not p["missing"], json.dumps(p))
+    if a.strip:
+        if not a.reuse_page_pictures:
+            subprocess.run([sys.executable, str(ROOT / "tools/godot/oracle.py"), "strip"], check=True, stdout=subprocess.DEVNULL)
+        shutil.rmtree(OUT / "strip_gd", ignore_errors=True)
+        godot("shots.gd", OUT / "strip.job.json", OUT / "strip_gd", window=True)
+        r = subprocess.run([sys.executable, str(ROOT / "tests/godot/compare_frames.py"), "--strip"], capture_output=True, text=True)
+        check("frames of the whole act", r.returncode == 0, r.stdout.strip())
     if a.pictures:
         shutil.rmtree(OUT / "frames_gd", ignore_errors=True)
         if not a.reuse_page_pictures:

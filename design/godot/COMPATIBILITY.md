@@ -1,45 +1,41 @@
-# Godot runtime: compatibility with the page
+# Godot runtime: what is missing, and defects found
 
-Generated counts per level are in [COVERAGE.md](COVERAGE.md). It counts what **content** names. Things a player starts from the
-keyboard or the menu (Arts, equipment) are not content references, so they are listed only here.
+Counts per level: [COVERAGE.md](COVERAGE.md) (generated). Every effect, condition, script step, cinematic step and AI behaviour that an Act I level
+names is implemented (4,044 of 4,044 uses). Unknown content is skipped and reported at run time, never silent.
 
-## Act I: missing and noticeable in play
+## Act I
 
-| Gap | Where | Effect |
-|---|---|---|
-| Arts and toggles | `fangs_point`: on the page Evan can cast Shadow Strike from the checkpoint on (checked in campaign order) | The key does nothing. The fight can be won without it, and the recorded playthrough does. |
-| Game menu: inventory, equipment, powers, options, save slots | everywhere | Title and end card are placeholders. One autosave slot. |
-| Level-up choice (Body / Mind / Art) | when a level is gained | Reported at run time; the choice stays pending. The recorded playthrough gains no level in Act I. |
-| Perception and intrusion effects | `level5_the_study`, `skyway_bar` | Skipped and reported. Presentation only: the story and timing are equal. |
-| `lighting` effect and presets | `opening`, `level1_errand`, `emera_lift_restaurant` | The room keeps its base light. |
+Nothing known is missing that changes play. Small differences in look:
 
-## Act I: small differences in look
+- Two rooms are over the still-picture limits by sub-pixel resampling (`tests/godot/picture_known.json`).
+- The backdrops of `residential_street`, `market_row` and `diner` are drawing code on the page. They are baked to images by
+  `oracle.py backdrops`; the recipes are not ported.
+- New in Godot: the menu has a sixth tab, **System** (resume, return to title, quit, full screen, screen distortion, vibration). The title
+  screen is plain and needs art.
+- Alex's dedicated combat art is not ported. Alex has no fight in Act I.
 
-- Not drawn: dust motes, ambient emitters, embers, light shafts, Alex's dedicated combat art and hit effects, costume attachments,
-  the seated booth pose in Level 1.
-- Drawn more simply: soft and directional shadows are plain ellipses; the warm pixel tint of moving layers is a flat tint.
-- Two rooms are over the picture limits, with reasons in `tests/godot/picture_known.json`.
-- Text: Godot uses the real Barlow and Oswald files (OFL, in `engine/godot/fonts/`). Line breaks can differ from a browser.
-- Backdrops of `residential_street`, `market_row` and `diner` are drawing code on the page. They are baked to images by
-  `oracle.py backdrops` until the recipes are ported.
+## Needed for Act II
 
-## Not ported, not needed to finish Act I
+| System | Notes |
+|---|---|
+| Quests runtime | `questfx.js` |
+| Statuses, factions, followers, wards, Mist, hazards, drills, scrying, guard, disposition, encounter resolution | `act2_systems.js` and its helpers |
+| Utilities other than telekinesis and lockpicking | telepathy, repair, charm, steal, arcane, strength, sketch |
+| Foresight display (Precognition) | The toggle works; the warning marks are not drawn |
+| Alex's combat art, Sophetia's light effects | Arts work and are drawn as simple shapes |
+| Character actions, paired actions, attachments (`charfx`) | Also what the Animation Workbench previews |
+| Room fog, light zones | |
 
-Across **all** content, Act II drafts and test levels included, 76.7% of references are implemented (`python tools/godot/coverage.py --all`).
+Audio: neither engine has a backend. Audio steps are accepted and silent.
 
-Quests runtime; telepathy, repair, charm, steal, arcane, strength and sketch utilities; character actions and paired actions
-(`charfx`); room fog; touch controls; every Act II system (statuses, factions, followers, wards, Mist, hazards, drills, scrying, guard,
-disposition, encounter resolution). Audio: neither engine has a backend; audio steps are accepted and silent in both.
+## Defects found in the page
 
-Saves use the same JSON layout, but loading a save made by the page has not been tested.
+Fixed in both engines on this branch; the recordings were made again.
 
-## Defects found in the current engine
-
-Kept in the port so both engines behave alike. **Nothing was fixed; each needs the author's decision.**
-
-1. **Fifteen street props in Level 1 never block.** Ten in `market_row` and five in `residential_street` are marked solid, but their
-   placeholder block has no width, so the collider's edges are not numbers and the player walks through.
-2. **A dash can fire on entering a level.** The double-tap timer is not cleared when the clock restarts, so the first direction press in a
-   new level can count as the second tap. Seen between Level 1 and Level 3.
-3. **A line in `hospital_awakening` is never shown.** The effect `say` is used twice as a level effect, where the page does not know it.
-4. **Thirteen opening plates are WebP files named `.png`.** Browsers and our loader look at the bytes and cope; Godot's importer and other tools will not.
+| Defect | Fix |
+|---|---|
+| Fifteen solid street props in Level 1 never blocked anyone: their collider had no width | Each has a footprint in `level1_errand.level.json`, sized like its neighbours; a prop without a width can no longer make an empty collider |
+| A dash could fire on entering a level | The last direction tap is forgotten when a level starts |
+| Two lines in `hospital_awakening` (the lights, the camera) were never shown | They use `start_dialogue`; changed in the generator `layout_hospital_escape.py` |
+| Opening plates that are WebP files were named `.png` | 24 files renamed to `.webp` with all references; the bytes are the same |
+| **Found while porting Arts:** Shadow Strike and other strikes pushed an enemy to the right always, so facing left it was pulled towards the hero | The push follows the hero's facing |

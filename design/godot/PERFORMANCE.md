@@ -1,41 +1,29 @@
 # Godot runtime: performance
 
-Measured on a two-core machine **without a graphics card**; both engines drew in software. Script times are comparable. **Frame times say
-nothing about a player's machine**, and are given only to say why.
+Measured on a two-core machine **without a graphics card**. Script times and memory are valid; frame rate is not measurable here.
 
-| | Page (Chrome) | Godot 4.7.2 |
-|---|---|---|
-| One game step, mean | 0.03–0.11 ms (`haven_morning`) | 0.11–0.33 ms; 95th percentile 0.53 ms or less |
-| Preparing the picture (script) | included in drawing | 0.08–1.7 ms |
-| Draw calls | – | 50 or fewer |
-| Whole frame, software drawing | 0.6–18.6 ms | 39–70 ms |
-| Loading the content bundle | – | about 90 ms |
-| Entering a room | – | 40–494 ms |
+| | Result |
+|---|---|
+| One game step | 0.04–0.14 ms mean, 0.25 ms or less at the 95th percentile (`fangs_point`) |
+| Preparing the picture | 0.2–3.1 ms mean |
+| Draw calls | 45 or fewer |
+| Loading the content bundle | about 0.1 s |
+| Entering a room | 46–303 ms |
 
-- GDScript runs our logic about 2 to 3 times slower than Chrome runs the same logic. It still uses about 3% of a 16.7 ms frame.
-- Godot's frame time here is the cost of drawing 1920 × 1088 textured pixels on the CPU: an empty window takes 7–8 ms and one
-  full-screen picture 24–28 ms. A graphics card does that work in a different way, so **the frame rate is open**.
-- For the same reason a machine without working graphics drivers can play the page but not the Godot version.
+One 60 Hz frame is 16.7 ms, so the scripts leave most of it free. In the first frames of a level, uploading the next rooms' art took up to about 20 ms
+in one frame (`fp_skyport`); that can show as a small hitch and is the first thing to look at on real hardware.
 
 ## Texture memory
 
-| Level | Godot, peak | Budget (`asset_policy.json`) |
-|---|---:|---:|
-| `haven_morning` | 344 MB | 400 MB |
-| `fangs_point` | 824 MB | 400 MB |
+| Level | Before | Now | Budget |
+|---|---:|---:|---:|
+| `haven_morning` | 344 MB | 180 MB | 400 MB |
+| `fangs_point` | 824 MB | 393 MB | 400 MB |
 
-The page trims empty space from sprite frames when it loads them (1,734 MB becomes 468 MB over the cast); Godot uploads whole
-atlases. Two ways out:
+Two changes: the exporter packs 63 character sheets without their empty space (lossless, generated files), and a heavy room no longer reads
+its neighbours ahead of time. Texture compression was not needed. The figures include about 130 MB of render targets.
 
-1. **Pack trimmed atlases at export** (recommended). No loss of picture quality; generated files only.
-2. GPU texture compression. Smaller still, but it is lossy, and the art fidelity rule needs the author's approval for that.
+## Still open: a real machine
 
-## Measure it on a real machine
-
-```
-python tools/godot/build_content.py
-godot --path engine/godot -s tests/bench.gd -- <repo root> bench.json fangs_point
-```
-
-Gate for phase 1: 95th percentile frame of 16.7 ms or less in `fangs_point` and `haven_morning` on the weakest machine we mean to support,
-at 1920 × 1088, with peak texture memory inside the budget after trimming.
+Start a build, press **F10**, and play. The overlay shows the graphics card, frames per second, the 95th percentile, the worst frame and texture
+memory. Gate: 95% of frames within 16.7 ms in `haven_morning` and the Guardian fight at 1920 × 1088 on the weakest machine to be supported.

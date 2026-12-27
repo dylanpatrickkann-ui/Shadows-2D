@@ -33,6 +33,8 @@ var watch := -1.0            ## seconds until the bundle is looked at again; < 0
 var stamp := 0
 var longest_step := 0.033    ## the page's own limit on one step
 var hurt := 0.0
+var meter: Label = null     ## F10: frame times, for the hardware check
+var times := PackedFloat32Array()
 
 
 func _ready() -> void:
@@ -193,6 +195,8 @@ func _process(delta: float) -> void:
 	if world == null:
 		return
 	title.visible = menu or card != null
+	if meter != null:
+		_measure(delta)
 	stage.visible = world.room != null
 	hud.visible = stage.visible
 	overlay.visible = overlay.visible and stage.visible
@@ -225,6 +229,34 @@ func _dissolve() -> void:   # the outgoing shot is on screen when the transition
 		hud.snapshot = ImageTexture.create_from_image(get_viewport().get_texture().get_image())
 
 
+func _measure(delta: float) -> void:
+	times.append(delta * 1000)
+	if times.size() < 300:
+		return
+	var L := Array(times)
+	L.sort()
+	times.clear()
+	var s := 0.0
+	for v in L:
+		s += v
+	meter.text = "%s\n%d fps   95%% of frames within %.1f ms   worst %.1f ms\n%d MB textures   %s / %s" % [RenderingServer.get_video_adapter_name(), roundi(300000 / s), L[285], L[299],
+		roundi(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576), world.level, world.rk]
+	print(meter.text.replace("\n", " | "))
+
+
+func _toggle_meter() -> void:
+	if meter != null:
+		meter.queue_free()
+		meter = null
+		return
+	meter = Label.new()
+	meter.position = Vector2(30, 960)
+	meter.add_theme_font_size_override("font_size", 26)
+	meter.add_theme_constant_override("outline_size", 8)
+	meter.text = "Measuring..."
+	add_child(meter)
+
+
 # ------------------------------------------------------------------ input
 func _near() -> bool:       # A uses what is here; otherwise it jumps
 	if world.p.board:
@@ -237,6 +269,9 @@ func _input(ev: InputEvent) -> void:
 		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and (ev.keycode == KEY_F11 or (ev.keycode == KEY_ENTER and ev.alt_pressed)):
 		_toggle_full()
+		return
+	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_F10:
+		_toggle_meter()
 		return
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 		var at: Vector2 = logical.get_global_transform_with_canvas().affine_inverse() * ev.position

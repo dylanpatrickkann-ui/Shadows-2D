@@ -77,7 +77,7 @@ def build():
 
 def assets_of(data):
     text = json.dumps(data)
-    paths = sorted(set(re.findall(r'"(?:@asset:)?((?:art|content)/[\w./-]+\.(?:png|webp|jpg))"', text)))
+    paths = sorted(set(re.findall(r'"(?:@asset:)?((?:art|content)/[\w./-]+\.(?:png|webp|jpg))(?:#\w+)?"', text)))
     return {p: [(ROOT / p).stat().st_size, *bp.image_size(ROOT / p)] for p in paths if (ROOT / p).is_file()}
 
 

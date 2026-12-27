@@ -51,7 +51,26 @@ def sheet(out, names):
     cv2.imwrite(out, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 
+def strip():
+    """Whole frames, HUD included. Text is set in another font on a page without web fonts, so pictures are compared small and blurred:
+    the share of points that differ by more than 28 of 255. Exceptions with reasons: strip_known.json."""
+    known = json.loads((Path(__file__).parent / "strip_known.json").read_text())
+    small = lambda x: cv2.GaussianBlur(cv2.resize(x, (480, 272), interpolation=cv2.INTER_AREA), (5, 5), 0)
+    res = {}
+    for j in json.loads((ROOT / "build/godot/strip.job.json").read_text()):
+        a, b = (cv2.imread(str(ROOT / f"build/godot/{d}/{j['name']}.png")) for d in ("strip_js", "strip_gd"))
+        res[j["name"]] = 100.0 if b is None else round(float((cv2.absdiff(small(a), small(b)).max(axis=2) > 28).mean() * 100), 2)
+    over = {k: v for k, v in sorted(res.items(), key=lambda q: -q[1]) if v > 2.0}
+    new = [k for k in over if not any(k.startswith(p) for p in known)]
+    for k, v in over.items():
+        print(f"  {k:36} {v:6}%  {next((t for p, t in known.items() if k.startswith(p)), 'NOT EXPLAINED')}")
+    print(f"frames: {len(res) - len(over)}/{len(res)} within 2%, {len(over) - len(new)} known differences, {len(new)} unexplained; median {np.median(list(res.values())):.2f}%")
+    return 1 if new or not res else 0
+
+
 def main():
+    if "--strip" in sys.argv:
+        return strip()
     if "--sheet" in sys.argv:
         i = sys.argv.index("--sheet")
         return sheet(sys.argv[i + 1], sys.argv[i + 2:])

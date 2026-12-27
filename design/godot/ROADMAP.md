@@ -1,25 +1,13 @@
-# Godot migration: roadmap
+# Godot transition: roadmap
 
-Each phase ends in a gate. Until phase 5 the page stays the shipping engine and `main` stays as it is.
-
-| Phase | Work | Gate |
+| Phase | Work | State |
 |---|---|---|
-| **0. Proof** (this branch) | Exporter, runtime, all Act I levels, replay / geometry / picture tests | Done: replay equal on the recorded act |
-| **1. Decide** | Benchmark on real hardware; trimmed atlases at export; one desktop build and one web build; choose where the game ships | Speed and memory gates in PERFORMANCE.md; author's go or no-go |
-| **2. Finish Act I play** | Arts (Shadow Strike first), Sanity costs, level-up choice, menu, perception effects; load a page save | A recording that casts, levels up and uses the menu matches; no gaps left in COVERAGE.md |
-| **3. Finish Act I look** | Motes, embers, shafts, soft shadows, Alex combat art, attachments, seated pose; port the three code-drawn backdrops | Full-frame moments approved by the author; no unexplained room; **complete playable Act I: the acceptance criterion** |
-| **4. One set of masters** | Move engine-owned tables into `content/` for both engines; Studio "Preview in Godot"; charfx for the Workbench; tests in CI | `engine_tables.json` is gone; the page's regression suite still passes |
-| **5. Act II and the switch** | Quests, remaining utilities, Act II systems; audio on Godot buses; Studio preview without the page | Act II recordings match; author decides whether the page is retired or kept as the preview engine |
+| 0. Proof | Exporter, runtime, Act I levels, tests against the page | Done |
+| 1. Desktop | Windows, Linux and macOS builds; texture budget; Steam layout | Built. **Open: start it on real Windows and macOS machines and read the frame meter (F10)** |
+| 2. Finish Act I play | Arts, Sanity, level-up, menu, perception, light changes, saves, gamepad | Done; equal to the page in the recordings |
+| 3. Finish Act I look | Dust, embers, shafts, soft shadows, costumes, portraits, first magick | Done except the title screen's art. **Open: the author plays Act I and approves it. That is the acceptance criterion.** |
+| 4. One set of masters | Move the tables that live in the page's code (`engine_tables.json`) into `content/`; port the three street and diner backdrops; "Preview in Godot" button in the Studio; tests in CI | Next |
+| 5. Act II systems | Quests, statuses, factions, followers, wards, Mist, remaining utilities, `charfx`, Alex's combat art, fog | After 4 |
+| 6. Switch | Merge to `main`; decide whether the page stays as the Studio's preview engine; audio | Author's decision |
 
-Order matters in two places. Phase 1 comes first because its answers can end the project cheaply. The move of tables (phase 4) touches the
-page's build, so it needs its own approval and a run of the existing regression suite.
-
-**Overlap rule while both engines live:** new mechanics land on the page first with a recording; the port is done when the recording replays.
-
-## Decisions needed
-
-1. Main release target: browser, desktop, or both.
-2. Go-ahead for phase 1, and the weakest machine to support.
-3. The four defects in COMPATIBILITY.md: fix or keep.
-4. Texture compression: allowed or not. Trimming alone may be enough.
-5. Whether Act II work on the page pauses, continues, or moves over once Act I is done.
+Phase 5 comes before new Act II content: the Act II levels on the page use systems the Godot runtime does not have yet.

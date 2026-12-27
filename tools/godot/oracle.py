@@ -315,6 +315,26 @@ def do_moments():
         print("moment", m["name"], m["what"])
 
 
+SAVES = r"""(()=>{const T=%s,k=LEVEL_BY_ID[T.level],out=[];HERO=T.start.hero;begin(k);window.__seed(T.seed);let ki=0,seen='';const q=v=>Math.round(v*1e4)/1e4;
+ const real=saveGame,at=[];saveGame=function(){at.push(JSON.stringify(serialize()));return true};
+ for(let i=0;i<T.n-1;i++){while(ki<T.keys.length&&T.keys[ki][0]===i){press(T.keys[ki][1],T.keys[ki][2]===1);ki++}step(T.dt);updateAmbientProps();camFrame();if(CX&&CX.phase==='out'&&CX.want&&!CX.snap&&S.cine===CX.C)CX.snap={width:0,height:0};if(LEVEL!==k||!running)break}
+ for(const raw of [...new Set(at)]){loadGame(JSON.parse(raw));out.push({save:JSON.parse(raw),loaded:[levelIdOf(LEVEL),rk,q(p.x),q(p.z),q(p.hp),HERO,S.party.join(),Object.keys(S.flags).filter(f=>S.flags[f]).sort().join(),S.inv.map(i=>i.id).join(),S.marks,S.goal||'',CH().loadout.map(x=>x||'-').join(),q(CH().sanity),running?1:0]})}
+ saveGame=real;return out})()"""
+
+
+def do_saves():
+    """Saves the page writes at its checkpoints, and what the page has after loading them (tests/saves.gd loads the same documents)."""
+    out = []
+    for lv in CAMPAIGN:
+        T = json.loads(gzip.decompress((GOLD / f"{lv}.trace.json.gz").read_bytes()))
+        T = {**{k: T[k] for k in ("level", "start", "seed", "dt", "keys")}, "n": len(T["states"])}
+        with page() as ev:
+            q = ev(SAVES % json.dumps(T))
+        print("saves", lv, len(q), flush=True)
+        out += q
+    dump(GOLD / "saves.json.gz", out, gz=True)
+
+
 STRIP = r"""(async()=>{const T=%s,every=%d,k=LEVEL_BY_ID[T.level],out=[];HERO=T.start.hero;begin(k);window.__seed(T.seed);let ki=0;await AM.pinAll();
  for(let i=0;i<T.n-1;i++){while(ki<T.keys.length&&T.keys[ki][0]===i){press(T.keys[ki][1],T.keys[ki][2]===1);ki++}
   step(T.dt);updateAmbientProps();camFrame();if(CX&&CX.phase==='out'&&CX.want&&!CX.snap&&S.cine===CX.C)CX.snap={width:0,height:0};if(LEVEL!==k||!running)break;
@@ -369,6 +389,8 @@ if __name__ == "__main__":
         do_geometry()
     elif cmd == "moments":
         do_moments()
+    elif cmd == "saves":
+        do_saves()
     elif cmd == "strip":
         do_strip(rest)
     elif cmd == "perf":
