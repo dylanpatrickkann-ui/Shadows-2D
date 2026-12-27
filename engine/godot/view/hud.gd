@@ -172,6 +172,12 @@ func _status() -> void:
 		var s: String = "Goal: " + str(w.goal)
 		rect(14, 84, width(s, "b6", 13) + 16, 20, bg)
 		text(s, 22, 99, "b6", 13, "#efe6dc")
+	_objective()
+	var held: Dictionary = w.ailments.by_hero.get(w.hero, {})
+	for i in held.size():
+		var id: String = held.keys()[i]
+		status_icon(id, Vector2(30 + i * 26, H - 26), 1.0)
+		draw_arc(Vector2(30 + i * 26, H - 26), 10, -PI / 2, -PI / 2 + TAU * maxf(0.0, held[id]["t"] / held[id]["T"]), 32, Color(w.ailments.table()["statuses"][id]["color"]), 2.0, true)
 	if w.enc != null and w.enc["room"] == w.rk:
 		for e in w.enc["mobs"]:
 			if e.boss != null and not (e.dead and e.dead_t > 1.5):
@@ -183,6 +189,43 @@ func _status() -> void:
 					if P.get("when") is Dictionary and P["when"].get("hp_below"):
 						rect(W / 2 - 211 + 420 * P["when"]["hp_below"], 126, 2, 13, "#efe6dc")
 				break
+
+
+## what the running encounter asks for, with its clock and how much danger the people it protects are in
+func _objective() -> void:
+	var L: Array = w.objectives.line()
+	if L.is_empty():
+		return
+	var q := maxf(180.0, width(L[0], "b6", 13) + 28)
+	rect(W / 2 - q / 2, 76, q, 24 if L[1] == null else 32, Color(0.047, 0.035, 0.07, 0.82))
+	text(L[0], W / 2, 92, "b6", 13, "#efe6dc", 1)
+	if L[1] != null:
+		rect(W / 2 - q / 2 + 10, 98, q - 20, 5, "#2a1f30")
+		rect(W / 2 - q / 2 + 10, 98, (q - 20) * clampf(L[1], 0, 1), 5, "#ff7040")
+
+
+func status_icon(id: String, at: Vector2, k: float) -> void:       ## the shapes of a2Icon() in engine/shared/act2_systems.js
+	var d = w.ailments.table()["statuses"].get(id)
+	if d == null:
+		return
+	var col := Color(d.get("color", "#dddddd"))
+	draw_circle(at, 7 * k, Color(0.047, 0.035, 0.07, 0.85), true, -1, true)
+	var line := func(L: Array): draw_polyline(PackedVector2Array(L.map(func(q): return at + Vector2(q[0], q[1]) * k)), col, 1.5 * k, true)
+	match d.get("icon"):
+		"drop": draw_colored_polygon(PackedVector2Array([[0, -5], [2, -2], [3.4, 1], [2.4, 3.4], [0, 4], [-2.4, 3.4], [-3.4, 1], [-2, -2]].map(func(q): return at + Vector2(q[0], q[1]) * k)), col)
+		"flame": draw_colored_polygon(PackedVector2Array([[0, -5], [3, -1.4], [3.4, 1.6], [1, 4], [-2.6, 3.4], [-3.6, 1.4], [-2, -1]].map(func(q): return at + Vector2(q[0], q[1]) * k)), col)
+		"bolt": line.call([[1, -5], [-3, 1], [1, 0], [-1, 5]])
+		"up": line.call([[-4, 2], [0, -4], [4, 2]])
+		"down": line.call([[-4, -2], [0, 4], [4, -2]])
+		"chain", "eye":
+			for x in ([-2.0, 2.0] if d["icon"] == "chain" else [0.0]):
+				var L := []
+				for i in 17:
+					L.append([x + cos(i * TAU / 16) * (3 if d["icon"] == "chain" else 5), sin(i * TAU / 16) * (2 if d["icon"] == "chain" else 3)])
+				line.call(L)
+			if d["icon"] == "eye":
+				draw_rect(Rect2(at - Vector2(k, k), Vector2(2, 2) * k), col)
+		_: line.call([[-3, -3], [3, -3], [3, 3], [-3, 3], [-3, -3]])
 
 
 func _minimap() -> void:
@@ -234,7 +277,7 @@ func _labels(C) -> void:
 		text(q["txt"], at.x + 1, at.y + 1, "o7", 18, Color("#120a16", a), 1)
 		text(q["txt"], at.x, at.y, "o7", 18, Color(Color(q["col"]), a), 1)
 	for e in w.room.enemies:
-		if e.dead and not e.say:
+		if (e.dead and not e.say) or (e.hidden and not e.dead):
 			continue
 		var h: float = 40.0 if e.ai == null else w.nn(w.combat.look(e).get("h"), 62.0)
 		var z: float = w.V["zoom"]      # marks on an enemy belong to the world and grow with the camera
@@ -251,6 +294,12 @@ func _labels(C) -> void:
 			if e.boss == null and not e.yielded and e.hp < e.max_hp and not K.get("no_hp_bar"):
 				rect(-21, -8, 42, 6, Color(0.047, 0.035, 0.07, 0.8))
 				rect(-20, -7, 40 * maxf(0.0, e.hp) / e.max_hp, 4, "#d0703c")
+		if not e.dead and not e.status.is_empty():
+			var at := world(e.x, FT + e.z - e.y - 62)
+			draw_set_transform(Vector2.ZERO)
+			for i in e.status.size():
+				status_icon(e.status.keys()[i], at + Vector2((i * 14 - (e.status.size() - 1) * 7) * z, 0), z)
+			draw_set_transform(world(e.x, FT + e.z - (e.y if e.ai == null or e.fly else e.y - e.ty) - h), 0, Vector2(z, z))
 		if e.say:
 			var q := width(e.say["s"], "b6", 13) + 14
 			rect(-q / 2, -40, q, 22, Color(0.047, 0.035, 0.07, 0.85))

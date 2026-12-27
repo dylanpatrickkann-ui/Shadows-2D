@@ -5,6 +5,7 @@ extends Node2D
 ## Kept from the page: the oblique projection and the paint order. Order is the pair (depth k, height h), then list order; a
 ## Y-sorted node compares only y, so the stage computes the order and hands it to the renderer as draw indices.
 
+const Figure := preload("res://view/figure.gd")
 const RB := preload("res://runtime/room_builder.gd")
 const Layer := preload("res://view/layer.gd")
 const Lighting := preload("res://view/lighting.gd")
@@ -56,7 +57,12 @@ var motion_t := 0.0
 var motion_room = null
 
 
+var label_font := FontFile.new()
+
+
 func setup(world, a) -> void:
+	label_font.data = FileAccess.get_file_as_bytes("res://fonts/barlow-latin-600-normal.woff2")
+	label_font.oversampling = 4.0
 	w = world
 	assets = a
 	pose = Pose.new()
@@ -284,8 +290,33 @@ func _towers(ci: Node2D, x: float, y: float, ew: float, eh: float) -> void:
 		i += 6
 
 
+## scenery nobody has drawn yet: a flat wall or a plain floor (phStatic on the page)
+func _plain(ci: Node2D, e: Dictionary, R) -> void:
+	var P: Dictionary = e["placeholder"]
+	var wd := ceilf(R.w)
+	if P.get("kind") == "floor":
+		var f0 := RB.jsround(R.floor_y[0])
+		var f1 := RB.jsround(R.floor_y[1])
+		ci.draw_rect(Rect2(0, f0, wd, f1 - f0), Color(P.get("color", "#4a3a30")))
+		var y := f0 + 6
+		while y < f1:
+			ci.draw_rect(Rect2(0, y, wd, 1), Color(P["line"]) if P.get("line") else Color(0, 0, 0, 0.18))
+			y += 8
+	elif P.get("kind") == "panel":
+		var at: Dictionary = e["pos"] if e.get("pos") else {"x": 0.0, "y": RB.FY0}
+		var sz: Dictionary = e["size"] if e.get("size") else {"w": R.jw, "h": 100.0}
+		var x := RB.jsround(RB.jx(at["x"]))
+		var yb := RB.jsround(FT + RB.jz(at["y"]))
+		var ew := RB.jsround(RB.jx(sz["w"]))
+		var eh := RB.jsround(RB.jx(sz["h"]))
+		ci.draw_rect(Rect2(x, yb - eh, ew, eh), Color(P.get("color", "#3a3040")))
+		if P.get("stripe"):
+			ci.draw_rect(Rect2(x, yb - RB.jsround(eh * 0.32), ew, maxf(1.0, RB.jsround(RB.jx(w.nn(P.get("stripe_h"), 4.0))))), Color(P["stripe"]))
+
+
 func _entry(ci: Node2D, e: Dictionary, R) -> void:
 	if e.get("placeholder"):
+		_plain(ci, e, R)
 		return
 	if e.get("exterior"):
 		_exterior(ci, e)
@@ -525,11 +556,21 @@ func _show(list: Array, into: Node2D) -> void:
 		s.position = q[9]
 		s.self_modulate = q[10]
 		s.material = q[11]
+		var F = figures.get(s)
+		if q.size() > 12:
+			if F == null:
+				F = Figure.new()
+				s.add_child(F)
+				figures[s] = F
+			F.show_enemy(w, q[12][0], q[12][1], q[12][2])
+		elif F != null:
+			F.visible = false
 	for i in range(list.size(), pools[into][1]):
 		pool[i].visible = false
 	pools[into][1] = list.size()
 
 
+var figures := {}               ## pool sprite -> the code-drawn enemy hanging under it
 var carried: Variant = null     ## rig transform of the prop or actor being placed
 
 
@@ -560,16 +601,23 @@ func _actors() -> void:
 	carried = null
 	_show(wall_list, walls)
 	for e in R.enemies:
-		if e.gone or (e.dead and e.dead_t > 2.2 and not w.combat.look(e).get("keep_wreck")):
+		if e.gone or (e.hidden and not e.dead) or (e.dead and e.dead_t > 2.2 and not w.combat.look(e).get("keep_wreck")):
 			continue
 		var y: float = FT + e.z - e.y
 		var t: Color = lighting.tint(e.x, y - 20, "characters")
 		if e.flash > 0 and not e.dead:
 			t = Color(1.8, 1.8, 1.8)
-		if e.ai == null:
-			_drone(list, e, t)
+		var LK: Dictionary = w.combat.look(e)
+		var shape: String = w.nn(LK.get("kind"), "drone" if e.ai == null else "figure")
+		if shape == "drone":
+			var st0: String = e.state
+			if e.ai != null:
+				st0 = "windup" if e.ph == "tell" else ("charge" if e.ph == "active" else ("stall" if e.st == e.ai["stagger"]["state"] else "hover"))
+			_drone(list, e, t, st0, w.nn(LK.get("scale"), 1.0))
+		elif shape != "sprite":
+			list.append([e.z, e.y, list.size(), null, Rect2(), false, Vector2.ONE, true, 0.0, Vector2.ZERO, Color.WHITE, null, [e, lighting.tint(e.x, y - 20, "characters"), 0.42 + 0.12 * sin(w.t * 20 + e.x) if e.illusion else 1.0]])
 		else:
-			_put(list, e.z, e.y, pose.enemy(e), RB.jsround(e.x), FT + e.z - (e.y - e.ty), 1.0, 1.0, t)
+			_put(list, e.z, e.y, pose.enemy(e), RB.jsround(e.x), FT + e.z - (e.y - e.ty), 1.0, 0.42 + 0.12 * sin(w.t * 20 + e.x) if e.illusion else 1.0, t)
 	for n in w.npcs_here():
 		var y: float = FT + n.z - n.y
 		carried = w.cinema.rig_of("actors", n.id)
@@ -673,14 +721,14 @@ func _special(P) -> Material:      ## grade, haze or blend mode; one material sh
 	return m
 
 
-func _drone(list: Array, e, tint: Color) -> void:
+func _drone(list: Array, e, tint: Color, state: String, size: float) -> void:
 	var A = null
 	for a in w.c.tables["atlases"]:
 		if a["src"].ends_with("drone_illustrated_atlas.webp"):
 			A = a
 	if A == null:
 		return
-	var i := 6 if e.dead else ((4 if int(floor(w.t * 14)) % 2 else 5) if e.state == "windup" else int(floor(w.t * 28)) % 4)
+	var i := 6 if e.dead else ((4 if int(floor(w.t * 14)) % 2 else 5) if state == "windup" else int(floor(w.t * 28)) % 4)
 	var names: Array = ["hover0", "hover1", "hover2", "hover3", "charge0", "charge1", "disabled"]
 	var j: int = A["names"].find(names[i])
 	if j < 0:
@@ -688,8 +736,8 @@ func _drone(list: Array, e, tint: Color) -> void:
 	var m = w.c.meta("drone_illustrated")
 	var col := int(A["cols"])
 	var q := {"src": A["src"], "rect": Rect2((j % col) * A["cw"], (j / col) * A["cell"], A["cw"], A["cell"]), "w": A["cw"] / A["res"], "h": A["cell"] / A["res"], "ax": m["ax"] if m else 23.0, "ay": m["ay"] if m else 34.0, "flip": e.face <= 0}
-	var rot: float = minf(1.2, e.dead_t * 2) * e.face if e.dead else (0.28 * e.face if e.state == "charge" else (sin(w.t * 20) * 0.12 if e.state == "stall" else sin(w.t * 3) * 0.04))
-	_put(list, e.z, e.y, q, e.x, FT + e.z - e.y, w.room.enemy_scale, maxf(0.0, 1 - (e.dead_t - 1.2)) if e.dead else 1.0, tint, rot)
+	var rot: float = minf(1.2, e.dead_t * 2) * e.face if e.dead else (0.28 * e.face if state == "charge" else (sin(w.t * 20) * 0.12 if state == "stall" else sin(w.t * 3) * 0.04))
+	_put(list, e.z, e.y, q, e.x, FT + e.z - e.y, w.room.enemy_scale * size, maxf(0.0, 1 - (e.dead_t - 1.2)) if e.dead else 1.0, tint, rot)
 
 
 # ------------------------------------------------------------------ floor marks, effects, light
@@ -724,7 +772,11 @@ func _paint_floor(ci: Node2D) -> void:
 			if not atmosphere.shadow(ci, n.x, n.z, n.y, 20.0 if n.sit else 13.0, 4.0):
 				ellipse(ci, n.x, FT + n.z - n.y, 20.0 if n.sit else 13.0, 4.0, sh)
 	for e in R.enemies:
-		if not e.gone and not (e.dead and e.dead_t > 2.2):
+		if e.emerge != null and e.hidden and not e.dead:       # where it is about to come out
+			var u: float = 1 - e.emerge["t"] / maxf(0.01, e.emerge["T"])
+			ellipse(ci, e.emerge["x"], FT + e.emerge["z"], 10 + 26 * u, (10 + 26 * u) * 0.32, Color(Color(e.emerge["col"]), 0.35 + 0.45 * u))
+			_ring(ci, e.emerge["x"], FT + e.emerge["z"], 10 + 26 * u, (10 + 26 * u) * 0.32, Color("#b48cff", 0.6), 2.0)
+		if not e.gone and not e.hidden and not (e.dead and e.dead_t > 2.2):
 			var q: Dictionary = w.combat.look(e)
 			var s: float = q.get("shadow", w.nn(q.get("w"), 40.0) * 0.6 if q.get("kind") == "sprite" else 16.0)
 			if not atmosphere.shadow(ci, e.x, e.z, 0.0, s, s / 4, e.y):
@@ -740,6 +792,19 @@ func _paint_floor(ci: Node2D) -> void:
 			if P and P.get("shadow"):
 				pose_shadow(ci, q, A["scale"] * (R.hero_scale if q == p else 1.0))
 	arts_view.floor_(ci)
+	for P in R.props:        # an object nobody has drawn yet: a labelled box
+		if P.data.get("placeholder_box") and not P.hid and (P.cond == null or w.cond(P.cond)):
+			var B = P.data.get("breakable")
+			var tk = P.data.get("telekinesis")
+			var q := Vector2(30 if B or tk else 26, 34 if tk and tk.get("activate") else 26)
+			var at := Vector2(P.cx - q.x / 2, FT + P.zf - P.elev - q.y)
+			ci.draw_rect(Rect2(at, q), Color("#7a4030" if B and B.get("explode") else "#7a6a50", 0.95))
+			for r in [[at, at + Vector2(q.x, 0)], [at + Vector2(q.x, 0), at + q], [at + q, at + Vector2(0, q.y)], [at + Vector2(0, q.y), at]]:
+				ci.draw_dashed_line(r[0], r[1], Color("#e0d0a8", 0.95), 1.0, 4.0)
+			var s: String = P.label if P.label else str(P.id)
+			var tw: float = label_font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+			ci.draw_rect(Rect2(P.cx - tw / 2 - 3, at.y - 14, tw + 6, 12), Color(0.047, 0.035, 0.07, 0.7))
+			ci.draw_string(label_font, Vector2(P.cx - tw / 2, at.y - 5), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#efe6dc"))
 	for z in w.zones:
 		var live: bool = z["t"] >= z["delay"]
 		var u: float = minf(1.0, z["t"] / z["delay"])
@@ -771,8 +836,26 @@ func _vfx(ci: Node2D, f: Dictionary) -> void:
 	ci.draw_texture_rect_region(tx, Rect2(f["x"] - fw / 2, y - fh * (0.62 if f["ground"] else 0.5), -fw if f["flip"] else fw, fh), Rect2(F["x"], F["y"], F["w"] * r, F["h"] * r), Color(1, 1, 1, 1.0 if f["ground"] else minf(1.0, (1 - u) * 2.5)))
 
 
+static func _ring(ci: Node2D, x: float, y: float, rx: float, ry: float, col: Color, width: float) -> void:
+	var L := PackedVector2Array()
+	for i in 41:
+		L.append(Vector2(x + cos(i * TAU / 40) * rx, y + sin(i * TAU / 40) * ry))
+	ci.draw_polyline(L, col, width, true)
+
+
 func _paint_front(ci: Node2D) -> void:
 	arts_view.front(ci)
+	for e in w.room.enemies:
+		if e.absorb != null and not e.dead:
+			_ring(ci, e.x, FT + e.z - e.y, 30, 44, Color("#a9c4ff", 0.35 + 0.4 * e.absorb["hp"] / e.absorb["max"]), 2.5)
+		if e.rally != null and not e.dead:
+			ci.draw_rect(Rect2(e.x - 6, FT + e.z - e.y - 52, 12, 3), Color("#ffd060", 0.8))
+			ci.draw_rect(Rect2(e.x - 1.5, FT + e.z - e.y - 57, 3, 12), Color("#ffd060", 0.8))
+		if e.illusion and not e.dead:            # a false image has a broken outline on the floor
+			var q := Color("#8a7ab0", 0.55 + 0.25 * sin(w.t * 20 + e.x))
+			for i in 14:
+				var a := i * TAU / 14
+				ci.draw_line(Vector2(e.x + cos(a) * 20, FT + e.z + sin(a) * 7), Vector2(e.x + cos(a + 0.17) * 20, FT + e.z + sin(a + 0.17) * 7), q, 2.0, true)
 	for f in w.vfx:
 		if not f["ground"]:
 			_vfx(ci, f)

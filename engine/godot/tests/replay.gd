@@ -4,6 +4,8 @@ extends SceneTree
 
 const Content := preload("res://runtime/content.gd")
 const World := preload("res://runtime/world.gd")
+const E := preload("res://runtime/entities.gd")
+const RB := preload("res://runtime/room_builder.gd")
 const TOL := 0.002        # logical px; the reference is written with 4 decimals
 
 
@@ -41,6 +43,8 @@ static func begin(c, T: Dictionary):
 	w.start_level(T["level"])
 	if T.has("arts"):
 		_arts(w, T["arts"])
+	if T.has("arena"):
+		_fighter(w, T["arena"])
 	if T.has("growth"):
 		_growth(w, T["growth"])
 	w.rng = float(T["seed"])
@@ -58,6 +62,15 @@ static func _growth(w, A: Dictionary) -> void:
 	for i in A["items"]:
 		w.add_item(i, w.c.data["ITEMS"][i]["name"], "")
 	w.combat.grant_xp(A["xp"])
+
+
+static func _fighter(w, A: Dictionary) -> void:
+	w.party = [A["hero"]]
+	w.chars[A["hero"]] = w.combat.new_char(A["hero"])
+	for a in A["slots"] + A["known"]:
+		w.arts.learn(w.hero, a, true)
+	w.arts.ch()["loadout"] = A["slots"].duplicate()
+	w.stat = w.combat.char_stat(w.hero)
 
 
 ## the fighter of oracle.py arts: every named Art known, tough enemies
@@ -86,23 +99,150 @@ static func _arts(w, A: Dictionary) -> void:
 	w.snap_cam()
 
 
+## everything a recording does before step i: the next arena segment, its effects, the keys
+static func feed(w, T: Dictionary, tape: Dictionary, i: int) -> void:
+	if T.has("arena"):
+		var gi: int = tape.get("gi", -1)
+		if gi + 1 < T["starts"].size() and int(T["starts"][gi + 1]) == i:
+			gi += 1
+			tape["gi"] = gi
+			tape["g"] = T["arena"]["segments"][gi]
+			for k in w.keys.keys():
+				if w.keys[k]:
+					w.press(k, false)
+			segment(w, T["arena"], tape["g"])
+			if gi == 0:
+				w.rng = float(T["seed"])
+	var keys: Array = T["keys"]
+	var ki: int = tape.get("ki", 0)
+	while ki < keys.size() and int(keys[ki][0]) == i:
+		if keys[ki][1] == "continue_card":
+			w.continue_card()
+		else:
+			w.press(keys[ki][1], keys[ki][2] == 1.0)
+		ki += 1
+	tape["ki"] = ki
+	if T.has("arena"):
+		for o in tape["g"].get("ops", []):
+			if int(o[0]) == i - int(T["starts"][tape["gi"]]):
+				w.run_effects(o[1])
+
+
+## oracle.py arenas: the next encounter, set up exactly as the recorder does
+static func segment(w, A: Dictionary, g: Dictionary) -> void:
+	w.enc = null
+	w.run = null
+	w.cinema.queued = null
+	w.cinema.cine = null
+	w.pc_fade = null
+	w._enter(g["room"])
+	w.dlg = []
+	w.run = null
+	w.cinema.queued = null
+	w.events.waiting = []
+	w.room.triggers = []
+	w.room.exits = []
+	w.room.enemies = [] as Array[E.Enemy]
+	w.ailments.reset()
+	w.combat_t = 0.0
+	w.hitstop = 0.0
+	var s: Dictionary = {"x": w.jx(g["at"][0]), "z": w.jz(g["at"][1])} if g.get("at") else w.room.spawns.values()[0]
+	var p = w.p
+	p.x = s["x"]
+	p.z = s["z"]
+	p.y = 0.0
+	p.vx = 0.0
+	p.vz = 0.0
+	p.vy = 0.0
+	p.on = true
+	p.atk = null
+	p.dash = null
+	p.cast = null
+	p.inv = 0.0
+	p.hurt_t = 0.0
+	p.hp = g["hp"] if g.get("hp") else w.stat["max_hp"]
+	p.spawn = {"x": s["x"], "z": s["z"], "y": 0.0}
+	var ch: Dictionary = w.arts.ch()
+	ch.merge({"cds": {}, "toggles": {}, "bd": 0.0, "bdLock": 0.0, "sanity": 100.0 if w.combat.is_warlock(w.hero) else 0.0, "mana": w.nn(w.c.data["CHARS"][w.hero].get("max_mana"), 0.0)}, true)
+	w.dis = {"board": true}
+	if g.get("spawns"):
+		w.room.encounters = w.room.encounters.filter(func(e): return e["id"] != "zz")
+		var d := {"id": "zz", "ambient": RB.yes(g.get("ambient")), "waves": [{"spawns": g["spawns"]}]}
+		if g.get("resolution"):
+			d["resolution"] = g["resolution"]
+		w.room.encounters.append({"d": d, "id": "zz", "active": false})
+	for en in w.room.encounters:
+		en["active"] = false
+	var id = "zz" if g.get("spawns") else g.get("enc")
+	if id:
+		w.combat.start_encounter(id, null)
+	if g.get("foe_hp"):
+		for e in w.room.enemies:
+			if not e.dead:
+				e.hp = g["foe_hp"]
+				e.max_hp = g["foe_hp"]
+	w.snap_cam()
+
+
+static func _r3(v: float) -> float:
+	return RB.jsround(v * 1000) / 1000
+
+
+static func arena_state(w) -> Array:
+	var st := func(m): return m.keys().map(func(i): return [i, m[i]["t"]])
+	var en = w.enc
+	var q: Dictionary = w.arts.ch()
+	return [[en["id"], en["rt"], en["threat"]] if en != null else null, st.call(w.ailments.by_hero.get(w.hero, {})), w.shots.size(), w.zones.size(), q["sanity"], q["mana"], q["xp"], w.toast["s"] if w.toast["t"] > 0 else "", w.marks,
+		w.room.enemies.map(func(e): return [e.disp if e.disp else "", st.call(e.status), int(e.hidden), int(e.emerge != null), e.absorb["hp"] if e.absorb != null else 0.0, e.guard_hits, int(e.rally != null), int(e.fly),
+			"" if e.tgt == null else "%s:%s" % [e.tgt["type"], e.tgt["o"].id if e.tgt["type"] == "npc" else w.room.enemies.find(e.tgt["o"])]])]
+
+
+## the recorder writes numbers inside text, rounded to 3 decimals: compare them as numbers
+static func _same_statuses(L: Array, want: String) -> bool:
+	var W := want.split(",", false)
+	if W.size() != L.size():
+		return false
+	for i in L.size():
+		if W[i].get_slice(":", 0) != L[i][0] or absf(W[i].get_slice(":", 1).to_float() - L[i][1]) > 0.0015:
+			return false
+	return true
+
+
+static func diff_arena(w, s: Array):
+	var g := arena_state(w)
+	var en: PackedStringArray = s[0].split(":") if s[0] else PackedStringArray()
+	if (g[0] == null) != en.is_empty() or (g[0] != null and (en[0] != g[0][0] or absf(en[1].to_float() - g[0][1]) > 0.0015 or absf(en[2].to_float() - g[0][2]) > 0.0015)):
+		return "encounter %s, expected %s" % [g[0], s[0]]
+	if not _same_statuses(g[1], s[1]):
+		return "hero statuses %s, expected %s" % [g[1], s[1]]
+	for i in [2, 3, 4, 5, 6, 8]:
+		if absf(g[i] - s[i]) > 0.0015:
+			return "%s = %s, expected %s" % [["", "", "shots", "zones", "sanity", "mana", "xp", "", "marks"][i], g[i], s[i]]
+	if g[7] != s[7] and not g[7].begins_with("Got: "):
+		return "message '%s', expected '%s'" % [g[7], s[7]]
+	for j in g[9].size():
+		var a: Array = g[9][j]
+		var b: PackedStringArray = s[9][j].split("|")
+		if a[0] != b[0] or not _same_statuses(a[1], b[1]) or absf(a[4] - b[4].to_float()) > 0.0015 or a[8] != b[8] or [2, 3, 5, 6, 7].any(func(i): return a[i] != b[i].to_int()):
+			return "enemy %d %s %s, expected %s" % [j, w.room.enemies[j].k, a, s[9][j]]
+	return null
+
+
 func replay(c, T: Dictionary) -> Dictionary:
 	var w = begin(c, T)
-	var keys: Array = T["keys"]
-	var ki := 0
+	var tape := {}
 	var n: int = T["states"].size()
 	var first = null
 	var rng_first = null
 	var us := 0
 	var worst := 0
 	var i := 0
+	var g := {}
+	var gi := -1
 	while i < n:
-		while ki < keys.size() and int(keys[ki][0]) == i:
-			if keys[ki][1] == "continue_card":
-				w.continue_card()
-			else:
-				w.press(keys[ki][1], keys[ki][2] == 1.0)
-			ki += 1
+		feed(w, T, tape, i)
+		g = tape.get("g", {})
+		gi = tape.get("gi", -1)
 		var t0 := Time.get_ticks_usec()
 		w.step(T["dt"])
 		if not T["whole"] and (w.level != T["level"] or not w.running):
@@ -124,6 +264,8 @@ func replay(c, T: Dictionary) -> Dictionary:
 					e.hp = 3000.0
 		if why != null:
 			first = {"step": i, "why": why, "room": w.rk, "cine": w.cinema.cine["id"] if w.cinema.cine else null, "run": str(w.run["cur"]).left(200) if w.run else null, "rng_since": rng_first}
+			if not g.is_empty():
+				first["segment"] = "%d: %s %s, step %d" % [gi, g["room"], g["enc"] if g.get("enc") else ("" if not g.get("spawns") else g["spawns"][0]["enemy_type"]), i - int(T["starts"][gi])]
 			break
 		i += 1
 	var r := {"steps": n, "matched": i, "first": first, "gaps": w.gaps, "us_per_step": us / maxi(1, i), "us_worst": worst, "rng_since": rng_first, "ended": w.level if w.level != T["level"] else null, "rooms": T["rooms"].size(), "cines": T["cines"].size(), "lines": T["lines"].size()}
@@ -185,6 +327,8 @@ static func diff(w, T: Dictionary, s: Array):
 		var n = here[j]
 		if not (n.id == s[21][j][0] and near.call(n.x, s[21][j][1]) and near.call(n.z, s[21][j][2]) and n.face == int(s[21][j][3])):
 			return "npc %s (%.3f %.3f) face %d, expected %s" % [n.id, n.x, n.z, n.face, str(s[21][j])]
+	if T.has("arena"):
+		return diff_arena(w, s[23])
 	if s.size() > 23:
 		var A = w.arts
 		var q: Dictionary = A.ch()

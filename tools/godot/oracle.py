@@ -3,6 +3,7 @@
 
     python tools/godot/oracle.py tables                       # build/godot/page_tables.json: what the page registers, to check tools/registry.py against
     python tools/godot/oracle.py traces [level ...]           # tests/godot/golden/<level>.trace.json.gz
+    python tools/godot/oracle.py arenas [name ...]            # tests/godot/golden/{foes,enc,systems}_*.trace.json.gz: every archetype, Act II encounter and objective
     python tools/godot/oracle.py geometry                     # tests/godot/golden/geometry.json.gz (every Act I room)
     python tools/godot/oracle.py frames [level|level__room]   # build/godot/frames_js/*.png (not committed)
     python tools/godot/oracle.py moments                      # build/godot/moments_js/*.png (not committed)
@@ -206,6 +207,122 @@ def do_arts(names):
         dump(GOLD / f"{name}.trace.json.gz", {"level": "test_enemy_ai", "whole": False, "dt": 1 / 30, "seed": 12345, "start": {"hero": hero}, "arts": arts, "ended": "test_enemy_ai", **res}, gz=True)
 
 
+# Arenas: encounters one after another ("segments") in one level, each fought by the same seeded fighter. A segment names a room and either one
+# of its encounters or a list of spawns; "ops" are effects run at a step. The replay sets up exactly the same (tests/replay.gd _segment).
+ARENA_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HERO=A.hero;begin(k);
+ let b=A.seed;const r=()=>(b=(b*16807)%%2147483647)/2147483647,set=(q,v)=>{if(!!keys[q]!==!!v)press(q,v)};
+ S.party=[A.hero];S.chars[A.hero]=newChar(A.hero);const ch=CH();for(const a of [...A.slots,...A.known])learn(HERO,a,'story');ch.loadout=[...A.slots];STAT=charStat(HERO);
+ const seg=g=>{S.enc=null;S.run=null;S.cineQ=null;S.cine=null;CX=null;PC.fade=null;dlg=[];S.evQ=[];enter(g.room);dlg=[];S.run=null;S.cineQ=null;S.evQ=[];room.triggers=[];room.exits=[];room.enemies=[];room.aiShots=[];room.aiZones=[];S.statusBy={};S.ctlImm=0;S.combatT=0;hitstop=0;
+   const s=g.at?{x:jx(g.at[0]),z:jz(g.at[1])}:Object.values(room.spawns)[0];Object.assign(p,{x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,cast:null,inv:0,hurtT:0,hp:g.hp||STAT.maxHp});p.spawn={x:s.x,z:s.z,y:0};
+   ch.cds={};ch.toggles={};ch.bd=0;ch.bdLock=0;ch.sanity=isWarlock(HERO)?100:0;ch.mana=CHARS[HERO].max_mana||0;S.dis=new Set(['board']);
+   if(g.spawns){room.encounters=(room.encounters||[]).filter(e=>e.id!=='zz');room.encounters.push({id:'zz',ambient:!!g.ambient,waves:[{spawns:g.spawns}],...(g.resolution?{resolution:g.resolution}:{})})}
+   for(const e of room.encounters||[])e.active=false;const id=g.spawns?'zz':g.enc;if(id)startEncounter(id,null);if(g.foe_hp)for(const e of room.enemies)if(!e.dead)e.hp=e.max=g.foe_hp;snapCam()};
+ const n2=v=>Math.round(v*1000)/1000;
+ R.level=k;R.extra=()=>{const m=(S.statusBy||{})[HERO]||{};return [S.enc?S.enc.id+':'+n2(S.enc.rt||0)+':'+n2(S.enc.threat||0):'',Object.keys(m).map(i=>i+':'+n2(m[i].t)).join(),(room.aiShots||[]).length,(room.aiZones||[]).length,n2(ch.sanity),n2(ch.mana),ch.xp,toast.t>0?toast.s:'',S.marks,
+   (room.enemies||[]).map(e=>[e.disp||'',Object.keys(e.status||{}).map(i=>i+':'+n2(e.status[i].t)).join(),e.hidden?1:0,e.emerge?1:0,e.absorb?n2(e.absorb.hp):0,e.guardHits||0,e.rally?1:0,e.fly?1:0,e.tgt?e.tgt.type+':'+(e.tgt.type==='npc'?e.tgt.o.id:room.enemies.indexOf(e.tgt.o)):''].join('|'))]};
+ let gi=-1,g=null,t0=0;const starts=[];
+ for(let i=0;;i++){if(!g||i-t0>=(g.n||A.n)){if(++gi>=A.segments.length)break;g=A.segments[gi];t0=i;starts.push(i);for(const q in keys)if(keys[q])press(q,false);seg(g);if(gi===0)window.__seed(12345);R.on=true}
+   for(const o of g.ops||[])if(o[0]===i-t0)runEffects(o[1]);
+   const L=(room.enemies||[]).filter(e=>!e.dead&&(!g.passive)),e=L.length?L[Math.floor(i/240)%%L.length]:null;
+   if(g.idle){}else{if(i%%9===0){const near=e?Math.abs(e.x-p.x):0,q=r();set('left',e&&(near>90?e.x<p.x:q<.12));set('right',e&&(near>90?e.x>p.x:q>.88));set('up',e&&e.z<p.z-12);set('down',e&&e.z>p.z+12)}
+   if(i%%5===0){const q=r();if(dlg.length)press('use',true);else if(q<.42)press('art'+(1+Math.floor(r()*6)),true);else if(q<.62)press('attack',true);else if(q<.66)press('jump',true);else if(q<.70)press('dash',true);else if(q<.71)press('toggle',true)}}
+   step(1/30);for(const q of ['attack','jump','dash','toggle','use','art1','art2','art3','art4','art5','art6'])if(keys[q])press(q,false);if(!R.on||i===A.stop)break}
+ R.on=false;return{starts,left:R.f&&LEVEL!==k?levelIdOf(LEVEL):null,keys:R.keys,rooms:R.rooms,lines:R.lines,cines:R.cines||[],flagsets:R.flagsets,barks:R.barks||[],states:R.st}})()"""
+# what still needs porting, by the group of the roadmap that brings it: encounters that use it are left out of the recordings
+LATER_ROOM = {"wards", "mist", "hazards", "plates", "stealth"}
+LATER_AI = re.compile(r'"(ward|to_ward|in_ward|player_in_ward|has_ward|foreseen)":|"type": "to_ward"')
+LATER_FX = re.compile(r'"(devour|drill|ward|mist_command|follower|memory|ally_action)":')
+ARENA_HERO = {"evan": "arts_evan_shadow", "alex": "arts_alex_beast", "sophetia": "arts_sophetia_light"}
+
+
+def arena_sets():
+    """{name: {level, hero, n, segments}}: every archetype once, the test arenas, and every encounter of every Act II level"""
+    import build_content
+    data = build_content.build()
+    L, foes = data["levels"], data["ENEMIES"]
+
+    def later(k, patch=None):
+        import coverage
+        coverage.D = data
+        return bool(LATER_AI.search(json.dumps([coverage.enemy_ai(k, patch), patch])))
+    out = {}
+    kinds = [k for k, v in foes.items() if v.get("ai") and not later(k)]
+    for i in range(0, len(kinds), 21):
+        out[f"foes_{i // 21 + 1}"] = {"level": "test_enemy_ai", "hero": ["evan", "sophetia", "alex", "evan"][i // 21], "n": 270, "segments": [
+            {"room": "ai_yard", "hp": 1e6, "spawns": [{"enemy_type": k, "pos": {"x": 560, "y": 290}}, {"enemy_type": k, "pos": {"x": 700, "y": 300}}]} for k in kinds[i:i + 21]]}
+    for lv in sorted(L):
+        if not lv.startswith("act2_") and lv != "test_act2_systems" and lv != "test_enemy_ai":
+            continue
+        segs = []
+        for r in L[lv]["rooms"]:
+            if any(r.get(q) for q in LATER_ROOM):
+                continue
+            for en in r.get("encounters") or []:
+                mobs = [(s["enemy_type"], s.get("ai")) for w in en["waves"] for s in w["spawns"]]
+                if any(later(*m) for m in mobs) or LATER_FX.search(json.dumps(en)) or not (mobs or en.get("resolution")):
+                    continue
+                segs.append({"room": r["id"], "enc": en["id"], "hp": 0 if (en.get("resolution") or {}).get("type") else 1e6})
+        if segs:
+            hero = (L[lv].get("player") or {}).get("character") or "evan"
+            out["enc_" + lv] = {"level": lv, "hero": hero if hero in ARENA_HERO else "evan", "n": 450, "segments": segs}
+    # objectives, statuses, factions, quests and story effects on purpose
+    st = list(data["STATUSES"]["statuses"])
+    dummy = [{"id": "d", "enemy_type": "test_dummy", "pos": {"x": 560, "y": 290}}, {"id": "g", "enemy_type": "street_thug", "pos": {"x": 640, "y": 290}}]
+    foe = lambda k, x, **o: {"enemy_type": k, "pos": {"x": x, "y": 290}, **o}   # noqa: E731
+    three = [foe("swordsman", 420, ai={"use": ["faction_table"]}), foe("spearman", 480, ai={"use": ["faction_table"]}), foe("bandit", 640, ai={"use": ["faction_table"]}), foe("brigand", 700, ai={"use": ["faction_table"]}), foe("beyond_crawler", 820, ai={"use": ["faction_table"]})]
+    res = lambda **o: {"room": "ai_yard", "spawns": [foe("street_thug", 600, id="a"), foe("street_thug", 700)], "resolution": o, "n": 420}   # noqa: E731
+    systems = [
+        {"room": "ai_yard", "spawns": dummy, "hp": 1e4, "foe_hp": 4000, "n": 900, "ops": [[5 + 40 * i, [{"status": {"apply": s, "duration": 1.6, "magnitude": .2}}, {"status": {"apply": s, "target": "d", "magnitude": .2, "duration": 1.6}}, {"status": {"apply": s, "target": "g", "duration": 1.6, "magnitude": .2}}]] for i, s in enumerate(st[:22])]},
+        {"room": "ai_yard", "spawns": dummy, "hp": 30, "n": 300, "ops": [[5, [{"status": "burning"}, {"status": "poisoned"}, {"status": "bleeding"}]]]},      # knocked out by periodic damage
+        {"room": "ai_yard", "spawns": dummy, "hp": 500, "n": 240, "ops": [[5, [{"status": "hexed"}, {"status": "slowed"}, {"status": "bound"}]], [40, [{"status": {"cure": {"tags": ["magical"]}}}]], [60, [{"status": {"cure": ["slowed"]}}]]]},
+        {"room": "ai_yard", "spawns": three, "hp": 1e6, "n": 600, "idle": True},
+        {"room": "ai_yard", "spawns": three, "hp": 1e6, "n": 600, "ops": [[3, [{"allegiance": {"from": "imperial", "toward": "outlaw", "is": "friendly"}}, {"allegiance": {"from": "outlaw", "toward": "haven_fugitive", "is": "neutral"}}]], [300, [{"allegiance": {"from": "imperial", "toward": "outlaw", "is": None}}]]]},
+        res(type="survive", seconds=8, text="Hold"), res(type="survive", seconds=30, foe="a", hp_below=.5, ends="stay"), res(type="spar", foe="a", ends="stay"),
+        res(type="escape", area={"x": 200, "y": 236, "w": 900, "h": 104}), res(type="escape", area={"x": 5000, "y": 236, "w": 10, "h": 10}, fail_after=5),
+        res(type="defeat"), res(type="protect", seconds=6), {**res(type="survive", seconds=60), "hp": 20, "n": 500},
+        {"room": "ai_yard", "n": 260, "ops": [[2, [{"set_flag": "arkham_delivery_started"}]], [30, [{"give_item": "arkham_sealed_parcel"}]], [60, [{"set_flag": "arkham_delivery_delivered"}]], [90, [{"set_flag": "arkham_delivery_complete"}]],
+            [110, [{"quest": {"start": "act2_cm_mist"}}]], [120, [{"quest": {"quest": "act2_cm_mist", "objective": "dive"}}]], [125, [{"quest": {"quest": "act2_cm_mist", "objective": "tulio"}}]], [130, [{"quest": {"quest": "act2_cm_mist", "objective": "deal"}}]],
+            [150, [{"encounter": {"clear": "ai_yard/ai_squad"}}]], [160, [{"start_encounter": "ai_squad"}]]]},
+    ]
+    for h in ("evan", "sophetia"):
+        out[f"systems_{h}"] = {"level": "test_enemy_ai", "hero": h, "n": 300, "segments": systems}
+    for i, (k, v) in enumerate(out.items()):
+        v |= {"seed": 501 + i, "slots": ARTS[ARENA_HERO[v["hero"]]][3], "known": ARTS[ARENA_HERO[v["hero"]]][4]}
+    return out
+
+
+def do_arenas(names):
+    for name, A in arena_sets().items():
+        if names and name not in names and not any(name.startswith(q) for q in names):
+            continue
+        with page() as ev:
+            ev(RECORDER)
+            res = ev(ARENA_RUN % json.dumps(A))
+        print(name, len(res["states"]), "steps,", len(A["segments"]), "segments", "LEFT FOR " + res["left"] if res["left"] else "", flush=True)
+        dump(GOLD / f"{name}.trace.json.gz", {"level": A["level"], "whole": False, "dt": 1 / 30, "seed": 12345, "start": {"hero": A["hero"]}, "arena": A, "ended": A["level"], **res}, gz=True)
+
+
+# moments of the arenas that show what a status, a barrier, a guard, a false image, an objective or a hidden enemy looks like
+ARENA_SHOTS = {"systems_evan": [30, 215, 420, 660, 905, 1560, 3600, 4110, 4800], "foes_1": [], "enc_test_act2_systems": []}
+
+
+def do_arena_shots(names):
+    """build/godot/arena_js/<name>@<step>.png and arena.job.json for tests/shots.gd: the same step in both engines, to look at (not a test)"""
+    import base64
+    job, sets = [], arena_sets()
+    (OUT / "arena_js").mkdir(parents=True, exist_ok=True)
+    for q in names or [f"{k}@{i}" for k, L in ARENA_SHOTS.items() for i in L]:
+        name, i = q.split("@")
+        with page(scale=2) as ev:
+            ev(RECORDER)
+            ev(ARENA_RUN % json.dumps(sets[name] | {"stop": int(i)}))
+            url = ev("(async()=>{const r=window.__rng();draw();await AM.pinAll();draw();draw();window.__seed(r);return cv.toDataURL('image/png')})()")
+        (OUT / "arena_js" / f"{q}.png").write_bytes(base64.b64decode(url.split(",", 1)[1]))
+        job.append({"name": q, "level": name, "replay": int(i)})
+        (OUT / "arena.job.json").write_text(json.dumps(job))
+        print("shot", q, flush=True)
+
+
 GEOMETRY = r"""(()=>{const out={};const q=v=>Number.isFinite(v)?Math.round(v*1e4)/1e4:-1e9;
  for(const id of %s){const k=LEVEL_BY_ID[id];HERO=LEVELS[k].hero||(LEVELS[k].party||['evan'])[0];begin(k);const L=out[id]={};
   for(const r in ROOMS){dlg=[];S.run=null;S.cineQ=null;S.cine=null;CX=null;enter(r);dlg=[];S.run=null;S.cineQ=null;S.cine=null;camShot=null;const R=room,[z0,z1]=zr(),pts=[];let h=7;const rnd=()=>{h=(h*16807)%%2147483647;return h/2147483647};
@@ -348,6 +465,10 @@ if __name__ == "__main__":
         do_growth()
     elif cmd == "arts":
         do_arts(rest)
+    elif cmd == "arena_shots":
+        do_arena_shots(rest)
+    elif cmd == "arenas":
+        do_arenas(rest)
     elif cmd == "geometry":
         do_geometry()
     elif cmd == "moments":

@@ -19,7 +19,10 @@ func queue(id: String) -> void:
 		waiting.append(id)
 
 
+## something happened in the game: quests hear it first, then events queue themselves
 func hook(type: String, data := {}) -> void:
+	if type != "quest":
+		w.quests.hook(type, data)
 	for id in w.c.data["EVENTS"]:
 		var ev: Dictionary = w.c.data["EVENTS"][id]
 		if ev.get("level") and ev["level"] != w.level:
@@ -90,6 +93,7 @@ func room_change() -> void:
 ## an event started by talking to this NPC, in place of the NPC's own dialogue
 func npc(id: String) -> bool:
 	var took := false
+	w.quests.hook("npc", {"npc": id})
 	for k in w.c.data["EVENTS"]:
 		var ev: Dictionary = w.c.data["EVENTS"][k]
 		if ev.get("level") and ev["level"] != w.level:

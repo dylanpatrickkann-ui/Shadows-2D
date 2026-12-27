@@ -135,6 +135,7 @@ class Npc:
 	var actor = null
 	var mode_ := ""
 	var mode_t := 0.0
+	var flash := 0.0
 
 
 class Enemy:
@@ -199,6 +200,28 @@ class Enemy:
 	var seed_ := 0.0
 	var boss = null
 	var dying := false
+	# statuses, support and allegiance (ailments.gd, allegiance.gd, ai_more.gd)
+	var status := {}
+	var ctl_imm := 0.0
+	var absorb = null       ## a barrier {hp, max, t}
+	var rally = null        ## {t, speed, rate}
+	var expose := 0.0
+	var buffs := []
+	var disp = null         ## how it takes the hero; null = no disposition rules, always hostile
+	var disp_force = null
+	var provoked_by := ""
+	var tgt = null          ## someone other than the hero it goes for {type, o}
+	var tgt_t := 0.0
+	var guard_on := false
+	var guard_hits := 0
+	var guard_last := -99.0
+	var hidden := false
+	var emerge = null       ## {x, z, t, T, col}
+	var fled := false
+	var orb = null
+	var illusion := false
+	var illusion_of = null
+	var ill_t := 0.0
 	# presentation
 	var lx = null
 	var lz = null

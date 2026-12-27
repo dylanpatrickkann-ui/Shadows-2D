@@ -1,7 +1,8 @@
 extends RefCounted
 ## Character numbers, the basic combo, damage, encounters and the data-driven enemy AI (design/rules/stats.md, combat.md,
 ## enemy-ai.md). Custom logic on purpose: hits are tests on the floor plane plus height, timed by phases in the content, not
-## physics contacts. Arts are in arts.gd. Statuses, factions, wards and allies are not ported: content that needs them is reported by gap().
+## physics contacts. Arts are in arts.gd; statuses in ailments.gd; who fights whom in allegiance.gd; objectives in objectives.gd; the rest of the
+## enemy vocabulary in ai_more.gd. What is not ported yet (wards, Mist) is reported by gap().
 
 const E := preload("res://runtime/entities.gd")
 const RB := preload("res://runtime/room_builder.gd")
@@ -9,6 +10,8 @@ const ATTR := {"strength": "str", "agility": "agi", "vigor": "vig", "dexterity":
 const AI_PH := ["tell", "active", "recover"]
 
 var w                       ## World
+var more                    ## ai_more.gd
+var hit_status = null       ## statuses the hit being dealt to the hero carries
 var player_was := {"atk": false, "dash": false, "cast": false, "air": false}
 
 
@@ -162,7 +165,7 @@ func switch_char() -> bool:
 
 # ------------------------------------------------------------------ hero: combo, dash, being hit
 func start_attack(n: int) -> void:
-	if w.dis.has("offense"):
+	if w.dis.has("offense") or w.ailments.hero_mods()["no_act"]:
 		return
 	var B = w.arts.basic()
 	if B != null:
@@ -172,7 +175,7 @@ func start_attack(n: int) -> void:
 	else:
 		var b = w.arts.buff_for("basic_melee", null) if n == 0 else null
 		w.arts._spend(b)
-		w.p.atk = {"n": n, "t": 0.0, "hit": false, "queued": false, "ph": "", "a2": false, "bonus": w.nn(b.get("damage_mult"), 1.0) if b else 1.0}
+		w.p.atk = {"n": n, "t": 0.0, "hit": false, "queued": false, "ph": "", "a2": false, "miss": false, "bonus": w.nn(b.get("damage_mult"), 1.0) if b else 1.0}
 	w.p.board = false
 	if w.p.on:
 		w.p.vx *= 0.3
@@ -201,7 +204,11 @@ func update_attack(dt: float) -> void:
 	var ph := "wind" if a["t"] < wind else ("act" if a["t"] < act else ("rec" if a["t"] < act + B["recovery_s"] else "done"))
 	a["ph"] = ph
 	var last: int = B["hits"].size() - 1
-	if ph == "act" and not a["hit"]:
+	if ph == "act" and not a["a2"]:
+		a["a2"] = true
+		var acc: float = w.ailments.hero_mods()["accuracy"]
+		a["miss"] = acc < 1 and w.rnd() >= acc
+	if ph == "act" and not a["hit"] and not a["miss"]:
 		var hd: Dictionary = B["hits"][a["n"]]
 		var reach: float = B["finisher_reach_by_character"].get(w.hero, hd["reach"]) if a["n"] == last else hd["reach"]
 		for e in w.room.enemies:
@@ -211,7 +218,9 @@ func update_attack(dt: float) -> void:
 			if fxd > -8 and fxd < reach and absf(e.z - p.z) < 22 and absf(e.y - (p.y + 38)) < 34:
 				a["hit"] = true
 				var es := enemy_stats(e)
-				var d := _guarded(e, damage(w.stat["atk"] * w.arts.vs_mult(e), hd["multiplier"] * a["bonus"], es["armor"], w.stat["pierce"]), p.x)
+				var d: float = w.ailments.foe_takes(e, _guarded(e, damage(w.stat["atk"] * w.arts.vs_mult(e), hd["multiplier"] * a["bonus"], es["armor"], w.stat["pierce"]), p.x, "physical"), "physical")
+				if e.illusion:
+					continue
 				e.hp -= d
 				e.flash = 0.12
 				var fin: bool = a["n"] == 2
@@ -230,7 +239,8 @@ func update_attack(dt: float) -> void:
 
 func start_dash(dx: float, dz: float) -> void:
 	var p: E.Hero = w.p
-	if w.dis.has("dash") or p.dash_cd > 0 or p.hurt_t > 0 or w.arts.busy():
+	var M: Dictionary = w.ailments.hero_mods()
+	if M["no_move"] or M["no_act"] or w.dis.has("dash") or p.dash_cd > 0 or p.hurt_t > 0 or w.arts.busy():
 		return
 	if p.atk != null:
 		if p.atk["ph"] != "rec":
@@ -262,18 +272,26 @@ func sparks(x: float, z: float, y: float, n: int, col = null) -> void:
 
 func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 	var p: E.Hero = w.p
+	if w.allegiance.proxy != null:      # this attack is meant for someone else
+		w.allegiance.strike(e, mult)
+		return
 	if p.inv > 0 or (p.dash != null and p.dash["inv"] > 0) or (p.tp != null and p.tp["inv"] > 0):
 		return
 	if w.arts.incoming(e, mult, kind, src):
 		return
-	if w.rnd() < w.stat["dodge"]:
+	var M: Dictionary = w.ailments.hero_mods()
+	if w.rnd() < w.stat["dodge"] * M["dodge"]:
 		pop(p.x, p.z, p.y + 70, "Dodge", "#9fd0ff")
 		p.inv = 0.3
 		return
 	var es := enemy_stats(e)
-	var ab: Array = w.arts.absorb(w.arts.mitigate(maxf(1.0, RB.jsround(damage(es["atk"], mult, w.stat["armor"], es["pierce"])))))
+	var F: Dictionary = w.ailments.foe_mods(e)
+	var ab: Array = w.arts.absorb(w.arts.mitigate(maxf(1.0, RB.jsround(damage(es["atk"], mult, w.stat["armor"], es["pierce"]) * M["damage_in"] * (M["eldritch_in"] * F["eldritch_out"] if es["eldritch"] else 1.0) * F["damage_out"]
+		* (1.0 if es["eldritch"] else F["physical_out"])))))
 	var d: float = ab[0]
 	p.hp -= d
+	if hit_status:
+		w.ailments.apply_all(hit_status, "hero")
 	if d > 0:
 		pop(p.x, p.z, p.y + 70, "-" + w.num(d), "#ff7060")
 	w.regen_t = 0.0
@@ -302,6 +320,9 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 
 func knocked_out() -> void:
 	var p: E.Hero = w.p
+	w.ailments.by_hero[w.hero] = {}
+	if w.objectives.hero_down():
+		return
 	w.arts.clear_room()
 	w.arts.clear_hero()
 	p.hp = w.stat["max_hp"]
@@ -344,9 +365,9 @@ func start_encounter(id: String, trig) -> void:
 			continue
 		if en["active"]:
 			return
-		if en["d"].get("persistence") and w.flags.get("enc:%s:%s:%s:cleared" % [w.level, w.rk, id]):
+		if not w.encounters.can_start(en["d"], w.rk):
 			return
-		en.merge({"active": true, "trig": trig, "room": w.rk, "mobs": [], "wave_mobs": {}, "spawned": {}, "idx": 0, "t": 0.0, "rfired": {}}, true)
+		en.merge({"active": true, "trig": trig, "room": w.rk, "mobs": [], "wave_mobs": {}, "spawned": {}, "idx": 0, "t": 0.0, "rfired": {}, "rt": 0.0, "threat": 0.0, "overrun": false, "how": ""}, true)
 		var waves: Array = en["d"]["waves"]
 		for i in waves.size():
 			if not waves[i].get("when") and not waves[i].get("manual"):
@@ -441,13 +462,13 @@ func update_encounter() -> void:
 	var en = w.enc
 	if en == null or en["room"] != w.rk:
 		return
-	if en["d"].get("resolution"):
-		w.gap("system", "encounter resolution")
+	if w.objectives.tick(en):
+		return
 	if en["mobs"].all(func(e): return e.dead and e.dead_t > w.nn(look(e).get("clear_after"), 1.0)) and not _enc_pending(en):
 		w.enc = null
 		en["active"] = false
 		if en["d"].get("persistence"):
-			w.flags["enc:%s:%s:%s:cleared" % [w.level, w.rk, en["id"]]] = 1
+			w.encounters.clear(en["d"], w.rk)
 		_enc_fire(en, "clear")
 		w.run_effects(en["d"].get("on_clear"))
 		w.events.hook("encounter_clear", {"room": en["room"], "encounter": en["id"]})
@@ -462,6 +483,7 @@ func update(dt: float) -> void:
 	if w.arts.freeze == null:
 		_update_scene(dt)
 	w.arts.update_world(dt)
+	w.ailments.tick(dt)
 	w.utilities.update(dt)
 	_update_state_of_play(dt)
 
@@ -534,6 +556,16 @@ func init_enemy(e: E.Enemy, s = null) -> void:
 	e.kill_credited = false
 	e.death_fired = false
 	e.enc_death = false
+	e.status = {}
+	e.ctl_imm = 0.0
+	e.absorb = null
+	e.rally = null
+	e.expose = 0.0
+	e.tgt = null
+	e.root = null
+	e.pull = null
+	e.deferred = null
+	e.vuln = null
 	var d = w.c.enemy(e.k)
 	if d == null or not d.has("ai"):
 		return
@@ -572,14 +604,25 @@ func init_enemy(e: E.Enemy, s = null) -> void:
 		e.hp = e.max_hp
 	if st.get("attack_mult"):
 		e.v["damage_mult"] *= st["attack_mult"]
+	e.disp = null
+	e.disp_force = null
+	e.provoked_by = ""
+	e.guard_hits = 0
+	e.guard_on = false
+	e.hidden = false
+	e.emerge = null
+	e.fled = false
 	if def.get("disposition"):
-		w.gap("system", "enemy disposition")
-	_goto(e, s["start_state"] if s.get("start_state") else def.get("start", "idle"))
+		e.disp = w.allegiance.disposition(e)
+	var st0 = s.get("start_state")
+	if not st0 and e.disp and e.disp != "hostile":
+		st0 = w.allegiance.state_for(e, e.disp)
+	_goto(e, st0 if st0 else def.get("start", "idle"))
 	_fire(e, "spawn")
 
 
 func _aggro(e: E.Enemy, delay := 0.0) -> void:
-	if e.aggro:
+	if e.aggro or (e.disp and e.disp != "hostile"):
 		return
 	e.aggro = true
 	e.aggro_t = 0.0
@@ -638,7 +681,7 @@ func _goto(e: E.Enemy, id) -> void:
 
 
 func _attack_ok(e: E.Enemy, id: String, a) -> bool:
-	if a == null or e.cds.get(id, 0.0) > 0:
+	if a == null or e.cds.get(id, 0.0) > 0 or e.hidden:
 		return false
 	var P: Dictionary = e.ai["phases"][e.phase] if e.phase >= 0 else {}
 	if P.get("attacks") and not P["attacks"].has(id):
@@ -745,7 +788,7 @@ func _fire(e: E.Enemy, ev: String, info = null) -> void:
 			continue
 		if (r.get("once") and e.once.get(i)) or e.rcd.get(i, 0.0) > 0:
 			continue
-		if r.get("attack") and info and info["attack"] != r["attack"]:
+		if r.get("attack") and info and info.get("attack") != r["attack"]:
 			continue
 		if not _cond(e, r.get("if")):
 			continue
@@ -826,7 +869,8 @@ func _cond1(e: E.Enemy, k: String, v) -> bool:
 		"all": return v.all(func(x): return _cond(e, x))
 		"any": return v.any(func(x): return _cond(e, x))
 		"not": return not _cond(e, v)
-	return w.cond({k: v})
+	var q: int = more.cond(e, k, v)
+	return q == 1 if q != more.UNKNOWN else w.cond({k: v})
 
 
 func _allies(e: E.Enemy) -> Array:
@@ -880,6 +924,8 @@ func _anchor(e: E.Enemy, ref) -> Variant:
 	if ref.begins_with("anchor:"):
 		var id: String = ref.substr(7)
 		var a = w.enc["d"].get("anchors", {}).get(id) if w.enc != null and w.enc["room"] == w.rk else null
+		if not a:
+			a = w.nn(w.room.data.get("anchors"), {}).get(id)
 		if a:
 			return {"x": w.jx(a["x"]), "z": w.jz(a["y"])}
 		if w.room.spawns.has(id):
@@ -970,7 +1016,8 @@ func _move(e: E.Enemy, m: Dictionary, dt: float) -> void:
 			var f: int = w.sgn(L["x1"] - L["x0"])
 			e.face = f if f else e.face
 		_:
-			w.gap("ai_move", m["type"])
+			if not more.move(e, m, dt):
+				w.gap("ai_move", m["type"])
 
 
 func _dash_move(e: E.Enemy, m: Dictionary, dt: float) -> void:
@@ -1078,10 +1125,9 @@ func _act(e: E.Enemy, k: String, v) -> void:
 				_clamp(e)
 				sparks(e.x, e.z, e.y + 20, 10, "#b48cff")
 				e.face = _toward(e)
-		"buff", "disposition", "guard", "hide", "emerge", "fly", "expose", "arc_player":
-			w.gap("ai_action", k)
 		_:
-			w.run_effects([{k: v}])
+			if not more.act(e, k, v):
+				w.run_effects([{k: v}])
 
 
 func _shoot(e: E.Enemy, v: Dictionary) -> void:
@@ -1098,7 +1144,7 @@ func _shoot(e: E.Enemy, v: Dictionary) -> void:
 		var a := base + ((float(i) / (n - 1) - 0.5) * spread if n > 1 else 0.0)
 		var arc: float = w.nn(v.get("arc"), 0.0)
 		w.shots.append({"x": e.x + e.face * 14, "z": e.z, "y": e.y, "vx": cos(a) * sp, "vz": sin(a) * sp * 0.7, "r": w.nn(v.get("radius"), 7.0), "mult": w.nn(v.get("multiplier"), 1.0),
-			"life": w.nn(v.get("life"), 2.5), "owner": e, "col": v["color"] if v.get("color") else "#ffb040", "arc": arc, "vy": arc, "cover": v.get("ignores_cover") != true})
+			"life": w.nn(v.get("life"), 2.5), "owner": e, "col": v["color"] if v.get("color") else "#ffb040", "arc": arc, "vy": arc, "cover": v.get("ignores_cover") != true, "status": v.get("status"), "px": w.allegiance.proxy})
 
 
 func _update_shots(dt: float) -> void:
@@ -1126,9 +1172,13 @@ func _update_shots(dt: float) -> void:
 			w.arts.strike_decoy(dc[0])
 			s["life"] = 0.0
 			continue
-		if absf(p.x - s["x"]) < s["r"] + w.FW and absf(p.z - s["z"]) < s["r"] * 0.7 + w.FD + 4 and absf(p.y + 32 - s["y"]) < s["r"] + 30:
+		if s["px"] != null and w.allegiance.shot_hits(s):
+			continue
+		if (s["px"] == null or w.allegiance.wants_hero(s["owner"])) and absf(p.x - s["x"]) < s["r"] + w.FW and absf(p.z - s["z"]) < s["r"] * 0.7 + w.FD + 4 and absf(p.y + 32 - s["y"]) < s["r"] + 30:
 			var hp0 := p.hp
+			hit_status = s["status"]
 			hurt_player(s["owner"], s["mult"], "projectile", s)
+			hit_status = null
 			s["life"] = 0.0
 			sparks(s["x"], s["z"], s["y"], 6, s["col"])
 			if p.hp < hp0 and not s["owner"].dead:
@@ -1146,7 +1196,7 @@ func _zone(e: E.Enemy, v: Dictionary) -> void:
 	for i in n:
 		w.zones.append({"x": a["x"] + ((i - (n - 1) / 2.0) * w.nn(v.get("gap"), 70.0) if n > 1 else 0.0), "z": a["z"], "r": w.nn(v.get("radius"), 48.0), "delay": w.nn(v.get("delay"), 0.8),
 			"dur": w.nn(v.get("duration"), 0.15), "mult": w.nn(v.get("multiplier"), 1.0), "owner": e, "t": 0.0, "done": false, "fx": false, "jumpable": v.get("jumpable") != false,
-			"col": v["color"] if v.get("color") else "#ff6040", "grow": RB.yes(v.get("ring")), "tick": w.nn(v.get("tick"), 0.0), "tick_t": 0.0})
+			"col": v["color"] if v.get("color") else "#ff6040", "grow": RB.yes(v.get("ring")), "tick": w.nn(v.get("tick"), 0.0), "tick_t": 0.0, "status": v.get("status"), "px": w.allegiance.proxy, "px_done": false})
 
 
 func _update_zones(dt: float) -> void:
@@ -1158,8 +1208,15 @@ func _update_zones(dt: float) -> void:
 		var dx: float = p.x - z["x"]
 		var dz: float = (p.z - z["z"]) / 0.6
 		var in_r: bool = sqrt(dx * dx + dz * dz) <= z["r"] and (not z["jumpable"] or p.y - w.ground_at(p.x, p.z, p.y + 1) < 10)
-		if not z["done"] and in_r:
+		if z["px"] != null and not z["px_done"]:
+			var o = z["px"]["o"]
+			if not (z["px"]["type"] == "enemy" and o.dead) and sqrt((o.x - z["x"]) ** 2 + ((o.z - z["z"]) / 0.6) ** 2) <= z["r"]:
+				z["px_done"] = true
+				w.allegiance.strike(z["owner"], z["mult"], z["px"])
+		if not z["done"] and in_r and (z["px"] == null or w.allegiance.wants_hero(z["owner"])):
+			hit_status = z["status"]
 			hurt_player(z["owner"], z["mult"], "zone")
+			hit_status = null
 			if not z["tick"]:
 				z["done"] = true
 		if not z["fx"]:
@@ -1228,6 +1285,8 @@ func _say(e: E.Enemy, v) -> void:
 
 
 func _hit(e: E.Enemy, h: Dictionary) -> bool:
+	if e.hidden:
+		return false
 	var p: E.Hero = w.p
 	var reach: float = w.nn(h.get("reach"), 38.0)
 	var depth: float = w.nn(h.get("depth"), 18.0)
@@ -1244,11 +1303,11 @@ func _hit(e: E.Enemy, h: Dictionary) -> bool:
 		w.arts.barrier_hit(bb, w.nn(h.get("multiplier"), 1.0))
 		_fire(e, "player_evaded", {"attack": e.atk_id})
 		return true
-	if h.get("status"):
-		w.gap("system", "status effects")
 	var hp0 := p.hp
 	var safe: bool = p.inv > 0 or (p.dash != null and p.dash["inv"] > 0)
+	hit_status = h.get("status")
 	hurt_player(e, w.nn(h.get("multiplier"), 1.0))
+	hit_status = null
 	if not safe and p.hp < hp0:
 		if h.get("knockback") != null:
 			var s: int = w.sgn(p.x - e.x)
@@ -1259,10 +1318,8 @@ func _hit(e: E.Enemy, h: Dictionary) -> bool:
 	return true
 
 
-func _guarded(e: E.Enemy, d: float, _from_x: float) -> float:
-	if e.ai != null and e.ai.get("guard"):
-		w.gap("system", "enemy guard")
-	return d
+func _guarded(e: E.Enemy, d: float, from_x: float, dtype) -> float:
+	return more.guarded(e, d, from_x, dtype)
 
 
 func _hurt(e: E.Enemy, d: float) -> void:
@@ -1270,6 +1327,11 @@ func _hurt(e: E.Enemy, d: float) -> void:
 		return
 	e.last_hurt = w.t
 	e.hits += 1
+	if e.ai.get("disposition"):
+		e.provoked_by = w.hero
+		w.allegiance.update(e)
+		if e.dead:
+			return
 	if not e.aggro:
 		_aggro(e)
 	_fire(e, "hurt", {"damage": d, "attack": null})
@@ -1301,32 +1363,50 @@ func _stagger(e: E.Enemy, s: float) -> void:
 	_fire(e, "staggered")
 
 
+func enemy_by_id(id):
+	for e in w.room.enemies:
+		if e.id != null and e.id == id:
+			return e
+	return null
+
+
+## a non-lethal defeat: it plays its own defeat state, and never counts as a kill
+func give_up(e: E.Enemy) -> void:
+	var d: Dictionary = w.c.enemy(e.k)
+	e.yielded = true
+	e.hp = 0.0
+	e.invuln = 1e9
+	e.kb = 0.0
+	e.root = null
+	e.pull = null
+	e.flash = 0.0
+	e.x0 = -90.0
+	e.x1 = w.room.w + 90
+	_fire(e, "yield")
+	e.ph = null
+	e.atk_id = null
+	_goto(e, d["defeat"]["state"])
+	for o in _allies(e):
+		if o.ai != null:
+			_fire(o, "ally_yielded")
+	w.say_toast(d["defeat"]["text"] if d["defeat"].get("text") else d["name"] + " gives up.", 2.0)
+
+
 func kill(e: E.Enemy) -> void:
+	if w.objectives.touch(e):
+		return
 	var d = w.c.enemy(e.k)
 	if e.ai != null and d.get("defeat"):
-		if e.yielded:
-			return
-		e.yielded = true
-		e.hp = 0.0
-		e.invuln = 1e9
-		e.kb = 0.0
-		e.flash = 0.0
-		e.x0 = -90.0
-		e.x1 = w.room.w + 90
-		_fire(e, "yield")
-		e.ph = null
-		e.atk_id = null
-		_goto(e, d["defeat"]["state"])
-		for o in _allies(e):
-			if o.ai != null:
-				_fire(o, "ally_yielded")
-		w.say_toast(d["defeat"]["text"] if d["defeat"].get("text") else d["name"] + " gives up.", 2.0)
+		if not e.yielded:
+			give_up(e)
 		return
 	if e.kill_credited:
 		return
 	e.kill_credited = true
 	e.dead = true
 	e.dead_t = 0.0
+	e.root = null
+	e.pull = null
 	sparks(e.x, e.z, e.y, 24, "#ffb040")
 	var es := enemy_stats(e)
 	w.say_toast("The drone sputters, and drops." if e.k == "" or e.k == "construct_drone" else es["name"] + " goes down.", 2.0)
@@ -1390,6 +1470,14 @@ func _update_ai(e: E.Enemy, dt: float) -> void:
 		e.kb *= pow(0.01, dt)
 		if absf(e.kb) < 6:
 			e.kb = 0.0
+	if e.emerge != null:
+		e.emerge["t"] -= dt
+		if e.emerge["t"] <= 0:
+			more.emerge_now(e)
+	if def.get("disposition") and not e.yielded:
+		w.allegiance.update(e)
+		if e.dead:
+			return
 	var se: Dictionary = def["senses"]
 	if not e.aggro and dist(e) < se["aggro_px"] and w.p.y < se["ignore_above"]:
 		_aggro(e)

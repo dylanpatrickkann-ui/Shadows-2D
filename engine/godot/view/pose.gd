@@ -87,8 +87,9 @@ func hero() -> Dictionary:
 			var fr: Array = A["anims"]["walk" if walking else "idle"]
 			return make("nsh", R.hero_sprite, fr[int(floor(p.anim)) % fr.size() if walking else 0], p.face, A)
 	var S: Dictionary = c.sheet("spr", sheet)
-	if S.is_empty():
-		return {}
+	var lent: bool = R.hero_sprite == "sophetia_standin" and sheet == w.hero
+	if S.is_empty() or lent:
+		return _lent("sophetia" if lent else w.hero)
 	var mv: bool = sqrt(p.vx * p.vx + p.vz * p.vz) > 20
 	var t: float = w.t
 	var po = p.pose
@@ -165,6 +166,35 @@ func hero() -> Dictionary:
 	if w.hero == "evan" and c.sheet("spr", "evan_attacks").has(n):
 		return make("spr", "evan_attacks", n, p.face)
 	return make("spr", sheet, n if S.has(n) else "idle0", p.face)
+
+
+## A lead without a hero sheet yet (Sophetia, approved for this use): her cast under the hero's frame names. Idle, walk, run, reach and
+## hurt; anything else stands. The page does the same under the name "sophetia_standin".
+func _lent(who: String) -> Dictionary:
+	var A = c.meta(who)
+	if A == null or not A.get("anims"):
+		return {}
+	var p = w.p
+	var an := "idle"
+	var i := int(floor(w.t * 5))
+	if p.hurt_t > 0:
+		an = "hurt"
+		i = 0 if p.hurt_t > 0.18 else 1
+	elif p.atk != null:
+		an = {"wind": "idle", "act": "reach"}.get(p.atk["ph"], "walk")
+		i = 0
+	elif p.cast != null or p.channel != null:
+		an = "reach"
+	elif p.dash != null or p.lunge != null:
+		an = "run"
+		i = int(floor(w.t * 22)) % 8
+	elif p.on and p.vx * p.vx + p.vz * p.vz > 400:
+		an = "walk"
+		i = int(floor(p.anim))
+	elif not p.on:
+		i = 0
+	var L: Array = w.nn(A["anims"].get(an), A["anims"]["idle"])
+	return make("nsh", who, L[i % L.size()], p.face, A)
 
 
 ## frame of a looping, one-shot or held pose; Alex's scene actions keep their timing in the scene atlas

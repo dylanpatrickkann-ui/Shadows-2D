@@ -18,6 +18,7 @@ SUP = {m[0]: set(re.findall(r'"(\w+)"', m[1])) for m in re.findall(r"const (\w+)
 VOC = json.loads((ROOT / "engine/shared/cine_vocabulary.json").read_text(encoding="utf-8"))
 ACT1 = D["CAMPAIGN"]["levels"]
 SCRIPT, CINE = SUP["SCRIPT_STEPS"] | SUP["EFFECTS"] | SUP["SILENT"], SUP["CINE_STEPS"] | SUP["SILENT"]
+ROOM_SYSTEMS = ("wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills")
 LOOK = {"zones": "light zones"}
 
 
@@ -163,7 +164,9 @@ class Level:
             self.aido(p.get("on_enter"))
         for k in ("disposition", "guard", "targeting"):
             if d.get(k):
-                self.gap["AI system"][k] += 1
+                self.hit("AI system", k, SUP["AI_SYSTEMS"])
+        for r in ((d.get("disposition") or {}).get("rules") or {}).values():
+            self.aicond((r or {}).get("if"))
 
     def aicond(self, c):
         if not isinstance(c, (dict, list)):
@@ -203,6 +206,9 @@ class Level:
             for k in ("repair", "arcane", "steal", "sketch", "strength", "scry", "breakable"):
                 if p.get(k):
                     self.gap["utility"][k] += 1
+        for k in ROOM_SYSTEMS:
+            if r.get(k):
+                self.gap["room system"][k] += 1
         if r.get("intro_dialogue"):
             self.dialogue(r["intro_dialogue"])
         for en in r.get("encounters") or []:
@@ -210,8 +216,11 @@ class Level:
                 self.effects(en.get(part))
             for x in en.get("reactions") or []:
                 self.effects([a for a in x.get("do") or [] if "spawn_wave" not in a])
-            if (en.get("resolution") or {}).get("type"):
-                self.gap["system"]["encounter resolution"] += 1
+            R = en.get("resolution") or {}
+            if R.get("type"):
+                self.hit("objective", R["type"], SUP["RESOLUTIONS"])
+                self.effects(R.get("on_resolve"))
+                self.effects(R.get("on_fail"))
             for w in en["waves"]:
                 for s in w["spawns"]:
                     a = enemy_ai(s["enemy_type"], s.get("ai"))
