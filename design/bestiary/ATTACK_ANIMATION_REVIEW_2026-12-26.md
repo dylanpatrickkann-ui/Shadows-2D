@@ -1,6 +1,6 @@
 # Enemy attack, behavior and animation review — December 26, 2026
 
-**Status: author-approved design checkpoint; documentation only.** The author reviewed and approved 55 existing catalog archetypes through Skeleton, then 29 more through Coven Elder, explicitly authorizing Git updates at both checkpoints. Twelve families (84 archetypes) are complete in this detailed pass. This is not a new roster, runtime implementation, art completion status, final-cut approval, placement order or numeric combat balance pass. Earlier baseline [BESTIARY.md](BESTIARY.md), [BEHAVIOR_REVIEW_2026-12-08.md](BEHAVIOR_REVIEW_2026-12-08.md) and [Book One approved boss plans](../book_one_boss_planning.md) retain lore/roster/encounter authority. This dated pass supersedes their conflicting *ordinary enemy* attack/animation proposals for reviewed entries. Preserve authored boss/story grants and resolutions; specific boss-kit reconciliation before implementation.
+**Status: author-approved design checkpoint; documentation only.** The author reviewed and approved 55 existing catalog archetypes through Skeleton, 29 more through Coven Elder, and 55 more through Chainer Acolyte, explicitly authorizing Git updates at each checkpoint. Eighteen families are complete and Imperial mages/Church of the Chain is partially reviewed (7/10); 139 archetypes have undergone this detailed pass. This is not a new roster, runtime implementation, art completion status, final-cut approval, placement order or numeric combat balance pass. Earlier baseline [BESTIARY.md](BESTIARY.md), [BEHAVIOR_REVIEW_2026-12-08.md](BEHAVIOR_REVIEW_2026-12-08.md) and [Book One approved boss plans](../book_one_boss_planning.md) retain lore/roster/encounter authority. This dated pass supersedes their conflicting *ordinary enemy* attack/animation proposals for reviewed entries. Preserve authored boss/story grants and resolutions; specific boss-kit reconciliation before implementation.
 
 ## Progress
 
@@ -18,9 +18,16 @@
 | Necromancers | 5 | 5 |
 | Demons | 8 | 8 |
 | Witches | 6 | 6 |
-| **Total reviewed** | **84** | **84 across 12 families** |
+| Passive wildlife and livestock | 12 | 12 |
+| Ordinary hostile wildlife | 8 | 8 |
+| Lesser magickal beasts | 8 | 8 |
+| Greater magickal beasts and draconic family | 12 | 12 |
+| Aquatic magickal beasts | 4 | 4 |
+| Ancient and unusual creatures | 4 | 4 |
+| Imperial mages and Church of the Chain (partial) | 7 | 10 |
+| **Total reviewed** | **139** | **142 across 19 families** |
 
-The larger approved series catalog has 180 entries; 96 retain the previous baseline rather than this second detailed attack/animation review (including 26 Haven entries for which prior design and runtime work exists). Next: passive wildlife and livestock. This count represents review coverage, not percentage of required Book One art or implementation.
+The larger approved series catalog has 180 entries; 41 retain the previous baseline rather than this second detailed attack/animation review (including 26 Haven entries for which prior design and runtime work exists). Next: Chain Knight. This count represents review coverage, not percentage of required Book One art or implementation.
 
 ## Shared decisions and production rules
 
@@ -35,11 +42,14 @@ The larger approved series catalog has 180 entries; 96 retain the previous basel
 - **Spectral/healing/illusion:** AUTHOR explicitly wants Ghosts rendered from existing NPCs with effects and only a few attack/ability effect assets. Share the Ghost renderer (opacity, desaturation, trails, float, shadows, manifestation) across spectral undead, and reusable designated-prop telekinesis across Poltergeist, Alex, wind and cinematics. AUTHOR explicitly approves procedural Life Drain like Sophetia's beams: reuse beam infrastructure, with distinct necromantic colors and energy flowing toward the caster; no dedicated beam sprite sheet. Use procedural healing channel effects too. Distress-based Banshee Sanity effects concern warlocks only, not universal Sanity. Procedural illusions duplicate existing NPC art, readable false tells, never reverse controls.
 - **Demons, witches and rituals:** demons are beings of connected realms, not Beyond; coherent anatomy and variable affinities, motivations and allegiances. Physical damage, morale, casting interruption and defeat outcomes vary by entity and encounter. Preserve canid affinity with Alex (including Hellhounds; temporary canine allies withdraw at half health). Coven anchors, contract summons and bindings need finite caps, readable tells and interrupt counterplay. Use shared procedural geometric seals, portals, tethers, runes, elemental FX, enchantments and attached anatomy, distinct from the Church's metaphysical Chain. Bindings of manifested Beyond bodies are not assumed to restrain the underlying entities. No new spell stats or blanket implementation; reconcile with existing status/ritual systems.
 - **Cross-project assets:** AUTHOR explicitly identified reuse for the separate Total War: Shadows project. Prefer engine-independent source art, modular parts/rig anchors, animation rows and FX definitions where practical; share infantry, knights, undead, demons, constructs, beasts and conventional/Beyond effects. Treat action-RPG combat timing, collision, hurtboxes, AI, unit scale, formation behavior, balance, and engine-specific integration as separate. Zaiurst and Black Circle references are asset reuse opportunities, not authorization to change their roster or the separate repository. Do not copy whole games or runtime logic automatically.
-- **Compatibility:** do not modify existing IDs or generated outputs by hand without respecting generator ownership (e.g. tools/act2/foes.py). Update shared modules only via scoped opt-in or per-enemy override; test existing Haven vertical slice and Act II builds. Add new catalog IDs to runtime only when needed for authored encounters, not wholesale now. Preserve named boss plans, known routes, unlocks and mandatory/optional rules. No blanket authorization to ship 84 new enemies or regenerate any approved art.
+- **Wildlife and magickal beasts:** naturally coherent anatomy; neutrality/territory/training/hunger; many are avoidant, friendly or intelligent. Lightweight ambient AI with health/combat UI suppressed unless appropriate; no indiscriminate new encounters, ecology sim or universal hostile behavior. Honor AUTHOR-approved crow reuse for Yarth: ordinary crow sprites with authored deviations and gated whispers; ordinary crows are not all Yarth. Alex's canine affinity remains in force for natural and supernatural canids, with no mechanical or unrelated species extension. Preserve existing wolf-pack story gates; reuse pet/play interactions and packs when appropriate. Rider and mount are independent anchored components; proposed mounts/configurations do not add new roster entries or campaign placements. Shared animal foundation families (canine, feline, cervine, equine, livestock, small mammals, avian, reptilian) and compatible rigs before requesting sprite art.
+- **Creature articulation:** independent jaw/head/neck/tail/body and modular arthropod limbs, pincers, wings (feathered and membrane), scales, armor and multiheaded attachment points. Procedural serpentine curves, gait, rolls, wing motion/flight altitude and water submersion masks; one logical enemy with simplified collision and scheduled attack origins, not AI per segment. Coherent biological movement vs mechanical precision vs impossible Beyond motion. Bounded restraint with interruption/escape or ally aid, readable attacks, directional armor where approved. Grounded windows for flying enemies, no full 3D aerial or underwater combat or fluid/naval/destruction simulation; water zones and attack sections explicitly designated. Bounded optional regeneration/rebirth, no farming. Shared assets cross-project, not new Total War roster approval.
+- **Conventional mages and Chain:** reuse ordinary mage/caster body atlases, procedural seals, cones, beams, elemental arcs, wind, barriers, projectile/terrain effects, ward links and enchantment overlays. Pyr/Cryo/Storm/Geo/Ward and caster-first Battle Mage differ by config, not six bespoke full sheets. Conductive water uses defined regions; Chain Lightning is a conventional electrical effect and does not imply metaphysical Chain. Petrification builds through exposure (slow → advanced slow → temporary immobilization), LOS/exposure break stops buildup; procedural stone overlay on existing sprites, duration/recovery reconcile with existing statuses. Protective, reinforcing and suppressing Chain effects are distinct from ritual/spectral restraint; luminous interlocking geometry, temporary bounded area/Art restrictions, collective links. Preserve Veraken's authored progression and the absence of the removed Witch Hunter plot; exact interaction with existing Silenced/status systems remains open.
+- **Compatibility:** do not modify existing IDs or generated outputs by hand without respecting generator ownership (e.g. tools/act2/foes.py). Update shared modules only via scoped opt-in or per-enemy override; test existing Haven vertical slice and Act II builds. Add new catalog IDs to runtime only when needed for authored encounters, not wholesale now. Preserve named boss plans, known routes, unlocks and mandatory/optional rules. No blanket authorization to ship 139 new enemies or regenerate any approved art.
 
 ## Runtime/art gap snapshot
 
-Checked `main` at `2bb611a` (Act II structural greybox landed). The original checkpoint was audited against main at that commit and the second batch against the unmerged review branch (same runtime tree). Across the 84 reviewed IDs, 27 have exact-ID enemy JSONs; 57 do not. One additional reviewed archetype, Animator, has a verified existing runtime file under the alias `animator`. Exact-ID gaps are not necessarily absent implementations. Presence does not imply every approved attack, art, movement, phase, balance or placement exists. A generic or named variant may exist separately. No live implementation or art was changed by this review.
+Checked `main` at `2bb611a` (Act II structural greybox landed). The original checkpoint was audited against main at that commit and later batches against the unmerged review branch (same runtime tree). Across the 139 reviewed IDs, 45 have exact-ID enemy JSONs; 94 do not. Animator has a verified existing runtime alias `animator`; `imperial_battlemage` is an existing Act II draft boss/variant related to Battle Mage, not proof of a fully implemented generic archetype. Exact-ID gaps are not necessarily absent implementations. Presence does not imply every approved attack, art, movement, phase, balance or placement exists. A generic or named variant may exist separately. No live implementation or art was changed by this review.
 
 | Family | Existing exact-ID enemy JSONs | No exact-ID runtime file |
 |---|---|---|
@@ -55,6 +65,13 @@ Checked `main` at `2bb611a` (Act II structural greybox landed). The original che
 | Necromancers | — | `necromancer_animator` (existing runtime alias `animator`), `necromancer_fleshweaver`, `necromancer_soulbinder`, `necromancer_death_mage`, `necromancer_lord` |
 | Demons | — | `imp`, `hellhound`, `gargoyle`, `fiend`, `ravager`, `infernal_knight`, `tempter`, `archdemon` |
 | Witches | — | `witch_conjurer`, `witch_binder`, `witch_hexer`, `witch_familiar_keeper`, `witch_pact`, `witch_coven_elder` |
+| Passive wildlife and livestock | `deer`, `rabbit`, `squirrel`, `crow`, `cow`, `sheep`, `goat`, `pig`, `chicken`, `horse`, `dog`, `fox` | — |
+| Ordinary hostile wildlife | `wolf` | `wild_boar`, `bear`, `mountain_lion`, `giant_constrictor`, `viper`, `crocodile`, `warhound` |
+| Lesser magickal beasts | `direwolf`, `thunderstag`, `stoneback`, `giant_spider` | `emberfox`, `frostfang`, `giant_scorpion`, `razorwing` |
+| Greater magickal beasts and draconic family | — | `griffon`, `hippogryph`, `manticore`, `basilisk`, `cockatrice`, `chimera`, `troll`, `hydra`, `lesser_drake`, `greater_drake`, `wyvern`, `dragon` |
+| Aquatic magickal beasts | — | `kelpie`, `marsh_lurker`, `electric_eel`, `sea_serpent` |
+| Ancient and unusual creatures | — | `treant`, `myconid`, `crystal_crawler`, `phoenix` |
+| Imperial mages and Church of the Chain (partial) | `chainer_acolyte` | `pyromancer`, `cryomancer`, `storm_mage`, `geomancer`, `ward_mage`, `battle_mage` (related draft `imperial_battlemage` boss/variant) |
 
 Haven civilian construct audit from the opening of this review: Inspection Drone and Guardian have functioning combat and animation coverage; polish/balance remain. Sentinel, Marshal, Security Watcher, Bulwark, Construct Gunner have draft attack logic and missing dedicated combat sheets. Maintenance and Loader have ambient art but incomplete combat art; Welder incomplete. Mechanical soldier has cinematic art only, with combat deferred to Book Two. This is a status observation, not approval to commission all civilian constructs now.
 
@@ -772,6 +789,466 @@ Each animation row is a **planning estimate** (number after each colon). Totals 
 - **Animation estimates:** Elaborate ritual gesture (8), Coven coordination gesture (6), Greater seal activation (8), Ritual anchor disruption (6), Coven Empowerment pulse (6), Ritual collapse (8). **Row sum: 42.**
 - **Art, modular rendering and reuse:** Layered procedural circles, candles/crystals/books/implements, existing mage clothing, animated floating objects/caster-anchor links; cooperative casting, puzzles, cinematics, Black Circle lords/heroes.
 
+### Passive wildlife and livestock
+
+#### Deer (`deer`)
+
+- **Identity / role:** Forest/meadow ambient prey, noncombat by default.
+- **Attacks / abilities:** None.
+- **Behavior / counterplay:** Grazes/wanders, raises head at movement, freezes before fleeing, individual/herd, reacts to predators and nearby combat, avoids settlements; no ordinary combat UI. Injury/collapse important for Evan's Book One hunting scene.
+- **Animation estimates:** Idle (4), Grazing (6), Alert stance (4), Walk (6), Trot (6), Bounding run (8), Startled reaction (4), Hurt (3), Collapse (6), Dead pose (1). **Row sum: 48.**
+- **Art, modular rendering and reuse:** Antler configurations, coat/scale variation, shared quadruped locomotion, grazing/alert, Thunderstag foundation.
+
+#### Rabbit (`rabbit`)
+
+- **Identity / role:** Ambient prey in grassland, forest edges, farms, hedges.
+- **Attacks / abilities:** None.
+- **Behavior / counterplay:** Hops between feeding spots, graze/investigate, ears raise, flee characters/predators/combat into designated burrows or scenery; lightweight.
+- **Animation estimates:** Idle (4), Grazing (4), Alert stance (3), Casual hopping (6), Rapid hopping (6), Startled reaction (3), Hurt (2), Collapse (4). **Row sum: 32.**
+- **Art, modular rendering and reuse:** Fur/ear variations, rabbit/hare proportions, shared small-animal flee and acceleration between hops.
+
+#### Squirrel (`squirrel`)
+
+- **Identity / role:** Woodland/urban ambient in forest, park, gardens and settlements.
+- **Attacks / abilities:** None.
+- **Behavior / counterplay:** Scurries between points, forage/investigate, upright alert, flee to designated trees/behind scenery, pauses/direction changes; no full climbing simulation.
+- **Animation estimates:** Idle (4), Foraging (5), Upright alert stance (4), Scurry (6), Climbing (6), Startled reaction (3), Hurt (2), Collapse (4). **Row sum: 34.**
+- **Art, modular rendering and reuse:** Fur palette, articulated bushy tail procedural swaying/twitching, shared small mammal movement/forage. Also Haven parks.
+
+#### Crow (`crow`)
+
+- **Identity / role:** Ambient bird, potential familiar and scripted Yarth manifestation; forests/settlements/battlefields/ruins.
+- **Attacks / abilities:** None for ordinary crow.
+- **Behavior / counterplay:** Perch on scenery, ground hop/forage, gather near corpses and abandoned battlefields, caw/head tilt, flee by flight, small flocks. Scripted Yarth variants stare at Evan/Alex, remain still when approached, watch conversations, timely head tilts, appear impossibly, vanish out of view; not every crow is Yarth.
+- **Animation estimates:** Perched idle (4), Head tilt (4), Cawing (4), Ground hopping (6), Pecking (4), Wing spreading (4), Takeoff (6), Flight loop (6), Gliding (2), Landing (6), Hurt (3), Collapse (4). **Row sum: 53.**
+- **Art, modular rendering and reuse:** AUTHOR explicitly approves crow art reuse for Yarth: ordinary crow sprites plus optional shadow overlays, unusual timing and gated whispers. Witch familiars, background flocks, strategy battlefield scenery, avian flight.
+
+#### Cow (`cow`)
+
+- **Identity / role:** Domestic cattle, farms/pastures/settlements/markets.
+- **Attacks / abilities:** None.
+- **Behavior / counterplay:** Slow wandering/grazing, rest/chew, loosely congregate, turn to disturbances, startled by combat/loud effects, flee when threatened.
+- **Animation estimates:** Idle (4), Grazing (6), Chewing (4), Walk (8), Startled reaction (4), Run (6), Resting (4), Standing up (6), Hurt (3), Collapse (6). **Row sum: 51.**
+- **Art, modular rendering and reuse:** Coat/horn/proportion variations, procedural ears/tails, large quadrupeds, yokes/harnesses and oxen; markets/caravans.
+
+#### Sheep (`sheep`)
+
+- **Identity / role:** Domestic livestock in pastures/hills/rural settlements.
+- **Attacks / abilities:** None.
+- **Behavior / counterplay:** Graze/wander designated pastures, loose flocking, bleat/raise head, move away from characters, scatter when startled, simple shepherd route.
+- **Animation estimates:** Idle (4), Grazing (6), Walk (6), Trot (6), Fleeing run (6), Bleating (4), Startled reaction (3), Hurt (2), Collapse (5). **Row sum: 42.**
+- **Art, modular rendering and reuse:** Modular wool, horns, shorn/unshorn, lamb/adult scale, herbivore movement, lightweight flocking for herds/caravans, no complex simulation.
+
+#### Goat (`goat`)
+
+- **Identity / role:** Domestic/mountain grazing wildlife.
+- **Attacks / abilities:** Defensive Headbutt — when cornered.
+- **Behavior / counterplay:** Browse/wander, investigate, climb designated low rocks, loosely congregate, retreat threats, curious/stubborn relative to sheep.
+- **Animation estimates:** Idle (4), Browsing (6), Walk (6), Trot (6), Run (6), Jump (6), Headbutt (5), Startled reaction (3), Hurt (2), Collapse (5). **Row sum: 49.**
+- **Art, modular rendering and reuse:** Horns, beards, coats, domestic/mountain proportions, sheep/deer structures, procedural ears/tail, jumping/headbutting reusable.
+
+#### Pig (`pig`)
+
+- **Identity / role:** Domestic livestock in farm/pen/village.
+- **Attacks / abilities:** None; wild boar separate.
+- **Behavior / counterplay:** Wander/root, sniff food/objects, grunt/squeal, rest, scatter, briefly investigate characters; village refuse.
+- **Animation estimates:** Idle (4), Rooting (6), Sniffing (4), Walk (6), Run (6), Resting (4), Startled squeal (4), Hurt (2), Collapse (5). **Row sum: 41.**
+- **Art, modular rendering and reuse:** Skin/coat variants, ears/curly tails, piglet/adult scale, root/sniff and boar foundation.
+
+#### Chicken (`chicken`)
+
+- **Identity / role:** Domestic bird in farms/courts/markets/streets.
+- **Attacks / abilities:** None.
+- **Behavior / counterplay:** Small groups, peck/scratch ground, cluck/preen, scurry when approached, startled flutter, rooster crow; ambient scattering.
+- **Animation estimates:** Idle (4), Walk (6), Run (6), Pecking (4), Ground scratching (4), Preening (4), Clucking or crowing (4), Startled flutter (6), Hurt (2), Collapse (4). **Row sum: 44.**
+- **Art, modular rendering and reuse:** Plumage/combs/tail feathers, hen/rooster/chick, articulated wings, bird locomotion, shared feather particles.
+
+#### Horse (`horse`)
+
+- **Identity / role:** Transport, domestic animal, cavalry and mount foundation.
+- **Attacks / abilities:** Defensive Kick — cornered; Trampling Charge — cavalry configuration only.
+- **Behavior / counterplay:** Unattended graze/rest/wander, respond to rider/handler, designated routes, startle at combat/fire/frightening manifestations, rear/flee, trained warhorse higher panic resistance.
+- **Animation estimates:** Idle (6), Grazing (6), Walk (8), Trot (8), Canter (8), Gallop (10), Turning or sidestepping (6), Rearing (8), Defensive Kick (6), Startled reaction (4), Resting (4), Standing up (8), Hurt (4), Stagger (4), Collapse (8). **Row sum: 98.**
+- **Art, modular rendering and reuse:** Horse/rider separate animated parts synchronized via mount anchors. Coats/manes/tails, saddles/reins/harnesses/bags/barding/heraldry, procedural equipment; supplemental humanoid mount/dismount/seated poses when needed. Reuse drake/wyvern/griffon mounting and Total War cavalry.
+
+#### Dog (`dog`)
+
+- **Identity / role:** Domestic companion/ambient NPC.
+- **Attacks / abilities:** Defensive Bite; Warning Bark — danger/hostility.
+- **Behavior / counterplay:** Wander/sniff, follow owner/friendly character, bark, play, sit/rest/sleep, flee or defend owner depending temperament. Alex affinity: approach him, hostile dogs refuse attack per baseline, strays may follow, affectionate despite unsettling presence; reusable pet interaction.
+- **Animation estimates:** Idle (4), Walk (6), Trot (8), Run (8), Sniffing (4), Sitting (4), Lying down (4), Standing up (4), Barking (4), Play bow (4), Playful hopping (6), Friendly approach (6), Receiving pets (4), Defensive Bite (6), Hurt (3), Collapse (6). **Row sum: 81.**
+- **Art, modular rendering and reuse:** Ears/tails/muzzles/coats/sizes, procedural wag, collars/harnesses/armor, wolf/hellhound/direwolf/warhound foundations; playful poses for Alex's eldritch wolves despite different anatomy.
+
+#### Fox (`fox`)
+
+- **Identity / role:** Elusive ambient canine in woodland, farmland, grassland and outskirts.
+- **Attacks / abilities:** Defensive Bite — cornered; Hunting Pounce — small prey, limited defensive use.
+- **Behavior / counterplay:** Cautious wandering/scent, stalk small animals, listen, avoid most people, retreat into vegetation/burrows, more comfortable with Alex.
+- **Animation estimates:** Idle (4), Walk (6), Trot (6), Run (8), Stalking (6), Sniffing (4), Alert stance (4), Hunting Pounce (6), Defensive Bite (5), Resting (4), Startled reaction (3), Hurt (3), Collapse (5). **Row sum: 64.**
+- **Art, modular rendering and reuse:** Canine movement, coat, articulated tail/procedural ears, stalking; Emberfox direct foundation.
+
+
+### Ordinary hostile wildlife
+
+#### Wolf (`wolf`)
+
+- **Identity / role:** Fast pack predator, forest/mountain/wilderness.
+- **Attacks / abilities:** Bite; Lunging Bite; Rending Maul — repeated bites; Takedown — pounce/brief knockdown.
+- **Behavior / counterplay:** Pack circles/flanks, staggered attack scheduling, pursue isolated/vulnerable prey, growl/territorial tell, withdraw when injured or pack losses, Alex affinity.
+- **Animation estimates:** Stalking (6), Threatening growl (4), Lunging Bite (6), Rending Maul (8), Takedown (8), Howling (6), Evasive movement (4). **Row sum: 42.**
+- **Art, modular rendering and reuse:** Ordinary dog structure, muzzle/coat/ear/size variations, friendly interactions, pack AI for Direwolf/Hellhound/Alex's future summons, shared bite/impact/restraint.
+
+#### Wild Boar (`wild_boar`)
+
+- **Identity / role:** Territorial charger, forest/undergrowth.
+- **Attacks / abilities:** Tusk Gore; Boar Charge — committed path/knockback; Sweeping Tusks; Defensive Rush.
+- **Behavior / counterplay:** Roots when calm, aggressive when threatened/approached, lowered posture/pawing tell, no tracking during charge, recover after miss/obstacle, retreat when wounded, defensive rather than hunting people.
+- **Animation estimates:** Threatening stance (4), Charge preparation (5), Charging run (8), Charge recovery (5), Tusk Gore (6), Sweeping Tusks (6), Defensive Rush (6), Stagger (4). **Row sum: 44.**
+- **Art, modular rendering and reuse:** Pig anatomy, tusks/bristles/coat, procedural dust, charge tells and movement for Stoneback/Thunderstag, shared impacts.
+
+#### Bear (`bear`)
+
+- **Identity / role:** Heavy natural predator and territorial threat, forests/mountains/caves.
+- **Attacks / abilities:** Crushing Swipe — stagger; Double Swipe; Rearing Slam; Grappling Maul — brief restraint; Bounding Charge.
+- **Behavior / counterplay:** Forage/rest, threat growl/roar/rear, territory/cubs, quadrupedal movement/upright attacks, high mass stagger resistance, long recovery, may withdraw injured.
+- **Animation estimates:** Quadrupedal idle (6), Foraging (6), Walk (8), Run (8), Rearing (6), Upright idle (4), Threatening roar (6), Crushing Swipe (6), Double Swipe (8), Rearing Slam (8), Grappling Maul (8), Restraint loop (4), Release (4), Returning to all fours (4), Hurt (4), Stagger (4), Collapse (8). **Row sum: 102.**
+- **Art, modular rendering and reuse:** Fur/proportion variants, claw impact/dust/slam, heavy quadruped and upright transitions. Natural miniboss without artificial powers.
+
+#### Mountain Lion (`mountain_lion`)
+
+- **Identity / role:** Agile solitary feline ambusher, mountain/forest/rocky terrain.
+- **Attacks / abilities:** Ambush Pounce; Raking Claws; Predator's Bite; Grappling Pounce — brief knockdown/restraint; Bounding Strike — leap/disengage.
+- **Behavior / counterplay:** Stalk cover, cautious approach, isolate prey, reposition, agility not durability, retreat if wounded/repelled; visible silhouettes/movement/environment cues for readable ambushes.
+- **Animation estimates:** Idle (4), Walk (6), Stalking (8), Run (8), Crouched preparation (4), Ambush Pounce (8), Raking Claws (8), Predator's Bite (6), Grappling Pounce (8), Restraint loop (4), Release (4), Bounding movement (6), Threatening hiss (4), Hurt (3), Collapse (6). **Row sum: 87.**
+- **Art, modular rendering and reuse:** Feline anatomy, coats/markings/proportions, independent balance tail, pounce/stalking reuse for Frostfang, feline Chimera/Manticore, other cats.
+
+#### Giant Constrictor (`giant_constrictor`)
+
+- **Identity / role:** Large serpentine ambush predator, marsh/forest/cave/vegetation.
+- **Attacks / abilities:** Striking Bite; Coiling Lunge; Constriction — increasing pressure/bounded restraint; Body Sweep; Defensive Strike.
+- **Behavior / counterplay:** Concealed/coiled, head draws back and body tightens, isolate prey, release via interruption/escape/ally aid, recover failed lunges, may retreat.
+- **Animation estimates:** Head idle (4), Tongue flick (4), Jaw opening (4), Jaw closing (4), Threatening head posture (4), Bite impact (4), Hurt reaction (3), Defeat pose (4). **Row sum: 31.**
+- **Art, modular rendering and reuse:** No full-body movement atlas. Independent head/neck/repeating body/tapering tail/scale markings; procedural slither, coil, lunge, constrict, sweep, collapse. Simplified body collision, not separate entities per segment. Reuse Viper, Sea Serpent, Hydra necks, dragon tails, worms and Beyond tendrils with different motion constraints.
+
+#### Viper (`viper`)
+
+- **Identity / role:** Small venom ambusher, rocky/grassland/forest/ruins.
+- **Attacks / abilities:** Venomous Strike — Poison; Defensive Snap; Feinting Strike — brief forward tell then withdraw or commit.
+- **Behavior / counterplay:** Concealed/motionless, coil, raised head/hiss tell, rapid short attacks and recovery, avoid prolonged large-prey pursuit, escape injured.
+- **Animation estimates:** Raised head posture (4), Hissing (4), Fang exposure (4), Venomous Strike (5), Strike recoil (4). **Row sum: 21.**
+- **Art, modular rendering and reuse:** Constrictor articulated body/jaw/tongue/coiling/defeat reuse; triangular heads/fangs/scales, optional rattle, procedural slither/strike and existing Poison.
+
+#### Crocodile (`crocodile`)
+
+- **Identity / role:** Armored semiaquatic ambush predator, rivers/swamps/lakes.
+- **Attacks / abilities:** Shoreline Ambush; Crushing Bite; Tail Sweep; Grasping Bite — brief restraint; Death Roll — interruptible follow-up.
+- **Behavior / counterplay:** Submerged stalk with ripple/eye/surface tell, shoreline strikes, retreat to water, slower land turning, dorsal armor, retreat injured; no full underwater combat required.
+- **Animation estimates:** Idle (4), Basking (4), Land walk (8), Land rush (6), Swimming (6), Water emergence (6), Jaw preparation (4), Crushing Bite (6), Shoreline Ambush (8), Tail Sweep (6), Grasping Bite (6), Restraint loop (4), Death Roll (8), Release (4), Water entry (6), Hurt (3), Collapse (6). **Row sum: 95.**
+- **Art, modular rendering and reuse:** Articulated jaw/tail, scales/dorsal plates/color, procedural swim undulation, partial submersion masking, ripples/splashes/wakes. Reuse Kelpie/Sea Serpent, drakes.
+
+#### Warhound (`warhound`)
+
+- **Identity / role:** Trained canine assault/pursuit unit with human handler.
+- **Attacks / abilities:** Pursuit Bite; Lunging Takedown; Holding Bite — brief restraint; Defensive Snap — protects handler; Warning Bark — alerts allies.
+- **Behavior / counterplay:** Patrol with handler, chase, intercept threats to handler, coordinated attacks, defend/flee/disoriented if handler falls, higher panic resistance. Alex affinity overrides hostility; may refuse orders/approach affectionately.
+- **Animation estimates:** Disciplined waiting stance (4), Pursuit Bite (6), Lunging Takedown (8), Holding Bite (6), Restraint loop (4), Release (4), Alert indication (4). **Row sum: 36.**
+- **Art, modular rendering and reuse:** Dog and Wolf movement/attacks/friendly behaviors, armored collars/harnesses/body armor/markings, handler companion AI, shared strategy assets.
+
+
+### Lesser magickal beasts
+
+#### Direwolf (`direwolf`)
+
+- **Identity / role:** Heavy canine predator, larger/stronger/more intelligent wolf in ancient forests/northern wilderness/mountains.
+- **Attacks / abilities:** Crushing Bite; Predatory Lunge; Rending Claws; Overpowering Takedown — knockdown/brief restraint; Alpha's Howl — rally and possible Fear; Elemental Bite — optional minor affinity.
+- **Behavior / counterplay:** Independent or ordinary wolf pack leader, coordination and pursuit, mass/stagger resistance, isolate targets, wary of major threats, defend territory/pack, disengage injured. Alex affinity.
+- **Animation estimates:** Heavy combat idle (4), Crushing Bite (6), Predatory Lunge (8), Rending Claws (6), Overpowering Takedown (8), Alpha's Howl (6), Heavy stagger (4), Affectionate approach (4). **Row sum: 46.**
+- **Art, modular rendering and reuse:** Canine structures adjusted proportions, fur/head/ears/markings, optional elemental overlays, pack and friendly AI and potential saddle/harness; visually wolf-like not grotesque.
+
+#### Thunderstag (`thunderstag`)
+
+- **Identity / role:** Electrical cervine territorial herbivore, branching antlers, forest/highland/elemental activity.
+- **Attacks / abilities:** Antler Gore; Thunder Charge; Antler Discharge — short electrical arc; Static Burst; Thunder Stomp — local shockwave.
+- **Behavior / counterplay:** Graze peacefully, flee ordinary threats, defensive when cornered, luminous antler/sparks tell, committed charge recovery, defend herd; ambient harmless sparks.
+- **Animation estimates:** Threatening stance (4), Antler Gore (6), Charge preparation (4), Thunder Charge (8), Discharge posture (6), Static Burst reaction (4), Thunder Stomp (6), Stagger (4). **Row sum: 42.**
+- **Art, modular rendering and reuse:** Deer body; elaborate antlers, independently attached procedural electrical arcs, illumination, charge dust/shockwaves. Reuse lightning spells, reactors, constructs, environment.
+
+#### Emberfox (`emberfox`)
+
+- **Identity / role:** Small fire canid predator, luminous marks and ember tail.
+- **Attacks / abilities:** Searing Bite; Ember Pounce; Flame Burst — cornered; Burning Trail — short embers during dash.
+- **Behavior / counterplay:** Hunts small prey, avoids larger threats, stalks/investigates, brighter when threatened, sudden bursts discourage pursuit, disengage; Alex affinity, friendly harmless sparks as it wags.
+- **Animation estimates:** Searing Bite (5), Ember Pounce (6), Flame Burst preparation (4), Flame Burst posture (4), Defensive dash (6). **Row sum: 25.**
+- **Art, modular rendering and reuse:** Fox atlas, luminous coat variants, procedural ember particles, tail flame overlay, variable emissive and optional light; common Burning/fire FX, no dedicated elemental atlas.
+
+#### Frostfang (`frostfang`)
+
+- **Identity / role:** Cold-affiliated feline ambusher, pale fur/subtle crystal fangs/freezing breath, northern/glacial terrain.
+- **Attacks / abilities:** Freezing Bite — Chill; Frost Rake; Glacial Pounce — local frost burst; Icy Breath — cone; Frozen Footfall — temporary frost patches.
+- **Behavior / counterplay:** Snow/cover stalk, pounce/bite, reposition, frost slows pursuit, relatively cold-resistant/fire-vulnerable, retreat injured.
+- **Animation estimates:** Freezing Bite (6), Frost Rake (6), Glacial Pounce (8), Icy Breath preparation (4), Icy Breath posture (6), Frost-empowered movement (6). **Row sum: 36.**
+- **Art, modular rendering and reuse:** Mountain Lion body, pale fur/crystals, procedural vapor, claw/fang frost and footprint decals, shared cold cones/projectiles/Chill for mages, drakes, weapons, hazards. Subtle until combat.
+
+#### Stoneback (`stoneback`)
+
+- **Identity / role:** Armored earth-affiliated charging quadruped, heavy tusks/neck/rock plates, mineral regions.
+- **Attacks / abilities:** Stone Gore; Crushing Charge — knockback; Seismic Stomp; Armored Sweep; Stone Brace — frontal defense.
+- **Behavior / counterplay:** Peaceful forage, territorial defense, face foes with armored front, committed charge, substantial stagger resistance, vulnerable flanks/underside, long recovery. Directional armor rather than oversized HP.
+- **Animation estimates:** Idle (4), Foraging (6), Heavy walk (8), Charge preparation (6), Crushing Charge (8), Charge recovery (6), Stone Gore (6), Seismic Stomp (8), Armored Sweep (6), Stone Brace (4), Hurt (3), Stagger (4), Collapse (8). **Row sum: 77.**
+- **Art, modular rendering and reuse:** Heavy quadruped, articulated mineral armor/tusks/protrusions, procedural cracks/dust, earth elemental fragments/shockwaves, distinct armored and exposed regions.
+
+#### Giant Spider (`giant_spider`)
+
+- **Identity / role:** Venomous oversized but coherent arachnid, caves/forest/ruins.
+- **Attacks / abilities:** Venomous Bite; Lunging Strike; Leg Rake; Web Shot — slow/short restraint; Web Trap — persistent slowing patch.
+- **Behavior / counterplay:** Wait near webs/cover, reacts to disturbance, restrict mobile prey then lunge, retreat to lair, loose coordination, withdraw injured.
+- **Animation estimates:** Chelicerae idle (4), Fang deployment (4), Venomous Bite (6), Threat display (4), Web secretion (6), Abdomen contraction (4), Hurt reaction (3), Collapse (6). **Row sum: 37.**
+- **Art, modular rendering and reuse:** No full-body movement atlas: separate cephalothorax/abdomen, eight articulated legs with shared upper/lower sprites, fangs/eyes/markings, procedural gait/placement/lowering/lunge. One logical enemy unless authored limb target. Reuse scorpion/mech spider/Beyond Crawlers/Many-Limbed with distinct motion styles, webs/adhesive terrain/restraints.
+
+#### Giant Scorpion (`giant_scorpion`)
+
+- **Identity / role:** Armored desert/cave arachnid with pincers and venom tail.
+- **Attacks / abilities:** Pincer Strike; Double Pincer Sweep; Crushing Grip — restraint; Venom Sting — Poison; Defensive Tail Sweep; Grasp and Sting — interruptible follow-up.
+- **Behavior / counterplay:** Cover/burrow, armored front raised pincers, raised/retracted tail tell, restrain before sting, vulnerable flanks, retreat injured.
+- **Animation estimates:** Pincer opening (4), Pincer closing (4), Pincer impact (3), Grasping transition (4), Stinger preparation (4), Stinger impact (4), Threat stance (4), Hurt reaction (3), Collapse (6). **Row sum: 36.**
+- **Art, modular rendering and reuse:** Eight articulated Spider legs, independent pincers, Constrictor segmented tail curves/extension/rotation, modular exoskeleton/stinger/venom, existing restraint/Poison/impact. Crustacean/mechanical manipulators and Manticore/venom Wyvern tails.
+
+#### Razorwing (`razorwing`)
+
+- **Identity / role:** Agile predatory bird, magically hardened feathers, cliffs/highland.
+- **Attacks / abilities:** Diving Strike; Talon Rake — flyby; Razorfeather Volley — spread; Wing Buffet — gust; Hooked Beak — grounded.
+- **Behavior / counterplay:** Circle, altitude/wing posture tell, attack passes and reposition, projectiles at range, periodically ground/low flight for melee, retreat wounded, possible guardian.
+- **Animation estimates:** Perched idle (4), Ground movement (6), Takeoff (6), Flight loop (8), Gliding (3), Banking (4), Diving Strike (8), Talon Rake (6), Razorfeather Volley (6), Wing Buffet (6), Hooked Beak (5), Landing (6), Hurt (3), Falling or collapse (8). **Row sum: 79.**
+- **Art, modular rendering and reuse:** Articulated feathered wings/head/talons/plumage, procedural flight/banking/altitude and ground shadow, feather projectiles, Sylph gusts. Altitude as combat state, no full 3D air combat. Griffon/Hippogryph/Phoenix foundation.
+
+
+### Greater magickal beasts and draconic family
+
+#### Griffon (`griffon`)
+
+- **Identity / role:** Powerful aerial feline-avian predator and trained mount, mountains/highlands.
+- **Attacks / abilities:** Diving Assault; Talon Pounce; Rending Talons; Wing Buffet — gust; Raking Flyby; Crushing Beak.
+- **Behavior / counterplay:** Circles territory, aerial/ground attacks, perches/nests, defend offspring, retreat into air, trainable; substantial grounded windows for melee.
+- **Animation estimates:** Grounded combat idle (4), Feline gallop (8), Wing-assisted takeoff (8), Diving Assault (8), Talon Pounce (8), Rending Talons (8), Wing Buffet (6), Raking Flyby (6), Crushing Beak (5), Heavy landing (8), Stagger (4), Collapse (8). **Row sum: 81.**
+- **Art, modular rendering and reuse:** Feline torso/hindquarters/tail, avian head/foretalons, Razorwing wings/plumage, coat, saddles/barding/rider anchors and wind/dust. Strategy air cavalry.
+
+#### Hippogryph (`hippogryph`)
+
+- **Identity / role:** Agile aerial equine-avian beast/mount, faster/lighter than Griffon.
+- **Attacks / abilities:** Swooping Talons; Bounding Strike; Powerful Kick; Wing Buffet; Hooked Beak.
+- **Behavior / counterplay:** Repeated quick passes/air repositions, avoid prolonged ground, less stagger resistance, domesticated/trained, retreat frightened/wounded, riders command, wild not automatically hostile.
+- **Animation estimates:** Grounded idle (4), Wing-assisted gallop (8), Rapid takeoff (6), Swooping Talons (8), Bounding Strike (6), Powerful Kick (6), Aerial evasion (4), Landing (6), Collapse (8). **Row sum: 56.**
+- **Art, modular rendering and reuse:** Horse hindquarters, Griffon avian foreparts/Razorwing articulated feather wings, compatible wing buffet/beak, plumage/coat and light barding/rider anchors. Strategy scout/aerial cavalry.
+
+#### Manticore (`manticore`)
+
+- **Identity / role:** Feline hybrid predator with scorpion tail and optional wings/innate affinity.
+- **Attacks / abilities:** Rending Claws; Predatory Pounce; Venom Sting; Tail Sweep; Venomous Quills — tail projectiles; Innate Magick Bolt.
+- **Behavior / counterplay:** Alternate melee and ranged, independent tail facing, favorable position, tail tells, recovery reposition, territorial/retreat, optional short aerial movement. Overlapping claw/tail combos leave readable evasion gaps.
+- **Animation estimates:** Heavy feline idle (4), Rending Claws (8), Predatory Pounce (8), Venomous Quill preparation (4), Quill release (4), Innate casting posture (6), Threatening roar (6), Heavy stagger (4), Collapse (8). **Row sum: 52.**
+- **Art, modular rendering and reuse:** Mountain Lion feline, head/mane variation, Scorpion tail/stinger/projectile emitters, optional articulated membrane wings; shared Poison/elemental projectiles. Tail procedural.
+
+#### Basilisk (`basilisk`)
+
+- **Identity / role:** Heavy reptilian predator, petrifying gaze, ruins/caverns.
+- **Attacks / abilities:** Petrifying Gaze — progressive directional buildup; Crushing Bite; Tail Sweep; Reptilian Lunge; Defensive Roar — possible Fear.
+- **Behavior / counterplay:** Facing target, luminous eyes/stationary tell, pursue slowed prey, tail sweep nearby, armored scales, recovery after sustained gaze. Initial slow → advanced slow → temporary immobilization; break exposure/LOS stops buildup, configurable duration/recovery through existing status system.
+- **Animation estimates:** Raised combat idle (4), Heavy reptilian walk (8), Petrifying Gaze preparation (6), Gaze channel loop (4), Gaze recovery (4), Crushing Bite (6), Reptilian Lunge (8), Defensive Roar (6), Stagger (4), Collapse (8). **Row sum: 58.**
+- **Art, modular rendering and reuse:** Crocodile body/jaw/tail, scales/horns/crests, procedural gaze field, progressive stone overlay/desaturation/texture and restricted animation on existing targets, cracks/crumbles on recovery. No petrified atlas per character; reuse Cockatrice/spells/statues/puzzles.
+
+#### Cockatrice (`cockatrice`)
+
+- **Identity / role:** Agile smaller avian/reptilian beast, minor petrification, hills/ruins/forest.
+- **Attacks / abilities:** Piercing Peck; Leaping Rake; Petrifying Glare — short buildup; Tail Lash; Defensive Flutter.
+- **Behavior / counterplay:** Quick reposition, physical attacks and brief glances, exploit slows, retreat, small groups, nest territory. Weaker repeated exposure rather than Basilisk sustained gaze.
+- **Animation estimates:** Aggressive idle (4), Rapid running (6), Piercing Peck (5), Leaping Rake (8), Petrifying Glare preparation (4), Glare posture (4), Defensive Flutter (6), Hurt (3), Collapse (6). **Row sum: 46.**
+- **Art, modular rendering and reuse:** Chicken/Razorwing body, articulated reptilian tail, heads/crests/feathers/scales/wings, shared petrification and talon/beak/feather FX.
+
+#### Chimera (`chimera`)
+
+- **Identity / role:** Coherent multiheaded magical hybrid; typical lion body/goat head/serpent tail, variants possible.
+- **Attacks / abilities:** Leonine Maul; Horned Gore; Serpent Strike — Poison option; Elemental Breath — designated head; Combined Assault; Crushing Pounce.
+- **Behavior / counterplay:** Separate attack sources/positions/tells, choose appropriate head, overlaps with deliberate openings; durable but committed movement vulnerable. One logical enemy with scheduled independent heads, not separate AI entities.
+- **Animation estimates:** Heavy hybrid idle (4), Hybrid locomotion (8), Leonine Maul (8), Horned Gore (6), Crushing Pounce (8), Combined Assault coordination (6), Heavy stagger (4), Collapse (10). **Row sum: 54.**
+- **Art, modular rendering and reuse:** Mountain Lion/Manticore torso, goat and herbivore heads, Constrictor/Viper tail, articulated neck/head, optional wings, shared breath/venom. Coherent procedural assembly vs impossible Beyond.
+
+#### Troll (`troll`)
+
+- **Identity / role:** Heavy magical humanoid, intelligent/temperament variable, regeneration, forest/mountain/caves.
+- **Attacks / abilities:** Crushing Blow; Sweeping Smash; Ground Slam; Grapple; Improvised Weapon — club/log; Boulder Throw — designated prop; Regeneration — limited.
+- **Behavior / counterplay:** Threaten before attack, broad reach, high stagger resistance, long recovery, may withdraw to recover, communicate/negotiate/coexist. Configurable regen, no unlimited healing or mandatory elemental counter.
+- **Animation estimates:** Idle (6), Heavy walk (8), Crushing Blow (8), Sweeping Smash (8), Ground Slam (8), Grapple (6), Restraint loop (4), Release (4), Two-handed club swing (8), Boulder Throw (8), Threatening gesture (6), Hurt (4), Stagger (4), Collapse (8). **Row sum: 90.**
+- **Art, modular rendering and reuse:** Ravager/Abomination motion adapted naturally, heads/hair/skin/proportion, separate weapons/clothing/armor/ornaments, regen overlay, shockwave/dust/thrown trajectories.
+
+#### Hydra (`hydra`)
+
+- **Identity / role:** Heavy multiheaded reptile, serpentine necks, water/wilderness, regeneration.
+- **Attacks / abilities:** Serpentine Bite; Alternating Strikes; Converging Assault — staggered; Sweeping Necks; Tail Sweep; Venomous Spit optional; Regeneration — bounded tissue/head regrowth in appropriate encounter.
+- **Behavior / counterplay:** Independent head positions/cues/targets, alternating strikes, slow heavy body, retreat water. Head destruction encounter-specific, bounded regrowth; one logical enemy with multiple attack origins.
+- **Animation estimates:** Torso idle (4), Heavy locomotion (8), Head threat display (4), Jaw strike (6), Head recoil (4), Head defeat (6), Neck regeneration (6), Torso stagger (4), Body collapse (8). **Row sum: 50.**
+- **Art, modular rendering and reuse:** Reptilian torso/limbs, configurable neck anchors, articulated serpentine necks/heads/crests/jaws, procedural curvature/reach/recovery, layers for overlap. Reuse Chimera, dragons, Sea Serpent, Beyond appendages with motion distinction.
+
+#### Lesser Drake (`lesser_drake`)
+
+- **Identity / role:** Smaller normally wingless draconic predator, simple innate affinity.
+- **Attacks / abilities:** Crushing Bite; Raking Claws; Tail Sweep; Bounding Lunge; Lesser Breath — short affinity burst.
+- **Behavior / counterplay:** Stalk/pursue, territory/nests, mostly physical with occasional breath, energy around jaws tell, reposition, retreat, some trainable.
+- **Animation estimates:** Idle (6), Walk (8), Run (8), Crushing Bite (6), Raking Claws (8), Bounding Lunge (8), Breath preparation (4), Breath channel loop (4), Breath recovery (4), Threatening roar (6), Hurt (3), Stagger (4), Collapse (8). **Row sum: 77.**
+- **Art, modular rendering and reuse:** Reptilian torso/limbs/articulated tail, heads/horns/crests/scales, jaws/claws, mouth/body FX anchors, optional tack; procedural tail and elemental breath. Common draconic component library.
+
+#### Greater Drake (`greater_drake`)
+
+- **Identity / role:** Heavy draconic assault beast, developed elemental power, possible mount.
+- **Attacks / abilities:** Devastating Bite; Draconic Cleave; Crushing Charge; Tail Slam; Greater Breath — sustained cone/beam; Elemental Eruption; Ground Tremor.
+- **Behavior / counterplay:** Alternate heavy physical/elemental area denial, mass/stagger resistance, posture/energy tell, long recovery, territory/offspring/handlers, retreat possible.
+- **Animation estimates:** Heavy combat idle (6), Heavy walk (8), Devastating Bite (8), Draconic Cleave (8), Crushing Charge (8), Greater Breath preparation (6), Breath channel loop (6), Breath recovery (6), Elemental Eruption posture (6), Ground Tremor (8), Heavy stagger (6), Collapse (10). **Row sum: 86.**
+- **Art, modular rendering and reuse:** Lesser Drake structures scaled for mass, armor/horns/crests, energy under scales, procedural breath/beam/tail, particles/light, heavy saddles/barding. Element variants change FX/config not atlas.
+
+#### Wyvern (`wyvern`)
+
+- **Identity / role:** Two hindlegs, membrane wings and long tail, aerial draconic predator/trained war mount.
+- **Attacks / abilities:** Diving Assault; Aerial Talon Strike; Draconic Bite; Wing Sweep; Tail Sting — optional venom; Strafing Breath — committed flight path; Tail Sweep.
+- **Behavior / counterplay:** Air circle, dive/strafing/ground, designated perch, banking/altitude tell, escape air, periodic grounded melee, domestication.
+- **Animation estimates:** Perched idle (4), Grounded movement (8), Takeoff (8), Flight loop (8), Gliding (3), Banking (5), Diving Assault (8), Aerial Talon Strike (6), Draconic Bite (6), Wing Sweep (6), Breath posture (6), Landing (8), Damaged flight (6), Falling and collapse (10). **Row sum: 92.**
+- **Art, modular rendering and reuse:** Draconic head/scales, independent membrane wings, venom/nonvenom tail via reptile/scorpion articulation, rider/saddle, procedural altitude/bank/shadow, elemental breath/poison/wind. Wing library for Dragons/demons.
+
+#### Dragon (`dragon`)
+
+- **Identity / role:** Major intelligent magical entity, NPC/boss; individual ancestry/affinity/history/personality.
+- **Attacks / abilities:** Configurable pool: Draconic Maw; Rending Talons; Tail Cataclysm; Wing Tempest; Dragon's Breath; Aerial Bombardment — designated zones; Elemental Dominion; Draconic Spellcasting; Signature Ability.
+- **Behavior / counterplay:** Individual intelligence/communication/relationships, guardian/ally/mount/ruler/adversary, tactics per magic, ground/air as appropriate, readable tells, may retreat/surrender/negotiate; not generic larger drake.
+- **Animation estimates:** Majestic idle (6), Heavy grounded movement (8), Draconic Maw (8), Rending Talons (8), Wing Tempest (8), Greater takeoff (10), Heavy flight loop (8), Heavy landing (10), Breath preparation (8), Breath channel loop (6), Breath recovery (6), Draconic casting gesture (8), Communicative head gestures (6), Heavy stagger (6), Collapse (12). **Row sum: 118.**
+- **Art, modular rendering and reuse:** Compatible Drake/Wyvern parts, individual head/horns/crests/proportion, articulate neck/tail/wing, scales/armor, procedural breath/flight/secondary motion, individual FX and optional ceremonial gear/riders/barding. Bespoke poses when required.
+
+
+### Aquatic magickal beasts
+
+#### Kelpie (`kelpie`)
+
+- **Identity / role:** Aquatic deceptive equine, apparently ordinary attractive horse, lakes/rivers/marshes. Exact native vs connected-realm classification remains open.
+- **Attacks / abilities:** Shoreline Lunge; Crushing Kick; Watery Grasp — brief restraint; Undertow — bounded pull toward shallow water; Water Arc; Submerge.
+- **Behavior / counterplay:** Concealed in water, potentially harmless disguise then hostile, shoreline preference, movement control, retreat water, territorial/deceptive/peaceful by individual. Counterplay, no forced drowning/full underwater combat.
+- **Animation estimates:** Aquatic idle (4), Submerged movement (6), Shoreline emergence (8), Shoreline Lunge (8), Watery Grasp posture (6), Water Arc casting (6), Submergence (6), Defeat (8). **Row sum: 52.**
+- **Art, modular rendering and reuse:** Horse atlas, waterlogged mane/tail, partial submersion masks, procedural ripples/wakes, Undine ribbons/waves, water restraints/wet sheen; ordinary appearance with gradual reveal.
+
+#### Marsh Lurker (`marsh_lurker`)
+
+- **Identity / role:** Low amphibious camouflage predator, swamps/bogs/reeds.
+- **Attacks / abilities:** Sudden Emergence; Grasping Jaws — restraint; Muddy Sweep; Mire Discharge — slow; Concealing Vapor — ordinary natural/elemental vapor, not eldritch Mist.
+- **Behavior / counterplay:** Conceal in water/mud/reeds, stalk, ripple/vegetation tell, isolated ambush, retreat cover, less dangerous on dry open terrain.
+- **Animation estimates:** Concealed idle (4), Crawling movement (8), Sudden Emergence (8), Grasping Jaws (6), Restraint loop (4), Release (4), Muddy Sweep (6), Mire Discharge (6), Retreat into water (6), Hurt (3), Collapse (6). **Row sum: 61.**
+- **Art, modular rendering and reuse:** Crocodile compatible movement/submersion, amphibious components, mottled skin/fins/growths, mud/vegetation overlays, existing splash/ripple/vapor, mud projectiles and slow decals.
+
+#### Electric Eel (`electric_eel`)
+
+- **Identity / role:** Large serpentine electrical fish, water hazard.
+- **Attacks / abilities:** Electric Bite; Localized Discharge; Conductive Pulse — designated water region; Shoreline Lunge.
+- **Behavior / counterplay:** Primarily submerged patrol, sparks/luminous markings tell, discharge when threatened, occasional shoreline lunge, retreat deeper. Defined conductive water regions rather than fluid/conductivity simulation.
+- **Animation estimates:** Head idle (4), Electric Bite (5), Discharge preparation (4), Shoreline Lunge (6), Hurt reaction (3), Defeat (5). **Row sum: 27.**
+- **Art, modular rendering and reuse:** Articulated head/tapering body/fin/marking, procedural swim/discharge/submersion, reusable Thunderstag lightning, ripple/wake/light. Conductive regions for spells, machines, puzzles.
+
+#### Sea Serpent (`sea_serpent`)
+
+- **Identity / role:** Large aquatic predator/boss, oceans/deep lakes/coasts/ship encounters.
+- **Attacks / abilities:** Surface Ambush — designated area; Crushing Bite; Serpentine Sweep — exposed portion; Tail Slam; Tidal Surge — wave; Elemental Breath optional; Submerge.
+- **Behavior / counterplay:** Circles underneath, shadows/ripples/displacement tell, exposes different portions, direct/wave attacks, mass and recovery, disposition varies. Ship attacks target designated deck sections not full naval physics/destruction.
+- **Animation estimates:** Head idle (6), Jaw preparation (4), Crushing Bite (8), Head emergence (8), Threatening roar (6), Elemental Breath posture (6), Head recoil (4), Defeat and sinking (8). **Row sum: 50.**
+- **Art, modular rendering and reuse:** Large draconic/serpentine head, articulated body/neck/tail/fins, water clipping/partial submersion, waves/wakes/underwater silhouette, shared breath/impact, render only visible sections; Blue Rose cinematic reuse.
+
+
+### Ancient and unusual creatures
+
+#### Treant (`treant`)
+
+- **Identity / role:** Intelligent tree-like woodland guardian, old-growth/sacred grove.
+- **Attacks / abilities:** Branch Sweep; Timber Slam; Root Grasp — restraint; Uprooting Charge — slow; Rooted Defense — brace; Regrowth — conditional.
+- **Behavior / counterplay:** Dormancy like ordinary tree, awakens if disturbed, roots restrict then strike, slow broad reach, can communicate/negotiate/protect, conditional fire vulnerability.
+- **Animation estimates:** Dormant tree pose (1), Awakening (8), Heavy locomotion (8), Branch Sweep (6), Timber Slam (8), Rooted Defense transition (6), Bark fracture or hurt (4), Collapse (8). **Row sum: 49.**
+- **Art, modular rendering and reuse:** Scenery trunks/branches/roots interchangeable; articulated limbs, seasonal foliage/bark/growths, procedural root extension and leaf sway, wood splinter/dust; animated vegetation/nature magick/forest guardians.
+
+#### Myconid (`myconid`)
+
+- **Identity / role:** Fungal guardian, intelligent individual or mobile colony extension; possible peaceful settlement/quest.
+- **Attacks / abilities:** Fungal Strike; Spore Burst — Poison; Sedative Spores — slow/weaken; Mycelial Grasp — restraint; Colony Defense — nearby designated growths release spores.
+- **Behavior / counterplay:** Peaceful unless provoked, protect colony, area control, slow near growths, potential magical/chemical communication, cease hostility on threat withdrawal.
+- **Animation estimates:** Idle (6), Walk (6), Fungal Strike (6), Spore preparation (4), Spore release (6), Communicative gesture (4), Hurt (3), Collapse (6). **Row sum: 41.**
+- **Art, modular rendering and reuse:** Modular caps/stalks/growths, proportions/luminescence, procedural spores, articulated mycelium, scenery and Poison FX, potion/environment/hazards. Strange but natural not Beyond.
+
+#### Crystal Crawler (`crystal_crawler`)
+
+- **Identity / role:** Armored mineral-associated low-slung organism, crystalline shell, caves/elemental sites.
+- **Attacks / abilities:** Crystal Ram; Shard Volley; Crystal Growth — shell reinforcement; Resonant Pulse — minor element; Defensive Shatter — shed outer crystals.
+- **Behavior / counterplay:** Slow wander mineral deposits, defensive not predator, retract vulnerable appendages, luminous tell, withdraw as shell damaged, regrow outside combat.
+- **Animation estimates:** Idle (4), Ram preparation (4), Crystal Ram (6), Defensive retraction (4), Crystal Growth (6), Resonant Pulse (6), Shell fracture (4), Collapse (6). **Row sum: 40.**
+- **Art, modular rendering and reuse:** Arthropod gait, articulated legs/body, interchangeable crystals, procedural growth scaling/layers and luminescence, shatter/mineral projectile, cavern scenery/reactors/barriers/equipment/earth spells.
+
+#### Phoenix (`phoenix`)
+
+- **Identity / role:** Rare majestic intelligent fire-affiliated guardian, generally benevolent/indifferent, hostility exceptional.
+- **Attacks / abilities:** Blazing Dive; Solar Wings — radiant flame wave; Ember Volley — burning feather projectiles; Purifying Flame — designated debuff cleanse; Restorative Radiance — allied healing; Rebirth — authored/bounded not endless.
+- **Behavior / counterplay:** Air/elevated perch, avoid unnecessary conflict, guide/protect, powerful displays against threat, alternate aerial and radiant area effects, ally/guardian/knowledge.
+- **Animation estimates:** Majestic perched idle (6), Blazing Dive (8), Solar Wings (8), Ember Volley (6), Restorative posture (6), Dissolution into ashes (8), Rebirth (10). **Row sum: 52.**
+- **Art, modular rendering and reuse:** Razorwing feather components, independent wings/long tail feathers, procedural independent flames/light, reused feather/fire FX, procedural healing beams, ash dispersal/reassembly; no baked flame on every frame.
+
+
+### Imperial mages and Church of the Chain (partial)
+
+#### Pyromancer (`pyromancer`)
+
+- **Identity / role:** Offensive conventional Imperial fire caster/area denial.
+- **Attacks / abilities:** Firebolt; Fireball — impact blast; Flame Jet — sustained cone; Scorching Ground — burning area; Flame Repulsion — knockback; Burning Armament — allied weapon fire.
+- **Behavior / counterplay:** Behind infantry, clustered targets, burning ground controls approach, reposition away from melee, interrupt channels, orange seals/gathering flames tell.
+- **Animation estimates:** Projectile casting (6), Area casting (8), Sustained casting (6), Defensive casting (4), Weapon enchantment gesture (4). **Row sum: 28.**
+- **Art, modular rendering and reuse:** No unique body/fire atlas: existing humanoid mage, Salamander/Emberfox fire, drake breath, procedural cones/beams/seals, Burning decals; shared conventional/environment/strategy library.
+
+#### Cryomancer (`cryomancer`)
+
+- **Identity / role:** Cold controller, movement restriction/defensive terrain.
+- **Attacks / abilities:** Frostbolt — Chill; Frost Lance — piercing ice spear damages along path; Ice Barrier; Frozen Ground — slow; Freezing Burst — radial; Frost Armament.
+- **Behavior / counterplay:** Slow approaching melee, barriers protect allies/self, Frost Lance clusters/advance, withdraw behind formation, spearmen/ranged pairing, frost/vapor/geometric seal tell.
+- **Animation estimates:** Frost Lance casting (6), Barrier formation gesture (6), Sustained freezing gesture (6). **Row sum: 18.**
+- **Art, modular rendering and reuse:** Pyromancer conventional casting, Frostfang vapor/particles, Chill, procedural ice growth/shatter, Crystal Crawler components, terrain decals, projectile trails, modular barrier formations.
+
+#### Storm Mage (`storm_mage`)
+
+- **Identity / role:** Mobile wind/lightning caster and disruption.
+- **Attacks / abilities:** Lightning Bolt; Chain Lightning — limited nearby targets; Wind Gust — knockback; Storm Dash — wind reposition; Lightning Channel — interruptible; Tempest — localized wind/intermittent electricity.
+- **Behavior / counterplay:** Reposition, disperse melee, chains vs clusters, use designated conductive water, stationary powerful channels, static/swirl tell.
+- **Animation estimates:** Storm Dash posture (4), Lightning Channel preparation (6), Sustained lightning casting (6), Tempest invocation (8). **Row sum: 24.**
+- **Art, modular rendering and reuse:** Conventional casting, Thunderstag/Eel lightning arcs, Sylph gusts/blades/particles, Sophetia procedural beam infrastructure, conductive regions, dynamic illumination, existing knockback/electric effects. Multiple connected target origins; Tulio/environment/aerial creatures reuse.
+
+#### Geomancer (`geomancer`)
+
+- **Identity / role:** Earth/stone defensive terrain control.
+- **Attacks / abilities:** Stone Shard; Earth Spike — designated ground; Stone Barrier — temporary; Tremor — stagger; Stone Armor — ally/self; Boulder — committed trajectory.
+- **Behavior / counterplay:** Separate foes and guard formation, reinforce vulnerable allies, ground eruptions beneath stationary/advancing foes, defensive, cracks/debris/vibration tell, interrupt major spells; temporary defined obstacles not full dynamic geometry.
+- **Animation estimates:** Ground-directed casting (6), Barrier raising gesture (8), Armor formation gesture (6), Heavy projectile casting (6). **Row sum: 26.**
+- **Art, modular rendering and reuse:** Gnome articulated stone, Stoneback plates, Crystal Crawler minerals, procedural cracks/debris, modular barriers/spikes, shockwaves/dust, layered armor; construction/fortifications and cave-ins reuse.
+
+#### Ward Mage (`ward_mage`)
+
+- **Identity / role:** Defensive support protection of allies/formations.
+- **Attacks / abilities:** Protective Ward — individual; Formation Ward — group; Arcane Barrier — intercept appropriate attacks/projectiles; Reinforcement — defense; Personal Ward; Repulsion Pulse; Arcane Bolt.
+- **Behavior / counterplay:** Behind formation; priority injured/key allies, maintain coverage, ranged defense, retreat if line collapses, interrupt concentration. Visible protective links show beneficiaries.
+- **Animation estimates:** Ward activation gesture (6), Sustained warding (6), Formation Ward gesture (8), Emergency defensive casting (4), Concentration break (4). **Row sum: 28.**
+- **Art, modular rendering and reuse:** Procedural geometric shields/domes/auras/links, impact ripple/fracture/runes; shared protective FX across conventional magic, spirits, equipment.
+
+#### Battle Mage (`battle_mage`)
+
+- **Identity / role:** Caster-first trained martial combatant vs martial-first Spellblade.
+- **Attacks / abilities:** Martial Strike — equipped weapon; Empowered Strike — element; Elemental Projectile; Elemental Burst — close; Combat Ward; Tactical Spell — specialization (e.g. Ice Barrier/Wind Gust).
+- **Behavior / counterplay:** Alternate casting and capable physical attacks, soldier coordination, ward before danger, withdraw to cast when able, block/evade, specialized tactics; better self defense than support.
+- **Animation estimates:** Armed casting stance (4), Weapon-assisted casting (6), Empowered Strike (8), Defensive spellcasting (6), Martial-to-casting transition (4). **Row sum: 28.**
+- **Art, modular rendering and reuse:** Infantry/mage poses, weapons/robes/light armor variants, existing elemental enchants/wards/seals, independent hand/weapon FX. Configure discipline rather than unique atlas.
+
+#### Chainer Acolyte (`chainer_acolyte`)
+
+- **Identity / role:** Lesser Church support caster, protective collective Chain and limited suppression; peaceful clergy/healers/community figures possible.
+- **Attacks / abilities:** Chain Ward — appropriate eldritch protection; Lesser Reinforcement — small area; Chain Touch — close, particularly effective on manifestations; Suppressing Invocation — briefly weakens Arts; Collective Prayer — supports coordinated invocations.
+- **Behavior / counterplay:** Behind experienced Chainers/martial allies, protect vs eldritch, maintain small reinforced areas, coordinate, interrupt sustained effects, limited offense. Preserve conventional options, timed restrictions, existing gates.
+- **Animation estimates:** Prayer stance (4), Chain invocation (6), Sustained prayer (6), Protective gesture (4), Collective invocation (6), Interrupted invocation (4). **Row sum: 30.**
+- **Art, modular rendering and reuse:** Procedural luminous interlocking chains, reinforced-area boundaries, protective fields, links between participants, distortion suppression in defined area. Ordered reality reinforcement distinct from ordinary spectral chains; support Veraken without revealing later abilities prematurely.
+
 ## Remaining review
 
-Resume with Passive wildlife and livestock (12). Earlier baseline designs remain in force for the remaining 96 entries, including 26 Haven entries (civilian/security 11, human combatants 11, manufactured warlocks 4), Imperial mages and Church of the Chain (10), passive wildlife/livestock (12), ordinary hostile wildlife (8), lesser magickal beasts (8), greater magickal beasts and draconic family (12), aquatic magickal beasts (4), ancient/unusual creatures (4), Alex's eldritch wolves (5), humans touched by the Beyond (3), and Beyond environmental hazards (4). No unreviewed design is implicitly approved in this second pass; preserve Book Two pack/mechanical-soldier restrictions and all encounter-specific story gates.
+Resume with Chain Knight, Inquisitor, High Chainer (3). Earlier baseline designs remain in force for the remaining 41 entries: Haven civilian and domestic security (11), Haven human combatants (11), manufactured warlocks (4), these remaining Imperial Church archetypes (3), Alex's eldritch wolves (5), humans touched by the Beyond (3), Beyond environmental hazards (4). No unreviewed design is implicitly approved in this second pass; preserve Book Two pack/mechanical-soldier restrictions and encounter-specific story gates.
