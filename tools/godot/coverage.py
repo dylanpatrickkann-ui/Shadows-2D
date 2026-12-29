@@ -203,12 +203,12 @@ class Level:
                     self.gap["utility"][k] += 1
         for p in r.get("props") or []:
             self.cond(p.get("if"))
-            for k in ("repair", "arcane", "steal", "sketch", "strength", "scry", "breakable"):
+            for k in ("repair", "arcane", "steal", "sketch", "strength", "scry"):
                 if p.get(k):
                     self.gap["utility"][k] += 1
         for k in ROOM_SYSTEMS:
             if r.get(k):
-                self.gap["room system"][k] += 1
+                self.hit("room system", k, SUP["ROOM_FULL"])
         if r.get("intro_dialogue"):
             self.dialogue(r["intro_dialogue"])
         for en in r.get("encounters") or []:

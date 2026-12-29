@@ -62,6 +62,11 @@ func _closest() -> E.Prop:
 
 
 func use() -> bool:
+	var p: E.Hero = w.p
+	if w.stealth.lock != null or w.menu.is_open or p.atk != null or p.cast != null or p.dash != null or p.hurt_t > 0:
+		return false
+	if w.dlg.is_empty() and w.watchers.start():
+		return true
 	var ok := _use()
 	if ok:
 		w.events.hook("utility", {"utility": "telekinesis"})
@@ -70,7 +75,7 @@ func use() -> bool:
 
 func _use() -> bool:
 	var p: E.Hero = w.p
-	if w.stealth.lock != null or w.run != null or p.atk != null or p.cast != null or p.dash != null or p.hurt_t > 0:
+	if w.run != null:
 		return false
 	if not w.combat.is_warlock(w.hero):
 		w.gap("utility", w.hero)
@@ -79,6 +84,8 @@ func _use() -> bool:
 		if w.near_npc(n) and w.npc_data(n).get("telepathy"):
 			w.gap("utility", "telepathy")
 			return false
+	if not w.dlg.is_empty():
+		return false
 	var q: Dictionary = w.c.data["CHARS"][w.hero]
 	if not w.nn(q.get("utilities"), []).has("telekinesis") or w.dis.has("powers") or (w.LV["key"] == "maintenance" and not w.flags.get("mr_awakened")) or not w.flags.get(q.get("art_requires_flag")):
 		return false

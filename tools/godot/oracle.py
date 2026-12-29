@@ -212,26 +212,30 @@ def do_arts(names):
 ARENA_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HERO=A.hero;begin(k);
  let b=A.seed;const r=()=>(b=(b*16807)%%2147483647)/2147483647,set=(q,v)=>{if(!!keys[q]!==!!v)press(q,v)};
  S.party=[A.hero];S.chars[A.hero]=newChar(A.hero);const ch=CH();for(const a of [...A.slots,...A.known])learn(HERO,a,'story');ch.loadout=[...A.slots];STAT=charStat(HERO);
- const seg=g=>{S.enc=null;S.run=null;S.cineQ=null;S.cine=null;CX=null;PC.fade=null;dlg=[];S.evQ=[];enter(g.room);dlg=[];S.run=null;S.cineQ=null;S.evQ=[];room.triggers=[];room.exits=[];room.enemies=[];room.aiShots=[];room.aiZones=[];S.statusBy={};S.ctlImm=0;S.combatT=0;hitstop=0;
-   const s=g.at?{x:jx(g.at[0]),z:jz(g.at[1])}:Object.values(room.spawns)[0];Object.assign(p,{x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,cast:null,inv:0,hurtT:0,hp:g.hp||STAT.maxHp});p.spawn={x:s.x,z:s.z,y:0};
+ const seg=g=>{S.enc=null;S.run=null;S.cineQ=null;S.cine=null;CX=null;PC.fade=null;dlg=[];S.evQ=[];enter(g.room);dlg=[];S.run=null;S.cineQ=null;S.evQ=[];if(!g.keep){room.triggers=[];room.exits=[]}room.enemies=[];room.aiShots=[];room.aiZones=[];S.statusBy={};S.ctlImm=0;S.combatT=0;hitstop=0;
+   const s=g.at?{x:jx(g.at[0]),z:jz(g.at[1])}:Object.values(room.spawns)[0];Object.assign(p,{x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,cast:null,inv:0,hurtT:0,hp:g.hp||STAT.maxHp,face:g.face||p.face});p.spawn={x:s.x,z:s.z,y:0};
    ch.cds={};ch.toggles={};ch.bd=0;ch.bdLock=0;ch.sanity=isWarlock(HERO)?100:0;ch.mana=CHARS[HERO].max_mana||0;S.dis=new Set(['board']);
    if(g.spawns){room.encounters=(room.encounters||[]).filter(e=>e.id!=='zz');room.encounters.push({id:'zz',ambient:!!g.ambient,waves:[{spawns:g.spawns}],...(g.resolution?{resolution:g.resolution}:{})})}
    for(const e of room.encounters||[])e.active=false;const id=g.spawns?'zz':g.enc;if(id)startEncounter(id,null);if(g.foe_hp)for(const e of room.enemies)if(!e.dead)e.hp=e.max=g.foe_hp;snapCam()};
  const n2=v=>Math.round(v*1000)/1000;
- R.level=k;R.extra=()=>{const m=(S.statusBy||{})[HERO]||{};return [S.enc?S.enc.id+':'+n2(S.enc.rt||0)+':'+n2(S.enc.threat||0):'',Object.keys(m).map(i=>i+':'+n2(m[i].t)).join(),(room.aiShots||[]).length,(room.aiZones||[]).length,n2(ch.sanity),n2(ch.mana),ch.xp,toast.t>0?toast.s:'',S.marks,
-   (room.enemies||[]).map(e=>[e.disp||'',Object.keys(e.status||{}).map(i=>i+':'+n2(e.status[i].t)).join(),e.hidden?1:0,e.emerge?1:0,e.absorb?n2(e.absorb.hp):0,e.guardHits||0,e.rally?1:0,e.fly?1:0,e.tgt?e.tgt.type+':'+(e.tgt.type==='npc'?e.tgt.o.id:room.enemies.indexOf(e.tgt.o)):''].join('|'))]};
+ /* fields, traps, watchers, followers, routes: numbers and names, compared one by one */
+ const world=()=>{const A=room.a2||{fields:[],hazards:[],watch:{},plates:{}},b=v=>v?1:0;return [A.fields.map(f=>{const q=a2FieldPos(f);return [f.kind,n2(q.x),n2(q.z),n2(f.kind==='mist'?f.w:f.r),f.t===Infinity?-1:n2(f.t),b(a2FieldOn(f))]}),
+   A.hazards.map(h=>[h.id,b(h.live>0),n2(h.clock),h.armed==null?-1:n2(h.armed),n2(Math.max(0,h.hitT))]),Object.keys(A.watch).map(w=>[w,n2(A.watch[w].v),n2(A.watch[w].t)]),Object.keys(A.plates).map(q=>[q,b(A.plates[q])]),b(S.inWard),b(S.inMist),b(heroSuppressed()),
+   (room.props||[]).filter(P=>P.hid).map(P=>P.id||''),(S.followers||[]).map(f=>[f.id,f.state,f.room,n2(f.x),n2(f.z),f.face]),S.restrain?n2(S.restrain.t):-1,npcsHere().filter(n=>n.restrained).map(n=>n.id),Object.keys(S.allyCd||{}).map(a=>[a,n2(Math.max(0,S.allyCd[a]))]),
+   S.routes?[S.routes.active,...Object.keys(S.routes.leads).map(l=>[l,S.routes.leads[l].hub,b(S.routes.leads[l].done),b(S.routes.leads[l].snap)])]:[],HERO,S.goal||'',CH().level,CH().pending,S.inv.map(i=>i.id)]};
+ R.level=k;R.extra=()=>{const m=(S.statusBy||{})[HERO]||{};return [S.enc?S.enc.id+':'+n2(S.enc.rt||0)+':'+n2(S.enc.threat||0):'',Object.keys(m).map(i=>i+':'+n2(m[i].t)).join(),(room.aiShots||[]).length,(room.aiZones||[]).length,n2(CH().sanity),n2(CH().mana),CH().xp,toast.t>0?toast.s:'',S.marks,
+   (room.enemies||[]).map(e=>[e.disp||'',Object.keys(e.status||{}).map(i=>i+':'+n2(e.status[i].t)).join(),e.hidden?1:0,e.emerge?1:0,e.absorb?n2(e.absorb.hp):0,e.guardHits||0,e.rally?1:0,e.fly?1:0,e.tgt?e.tgt.type+':'+(e.tgt.type==='npc'?e.tgt.o.id:room.enemies.indexOf(e.tgt.o)):''].join('|')),world()]};
  let gi=-1,g=null,t0=0;const starts=[];
  for(let i=0;;i++){if(!g||i-t0>=(g.n||A.n)){if(++gi>=A.segments.length)break;g=A.segments[gi];t0=i;starts.push(i);for(const q in keys)if(keys[q])press(q,false);seg(g);if(gi===0)window.__seed(12345);R.on=true}
    for(const o of g.ops||[])if(o[0]===i-t0)runEffects(o[1]);
    const L=(room.enemies||[]).filter(e=>!e.dead&&(!g.passive)),e=L.length?L[Math.floor(i/240)%%L.length]:null;
-   if(g.idle){}else{if(i%%9===0){const near=e?Math.abs(e.x-p.x):0,q=r();set('left',e&&(near>90?e.x<p.x:q<.12));set('right',e&&(near>90?e.x>p.x:q>.88));set('up',e&&e.z<p.z-12);set('down',e&&e.z>p.z+12)}
+   if(g.idle){for(const q of g.script||[])if(q[0]===i-t0)press(q[1],!!q[2])}else if(g.walk){const q=(i-t0)%%150;set('right',i-t0>4&&q<120);set('up',q>60&&q<75);set('down',q>90&&q<105);if((i-t0)%%97===60)press('dash',true)}else{if(i%%9===0){const near=e?Math.abs(e.x-p.x):0,q=r();set('left',e&&(near>90?e.x<p.x:q<.12));set('right',e&&(near>90?e.x>p.x:q>.88));set('up',e&&e.z<p.z-12);set('down',e&&e.z>p.z+12)}
    if(i%%5===0){const q=r();if(dlg.length)press('use',true);else if(q<.42)press('art'+(1+Math.floor(r()*6)),true);else if(q<.62)press('attack',true);else if(q<.66)press('jump',true);else if(q<.70)press('dash',true);else if(q<.71)press('toggle',true)}}
    step(1/30);for(const q of ['attack','jump','dash','toggle','use','art1','art2','art3','art4','art5','art6'])if(keys[q])press(q,false);if(!R.on||i===A.stop)break}
  R.on=false;return{starts,left:R.f&&LEVEL!==k?levelIdOf(LEVEL):null,keys:R.keys,rooms:R.rooms,lines:R.lines,cines:R.cines||[],flagsets:R.flagsets,barks:R.barks||[],states:R.st}})()"""
-# what still needs porting, by the group of the roadmap that brings it: encounters that use it are left out of the recordings
-LATER_ROOM = {"wards", "mist", "hazards", "plates", "stealth"}
-LATER_AI = re.compile(r'"(ward|to_ward|in_ward|player_in_ward|has_ward|foreseen)":|"type": "to_ward"')
-LATER_FX = re.compile(r'"(devour|drill|ward|mist_command|follower|memory|ally_action)":')
+# what still needs porting (group 3): encounters that use it are left out of the recordings
+WARD_AI = re.compile(r'"(ward|in_ward|player_in_ward|has_ward|foreseen)":|"type": "to_ward"')     # recorded last, so earlier arenas keep their place
+LATER_FX = re.compile(r'"(devour|drill|memory)":')
 ARENA_HERO = {"evan": "arts_evan_shadow", "alex": "arts_alex_beast", "sophetia": "arts_sophetia_light"}
 
 
@@ -241,12 +245,12 @@ def arena_sets():
     data = build_content.build()
     L, foes = data["levels"], data["ENEMIES"]
 
-    def later(k, patch=None):
+    def wards(k, patch=None):
         import coverage
         coverage.D = data
-        return bool(LATER_AI.search(json.dumps([coverage.enemy_ai(k, patch), patch])))
+        return bool(WARD_AI.search(json.dumps([coverage.enemy_ai(k, patch), patch])))
     out = {}
-    kinds = [k for k, v in foes.items() if v.get("ai") and not later(k)]
+    kinds = sorted((k for k, v in foes.items() if v.get("ai")), key=wards)
     for i in range(0, len(kinds), 21):
         out[f"foes_{i // 21 + 1}"] = {"level": "test_enemy_ai", "hero": ["evan", "sophetia", "alex", "evan"][i // 21], "n": 270, "segments": [
             {"room": "ai_yard", "hp": 1e6, "spawns": [{"enemy_type": k, "pos": {"x": 560, "y": 290}}, {"enemy_type": k, "pos": {"x": 700, "y": 300}}]} for k in kinds[i:i + 21]]}
@@ -255,13 +259,13 @@ def arena_sets():
             continue
         segs = []
         for r in L[lv]["rooms"]:
-            if any(r.get(q) for q in LATER_ROOM):
-                continue
             for en in r.get("encounters") or []:
                 mobs = [(s["enemy_type"], s.get("ai")) for w in en["waves"] for s in w["spawns"]]
-                if any(later(*m) for m in mobs) or LATER_FX.search(json.dumps(en)) or not (mobs or en.get("resolution")):
+                if LATER_FX.search(json.dumps(en)) or not (mobs or en.get("resolution")):
                     continue
                 segs.append({"room": r["id"], "enc": en["id"], "hp": 0 if (en.get("resolution") or {}).get("type") else 1e6})
+            if lv != "test_act2_systems" and any(r.get(q) for q in ("wards", "mist", "hazards", "stealth")):       # what the room itself does
+                segs.append({"room": r["id"], "walk": True, "n": 600, "hp": 1e6, "ops": [[2, [{"quest": {"start": "act2_cm_mist"}}, {"quest": {"quest": "act2_cm_mist", "objective": "call"}}]]] if lv == "act2_couronne_mist" else []})
         if segs:
             hero = (L[lv].get("player") or {}).get("character") or "evan"
             out["enc_" + lv] = {"level": lv, "hero": hero if hero in ARENA_HERO else "evan", "n": 450, "segments": segs}
@@ -288,9 +292,52 @@ def arena_sets():
         out[f"systems_{h}"] = {"level": "test_enemy_ai", "hero": h, "n": 300, "segments": systems}
     # the same story in the quests' own hub, where they start, progress and finish by themselves
     out["systems_hub"] = {"level": "level3_arkham_park", "hero": "evan", "n": 300, "segments": [{**systems[-1], "room": L["level3_arkham_park"]["rooms"][0]["id"], "ops": systems[-1]["ops"][:4]}]}
+    out |= {k: {"level": "test_act2_systems", "hero": h, "n": 300, "segments": s} for k, (h, s) in world_sets().items()}
     for i, (k, v) in enumerate(out.items()):
         v |= {"seed": 501 + i, "slots": ARTS[ARENA_HERO[v["hero"]]][3], "known": ARTS[ARENA_HERO[v["hero"]]][4]}
     return out
+
+
+def world_sets():
+    """Scenes for what a room, a watcher, a companion or a route does: {name: (hero, segments)}. script: [step, key, down]"""
+    def keys(*L):              # "right 10 90": held from step 10 to 90; "attack 30": pressed once
+        out = []
+        for q in L:
+            k, a, *b = q.split()
+            out += [[int(a), k, 1], [int(b[0]) if b else int(a) + 1, k, 0]]
+        return sorted(out, key=lambda q: (q[0], q[2]))
+
+    def seg(room, x, y, n, *k, **o):
+        return {"room": room, "at": [x, y], "n": n, "idle": True, "script": keys(*k), "face": 1, **o}
+    add = lambda i, d, **o: {"follower": {"add": i, "distance": d, **o}}                                      # noqa: E731
+    fight = {"room": "a2_objects", "enc": "object_fight", "hp": 1e6, "n": 700}
+    entry = lambda h: {"level": "test_act2_systems", "cp": {"room": "a2_routes", "x": 160, "z": 90}, "goal": h + ": own place"}      # noqa: E731
+    traps = [seg("a2_timestop", 260, 290, 330, "right 20 60", "right 90 140", "dash 150", "right 170 300"), seg("a2_precog", 180, 290, 500, "right 10 50", "right 120 200", "up 200 215", "right 230 330", "right 380 480"),
+             seg("a2_shadowstep", 400, 290, 260, "right 5 20", "jump 100", "right 110 190"), seg("a2_scry", 740, 290, 260, "right 5 40", "right 150 220"), seg("a2_timestop", 300, 290, 400, hp=8)]
+    escort = seg("a2_escort", 170, 290, 1000, "right 10 200", "attack 210", "right 260 620", "up 400 430", "right 700 990", keep=True)
+    return {
+        # Alex: smothered by a ward, helped by Rose, breaking things, restraining
+        "world_alex": ("alex", [
+            seg("a2_stealth", 405, 292, 220, "utility 10 30"), seg("a2_stealth", 408, 292, 260, "utility 10 58", "right 80 200"),
+            seg("a2_stealth", 700, 300, 420, "left 10 40", "right 60 300"),
+            seg("a2_ward", 590, 292, 420, "toggle 5", "right 10 45", "art1 60", "toggle 70", "attack 80", "art6 95", "right 120 200", "art6 230", "utility 250", ops=[[300, [{"ward": {"id": "x", "pos": {"x": 900, "y": 292}, "radius": 50, "duration_s": 2}}]], [390, [{"ward": {"remove": "gate_ward"}}]]]),
+            seg("a2_ward", 300, 292, 900, "ally 115", "ally 360", "ally 620", "right 20 60", ops=[[5, [{"set_flag": "ally_rose_armed"}, add("rose", 60), {"start_encounter": "ward_pair"}]], [450, [{"set_flag": "veraken_chain"}, {"ally_action": "rose_covering_shot"}]]], hp=1e6),
+            seg("a2_objects", 172, 300, 640, "attack 10", "attack 30", "attack 60", "right 100 290", "down 300 308", "right 320 330", ops=[[2, [{"set_flag": "awakening_alex"}]]]),
+            seg("a2_objects", 470, 290, 300, "utility 20", "utility 90", "utility 100", "right 120 200", ops=[[2, [{"set_flag": "awakening_alex"}]]]),
+            fight, seg("a2_objects", 838, 276, 200, "attack 10", "attack 30", "attack 50"), *traps[:3],
+            seg("a2_kindred", 180, 290, 600, "right 10 90", "right 200 300", keep=True, ops=[[400, [{"mist_command": {"order": "release"}}]]])]),
+        "world_restrain": ("alex", [seg("a2_stealth", 408, 292, 200, "utility 10 56")]),
+        "world_late": ("alex", [seg("a2_stealth", 408, 292, 300, "utility 10 200"), seg("a2_stealth", 260, 250, 500, "right 200 330")]),
+        "world_evan": ("evan", [*traps, seg("a2_mist", 500, 290, 1500, "right 10 60", "left 500 640"), escort, seg("a2_inquisitor", 300, 292, 5, ops=[]), {"room": "a2_inquisitor", "enc": "keeper", "hp": 1e6, "n": 900}]),
+        "world_sophetia": ("sophetia", [seg("a2_mist", 700, 290, 900, "right 10 60", "left 400 640"), seg("a2_kindred", 180, 290, 500, "right 10 200", keep=True), traps[4], escort, {"room": "a2_ward", "enc": "ward_pair", "hp": 1e6, "n": 700}]),
+        # followers under orders and through a door; then three leads who each keep their own place and pockets
+        "world_company": ("evan", [
+            seg("a2_escort", 300, 290, 900, "right 10 60", "right 300 420", "left 500 560", keep=True, ops=[[3, [add("ref_1", 40, transitions=True), add("ref_2", 70)]], [100, [{"follower": {"wait": "ref_1"}}]], [180, [{"follower": {"follow": "ref_1"}}]],
+                [240, [{"follower": {"goto": "ref_2", "x": 520, "y": 330}}]], [430, [{"follower": {"goto": "ref_1", "marker": "wagons"}}]], [600, [{"follower": {"place": "ref_2", "x": 200, "y": 260}}]], [650, [{"follower": {"dismiss": "ref_2"}}]], [700, [add("ref_1", 50)]]]),
+            seg("a2_mist", 60, 290, 200, "right 20 60"), seg("a2_escort", 500, 290, 200, "right 20 60"),
+            seg("a2_routes", 200, 290, 400, ops=[[5, [{"route": {"begin": ["evan", "alex", "sophetia"], "hubs": 2, "entries": {h: entry(h) for h in ("evan", "alex", "sophetia")}}}, {"add_marks": 40}, {"give_item": "ichor_vial"}]],
+                [40, [{"route": {"switch": "alex"}}]], [90, [{"add_marks": 7}, {"route": {"finish_hub": True}}]], [120, [{"route": {"switch": "sophetia"}}]], [170, [{"route": {"switch": "evan"}}]], [230, [{"route": {"finish_hub": True}}, {"route": {"finish_hub": True}}]], [260, [{"route": {"switch": "alex"}}]], [300, [{"route": {"switch": "evan"}}]], [330, [{"route": {"switch": "sophetia"}}, {"catch_up": {"id": "t", "level": 6}}, {"catch_up": {"id": "t", "level": 9}}]]])]),
+    }
 
 
 def do_arenas(names):

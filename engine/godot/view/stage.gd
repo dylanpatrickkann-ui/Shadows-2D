@@ -12,6 +12,7 @@ const Lighting := preload("res://view/lighting.gd")
 const Pose := preload("res://view/pose.gd")
 const Atmosphere := preload("res://view/atmosphere.gd")
 const ArtsView := preload("res://view/arts_view.gd")
+const SystemsView := preload("res://view/systems_view.gd")
 const Facade := preload("res://view/facade.gd")
 const FT := RB.FT
 const D := RB.D
@@ -51,6 +52,7 @@ var motion := {}            ## moving scenery of the room: {speed, tw, layers, o
 var white: ImageTexture
 var atmosphere
 var arts_view
+var systems_view
 var still := false          ## picture tests: nothing that drifts
 var fill: Layer
 var motion_t := 0.0
@@ -73,6 +75,8 @@ func setup(world, a) -> void:
 	atmosphere.setup(w, a, lighting)
 	arts_view = ArtsView.new()
 	arts_view.setup(w, a)
+	systems_view = SystemsView.new()
+	systems_view.setup(w)
 	light_mat.shader = preload("res://view/light_map.gdshader")
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 1))
@@ -792,6 +796,7 @@ func _paint_floor(ci: Node2D) -> void:
 			if P and P.get("shadow"):
 				pose_shadow(ci, q, A["scale"] * (R.hero_scale if q == p else 1.0))
 	arts_view.floor_(ci)
+	systems_view.floor_(ci)
 	for P in R.props:        # an object nobody has drawn yet: a labelled box
 		if P.data.get("placeholder_box") and not P.hid and (P.cond == null or w.cond(P.cond)):
 			var B = P.data.get("breakable")
@@ -845,6 +850,7 @@ static func _ring(ci: Node2D, x: float, y: float, rx: float, ry: float, col: Col
 
 func _paint_front(ci: Node2D) -> void:
 	arts_view.front(ci)
+	systems_view.front(ci)
 	for e in w.room.enemies:
 		if e.absorb != null and not e.dead:
 			_ring(ci, e.x, FT + e.z - e.y, 30, 44, Color("#a9c4ff", 0.35 + 0.4 * e.absorb["hp"] / e.absorb["max"]), 2.5)

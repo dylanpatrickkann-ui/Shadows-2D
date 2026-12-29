@@ -13,8 +13,8 @@
 
   const here = () => { const r = S.doc && S.currentRoom(); return new Set(((r && r.encounters) || []).flatMap(e => (e.waves || []).flatMap(w => (w.spawns || []).map(s => s.enemy_type)))); };
   function fillFiles() {
-    const g = el.group.value, near = here(), L = lib.files.filter(f => f.group === g).sort((a, b) => near.has(b.name) - near.has(a.name));
-    opt(el.file, L.map(f => [f.ref, f.name + (g === 'enemy' && near.has(f.name) ? ' · in this room' : '') + (f.used_by && f.used_by.length ? ` · ${f.used_by.length} enemies` : '')]));
+    const g = el.group.value, near = g === 'room' ? new Set([S.doc && S.doc.id]) : here(), L = lib.files.filter(f => f.group === g).sort((a, b) => near.has(b.name) - near.has(a.name));
+    opt(el.file, L.map(f => [f.ref, f.name + (g === 'enemy' && near.has(f.name) ? ' · in this room' : '') + (g === 'room' && S.doc && S.doc.id === f.name ? ' · open' : '') + (f.used_by && f.used_by.length ? ` · ${f.used_by.length} enemies` : '')]));
     el.file.hidden = L.length < 2;
   }
   W.open = async ref => {
@@ -27,7 +27,7 @@
   W.save = async () => {
     if (!edits.size) return cur; el.save.disabled = true; el.msg.className = 'hint'; el.msg.textContent = 'Checking all content…';
     try { cur = await S.post('/api/tuning/save', { ref: cur.ref, revision: cur.revision, changes: [...edits.values()] }); edits = new Map(); draw();
-      el.msg.textContent = 'Saved.' + (cur.overrides ? ` ${cur.overrides} value(s) now belong to this enemy alone.` : '');
+      el.msg.textContent = 'Saved.' + (cur.overrides ? ` ${cur.overrides} value(s) now belong to this enemy alone.` : '') + (S.doc && cur.ref === 'room/' + S.doc.id ? ' This level is open here: press “Reload disk” before editing it further.' : '');
       if (S.doc) S.post('/api/godot', { level: S.doc.id, room: S.currentRoom().id, only_if_open: true }).catch(() => {});   // an open game window follows
       return cur;
     } catch (e) { el.msg.className = 'error'; el.msg.textContent = e.message; return { error: e.message }; } finally { el.save.disabled = !edits.size; }
@@ -44,12 +44,12 @@
   }
   function draw() {
     if (!cur) return;
-    const q = el.find.value.trim().toLowerCase(), rows = cur.rows.filter(r => !q || (key(r) + ' ' + (r.from || '')).toLowerCase().includes(q));
+    const q = el.find.value.trim().toLowerCase(), rows = cur.rows.filter(r => !q || (key(r) + ' ' + (r.label || '') + ' ' + (r.from || '')).toLowerCase().includes(q));
     el.head.replaceChildren($('b', { textContent: cur.name || cur.ref }), $('div', { className: 'hint', style: 'text-transform:none', textContent: [cur.summary, cur.path, cur.draft ? 'draft numbers' : ''].filter(Boolean).join(' · ') }),
       ...(cur.uses || []).length ? [$('div', { className: 'row' }, $('span', { className: 'hint', textContent: 'built from' }), ...cur.uses.map(m => btn(m, () => W.open('ai/' + m), 'Open this AI module: a change there reaches every enemy that uses it')))] : [],
       ...(cur.used_by || []).length ? [$('div', { className: 'warn', style: 'text-transform:none', textContent: `Shared: a change here reaches ${cur.used_by.length} enemies (${cur.used_by.slice(0, 12).join(', ')}${cur.used_by.length > 12 ? '…' : ''}).` })] : []);
     el.rows.replaceChildren(...rows.map(r => $('div', { className: 'row', style: 'justify-content:space-between;' + (edits.has(key(r)) ? 'background:rgba(208,112,60,.18)' : '') },
-      $('span', { className: 'hint', style: 'text-transform:none;word-break:break-all', textContent: key(r).replace(/^(ai|statuses|relations)\./, ''), title: r.from ? `Inherited from ${r.from}. Changing it here overrides it for this enemy only.` : '' }, ...(r.from ? [$('i', { textContent: '  ← ' + r.from })] : [])),
+      $('span', { className: 'hint', style: 'text-transform:none;word-break:break-all', textContent: r.label || key(r).replace(/^(ai|statuses|relations)\./, ''), title: r.from ? `Inherited from ${r.from}. Changing it here overrides it for this enemy only.` : '' }, ...(r.from ? [$('i', { textContent: '  ← ' + r.from })] : [])),
       $('span', {}, ...(edits.has(key(r)) ? [$('small', { className: 'hint', textContent: 'was ' + json(r.value) + ' ' })] : []), cell(r)))));
     el.save.disabled = !edits.size; el.save.textContent = edits.size ? `Save ${edits.size} change(s)` : 'Save'; el.revert.disabled = !edits.size; el.msg.textContent = '';
   }
@@ -57,11 +57,11 @@
   S.register({ id: 'tuning', title: 'Tuning', async mount(panel) {
     el = { group: $('select'), file: $('select'), find: $('input', { placeholder: 'filter: hp, cooldown, speed…' }), head: $('div'), rows: $('div'), msg: $('div', { className: 'hint' }), save: btn('Save', W.save), revert: btn('Revert', W.revert) };
     el.group.onchange = () => { fillFiles(); W.open(el.file.value); }; el.file.onchange = () => W.open(el.file.value); el.find.oninput = draw;
-    panel.append($('h3', { textContent: 'Tuning' }), $('p', { className: 'hint', style: 'text-transform:none', textContent: 'The numbers both engines read: enemies, AI modules, statuses, faction relations, encounter systems. Save, then “Play in Godot” shows the change at once.' }),
+    panel.append($('h3', { textContent: 'Tuning' }), $('p', { className: 'hint', style: 'text-transform:none', textContent: 'The numbers both engines read: enemies, AI modules, statuses, faction relations, encounter systems, ally actions, and what rooms do (wards, Mist, traps, watchers). Save, then “Play in Godot” shows the change at once.' }),
       $('div', { className: 'row' }, el.group, el.file), $('div', { className: 'row' }, el.find, el.save, el.revert), el.msg, el.head, el.rows);
     try { lib = await S.api('/api/tuning/list'); } catch (e) { panel.append($('div', { className: 'warn', textContent: 'Tuning failed: ' + e.message })); return; }
     opt(el.group, lib.groups.map(g => [g.id, g.title])); fillFiles(); W.ready = true;
-    for (const ev of ['level', 'room']) S.on(ev, () => { if (el.group.value === 'enemy') { const v = el.file.value; fillFiles(); if (cur) el.file.value = v; } });
+    for (const ev of ['level', 'room']) S.on(ev, () => { if (['enemy', 'room'].includes(el.group.value)) { const v = el.file.value; fillFiles(); if (cur) el.file.value = v; } });
     S.on('tab', id => { if (id === 'tuning' && !cur) W.open(el.file.value); });
   } });
   Object.defineProperties(W, { cur: { get: () => cur }, edits: { get: () => edits } });

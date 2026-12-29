@@ -20,8 +20,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GROUPS = {"enemy": ("Enemies", "content/enemies/*.enemy.json"), "ai": ("AI modules", "content/ai/*.ai.json"),
           "status": ("Statuses", "content/rules/status_effects.statuses.json"), "faction": ("Factions", "content/rules/factions.factions.json"),
-          "system": ("Encounter systems", "content/rules/act2_systems.systems.json")}
-TOP = {"enemy": ("stats", "damage_types", "resist", "rewards", "ai"), "ai": None, "status": None, "faction": ("relations", "default_relation", "warlock_kin"), "system": None}
+          "system": ("Encounter systems", "content/rules/act2_systems.systems.json"),
+          "ally": ("Ally actions", "content/ally_actions/*.ally.json"), "room": ("Rooms: wards, Mist, traps, watchers", "content/levels/*/*.level.json")}
+NAMED = ("enemy", "ai", "ally", "room")          # one file each; the other groups are a single file
+ROOM = ("wards", "mist", "hazards", "plates", "stealth")
+TOP = {"enemy": ("stats", "damage_types", "resist", "rewards", "ai"), "ai": None, "status": None, "faction": ("relations", "default_relation", "warlock_kin"), "system": None, "ally": ("trigger", "effect"), "room": ()}
 SKIP = {"id", "format", "status", "open_values", "render", "sprites", "todo", "items"}
 FACTIONS = "content/rules/factions.factions.json"
 RELATIONS = ["hostile", "neutral", "friendly", "afraid"]
@@ -38,8 +41,8 @@ class Bad(ValueError):
 def _files():
     for g, (_, pat) in GROUPS.items():
         for p in sorted(ROOT.glob(pat)):
-            if not p.name.startswith("_"):
-                yield g, p.name.split(".")[0] if g in ("enemy", "ai") else g, p
+            if not p.name.startswith("_") and (g != "room" or re.search(r'"(%s|breakable)": *[\[{]' % "|".join(ROOM), p.read_text(encoding="utf-8")) and leaves(_load(p), g)):
+                yield g, p.name.split(".")[0] if g in NAMED else g, p
 
 
 def path_of(ref):
@@ -77,6 +80,15 @@ def kind_of(v, group, path):
 def leaves(doc, group, prefix=(), in_list=False):
     """[(path, value, kind, passes through a list)]"""
     out = []
+    if group == "room" and not prefix:
+        for i, r in enumerate(doc["rooms"]):
+            for k in ROOM:
+                if r.get(k):
+                    out += leaves(r[k], group, ("rooms", i, k), True)
+            for j, q in enumerate(r.get("props") or []):
+                if q.get("breakable"):
+                    out += leaves(q["breakable"], group, ("rooms", i, "props", j, "breakable"), True)
+        return out
     items = doc.items() if isinstance(doc, dict) else enumerate(doc)
     for k, v in items:
         if isinstance(k, str) and (k.startswith("_") or k in SKIP) or (not prefix and TOP[group] and k not in TOP[group]):
@@ -135,21 +147,33 @@ def inherited(doc, mods):
     return out
 
 
+def label(doc, at):
+    """a room value by the names people gave: rooms.3.hazards.0.cycle.warn_s -> e2_stair · hazards · stone_0 · cycle.warn_s"""
+    out, d = [], doc
+    for k in at:
+        d = d[k]
+        out.append(str(d.get("id") or d.get("ref") or k) if isinstance(k, int) and isinstance(d, dict) else str(k))
+    return " · ".join([*out[1:4], ".".join(out[4:])]) if len(out) > 4 else " · ".join(out[1:])
+
+
 def listing():
     U = users()
     return {"groups": [{"id": g, "title": t} for g, (t, _) in GROUPS.items()], "relations": RELATIONS, "factions": _load(ROOT / FACTIONS)["factions"],
-            "files": [{"ref": f"{g}/{n}" if g in ("enemy", "ai") else g, "group": g, "name": n, "path": str(p.relative_to(ROOT)), "used_by": U.get(n, []) if g == "ai" else None} for g, n, p in _files()]}
+            "files": [{"ref": f"{g}/{n}" if g in NAMED else g, "group": g, "name": n, "path": str(p.relative_to(ROOT)), "used_by": U.get(n, []) if g == "ai" else None} for g, n, p in _files()]}
 
 
 def show(ref):
     g, p = path_of(ref)
     doc = _load(p)
     rows = [{"path": list(at), "value": v, "kind": k, "from": None} for at, v, k, _ in leaves(doc, g)]
+    if g == "room":
+        for r in rows:
+            r["label"] = label(doc, r["path"])
     if g == "enemy" and not isinstance(doc.get("faction"), dict):       # {default, rules} depends on conditions: edited in the file
         rows.insert(0, {"path": ["faction"], "value": doc.get("faction"), "kind": "faction", "from": None if doc.get("faction") else "not set"})
     if g == "enemy" and doc.get("ai"):
         rows += [{"path": list(at), "value": v, "kind": k, "from": m} for at, (v, k, m) in inherited(doc, modules()).items()]
-    return {"ref": ref, "path": str(p.relative_to(ROOT)), "revision": digest(p), "name": doc.get("name") or doc.get("id"), "draft": doc.get("status") == "draft", "summary": doc.get("summary") or (doc.get("behaviour") or {}).get("summary"),
+    return {"ref": ref, "path": str(p.relative_to(ROOT)), "revision": digest(p), "name": doc.get("name") or doc.get("title") or doc.get("id"), "draft": doc.get("status") == "draft", "summary": doc.get("summary") or (doc.get("behaviour") or {}).get("summary"),
             "uses": (doc.get("ai") or {}).get("use") if g == "enemy" else doc.get("use"), "used_by": users().get(doc.get("id"), []) if g == "ai" else None, "rows": rows}
 
 
@@ -260,7 +284,8 @@ def main():
         print(S["path"], "·", S["summary"] or "")
         for r in S["rows"]:
             at = ".".join(map(str, r["path"]))
-            if len(a) < 3 or a[2] in at:
+            if len(a) < 3 or a[2] in at or a[2] in r.get("label", ""):
+                at += "   " + r["label"] if r.get("label") else ""
                 print(f"  {at:58} {json.dumps(r['value']):>16}" + (f"   from {r['from']}" if r["from"] else ""))
         return
     if a[0] == "set":

@@ -163,6 +163,17 @@ func switch_char() -> bool:
 	return false
 
 
+## the attack of anyone in the cast; someone who never played stands at the hero's level, with what they were born with
+func attack_of(id: String) -> float:
+	if w.chars.has(id):
+		return char_stat(id)["atk"]
+	w.chars[id] = new_char(id)
+	w.chars[id]["level"] = w.chars[w.hero]["level"]
+	var a: float = char_stat(id)["atk"]
+	w.chars.erase(id)
+	return a
+
+
 # ------------------------------------------------------------------ hero: combo, dash, being hit
 func start_attack(n: int) -> void:
 	if w.dis.has("offense") or w.ailments.hero_mods()["no_act"]:
@@ -206,6 +217,7 @@ func update_attack(dt: float) -> void:
 	var last: int = B["hits"].size() - 1
 	if ph == "act" and not a["a2"]:
 		a["a2"] = true
+		w.terrain.swing(B["hits"][a["n"]]["reach"])
 		var acc: float = w.ailments.hero_mods()["accuracy"]
 		a["miss"] = acc < 1 and w.rnd() >= acc
 	if ph == "act" and not a["hit"] and not a["miss"]:
@@ -240,7 +252,7 @@ func update_attack(dt: float) -> void:
 func start_dash(dx: float, dz: float) -> void:
 	var p: E.Hero = w.p
 	var M: Dictionary = w.ailments.hero_mods()
-	if M["no_move"] or M["no_act"] or w.dis.has("dash") or p.dash_cd > 0 or p.hurt_t > 0 or w.arts.busy():
+	if M["no_move"] or M["no_act"] or w.watchers.hold != null or w.dis.has("dash") or p.dash_cd > 0 or p.hurt_t > 0 or w.arts.busy():
 		return
 	if p.atk != null:
 		if p.atk["ph"] != "rec":
@@ -483,9 +495,31 @@ func update(dt: float) -> void:
 	if w.arts.freeze == null:
 		_update_scene(dt)
 	w.arts.update_world(dt)
-	w.ailments.tick(dt)
+	_update_systems(dt)
 	w.utilities.update(dt)
 	_update_state_of_play(dt)
+
+
+func _update_systems(dt: float) -> void:     # in the page's order; a trap can end the visit it was in
+	var here: int = w.terrain.visit
+	w.company.tick(dt)
+	w.watchers.tick_hold(dt)
+	if w.arts.freeze == null:
+		w.terrain.tick_fields(dt)
+		if w.terrain.visit != here:
+			return
+		w.terrain.tick_hazards(dt)
+		if w.terrain.visit != here:
+			return
+		w.watchers.tick(dt)
+	w.terrain.tick_plates()
+	w.ailments.tick(dt)
+	w.company.update(dt)
+
+
+## a fight is on, or something here is hostile and awake
+func busy() -> bool:
+	return w.in_combat or (w.enc != null and w.enc["room"] == w.rk) or w.room.enemies.any(func(e): return not e.dead and (e.aggro if e.ai != null else e.state != "idle"))
 
 
 func _update_scene(dt: float) -> void:       # what waits while time is stopped
@@ -1108,10 +1142,7 @@ func _act(e: E.Enemy, k: String, v) -> void:
 		"sparks":
 			sparks(e.x, e.z, e.y + 20, int(v["n"] if v is Dictionary else v), v.get("color") if v is Dictionary else null)
 		"shake":
-			var a: float = v["amp"] if v is Dictionary else v
-			if a >= w.quake["a"] * (w.quake["t"] / w.quake["d"]):
-				var d := maxf(0.05, w.nn(v.get("t"), 0.3) if v is Dictionary else 0.3)
-				w.quake = {"a": a, "t": d, "d": d}
+			w.shake(v["amp"] if v is Dictionary else v, w.nn(v.get("t"), 0.3) if v is Dictionary else 0.3)
 		"vfx": _vfx(e, v)
 		"projectile": _shoot(e, v)
 		"zone": _zone(e, v)
@@ -1392,7 +1423,7 @@ func give_up(e: E.Enemy) -> void:
 	w.say_toast(d["defeat"]["text"] if d["defeat"].get("text") else d["name"] + " gives up.", 2.0)
 
 
-func kill(e: E.Enemy) -> void:
+func kill(e: E.Enemy, by_hero := true) -> void:        ## by_hero false: what the hero gains from a kill of their own stays out
 	if w.objectives.touch(e):
 		return
 	var d = w.c.enemy(e.k)
@@ -1418,7 +1449,8 @@ func kill(e: E.Enemy) -> void:
 	else:
 		on_death(e)
 	grant_xp(es["xp"])
-	w.arts.on_kill()
+	if by_hero and not w.terrain.suppressed():
+		w.arts.on_kill()
 
 
 func on_death(e: E.Enemy) -> void:

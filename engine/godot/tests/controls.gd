@@ -33,6 +33,8 @@ func _init() -> void:
 	same("A released", button(JOY_BUTTON_A, false), [["jump", false]])
 	same("A uses what is near", button(JOY_BUTTON_A, true, false, true), [["use", true]])
 	same("the release keeps the first meaning", button(JOY_BUTTON_A, false), [["use", false]])
+	same("the right stick calls an ally", button(JOY_BUTTON_RIGHT_STICK), [["ally", true]])
+	button(JOY_BUTTON_RIGHT_STICK, false)
 	same("X attacks", button(JOY_BUTTON_X), [["attack", true]])
 	button(JOY_BUTTON_X, false)
 	button(JOY_BUTTON_RIGHT_SHOULDER)

@@ -31,6 +31,10 @@ func cond(e: E.Enemy, k: String, v) -> int:
 		"has_status": return int(e.status.has(v))
 		"player_status": return int(w.ailments.has(v))
 		"has_barrier": return int((e.absorb != null and e.absorb["hp"] > 0) == RB.yes(v))
+		"in_ward": return int((w.terrain.ward_at(e.x, e.z) != null) == RB.yes(v))
+		"player_in_ward": return int((w.terrain.ward_at(w.p.x, w.p.z) != null) == RB.yes(v))
+		"has_ward": return int(w.terrain.fields.any(func(f): return f["owner"] == e) == RB.yes(v))
+		"foreseen": return int(w.arts.precognition() == RB.yes(v))
 		"relation_to_hero": return int(w.allegiance.to_hero(e) == v)
 	return UNKNOWN
 
@@ -86,6 +90,12 @@ func move(e: E.Enemy, m: Dictionary, dt: float) -> bool:
 				return true
 			var k: float = w.nn(m.get("at"), 0.4)
 			c._step_to(e, o.x + (p.x - o.x) * k, o.z + (p.z - o.z) * k, c._spd(e, m, 90.0), dt)
+		"to_ward":          # back to the middle of its own ward
+			for f in w.terrain.fields:
+				if f["owner"] == e and not f["attached"]:
+					c._step_to(e, f["x"], f["z"], c._spd(e, m, 90.0), dt)
+					return true
+			c._move(e, m.merged({"type": "approach"}, true), dt)
 		_:
 			return false
 	return true
@@ -114,6 +124,14 @@ func act(e: E.Enemy, k: String, v) -> bool:
 			e.buffs.append(v)
 		"status": w.ailments.apply("hero", v)
 		"self_status": w.ailments.apply(e, v)
+		"ward":
+			if v is bool and v == false:
+				w.terrain.drop_owned(e)
+			else:
+				var a = c._anchor(e, v["at"] if v.get("at") else "self")
+				if a == null:
+					a = {"x": e.x, "z": e.z}
+				w.terrain.add_field(v, a["x"], a["z"], e, RB.yes(v.get("attached")))
 		"expose": e.expose = float(v) if not v is bool and v else 1.0
 		"barrier": _barrier(e, v)
 		"shield_ally":

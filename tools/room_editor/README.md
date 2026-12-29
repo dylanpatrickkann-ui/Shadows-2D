@@ -164,10 +164,12 @@ its once-only rewards. Without an objective it ends when everyone is down.
 
 ## Tuning (Tuning tab)
 
-The numbers both engines read, one file at a time: enemies, AI modules, statuses, faction relations, encounter systems. Enemies standing in the open
+The numbers both engines read, one file at a time: enemies, AI modules, statuses, faction relations, encounter systems, ally actions, and what
+rooms do (wards, Mist, traps, plates, watchers, breakables; one file per level). Enemies standing in the open
 room come first. A value marked "← module" is inherited: changing it writes an override into that enemy's own file; to change it for every enemy that
 shares it, open the module. Only existing values change, never the structure; one save changes only those numbers and keeps the file's layout, runs
 `tools/validate.py` and is undone when that refuses. An open "Play in Godot" window follows. Command line: `python tools/tuning.py`.
+Room values are saved into the level's file: if that level is open with unsaved edits, save it first, and press "Reload disk" afterwards.
 
 ## Campaign and Playtest (Campaign and Playtest tabs)
 

@@ -173,6 +173,8 @@ func _status() -> void:
 		rect(14, 84, width(s, "b6", 13) + 16, 20, bg)
 		text(s, 22, 99, "b6", 13, "#efe6dc")
 	_objective()
+	_restraint()
+	_offers()
 	var held: Dictionary = w.ailments.by_hero.get(w.hero, {})
 	for i in held.size():
 		var id: String = held.keys()[i]
@@ -202,6 +204,38 @@ func _objective() -> void:
 	if L[1] != null:
 		rect(W / 2 - q / 2 + 10, 98, q - 20, 5, "#2a1f30")
 		rect(W / 2 - q / 2 + 10, 98, (q - 20) * clampf(L[1], 0, 1), 5, "#ff7040")
+
+
+## how long the hold has lasted, with the stretch in which letting go is right
+func _restraint() -> void:
+	if w.watchers.hold == null:
+		return
+	var L: Array = w.watchers.limits()
+	var x := W / 2 - 100
+	var y := H - 120
+	rect(x - 8, y - 22, 216, 40, Color(0.047, 0.035, 0.07, 0.85))
+	rect(x, y, 200, 8, "#2a1f30")
+	rect(x + 200 * L[0] / L[1], y, 200 * (1 - L[0] / L[1]), 8, "#7fae84")
+	rect(x + 200 * minf(1.0, w.watchers.hold["t"] / L[1]) - 1, y - 3, 3, 14, "#efe6dc")
+	text("Hold, then let go in time", W / 2, y - 7, "b6", 13, "#efe6dc", 1)
+
+
+## what the hero could do right now beside the usual: call an ally, take someone out quietly
+func _offers() -> void:
+	if not w.running or w.run != null or not w.dlg.is_empty():
+		return
+	var L := []
+	var a = w.company.prompt()
+	if a != null:
+		var who = w.c.data["CHARS"].get(a["actor"])
+		L.append("R  %s: %s" % [who["name"] if who else str(a["actor"]).capitalize(), a["name"]])
+	if w.watchers.hold == null and not w.combat.busy() and w.watchers.target() != null:
+		L.append("Hold U  Restrain")
+	for i in L.size():
+		var q := width(L[i], "b6", 13) + 18
+		var y := H - 64 - i * 28
+		rect(W - 24 - q, y - 16, q, 23, Color(0.047, 0.035, 0.07, 0.82))
+		text(L[i], W - 33, y, "b6", 13, "#efe6dc", 2)
 
 
 func status_icon(id: String, at: Vector2, k: float) -> void:       ## the shapes of a2Icon() in engine/shared/act2_systems.js

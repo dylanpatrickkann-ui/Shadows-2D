@@ -72,7 +72,8 @@ class TuningTests(unittest.TestCase):
         import tuning
         self.T, self.d = tuning, tempfile.TemporaryDirectory()
         r = Path(self.d.name)
-        for rel in ("content/enemies/bandit.enemy.json", "content/ai/melee_brawler.ai.json", "content/rules/factions.factions.json"):
+        for rel in ("content/enemies/bandit.enemy.json", "content/ai/melee_brawler.ai.json", "content/rules/factions.factions.json",
+                    "content/levels/act2_e2_ostet/act2_e2_ostet.level.json", "content/levels/act2_alainne_inn/act2_alainne_inn.level.json"):
             (r / rel).parent.mkdir(parents=True, exist_ok=True)
             (r / rel).write_bytes((ROOT / rel).read_bytes())
         self.r, self.p = r, patch.object(tuning, "ROOT", r)
@@ -110,6 +111,18 @@ class TuningTests(unittest.TestCase):
         self.assertEqual(f.read_text(), before)
         with self.assertRaises(self.T.Bad):
             self.save("enemy/bandit", (["faction"], "witches"))
+
+    def test_what_a_room_does(self):
+        f = self.r / "content/levels/act2_e2_ostet/act2_e2_ostet.level.json"
+        before = f.read_text()
+        self.assertEqual([q["ref"] for q in self.T.listing()["files"] if q["group"] == "room"], ["room/act2_e2_ostet"])      # the inn has nothing of the kind
+        row = next(q for q in self.T.show("room/act2_e2_ostet")["rows"] if q["label"] == "e2_stair · hazards · stone_0 · warn_s")
+        self.save("room/act2_e2_ostet", (row["path"], 1.4))
+        a, b = json.loads(before), json.loads(f.read_text())
+        room = next(q for q in a["rooms"] if q["id"] == "e2_stair")
+        room["hazards"][0]["warn_s"] = 1.4
+        self.assertEqual(a, b)
+        self.assertEqual(len(f.read_text().splitlines()), len(before.splitlines()))
 
     def test_refusals(self):
         f = self.r / "content/enemies/bandit.enemy.json"
