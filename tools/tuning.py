@@ -236,7 +236,7 @@ def save(ref, revision, changes, check=validate):
             for k in at[:-1]:
                 d = d.setdefault(k, {})
             if at == ("faction",):              # next to the name, where the other files have it
-                doc = {q: w for k, x in doc.items() for q, w in ([(k, x), ("faction", v)] if k == "name" else [(k, x)])}
+                doc = {q: w for k, x in doc.items() for q, w in ([(k, x), ("faction", v)] if k == "name" else [] if k == "faction" else [(k, x)])}
             else:
                 d[at[-1]] = copy.deepcopy(v)
         text = json.dumps(doc, indent=indent, ensure_ascii=False) + ("\n" if before.endswith("\n") else "")

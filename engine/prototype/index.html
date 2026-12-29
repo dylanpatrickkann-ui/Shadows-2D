@@ -8400,7 +8400,8 @@ menuTab({id:'inventory',label:'Inventory',order:40,
     return out}});
 
 // ---------- quests: the journal of the hub the party is in (QuestFX.journal decides what may be shown) ----------
-const questGoal=()=>S.goal?[{header:1,label:'Now'},{label:S.goal,detail:D=>{mText('Now',D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});mWrap(S.goal,D.x,D.y+50,D.w)}}]:[];
+const mCut=(s,n=34)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
+const questGoal=()=>S.goal?[{header:1,label:'Now'},{label:mCut(S.goal),detail:D=>{mText('Now',D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});mWrap(S.goal,D.x,D.y+50,D.w)}}]:[];
 menuTab({id:'quests',label:'Quests',order:55,
   empty:()=>'Nothing on your list.',
   rows(){const J=QuestFX.journal(questHost()),out=questGoal();
@@ -8409,7 +8410,7 @@ menuTab({id:'quests',label:'Quests',order:55,
       for(const q of L){const need=q.objectives.filter(o=>!o.optional),fin=q.section!=='active';
         out.push({label:q.title,dim:fin,right:fin?'':q.turn_in?'ready':need.filter(o=>o.done).length+' / '+need.length,
           detail:D=>{let y=mWrap(q.title,D.x,D.y+22,D.w,{font:'700 20px Oswald, sans-serif',lh:24});
-            mText([q.mandatory?'Main':'Side',q.stage].filter(Boolean).join('  ·  '),D.x,y-2,{font:'13px Barlow, sans-serif',col:MC.dim});y+=24;
+            mText([q.mandatory?'Main':'Side',q.stage].filter(Boolean).join('  ·  '),D.x,y-2,{font:'13px Barlow, sans-serif',col:MC.dim});y+=28;
             if(q.text)y=mWrap(q.text,D.x,y,D.w,{col:MC.dim})+8;
             for(const o of q.objectives){mText(o.done?'✓':'•',D.x,y,{col:o.done?MC.good:MC.acc,font:'600 15px Barlow, sans-serif'});y=mWrap(o.title+(o.optional?' (optional)':''),D.x+18,y,D.w-18,{col:o.done?MC.faint:MC.txt})}
             for(const i of q.items){mText('Carrying: '+((ITEMS[i]||{}).name||i),D.x,y+6,{font:'13px Barlow, sans-serif',col:MC.xp});y+=20}}})}}

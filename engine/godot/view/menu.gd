@@ -216,7 +216,7 @@ func _detail(M, d: Dictionary, D: Rect2) -> void:
 				text(l, x, z, "o7", 20)
 				z += 24
 			text(("Main" if q["mandatory"] else "Side") + ("  ·  " + q["stage"] if q["stage"] else ""), x, z - 2, "b4", 13, DIM)
-			z += 24
+			z += 28
 			if q["text"]:
 				z = para(q["text"], x, z, a, "b4", 15, DIM) + 8
 			for o in q["objectives"]:
