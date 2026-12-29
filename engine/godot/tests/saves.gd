@@ -66,6 +66,37 @@ static func _company(c, bad: Array) -> void:
 	q.dispose()
 
 
+## what is not a matter of steps: outcomes of utilities last through a save, a popup never does, and new levels' people can talk
+static func _abilities(c, bad: Array) -> void:
+	var w := World.new(c)
+	w.hero = "emera"
+	w.start_level("test_utilities")
+	var P = w.prop("practice_terminal")
+	w.p.x = P.cx
+	w.p.z = P.zf
+	if not w.utilities.use() or w.popups.open == null:
+		bad.append("the repair puzzle does not open")
+	else:
+		var doc: Dictionary = JSON.parse_string(JSON.stringify(w.serialize()))
+		var q := World.new(c)
+		q.load_game(doc)
+		if q.popups.open != null:
+			bad.append("a popup came back with a save")
+		q.dispose()
+		for i in 3:
+			w.popups.open["cells"][i]["rotation"] = 1
+		w.popups.submit()
+		doc = JSON.parse_string(JSON.stringify(w.serialize()))
+		q = World.new(c)
+		q.load_game(doc)
+		q.p.x = P.cx
+		q.p.z = P.zf
+		if w.popups.open != null or not q.utilities.has("repaired", "practice_terminal") or q.utilities.use():
+			bad.append("a repair must be solved once and stay solved")
+		q.dispose()
+	w.dispose()
+
+
 func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	var c := Content.new()
@@ -92,6 +123,7 @@ func _init() -> void:
 		w.dispose()
 	_statuses(c, bad)
 	_company(c, bad)
+	_abilities(c, bad)
 	var f := FileAccess.open(a[1], FileAccess.WRITE)
 	f.store_string(JSON.stringify({"saves": L.size(), "failed": bad.size(), "first": bad.slice(0, 20)}))
 	f.close()

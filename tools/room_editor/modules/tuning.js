@@ -57,7 +57,7 @@
   S.register({ id: 'tuning', title: 'Tuning', async mount(panel) {
     el = { group: $('select'), file: $('select'), find: $('input', { placeholder: 'filter: hp, cooldown, speed…' }), head: $('div'), rows: $('div'), msg: $('div', { className: 'hint' }), save: btn('Save', W.save), revert: btn('Revert', W.revert) };
     el.group.onchange = () => { fillFiles(); W.open(el.file.value); }; el.file.onchange = () => W.open(el.file.value); el.find.oninput = draw;
-    panel.append($('h3', { textContent: 'Tuning' }), $('p', { className: 'hint', style: 'text-transform:none', textContent: 'The numbers both engines read: enemies, AI modules, statuses, faction relations, encounter systems, ally actions, and what rooms do (wards, Mist, traps, watchers). Save, then “Play in Godot” shows the change at once.' }),
+    panel.append($('h3', { textContent: 'Tuning' }), $('p', { className: 'hint', style: 'text-transform:none', textContent: 'The numbers both engines read: enemies, AI modules, statuses, faction relations, encounter systems, ally actions, and utilities, and what rooms do (wards, Mist, traps, watchers, drills, readings). Save, then “Play in Godot” shows the change at once.' }),
       $('div', { className: 'row' }, el.group, el.file), $('div', { className: 'row' }, el.find, el.save, el.revert), el.msg, el.head, el.rows);
     try { lib = await S.api('/api/tuning/list'); } catch (e) { panel.append($('div', { className: 'warn', textContent: 'Tuning failed: ' + e.message })); return; }
     opt(el.group, lib.groups.map(g => [g.id, g.title])); fillFiles(); W.ready = true;

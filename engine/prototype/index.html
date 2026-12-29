@@ -5889,7 +5889,7 @@ function bubble(x,y,s,col){ctx.font='600 15px Barlow, sans-serif';const ls=wrap(
 // Every level, under its short key: rooms from its file, settings from LEVELREG. A level folder no constant names arrives in XLV and
 // needs nothing here (design/rules/art-registry.md).
 const LEVELS={},LEVEL_BY_ID={},LEVEL_FILE={};let LEVEL='errand';
-for(const D of[LA2DLG,AWAKEDLG,BAYDLG,MAINTDLG,SKYBARDLG,LFPTDLG,XLVDLG])for(const d of Object.values(D))regDialogue(d);
+for(const D of[LA2DLG,AWAKEDLG,BAYDLG,MAINTDLG,SKYBARDLG,LFPTDLG,XLVDLG]){Object.assign(DLGS,D);for(const d of Object.values(D))regDialogue(d)}   // DLGS: people in these levels find their own conversation there
 for(const J of[OPEN,HMRN,PROLOGUE,L1,L2,L3,L4,L5,INT1,L6,AWAKE,MAINT,BAY,ELIFT,SKYBAR,LFPT,LCT,LT5,LAI,LA2,LUT,LSKY,LWLD,LIMP,LSET,LLIT,...Object.values(A2LV),...Object.values(XLV)]){if(!J.rooms)continue;
   const{key,style,...T}=LEVELREG.levels[J.id];
   try{LEVELS[key]={rooms:buildLevel(J,style&&{style}),...T};LEVEL_BY_ID[J.id]=key;LEVEL_FILE[J.id]=J}

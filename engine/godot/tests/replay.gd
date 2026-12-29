@@ -68,7 +68,8 @@ static func _fighter(w, A: Dictionary) -> void:
 	w.party = [A["hero"]]
 	w.chars[A["hero"]] = w.combat.new_char(A["hero"])
 	for a in A["slots"] + A["known"]:
-		w.arts.learn(w.hero, a, true)
+		if a:
+			w.arts.learn(w.hero, a, true)
 	w.arts.ch()["loadout"] = A["slots"].duplicate()
 	w.stat = w.combat.char_stat(w.hero)
 
@@ -204,7 +205,26 @@ static func world_state(w) -> Array:
 		w.room.props.filter(func(P): return P.hid).map(func(P): return P.id if P.id else ""), C.list.map(func(f): return [f["id"], f["state"], f["room"], f["x"], f["z"], f["face"]]),
 		w.watchers.hold["t"] if w.watchers.hold != null else -1, w.npcs_here().filter(func(n): return n.restrained).map(func(n): return n.id), C.cooldown.keys().map(func(k): return [k, maxf(0.0, C.cooldown[k])]),
 		[R["active"]] + R["leads"].keys().map(func(l): return [l, R["leads"][l]["hub"], int(R["leads"][l]["done"]), int(R["leads"][l]["snap"] != null)]) if R != null else [], w.hero, w.goal if w.goal else "",
-		w.chars[w.hero]["level"], w.chars[w.hero]["pending"], w.inv.map(func(i): return i["id"])]
+		w.chars[w.hero]["level"], w.chars[w.hero]["pending"], w.inv.map(func(i): return i["id"]), popup_state(w.popups.open),
+		[] if w.foresight.drill == null else [w.foresight.drill["d"]["id"], w.foresight.drill["i"], w.foresight.drill["n"], w.foresight.drill["t"]], int(w.foresight.blind),
+		[] if w.senses.sweep == null else [w.senses.sweep["t"], w.senses.sweep["r"]], w.popups.waiting, w.utilities.mash.values(),
+		w.room.props.filter(func(P): return P.data.get("strength") or P.data.get("telekinesis")).map(func(P): return [P.id, P.cx, P.zf]), track_state(w.senses.track())]
+
+
+static func track_state(T) -> Array:
+	return [T["dir"], int(T["near"]), T["kind"] if T["kind"] else ""] if T != null else []
+
+
+static func popup_state(m) -> Array:
+	if m == null:
+		return []
+	match m["kind"]:
+		"telepathy": return [m["kind"], m["pos"], m["start"], m["width"]]
+		"charm_result": return [m["kind"], m["roll"], int(m["success"])]
+		"repair": return [m["kind"], m["sel"], m["cells"].map(func(q): return q["rotation"]), m["message"]]
+		"arcane": return [m["kind"], m["stage"], m["sel"], m["slots"].map(func(q): return q if q else ""), m["message"]]
+		"scry": return [m["kind"], m["t"], m["dir"], m["conf"]]
+	return [m["kind"], m["id"], m["i"], m["t"], m["miss"]]
 
 
 static func same(a, b) -> bool:
@@ -254,9 +274,9 @@ static func diff_arena(w, s: Array):
 			return "enemy %d %s %s, expected %s" % [j, w.room.enemies[j].k, a, s[9][j]]
 	if s.size() > 10:
 		var W := world_state(w)
-		for i in W.size():
+		for i in mini(W.size(), s[10].size()):
 			if not same(W[i], s[10][i]):
-				return "%s = %s, expected %s" % [["fields", "traps", "watchers", "plates", "in ward", "in mist", "suppressed", "gone props", "followers", "restraint", "restrained", "ally cooldowns", "routes", "hero", "goal", "level", "choices", "pockets"][i], W[i], s[10][i]]
+				return "%s = %s, expected %s" % [["fields", "traps", "watchers", "plates", "in ward", "in mist", "suppressed", "gone props", "followers", "restraint", "restrained", "ally cooldowns", "routes", "hero", "goal", "level", "choices", "pockets", "popup", "drill", "blindfold", "sweep", "memories", "strength", "objects", "pull"][i], W[i], s[10][i]]
 	return null
 
 

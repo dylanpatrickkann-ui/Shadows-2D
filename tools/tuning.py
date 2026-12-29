@@ -21,10 +21,12 @@ ROOT = Path(__file__).resolve().parent.parent
 GROUPS = {"enemy": ("Enemies", "content/enemies/*.enemy.json"), "ai": ("AI modules", "content/ai/*.ai.json"),
           "status": ("Statuses", "content/rules/status_effects.statuses.json"), "faction": ("Factions", "content/rules/factions.factions.json"),
           "system": ("Encounter systems", "content/rules/act2_systems.systems.json"),
-          "ally": ("Ally actions", "content/ally_actions/*.ally.json"), "room": ("Rooms: wards, Mist, traps, watchers", "content/levels/*/*.level.json")}
-NAMED = ("enemy", "ai", "ally", "room")          # one file each; the other groups are a single file
-ROOM = ("wards", "mist", "hazards", "plates", "stealth")
-TOP = {"enemy": ("stats", "damage_types", "resist", "rewards", "ai"), "ai": None, "status": None, "faction": ("relations", "default_relation", "warlock_kin"), "system": None, "ally": ("trigger", "effect"), "room": ()}
+          "ally": ("Ally actions", "content/ally_actions/*.ally.json"), "utility": ("Utilities", "content/utilities/*.utility.json"),
+          "room": ("Rooms: wards, traps, watchers, drills", "content/levels/*/*.level.json")}
+NAMED = ("enemy", "ai", "ally", "utility", "room")          # one file each; the other groups are a single file
+ROOM = ("wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills")
+ON_PROP, ON_NPC = ("breakable", "scry", "strength", "telekinesis"), ("telepathy", "charm", "restrain")
+TOP = {"enemy": ("stats", "damage_types", "resist", "rewards", "ai"), "ai": None, "status": None, "faction": ("relations", "default_relation", "warlock_kin"), "system": None, "ally": ("trigger", "effect"), "utility": ("tuning",), "room": ()}
 SKIP = {"id", "format", "status", "open_values", "render", "sprites", "todo", "items"}
 FACTIONS = "content/rules/factions.factions.json"
 RELATIONS = ["hostile", "neutral", "friendly", "afraid"]
@@ -41,7 +43,7 @@ class Bad(ValueError):
 def _files():
     for g, (_, pat) in GROUPS.items():
         for p in sorted(ROOT.glob(pat)):
-            if not p.name.startswith("_") and (g != "room" or re.search(r'"(%s|breakable)": *[\[{]' % "|".join(ROOM), p.read_text(encoding="utf-8")) and leaves(_load(p), g)):
+            if not p.name.startswith("_") and (g != "room" or re.search(r'"(%s)": *[\[{]' % "|".join(ROOM + ON_PROP + ON_NPC), p.read_text(encoding="utf-8")) and leaves(_load(p), g)):
                 yield g, p.name.split(".")[0] if g in NAMED else g, p
 
 
@@ -85,9 +87,11 @@ def leaves(doc, group, prefix=(), in_list=False):
             for k in ROOM:
                 if r.get(k):
                     out += leaves(r[k], group, ("rooms", i, k), True)
-            for j, q in enumerate(r.get("props") or []):
-                if q.get("breakable"):
-                    out += leaves(q["breakable"], group, ("rooms", i, "props", j, "breakable"), True)
+            for part, keys in (("props", ON_PROP), ("npcs", ON_NPC)):
+                for j, q in enumerate(r.get(part) or []):
+                    for k in keys:
+                        if isinstance(q.get(k), dict):
+                            out += leaves(q[k], group, ("rooms", i, part, j, k), True)
         return out
     items = doc.items() if isinstance(doc, dict) else enumerate(doc)
     for k, v in items:

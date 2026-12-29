@@ -83,6 +83,7 @@
       put(400); const T = a2Track(); ok('the pull gives a direction through the exits, not a place', T && T.dir === 1 && T.rooms === 1 && !T.near); delete S.flags.power_pull_alex; ok('no pull before its story flag', !a2Track());
       const e = foe('bandit', 440); e.aggro = true; tick(2); keys = { sense: true }; tick(3); ok('no sweeping in a fight', !S.sense); keys = {}; open('mind'); keys = {}; delete S.flags.power_telepathy_evan; keys = { sense: true }; tick(2); ok('the sweep needs the telepathy grant', !S.sense); keys = {}; });
 
+    group('people', () => { open('mind'); ok('people in levels registered from their folder have their own conversation', room.npcs.find(n => n.id === 'volunteer').tree === 'dlg_test_a2_volunteer'); });
     // ---------- 9. stealth and restraint
     group('stealth', () => { open('stealth'); const g = room.npcs.find(n => n.id === 'guard'); g.face = 1; put(560, 292); room.a2.watch = {}; tick(20); const w = room.a2.watch['npc:guard']; ok('seen in front: suspicion rises', w.v > 0 && w.sees, w);
       const v = w.v; g.face = -1; tick(20); ok('unseen: it falls', w.v < v); g.face = 1; put(600, 250); w.v = 0; w.t = 0; tick(10); ok('the dark hides him', w.v === 0); put(560, 292); w.t = 0; until(() => p.x === p.spawn.x, 200, { each: () => { w.t = 0; g.face = 1; } }); ok('spotted: back to the way in, no damage', near(p.x, p.spawn.x, 1) && p.hp === STAT.maxHp);

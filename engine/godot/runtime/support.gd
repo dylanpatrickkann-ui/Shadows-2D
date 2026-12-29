@@ -4,7 +4,7 @@ extends RefCounted
 
 const EFFECTS := ["set_flag", "clear_flag", "sanity", "transfer_marks", "add_marks", "xp", "bark", "checkpoint", "start_encounter", "lead", "start_dialogue",
 	"give_item", "take_item", "anim", "end_level", "script", "cinematic", "npc_anim", "enemy_anim", "hero_place", "phone", "closeup", "prop_anim", "objective",
-	"board", "fade", "sparks", "event", "quest", "encounter", "status", "allegiance", "clue", "ward", "mist_command", "follower", "ally_action", "route", "catch_up", "background_speed", "perception", "perception_clear", "intrusion", "lighting"]
+	"board", "fade", "sparks", "event", "quest", "encounter", "status", "allegiance", "clue", "ward", "mist_command", "follower", "ally_action", "route", "catch_up", "memory", "devour", "drill", "blindfold", "background_speed", "perception", "perception_clear", "intrusion", "lighting"]
 const CONDITIONS := ["flag", "not_flag", "marks_gte", "marks_lt", "inventory_empty", "has_item", "not_item", "in_party", "hero", "all", "any", "not", "sanity_lte",
 	"quest", "objective", "encounter", "status", "relation", "clues_gte", "follower", "route", "suppressed", "in_mist"]
 const SCRIPT_STEPS := ["wait", "walk_to", "move_to", "pose", "face", "go", "prop_move", "hide_hero", "hide_below", "coast_stop", "say", "bark", "branch",
@@ -27,4 +27,5 @@ const AI_SYSTEMS := ["disposition", "guard", "targeting"]
 const RESOLUTIONS := ["defeat", "survive", "protect", "escort", "escape", "investigate", "spar"]
 ## Room fields drawn or simulated. "partial" ones load and play but look or behave differently (design/godot/COMPATIBILITY.md).
 const ROOM_FULL := ["painted", "camera", "floor", "spawns", "exits", "triggers", "colliders", "npcs", "encounters", "disabled", "skate", "hero_scale", "enemy_scale",
-	"hide_hero", "intro_dialogue", "interactions", "wards", "mist", "hazards", "plates", "stealth"]
+	"hide_hero", "intro_dialogue", "interactions", "wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills"]
+const UTILITY := ["examine", "telekinesis", "telepathy", "charm", "repair", "arcane", "steal", "strength", "sketch", "scry", "lockpick"]

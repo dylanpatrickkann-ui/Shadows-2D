@@ -23,9 +23,6 @@ of the whole person (`tpl`), so a save made here and opened in the page loses it
 
 | System | Notes |
 |---|---|
-| Drills, scrying, mind sweep, memories, scripted Devour | the same; group 3 |
-| Utilities other than telekinesis and lockpicking | telepathy, repair, charm, steal, arcane, strength, sketch |
-| Foresight display (Precognition) | The toggle works; the warning marks are not drawn |
 | Alex's combat art, Sophetia's light effects | Arts work and are drawn as simple shapes |
 | Character actions, paired actions, attachments (`charfx`) | Also what the Animation Workbench previews |
 | Room fog, light zones | |
@@ -54,3 +51,5 @@ Fixed in both engines (on `main` since 2026-12-26); the recordings were made aga
 | Opening plates that are WebP files were named `.png` | 24 files renamed to `.webp` with all references; the bytes are the same |
 | **Found while porting Arts:** Shadow Strike and other strikes pushed an enemy to the right always, so facing left it was pulled towards the hero | The push follows the hero's facing |
 | **Found while porting stealth:** a guard restrained earlier stood up and watched again after a save was loaded, and could not be restrained a second time | He stays down (`a2Enter`, `watchers.gd`) |
+| **Found while porting utilities, in Godot only:** E on something worth a look (crates in the errand, Arkham Park and Fang's Point) said nothing; the coverage count did not list it | It speaks (`utilities.gd` `examine()`); coverage counts every use of a prop or a person |
+| **Found while porting utilities, on the page only:** people in a level registered from its folder had no conversation, only "...". One test character was affected, and every new level would have been | They find it (`DLGS` in the page) |

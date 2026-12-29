@@ -11,6 +11,10 @@
 | `allegiance.gd` | Dispositions, targets, hits meant for someone else | Yes |
 | `terrain.gd` | What a room does to whoever stands in it: ward fields, Mist, traps, breakables, pressure plates | Yes |
 | `watchers.gd` | People who watch a room, and restraining one of them | Yes |
+| `utilities.gd` | The utility key: telekinesis, strength, theft, sketch sites, looking at things; decides which utility applies | Yes |
+| `popups.gd` | What stops the world: telepathy, charm, repair and glyph puzzles, scrying, memories | Yes |
+| `senses.gd` | Mind sweep, trails, the bearing toward another room | Yes |
+| `foresight.gd` | Precognition, noticing evades, deflecting, drills | Yes |
 | `company.gd` | Followers, ally actions, switching between routes, level catch-up | Yes |
 | `objectives.gd` | What ends an encounter; investigations | Yes |
 | `combat.gd` | Numbers, combo, waves, the enemy state machine and its basic vocabulary | Yes |
