@@ -2,13 +2,13 @@
 
 `act2_tulio_ship_escape` · [← all levels](../README.md) · [scene notes](../../scenes/act2_tulio_ship_escape.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52555086959/artifacts/18158213488)** (0.3 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52599849658/artifacts/18180917585)** (5.1 MB, until 28 Jan 2027)
 
 <a id="act2-tulio-ship-escape-ts-cell"></a>
 
 ## Below decks: the cell
 
-Room `ts_cell` · changed 26 Dec 2026
+Room `ts_cell` · changed 29 Dec 2026
 
 On arrival
 
@@ -24,7 +24,7 @@ On arrival
 
 ### 2.07: arrival
 
-Cinematic `cine_a2_ts_arrival` · changed 26 Dec 2026
+Cinematic `cine_a2_ts_arrival` · changed 29 Dec 2026
 
 Cinematic 1/2
 
@@ -38,7 +38,7 @@ Cinematic 2/2
 
 ### 2.07: Extra eyes
 
-Cinematic `cine_a2_ts_escape_sight` · changed 26 Dec 2026
+Cinematic `cine_a2_ts_escape_sight` · changed 29 Dec 2026
 
 Cinematic 1/2
 
@@ -52,7 +52,7 @@ Cinematic 2/2
 
 ## Below decks: the hold
 
-Room `ts_hold` · changed 26 Dec 2026
+Room `ts_hold` · changed 29 Dec 2026
 
 On arrival
 
@@ -68,7 +68,7 @@ On arrival
 
 ## The nicer cell
 
-Room `ts_emcell` · changed 26 Dec 2026
+Room `ts_emcell` · changed 29 Dec 2026
 
 On arrival
 
@@ -84,7 +84,7 @@ On arrival
 
 ## On deck
 
-Room `ts_deck` · changed 26 Dec 2026
+Room `ts_deck` · changed 29 Dec 2026
 
 On arrival
 
@@ -96,30 +96,86 @@ On arrival
 
 </details>
 
-<a id="act2-tulio-ship-escape-ts-deck-cinematic-cine-a2-ts-escape-aground"></a>
-
-### 2.07: Aground
-
-Cinematic `cine_a2_ts_escape_aground` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![2.07: Aground, Cinematic 1/2](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_aground--1.webp)
-
-Cinematic 2/2
-
-![2.07: Aground, Cinematic 2/2](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_aground--2.webp)
-
 <a id="act2-tulio-ship-escape-ts-deck-cinematic-cine-a2-ts-escape-bluff"></a>
 
 ### 2.07: The bluff
 
-Cinematic `cine_a2_ts_escape_bluff` · changed 26 Dec 2026
+Cinematic `cine_a2_ts_escape_bluff` · changed 29 Dec 2026
 
-Cinematic 1/2
+Cinematic 1/3
 
-![2.07: The bluff, Cinematic 1/2](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_bluff--1.webp)
+![2.07: The bluff, Cinematic 1/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_bluff--1.webp)
 
-Cinematic 2/2
+Cinematic 2/3
 
-![2.07: The bluff, Cinematic 2/2](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_bluff--2.webp)
+![2.07: The bluff, Cinematic 2/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_bluff--2.webp)
+
+Cinematic 3/3
+
+![2.07: The bluff, Cinematic 3/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_bluff--3.webp)
+
+<a id="act2-tulio-ship-escape-ts-deck-cinematic-cine-a2-ts-escape-rope"></a>
+
+### 2.07: The tow rope
+
+Cinematic `cine_a2_ts_escape_rope` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.07: The tow rope, Cinematic 1/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_rope--1.webp)
+
+Cinematic 2/3
+
+![2.07: The tow rope, Cinematic 2/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_rope--2.webp)
+
+Cinematic 3/3
+
+![2.07: The tow rope, Cinematic 3/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_rope--3.webp)
+
+<a id="act2-tulio-ship-escape-ts-deck-cinematic-cine-a2-ts-escape-wheel"></a>
+
+### 2.07: The wheel
+
+Cinematic `cine_a2_ts_escape_wheel` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.07: The wheel, Cinematic 1/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_wheel--1.webp)
+
+Cinematic 2/3
+
+![2.07: The wheel, Cinematic 2/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_wheel--2.webp)
+
+Cinematic 3/3
+
+![2.07: The wheel, Cinematic 3/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_wheel--3.webp)
+
+<a id="act2-tulio-ship-escape-ts-shore"></a>
+
+## The shore
+
+Room `ts_shore` · changed 29 Dec 2026
+
+<details><summary>Whole room</summary>
+
+![The shore, whole room](../../previews/rooms/act2_tulio_ship_escape__ts_shore.webp)
+
+</details>
+
+<a id="act2-tulio-ship-escape-ts-shore-cinematic-cine-a2-ts-escape-aground"></a>
+
+### 2.07: Aground
+
+Cinematic `cine_a2_ts_escape_aground` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.07: Aground, Cinematic 1/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_aground--1.webp)
+
+Cinematic 2/3
+
+![2.07: Aground, Cinematic 2/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_aground--2.webp)
+
+Cinematic 3/3
+
+![2.07: Aground, Cinematic 3/3](../thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_aground--3.webp)

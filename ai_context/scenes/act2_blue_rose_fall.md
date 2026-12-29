@@ -16,11 +16,12 @@ Preview: `ai_context/previews/scenes/act2_blue_rose_fall.webp` (all rooms); per 
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `br_adrift` | The Blue Rose, adrift | 1113×371 | emera, sophetia, civ_calais_02, civ_calais_03 |  | 17/4 |  | `art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png` |
-| `br_tow` | Tulio's deck | 900×371 | emera, civ_calais_03, civ_calais_01, civ_calais_08, civ_calais_02, sophetia |  | 7/4 |  |  |
+| `br_adrift` | The Blue Rose, adrift | 1113×371 | emera, sophetia, tulio, crew_warren, crew_grey, crew_dark, crew_red |  | 70/4 |  | `art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png` |
+| `br_passage` | Off Couronne | 1113×371 | crew_old, crew_lad, crew_ginger |  | 43/1 | cinematic | `art/rooms/tulio_ship/couronne_harbor.webp` |
+| `br_tow` | Tulio's deck | 900×371 | emera, crew_shaved, crew_bosun, crew_cap, tulio, sophetia |  | 18/4 |  |  |
 
 
-## Runtime art loaded for this level (19.55 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (31.97 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -29,9 +30,16 @@ Preview: `ai_context/previews/scenes/act2_blue_rose_fall.webp` (all rooms); per 
 | `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 3.28 | not_recorded |
 | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 4.78 | not_recorded |
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 3547×276 | 0.82 | not_recorded |
-| `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
+| `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
+| `art/atlases/prototype/tulio_crew_atlas.webp` | 3456×352 | 0.33 | not_recorded |
+| `art/atlases/prototype/tulio_ship_atlas.webp` | 4066×1353 | 2.91 | not_recorded |
+| `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 4081×1919 | 5.3 | not_recorded |
+| `art/rooms/tulio_ship/couronne_harbor.webp` | 2172×724 | 2.33 | not_recorded |
 | `art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png` | 2172×724 | 2.57 | candidate |
+
+
+Cinematic rooms (extra, decoded only while shown): `br_passage` +0.0 MB
 
 
 ## Environment kits
@@ -40,6 +48,8 @@ Preview: `ai_context/previews/scenes/act2_blue_rose_fall.webp` (all rooms); per 
 |---|---|---|
 | `art/atlases/prototype/blue_rose_hd_atlas.webp` | 14 | `ai_context/previews/environments/blue_rose_hd_atlas.webp` |
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_storage_kit_atlas.webp` |
+| `art/atlases/prototype/tulio_ship_atlas.webp` | 31 | `ai_context/previews/environments/tulio_ship_atlas.webp` |
+| `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 42 | `ai_context/previews/environments/tulio_ship_rooms_atlas.webp` |
 
 ## Dialogue
 

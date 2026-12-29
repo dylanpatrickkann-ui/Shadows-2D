@@ -6,69 +6,71 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step) · 2.05: all places are one**  
-Cinematic · 29 Dec 2026
-
-[![2.05: all places are one](thumbs/act2_alex_cell/cinematic--cine_a2_ac_step--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-summon) · 2.05: No Tepal Yarth**  
-Cinematic · 29 Dec 2026
-
-[![2.05: No Tepal Yarth](thumbs/act2_alex_cell/cinematic--cine_a2_ac_summon--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-summon)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-church-cinematic-cine-a2-ac-church) · 2.04: Couronne**  
-Cinematic · 29 Dec 2026
-
-[![2.04: Couronne](thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-church-cinematic-cine-a2-ac-church)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-roserm-cinematic-cine-a2-ac-rescue) · 2.06: like a hawk**  
-Cinematic · 29 Dec 2026
-
-[![2.06: like a hawk](thumbs/act2_alex_cell/cinematic--cine_a2_ac_rescue--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-roserm-cinematic-cine-a2-ac-rescue)
-
-**[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival) · 2.01: the stand-off**  
-Cinematic · 29 Dec 2026
-
-[![2.01: the stand-off](thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--1.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell) · A private chamber**  
-Room · 29 Dec 2026
-
-[![A private chamber](thumbs/act2_alex_cell/ac_cell.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-mirror) · 2.05: the mirror**  
-Cinematic · 29 Dec 2026
-
-[![2.05: the mirror](thumbs/act2_alex_cell/cinematic--cine_a2_ac_mirror--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-mirror)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-pact) · 2.05: the pact**  
-Cinematic · 29 Dec 2026
-
-[![2.05: the pact](thumbs/act2_alex_cell/cinematic--cine_a2_ac_pact--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-pact)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-wall) · 2.05: no hero**  
-Cinematic · 29 Dec 2026
-
-[![2.05: no hero](thumbs/act2_alex_cell/cinematic--cine_a2_ac_wall--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-wall)
-
 **[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift) · The Blue Rose, adrift**  
 Room · 29 Dec 2026
 
 [![The Blue Rose, adrift](thumbs/act2_blue_rose_fall/br_adrift.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift)
-
-**[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-coast) · 2.01: actual mountains**  
-Cinematic · 29 Dec 2026
-
-[![2.01: actual mountains](thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_coast--1.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-coast)
 
 **[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-tulio) · 2.02: Captain Lisandro**  
 Cinematic · 29 Dec 2026
 
 [![2.02: Captain Lisandro](thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_tulio--1.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-tulio)
 
+**[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-passage-cinematic-cine-a2-br-passage) · 2.02: under tow, off Couronne**  
+Cinematic · 29 Dec 2026
+
+[![2.02: under tow, off Couronne](thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_passage--1.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-passage-cinematic-cine-a2-br-passage)
+
+**[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-tow) · Tulio's deck**  
+Room · 29 Dec 2026
+
+[![Tulio's deck](thumbs/act2_blue_rose_fall/br_tow.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-tow)
+
+**[The wreck](levels/act2_blue_rose_wreck.md#act2-blue-rose-wreck-bw-beach) · The beach**  
+Room · 29 Dec 2026
+
+[![The beach](thumbs/act2_blue_rose_wreck/bw_beach.webp)](levels/act2_blue_rose_wreck.md#act2-blue-rose-wreck-bw-beach)
+
+**[The wreck](levels/act2_blue_rose_wreck.md#act2-blue-rose-wreck-bw-beach-cinematic-cine-a2-bw-wreck-blast) · 2.10: Get back**  
+Cinematic · 29 Dec 2026
+
+[![2.10: Get back](thumbs/act2_blue_rose_wreck/cinematic--cine_a2_bw_wreck_blast--1.webp)](levels/act2_blue_rose_wreck.md#act2-blue-rose-wreck-bw-beach-cinematic-cine-a2-bw-wreck-blast)
+
+**[The wreck](levels/act2_blue_rose_wreck.md#act2-blue-rose-wreck-bw-beach-cinematic-cine-a2-bw-wreck-tear) · 2.10: A thing she has felt once**  
+Cinematic · 29 Dec 2026
+
+[![2.10: A thing she has felt once](thumbs/act2_blue_rose_wreck/cinematic--cine_a2_bw_wreck_tear--1.webp)](levels/act2_blue_rose_wreck.md#act2-blue-rose-wreck-bw-beach-cinematic-cine-a2-bw-wreck-tear)
+
+**[Off Tulio's ship](levels/act2_tulio_ship_escape.md#act2-tulio-ship-escape-ts-cell) · Below decks: the cell**  
+Room · 29 Dec 2026
+
+[![Below decks: the cell](thumbs/act2_tulio_ship_escape/ts_cell.webp)](levels/act2_tulio_ship_escape.md#act2-tulio-ship-escape-ts-cell)
+
+**[Off Tulio's ship](levels/act2_tulio_ship_escape.md#act2-tulio-ship-escape-ts-cell-cinematic-cine-a2-ts-arrival) · 2.07: arrival**  
+Cinematic · 29 Dec 2026
+
+[![2.07: arrival](thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_arrival--1.webp)](levels/act2_tulio_ship_escape.md#act2-tulio-ship-escape-ts-cell-cinematic-cine-a2-ts-arrival)
+
+**[Off Tulio's ship](levels/act2_tulio_ship_escape.md#act2-tulio-ship-escape-ts-cell-cinematic-cine-a2-ts-escape-sight) · 2.07: Extra eyes**  
+Cinematic · 29 Dec 2026
+
+[![2.07: Extra eyes](thumbs/act2_tulio_ship_escape/cinematic--cine_a2_ts_escape_sight--1.webp)](levels/act2_tulio_ship_escape.md#act2-tulio-ship-escape-ts-cell-cinematic-cine-a2-ts-escape-sight)
+
+**[Off Tulio's ship](levels/act2_tulio_ship_escape.md#act2-tulio-ship-escape-ts-deck) · On deck**  
+Room · 29 Dec 2026
+
+[![On deck](thumbs/act2_tulio_ship_escape/ts_deck.webp)](levels/act2_tulio_ship_escape.md#act2-tulio-ship-escape-ts-deck)
+
+**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step) · 2.05: all places are one**  
+Cinematic · 29 Dec 2026
+
+[![2.05: all places are one](thumbs/act2_alex_cell/cinematic--cine_a2_ac_step--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step)
+
 ## Levels
 
-- **[Below](levels/act2_blue_rose_fall.md)** · 29 Dec 2026<br>2 rooms, 5 cinematics
+- **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 29 Dec 2026<br>5 rooms, 6 cinematics
+- **[The wreck](levels/act2_blue_rose_wreck.md)** · 29 Dec 2026<br>2 rooms, 3 cinematics
+- **[Below](levels/act2_blue_rose_fall.md)** · 29 Dec 2026<br>3 rooms, 6 cinematics
 - **[The Crow](levels/act2_alex_cell.md)** · 29 Dec 2026<br>5 rooms, 9 cinematics
 - **[The debrief](levels/act2_xeras_debrief.md)** · 29 Dec 2026<br>1 room, 2 cinematics
 - **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 29 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
@@ -89,12 +91,10 @@ Cinematic · 29 Dec 2026
 - **[Alainne](levels/act2_a1_alainne.md)** · 29 Dec 2026<br>11 rooms, 3 cinematics, 4 encounters
 - **[Opening](levels/opening.md)** · 27 Dec 2026<br>13 rooms, 13 cinematics
 - **[Hospital escape](levels/hospital_awakening.md)** · 27 Dec 2026<br>4 rooms
-- **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 26 Dec 2026<br>4 rooms, 4 cinematics
 - **[Fourth Camp](levels/act2_e4_fourth_camp.md)** · 26 Dec 2026<br>11 rooms, 4 cinematics, 4 encounters
 - **[The crossroads](levels/act2_crossroads.md)** · 26 Dec 2026<br>1 room
 - **[Couronne](levels/act2_couronne_streets.md)** · 26 Dec 2026<br>4 rooms, 5 cinematics, 1 encounter
 - **[The Mist](levels/act2_couronne_mist.md)** · 26 Dec 2026<br>3 rooms, 3 cinematics, 2 encounters
-- **[The wreck](levels/act2_blue_rose_wreck.md)** · 26 Dec 2026<br>2 rooms, 3 cinematics
 - **[Alainne: the inn](levels/act2_alainne_inn.md)** · 26 Dec 2026<br>1 room, 1 cinematic
 - **[Alainne: arrival](levels/act2_alainne_arrival.md)** · 26 Dec 2026<br>3 rooms, 3 cinematics
 - **[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md)** · 26 Dec 2026<br>9 rooms, 4 cinematics, 4 encounters

@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.04 · engine key: `act2_tulio_ship_escape` · master: `content/levels/act2_tulio_ship_escape/act2_tulio_ship_escape.level.json`
 
-Party: evan · start: ts_cell · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.07, 4 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
+Party: evan · start: ts_cell · tracker: type=level, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=2026-12-29: approved ship art staged in Godot, 5 rooms; placeholder text; author review pending; design/levels/act2/TULIO_SHIP_INTEGRATION.md
 
 **Summary:** Evan paints with smoke, sees trouble before it happens, finds Emera, bluffs a bomb and cuts the rope.
 
@@ -16,25 +16,45 @@ Preview: `ai_context/previews/scenes/act2_tulio_ship_escape.webp` (all rooms); p
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `ts_cell` | Below decks: the cell | 760×360 |  | ts_hold | 2/3 |  |  |
-| `ts_hold` | Below decks: the hold | 1300×360 | civ_calais_04 | ts_cell, ts_emcell, ts_deck | 1/0 |  |  |
-| `ts_emcell` | The nicer cell | 760×360 | emera | ts_hold | 0/0 |  |  |
-| `ts_deck` | On deck | 1300×360 | civ_calais_02 |  | 2/4 |  |  |
+| `ts_cell` | Below decks: the cell | 760×360 |  | ts_hold | 25/3 |  |  |
+| `ts_hold` | Below decks: the hold | 1300×360 | crew_drunk | ts_cell, ts_emcell, ts_deck | 49/1 |  |  |
+| `ts_emcell` | The nicer cell | 760×360 | emera | ts_hold | 19/0 |  |  |
+| `ts_deck` | On deck | 1300×360 | tulio, crew_bosun, crew_ginger, crew_grey, crew_shaved, crew_dark, emera, emera |  | 42/4 |  |  |
+| `ts_shore` | The shore | 1113×371 | tulio, sophetia, crew_old |  | 42/1 | cinematic | `art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png` |
 
 
-## Runtime art loaded for this level (2.32 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (26.54 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
-| `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
-| `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
+| `art/atlases/prototype/blue_rose_hd_atlas.webp` | 3862×1147 | 2.85 | not_recorded |
+| `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 3.28 | not_recorded |
+| `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
+| `art/atlases/prototype/imp_fx_kit_atlas.webp` | 4060×770 | 2.13 | not_recorded |
+| `art/atlases/prototype/imp_lighting_kit_atlas.webp` | 2540×381 | 0.69 | not_recorded |
+| `art/atlases/prototype/imp_storage_kit_atlas.webp` | 3547×276 | 0.82 | not_recorded |
+| `art/atlases/prototype/tow_rope_cast_atlas.webp` | 3680×1500 | 1.53 | not_recorded |
+| `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
+| `art/atlases/prototype/tulio_crew_atlas.webp` | 3456×352 | 0.33 | not_recorded |
+| `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 4081×1919 | 5.3 | not_recorded |
+| `art/rooms/tulio_ship/couronne_harbor.webp` | 2172×724 | 2.33 | not_recorded |
+| `art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png` | 2172×724 | 2.42 | approved |
+
+
+Cinematic rooms (extra, decoded only while shown): `ts_shore` +4.48 MB
 
 
 ## Environment kits
 
 | atlas | frames | preview |
 |---|---|---|
-| `art/atlases/prototype/wld_trail_kit_atlas.webp` | 18 | `ai_context/previews/environments/wld_trail_kit_atlas.webp` |
+| `art/atlases/prototype/blue_rose_hd_atlas.webp` | 14 | `ai_context/previews/environments/blue_rose_hd_atlas.webp` |
+| `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
+| `art/atlases/prototype/imp_fx_kit_atlas.webp` | 66 | `ai_context/previews/environments/imp_fx_kit_atlas.webp` |
+| `art/atlases/prototype/imp_lighting_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_lighting_kit_atlas.webp` |
+| `art/atlases/prototype/imp_storage_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_storage_kit_atlas.webp` |
+| `art/atlases/prototype/tulio_ship_atlas.webp` | 31 | `ai_context/previews/environments/tulio_ship_atlas.webp` |
+| `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 42 | `ai_context/previews/environments/tulio_ship_rooms_atlas.webp` |
 
 ## Dialogue
 
@@ -51,7 +71,7 @@ Preview: `ai_context/previews/scenes/act2_tulio_ship_escape.webp` (all rooms); p
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`
+`emera`, `evan`, `sophetia`, `tulio`
 
 ## Retrieval
 

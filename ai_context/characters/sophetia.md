@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/sophetia.char.json` · speaker: `sophetia`
 
-Levels: act2_blue_rose_fall, act2_blue_rose_wreck, act2_couronne_outskirts, act2_s1_refugee_camp, act2_s2_ardenne, act2_s3_fort_grossir, act2_s4_valcroix, act2_s5_monte, fangs_point, skyway_bar, test_utilities · spoken lines: 31 · tracker: type=character, written=yes, art_requested=partial
+Levels: act2_blue_rose_fall, act2_blue_rose_wreck, act2_couronne_outskirts, act2_s1_refugee_camp, act2_s2_ardenne, act2_s3_fort_grossir, act2_s4_valcroix, act2_s5_monte, act2_tulio_ship_escape, fangs_point, skyway_bar, test_utilities · spoken lines: 31 · tracker: type=character, written=yes, art_requested=partial
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/sophetia.webp`
 

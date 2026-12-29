@@ -21,6 +21,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | `fp_fall_cast` | `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 480×450 @x5 (logical 90.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_fall_cast` → `emera_fpr` | `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 480×450 @x5 (logical 90.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_hostage_pairs` → `emera_fph` | `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 480×400 @x5 (logical 80.0) | 1 | idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `tow_rope_cast` | `art/atlases/prototype/tow_rope_cast_atlas.webp` | 3680×1500 | 460×500 @x5 (logical 100.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `tow_rope_cast` → `emera_rope` | `art/atlases/prototype/tow_rope_cast_atlas.webp` | 3680×1500 | 460×500 @x5 (logical 100.0) | 12 | cross:4, land:4, mount:4 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 
 
 ## Art lifecycle records (`art/character_art_registry.json`)
@@ -31,6 +33,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | emera_fall_hd | teal jacket, backpack / release 3, plunge 3, rail climb 6, repair 6, recovery 2 | integrated | — / — | 0 |
 | emera_illustrated_haven_v1 | base work outfit: teal utility jacket, goggles, tool belt and backpack / illustrated movement, conversation, repair, dep | frame_approved | — / — | 5 |
 | emera_lift_restaurant_hd | canonical teal jacket, cream shirt, goggles, tool belt; backpack on (lift), beside her (seated), collected (departure) / | integrated | — / — | 1 |
+| emera_tow_rope | canonical / mount 4, cross 4, land 4 | integrated | — / — | 0 |
 | emera_wrench_throw_hd | canonical teal jacket, cream shirt, brown backpack, goggles / wrench throw: ready, aim, raise, release, follow, recover | integrated | — / — | 1 |
 
 

@@ -2,7 +2,7 @@
 
 `maintenance_room` · [← all levels](../README.md) · [scene notes](../../scenes/maintenance_room.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51699081916/artifacts/17814706577)** (6.4 MB, until 24 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52599849658/artifacts/18180643025)** (6.4 MB, until 28 Jan 2027)
 
 <a id="maintenance-room-maintenance"></a>
 

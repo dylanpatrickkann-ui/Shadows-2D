@@ -154,7 +154,7 @@
    "resolution": {"tier": "hd", "density": 5, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_blue_rose_fall", "fangs_point"]}
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_blue_rose_fall", "act2_blue_rose_wreck", "fangs_point"]}
   },
   "fp_hostage_pairs": {
    "approval": {"approval": "integrated", "records": ["fp_hd_hostage_pairs"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
@@ -175,7 +175,7 @@
    "resolution": {"tier": "hd", "density": 6, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_blue_rose_fall", "fangs_point"]}
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_blue_rose_fall", "act2_tulio_ship_escape", "fangs_point"]}
   },
   "fp_split_pairs": {
    "approval": {"approval": "integrated", "records": ["fangs_point_split_pairs_hd"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
@@ -283,7 +283,7 @@
    "engine_integration": {
     "state": "loaded",
     "group": "level_scoped",
-    "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a3_geralt_manor", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_alex_cell", "act2_blue_rose_fall", "act2_blue_rose_wreck", "act2_couronne_outskirts", "act2_couronne_streets", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_e4_fourth_camp", "act2_e5_veyrac", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "act2_tulio_ship_escape", "test_act2_systems", "test_settlement"]
+    "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a3_geralt_manor", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_alex_cell", "act2_couronne_outskirts", "act2_couronne_streets", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_e4_fourth_camp", "act2_e5_veyrac", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "test_act2_systems", "test_settlement"]
    }
   },
   "level5_cast": {
@@ -387,7 +387,7 @@
    "resolution": {"tier": "hd", "density": 5, "upgrade": "none_recorded"},
    "slicing": "sliced",
    "atlas_packing": "packed",
-   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_blue_rose_fall", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "fangs_point", "skyway_bar", "test_act2_systems", "test_enemy_ai", "test_utilities"]}
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_blue_rose_fall", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "act2_tulio_ship_escape", "fangs_point", "skyway_bar", "test_act2_systems", "test_enemy_ai", "test_utilities"]}
   },
   "steamworks_cast": {
    "approval": {"approval": "other", "statuses": ["other"], "evidence": "art/atlases/prototype/atlas_meta.json#steamworks_cast.chars[].status"},
@@ -423,6 +423,27 @@
    "slicing": "sliced",
    "atlas_packing": "packed",
    "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["level5_the_study"]}
+  },
+  "tow_rope_cast": {
+   "approval": {"approval": "integrated", "records": ["evan_tow_rope", "emera_tow_rope"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 5, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_tulio_ship_escape"]}
+  },
+  "tulio_cast": {
+   "approval": {"approval": "integrated", "records": ["tulio_narrative"], "statuses": ["integrated"], "evidence": "art/character_art_registry.json"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_blue_rose_fall", "act2_blue_rose_wreck", "act2_couronne_mist", "act2_tulio_ship_escape"]}
+  },
+  "tulio_crew": {
+   "approval": {"approval": "approved", "statuses": ["approved"], "evidence": "art/atlases/prototype/atlas_meta.json#tulio_crew.chars[].status"},
+   "resolution": {"tier": "hd", "density": 4, "upgrade": "none_recorded"},
+   "slicing": "sliced",
+   "atlas_packing": "packed",
+   "engine_integration": {"state": "loaded", "group": "level_scoped", "levels": ["act2_blue_rose_fall", "act2_blue_rose_wreck", "act2_tulio_ship_escape"]}
   },
   "veraken_cast": {
    "approval": {"approval": "library", "records": ["veraken_approved_2026_12_14__veraken_cast__veraken"], "statuses": ["library"], "evidence": "art/character_art_registry.json"},
@@ -533,6 +554,7 @@
   {"id": "emera_fall_hd", "character": "emera", "outfit": "teal jacket, backpack", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_fall_cast_atlas.webp"},
   {"id": "emera_illustrated_haven_v1", "character": "emera", "outfit": "base work outfit: teal utility jacket, goggles, tool belt and backpack", "status": "frame_approved", "frame_status": null, "runtime_status": null, "visual_debt": 5, "atlas": "art/sheets/haven_illustrated/emera/atlas.png"},
   {"id": "emera_lift_restaurant_hd", "character": "emera", "outfit": "canonical teal jacket, cream shirt, goggles, tool belt; backpack on (lift), beside her (seated), collected (departure)", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/emera_lift_cast_atlas.webp"},
+  {"id": "emera_tow_rope", "character": "emera", "outfit": "canonical", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/tow_rope_cast_atlas.webp"},
   {"id": "emera_wrench_throw_hd", "character": "emera", "outfit": "canonical teal jacket, cream shirt, brown backpack, goggles", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/emera_throw_cast_atlas.webp"},
   {
    "id": "evan_alex_hospital_escape",
@@ -552,6 +574,7 @@
   {"id": "evan_maintenance_room_hd", "character": "evan", "outfit": "hospital clothes, barefoot", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/maintenance_cast_atlas.webp"},
   {"id": "evan_scene_b_study_v2", "character": "evan", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/study_hero_scene_cast_atlas.webp"},
   {"id": "evan_street_study_poses", "character": "evan", "outfit": "pre-Awakening street", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 6, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
+  {"id": "evan_tow_rope", "character": "evan", "outfit": "street clothes", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/tow_rope_cast_atlas.webp"},
   {"id": "fangs_point_split_pairs_hd", "character": "evan", "outfit": "street clothes; with Alex (hoodie), Rose (street coat), Sophetia", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/fp_split_pairs_atlas.webp"},
   {"id": "fp_hd_hostage_pairs", "character": "sophetia,emera,evan", "outfit": "approved", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_hostage_pairs_atlas.webp"},
   {"id": "fp_hd_wrench_pairs", "character": "sophetia,evan", "outfit": "approved", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_wrench_pairs_atlas.webp"},
@@ -565,6 +588,7 @@
   {"id": "haven_ruffians_2026_12_21__haven_street_tough_cast__haven_tough_a", "character": "haven_tough_a", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_street_tough_cast_atlas.webp"},
   {"id": "haven_ruffians_2026_12_21__haven_street_tough_cast__haven_tough_b", "character": "haven_tough_b", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_street_tough_cast_atlas.webp"},
   {"id": "haven_warlock_coat_v1", "character": "haven_warlock_coat", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/haven_military_cast_atlas.webp"},
+  {"id": "imperial_humanoid_rig", "character": "tulio_crew", "outfit": "sailors", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/imperial_humanoid_atlas.webp"},
   {"id": "interview_doctor", "character": "interview_doctor", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
   {"id": "interview_doctor_study_v2", "character": "interview_doctor", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/study_physician_cast_atlas.webp"},
   {"id": "lab_tech", "character": "lab_tech", "outfit": "clinic", "status": "superseded", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/level5_cast_atlas.png"},
@@ -671,6 +695,7 @@
   {"id": "sophetia_knob_aim_hd", "character": "sophetia", "outfit": "approved master design", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_window_cast_atlas.webp"},
   {"id": "sophetia_ring_cast_hd", "character": "sophetia", "outfit": "approved master design", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/fp_split_cast_atlas.webp"},
   {"id": "tim_arkham_v1", "character": "tim", "outfit": null, "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 2, "atlas": "art/atlases/prototype/arkham_tim_atlas.webp"},
+  {"id": "tulio_narrative", "character": "tulio", "outfit": "captain", "status": "integrated", "frame_status": null, "runtime_status": null, "visual_debt": 1, "atlas": "art/atlases/prototype/tulio_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_cast__veraken", "character": "veraken", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_cast_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_hood_cast__veraken_hood", "character": "veraken_hood", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_hood_cast_atlas.webp"},
   {"id": "veraken_approved_2026_12_14__veraken_pairs__pair_alex_veraken", "character": "pair_alex_veraken", "outfit": null, "status": "library", "frame_status": null, "runtime_status": null, "visual_debt": 0, "atlas": "art/atlases/prototype/veraken_pairs_atlas.webp"},

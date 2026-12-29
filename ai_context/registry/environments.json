@@ -64,9 +64,20 @@
    "json": "art/atlases/prototype/blue_rose_hd.json",
    "pixels": [3862, 1147],
    "bytes": 2845608,
-   "levels": ["act2_blue_rose_fall", "fangs_point"],
+   "levels": ["act2_blue_rose_fall", "act2_blue_rose_wreck", "act2_tulio_ship_escape", "fangs_point"],
    "roles": {"vehicle": 14},
    "preview": "ai_context/previews/environments/blue_rose_hd_atlas.webp"
+  },
+  {
+   "atlas": "art/atlases/prototype/blue_rose_wreck_atlas.webp",
+   "region": "unassigned",
+   "frames": 14,
+   "json": "art/atlases/prototype/blue_rose_wreck.json",
+   "pixels": [3972, 527],
+   "bytes": 1209232,
+   "levels": ["act2_blue_rose_wreck", "fangs_point"],
+   "roles": {"prop": 13, "vehicle": 1},
+   "preview": "ai_context/previews/environments/blue_rose_wreck_atlas.webp"
   },
   {
    "atlas": "art/atlases/prototype/diner_breakfast.webp",
@@ -240,7 +251,7 @@
    "json": "art/atlases/prototype/haven_vfx.json",
    "pixels": [4052, 720],
    "bytes": 1083968,
-   "levels": [],
+   "levels": ["act2_blue_rose_wreck"],
    "roles": {"fx": 36},
    "preview": "ai_context/previews/environments/haven_vfx_atlas.webp"
   },
@@ -295,7 +306,7 @@
    "json": "art/atlases/prototype/imp_furniture_kit.json",
    "pixels": [3840, 839],
    "bytes": 2661074,
-   "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a3_geralt_manor", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_e1_first_camp", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_e4_fourth_camp", "act2_e5_veyrac", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "test_imperial"],
+   "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a3_geralt_manor", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_e1_first_camp", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_e4_fourth_camp", "act2_e5_veyrac", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "act2_tulio_ship_escape", "test_imperial"],
    "roles": {"prop": 27},
    "preview": "ai_context/previews/environments/imp_furniture_kit_atlas.webp"
   },
@@ -306,7 +317,7 @@
    "json": "art/atlases/prototype/imp_fx_kit.json",
    "pixels": [4060, 770],
    "bytes": 2128778,
-   "levels": ["act2_a1_alainne", "act2_a5_mireval", "act2_couronne_outskirts", "act2_e3_hopes_crossing", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s4_valcroix", "test_act2_systems", "test_imperial"],
+   "levels": ["act2_a1_alainne", "act2_a5_mireval", "act2_blue_rose_wreck", "act2_couronne_outskirts", "act2_e3_hopes_crossing", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s4_valcroix", "act2_tulio_ship_escape", "test_act2_systems", "test_imperial"],
    "roles": {"fx": 66},
    "preview": "ai_context/previews/environments/imp_fx_kit_atlas.webp"
   },
@@ -350,7 +361,7 @@
    "json": "art/atlases/prototype/imp_lighting_kit.json",
    "pixels": [2540, 381],
    "bytes": 691386,
-   "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_s3_fort_grossir", "test_imperial"],
+   "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_s3_fort_grossir", "act2_tulio_ship_escape", "test_imperial"],
    "roles": {"prop": 18},
    "preview": "ai_context/previews/environments/imp_lighting_kit_atlas.webp"
   },
@@ -504,7 +515,7 @@
    "json": "art/atlases/prototype/imp_storage_kit.json",
    "pixels": [3547, 276],
    "bytes": 815188,
-   "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a3_geralt_manor", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_blue_rose_fall", "act2_e1_first_camp", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_e4_fourth_camp", "act2_e5_veyrac", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "act2_xeras_debrief", "test_imperial"],
+   "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a3_geralt_manor", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_blue_rose_fall", "act2_e1_first_camp", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_e4_fourth_camp", "act2_e5_veyrac", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "act2_tulio_ship_escape", "act2_xeras_debrief", "test_imperial"],
    "roles": {"prop": 27},
    "preview": "ai_context/previews/environments/imp_storage_kit_atlas.webp"
   },
@@ -529,6 +540,17 @@
    "levels": ["act2_a1_alainne", "act2_a5_mireval", "act2_couronne_outskirts", "act2_e1_first_camp", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "test_act2_systems", "test_imperial"],
    "roles": {"prop": 12},
    "preview": "ai_context/previews/environments/imp_vehicles_kit_atlas.webp"
+  },
+  {
+   "atlas": "art/atlases/prototype/imperial_humanoid_atlas.webp",
+   "region": "unassigned",
+   "frames": 60,
+   "json": "art/atlases/prototype/imperial_humanoid.json",
+   "pixels": [4026, 252],
+   "bytes": 592270,
+   "levels": [],
+   "roles": {"rig_part": 60},
+   "preview": "ai_context/previews/environments/imperial_humanoid_atlas.webp"
   },
   {
    "atlas": "art/atlases/prototype/interior_kit_atlas.png",
@@ -703,7 +725,7 @@
    "json": "art/atlases/prototype/steamworks_fx.json",
    "pixels": [2961, 238],
    "bytes": 330372,
-   "levels": ["level1_errand", "test_lighting"],
+   "levels": ["act2_blue_rose_wreck", "level1_errand", "test_lighting"],
    "roles": {"fx": 24},
    "preview": "ai_context/previews/environments/steamworks_fx_atlas.webp"
   },
@@ -717,6 +739,28 @@
    "levels": ["level1_errand", "test_lighting"],
    "roles": {"arms": 16, "constructs": 16, "conveyor": 60, "crane": 42, "machines": 16, "railing": 6},
    "preview": "ai_context/previews/environments/steamworks_kit_atlas.webp"
+  },
+  {
+   "atlas": "art/atlases/prototype/tulio_ship_atlas.webp",
+   "region": "unassigned",
+   "frames": 31,
+   "json": "art/atlases/prototype/tulio_ship.json",
+   "pixels": [4066, 1353],
+   "bytes": 2912036,
+   "levels": ["act2_blue_rose_fall", "act2_blue_rose_wreck", "act2_tulio_ship_escape"],
+   "roles": {"vehicle": 31},
+   "preview": "ai_context/previews/environments/tulio_ship_atlas.webp"
+  },
+  {
+   "atlas": "art/atlases/prototype/tulio_ship_rooms_atlas.webp",
+   "region": "unassigned",
+   "frames": 42,
+   "json": "art/atlases/prototype/tulio_ship_rooms.json",
+   "pixels": [4081, 1919],
+   "bytes": 5304820,
+   "levels": ["act2_blue_rose_fall", "act2_tulio_ship_escape"],
+   "roles": {"floor": 3, "prop": 37, "vehicle": 1, "wall_panel": 1},
+   "preview": "ai_context/previews/environments/tulio_ship_rooms_atlas.webp"
   },
   {
    "atlas": "art/atlases/prototype/uncle_pai_kit_atlas.webp",
@@ -835,7 +879,7 @@
    "json": "art/atlases/prototype/wld_trail_kit.json",
    "pixels": [3997, 473],
    "bytes": 1657552,
-   "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a3_geralt_manor", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_crossroads", "act2_e1_first_camp", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_e4_fourth_camp", "act2_e5_veyrac", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "act2_tulio_ship_escape", "test_act2_systems", "test_wilderness"],
+   "levels": ["act2_a1_alainne", "act2_a2_calais", "act2_a3_geralt_manor", "act2_a4_bellereve", "act2_a5_mireval", "act2_alainne_arrival", "act2_crossroads", "act2_e1_first_camp", "act2_e2_ostet", "act2_e3_hopes_crossing", "act2_e4_fourth_camp", "act2_e5_veyrac", "act2_s1_refugee_camp", "act2_s2_ardenne", "act2_s3_fort_grossir", "act2_s4_valcroix", "act2_s5_monte", "test_act2_systems", "test_wilderness"],
    "roles": {"floor_decal": 9, "prop": 9},
    "preview": "ai_context/previews/environments/wld_trail_kit_atlas.webp"
   },

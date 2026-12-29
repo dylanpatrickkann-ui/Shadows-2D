@@ -2,7 +2,7 @@
 
 `act2_blue_rose_fall` · [← all levels](../README.md) · [scene notes](../../scenes/act2_blue_rose_fall.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52573281165/artifacts/18167566225)** (3.7 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52599849658/artifacts/18179244276)** (7.6 MB, until 28 Jan 2027)
 
 <a id="act2-blue-rose-fall-br-adrift"></a>
 
@@ -73,6 +73,36 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![2.02: Captain Lisandro, Cinematic 3/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_tulio--3.webp)
+
+<a id="act2-blue-rose-fall-br-passage"></a>
+
+## Off Couronne
+
+Room `br_passage` · changed 29 Dec 2026
+
+<details><summary>Whole room</summary>
+
+![Off Couronne, whole room](../../previews/rooms/act2_blue_rose_fall__br_passage.webp)
+
+</details>
+
+<a id="act2-blue-rose-fall-br-passage-cinematic-cine-a2-br-passage"></a>
+
+### 2.02: under tow, off Couronne
+
+Cinematic `cine_a2_br_passage` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.02: under tow, off Couronne, Cinematic 1/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_passage--1.webp)
+
+Cinematic 2/3
+
+![2.02: under tow, off Couronne, Cinematic 2/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_passage--2.webp)
+
+Cinematic 3/3
+
+![2.02: under tow, off Couronne, Cinematic 3/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_passage--3.webp)
 
 <a id="act2-blue-rose-fall-br-tow"></a>
 

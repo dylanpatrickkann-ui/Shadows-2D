@@ -57,7 +57,7 @@ Preview: `ai_context/previews/scenes/fangs_point.webp` (all rooms); per room `ai
 | `art/source/fangs_point_recovered_2026_12_19/steampunk_observation_corridor_at_dawn.png` | 2172×724 | 2.47 | candidate |
 
 
-Cinematic rooms (extra, decoded only while shown): `fp_exterior` +2.2 MB, `fp_floor_overhead` +2.84 MB, `fp_open_sea` +2.57 MB, `fp_open_sky` +4.76 MB
+Cinematic rooms (extra, decoded only while shown): `fp_exterior` +2.2 MB, `fp_floor_overhead` +2.84 MB, `fp_open_sea` +3.78 MB, `fp_open_sky` +4.76 MB
 
 
 ## Environment kits
@@ -67,6 +67,7 @@ Cinematic rooms (extra, decoded only while shown): `fp_exterior` +2.2 MB, `fp_fl
 | `art/atlases/prototype/alex_combat_fx_atlas.webp` | 32 | `ai_context/previews/environments/alex_combat_fx_atlas.webp` |
 | `art/atlases/prototype/blue_rose_gangplank_hd_atlas.webp` | 3 | `ai_context/previews/environments/blue_rose_gangplank_hd_atlas.webp` |
 | `art/atlases/prototype/blue_rose_hd_atlas.webp` | 14 | `ai_context/previews/environments/blue_rose_hd_atlas.webp` |
+| `art/atlases/prototype/blue_rose_wreck_atlas.webp` | 14 | `ai_context/previews/environments/blue_rose_wreck_atlas.webp` |
 | `art/atlases/prototype/fangs_point_blocking_atlas.webp` | 42 | `ai_context/previews/environments/fangs_point_blocking_atlas.webp` |
 | `art/atlases/prototype/fp_finale_fx_atlas.webp` | 37 | `ai_context/previews/environments/fp_finale_fx_atlas.webp` |
 | `art/atlases/prototype/fp_shadow_tide_atlas.webp` | 6 | `ai_context/previews/environments/fp_shadow_tide_atlas.webp` |
