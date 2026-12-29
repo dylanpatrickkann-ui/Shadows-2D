@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression run of the experimental Godot runtime against the current engine.
 
-    python tests/godot/test_godot.py                 # logic: bundle, replay of every Act I recording, room geometry (headless, no GPU)
+    python tests/godot/test_godot.py                 # logic: bundle, replay of every recording (Act I, every enemy archetype, the Act II encounters), quest and status rules, room geometry (headless, no GPU)
     python tests/godot/test_godot.py --tables        # + both engines register the same levels, sheets, casts and kits (Chrome)
     python tests/godot/test_godot.py --live          # + one level played through the real main scene with keyboard events
     python tests/godot/test_godot.py --pictures      # + every Act I room drawn by both engines and compared (Chrome, X or xvfb-run)
@@ -26,6 +26,8 @@ from preview import find_godot  # noqa: E402
 GODOT = find_godot()
 # content the runtime skips and reports today (design/godot/COMPATIBILITY.md); any other name fails the run. Shorten it as they are ported.
 KNOWN_GAPS: set[str] = set()
+# room systems of phase 5 groups 2 and 3: the arenas may enter such a room, they just never use the system
+ROOM_LATER = "room system:"
 failed = []
 
 
@@ -86,7 +88,7 @@ def main():
     if not GODOT:
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json"):
+    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json"):
         (OUT / f).unlink(missing_ok=True)
     r = subprocess.run([sys.executable, str(ROOT / "tools/godot/build_content.py")], capture_output=True, text=True)
     check("bundle", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
@@ -100,9 +102,18 @@ def main():
     res = result(OUT / "replay.json")
     for k in want:
         v = res.get(k)
-        gaps = set(v["gaps"]) if v else set()
+        gaps = {g for g in v["gaps"] if not g.startswith(ROOM_LATER)} if v else set()
         good = bool(v) and v["first"] is None and v["steps"] > 0 and v["matched"] >= v["steps"] - 1 and not gaps - KNOWN_GAPS
         check(f"replay {k}", good, "no result" if not v else f"{v['matched']}/{v['steps']} steps" + (f"; {v['first']}" if v["first"] else "") + (f"; skipped, known: {', '.join(sorted(gaps & KNOWN_GAPS))}" if gaps & KNOWN_GAPS else "") + (f"; NEW GAPS {sorted(gaps - KNOWN_GAPS)}" if gaps - KNOWN_GAPS else ""))
+
+    walks = []
+    if shutil.which("node"):
+        r = subprocess.run(["node", str(ROOT / "tests/godot/quest_walk.cjs"), str(GD / "data/content.json"), str(OUT / "quest_walks.json")], capture_output=True, text=True)
+        check("quest walks of the page", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
+        walks = [OUT / "quest_walks.json"] if r.returncode == 0 else []
+    godot("rules.gd", OUT / "rules.json", *walks)
+    g = result(OUT / "rules.json")
+    check("quest, status, faction and encounter rules", g.get("failed") == 0 and g.get("checks", 0) > 100, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
 
     godot("geometry.gd", OUT / "geometry.json")
     g = result(OUT / "geometry.json")

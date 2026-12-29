@@ -3,7 +3,7 @@
 
 Local only: binds 127.0.0.1, checks Host on every request and Host + Origin + a per-session token on every write.
 Writes only level JSON under content/levels/ (validated, revision-checked, atomic, lossless) and prefab files under
-content/prefabs/. Everything else (art, AI context registries, generated files) is read-only here.
+content/prefabs/, plus the narrative, cinematic and tuning files through their own checked tools. Everything else (art, AI context registries, generated files) is read-only here.
 """
 import argparse
 import base64
@@ -901,6 +901,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(_narr()[2].Index().flag(q['id']))
             if path == '/api/flags/findings':
                 return self.send({'findings': _narr()[2].Index().findings()})
+            if path == '/api/tuning/list':
+                import tuning
+                return self.send(tuning.listing())
+            if path == '/api/tuning/show':
+                import tuning
+                return self.send(tuning.show(parse_qs(urlparse(self.path).query)['ref'][0]))
             if path == '/api/quest/list':
                 return self.send(quest_list())
             if path == '/api/quest/get':
@@ -1024,6 +1030,13 @@ class Handler(BaseHTTPRequestHandler):
                     try:
                         return self.send(F.rename(req['old'], req['new'], apply=bool(req.get('apply')), revisions=req.get('revisions')))
                     except D.Conflict as e:
+                        raise Conflict(str(e))
+            if route == '/api/tuning/save':
+                import tuning
+                with WRITE_LOCK:
+                    try:
+                        return self.send(tuning.save(req['ref'], req['revision'], req['changes']))
+                    except tuning.Conflict as e:
                         raise Conflict(str(e))
             if route == '/api/quest/validate':
                 Nc, Q, W, _ = _world()

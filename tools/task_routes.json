@@ -103,7 +103,9 @@
    "capabilities": [
     "Studio Encounters tab",
     "encounter templates (./shadows world template encounter …)",
-    "./shadows world catalog"
+    "./shadows world catalog",
+    "Studio Tuning tab / python tools/tuning.py show|set enemy/<id> (numbers: author only)",
+    "python tools/godot/preview.py {level} --room {room}"
    ],
    "examples": [
     "content/levels/test_enemy_ai/test_enemy_ai.level.json"
@@ -290,7 +292,8 @@
    "title": "Investigate a bug",
    "files": [
     "engine/prototype/index.code.html",
-    "ai_context/DRIFT.md"
+    "ai_context/DRIFT.md",
+    "design/godot/COMPATIBILITY.md"
    ],
    "rules": [
     "CLAUDE.md#Engine"
@@ -300,7 +303,8 @@
     "python tests/regression/harness.py run"
    ],
    "tests": [
-    "python tests/regression/harness.py run"
+    "python tests/regression/harness.py run",
+    "python tests/godot/test_godot.py"
    ],
    "deliverables": [
     "a fix with a regression probe"
@@ -313,22 +317,28 @@
    "title": "New engine mechanic",
    "files": [
     "engine/prototype/index.code.html",
-    "engine/shared/cine_vocabulary.json"
+    "engine/shared/cine_vocabulary.json",
+    "engine/godot/runtime/support.gd",
+    "design/godot/ARCHITECTURE.md"
    ],
    "rules": [
     "CLAUDE.md#Engine",
+    "design/godot/ARCHITECTURE.md#Who does what (`engine/godot/runtime/`)",
     "design/rules/content-format.md#Effects (single key)"
    ],
    "commands": [
     "python tools/build_prototype.py",
-    "python tests/regression/harness.py run"
+    "python tests/regression/harness.py run",
+    "python tools/godot/oracle.py arenas (record the page again after a change of its behaviour)",
+    "python tests/godot/test_godot.py"
    ],
    "tests": [
     "python tests/regression/harness.py run",
+    "python tests/godot/test_godot.py",
     "./shadows test --full"
    ],
    "deliverables": [
-    "engine change + vocabulary + docs + probe"
+    "the change in both engines (page and engine/godot) + vocabulary + docs + probe + recording"
    ]
   },
   "infrastructure": {

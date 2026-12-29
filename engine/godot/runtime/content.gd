@@ -5,6 +5,7 @@ var data := {}
 var tables := {}
 var frame_index := {}     ## sheet name -> {frame name -> [atlas number, cell]}
 var ai_cache := {}
+var enc_index := {}
 
 
 func load_bundle(path := "res://data/content.json") -> bool:
@@ -48,6 +49,16 @@ func sheet(kind: String, name: String) -> Dictionary:
 				out[n] = [int(i), j]
 	frame_index[key] = out
 	return out
+
+
+func encounters(level: String) -> Dictionary:          ## {room: [encounter data]} of one level
+	if not enc_index.has(level):
+		var o := {}
+		for r in data["levels"][level]["rooms"]:
+			if r.get("encounters"):
+				o[r["id"]] = r["encounters"]
+		enc_index[level] = o
+	return enc_index[level]
 
 
 func atlas(i: int) -> Dictionary:

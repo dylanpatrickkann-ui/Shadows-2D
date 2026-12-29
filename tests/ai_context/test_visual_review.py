@@ -277,9 +277,9 @@ class RealEngine(unittest.TestCase):
         if not (V.os.environ.get("CHROME_EXECUTABLE") or V.which("google-chrome") or V.which("chromium")):
             self.skipTest("Chrome not installed")
         from PIL import Image
-        specs = {s["file"]: s for lv in V.discover(V.G.engine_facts()) if lv["id"] in ("level1_errand", "level6_infiltration") for i in lv["items"] for s in i["shots"]}
+        specs = {s["file"]: s for lv in V.discover(V.G.engine_facts()) if lv["id"] in ("level1_errand", "level6_infiltration", "act2_a5_mireval") for i in lv["items"] for s in i["shots"]}
         with V.Camera() as cam:
-            for f, n in (("market_crossing", 1), ("new_innsmouth_station", 1), ("encounter--first_drone", 1), ("cinematic--steamworks_station", 3)):
+            for f, n in (("market_crossing", 1), ("new_innsmouth_station", 1), ("encounter--first_drone", 1), ("encounter--a5_q4_run", 1), ("cinematic--steamworks_station", 3)):
                 r = cam.shot(specs[f])
                 self.assertEqual(len(r["images"]), n, f)
                 self.assertEqual(Image.open(io.BytesIO(r["images"][0])).size, (1920, 1088))

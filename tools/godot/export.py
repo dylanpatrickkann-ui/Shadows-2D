@@ -41,7 +41,7 @@ def campaign_only(data):
                 away[kind, i] = data[kind].pop(i)
     data["levels"] = {k: v for k, v in data["levels"].items() if k in keep}
     data["tables"]["levels"] = {k: v for k, v in data["tables"]["levels"].items() if k in keep}
-    data["QUESTS"] = {}          # no quest belongs to Act I; the quest runtime is not ported yet
+    data["QUESTS"] = {k: q for k, q in data["QUESTS"].items() if (q.get("scope") or {}).get("level") in keep}
     text = json.dumps(data) + "".join(f.read_text(encoding="utf-8") for f in (GD / "runtime").glob("*.gd"))
     while back := [q for q in away if f'"{q[1]}"' in text]:
         for kind, i in back:

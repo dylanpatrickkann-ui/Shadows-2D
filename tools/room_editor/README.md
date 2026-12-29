@@ -159,6 +159,16 @@ game. **Encounters** adds encounters, waves and spawns of registered enemy types
 the preview like props; Save JSON writes them), authors utility interactions on the selected prop / NPC / exit, and draws
 the exploration overlay (◆ mandatory, ● item reward, ○ optional). Rules: `design/rules/narrative.md`.
 
+Each encounter also has a form for what ends it (survive, protect, escort, escape, investigate, spar; time limits, threat), whether it comes back, and
+its once-only rewards. Without an objective it ends when everyone is down.
+
+## Tuning (Tuning tab)
+
+The numbers both engines read, one file at a time: enemies, AI modules, statuses, faction relations, encounter systems. Enemies standing in the open
+room come first. A value marked "← module" is inherited: changing it writes an override into that enemy's own file; to change it for every enemy that
+shares it, open the module. Only existing values change, never the structure; one save changes only those numbers and keeps the file's layout, runs
+`tools/validate.py` and is undone when that refuses. An open "Play in Godot" window follows. Command line: `python tools/tuning.py`.
+
 ## Campaign and Playtest (Campaign and Playtest tabs)
 
 **Campaign** shows the derived campaign model (`tools/campaignfx.py`): implemented levels in play order with their party,

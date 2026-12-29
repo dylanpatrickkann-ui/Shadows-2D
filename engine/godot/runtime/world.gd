@@ -14,6 +14,16 @@ const Utilities := preload("res://runtime/utilities.gd")
 const Arts := preload("res://runtime/arts.gd")
 const Perception := preload("res://runtime/perception.gd")
 const Menu := preload("res://runtime/menu.gd")
+const Quests := preload("res://runtime/quests.gd")
+const Encounters := preload("res://runtime/encounters.gd")
+const Ailments := preload("res://runtime/ailments.gd")
+const Allegiance := preload("res://runtime/allegiance.gd")
+const Objectives := preload("res://runtime/objectives.gd")
+const AiMore := preload("res://runtime/ai_more.gd")
+const Host := preload("res://runtime/story_host.gd")
+
+## room systems of Act II that still need porting (design/godot/ROADMAP.md, phase 5 groups 2 and 3)
+const NOT_YET := ["wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills"]
 
 const FT := RB.FT
 const D := RB.D
@@ -39,6 +49,12 @@ var utilities
 var arts
 var perception
 var menu
+var quests                  ## Quests: rules only, state in flags
+var encounters              ## Encounters: which are over, state in flags
+var ailments
+var allegiance
+var objectives
+var host                    ## what quests and encounters see of the game
 
 # --- world
 var level := ""
@@ -89,6 +105,7 @@ var next_level = null
 var combat_t := 0.0
 var in_combat := false
 var regen_t := 0.0
+var quest_t := 0.0
 var phone = null
 var closeup = null
 var entering = null
@@ -148,9 +165,27 @@ func _init(content):
 	perception = Perception.new()
 	perception.w = self
 	perception.reset()
+	host = Host.new(self)
+	quests = Quests.new(host)
+	encounters = Encounters.new(host)
+	ailments = Ailments.new(self)
+	allegiance = Allegiance.new(self)
+	objectives = Objectives.new(self)
+	combat.more = AiMore.new(combat)
 
 
 func dispose() -> void:     # RefCounted cycles are not collected
+	host.w = null
+	ailments.w = null
+	allegiance.w = null
+	objectives.w = null
+	combat.more.w = null
+	combat.more.c = null
+	combat.more = null
+	for k in rooms:
+		for e in rooms[k].enemies:       # two enemies can be each other's target
+			e.tgt = null
+			e.illusion_of = null
 	combat.w = null
 	cinema.w = null
 	events.w = null
@@ -289,6 +324,11 @@ func start_level(id: String, carry = null, from = null) -> bool:
 	if LV.get("marks") != null and (carry == null or LV.get("topUpMarks")):
 		marks = maxf(marks, LV["marks"]) if carry != null else LV["marks"]
 	combat.sync_story_grants()
+	ailments.reset()
+	allegiance.reset(carry)
+	quest_t = 0.0
+	if carry == null or not carry.get("restore"):
+		encounters.level_start(encounter_data())
 	pc_fade = null
 	events.reset()
 	stealth.reset()
@@ -337,6 +377,9 @@ func _enter(k: String) -> void:
 	at_inspect = null
 	visited[k] = true
 	vfx = []
+	for q in NOT_YET:
+		if room.data.get(q):
+			gap("room system", q)
 	scene_speed = null
 	light_switch = {}
 	perception.room_enter()
@@ -517,6 +560,10 @@ func step(dt: float) -> void:
 	fdt = dt
 	perception.update_light(dt)
 	cinema.transition_tick(dt)
+	quest_t += dt
+	if quest_t >= 0.2:         # automatic starts and latched objectives, also during dialogue
+		quest_t = 0.0
+		quests.tick()
 	if cinema.cine != null:
 		cinema.step(dt)
 		pressed = {}
@@ -1291,9 +1338,18 @@ func cond(q) -> bool:
 		"all": return v.all(cond)
 		"any": return v.any(cond)
 		"not": return not cond(v)
+		"quest", "objective": return quests.cond(k, v)
+		"encounter": return encounters.cond(v, encounter_data())
+		"status": return ailments.has(v)
+		"relation": return allegiance.relation(v)
+		"clues_gte": return objectives.found(v["investigation"]).size() >= v["n"]
 		"sanity_lte": return combat.is_warlock(hero) and chars[hero]["sanity"] <= v
 	gap("condition", k)
 	return false
+
+
+func encounter_data() -> Dictionary:
+	return c.encounters(level)
 
 
 func run_effects(list, src = null) -> void:
@@ -1313,6 +1369,16 @@ func _effect(k: String, v, src) -> void:
 		"clear_flag":
 			flags.erase(v)
 			events.hook("flag", {"flag": v, "clear": true})
+		"quest":
+			quests.effect(v)
+		"encounter":
+			encounters.effect(v, encounter_data())
+		"status":
+			ailments.effect(v)
+		"allegiance":
+			allegiance.effect(v)
+		"clue":
+			objectives.clue(v)
 		"sanity":
 			arts.sanity_change(hero, v)
 		"transfer_marks":
@@ -1460,12 +1526,14 @@ func add_item(id, name, desc, reward = null) -> void:
 				i["name"] = name
 				i["desc"] = desc
 			say_toast("Got: %s  (I for menu)" % name, 2.2)
+			events.hook("item", {"item": id})
 			return
 	var it := {"id": id, "name": name, "desc": desc}
 	if reward:
 		it["rewards"] = [reward]
 	inv.append(it)
 	say_toast("Got: %s  (I for menu)" % name, 2.2)
+	events.hook("item", {"item": id})
 
 
 # ------------------------------------------------------------------ dialogue
@@ -1611,7 +1679,7 @@ func finish() -> void:
 		else:
 			chars[hero]["hp"] = p.hp
 			var carry := {"hp": p.hp, "inv": inv, "marks": marks, "earned": earned, "flags": flags, "seen": seen, "from": from, "from_key": LV["key"],
-				"chars": chars, "roster": roster, "rosters": rosters, "hero": hero}
+				"chars": chars, "roster": roster, "rosters": rosters, "hero": hero, "allegiance": allegiance.story}
 			var LN: Dictionary = c.level_table(nx)
 			var np: Array = nn(LN.get("party"), [hero])
 			if not np.has(hero):
@@ -1659,6 +1727,8 @@ func serialize() -> Dictionary:
 		o["roster"] = roster
 	if not rosters.is_empty():
 		o["rosters"] = rosters.duplicate(true)
+	if not allegiance.story.is_empty():
+		o["allegiance"] = allegiance.story.duplicate(true)
 	return o
 
 
@@ -1687,7 +1757,7 @@ func load_game(sv) -> bool:
 	hero = sv["hero"]
 	var h = sv["chars"][hero]["hp"]
 	var ok := start_level(sv["level"], {"hp": h if h != null else 1e9, "inv": nn(sv.get("inv"), []), "marks": nn(sv.get("marks"), 0.0), "earned": nn(sv.get("earned"), 0.0),
-		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {})})
+		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "restore": true})
 	if not ok:
 		return false
 	goal = sv.get("goal")

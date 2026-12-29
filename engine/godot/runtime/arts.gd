@@ -178,6 +178,8 @@ func sanity_change(id: String, amt: float, kind := "external") -> void:
 		var res: float = w.combat.char_stat(id)["res"]
 		var ext: float = res / (res + R["external_loss_k"])
 		amt *= 1 - (minf(R["self_cost_cap"], ext * R["self_cost_factor"]) if kind == "self" else ext)
+	if id == w.hero and kind == "regen" and amt > 0:
+		amt *= w.ailments.hero_mods()["sanity_regen"]
 	var before: float = q["sanity"]
 	q["sanity"] = maxf(0.0, minf(w.nn(w.c.data["CHARS"][id].get("max_sanity"), RU["sanity"]["max"]), before + amt))
 	if before > 0 and q["sanity"] <= 0 and q["bdLock"] <= 0 and q["bd"] <= 0:
@@ -324,14 +326,15 @@ func attack_speed() -> float:
 	var k: float = w.stat["aspd"]
 	for b in w.p.buffs.values():
 		k *= b["attack_speed"] if b.get("attack_speed") else 1.0
-	return k
+	return k * w.ailments.hero_mods()["attack_speed"]
 
 
 func move_speed() -> float:
 	var k: float = w.stat["mspd"]
 	for b in w.p.buffs.values():
 		k *= b["move_speed"] if b.get("move_speed") else 1.0
-	return k
+	var M: Dictionary = w.ailments.hero_mods()
+	return 0.0 if M["no_move"] or M["no_act"] else k * M["move"]
 
 
 # ------------------------------------------------------------------ casting
@@ -384,6 +387,10 @@ func use(slot: int) -> bool:
 	if blocked():
 		_tip()
 		return false
+	var M: Dictionary = w.ailments.hero_mods()
+	if M["no_act"] or (M["no_conventional_cast"] and not w.combat.is_warlock(w.hero)):
+		w.say_toast("Stunned." if M["no_act"] else "No words come.", 1.2)
+		return false
 	if busy() or p.atk != null or p.hurt_t > 0 or p.dash != null or q["cds"].get(aid, 0.0) > 1e-6:
 		return false
 	var a := effective(aid)
@@ -391,8 +398,8 @@ func use(slot: int) -> bool:
 		return false
 	var bonus: Variant = buff_for(null, a)
 	var cost: Dictionary = w.nn(a.get("cost"), {})
-	var mana: float = w.nn(cost.get("mana"), 0.0) * cost_scale(a, "mana", w.hero) * (bonus["mana_mult"] if bonus and bonus.get("mana_mult") else 1.0)
-	var san: float = w.nn(cost.get("sanity"), 0.0) * cost_scale(a, "sanity", w.hero)
+	var mana: float = w.nn(cost.get("mana"), 0.0) * cost_scale(a, "mana", w.hero) * M["mana_cost"] * M["resource_cost"] * (bonus["mana_mult"] if bonus and bonus.get("mana_mult") else 1.0)
+	var san: float = w.nn(cost.get("sanity"), 0.0) * cost_scale(a, "sanity", w.hero) * M["sanity_cost"] * M["resource_cost"]
 	if mana:
 		if q["mana"] < mana:
 			w.say_toast("Not enough mana.", 1.2)
@@ -584,7 +591,10 @@ func hit(e: E.Enemy, h: Dictionary, o := {}) -> float:
 			m *= e.vuln["mult"]
 		d = w.combat.damage(atk * (1 + band) * vs_mult(e), m, es["armor"], minf(1.0, (0.0 if spell else w.stat["pierce"]) + w.nn(h.get("armor_ignore"), 0.0)))
 	if e.ai != null:
-		d = w.combat._guarded(e, d, p.x)
+		d = w.combat._guarded(e, d, p.x, ty)
+	d = w.ailments.foe_takes(e, d, ty if ty else "physical")
+	if e.illusion:
+		return 0.0
 	e.hp -= d
 	e.flash = 0.12
 	var dir: float = w.sgn(e.x - p.x)
@@ -1124,11 +1134,17 @@ func ally_mods() -> Array:        ## [damage reduction, stagger reduction]
 func update_enemy(e: E.Enemy, dt: float, step: Callable) -> void:
 	if freeze != null and resist(e, "time") < 1 and not e.dead:
 		return
+	if not w.ailments.before_update(e, dt) and not e.dead:
+		e.flash -= dt
+		e.speed = 0.0
+		return
 	var x0 := e.x
 	var z0 := e.z
+	var F: Dictionary = w.ailments.foe_mods(e)
+	var rl = e.rally
 	var m: Array = [0.0, 0.0, 0.0] if e.dead or fields.is_empty() else _field_mods(e)
-	var ta: float = 1 - m[1]
-	var tm: float = 1 - m[0]
+	var ta: float = (1 - m[1]) * F["attack_speed"] * (rl["rate"] if rl != null else 1.0)
+	var tm: float = (1 - m[0]) * (0.0 if F["no_move"] else F["move"]) * (rl["speed"] if rl != null else 1.0)
 	var p: E.Hero = w.p
 	var keep := []
 	if not e.dead and not decoys.is_empty() and not _sees_through(e):
@@ -1139,7 +1155,20 @@ func update_enemy(e: E.Enemy, dt: float, step: Callable) -> void:
 		p.y = 0.0
 		p.vx = 0.0
 		p.vz = 0.0
+	elif e.ai != null:
+		var A = w.allegiance
+		A.proxy = A.pick(e)
+		if A.proxy != null:
+			A.proxy_e = e
+			keep = [p.x, p.z, p.y, p.vx, p.vz]
+			p.x = A.proxy["o"].x
+			p.z = A.proxy["o"].z
+			p.y = 0.0
+			p.vx = 0.0
+			p.vz = 0.0
 	step.call(e, dt * ta)
+	w.allegiance.proxy = null
+	w.allegiance.proxy_e = null
 	if not keep.is_empty():
 		p.x = keep[0]
 		p.z = keep[1]
@@ -1192,8 +1221,8 @@ func incoming(e: E.Enemy, mult: float, kind: String, src) -> bool:
 			"damage_type": "light", "knockback": 60.0}, "hits": {}, "max": 1, "homing": null, "blocked": true, "bonus": 1.0, "col": "#e8f0ff", "id": "reflect", "t": 0.0})
 		w.combat.sparks(p.x + p.face * 12, p.z, p.y + 40, 10, "#e8f0ff")
 		return true
-	if kind in ["melee", "projectile"] and not fields.is_empty():
-		var acc: float = _field_mods(e)[2]
+	if kind in ["melee", "projectile"]:
+		var acc: float = 1 - (1 - (_field_mods(e)[2] if not fields.is_empty() else 0.0)) * w.ailments.foe_mods(e)["accuracy"]
 		if acc > 0 and w.rnd() < acc:
 			w.combat.pop(p.x, p.z, p.y + 70, "Miss", "#9fb0c8")
 			return true

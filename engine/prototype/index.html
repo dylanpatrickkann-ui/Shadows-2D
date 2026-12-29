@@ -6086,7 +6086,7 @@ function knockedOut(){if(LEVEL==='bossarena'){arenaResult(false);return}if(S.sta
     if(en.reset_effects)runEffects(en.reset_effects)}
   if(LEVEL==='errand'){const en=S.enc;if(en){const R_=ROOMS[en.room];R_.enemies=R_.enemies.filter(e=>!en.mobs.includes(e));en.active=false;if(en.trig){en.trig.fired=false;en.trig.inside=false}S.enc=null}
     bq=[];bcur=null;const cp=S.cp;if(cp.room!==rk){p.x=cp.x;p.z=cp.z;p.y=0;enter(cp.room);snapCam()}p.spawn={x:cp.x,z:cp.z,y:0};respawn('Evan goes down... and comes to, head ringing.');p.hurtT=0;return}
-  for(const e of room.enemies||[])initEnemy(e);respawn(LEVELS[LEVEL].koText?LEVELS[LEVEL].koText:HERO==='alex'?'Alex goes down... and comes to by the steps, head ringing.':'Evan goes down... and comes to by the steps, head ringing.');p.hurtT=0}
+  for(const e of room.enemies||[])initEnemy(e);respawn(LEVELS[LEVEL].koText?LEVELS[LEVEL].koText:heroName()+' goes down... and comes to by the steps, head ringing.');p.hurtT=0}
 // ---------- mechanics v4 (spec shadows2d_mechanics_v4; numbers in content/rules/mechanics.rules.json) ----------
 // LOCKED rules are enforced here; DRAFT numbers and OPEN placeholders come from data and are marked there.
 const BC=RULES.basic_combo,SAN=RULES.sanity,PROG=RULES.progression;
@@ -6930,7 +6930,7 @@ const aiShots=()=>room.aiShots||(room.aiShots=[]),aiZones=()=>room.aiZones||(roo
 // one-time setup per spawn (called from initEnemy when the type has an "ai" block)
 // How an enemy instance is drawn: its enemy file's "render" with the encounter spawn's own "render" patch on top (looks are independent of behaviour)
 const aiLook=e=>e.look||ENEMIES[e.k]?.render;
-function aiInit(e,spawn){const def=aiDef(e.k,spawn&&spawn.ai);if(!def)return;const d=ENEMIES[e.k],s=spawn||e.spawnCfg||{};e.spawnCfg=s;e.look=s.render?aiMerge(d.render||{},s.render):null;e.act=null;
+function aiInit(e,spawn){const def=aiDef(e.k,(spawn||e.spawnCfg||{}).ai);if(!def)return;const d=ENEMIES[e.k],s=spawn||e.spawnCfg||{};e.spawnCfg=s;e.look=s.render?aiMerge(d.render||{},s.render):null;e.act=null;
   e.ai=def;e.v={speed_mult:1,damage_mult:1,armor_mult:1,...(def.vars||{})};e.cds={};e.rcd={};e.once={};e.phase=-1;e.aggro=false;e.aggroT=0;e.stT=0;e.ph=null;e.atkId=null;
   e.invuln=0;e.staggerImm=0;e.hits=0;e.lastHurt=-9;e.say=null;e.fly=!!d.flies;e.ty=e.fly?(def.hover_y??44):(def.center_y??36);e.y=e.ty;e.home={x:e.x,z:e.z};e.seed=Math.random()*6;e.boss=s.boss?(s.boss===true?{name:d.name}:s.boss):null;
   const st=s.stats||{};if(st.hp_mult){e.max=e.hp=Math.round(e.max*st.hp_mult)}if(st.attack_mult)e.v.damage_mult*=st.attack_mult;

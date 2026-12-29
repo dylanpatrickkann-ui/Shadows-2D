@@ -62,6 +62,13 @@ func _closest() -> E.Prop:
 
 
 func use() -> bool:
+	var ok := _use()
+	if ok:
+		w.events.hook("utility", {"utility": "telekinesis"})
+	return ok
+
+
+func _use() -> bool:
 	var p: E.Hero = w.p
 	if w.stealth.lock != null or w.run != null or p.atk != null or p.cast != null or p.dash != null or p.hurt_t > 0:
 		return false
@@ -84,6 +91,7 @@ func use() -> bool:
 		w.flags[key("activated", P.id)] = 1
 		w.combat.sparks(P.cx, P.zf, 30.0, 10, "#2a1640")
 		w.run_effects(tk.get("effects"))
+		w.events.hook("prop", {"prop": P.id, "event": "activated"})
 		return true
 	if tk.get("placement"):
 		var a = w.prop(tk["target"])
@@ -146,14 +154,18 @@ func update(dt: float) -> void:
 		w.flags[key("removed", P.id)] = 1
 		var e: E.Enemy = f["target"]
 		if not e.dead and sqrt((e.x - f["tx"]) ** 2 + (e.z - f["tz"]) ** 2) <= T["impact_radius_px"] * RB.K:
-			e.hp -= f["damage"]
+			var d: float = w.ailments.foe_takes(e, f["damage"], "physical", true)
+			if e.illusion:
+				w.run_effects(_tk(P).get("effects"))
+				continue
+			e.hp -= d
 			e.flash = 0.12
-			w.combat.pop(e.x, e.z, e.y + 26, w.num(f["damage"]), "#c9a0ff")
+			w.combat.pop(e.x, e.z, e.y + 26, w.num(d), "#c9a0ff")
 			if _tk(P).get("stagger_s"):
 				w.combat._stagger(e, _tk(P)["stagger_s"])
 			if e.hp <= 0:
 				w.combat.kill(e)
 			else:
-				w.combat._hurt(e, f["damage"])
+				w.combat._hurt(e, d)
 		w.run_effects(_tk(P).get("effects"))
 	flights = flights.filter(func(f): return not f["done"])

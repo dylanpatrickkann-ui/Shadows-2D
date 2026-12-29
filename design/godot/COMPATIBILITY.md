@@ -1,7 +1,7 @@
 # Godot runtime: what is missing, and defects found
 
 Counts per level: [COVERAGE.md](COVERAGE.md) (generated). Every effect, condition, script step, cinematic step and AI behaviour that an Act I level
-names is implemented (4,044 of 4,044 uses). Unknown content is skipped and reported at run time, never silent.
+names is implemented (4,044 of 4,044 uses); of the Act II drafts, 5,967 of 6,160. Unknown content is skipped and reported at run time, never silent.
 
 ## Act I
 
@@ -18,8 +18,8 @@ Nothing known is missing that changes play. Small differences in look:
 
 | System | Notes |
 |---|---|
-| Quests runtime | `questfx.js` |
-| Statuses, factions, followers, wards, Mist, hazards, drills, scrying, guard, disposition, encounter resolution | `act2_systems.js` and its helpers |
+| Followers, wards, Mist, hazards, plates, breakables, stealth, routes | `act2_systems.js` and its helpers; phase 5 group 2 |
+| Drills, scrying, mind sweep, memories, scripted Devour | the same; group 3 |
 | Utilities other than telekinesis and lockpicking | telepathy, repair, charm, steal, arcane, strength, sketch |
 | Foresight display (Precognition) | The toggle works; the warning marks are not drawn |
 | Alex's combat art, Sophetia's light effects | Arts work and are drawn as simple shapes |
@@ -28,6 +28,16 @@ Nothing known is missing that changes play. Small differences in look:
 
 Audio: neither engine has a backend. Audio steps are accepted and silent.
 
+A quest journal screen exists in neither engine: both can work out its rows, nothing shows them.
+
+## Defects found in this runtime
+
+| Defect | Fix |
+|---|---|
+| **On `main` since the merge:** nobody was drawn while Sophetia leads in Fang's Point's service corridor | Her cast sheet stands in for a hero sheet, as on the page (phase 5 group 1) |
+| The export dropped every quest as "not Act I"; three side quests of Arkham Park are. No text or reward was lost (their dialogues pay), only their progress flags | The export keeps the quests of the levels it ships |
+| Enemies, walls and objects without artwork were invisible in Act II drafts | Drawn as the page's placeholders (`view/figure.gd`) |
+
 ## Defects found in the page
 
 Fixed in both engines (on `main` since 2026-12-26); the recordings were made again.
@@ -35,6 +45,8 @@ Fixed in both engines (on `main` since 2026-12-26); the recordings were made aga
 | Defect | Fix |
 |---|---|
 | Fifteen solid street props in Level 1 never blocked anyone: their collider had no width | Each has a footprint in `level1_errand.level.json`, sized like its neighbours; a prop without a width can no longer make an empty collider |
+| After a knockout, whoever the hero is, the message named Evan (or Alex) | It names the hero |
+| After a knockout, wildlife and other ambient enemies lost the changes their spawn made to their behaviour | They keep them |
 | A dash could fire on entering a level | The last direction tap is forgotten when a level starts |
 | Two lines in `hospital_awakening` (the lights, the camera) were never shown | They use `start_dialogue`; changed in the generator `layout_hospital_escape.py` |
 | Opening plates that are WebP files were named `.png` | 24 files renamed to `.webp` with all references; the bytes are the same |

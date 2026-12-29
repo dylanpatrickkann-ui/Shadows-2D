@@ -27,14 +27,12 @@ func _initialize() -> void:
 				if tape:
 					tape["w"].dispose()
 				var T0 := Replay.load_gz(a[0] + "/tests/godot/golden/%s.trace.json.gz" % j["level"])
-				tape = {"level": j["level"], "T": T0, "w": Replay.begin(c, T0), "ki": 0, "at": 0, "scenery": Stage.new()}
+				tape = {"level": j["level"], "T": T0, "w": Replay.begin(c, T0), "at": 0, "scenery": Stage.new()}
 				tape["scenery"].w = tape["w"]
 			w = tape["w"]
 			var T: Dictionary = tape["T"]
 			for i in range(tape["at"], int(j["replay"]) + 1):
-				while tape["ki"] < T["keys"].size() and int(T["keys"][tape["ki"]][0]) == i:
-					w.press(T["keys"][tape["ki"]][1], T["keys"][tape["ki"]][2] == 1.0)
-					tape["ki"] += 1
+				Replay.feed(w, T, tape, i)
 				w.step(T["dt"])
 				w.after_step()
 				tape["scenery"].travel()
