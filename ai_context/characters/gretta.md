@@ -2,13 +2,18 @@
 
 Kind: hero · master: `content/characters/gretta.char.json` · speaker: `gretta`
 
-Levels: test_utilities · spoken lines: 0 · tracker: type=character, written=yes
+Levels: act2_alex_cell, test_utilities · spoken lines: 4 · tracker: type=character, written=yes
 
 Preview: none (no runtime frames or portraits yet)
 
 ## Runtime art packages (separate status tracks)
 
 _none_
+
+
+## Dialogue
+
+`a2d_ac_church`
 
 
 ## Retrieval

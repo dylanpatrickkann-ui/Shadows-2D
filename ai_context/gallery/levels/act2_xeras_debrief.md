@@ -2,13 +2,13 @@
 
 `act2_xeras_debrief` · [← all levels](../README.md) · [scene notes](../../scenes/act2_xeras_debrief.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929326515)** (0.1 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158032776)** (0.6 MB, until 28 Jan 2027)
 
 <a id="act2-xeras-debrief-xd-chamber"></a>
 
 ## A chamber over the clouds
 
-Room `xd_chamber` · changed 26 Dec 2026
+Room `xd_chamber` · changed 29 Dec 2026
 
 On arrival
 
@@ -22,28 +22,36 @@ On arrival
 
 <a id="act2-xeras-debrief-xd-chamber-cinematic-cine-a2-xd-arrival"></a>
 
-### 2.03: arrival
+### 2.03: another drink
 
-Cinematic `cine_a2_xd_arrival` · changed 26 Dec 2026
+Cinematic `cine_a2_xd_arrival` · changed 29 Dec 2026
 
-Cinematic 1/2
+Cinematic 1/3
 
-![2.03: arrival, Cinematic 1/2](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_arrival--1.webp)
+![2.03: another drink, Cinematic 1/3](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_arrival--1.webp)
 
-Cinematic 2/2
+Cinematic 2/3
 
-![2.03: arrival, Cinematic 2/2](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_arrival--2.webp)
+![2.03: another drink, Cinematic 2/3](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_arrival--2.webp)
 
-<a id="act2-xeras-debrief-xd-chamber-cinematic-cine-a2-xd-debrief-truth"></a>
+Cinematic 3/3
 
-### 2.03: What the hospital was for
+![2.03: another drink, Cinematic 3/3](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_arrival--3.webp)
 
-Cinematic `cine_a2_xd_debrief_truth` · changed 26 Dec 2026
+<a id="act2-xeras-debrief-xd-chamber-cinematic-cine-a2-xd-truth"></a>
 
-Cinematic 1/2
+### 2.03: what it was for
 
-![2.03: What the hospital was for, Cinematic 1/2](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_debrief_truth--1.webp)
+Cinematic `cine_a2_xd_truth` · changed 29 Dec 2026
 
-Cinematic 2/2
+Cinematic 1/3
 
-![2.03: What the hospital was for, Cinematic 2/2](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_debrief_truth--2.webp)
+![2.03: what it was for, Cinematic 1/3](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_truth--1.webp)
+
+Cinematic 2/3
+
+![2.03: what it was for, Cinematic 2/3](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_truth--2.webp)
+
+Cinematic 3/3
+
+![2.03: what it was for, Cinematic 3/3](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_truth--3.webp)

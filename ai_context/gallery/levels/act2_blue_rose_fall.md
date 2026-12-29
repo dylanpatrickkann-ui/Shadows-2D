@@ -1,123 +1,123 @@
-# The Blue Rose falls
+# Below
 
 `act2_blue_rose_fall` · [← all levels](../README.md) · [scene notes](../../scenes/act2_blue_rose_fall.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17927874875)** (0.4 MB, until 25 Jan 2027)
-
-<a id="act2-blue-rose-fall-br-deck"></a>
-
-## The Blue Rose, falling
-
-Room `br_deck` · changed 26 Dec 2026
-
-On arrival
-
-![The Blue Rose, falling, On arrival](../thumbs/act2_blue_rose_fall/br_deck.webp)
-
-<details><summary>Whole room</summary>
-
-![The Blue Rose, falling, whole room](../../previews/rooms/act2_blue_rose_fall__br_deck.webp)
-
-</details>
-
-<a id="act2-blue-rose-fall-br-deck-cinematic-cine-a2-br-arrival"></a>
-
-### 2.01: arrival
-
-Cinematic `cine_a2_br_arrival` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![2.01: arrival, Cinematic 1/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--1.webp)
-
-Cinematic 2/2
-
-![2.01: arrival, Cinematic 2/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--2.webp)
-
-<a id="act2-blue-rose-fall-br-deck-cinematic-cine-a2-br-fall-repair"></a>
-
-### 2.01: Emera hot-wires the engine
-
-Cinematic `cine_a2_br_fall_repair` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![2.01: Emera hot-wires the engine, Cinematic 1/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_fall_repair--1.webp)
-
-Cinematic 2/2
-
-![2.01: Emera hot-wires the engine, Cinematic 2/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_fall_repair--2.webp)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18159135123)** (3.6 MB, until 28 Jan 2027)
 
 <a id="act2-blue-rose-fall-br-adrift"></a>
 
-## Waterlogged deck
+## The Blue Rose, adrift
 
-Room `br_adrift` · changed 26 Dec 2026
+Room `br_adrift` · changed 29 Dec 2026
 
 On arrival
 
-![Waterlogged deck, On arrival](../thumbs/act2_blue_rose_fall/br_adrift.webp)
+![The Blue Rose, adrift, On arrival](../thumbs/act2_blue_rose_fall/br_adrift.webp)
 
 <details><summary>Whole room</summary>
 
-![Waterlogged deck, whole room](../../previews/rooms/act2_blue_rose_fall__br_adrift.webp)
+![The Blue Rose, adrift, whole room](../../previews/rooms/act2_blue_rose_fall__br_adrift.webp)
 
 </details>
 
-<a id="act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-fall-standoff"></a>
+<a id="act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival"></a>
 
-### 2.01: The stand-off
+### 2.01: the stand-off
 
-Cinematic `cine_a2_br_fall_standoff` · changed 26 Dec 2026
+Cinematic `cine_a2_br_arrival` · changed 29 Dec 2026
 
-Cinematic 1/2
+Cinematic 1/3
 
-![2.01: The stand-off, Cinematic 1/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_fall_standoff--1.webp)
+![2.01: the stand-off, Cinematic 1/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--1.webp)
 
-Cinematic 2/2
+Cinematic 2/3
 
-![2.01: The stand-off, Cinematic 2/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_fall_standoff--2.webp)
+![2.01: the stand-off, Cinematic 2/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--2.webp)
 
-<a id="act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-fall-tulio"></a>
+Cinematic 3/3
 
-### 2.01: Tulio finds them
+![2.01: the stand-off, Cinematic 3/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--3.webp)
 
-Cinematic `cine_a2_br_fall_tulio` · changed 26 Dec 2026
+<a id="act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-coast"></a>
 
-Cinematic 1/2
+### 2.01: actual mountains
 
-![2.01: Tulio finds them, Cinematic 1/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_fall_tulio--1.webp)
+Cinematic `cine_a2_br_coast` · changed 29 Dec 2026
 
-Cinematic 2/2
+Cinematic 1/3
 
-![2.01: Tulio finds them, Cinematic 2/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_fall_tulio--2.webp)
+![2.01: actual mountains, Cinematic 1/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_coast--1.webp)
+
+Cinematic 2/3
+
+![2.01: actual mountains, Cinematic 2/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_coast--2.webp)
+
+Cinematic 3/3
+
+![2.01: actual mountains, Cinematic 3/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_coast--3.webp)
+
+<a id="act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-tulio"></a>
+
+### 2.02: Captain Lisandro
+
+Cinematic `cine_a2_br_tulio` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.02: Captain Lisandro, Cinematic 1/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_tulio--1.webp)
+
+Cinematic 2/3
+
+![2.02: Captain Lisandro, Cinematic 2/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_tulio--2.webp)
+
+Cinematic 3/3
+
+![2.02: Captain Lisandro, Cinematic 3/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_tulio--3.webp)
 
 <a id="act2-blue-rose-fall-br-tow"></a>
 
-## Under tow: Tulio's ship
+## Tulio's deck
 
-Room `br_tow` · changed 26 Dec 2026
+Room `br_tow` · changed 29 Dec 2026
 
 On arrival
 
-![Under tow: Tulio's ship, On arrival](../thumbs/act2_blue_rose_fall/br_tow.webp)
+![Tulio's deck, On arrival](../thumbs/act2_blue_rose_fall/br_tow.webp)
 
 <details><summary>Whole room</summary>
 
-![Under tow: Tulio's ship, whole room](../../previews/rooms/act2_blue_rose_fall__br_tow.webp)
+![Tulio's deck, whole room](../../previews/rooms/act2_blue_rose_fall__br_tow.webp)
 
 </details>
 
-<a id="act2-blue-rose-fall-br-tow-cinematic-cine-a2-br-fall-vow"></a>
+<a id="act2-blue-rose-fall-br-tow-cinematic-cine-a2-br-city"></a>
 
-### 2.01: Prisoners
+### 2.02: the city
 
-Cinematic `cine_a2_br_fall_vow` · changed 26 Dec 2026
+Cinematic `cine_a2_br_city` · changed 29 Dec 2026
 
 Cinematic 1/2
 
-![2.01: Prisoners, Cinematic 1/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_fall_vow--1.webp)
+![2.02: the city, Cinematic 1/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_city--1.webp)
 
 Cinematic 2/2
 
-![2.01: Prisoners, Cinematic 2/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_fall_vow--2.webp)
+![2.02: the city, Cinematic 2/2](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_city--2.webp)
+
+<a id="act2-blue-rose-fall-br-tow-cinematic-cine-a2-br-vow"></a>
+
+### 2.02: hospitality
+
+Cinematic `cine_a2_br_vow` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.02: hospitality, Cinematic 1/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_vow--1.webp)
+
+Cinematic 2/3
+
+![2.02: hospitality, Cinematic 2/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_vow--2.webp)
+
+Cinematic 3/3
+
+![2.02: hospitality, Cinematic 3/3](../thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_vow--3.webp)

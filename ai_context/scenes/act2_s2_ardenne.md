@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_s2_ardenne.webp` (all rooms); per room
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `s2_market` | Ardenne market | 1800×360 | civ_calais_02, civ_ardenne_05, civ_ardenne_10 | s2_guild, s2_quarter, s2_outskirts, s2_trail | 13/1 |  |  |
+| `s2_market` | Ardenne market | 1800×360 | civ_calais_02, civ_ardenne_08, civ_ardenne_10 | s2_guild, s2_quarter, s2_outskirts, s2_trail | 13/1 |  |  |
 | `s2_guild` | Mage guild | 1000×360 | civ_ardenne_01, civ_ardenne_03, civ_ardenne_02 | s2_market | 11/6 |  |  |
 | `s2_quarter` | Refugee quarter | 1300×360 | civ_ardenne_07, civ_ardenne_05 | s2_market | 10/1 |  |  |
 | `s2_outskirts` | Outskirts | 1500×360 | civ_ardenne_06, civ_ardenne_09 | s2_market, s2_water, s2_catacombs | 7/1 |  |  |

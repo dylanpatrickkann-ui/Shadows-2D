@@ -2,7 +2,37 @@
 
 `act2_s5_monte` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s5_monte.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52431577949/artifacts/18107447005)** (9.2 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158941024)** (9.2 MB, until 28 Jan 2027)
+
+<a id="act2-s5-monte-s5-quarters"></a>
+
+## Companions' quarters
+
+Room `s5_quarters` · changed 29 Dec 2026
+
+On arrival
+
+![Companions' quarters, On arrival](../thumbs/act2_s5_monte/s5_quarters.webp)
+
+<details><summary>Whole room</summary>
+
+![Companions' quarters, whole room](../../previews/rooms/act2_s5_monte__s5_quarters.webp)
+
+</details>
+
+<a id="act2-s5-monte-s5-quarters-cinematic-cine-a2-s5-q1-invite"></a>
+
+### S5: What she owes him
+
+Cinematic `cine_a2_s5_q1_invite` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![S5: What she owes him, Cinematic 1/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q1_invite--1.webp)
+
+Cinematic 2/2
+
+![S5: What she owes him, Cinematic 2/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q1_invite--2.webp)
 
 <a id="act2-s5-monte-s5-hills"></a>
 
@@ -75,36 +105,6 @@ On arrival
 ![Monte's encampment, whole room](../../previews/rooms/act2_s5_monte__s5_camp.webp)
 
 </details>
-
-<a id="act2-s5-monte-s5-quarters"></a>
-
-## Companions' quarters
-
-Room `s5_quarters` · changed 26 Dec 2026
-
-On arrival
-
-![Companions' quarters, On arrival](../thumbs/act2_s5_monte/s5_quarters.webp)
-
-<details><summary>Whole room</summary>
-
-![Companions' quarters, whole room](../../previews/rooms/act2_s5_monte__s5_quarters.webp)
-
-</details>
-
-<a id="act2-s5-monte-s5-quarters-cinematic-cine-a2-s5-q1-invite"></a>
-
-### S5: What she owes him
-
-Cinematic `cine_a2_s5_q1_invite` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![S5: What she owes him, Cinematic 1/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q1_invite--1.webp)
-
-Cinematic 2/2
-
-![S5: What she owes him, Cinematic 2/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q1_invite--2.webp)
 
 <a id="act2-s5-monte-s5-research"></a>
 

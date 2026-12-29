@@ -2,7 +2,7 @@
 
 `test_wilderness` · [← all levels](../README.md) · [scene notes](../../scenes/test_wilderness.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52543105102/artifacts/18154531265)** (1.2 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158357071)** (1.2 MB, until 28 Jan 2027)
 
 <a id="test-wilderness-wild-clearing"></a>
 

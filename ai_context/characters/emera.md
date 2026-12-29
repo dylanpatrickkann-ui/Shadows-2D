@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/emera.char.json` · bio: `design/characters/emera.md` · speaker: `emera`
 
-Levels: act2_blue_rose_fall, act2_couronne_mist, act2_couronne_streets, act2_e1_first_camp, act2_e2_ostet, act2_e3_hopes_crossing, act2_e4_fourth_camp, act2_e5_veyrac, act2_tulio_ship_escape, emera_drone_bay, emera_lift_restaurant, fangs_point, level5_the_study, test_utilities · spoken lines: 9 · tracker: type=character, written=yes
+Levels: act2_blue_rose_fall, act2_couronne_mist, act2_couronne_streets, act2_e1_first_camp, act2_e2_ostet, act2_e3_hopes_crossing, act2_e4_fourth_camp, act2_e5_veyrac, act2_tulio_ship_escape, emera_drone_bay, emera_lift_restaurant, fangs_point, level5_the_study, test_utilities · spoken lines: 18 · tracker: type=character, written=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/emera.webp`
 
@@ -53,7 +53,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`bay_call`, `fp_sea_talk`, `l5_train_opening`
+`a2d_br_arrival`, `a2d_br_coast`, `a2d_br_vow`, `a2d_br_word`, `bay_call`, `fp_sea_talk`, `l5_train_opening`
 
 
 ## Retrieval

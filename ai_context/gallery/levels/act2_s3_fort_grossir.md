@@ -2,7 +2,37 @@
 
 `act2_s3_fort_grossir` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s3_fort_grossir.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929436822)** (9.9 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18156679152)** (9.9 MB, until 28 Jan 2027)
+
+<a id="act2-s3-fort-grossir-s3-yard"></a>
+
+## Central courtyard
+
+Room `s3_yard` · changed 29 Dec 2026
+
+On arrival
+
+![Central courtyard, On arrival](../thumbs/act2_s3_fort_grossir/s3_yard.webp)
+
+<details><summary>Whole room</summary>
+
+![Central courtyard, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_yard.webp)
+
+</details>
+
+<a id="act2-s3-fort-grossir-s3-yard-cinematic-cine-a2-s3-arrival"></a>
+
+### S3: arrival
+
+Cinematic `cine_a2_s3_arrival` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![S3: arrival, Cinematic 1/2](../thumbs/act2_s3_fort_grossir/cinematic--cine_a2_s3_arrival--1.webp)
+
+Cinematic 2/2
+
+![S3: arrival, Cinematic 2/2](../thumbs/act2_s3_fort_grossir/cinematic--cine_a2_s3_arrival--2.webp)
 
 <a id="act2-s3-fort-grossir-s3-tunnels"></a>
 
@@ -141,36 +171,6 @@ Encounter `s3_q1_second` · changed 29 Dec 2026
 Encounter
 
 ![s3_q1_second (construct_gunner, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_second.webp)
-
-<a id="act2-s3-fort-grossir-s3-yard"></a>
-
-## Central courtyard
-
-Room `s3_yard` · changed 26 Dec 2026
-
-On arrival
-
-![Central courtyard, On arrival](../thumbs/act2_s3_fort_grossir/s3_yard.webp)
-
-<details><summary>Whole room</summary>
-
-![Central courtyard, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_yard.webp)
-
-</details>
-
-<a id="act2-s3-fort-grossir-s3-yard-cinematic-cine-a2-s3-arrival"></a>
-
-### S3: arrival
-
-Cinematic `cine_a2_s3_arrival` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![S3: arrival, Cinematic 1/2](../thumbs/act2_s3_fort_grossir/cinematic--cine_a2_s3_arrival--1.webp)
-
-Cinematic 2/2
-
-![S3: arrival, Cinematic 2/2](../thumbs/act2_s3_fort_grossir/cinematic--cine_a2_s3_arrival--2.webp)
 
 <a id="act2-s3-fort-grossir-s3-command"></a>
 

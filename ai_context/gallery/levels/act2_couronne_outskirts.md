@@ -2,7 +2,47 @@
 
 `act2_couronne_outskirts` · [← all levels](../README.md) · [scene notes](../../scenes/act2_couronne_outskirts.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928283682)** (4.5 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158187351)** (4.5 MB, until 28 Jan 2027)
+
+<a id="act2-couronne-outskirts-co-gate"></a>
+
+## The outer gate
+
+Room `co_gate` · changed 29 Dec 2026
+
+On arrival
+
+![The outer gate, On arrival](../thumbs/act2_couronne_outskirts/co_gate.webp)
+
+<details><summary>Whole room</summary>
+
+![The outer gate, whole room](../../previews/rooms/act2_couronne_outskirts__co_gate.webp)
+
+</details>
+
+<a id="act2-couronne-outskirts-co-gate-encounter-co-gate-hold"></a>
+
+### co_gate_hold (beyond_crawler)
+
+Encounter `co_gate_hold` · changed 29 Dec 2026
+
+Encounter
+
+![co_gate_hold (beyond_crawler), Encounter](../thumbs/act2_couronne_outskirts/encounter--co_gate_hold.webp)
+
+<a id="act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-spider"></a>
+
+### 2.17: The child-faced thing
+
+Cinematic `cine_a2_co_gate_spider` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![2.17: The child-faced thing, Cinematic 1/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--1.webp)
+
+Cinematic 2/2
+
+![2.17: The child-faced thing, Cinematic 2/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--2.webp)
 
 <a id="act2-couronne-outskirts-co-streets"></a>
 
@@ -43,43 +83,3 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![2.17: arrival, Cinematic 2/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_arrival--2.webp)
-
-<a id="act2-couronne-outskirts-co-gate"></a>
-
-## The outer gate
-
-Room `co_gate` · changed 26 Dec 2026
-
-On arrival
-
-![The outer gate, On arrival](../thumbs/act2_couronne_outskirts/co_gate.webp)
-
-<details><summary>Whole room</summary>
-
-![The outer gate, whole room](../../previews/rooms/act2_couronne_outskirts__co_gate.webp)
-
-</details>
-
-<a id="act2-couronne-outskirts-co-gate-encounter-co-gate-hold"></a>
-
-### co_gate_hold (beyond_crawler)
-
-Encounter `co_gate_hold` · changed 29 Dec 2026
-
-Encounter
-
-![co_gate_hold (beyond_crawler), Encounter](../thumbs/act2_couronne_outskirts/encounter--co_gate_hold.webp)
-
-<a id="act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-spider"></a>
-
-### 2.17: The child-faced thing
-
-Cinematic `cine_a2_co_gate_spider` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![2.17: The child-faced thing, Cinematic 1/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--1.webp)
-
-Cinematic 2/2
-
-![2.17: The child-faced thing, Cinematic 2/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--2.webp)

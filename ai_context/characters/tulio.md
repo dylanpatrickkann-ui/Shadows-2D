@@ -2,13 +2,18 @@
 
 Kind: hero · master: `content/characters/tulio.char.json` · speaker: `tulio`
 
-Levels: test_utilities · spoken lines: 0 · tracker: type=character, written=yes
+Levels: act2_blue_rose_fall, test_utilities · spoken lines: 19 · tracker: type=character, written=yes
 
 Preview: none (no runtime frames or portraits yet)
 
 ## Runtime art packages (separate status tracks)
 
 _none_
+
+
+## Dialogue
+
+`a2d_br_tulio`, `a2d_br_vow`
 
 
 ## Retrieval

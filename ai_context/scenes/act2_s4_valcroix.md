@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_s4_valcroix.webp` (all rooms); per roo
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `s4_market` | Valcroix market | 1800×360 | civ_calais_02, civ_ardenne_05, civ_calais_08 | s4_memorial, s4_records, s4_hospital, s4_streets, s4_country | 7/1 |  |  |
+| `s4_market` | Valcroix market | 1800×360 | civ_calais_02, civ_ardenne_08, civ_calais_08 | s4_memorial, s4_records, s4_hospital, s4_streets, s4_country | 7/1 |  |  |
 | `s4_memorial` | Victory memorial | 1100×360 | civ_ardenne_10 | s4_market | 10/2 |  |  |
 | `s4_records` | Command and records | 900×360 | civ_ardenne_03 | s4_market | 10/5 |  |  |
 | `s4_hospital` | Medical centre | 1200×360 | civ_ardenne_01, haven_enlisted_guard | s4_market | 11/2 |  |  |

@@ -2,7 +2,37 @@
 
 `act2_s4_valcroix` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s4_valcroix.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52496218698/artifacts/18133603836)** (13.3 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158886060)** (13.3 MB, until 28 Jan 2027)
+
+<a id="act2-s4-valcroix-s4-market"></a>
+
+## Valcroix market
+
+Room `s4_market` · changed 29 Dec 2026
+
+On arrival
+
+![Valcroix market, On arrival](../thumbs/act2_s4_valcroix/s4_market.webp)
+
+<details><summary>Whole room</summary>
+
+![Valcroix market, whole room](../../previews/rooms/act2_s4_valcroix__s4_market.webp)
+
+</details>
+
+<a id="act2-s4-valcroix-s4-market-cinematic-cine-a2-s4-arrival"></a>
+
+### S4: arrival
+
+Cinematic `cine_a2_s4_arrival` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![S4: arrival, Cinematic 1/2](../thumbs/act2_s4_valcroix/cinematic--cine_a2_s4_arrival--1.webp)
+
+Cinematic 2/2
+
+![S4: arrival, Cinematic 2/2](../thumbs/act2_s4_valcroix/cinematic--cine_a2_s4_arrival--2.webp)
 
 <a id="act2-s4-valcroix-s4-waystation"></a>
 
@@ -65,36 +95,6 @@ Encounter `s4_q1_bastion` · changed 29 Dec 2026
 Encounter
 
 ![s4_q1_bastion (bulwark, construct_gunner), Encounter](../thumbs/act2_s4_valcroix/encounter--s4_q1_bastion.webp)
-
-<a id="act2-s4-valcroix-s4-market"></a>
-
-## Valcroix market
-
-Room `s4_market` · changed 26 Dec 2026
-
-On arrival
-
-![Valcroix market, On arrival](../thumbs/act2_s4_valcroix/s4_market.webp)
-
-<details><summary>Whole room</summary>
-
-![Valcroix market, whole room](../../previews/rooms/act2_s4_valcroix__s4_market.webp)
-
-</details>
-
-<a id="act2-s4-valcroix-s4-market-cinematic-cine-a2-s4-arrival"></a>
-
-### S4: arrival
-
-Cinematic `cine_a2_s4_arrival` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![S4: arrival, Cinematic 1/2](../thumbs/act2_s4_valcroix/cinematic--cine_a2_s4_arrival--1.webp)
-
-Cinematic 2/2
-
-![S4: arrival, Cinematic 2/2](../thumbs/act2_s4_valcroix/cinematic--cine_a2_s4_arrival--2.webp)
 
 <a id="act2-s4-valcroix-s4-memorial"></a>
 

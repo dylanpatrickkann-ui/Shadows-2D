@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/sophetia.char.json` · speaker: `sophetia`
 
-Levels: act2_blue_rose_fall, act2_blue_rose_wreck, act2_couronne_outskirts, act2_s1_refugee_camp, act2_s2_ardenne, act2_s3_fort_grossir, act2_s4_valcroix, act2_s5_monte, fangs_point, skyway_bar, test_utilities · spoken lines: 11 · tracker: type=character, written=yes, art_requested=partial
+Levels: act2_blue_rose_fall, act2_blue_rose_wreck, act2_couronne_outskirts, act2_s1_refugee_camp, act2_s2_ardenne, act2_s3_fort_grossir, act2_s4_valcroix, act2_s5_monte, fangs_point, skyway_bar, test_utilities · spoken lines: 31 · tracker: type=character, written=yes, art_requested=partial
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/sophetia.webp`
 
@@ -42,7 +42,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`fp_fall_talk`, `fp_gunship_talk`, `fp_hostage_talk`, `fp_knob_talk`, `fp_sea_talk`, `fp_split_talk`, `skyway_bar_talk`
+`a2d_br_arrival`, `a2d_br_coast`, `a2d_br_tulio`, `a2d_br_vow`, `fp_fall_talk`, `fp_gunship_talk`, `fp_hostage_talk`, `fp_knob_talk`, `fp_sea_talk`, `fp_split_talk`, `skyway_bar_talk`
 
 
 ## Retrieval

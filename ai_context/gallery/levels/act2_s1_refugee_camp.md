@@ -2,7 +2,51 @@
 
 `act2_s1_refugee_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s1_refugee_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929101432)** (6.9 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18157473806)** (6.9 MB, until 28 Jan 2027)
+
+<a id="act2-s1-refugee-camp-s1-camp"></a>
+
+## Refugee camp
+
+Room `s1_camp` · changed 29 Dec 2026
+
+On arrival
+
+![Refugee camp, On arrival](../thumbs/act2_s1_refugee_camp/s1_camp.webp)
+
+<details><summary>Whole room</summary>
+
+![Refugee camp, whole room](../../previews/rooms/act2_s1_refugee_camp__s1_camp.webp)
+
+</details>
+
+<a id="act2-s1-refugee-camp-s1-camp-cinematic-cine-a2-s1-arrival"></a>
+
+### S1: arrival
+
+Cinematic `cine_a2_s1_arrival` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![S1: arrival, Cinematic 1/2](../thumbs/act2_s1_refugee_camp/cinematic--cine_a2_s1_arrival--1.webp)
+
+Cinematic 2/2
+
+![S1: arrival, Cinematic 2/2](../thumbs/act2_s1_refugee_camp/cinematic--cine_a2_s1_arrival--2.webp)
+
+<a id="act2-s1-refugee-camp-s1-camp-cinematic-cine-a2-s1-q1-distribute"></a>
+
+### S1: Enough for everyone
+
+Cinematic `cine_a2_s1_q1_distribute` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![S1: Enough for everyone, Cinematic 1/2](../thumbs/act2_s1_refugee_camp/cinematic--cine_a2_s1_q1_distribute--1.webp)
+
+Cinematic 2/2
+
+![S1: Enough for everyone, Cinematic 2/2](../thumbs/act2_s1_refugee_camp/cinematic--cine_a2_s1_q1_distribute--2.webp)
 
 <a id="act2-s1-refugee-camp-s1-streets"></a>
 
@@ -55,50 +99,6 @@ Encounter `s1_q4_squatters` · changed 29 Dec 2026
 Encounter
 
 ![s1_q4_squatters (bandit, brigand, poacher), Encounter](../thumbs/act2_s1_refugee_camp/encounter--s1_q4_squatters.webp)
-
-<a id="act2-s1-refugee-camp-s1-camp"></a>
-
-## Refugee camp
-
-Room `s1_camp` · changed 26 Dec 2026
-
-On arrival
-
-![Refugee camp, On arrival](../thumbs/act2_s1_refugee_camp/s1_camp.webp)
-
-<details><summary>Whole room</summary>
-
-![Refugee camp, whole room](../../previews/rooms/act2_s1_refugee_camp__s1_camp.webp)
-
-</details>
-
-<a id="act2-s1-refugee-camp-s1-camp-cinematic-cine-a2-s1-arrival"></a>
-
-### S1: arrival
-
-Cinematic `cine_a2_s1_arrival` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![S1: arrival, Cinematic 1/2](../thumbs/act2_s1_refugee_camp/cinematic--cine_a2_s1_arrival--1.webp)
-
-Cinematic 2/2
-
-![S1: arrival, Cinematic 2/2](../thumbs/act2_s1_refugee_camp/cinematic--cine_a2_s1_arrival--2.webp)
-
-<a id="act2-s1-refugee-camp-s1-camp-cinematic-cine-a2-s1-q1-distribute"></a>
-
-### S1: Enough for everyone
-
-Cinematic `cine_a2_s1_q1_distribute` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![S1: Enough for everyone, Cinematic 1/2](../thumbs/act2_s1_refugee_camp/cinematic--cine_a2_s1_q1_distribute--1.webp)
-
-Cinematic 2/2
-
-![S1: Enough for everyone, Cinematic 2/2](../thumbs/act2_s1_refugee_camp/cinematic--cine_a2_s1_q1_distribute--2.webp)
 
 <a id="act2-s1-refugee-camp-s1-medical"></a>
 

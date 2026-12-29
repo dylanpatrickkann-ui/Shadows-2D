@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_s3_fort_grossir.webp` (all rooms); per
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `s3_yard` | Central courtyard | 1700×360 | civ_calais_02, civ_ardenne_05, civ_ardenne_02 | s3_command, s3_barracks, s3_towers, s3_gate, s3_siege | 16/1 |  |  |
+| `s3_yard` | Central courtyard | 1700×360 | civ_calais_02, civ_ardenne_08, civ_ardenne_02 | s3_command, s3_barracks, s3_towers, s3_gate, s3_siege | 16/1 |  |  |
 | `s3_command` | Command quarters | 900×360 | civ_ardenne_09 | s3_yard | 6/7 |  |  |
 | `s3_barracks` | Barracks and infirmary | 1200×360 | civ_ardenne_10, civ_ardenne_05 | s3_yard, s3_tunnels | 9/0 |  |  |
 | `s3_tunnels` | Maintenance tunnels | 1300×360 |  | s3_barracks, s3_stores | 1/3 |  |  |

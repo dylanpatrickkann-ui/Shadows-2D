@@ -17,7 +17,7 @@ Preview: `ai_context/previews/scenes/act2_couronne_outskirts.webp` (all rooms); 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
 | `co_streets` | Falling back | 1400×360 |  | co_gate | 10/2 |  |  |
-| `co_gate` | The outer gate | 1300×360 | civ_calais_02, civ_ardenne_05, civ_ardenne_07, civ_ardenne_08 |  | 9/2 |  |  |
+| `co_gate` | The outer gate | 1300×360 | civ_calais_02, civ_ardenne_08, civ_ardenne_07, civ_ardenne_08 |  | 9/2 |  |  |
 
 
 ## Runtime art loaded for this level (28.64 MB on disk, plus shared boot art)

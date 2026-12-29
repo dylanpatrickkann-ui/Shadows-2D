@@ -18,7 +18,7 @@ Preview: `ai_context/previews/scenes/act2_s5_monte.webp` (all rooms); per room `
 |---|---|---|---|---|---|---|---|
 | `s5_ride` | On the road | 1300×360 | civ_ostet_05 | s5_camp | 5/1 |  |  |
 | `s5_camp` | Monte's encampment | 1700×360 | civ_ardenne_10, civ_ardenne_02, civ_ardenne_09 | s5_quarters, s5_research, s5_command, s5_hills, s5_settlement | 17/0 |  |  |
-| `s5_quarters` | Companions' quarters | 1000×360 | civ_calais_02, civ_ardenne_05 | s5_camp | 10/4 |  |  |
+| `s5_quarters` | Companions' quarters | 1000×360 | civ_calais_02, civ_ardenne_08 | s5_camp | 10/4 |  |  |
 | `s5_research` | Research tent | 1000×360 | civ_ardenne_03 | s5_camp | 10/2 |  |  |
 | `s5_command` | Command tent | 900×360 | civ_ardenne_10, civ_ardenne_09 | s5_camp | 9/4 |  |  |
 | `s5_hills` | Leyline viewpoint, west | 1200×360 |  | s5_camp, s5_ridge, s5_lab | 6/1 |  |  |

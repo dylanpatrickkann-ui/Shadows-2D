@@ -1,153 +1,239 @@
-# The crow
+# The Crow
 
 `act2_alex_cell` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alex_cell.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928623668)** (0.8 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18156893698)** (2.9 MB, until 28 Jan 2027)
 
 <a id="act2-alex-cell-ac-church"></a>
 
-## A small church in Couronne
+## A church in Couronne
 
-Room `ac_church` · changed 26 Dec 2026
+Room `ac_church` · changed 29 Dec 2026
 
 <details><summary>Whole room</summary>
 
-![A small church in Couronne, whole room](../../previews/rooms/act2_alex_cell__ac_church.webp)
+![A church in Couronne, whole room](../../previews/rooms/act2_alex_cell__ac_church.webp)
 
 </details>
 
-<a id="act2-alex-cell-ac-church-cinematic-cine-a2-ac-arrival"></a>
+<a id="act2-alex-cell-ac-church-cinematic-cine-a2-ac-church"></a>
 
-### 2.05: arrival
+### 2.04: Couronne
 
-Cinematic `cine_a2_ac_arrival` · changed 26 Dec 2026
+Cinematic `cine_a2_ac_church` · changed 29 Dec 2026
 
-Cinematic 1/2
+Cinematic 1/3
 
-![2.05: arrival, Cinematic 1/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_arrival--1.webp)
+![2.04: Couronne, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--1.webp)
 
-Cinematic 2/2
+Cinematic 2/3
 
-![2.05: arrival, Cinematic 2/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_arrival--2.webp)
+![2.04: Couronne, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--2.webp)
+
+Cinematic 3/3
+
+![2.04: Couronne, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--3.webp)
 
 <a id="act2-alex-cell-ac-cell"></a>
 
-## The cell
+## A private chamber
 
-Room `ac_cell` · changed 26 Dec 2026
+Room `ac_cell` · changed 29 Dec 2026
 
 On arrival
 
-![The cell, On arrival](../thumbs/act2_alex_cell/ac_cell.webp)
+![A private chamber, On arrival](../thumbs/act2_alex_cell/ac_cell.webp)
+
+Later state
+
+![A private chamber, Later state](../thumbs/act2_alex_cell/ac_cell--later.webp)
 
 <details><summary>Whole room</summary>
 
-![The cell, whole room](../../previews/rooms/act2_alex_cell__ac_cell.webp)
+![A private chamber, whole room](../../previews/rooms/act2_alex_cell__ac_cell.webp)
 
 </details>
 
-<a id="act2-alex-cell-ac-cell-cinematic-cine-a2-ac-crow-voice"></a>
+<a id="act2-alex-cell-ac-cell-cinematic-cine-a2-ac-mirror"></a>
 
-### 2.05: Something answers
+### 2.05: the mirror
 
-Cinematic `cine_a2_ac_crow_voice` · changed 26 Dec 2026
+Cinematic `cine_a2_ac_mirror` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.05: the mirror, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_mirror--1.webp)
+
+Cinematic 2/3
+
+![2.05: the mirror, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_mirror--2.webp)
+
+Cinematic 3/3
+
+![2.05: the mirror, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_mirror--3.webp)
+
+<a id="act2-alex-cell-ac-cell-cinematic-cine-a2-ac-pact"></a>
+
+### 2.05: the pact
+
+Cinematic `cine_a2_ac_pact` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.05: the pact, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_pact--1.webp)
+
+Cinematic 2/3
+
+![2.05: the pact, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_pact--2.webp)
+
+Cinematic 3/3
+
+![2.05: the pact, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_pact--3.webp)
+
+<a id="act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step"></a>
+
+### 2.05: all places are one
+
+Cinematic `cine_a2_ac_step` · changed 29 Dec 2026
 
 Cinematic 1/2
 
-![2.05: Something answers, Cinematic 1/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_crow_voice--1.webp)
+![2.05: all places are one, Cinematic 1/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_step--1.webp)
 
 Cinematic 2/2
 
-![2.05: Something answers, Cinematic 2/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_crow_voice--2.webp)
+![2.05: all places are one, Cinematic 2/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_step--2.webp)
 
-<a id="act2-alex-cell-ac-cell-cinematic-cine-a2-ac-crow-yarth"></a>
+<a id="act2-alex-cell-ac-cell-cinematic-cine-a2-ac-summon"></a>
 
-### 2.05: The crow
+### 2.05: No Tepal Yarth
 
-Cinematic `cine_a2_ac_crow_yarth` · changed 26 Dec 2026
+Cinematic `cine_a2_ac_summon` · changed 29 Dec 2026
 
-Cinematic 1/2
+Cinematic 1/3
 
-![2.05: The crow, Cinematic 1/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_crow_yarth--1.webp)
+![2.05: No Tepal Yarth, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_summon--1.webp)
 
-Cinematic 2/2
+Cinematic 2/3
 
-![2.05: The crow, Cinematic 2/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_crow_yarth--2.webp)
+![2.05: No Tepal Yarth, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_summon--2.webp)
+
+Cinematic 3/3
+
+![2.05: No Tepal Yarth, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_summon--3.webp)
+
+<a id="act2-alex-cell-ac-cell-cinematic-cine-a2-ac-wall"></a>
+
+### 2.05: no hero
+
+Cinematic `cine_a2_ac_wall` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.05: no hero, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_wall--1.webp)
+
+Cinematic 2/3
+
+![2.05: no hero, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_wall--2.webp)
+
+Cinematic 3/3
+
+![2.05: no hero, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_wall--3.webp)
 
 <a id="act2-alex-cell-ac-skatepark"></a>
 
-## Skatepark, night
+## The skatepark
 
-Room `ac_skatepark` · changed 26 Dec 2026
+Room `ac_skatepark` · changed 29 Dec 2026
 
 On arrival
 
-![Skatepark, night, On arrival](../thumbs/act2_alex_cell/ac_skatepark.webp)
+![The skatepark, On arrival](../thumbs/act2_alex_cell/ac_skatepark.webp)
 
 <details><summary>Whole room</summary>
 
-![Skatepark, night, whole room](../../previews/rooms/act2_alex_cell__ac_skatepark.webp)
+![The skatepark, whole room](../../previews/rooms/act2_alex_cell__ac_skatepark.webp)
 
 </details>
 
+<a id="act2-alex-cell-ac-skatepark-cinematic-cine-a2-ac-lesson"></a>
+
+### 2.05: lesson one
+
+Cinematic `cine_a2_ac_lesson` · changed 29 Dec 2026
+
+Cinematic 1/2
+
+![2.05: lesson one, Cinematic 1/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_lesson--1.webp)
+
+Cinematic 2/2
+
+![2.05: lesson one, Cinematic 2/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_lesson--2.webp)
+
+<a id="act2-alex-cell-ac-skatepark-cinematic-cine-a2-ac-pilot"></a>
+
+### 2.05: a pilot
+
+Cinematic `cine_a2_ac_pilot` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.05: a pilot, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_pilot--1.webp)
+
+Cinematic 2/3
+
+![2.05: a pilot, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_pilot--2.webp)
+
+Cinematic 3/3
+
+![2.05: a pilot, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_pilot--3.webp)
+
 <a id="act2-alex-cell-ac-ward"></a>
 
-## Huxley: ward corridor
+## Huxley Medical Center
 
-Room `ac_ward` · changed 26 Dec 2026
+Room `ac_ward` · changed 29 Dec 2026
 
 On arrival
 
-![Huxley: ward corridor, On arrival](../thumbs/act2_alex_cell/ac_ward.webp)
+![Huxley Medical Center, On arrival](../thumbs/act2_alex_cell/ac_ward.webp)
 
 <details><summary>Whole room</summary>
 
-![Huxley: ward corridor, whole room](../../previews/rooms/act2_alex_cell__ac_ward.webp)
+![Huxley Medical Center, whole room](../../previews/rooms/act2_alex_cell__ac_ward.webp)
 
 </details>
 
 <a id="act2-alex-cell-ac-roserm"></a>
 
-## Huxley: Rose's room
+## Rose's room
 
-Room `ac_roserm` · changed 26 Dec 2026
-
-On arrival
-
-![Huxley: Rose's room, On arrival](../thumbs/act2_alex_cell/ac_roserm.webp)
-
-<details><summary>Whole room</summary>
-
-![Huxley: Rose's room, whole room](../../previews/rooms/act2_alex_cell__ac_roserm.webp)
-
-</details>
-
-<a id="act2-alex-cell-ac-roserm-cinematic-cine-a2-ac-crow-rose"></a>
-
-### 2.05: Rose
-
-Cinematic `cine_a2_ac_crow_rose` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![2.05: Rose, Cinematic 1/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_crow_rose--1.webp)
-
-Cinematic 2/2
-
-![2.05: Rose, Cinematic 2/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_crow_rose--2.webp)
-
-<a id="act2-alex-cell-ac-roof"></a>
-
-## Huxley: skiff dock
-
-Room `ac_roof` · changed 26 Dec 2026
+Room `ac_roserm` · changed 29 Dec 2026
 
 On arrival
 
-![Huxley: skiff dock, On arrival](../thumbs/act2_alex_cell/ac_roof.webp)
+![Rose's room, On arrival](../thumbs/act2_alex_cell/ac_roserm.webp)
 
 <details><summary>Whole room</summary>
 
-![Huxley: skiff dock, whole room](../../previews/rooms/act2_alex_cell__ac_roof.webp)
+![Rose's room, whole room](../../previews/rooms/act2_alex_cell__ac_roserm.webp)
 
 </details>
+
+<a id="act2-alex-cell-ac-roserm-cinematic-cine-a2-ac-rescue"></a>
+
+### 2.06: like a hawk
+
+Cinematic `cine_a2_ac_rescue` · changed 29 Dec 2026
+
+Cinematic 1/3
+
+![2.06: like a hawk, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_rescue--1.webp)
+
+Cinematic 2/3
+
+![2.06: like a hawk, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_rescue--2.webp)
+
+Cinematic 3/3
+
+![2.06: like a hawk, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_rescue--3.webp)
