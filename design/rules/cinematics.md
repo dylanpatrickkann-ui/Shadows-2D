@@ -191,6 +191,8 @@ Studio preview and the validator read identical data. Legacy cinematics are pass
   and waits until the player has advanced to node `until` (not entered: a later dialogue step starts there and runs its
   effects once) or the conversation ends. Lines advance only on player input; cues (`"node#N"`) still stage single lines.
   `speaker_shots` `{speaker: shot/focus step}` frames the active speaker when the speaker changes on a line with no cue.
+- Ropes (Godot only, 2026-12-29): `rope` (throw, tighten, slacken, cut or remove a rope of the room's `rigging`) and `traverse` (an actor crosses it hand over hand, `from` / `to`
+  as shares of its length; hands and ankles follow the rope's own curve). The page steps over both.
 - Compiled away by `tools/cinefx.py`: `enter` (show, place at `from`, move), `leave` (move, hide), `camera_marker`, and
   `"to": "<marker>"` on `walk` / `move` / `place`.
 

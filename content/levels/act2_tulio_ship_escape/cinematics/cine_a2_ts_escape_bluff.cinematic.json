@@ -3,24 +3,607 @@
  "id": "cine_a2_ts_escape_bluff",
  "title": "2.07: The bluff",
  "room": "ts_deck",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ts_escape_bluff",
  "actors": {
   "hero": {
    "ref": "hero"
+  },
+  "h0": {
+   "ref": "npc",
+   "npc": "ts_hand0"
+  },
+  "h1": {
+   "ref": "npc",
+   "npc": "ts_hand1"
+  },
+  "h2": {
+   "ref": "npc",
+   "npc": "ts_hand2"
+  },
+  "h3": {
+   "ref": "npc",
+   "npc": "ts_hand3"
+  },
+  "h4": {
+   "ref": "npc",
+   "npc": "ts_hand4"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "ts_emera_deck"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "ts_tulio"
+  }
+ },
+ "poses": {
+  "r0": {
+   "atlas": "crew_bosun",
+   "frames": [
+    "crew_bosun__idle0"
+   ],
+   "shadow": true,
+   "motion": "run"
+  },
+  "r1": {
+   "atlas": "crew_ginger",
+   "frames": [
+    "crew_ginger__idle0"
+   ],
+   "shadow": true,
+   "motion": "run"
+  },
+  "r2": {
+   "atlas": "crew_grey",
+   "frames": [
+    "crew_grey__idle0"
+   ],
+   "shadow": true,
+   "motion": "run"
+  },
+  "r3": {
+   "atlas": "crew_shaved",
+   "frames": [
+    "crew_shaved__idle0"
+   ],
+   "shadow": true,
+   "motion": "run"
+  },
+  "r4": {
+   "atlas": "crew_dark",
+   "frames": [
+    "crew_dark__idle0"
+   ],
+   "shadow": true,
+   "motion": "run"
+  },
+  "st0": {
+   "atlas": "crew_bosun",
+   "frames": [
+    "crew_bosun__idle0"
+   ],
+   "shadow": true,
+   "motion": "startle"
+  },
+  "st1": {
+   "atlas": "crew_ginger",
+   "frames": [
+    "crew_ginger__idle0"
+   ],
+   "shadow": true,
+   "motion": "startle"
+  },
+  "st2": {
+   "atlas": "crew_grey",
+   "frames": [
+    "crew_grey__idle0"
+   ],
+   "shadow": true,
+   "motion": "startle"
+  },
+  "st3": {
+   "atlas": "crew_shaved",
+   "frames": [
+    "crew_shaved__idle0"
+   ],
+   "shadow": true,
+   "motion": "startle"
+  },
+  "st4": {
+   "atlas": "crew_dark",
+   "frames": [
+    "crew_dark__idle0"
+   ],
+   "shadow": true,
+   "motion": "startle"
+  },
+  "m_ready": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__mount0"
+   ],
+   "shadow": false
+  },
+  "m_reach": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__mount1"
+   ],
+   "shadow": false
+  },
+  "m_hang": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__mount2"
+   ],
+   "shadow": false
+  },
+  "m_swing": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__mount3"
+   ],
+   "shadow": false,
+   "mirror": true
+  },
+  "m_cross": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__cross0",
+    "emera_rope__cross1",
+    "emera_rope__cross2",
+    "emera_rope__cross3"
+   ],
+   "shadow": false,
+   "fps": 5
+  },
+  "m_let": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__land0"
+   ],
+   "shadow": false
+  },
+  "m_drop": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__land1"
+   ],
+   "shadow": false
+  },
+  "m_fall": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__land2"
+   ],
+   "shadow": false
+  },
+  "m_land": {
+   "atlas": "emera_rope",
+   "frames": [
+    "emera_rope__land3"
+   ],
+   "shadow": false
+  },
+  "t_shout": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk1"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "place": {
+    "actor": "hero",
+    "x": 136,
+    "y": 312,
+    "face": "right"
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "emera",
+    "x": 168,
+    "y": 290,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 236,
+    "y": 300,
+    "h": 44,
+    "zoom": 1.7,
+    "frame_y": 0.5,
+    "move": 0.9
+   }
+  },
+  {
+   "hold": 0.8
   }
  ],
+ "cues": {
+  "n0": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_shout"
+    }
+   },
+   {
+    "shake": {
+     "amp": 0.7,
+     "t": 0.3
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "hold": 0.0
+      },
+      {
+       "pose": {
+        "actor": "h0",
+        "pose": "st0"
+       }
+      },
+      {
+       "hold": 0.55
+      },
+      {
+       "pose": {
+        "actor": "h0",
+        "pose": "r0"
+       }
+      },
+      {
+       "move": {
+        "actor": "h0",
+        "x": 116,
+        "y": 292,
+        "t": 1.5,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "hide": {
+        "actor": "h0"
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.12
+      },
+      {
+       "pose": {
+        "actor": "h1",
+        "pose": "st1"
+       }
+      },
+      {
+       "hold": 0.55
+      },
+      {
+       "pose": {
+        "actor": "h1",
+        "pose": "r1"
+       }
+      },
+      {
+       "move": {
+        "actor": "h1",
+        "x": 116,
+        "y": 293,
+        "t": 1.72,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "hide": {
+        "actor": "h1"
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.24
+      },
+      {
+       "pose": {
+        "actor": "h2",
+        "pose": "st2"
+       }
+      },
+      {
+       "hold": 0.55
+      },
+      {
+       "pose": {
+        "actor": "h2",
+        "pose": "r2"
+       }
+      },
+      {
+       "move": {
+        "actor": "h2",
+        "x": 116,
+        "y": 294,
+        "t": 1.94,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "hide": {
+        "actor": "h2"
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.36
+      },
+      {
+       "pose": {
+        "actor": "h3",
+        "pose": "st3"
+       }
+      },
+      {
+       "hold": 0.55
+      },
+      {
+       "pose": {
+        "actor": "h3",
+        "pose": "r3"
+       }
+      },
+      {
+       "move": {
+        "actor": "h3",
+        "x": 116,
+        "y": 295,
+        "t": 2.16,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "hide": {
+        "actor": "h3"
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.48
+      },
+      {
+       "pose": {
+        "actor": "h4",
+        "pose": "st4"
+       }
+      },
+      {
+       "hold": 0.55
+      },
+      {
+       "pose": {
+        "actor": "h4",
+        "pose": "r4"
+       }
+      },
+      {
+       "move": {
+        "actor": "h4",
+        "x": 116,
+        "y": 296,
+        "t": 2.38,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "hide": {
+        "actor": "h4"
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": null
+    }
+   }
+  ],
+  "n0#2": [
+   {
+    "shot": {
+     "x": 700,
+     "y": 300,
+     "h": 44,
+     "zoom": 1.5,
+     "frame_y": 0.5,
+     "move": 2.2
+    }
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 560,
+     "y": 320,
+     "t": 1.0,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 826,
+     "y": 302,
+     "t": 1.9,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "shot": {
+     "x": 930,
+     "y": 300,
+     "h": 46,
+     "zoom": 1.9,
+     "frame_y": 0.5,
+     "move": 1.4
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "m_ready"
+    }
+   },
+   {
+    "hold": 0.35
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "m_reach"
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "traverse": {
+     "actor": "emera",
+     "rope": "tow",
+     "from": 0.1,
+     "to": 0.12,
+     "t": 0.45,
+     "pose": "m_hang",
+     "face": "right"
+    }
+   },
+   {
+    "traverse": {
+     "actor": "emera",
+     "rope": "tow",
+     "from": 0.12,
+     "to": 0.4,
+     "t": 0.7,
+     "pose": "m_swing",
+     "face": "right",
+     "turn": 0.5
+    }
+   },
+   {
+    "traverse": {
+     "actor": "emera",
+     "rope": "tow",
+     "from": 0.4,
+     "to": 0.9,
+     "t": 2.6,
+     "pose": "m_cross",
+     "face": "right",
+     "ease": "linear"
+    }
+   },
+   {
+    "traverse": {
+     "actor": "emera",
+     "rope": "tow",
+     "from": 0.9,
+     "to": 0.93,
+     "t": 0.35,
+     "pose": "m_let",
+     "face": "right"
+    }
+   },
+   {
+    "traverse": {
+     "actor": "emera",
+     "rope": "tow",
+     "from": 0.93,
+     "to": 0.95,
+     "t": 0.4,
+     "pose": "m_drop",
+     "face": "right"
+    }
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 1060,
+     "y": 300.5,
+     "h": 4,
+     "t": 0.35,
+     "pose": "m_fall",
+     "face": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "m_land"
+    }
+   },
+   {
+    "hold": 0.5
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 1126,
+     "y": 300.5,
+     "h": 4,
+     "t": 1.0,
+     "face": "right"
+    }
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "left"
+    }
+   }
+  ]
+ },
  "outro": [
   {
    "hold": 0.3
+  },
+  {
+   "shot": {
+    "x": 640,
+    "y": 300,
+    "h": 44,
+    "zoom": 1.4,
+    "frame_y": 0.5,
+    "move": 1.2
+   }
+  },
+  {
+   "hold": 1.2
   }
  ],
  "end": [
@@ -31,6 +614,10 @@
    }
   }
  ],
- "dialogue": "a2d_ts_escape_bluff",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: crew scatter; Emera on the rope."
+ "release": {
+  "x": 560,
+  "y": 312,
+  "face": "right"
+ },
+ "notes": "Five men with pistols and blades; the threat of a bomb that does not exist sends them below to the rum. Emera crosses first. No bomb is shown. The pistols are a stand-in drawn in code (no approved art). Words are placeholders."
 }

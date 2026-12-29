@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched. 2026-12-05 art handoffs: Tim (arkham_tim), medical staff, Study six-subject session (study_* casts), Haven military library. Status \"library\" = imported reusable art with no placement; \"archived\" = removed from play, design kept.",
-  "updated": "2026-12-24",
+  "updated": "2026-12-29",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -5590,6 +5590,171 @@
       },
       "review_notes": "Integrated 2026-12-24 in cine_fp_airship, cine_fp_plummet, cine_fp_falling and cine_fp_splashdown.",
       "visual_debt": []
+    },
+    {
+      "id": "tulio_narrative",
+      "character_id": "tulio",
+      "outfit": "captain",
+      "package": "idle 4, walk 8, run 8, talk 4, sword and stumble 12, six portraits",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/10_ts05a_tulio_master_braided_beard.png",
+          "sha256": "32bb5716e7b70df2779ea798443a53584ecd75d775d56fd2ce505cd974d4d68b",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/11_ts05b_idle_walk.png",
+          "sha256": "7f7705cc202fb55c08617881db6f2391b7728338e60fc1da5fe50d00347e2a27",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/12_ts05c_run_dialogue.png",
+          "sha256": "51fe3c3e8d4eec016f9d9bcfdf9a816c8a221589ee94834e950f131e971556be",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/13_ts05d_sword_confront_stumble.png",
+          "sha256": "650cadea4f49b264e56c893c77ce74a480e2d1852b4fb9ed205d4c6d1b42d7d3",
+          "handoff_status": "approved_with_frame_exclusion"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/14_ts05d_f09_approved_replacement.png",
+          "sha256": "a1e50ab32bd38ed02fb40146bee5c409797f2d5af2468101ab6912805ea6485e",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/15_ts05e_dialogue_portraits.png",
+          "sha256": "284cba3250ddf9df904480f12319b182b08c5d49716f55004f5e0b7f56f1abd7",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/tulio_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#tulio_cast",
+        "manifest": "art/requests/tulio_cast_2026_12_28.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 72,
+      "atlas_density": 4,
+      "approval": {
+        "date": "2026-12-28",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Original frame 9 of TS-05D is not cut; TS-05D-F09 takes its place. Height is measured sole to crown, hat and feather above it.",
+      "visual_debt": [
+        "combat drawings for B02 (fencing, wind magic) are a separate package"
+      ]
+    },
+    {
+      "id": "evan_tow_rope",
+      "character_id": "evan",
+      "outfit": "street clothes",
+      "package": "mount 4, cross 4, land 4",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/07_traversal/22_ts08a_evan_tow_rope.png",
+          "sha256": "867eb8a09cf33705f1e9e0f31c5ac1bc9858a1587826cc74f8466f8da724acca",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/tow_rope_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#tow_rope_cast",
+        "manifest": "art/requests/tulio_cast_2026_12_28.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-28",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Hands and ankle are recorded per frame and placed on the rope.",
+      "visual_debt": []
+    },
+    {
+      "id": "emera_tow_rope",
+      "character_id": "emera",
+      "outfit": "canonical",
+      "package": "mount 4, cross 4, land 4",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/07_traversal/23_ts08b_emera_tow_rope.png",
+          "sha256": "018839cc7cd8cfa71628663b7a7a852f3c21de1c0a0348717fce69467a6ae49a",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/tow_rope_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#tow_rope_cast",
+        "manifest": "art/requests/tulio_cast_2026_12_28.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 67,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-28",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Hands and ankle are recorded per frame and placed on the rope.",
+      "visual_debt": []
+    },
+    {
+      "id": "imperial_humanoid_rig",
+      "character_id": "tulio_crew",
+      "outfit": "sailors",
+      "package": "modular bodies lean, heavy, clothed; 8 heads, 4 accessories",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/05_crew/16_ts06a_three_sailor_masters.png",
+          "sha256": "1bf1600a55788a76e6c58a48d41b0188abc54e233f274eb86b0af4aa0a14755a",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/05_crew/17_ts06b_heads_accessories.png",
+          "sha256": "b2ac6a7bc2a36a1ee0180e460a47e0051cd35d763e1486fea866a73ae430f99c",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/05_crew/18_ts06c_lean_body_rig.png",
+          "sha256": "d4ac040aeea0289017d2e493125f62d532ff701f5c485d61fd8c31dfa0a0a173",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/05_crew/19_ts06d_heavy_body_rig.png",
+          "sha256": "eb8a4e9d5c7548eaf1a980345e7dbf98c13840034a230eb8078cd6a11726c807",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/tulio_ship_2026_12_28/original_pngs/05_crew/20_ts06e_clothed_body_rig.png",
+          "sha256": "a11bbbf87b29ab3b9d0d30d7dbb80fee3f0a2d685c0052a198e48f3f0a6e9af5",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/imperial_humanoid_atlas.webp",
+        "meta": "art/atlases/prototype/imperial_humanoid.json",
+        "manifest": "art/requests/imperial_humanoid_2026_12_28.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 70,
+      "atlas_density": 4,
+      "approval": {
+        "date": "2026-12-28",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging not yet reviewed"
+      },
+      "review_notes": "Rig and motions: content/rigs/imperial_humanoid.rig.json; people: content/rigs/tulio_crew.people.json.",
+      "visual_debt": [
+        "pistols are drawn by code until art exists"
+      ]
     }
   ],
   "scene_animation_debt": [

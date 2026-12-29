@@ -160,7 +160,12 @@ func room_art(w, R) -> Dictionary:
 		if P.composite:
 			out[str(P.composite["image"]).trim_prefix("@asset:")] = false
 	for n in R.npcs:
-		if n.sheet:
+		if n.sheet and w.rigs.has(n.sheet):       # loose parts: one small kit for everybody
+			var q: Dictionary = w.rigs.people[n.sheet]
+			_kit(out, q["rig"]["prefix"] + q["man"]["build"] + "_torso")
+			for side in q["man"].get("hold", {}):
+				_kit(out, q["man"]["hold"][side].get("frame"))
+		elif n.sheet:
 			_sheet(out, "nsh", n.sheet)
 	for en in R.encounters:
 		for wv in en["d"].get("waves", []):

@@ -1,0 +1,1616 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "tulio_ship_2026_12_28",
+ "density": 6,
+ "library": "art/sheets/tulio_ship",
+ "_notes": "Tulio's ship, approved 2026-12-28. ts_* = the vessel from outside, every part on one origin (near rim amidships, 90 ft = 1050 logical px); tsd_* = the same boards at the size of people, for rooms; brw_* = what is left of the Blue Rose. Hull from tools/derive_tulio_ship.py.",
+ "sources": {
+  "hull": {
+   "path": "art/sheets/tulio_ship/derived/hull_open.png",
+   "sha256": "09f1b5057ed79976c0cc122d7bce83de00bbbc3ef9dd638a26945e2fcee30bc9",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "house": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/01_ship/03_ts01c_cabin_stairs_rails.png",
+   "sha256": "b109dc31d3ab72eb9f714e10f52ad08eba83ad19481dc7846b6b588d01474eba",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "rigging": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/01_ship/04_ts01d_masts_sails_rigging.png",
+   "sha256": "a4c19097e448c867b2753a519066a76d96194de86292fc5bd8bfb091eb7b2955",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "helm": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/01_ship/05_ts01e_helm_mooring_props.png",
+   "sha256": "84c2f372fa8e46c50e34f73c4460e7df2f83a283f95ed73da17043b931c67c8b",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "deck": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/02_deck/06_ts02a_playable_deck_strip.png",
+   "sha256": "a9dfdcf651687b02d17db8fbcfd6fc13db1a5789757f369e154cc2999e789116",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "structure": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/03_below_deck/07_ts03a_interior_structure.png",
+   "sha256": "4186bbabc3fc02ef7b0deee09a9d89b39d2168cefd92bf442f99b9f19ff5a3c2",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "states": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/03_below_deck/08_ts03b_door_hatch_plank_states.png",
+   "sha256": "7c12740f0baf3977c67e2230961c2b3cc7740cc7bfa3b1317a2ad1c37f0b2eef",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "furnish": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/03_below_deck/09_ts03c_furnishings.png",
+   "sha256": "14f16edb89c484bfd81f46a7775cd86077a7f11a671978e7bcd281c01314674b",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "wreck": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/25_ts09b_blue_rose_destroyed_debris.png",
+   "sha256": "fcd8155658fdec60c298df608ece7f4575209edc059cc99c6dc5c9b7d68b144e",
+   "matte": "magenta",
+   "despill_edge": 3
+  }
+ },
+ "kits": [
+  {
+   "id": "tulio_ship",
+   "atlas": "art/atlases/prototype/tulio_ship_atlas.webp",
+   "json": "art/atlases/prototype/tulio_ship.json",
+   "im": 71,
+   "density": 4,
+   "native_max": 4,
+   "notes": "Schooner seen from outside, parts on one shared origin.",
+   "pieces": [
+    {
+     "id": "ts_hull",
+     "source": "hull",
+     "rect": [
+      24,
+      379,
+      1626,
+      297
+     ],
+     "scale": 0.648949,
+     "keep": "canvas",
+     "pivot": [
+      526.947,
+      105.13
+     ],
+     "role": "vehicle",
+     "notes": "bare hull and deck without the painted grate; every other part registers to it"
+    },
+    {
+     "id": "ts_house",
+     "source": "house",
+     "rect": [
+      273,
+      75,
+      726,
+      364
+     ],
+     "scale": 0.343943,
+     "keep": "canvas",
+     "pivot": [
+      -235.679,
+      146.838
+     ],
+     "role": "vehicle",
+     "notes": "stern deckhouse, door and roof; 1.1 x the master so that its door takes a person"
+    },
+    {
+     "id": "ts_stairs",
+     "source": "house",
+     "rect": [
+      1222,
+      10,
+      344,
+      453
+     ],
+     "scale": 0.309549,
+     "keep": "canvas",
+     "pivot": [
+      -151.808,
+      159.797
+     ],
+     "role": "vehicle",
+     "notes": "steps to the quarterdeck"
+    },
+    {
+     "id": "ts_rail_near_bow",
+     "source": "house",
+     "rect": [
+      66,
+      699,
+      603,
+      165
+     ],
+     "scale": 0.324475,
+     "keep": "canvas",
+     "pivot": [
+      450.046,
+      79.259
+     ],
+     "role": "vehicle",
+     "shear": 0.13
+    },
+    {
+     "id": "ts_rail_near_mid",
+     "source": "house",
+     "rect": [
+      42,
+      522,
+      886,
+      103
+     ],
+     "scale": 0.324475,
+     "keep": "canvas",
+     "pivot": [
+      262.824,
+      34.608
+     ],
+     "role": "vehicle",
+     "shear": 0.022
+    },
+    {
+     "id": "ts_rail_near_aft",
+     "source": "house",
+     "rect": [
+      1026,
+      526,
+      452,
+      100
+     ],
+     "scale": 0.324475,
+     "keep": "canvas",
+     "pivot": [
+      -98.64,
+      32.026
+     ],
+     "role": "vehicle",
+     "notes": "two bays; the gap before it is the boarding gate",
+     "shear": -0.035
+    },
+    {
+     "id": "ts_rail_far_a",
+     "source": "house",
+     "rect": [
+      42,
+      522,
+      886,
+      103
+     ],
+     "scale": 0.298517,
+     "keep": "canvas",
+     "pivot": [
+      400.921,
+      123.271
+     ],
+     "role": "vehicle",
+     "shear": -0.02
+    },
+    {
+     "id": "ts_rail_far_b",
+     "source": "house",
+     "rect": [
+      42,
+      522,
+      886,
+      103
+     ],
+     "scale": 0.298517,
+     "keep": "canvas",
+     "pivot": [
+      143.937,
+      125.908
+     ],
+     "role": "vehicle",
+     "shear": -0.01
+    },
+    {
+     "id": "ts_rail_far_c",
+     "source": "house",
+     "rect": [
+      42,
+      522,
+      886,
+      103
+     ],
+     "scale": 0.298517,
+     "keep": "canvas",
+     "pivot": [
+      -113.047,
+      125.299
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_rail_roof_far",
+     "source": "house",
+     "rect": [
+      1026,
+      526,
+      700,
+      100
+     ],
+     "scale": 0.285538,
+     "keep": "canvas",
+     "pivot": [
+      -267.315,
+      167.663
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_rail_roof_near",
+     "source": "house",
+     "rect": [
+      788,
+      753,
+      301,
+      106
+     ],
+     "scale": 0.311496,
+     "keep": "canvas",
+     "pivot": [
+      -236.529,
+      144.716
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_rail_roof_stern",
+     "source": "house",
+     "rect": [
+      1237,
+      664,
+      466,
+      202
+     ],
+     "scale": 0.311496,
+     "keep": "canvas",
+     "pivot": [
+      -326.136,
+      174.619
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_mast_fore",
+     "source": "rigging",
+     "rect": [
+      116,
+      100,
+      95,
+      666
+     ],
+     "scale": 0.752781,
+     "keep": "canvas",
+     "pivot": [
+      272.896,
+      536.889
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_mast_main",
+     "source": "rigging",
+     "rect": [
+      311,
+      14,
+      104,
+      753
+     ],
+     "scale": 0.713844,
+     "keep": "canvas",
+     "pivot": [
+      -88.776,
+      574.19
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_bowsprit",
+     "source": "rigging",
+     "rect": [
+      922,
+      835,
+      357,
+      49
+     ],
+     "scale": 0.616502,
+     "keep": "canvas",
+     "pivot": [
+      650.506,
+      120.819
+     ],
+     "role": "vehicle",
+     "rotate": -12,
+     "mirror": true
+    },
+    {
+     "id": "ts_boom_fore",
+     "source": "rigging",
+     "rect": [
+      38,
+      852,
+      505,
+      30
+     ],
+     "scale": 0.408838,
+     "keep": "canvas",
+     "pivot": [
+      234.705,
+      170.927
+     ],
+     "role": "vehicle",
+     "rotate": 7.1
+    },
+    {
+     "id": "ts_boom_main",
+     "source": "rigging",
+     "rect": [
+      38,
+      852,
+      505,
+      30
+     ],
+     "scale": 0.616502,
+     "keep": "canvas",
+     "pivot": [
+      -124.64,
+      236.799
+     ],
+     "role": "vehicle",
+     "rotate": 8.8
+    },
+    {
+     "id": "ts_gaff_fore",
+     "source": "rigging",
+     "rect": [
+      571,
+      757,
+      382,
+      138
+     ],
+     "scale": 0.558096,
+     "keep": "canvas",
+     "pivot": [
+      255.819,
+      529.881
+     ],
+     "role": "vehicle",
+     "erase": [
+      [
+       915,
+       835,
+       60,
+       60
+      ]
+     ],
+     "rotate": 11.6
+    },
+    {
+     "id": "ts_gaff_main",
+     "source": "rigging",
+     "rect": [
+      571,
+      757,
+      382,
+      138
+     ],
+     "scale": 0.811187,
+     "keep": "canvas",
+     "pivot": [
+      -108.485,
+      584.799
+     ],
+     "role": "vehicle",
+     "erase": [
+      [
+       915,
+       835,
+       60,
+       60
+      ]
+     ],
+     "rotate": 7.9
+    },
+    {
+     "id": "ts_sail_fore",
+     "source": "rigging",
+     "rect": [
+      435,
+      141,
+      557,
+      522
+     ],
+     "scale": 0.778739,
+     "keep": "canvas",
+     "pivot": [
+      480.482,
+      516.174
+     ],
+     "role": "vehicle",
+     "anchors": {
+      "throat": [
+       254.65,
+       96.56
+      ],
+      "peak": [
+       419.74,
+       3.89
+      ],
+      "clew": [
+       430.64,
+       349.65
+      ],
+      "tack": [
+       2.34,
+       403.39
+      ]
+     },
+     "notes": "cloth: the game bends it (prop field \"cloth\"); throat to peak and tack to clew are its spars"
+    },
+    {
+     "id": "ts_sail_main",
+     "source": "rigging",
+     "rect": [
+      1017,
+      36,
+      591,
+      616
+     ],
+     "scale": 0.648949,
+     "keep": "canvas",
+     "pivot": [
+      -39.586,
+      567.831
+     ],
+     "role": "vehicle",
+     "anchors": {
+      "throat": [
+       97.99,
+       134.33
+      ],
+      "peak": [
+       370.55,
+       3.89
+      ],
+      "clew": [
+       380.93,
+       338.75
+      ],
+      "tack": [
+       3.24,
+       397.16
+      ]
+     },
+     "erase": [
+      [
+       1327,
+       628,
+       110,
+       40
+      ]
+     ],
+     "notes": "see ts_sail_fore"
+    },
+    {
+     "id": "ts_shroud_fore",
+     "source": "rigging",
+     "rect": [
+      1327,
+      634,
+      93,
+      286
+     ],
+     "scale": 0.746292,
+     "keep": "canvas",
+     "pivot": [
+      213.439,
+      223.336
+     ],
+     "role": "vehicle",
+     "matte_opts": {
+      "despill_edge": 8
+     }
+    },
+    {
+     "id": "ts_shroud_main",
+     "source": "rigging",
+     "rect": [
+      1327,
+      634,
+      93,
+      286
+     ],
+     "scale": 0.746292,
+     "keep": "canvas",
+     "pivot": [
+      -142.185,
+      225.932
+     ],
+     "role": "vehicle",
+     "matte_opts": {
+      "despill_edge": 8
+     }
+    },
+    {
+     "id": "ts_rudder",
+     "source": "helm",
+     "rect": [
+      24,
+      458,
+      252,
+      414
+     ],
+     "scale": 0.272559,
+     "keep": "canvas",
+     "pivot": [
+      -439.196,
+      11.577
+     ],
+     "role": "vehicle",
+     "notes": "hinged on the sternpost; blade aft",
+     "mirror": true
+    },
+    {
+     "id": "ts_anchor",
+     "source": "helm",
+     "rect": [
+      348,
+      495,
+      218,
+      345
+     ],
+     "scale": 0.220643,
+     "keep": "canvas",
+     "pivot": [
+      396.326,
+      33.421
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_column_small",
+     "source": "helm",
+     "rect": [
+      606,
+      20,
+      201,
+      419
+     ],
+     "scale": 0.140173,
+     "keep": "canvas",
+     "pivot": [
+      -384.438,
+      178.02
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_column_broken_small",
+     "source": "helm",
+     "rect": [
+      935,
+      149,
+      200,
+      290
+     ],
+     "scale": 0.140173,
+     "keep": "canvas",
+     "pivot": [
+      -384.438,
+      159.937
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_wheel_small",
+     "source": "helm",
+     "rect": [
+      97,
+      31,
+      393,
+      394
+     ],
+     "scale": 0.127194,
+     "keep": "canvas",
+     "pivot": [
+      -369.758,
+      186.646
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_hatch_small",
+     "source": "states",
+     "rect": [
+      213,
+      483,
+      599,
+      181
+     ],
+     "scale": 0.175216,
+     "keep": "canvas",
+     "pivot": [
+      30.501,
+      56.744
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_coil_small",
+     "source": "rigging",
+     "rect": [
+      1484,
+      819,
+      112,
+      83
+     ],
+     "scale": 0.324475,
+     "keep": "canvas",
+     "pivot": [
+      112.917,
+      45.102
+     ],
+     "role": "vehicle"
+    },
+    {
+     "id": "ts_tow_ring",
+     "source": "helm",
+     "rect": [
+      1528,
+      558,
+      193,
+      257
+     ],
+     "scale": 0.084363,
+     "keep": "canvas",
+     "pivot": [
+      -495.486,
+      46.666
+     ],
+     "role": "vehicle"
+    }
+   ]
+  },
+  {
+   "id": "tulio_ship_rooms",
+   "atlas": "art/atlases/prototype/tulio_ship_rooms_atlas.webp",
+   "json": "art/atlases/prototype/tulio_ship_rooms.json",
+   "im": 72,
+   "density": 6,
+   "native_max": 6,
+   "notes": "Deck, quarterdeck, below decks and their moving parts at the size of people.",
+   "pieces": [
+    {
+     "id": "tsd_deck",
+     "source": "deck",
+     "rect": [
+      0,
+      196,
+      2172,
+      436
+     ],
+     "scale": 0.64,
+     "keep": "canvas",
+     "role": "floor",
+     "notes": "playable deck between its two rail caps; pivot = far edge of the planks, left end",
+     "pivot": [
+      0.0,
+      19.2
+     ]
+    },
+    {
+     "id": "tsd_edge",
+     "source": "deck",
+     "rect": [
+      0,
+      196,
+      344,
+      30
+     ],
+     "scale": 0.64,
+     "keep": "canvas",
+     "role": "prop",
+     "rotate": 90,
+     "notes": "bulwark cap across the end of a deck; from the deck strip itself"
+    },
+    {
+     "id": "tsd_deck_b",
+     "source": "deck",
+     "rect": [
+      0,
+      196,
+      2172,
+      436
+     ],
+     "scale": 0.64,
+     "keep": "canvas",
+     "role": "floor",
+     "mirror": true,
+     "notes": "the same strip turned over, so that the two meet on the same pixels",
+     "pivot": [
+      0.0,
+      19.2
+     ]
+    },
+    {
+     "id": "tsd_rail_long",
+     "source": "house",
+     "rect": [
+      42,
+      522,
+      886,
+      103
+     ],
+     "scale": 0.4,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      177.2,
+      39.2
+     ]
+    },
+    {
+     "id": "tsd_rail_mid",
+     "source": "house",
+     "rect": [
+      1026,
+      526,
+      700,
+      100
+     ],
+     "scale": 0.4,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      140.0,
+      37.6
+     ]
+    },
+    {
+     "id": "tsd_rail_gap",
+     "source": "house",
+     "rect": [
+      788,
+      753,
+      301,
+      106
+     ],
+     "scale": 0.4,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      60.0,
+      40.8
+     ]
+    },
+    {
+     "id": "tsd_rail_stern",
+     "source": "house",
+     "rect": [
+      1237,
+      664,
+      466,
+      202
+     ],
+     "scale": 0.4,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      11.2,
+      78.4
+     ]
+    },
+    {
+     "id": "tsd_house",
+     "source": "house",
+     "rect": [
+      273,
+      75,
+      726,
+      364
+     ],
+     "scale": 0.42,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      4.62,
+      150.78
+     ]
+    },
+    {
+     "id": "tsd_stairs",
+     "source": "house",
+     "rect": [
+      1222,
+      10,
+      344,
+      453
+     ],
+     "scale": 0.375,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      33.0,
+      166.875
+     ]
+    },
+    {
+     "id": "tsd_mast_fore",
+     "source": "rigging",
+     "rect": [
+      116,
+      100,
+      95,
+      666
+     ],
+     "scale": 0.6,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      28.2,
+      391.2
+     ]
+    },
+    {
+     "id": "tsd_mast_main",
+     "source": "rigging",
+     "rect": [
+      311,
+      14,
+      104,
+      753
+     ],
+     "scale": 0.6,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      31.2,
+      442.8
+     ]
+    },
+    {
+     "id": "tsd_boom",
+     "source": "rigging",
+     "rect": [
+      38,
+      852,
+      505,
+      30
+     ],
+     "scale": 0.62,
+     "keep": "canvas",
+     "role": "prop",
+     "rotate": 0,
+     "pivot": [
+      2.48,
+      9.3
+     ]
+    },
+    {
+     "id": "tsd_shroud",
+     "source": "rigging",
+     "rect": [
+      1327,
+      634,
+      93,
+      286
+     ],
+     "scale": 0.62,
+     "keep": "canvas",
+     "role": "prop",
+     "matte_opts": {
+      "despill_edge": 8
+     },
+     "pivot": [
+      28.52,
+      174.22
+     ]
+    },
+    {
+     "id": "tsd_coil",
+     "source": "rigging",
+     "rect": [
+      1484,
+      819,
+      112,
+      83
+     ],
+     "scale": 0.22,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      12.32,
+      17.38
+     ]
+    },
+    {
+     "id": "tsd_wheel",
+     "source": "helm",
+     "rect": [
+      97,
+      31,
+      393,
+      394
+     ],
+     "scale": 0.127,
+     "keep": "canvas",
+     "role": "prop",
+     "notes": "turns about its hub",
+     "pivot": [
+      24.765,
+      25.019
+     ]
+    },
+    {
+     "id": "tsd_column",
+     "source": "helm",
+     "rect": [
+      606,
+      20,
+      201,
+      419
+     ],
+     "scale": 0.14,
+     "keep": "canvas",
+     "role": "prop",
+     "notes": "hub at 27 px left-of-centre x, 39 px up",
+     "pivot": [
+      14.0,
+      54.88
+     ]
+    },
+    {
+     "id": "tsd_column_broken",
+     "source": "helm",
+     "rect": [
+      935,
+      149,
+      200,
+      290
+     ],
+     "scale": 0.14,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      13.86,
+      36.82
+     ]
+    },
+    {
+     "id": "tsd_sword",
+     "source": "helm",
+     "rect": [
+      1205,
+      169,
+      524,
+      140
+     ],
+     "scale": 0.072,
+     "keep": "canvas",
+     "role": "prop",
+     "notes": "the plain sword that jams the wheel (not the rapier); pivot in the grip, blade to the left",
+     "pivot": [
+      34.92,
+      5.112
+     ]
+    },
+    {
+     "id": "tsd_anchor",
+     "source": "helm",
+     "rect": [
+      348,
+      495,
+      218,
+      345
+     ],
+     "scale": 0.13,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      14.17,
+      44.59
+     ]
+    },
+    {
+     "id": "tsd_plank",
+     "source": "helm",
+     "rect": [
+      610,
+      575,
+      550,
+      232
+     ],
+     "scale": 0.21,
+     "keep": "canvas",
+     "role": "vehicle",
+     "notes": "boarding plank; pivot = its near end",
+     "pivot": [
+      3.15,
+      35.7
+     ]
+    },
+    {
+     "id": "tsd_cleat",
+     "source": "helm",
+     "rect": [
+      1210,
+      602,
+      258,
+      179
+     ],
+     "scale": 0.055,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      7.15,
+      9.57
+     ]
+    },
+    {
+     "id": "tsd_ring",
+     "source": "helm",
+     "rect": [
+      1528,
+      558,
+      193,
+      257
+     ],
+     "scale": 0.05,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      4.8,
+      0.35
+     ]
+    },
+    {
+     "id": "tsd_hatch_shut",
+     "source": "states",
+     "rect": [
+      213,
+      483,
+      599,
+      181
+     ],
+     "scale": 0.135,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      40.5,
+      23.625
+     ]
+    },
+    {
+     "id": "tsd_hatch_open",
+     "source": "states",
+     "rect": [
+      944,
+      401,
+      600,
+      263
+     ],
+     "scale": 0.135,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      40.5,
+      34.695
+     ]
+    },
+    {
+     "id": "tsd_wall",
+     "source": "structure",
+     "rect": [
+      43,
+      116,
+      845,
+      238
+     ],
+     "scale": 0.56,
+     "keep": "canvas",
+     "role": "wall_panel",
+     "notes": "ship side below deck, one panel between two ribs"
+    },
+    {
+     "id": "tsd_floor",
+     "source": "structure",
+     "rect": [
+      928,
+      170,
+      798,
+      149
+     ],
+     "scale": 0.7,
+     "keep": "canvas",
+     "role": "floor"
+    },
+    {
+     "id": "tsd_rib",
+     "source": "structure",
+     "rect": [
+      90,
+      439,
+      133,
+      376
+     ],
+     "scale": 0.38,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      32.3,
+      141.36
+     ]
+    },
+    {
+     "id": "tsd_post",
+     "source": "structure",
+     "rect": [
+      1134,
+      439,
+      108,
+      376
+     ],
+     "scale": 0.4,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      21.2,
+      148.8
+     ]
+    },
+    {
+     "id": "tsd_beam",
+     "source": "structure",
+     "rect": [
+      318,
+      573,
+      731,
+      80
+     ],
+     "scale": 0.6,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      219.0,
+      0.0
+     ]
+    },
+    {
+     "id": "tsd_doorway",
+     "source": "structure",
+     "rect": [
+      1328,
+      441,
+      377,
+      367
+     ],
+     "scale": 0.27,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      50.76,
+      98.01
+     ]
+    },
+    {
+     "id": "tsd_door_shut",
+     "source": "states",
+     "rect": [
+      154,
+      27,
+      223,
+      357
+     ],
+     "scale": 0.224,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      25.984,
+      79.072
+     ]
+    },
+    {
+     "id": "tsd_door_open",
+     "source": "states",
+     "rect": [
+      584,
+      22,
+      109,
+      384
+     ],
+     "scale": 0.224,
+     "keep": "canvas",
+     "role": "prop",
+     "notes": "pivot at the hinge",
+     "pivot": [
+      1.792,
+      80.192
+     ]
+    },
+    {
+     "id": "tsd_bolt_shut",
+     "source": "states",
+     "rect": [
+      843,
+      150,
+      335,
+      120
+     ],
+     "scale": 0.062,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      10.354,
+      3.72
+     ]
+    },
+    {
+     "id": "tsd_bolt_open",
+     "source": "states",
+     "rect": [
+      1299,
+      150,
+      336,
+      120
+     ],
+     "scale": 0.062,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      10.416,
+      3.72
+     ]
+    },
+    {
+     "id": "tsd_board",
+     "source": "states",
+     "rect": [
+      122,
+      715,
+      431,
+      154
+     ],
+     "scale": 0.21,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      45.15,
+      16.17
+     ]
+    },
+    {
+     "id": "tsd_board_loose",
+     "source": "states",
+     "rect": [
+      671,
+      715,
+      432,
+      154
+     ],
+     "scale": 0.21,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      45.36,
+      16.17
+     ]
+    },
+    {
+     "id": "tsd_board_broken",
+     "source": "states",
+     "rect": [
+      1221,
+      716,
+      431,
+      153
+     ],
+     "scale": 0.21,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      45.15,
+      15.96
+     ]
+    },
+    {
+     "id": "tsd_hammock",
+     "source": "furnish",
+     "rect": [
+      48,
+      135,
+      812,
+      215
+     ],
+     "scale": 0.14,
+     "keep": "canvas",
+     "role": "prop",
+     "notes": "pivot midway between its eyes",
+     "pivot": [
+      56.84,
+      2.1
+     ]
+    },
+    {
+     "id": "tsd_hammock_sag",
+     "source": "furnish",
+     "rect": [
+      931,
+      134,
+      796,
+      300
+     ],
+     "scale": 0.14,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      55.72,
+      2.24
+     ]
+    },
+    {
+     "id": "tsd_lantern",
+     "source": "furnish",
+     "rect": [
+      210,
+      461,
+      180,
+      375
+     ],
+     "scale": 0.064,
+     "keep": "canvas",
+     "role": "prop",
+     "notes": "hangs from its ring: swing it with ambient_motion about the top",
+     "pivot": [
+      5.696,
+      0.576
+     ]
+    },
+    {
+     "id": "tsd_drawers",
+     "source": "furnish",
+     "rect": [
+      626,
+      492,
+      420,
+      357
+     ],
+     "scale": 0.12,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      19.68,
+      42.0
+     ]
+    },
+    {
+     "id": "tsd_ringplate",
+     "source": "furnish",
+     "rect": [
+      1236,
+      618,
+      387,
+      135
+     ],
+     "scale": 0.07,
+     "keep": "canvas",
+     "role": "prop",
+     "pivot": [
+      13.58,
+      3.78
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blue_rose_wreck",
+   "atlas": "art/atlases/prototype/blue_rose_wreck_atlas.webp",
+   "json": "art/atlases/prototype/blue_rose_wreck.json",
+   "im": 73,
+   "density": 6,
+   "native_max": 6,
+   "notes": "After the explosion.",
+   "pieces": [
+    {
+     "id": "brw_hull",
+     "source": "wreck",
+     "rect": [
+      42,
+      72,
+      1473,
+      397
+     ],
+     "scale": 0.289117,
+     "keep": "canvas",
+     "role": "vehicle",
+     "notes": "same origin as blue_rose_hd (bow edge at the near rim) and the same 36 ft",
+     "pivot": [
+      1.446,
+      44.524
+     ]
+    },
+    {
+     "id": "brw_plate",
+     "source": "wreck",
+     "rect": [
+      44,
+      517,
+      350,
+      189
+     ],
+     "scale": 0.175,
+     "keep": "canvas",
+     "role": "prop"
+    },
+    {
+     "id": "brw_drive",
+     "source": "wreck",
+     "rect": [
+      430,
+      529,
+      306,
+      173
+     ],
+     "scale": 0.175,
+     "keep": "canvas",
+     "role": "prop"
+    },
+    {
+     "id": "brw_rail",
+     "source": "wreck",
+     "rect": [
+      770,
+      552,
+      353,
+      132
+     ],
+     "scale": 0.175,
+     "keep": "canvas",
+     "role": "prop"
+    },
+    {
+     "id": "brw_planks",
+     "source": "wreck",
+     "rect": [
+      1151,
+      529,
+      355,
+      161
+     ],
+     "scale": 0.175,
+     "keep": "canvas",
+     "role": "prop"
+    },
+    {
+     "id": "brw_roof",
+     "source": "wreck",
+     "rect": [
+      21,
+      760,
+      383,
+      221
+     ],
+     "scale": 0.175,
+     "keep": "canvas",
+     "role": "prop"
+    },
+    {
+     "id": "brw_pipes",
+     "source": "wreck",
+     "rect": [
+      427,
+      770,
+      333,
+      179
+     ],
+     "scale": 0.175,
+     "keep": "canvas",
+     "role": "prop"
+    },
+    {
+     "id": "brw_cargo",
+     "source": "wreck",
+     "rect": [
+      774,
+      773,
+      355,
+      186
+     ],
+     "scale": 0.175,
+     "keep": "canvas",
+     "role": "prop"
+    },
+    {
+     "id": "brw_shard0",
+     "source": "wreck",
+     "rect": [
+      1201,
+      792,
+      157,
+      116
+     ],
+     "scale": 0.175,
+     "keep": "main",
+     "role": "prop"
+    },
+    {
+     "id": "brw_shard1",
+     "source": "wreck",
+     "rect": [
+      1355,
+      787,
+      65,
+      64
+     ],
+     "scale": 0.175,
+     "keep": "main",
+     "role": "prop"
+    },
+    {
+     "id": "brw_shard2",
+     "source": "wreck",
+     "rect": [
+      1248,
+      890,
+      120,
+      56
+     ],
+     "scale": 0.175,
+     "keep": "main",
+     "role": "prop"
+    },
+    {
+     "id": "brw_shard3",
+     "source": "wreck",
+     "rect": [
+      1354,
+      842,
+      150,
+      106
+     ],
+     "scale": 0.175,
+     "keep": "main",
+     "role": "prop"
+    },
+    {
+     "id": "brw_shard4",
+     "source": "wreck",
+     "rect": [
+      1185,
+      902,
+      48,
+      36
+     ],
+     "scale": 0.175,
+     "keep": "main",
+     "role": "prop"
+    },
+    {
+     "id": "brw_shard5",
+     "source": "wreck",
+     "rect": [
+      1189,
+      790,
+      56,
+      39
+     ],
+     "scale": 0.175,
+     "keep": "main",
+     "role": "prop"
+    }
+   ]
+  }
+ ]
+}

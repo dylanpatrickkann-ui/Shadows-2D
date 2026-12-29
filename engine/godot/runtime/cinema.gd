@@ -451,6 +451,12 @@ func _do(C: Dictionary, T: Dictionary, k: String, v, instant: bool) -> bool:
 			if first:
 				T["d"] = _rig(C, v, instant)
 			return instant or not v.get("wait") or T["t"] >= T["d"]
+		"rope":
+			if first:
+				w.tackle.command(v, instant)
+			return instant or not v.get("wait") or T["t"] >= w.nn(v.get("t"), 0.0)
+		"traverse":
+			return _traverse(C, T, v, instant)
 		"light":
 			if v.get("on") == null:
 				w.light_switch.erase(v["id"])
@@ -684,6 +690,7 @@ func _move(T: Dictionary, v: Dictionary, instant: bool, first: bool) -> bool:
 		return true
 	if first:
 		_keep(v["actor"], o)
+		_let_go(v["actor"])
 		T["from"] = [o.x, o.z, o.y]
 	var u: float = 1.0 if instant or not w.nn(v.get("t"), 0.0) > 0 else minf(1.0, T["t"] / v["t"])
 	var f: Array = T["from"]
@@ -729,6 +736,47 @@ func _path(T: Dictionary, v: Dictionary, instant: bool, first: bool) -> bool:
 	if v.get("face"):
 		_face(v["actor"], v["face"])
 	return true
+
+
+## along a rope: tackle.gd puts the hands and the ankle of every drawing on it, view/pose.gd asks
+func _traverse(C: Dictionary, T: Dictionary, v: Dictionary, instant: bool) -> bool:
+	var a = C["actors"].get(v["actor"])
+	var o = actor_obj(v["actor"])
+	if a == null or o == null:
+		return true
+	var d: float = maxf(0.01, w.nn(v.get("t"), 1.0))
+	var u: float = 1.0 if instant else minf(1.0, T["t"] / d)
+	var e: float = u if v.get("ease") == "linear" else u * u * (3 - 2 * u)
+	var at: float = lerpf(v["from"], v["to"], e)
+	if not T.get("posed"):
+		T["posed"] = true
+		_keep(v["actor"], o)
+		if v.get("pose"):
+			a["pose"] = v["pose"]
+			a["pt"] = 0.0
+		if v.get("face"):
+			_face(v["actor"], v["face"])
+	a["rope"] = {"id": v["rope"], "u": at, "turn": clampf(T["t"] / v["turn"], 0.0, 1.0) if v.get("turn") and not instant else 1.0}
+	var q = w.tackle.ropes.get(v["rope"])
+	if q != null:
+		q["load"] = {"u": at, "kg": w.nn(v.get("weight"), 2.2)}
+	var P: Variant = w.tackle.at(v["rope"], at)
+	if P != null:
+		o.x = P.x
+		o.y = RB.FT + o.z - P.y
+		if o == w.p:
+			_still()
+			w.p.kin = true
+	return u >= 1.0
+
+
+func _let_go(k: String) -> void:
+	var a = cine["actors"].get(k)
+	if a != null and a.get("rope") != null:
+		var q = w.tackle.ropes.get(a["rope"]["id"])
+		if q != null:
+			q["load"] = {}
+		a["rope"] = null
 
 
 # --- rigs: one transform (offset, rotation, scale about a pivot, sway) for a set of props and actors. Drawing only.
@@ -789,7 +837,7 @@ func rig_of(kind: String, id) -> Variant:
 		for k in cine["rigs"]:
 			if cine["rigs"][k][kind].has(id):
 				return rig_transform(cine["rigs"][k])
-	return null
+	return w.tackle.vessel_of(kind, id)
 
 
 func rig_transform(q: Dictionary) -> Transform2D:
@@ -969,6 +1017,7 @@ func end_cine(how: String) -> void:
 	elif cx != null and cx["phase"] == "in" and how == "abort":
 		cx = null
 	_undress(C)
+	w.tackle.release()
 	var R: E.Room = w.rooms[C["room"]]
 	for n in R.npcs:
 		if C["own"]["hid"].has(n.id):

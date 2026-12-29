@@ -2,25 +2,228 @@
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_ts_escape_aground",
  "title": "2.07: Aground",
- "room": "ts_deck",
- "portraits": false,
+ "room": "ts_shore",
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ts_escape_aground",
  "actors": {
   "hero": {
    "ref": "hero"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "sg_tulio"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "sg_sophetia"
+  },
+  "hand": {
+   "ref": "npc",
+   "npc": "sg_hand"
+  }
+ },
+ "poses": {
+  "t_rage": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__demand"
+   ],
+   "shadow": true
+  },
+  "t_oath": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk2"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "rig": {
+    "id": "run",
+    "props": [
+     "sg_*"
+    ],
+    "actors": [
+     "tulio",
+     "sophetia",
+     "hand"
+    ],
+    "pivot": {
+     "x": 240,
+     "y": 228
+    },
+    "x": 250,
+    "h": 8,
+    "rot": 2,
+    "sway": {
+     "h": 1.4,
+     "rot": 1.6,
+     "period": 3.2
+    }
+   }
+  },
+  {
+   "rig": {
+    "id": "drift",
+    "props": [
+     "sw_*"
+    ],
+    "pivot": {
+     "x": 630,
+     "y": 228
+    },
+    "x": 170,
+    "h": 9,
+    "rot": -1,
+    "sway": {
+     "h": 1.2,
+     "rot": 1.6,
+     "period": 3.6
+    }
+   }
+  },
+  {
+   "shot": {
+    "x": 560,
+    "y": 214,
+    "h": 30,
+    "zoom": 1.1,
+    "frame_y": 0.5
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 0.8
+   }
+  },
+  {
+   "shot": {
+    "x": 440,
+    "y": 214,
+    "h": 30,
+    "zoom": 1.16,
+    "frame_y": 0.5,
+    "move": 3.6
+   }
+  },
+  {
+   "rig": {
+    "id": "run",
+    "x": 0,
+    "h": 0,
+    "rot": 0,
+    "t": 3.4,
+    "ease": "out"
+   }
+  },
+  {
+   "rig": {
+    "id": "drift",
+    "x": 0,
+    "h": 0,
+    "rot": 2,
+    "t": 5.6,
+    "ease": "out"
+   }
+  },
+  {
+   "hold": 2.5
+  },
+  {
+   "shake": {
+    "amp": 5,
+    "t": 0.7
+   }
+  },
+  {
+   "rig": {
+    "id": "run",
+    "rot": -4.6,
+    "t": 0.5,
+    "ease": "out",
+    "sway": {
+     "rot": 0.1,
+     "period": 5
+    }
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "rig": {
+    "id": "run",
+    "rot": -3.4,
+    "t": 0.9
+   }
+  },
+  {
+   "hold": 1.6
+  },
+  {
+   "shot": {
+    "x": 392,
+    "y": 206,
+    "h": 46,
+    "zoom": 3,
+    "frame_y": 0.5,
+    "move": 1.8
+   }
+  },
+  {
+   "pose": {
+    "actor": "tulio",
+    "pose": "t_oath"
+   }
+  },
+  {
+   "hold": 0.6
   }
  ],
+ "cues": {
+  "n0#2": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": null
+    }
+   },
+   {
+    "shot": {
+     "x": 670,
+     "y": 216,
+     "h": 20,
+     "zoom": 2.2,
+     "frame_y": 0.5,
+     "move": 1.6
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "hold": 0.4
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.8,
+    "wait": true
+   }
   }
  ],
  "end": [
@@ -31,6 +234,5 @@
    }
   }
  ],
- "dialogue": "a2d_ts_escape_aground",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: ship runs aground."
+ "notes": "Both vessels go ashore apart from each other and stay whole; only his steering is gone. Words are placeholders."
 }

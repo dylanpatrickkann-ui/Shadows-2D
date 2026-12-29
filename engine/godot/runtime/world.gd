@@ -9,6 +9,8 @@ const RB := preload("res://runtime/room_builder.gd")
 const Combat := preload("res://runtime/combat.gd")
 const Cinema := preload("res://runtime/cinema.gd")
 const Wardrobe := preload("res://runtime/wardrobe.gd")
+const Rigs := preload("res://runtime/rigs.gd")
+const Tackle := preload("res://runtime/tackle.gd")
 const Effects := preload("res://runtime/effects.gd")
 const AlexMoves := preload("res://runtime/alex_moves.gd")
 const Audio := preload("res://runtime/audio.gd")
@@ -52,6 +54,8 @@ var builder
 var combat
 var cinema
 var wardrobe                ## costumes, actions, held things, shared actions
+var rigs                    ## modular figures (rigs.gd)
+var tackle                  ## ships, ropes, people on ropes (tackle.gd)
 var audio                   ## what should be heard now (view/speaker.gd plays it)
 var effects                 ## drawn effects with a life of their own
 var alex                    ## Alex's combat drawings over the phases of the fight
@@ -202,6 +206,8 @@ func _init(content):
 	effects.w = self
 	audio = Audio.new(self)
 	wardrobe = Wardrobe.new(self)
+	rigs = Rigs.new(c)
+	tackle = Tackle.new(self)
 	alex = AlexMoves.new(self)
 
 
@@ -221,6 +227,8 @@ func dispose() -> void:     # RefCounted cycles are not collected
 	effects.live = []
 	audio.w = null
 	wardrobe.w = null
+	tackle.w = null
+	tackle.room = null
 	alex.w = null
 	alex.st = {}
 	combat.more.w = null
@@ -600,6 +608,7 @@ func after_step() -> void:
 			P.rot = sin(phase * m.get("sway_rate", 1.0)) * m["sway"]
 		if m.get("pulse"):
 			P.alpha = 1 - m["pulse"] * (0.5 + 0.5 * sin(phase * m.get("pulse_rate", 1.0)))
+	tackle.step()
 	cam_frame()
 	alex.choose()
 	cinema.after_draw()

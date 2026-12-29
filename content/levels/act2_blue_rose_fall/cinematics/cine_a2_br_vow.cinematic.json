@@ -84,6 +84,34 @@
    ],
    "shadow": true,
    "mirror": true
+  },
+  "t_open": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk1"
+   ],
+   "shadow": true
+  },
+  "t_heart": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk2"
+   ],
+   "shadow": true
+  },
+  "t_point": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk3"
+   ],
+   "shadow": true
+  },
+  "t_still": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk0"
+   ],
+   "shadow": true
   }
  },
  "intro": [
@@ -191,6 +219,12 @@
      "frame_y": 0.4,
      "move": 0.6
     }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_heart"
+    }
    }
   ],
   "okay": [
@@ -215,6 +249,12 @@
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_still"
+    }
    }
   ],
   "blunt": [
@@ -226,6 +266,12 @@
      "zoom": 2.6,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_open"
     }
    }
   ],
@@ -297,6 +343,12 @@
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": null
+    }
    }
   ],
   "mainland": [
@@ -363,6 +415,22 @@
    {
     "hold": 0.8
    }
+  ],
+  "fire": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_open"
+    }
+   }
+  ],
+  "absolute": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_point"
+    }
+   }
   ]
  },
  "outro": [
@@ -393,6 +461,5 @@
    }
   }
  ],
- "end": [],
- "notes": "Tulio glides because the stand-in has no walk; his own sheet (CH-035) needs idle, walk, talk, hand on rapier."
+ "end": []
 }

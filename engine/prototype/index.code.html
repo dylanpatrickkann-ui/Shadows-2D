@@ -3643,7 +3643,7 @@ function hPartLive(im,f,n,sx,sy_,sw,sh,r,dx,dy){const m=ctx.getTransform();
   const fc=hFrameCanvas(im,f,n,sx,sy_,sw,sh,r);if(!fc)return false;
   const s=m.a*RS,W_=Math.round(sw*s),H_=Math.round(sh*s),sm=ctx.imageSmoothingEnabled;if(W_<1||H_<1)return true;
   const key=n+'|'+sx+','+sy_+','+sw+','+sh+'|'+W_+'x'+H_;let c=hrsGet(key);
-  if(!c&&(HRS.z0===HRS.z1||HRS.z0==null)&&HRS.spent<HRS.budget&&W_*H_*4<=HRS.max/4){const t0=performance.now();c=document.createElement('canvas');c.width=W_;c.height=H_;const g=c.getContext('2d');
+  if(!c&&(HRS.z0===HRS.z1||HRS.z0==null)&&HRS.spent<HRS.budget&&W_*H_*4<=HRS.max/4){const t0=performance.now();c=document.createElement('canvas');c.width=W_;c.height=H_;c.rs=RS;const g=c.getContext('2d');
     g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(fc,0,0,fc.width,fc.height,0,0,W_,H_);hrsPut(key,c);HRS.miss++;HRS.spent+=performance.now()-t0}else if(c)HRS.hits++;
   if(c){const ex=m.e*RS+dx*s,ey=m.f*RS+dy*s,snap=Math.abs(ex-Math.round(ex))<1e-3&&Math.abs(ey-Math.round(ey))<1e-3;   // on the pixel grid: exact copy; between pixels: bilinear, as the direct resample would
     ctx.imageSmoothingEnabled=!snap;if(!snap)ctx.imageSmoothingQuality='low';ctx.drawImage(c,0,0,W_,H_,dx,dy,W_/s,H_/s)}
@@ -4187,7 +4187,7 @@ function drawPropUnscaled(P){if(P.cond&&!cond(P.cond))return;if(P.hid)return;
     ctx.drawImage(board.image,index%board.columns*w,Math.floor(index/board.columns)*h,w,h,
       P.cx-dw/2,sy(P.zf,P.elev||0)-dh,dw,dh);return
   }
-  const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev||P.anims||P.haze)){if(ENVOK())drawKitProp(P);return}
+  const m=P.m;if(P.env&&(P.top||P.states||P.layer==='wall'||P.elev||P.anims||P.haze||Array.isArray(HF(P.env)?.pivot))){if(ENVOK())drawKitProp(P);return}
   if(P.label==='necklace'&&!P.env){const at=utilityPropPoint(P),y=sy(at.z,8);ctx.save();ctx.strokeStyle='#d6b76b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(at.x,y,11,5,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#a75b76';ctx.fillRect(at.x-3,y+2,6,6);ctx.restore();return} // practice-room placeholder
   if(P.env){if(P.wall||!ENVOK())return;const f=HF(P.env),G=room.env&&room.env.grade;
     // library props in a graded room share its grade (pre-graded once per frame name + grade)
@@ -5866,7 +5866,7 @@ const FURN={ // furniture blocks (content/props.json "block"), drawn depth-sorte
   storage_box(b){const x=Math.round(b.x),w=Math.round(b.w),yt=Math.round(sy(b.z,b.h)),yf=Math.round(sy(b.z+b.d,b.h)),yb=Math.round(sy(b.z+b.d,0));
     ctx.fillStyle='#4a6a7a';ctx.fillRect(x,yt,w,yf-yt);ctx.fillStyle='#365060';ctx.fillRect(x,yf,w,yb-yf);ctx.fillStyle='#d0703c';ctx.fillRect(x+3,yf+5,w-6,2);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x,yt,w,1)}};
 const BK={couch:['#7a3040','#56202c'],table:['#8a6a48','#5e4630'],speaker:['#2e2e36','#1c1c22'],counter:['#d8d4cc','#8a7a66'],fridge:['#e8e6e0','#b8b4ac'],planter:['#6a5a4a','#4a3e32'],tank:['#5a6a70','#3e4a50'],ac:['#9aa0a8','#6a7078'],ledge:['#6a6066','#4a4248'],crate:['#9a6a40','#6e4a2c'],crates:['#8a6040','#5e3e26'],bin:['#5a6068','#3a3e46'],stone:['#5a4a56','#3c3040'],step:['#62525e','#433646'],stall:['#7a5a3a','#54402a'],gate:['#6a6672','#46424e'],pipes:['#5a4430','#3a2a1e'],pipe:['#8a6a40','#5a4228']};
-function drawBlock(b){if(b.art==='barrier')return drawArtBarrier(b);   // a collider's own art id (hospital_wall, a crate's prop) is not a ward
+function drawBlock(b){if(b.art==='barrier')return drawArtBarrier(b);if(b.prop?.hid&&!b.prop.env)return;   // a hidden prop without a picture is only a collider; a collider's own art id (hospital_wall, a crate's prop) is not a ward
   if(b.k==='prop'||(b.k==='collider'&&b.art!=='hospital_wall'))return;if(FURN[b.k])return FURN[b.k](b);
   // Cut away the tops of hospital walls so the route and guard stay visible behind them.
   const hospital=b.art==='hospital_wall',height=hospital?26:b.h;

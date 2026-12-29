@@ -3,21 +3,77 @@
  "id": "cine_a2_ts_arrival",
  "title": "2.07: arrival",
  "room": "ts_cell",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ts_arrival",
  "actors": {
   "hero": {
    "ref": "hero"
   }
  },
+ "poses": {},
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "hero",
+    "x": 150,
+    "y": 262,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 235,
+    "y": 214,
+    "h": 70,
+    "zoom": 2.6,
+    "frame_y": 0.5
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1
+   }
+  },
+  {
+   "motes": {
+    "at": {
+     "x": 238,
+     "y": 214,
+     "h": 84
+    },
+    "n": 7,
+    "radius": 12,
+    "t": 5,
+    "color": "#cfc6bb"
+   }
+  },
+  {
+   "hold": 1.6
+  },
+  {
+   "shot": {
+    "x": 190,
+    "y": 240,
+    "h": 40,
+    "zoom": 1.9,
+    "frame_y": 0.5,
+    "move": 1.8
+   }
+  },
+  {
+   "hold": 1.4
   }
  ],
+ "cues": {},
  "outro": [
   {
    "hold": 0.3
@@ -28,6 +84,10 @@
    "set_flag": "act2_ts_arrived"
   }
  ],
- "dialogue": "a2d_ts_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: Evan smoke drawing."
+ "release": {
+  "x": 150,
+  "y": 262,
+  "face": "right"
+ },
+ "notes": "Lantern, smoke, hammock. A pose of Evan drawing in the air in street clothes does not exist; he stands. Words are placeholders."
 }

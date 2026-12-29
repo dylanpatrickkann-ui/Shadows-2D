@@ -127,88 +127,312 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
-    "outside_fill": "#0d0c10"
+    "zoom": 1.35,
+    "outside_fill": "#05070f"
    },
    "spawns": {
     "start": {
-     "x": 70,
+     "x": 640,
      "y": 300
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      1,
      0
     ]
    },
-   "background": [
-    {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#8aa0ac",
-      "stripe": "#7b929e"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 1400,
-      "h": 196
-     },
-     "notes": "greybox wall"
-    },
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#a8967a"
-     },
-     "notes": "greybox floor"
-    }
-   ],
+   "background": [],
    "props": [
     {
-     "id": "bw_wreck_hull",
+     "id": "bw_br_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 170,
+      "y": 250
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -4.5,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_hull",
+     "sprite": "br_hull_damaged",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 170,
+      "y": 250
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -4,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 170,
+      "y": 250
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -3.5,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 170,
+      "y": 250
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": 1.5,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 170,
+      "y": 250
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": 1.5,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_gate_closed",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 170,
+      "y": 250
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": 1.6,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_drive_p1",
+     "sprite": "br_drive_burnt",
+     "atlas": "blue_rose_hd_atlas",
      "pos": {
       "x": 235,
-      "y": 304
+      "y": 250
      },
+     "elev": -7.81,
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "wrecked hull"
+     "sort_offset": 0.5,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
     },
     {
-     "id": "bw_wreck_prints",
+     "id": "bw_br_drive_s1",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
      "pos": {
-      "x": 330,
-      "y": 304
+      "x": 238,
+      "y": 250
      },
+     "elev": 15.19,
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "footprints"
+     "sort_offset": -6,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
     },
     {
-     "id": "bw_wreck_engine",
+     "id": "bw_br_drive_p2",
+     "sprite": "br_drive_open",
+     "atlas": "blue_rose_hd_atlas",
      "pos": {
-      "x": 425,
-      "y": 304
+      "x": 306.6,
+      "y": 250
      },
+     "elev": -4.61,
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "levitator array"
+     "sort_offset": 0.5,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_drive_s2",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 309.6,
+      "y": 250
+     },
+     "elev": 18.39,
+     "solid": false,
+     "sort_offset": -6,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_drive_p3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 382,
+      "y": 250
+     },
+     "elev": 0.99,
+     "solid": false,
+     "sort_offset": 0.5,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_br_drive_s3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 385,
+      "y": 250
+     },
+     "elev": 23.99,
+     "solid": false,
+     "sort_offset": -6,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "bw_wreck_hull",
+     "sprite": "brw_hull",
+     "pos": {
+      "x": 170,
+      "y": 250
+     },
+     "elev": -1,
+     "solid": false,
+     "sort_offset": -2,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     },
+     "notes": "same origin and length as the hull she was"
+    },
+    {
+     "id": "bw_stop_hull",
+     "pos": {
+      "x": 310,
+      "y": 250
+     },
+     "solid": true,
+     "height": 60,
+     "footprint": {
+      "x": 176,
+      "y": 240,
+      "w": 278,
+      "h": 24
+     },
+     "hidden": true,
+     "label": "",
+     "notes": "nobody walks through her"
     },
     {
      "id": "bw_wreck_trap",
-     "pos": {
-      "x": 520,
-      "y": 262
+     "sprite": "stw_fx_aether_current_0",
+     "anims": {
+      "go": {
+       "frames": [
+        "stw_fx_aether_current_0",
+        "stw_fx_aether_current_1",
+        "stw_fx_aether_current_2"
+       ],
+       "fps": 7,
+       "mode": "loop"
+      }
      },
+     "anim": "go",
+     "pos": {
+      "x": 394,
+      "y": 259
+     },
+     "elev": 10,
+     "scale": 0.35,
      "solid": false,
+     "sort_offset": 2,
      "if": {
       "all": [
        {
@@ -247,9 +471,6 @@
        }
       ]
      },
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "crude spell",
      "arcane": {
       "interpretation": "Power is held, then released all at once.",
       "clues": [
@@ -272,31 +493,1288 @@
        }
       ]
      }
+    },
+    {
+     "id": "bw_deb_roof",
+     "sprite": "brw_roof",
+     "pos": {
+      "x": 330,
+      "y": 286
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_deb_plate",
+     "sprite": "brw_plate",
+     "pos": {
+      "x": 150,
+      "y": 300
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_deb_drive",
+     "sprite": "brw_drive",
+     "pos": {
+      "x": 478,
+      "y": 292
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_deb_planks",
+     "sprite": "brw_planks",
+     "pos": {
+      "x": 420,
+      "y": 318
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_deb_rail",
+     "sprite": "brw_rail",
+     "pos": {
+      "x": 240,
+      "y": 322
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_deb_pipes",
+     "sprite": "brw_pipes",
+     "pos": {
+      "x": 540,
+      "y": 270
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_deb_cargo",
+     "sprite": "brw_cargo",
+     "pos": {
+      "x": 96,
+      "y": 280
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_shard0",
+     "sprite": "brw_shard0",
+     "pos": {
+      "x": 380,
+      "y": 300
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_shard1",
+     "sprite": "brw_shard1",
+     "pos": {
+      "x": 512,
+      "y": 322
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_shard2",
+     "sprite": "brw_shard2",
+     "pos": {
+      "x": 200,
+      "y": 312
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_shard3",
+     "sprite": "brw_shard3",
+     "pos": {
+      "x": 300,
+      "y": 336
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_shard4",
+     "sprite": "brw_shard4",
+     "pos": {
+      "x": 590,
+      "y": 300
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_shard5",
+     "sprite": "brw_shard5",
+     "pos": {
+      "x": 446,
+      "y": 276
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_fire0",
+     "sprite": "imp_fx_campfire_large_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_campfire_large_00",
+        "imp_fx_campfire_large_01",
+        "imp_fx_campfire_large_02",
+        "imp_fx_campfire_large_03",
+        "imp_fx_campfire_large_04",
+        "imp_fx_campfire_large_05"
+       ],
+       "fps": 10,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 240,
+      "y": 252
+     },
+     "elev": -4,
+     "scale": 0.9,
+     "solid": false,
+     "sort_offset": 2,
+     "unlit": true,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_smoke0",
+     "sprite": "imp_fx_smoke_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_smoke_00",
+        "imp_fx_smoke_01",
+        "imp_fx_smoke_02",
+        "imp_fx_smoke_03",
+        "imp_fx_smoke_04",
+        "imp_fx_smoke_05"
+       ],
+       "fps": 4,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 246,
+      "y": 251.6
+     },
+     "elev": 14,
+     "scale": 1.5,
+     "solid": false,
+     "sort_offset": 1,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_fire1",
+     "sprite": "imp_fx_campfire_large_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_campfire_large_00",
+        "imp_fx_campfire_large_01",
+        "imp_fx_campfire_large_02",
+        "imp_fx_campfire_large_03",
+        "imp_fx_campfire_large_04",
+        "imp_fx_campfire_large_05"
+       ],
+       "fps": 10,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 298,
+      "y": 252
+     },
+     "elev": -1,
+     "scale": 1.15,
+     "solid": false,
+     "sort_offset": 2,
+     "unlit": true,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_smoke1",
+     "sprite": "imp_fx_smoke_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_smoke_00",
+        "imp_fx_smoke_01",
+        "imp_fx_smoke_02",
+        "imp_fx_smoke_03",
+        "imp_fx_smoke_04",
+        "imp_fx_smoke_05"
+       ],
+       "fps": 4,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 304,
+      "y": 251.6
+     },
+     "elev": 17,
+     "scale": 1.8,
+     "solid": false,
+     "sort_offset": 1,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_fire2",
+     "sprite": "imp_fx_campfire_large_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_campfire_large_00",
+        "imp_fx_campfire_large_01",
+        "imp_fx_campfire_large_02",
+        "imp_fx_campfire_large_03",
+        "imp_fx_campfire_large_04",
+        "imp_fx_campfire_large_05"
+       ],
+       "fps": 10,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 392,
+      "y": 252
+     },
+     "elev": 5,
+     "scale": 1.0,
+     "solid": false,
+     "sort_offset": 2,
+     "unlit": true,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_smoke2",
+     "sprite": "imp_fx_smoke_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_smoke_00",
+        "imp_fx_smoke_01",
+        "imp_fx_smoke_02",
+        "imp_fx_smoke_03",
+        "imp_fx_smoke_04",
+        "imp_fx_smoke_05"
+       ],
+       "fps": 4,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 398,
+      "y": 251.6
+     },
+     "elev": 23,
+     "scale": 2.1,
+     "solid": false,
+     "sort_offset": 1,
+     "if": {
+      "objective": {
+       "quest": "act2_bw_wreck",
+       "id": "blast",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "bw_boom_a",
+     "sprite": "vfx_explosion_0",
+     "anims": {
+      "go": {
+       "frames": [
+        "vfx_explosion_0",
+        "vfx_explosion_1",
+        "vfx_explosion_2",
+        "vfx_explosion_3",
+        "vfx_explosion_4",
+        "vfx_explosion_5"
+       ],
+       "fps": 9,
+       "mode": "once"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 386,
+      "y": 256
+     },
+     "elev": -12,
+     "scale": 2.3,
+     "solid": false,
+     "sort_offset": 30,
+     "unlit": true,
+     "hidden": true
+    },
+    {
+     "id": "bw_boom_b",
+     "sprite": "vfx_explosion_0",
+     "anims": {
+      "go": {
+       "frames": [
+        "vfx_explosion_0",
+        "vfx_explosion_1",
+        "vfx_explosion_2",
+        "vfx_explosion_3",
+        "vfx_explosion_4",
+        "vfx_explosion_5"
+       ],
+       "fps": 8,
+       "mode": "once"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 274,
+      "y": 256
+     },
+     "elev": -20,
+     "scale": 2.9,
+     "solid": false,
+     "sort_offset": 30,
+     "unlit": true,
+     "hidden": true
+    },
+    {
+     "id": "bw_boom_c",
+     "sprite": "vfx_explosion_0",
+     "anims": {
+      "go": {
+       "frames": [
+        "vfx_explosion_0",
+        "vfx_explosion_1",
+        "vfx_explosion_2",
+        "vfx_explosion_3",
+        "vfx_explosion_4",
+        "vfx_explosion_5"
+       ],
+       "fps": 10,
+       "mode": "once"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 210,
+      "y": 256
+     },
+     "elev": -12,
+     "scale": 1.8,
+     "solid": false,
+     "sort_offset": 30,
+     "unlit": true,
+     "hidden": true
+    },
+    {
+     "id": "bx_wreck_hull",
+     "sprite": "brw_hull",
+     "pos": {
+      "x": 170,
+      "y": 250
+     },
+     "elev": -1,
+     "solid": false,
+     "sort_offset": -2,
+     "hidden": true
+    },
+    {
+     "id": "bx_deb_roof",
+     "sprite": "brw_roof",
+     "pos": {
+      "x": 330,
+      "y": 286
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "hidden": true
+    },
+    {
+     "id": "bx_deb_plate",
+     "sprite": "brw_plate",
+     "pos": {
+      "x": 150,
+      "y": 300
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "hidden": true
+    },
+    {
+     "id": "bx_deb_drive",
+     "sprite": "brw_drive",
+     "pos": {
+      "x": 478,
+      "y": 292
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "hidden": true
+    },
+    {
+     "id": "bx_deb_planks",
+     "sprite": "brw_planks",
+     "pos": {
+      "x": 420,
+      "y": 318
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "hidden": true
+    },
+    {
+     "id": "bx_deb_rail",
+     "sprite": "brw_rail",
+     "pos": {
+      "x": 240,
+      "y": 322
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "hidden": true
+    },
+    {
+     "id": "bx_deb_pipes",
+     "sprite": "brw_pipes",
+     "pos": {
+      "x": 540,
+      "y": 270
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "hidden": true
+    },
+    {
+     "id": "bx_deb_cargo",
+     "sprite": "brw_cargo",
+     "pos": {
+      "x": 96,
+      "y": 280
+     },
+     "solid": false,
+     "sort_offset": -10,
+     "hidden": true
+    },
+    {
+     "id": "bx_shard0",
+     "sprite": "brw_shard0",
+     "pos": {
+      "x": 380,
+      "y": 300
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "hidden": true
+    },
+    {
+     "id": "bx_shard1",
+     "sprite": "brw_shard1",
+     "pos": {
+      "x": 512,
+      "y": 322
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "hidden": true
+    },
+    {
+     "id": "bx_shard2",
+     "sprite": "brw_shard2",
+     "pos": {
+      "x": 200,
+      "y": 312
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "hidden": true
+    },
+    {
+     "id": "bx_shard3",
+     "sprite": "brw_shard3",
+     "pos": {
+      "x": 300,
+      "y": 336
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "hidden": true
+    },
+    {
+     "id": "bx_shard4",
+     "sprite": "brw_shard4",
+     "pos": {
+      "x": 590,
+      "y": 300
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "hidden": true
+    },
+    {
+     "id": "bx_shard5",
+     "sprite": "brw_shard5",
+     "pos": {
+      "x": 446,
+      "y": 276
+     },
+     "solid": false,
+     "sort_offset": -20,
+     "hidden": true
+    },
+    {
+     "id": "bx_fire0",
+     "sprite": "imp_fx_campfire_large_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_campfire_large_00",
+        "imp_fx_campfire_large_01",
+        "imp_fx_campfire_large_02",
+        "imp_fx_campfire_large_03",
+        "imp_fx_campfire_large_04",
+        "imp_fx_campfire_large_05"
+       ],
+       "fps": 10,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 240,
+      "y": 252
+     },
+     "elev": -4,
+     "scale": 0.9,
+     "solid": false,
+     "sort_offset": 2,
+     "unlit": true,
+     "hidden": true
+    },
+    {
+     "id": "bx_smoke0",
+     "sprite": "imp_fx_smoke_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_smoke_00",
+        "imp_fx_smoke_01",
+        "imp_fx_smoke_02",
+        "imp_fx_smoke_03",
+        "imp_fx_smoke_04",
+        "imp_fx_smoke_05"
+       ],
+       "fps": 4,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 246,
+      "y": 251.6
+     },
+     "elev": 14,
+     "scale": 1.5,
+     "solid": false,
+     "sort_offset": 1,
+     "hidden": true
+    },
+    {
+     "id": "bx_fire1",
+     "sprite": "imp_fx_campfire_large_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_campfire_large_00",
+        "imp_fx_campfire_large_01",
+        "imp_fx_campfire_large_02",
+        "imp_fx_campfire_large_03",
+        "imp_fx_campfire_large_04",
+        "imp_fx_campfire_large_05"
+       ],
+       "fps": 10,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 298,
+      "y": 252
+     },
+     "elev": -1,
+     "scale": 1.15,
+     "solid": false,
+     "sort_offset": 2,
+     "unlit": true,
+     "hidden": true
+    },
+    {
+     "id": "bx_smoke1",
+     "sprite": "imp_fx_smoke_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_smoke_00",
+        "imp_fx_smoke_01",
+        "imp_fx_smoke_02",
+        "imp_fx_smoke_03",
+        "imp_fx_smoke_04",
+        "imp_fx_smoke_05"
+       ],
+       "fps": 4,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 304,
+      "y": 251.6
+     },
+     "elev": 17,
+     "scale": 1.8,
+     "solid": false,
+     "sort_offset": 1,
+     "hidden": true
+    },
+    {
+     "id": "bx_fire2",
+     "sprite": "imp_fx_campfire_large_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_campfire_large_00",
+        "imp_fx_campfire_large_01",
+        "imp_fx_campfire_large_02",
+        "imp_fx_campfire_large_03",
+        "imp_fx_campfire_large_04",
+        "imp_fx_campfire_large_05"
+       ],
+       "fps": 10,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 392,
+      "y": 252
+     },
+     "elev": 5,
+     "scale": 1.0,
+     "solid": false,
+     "sort_offset": 2,
+     "unlit": true,
+     "hidden": true
+    },
+    {
+     "id": "bx_smoke2",
+     "sprite": "imp_fx_smoke_00",
+     "anims": {
+      "go": {
+       "frames": [
+        "imp_fx_smoke_00",
+        "imp_fx_smoke_01",
+        "imp_fx_smoke_02",
+        "imp_fx_smoke_03",
+        "imp_fx_smoke_04",
+        "imp_fx_smoke_05"
+       ],
+       "fps": 4,
+       "mode": "loop"
+      }
+     },
+     "anim": "go",
+     "pos": {
+      "x": 398,
+      "y": 251.6
+     },
+     "elev": 23,
+     "scale": 2.1,
+     "solid": false,
+     "sort_offset": 1,
+     "hidden": true
+    },
+    {
+     "id": "bg_bowsprit",
+     "sprite": "ts_bowsprit",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -16.0,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rudder",
+     "sprite": "ts_rudder",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.75,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_far_a",
+     "sprite": "ts_rail_far_a",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_far_b",
+     "sprite": "ts_rail_far_b",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_far_c",
+     "sprite": "ts_rail_far_c",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_hull",
+     "sprite": "ts_hull",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.0,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_hatch_small",
+     "sprite": "ts_hatch_small",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.9,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_roof_far",
+     "sprite": "ts_rail_roof_far",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.8,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_sail_fore",
+     "sprite": "ts_sail_fore",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.7,
+     "scale": 0.62,
+     "cloth": {
+      "amp": 1.4000000000000001,
+      "rate": 1.0
+     }
+    },
+    {
+     "id": "bg_sail_main",
+     "sprite": "ts_sail_main",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.7,
+     "scale": 0.62,
+     "cloth": {
+      "amp": 1.8,
+      "rate": 0.9
+     }
+    },
+    {
+     "id": "bg_gaff_fore",
+     "sprite": "ts_gaff_fore",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_boom_fore",
+     "sprite": "ts_boom_fore",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_gaff_main",
+     "sprite": "ts_gaff_main",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_boom_main",
+     "sprite": "ts_boom_main",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_shroud_fore",
+     "sprite": "ts_shroud_fore",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.55,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_mast_fore",
+     "sprite": "ts_mast_fore",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_shroud_main",
+     "sprite": "ts_shroud_main",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.55,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_mast_main",
+     "sprite": "ts_mast_main",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_stairs",
+     "sprite": "ts_stairs",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.3,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_house",
+     "sprite": "ts_house",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.2,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_column_small",
+     "sprite": "ts_column_small",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.1,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_wheel_small",
+     "sprite": "ts_wheel_small",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.05,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_roof_near",
+     "sprite": "ts_rail_roof_near",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -13.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_roof_stern",
+     "sprite": "ts_rail_roof_stern",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -13.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_near_bow",
+     "sprite": "ts_rail_near_bow",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_near_mid",
+     "sprite": "ts_rail_near_mid",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_rail_near_aft",
+     "sprite": "ts_rail_near_aft",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_anchor",
+     "sprite": "ts_anchor",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.4,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_coil_small",
+     "sprite": "ts_coil_small",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.4,
+     "scale": 0.62
+    },
+    {
+     "id": "bg_tow_ring",
+     "sprite": "ts_tow_ring",
+     "pos": {
+      "x": 1160,
+      "y": 236
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.4,
+     "scale": 0.62
     }
    ],
    "npcs": [
     {
      "id": "bw_tulio",
-     "character": "civ_calais_02",
-     "name": "Tulio (stand-in)",
+     "character": "tulio",
+     "name": "Tulio",
      "pos": {
-      "x": 1180,
+      "x": 800,
       "y": 276
      },
      "facing": "left",
      "anim": "idle",
-     "dialogue": "a2d_bw_tulio",
-     "notes": "STAND-IN: Tulio has no approved in-game sheet; civ_calais_02 is borrowed."
+     "dialogue": "a2d_bw_tulio"
+    },
+    {
+     "id": "bw_hand_a",
+     "character": "crew_red",
+     "name": "Crewman",
+     "pos": {
+      "x": 962,
+      "y": 282
+     },
+     "facing": "right",
+     "anim": "haul"
+    },
+    {
+     "id": "bw_hand_b",
+     "character": "crew_shaved",
+     "name": "Crewman",
+     "pos": {
+      "x": 916,
+      "y": 286
+     },
+     "facing": "right",
+     "anim": "haul"
+    },
+    {
+     "id": "bw_hand_c",
+     "character": "crew_francois",
+     "name": "François",
+     "pos": {
+      "x": 1040,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "point"
     }
    ],
    "triggers": [
     {
+     "id": "ashore",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1400,
+      "h": 104
+     },
+     "once": true,
+     "until_ready": true,
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
+    {
      "id": "wreck_hull",
      "area": {
-      "x": 209,
-      "y": 284,
-      "w": 52,
-      "h": 44
+      "x": 236,
+      "y": 264,
+      "w": 64,
+      "h": 48
      },
      "on": "interact",
      "once": false,
@@ -336,10 +1814,10 @@
     {
      "id": "wreck_prints",
      "area": {
-      "x": 304,
-      "y": 284,
-      "w": 52,
-      "h": 44
+      "x": 520,
+      "y": 290,
+      "w": 80,
+      "h": 46
      },
      "on": "interact",
      "once": false,
@@ -379,10 +1857,10 @@
     {
      "id": "wreck_engine",
      "area": {
-      "x": 399,
-      "y": 284,
-      "w": 52,
-      "h": 44
+      "x": 364,
+      "y": 264,
+      "w": 64,
+      "h": 48
      },
      "on": "interact",
      "once": false,
@@ -501,7 +1979,336 @@
     }
    ],
    "hero_sprite": "sophetia_standin",
-   "notes": "GREYBOX (2.10). Scenery: greybox (beach). Generated by tools/layout_act2_campaign.py."
+   "notes": "2.10. The Blue Rose lies whole and grounded until the crude spell goes; then her wreck stands on the same origin and stays. Tulio's own ship is ashore farther along, whole, his men hauling at her. Hand-owned; words are placeholders.",
+   "painted": {
+    "image": "art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png",
+    "top": -50,
+    "height": 467,
+    "smooth": true
+   },
+   "lighting": {
+    "ambient": "#7f90c4",
+    "influence": {
+     "background": 0,
+     "characters": 0.9,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": [
+     {
+      "id": "fire_a",
+      "at": {
+       "x": 260,
+       "y": 258,
+       "h": 16
+      },
+      "radius": 190,
+      "color": "#ff9b55",
+      "intensity": 0.45,
+      "falloff": "smooth",
+      "flicker": {
+       "amount": 0.3,
+       "speed": 9,
+       "seed": 1
+      },
+      "on_if": {
+       "objective": {
+        "quest": "act2_bw_wreck",
+        "id": "blast",
+        "done": true
+       }
+      }
+     },
+     {
+      "id": "fire_b",
+      "at": {
+       "x": 386,
+       "y": 258,
+       "h": 16
+      },
+      "radius": 160,
+      "color": "#ff9b55",
+      "intensity": 0.4,
+      "falloff": "smooth",
+      "flicker": {
+       "amount": 0.3,
+       "speed": 8,
+       "seed": 4
+      },
+      "on_if": {
+       "objective": {
+        "quest": "act2_bw_wreck",
+        "id": "blast",
+        "done": true
+       }
+      }
+     },
+     {
+      "id": "crude",
+      "at": {
+       "x": 394,
+       "y": 260,
+       "h": 22
+      },
+      "radius": 90,
+      "color": "#7fe8e0",
+      "intensity": 0.8,
+      "falloff": "smooth",
+      "pulse": {
+       "period": 1.6,
+       "amount": 0.5
+      },
+      "on_if": {
+       "all": [
+        {
+         "quest": {
+          "id": "act2_bw_wreck",
+          "state": "active"
+         }
+        },
+        {
+         "objective": {
+          "quest": "act2_bw_wreck",
+          "id": "hull",
+          "done": true
+         }
+        },
+        {
+         "objective": {
+          "quest": "act2_bw_wreck",
+          "id": "prints",
+          "done": true
+         }
+        },
+        {
+         "objective": {
+          "quest": "act2_bw_wreck",
+          "id": "engine",
+          "done": true
+         }
+        },
+        {
+         "objective": {
+          "quest": "act2_bw_wreck",
+          "id": "trap",
+          "done": false
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "notes": "DRAFT. The plate is painted by moonlight and stays as painted; people and wreck are lit."
+   },
+   "rigging": [
+    {
+     "id": "bg_stay0",
+     "kind": "rope",
+     "from": {
+      "prop": "bg_hull",
+      "x": -162.0,
+      "h": 358.0
+     },
+     "to": {
+      "prop": "bg_hull",
+      "x": -431.9,
+      "h": 69.5
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 229
+    },
+    {
+     "id": "bg_stay1",
+     "kind": "rope",
+     "from": {
+      "prop": "bg_hull",
+      "x": -162.0,
+      "h": 345.6
+     },
+     "to": {
+      "prop": "bg_hull",
+      "x": -343.4,
+      "h": 51.3
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 229
+    },
+    {
+     "id": "bg_stay2",
+     "kind": "rope",
+     "from": {
+      "prop": "bg_hull",
+      "x": 85.8,
+      "h": 381.9
+     },
+     "to": {
+      "prop": "bg_hull",
+      "x": -122.1,
+      "h": 15.9
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 229
+    },
+    {
+     "id": "bg_stay3",
+     "kind": "rope",
+     "from": {
+      "prop": "bg_hull",
+      "x": 85.8,
+      "h": 372.1
+     },
+     "to": {
+      "prop": "bg_hull",
+      "x": -60.2,
+      "h": 15.9
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 229
+    },
+    {
+     "id": "bg_stay4",
+     "kind": "rope",
+     "from": {
+      "prop": "bg_hull",
+      "x": -162.0,
+      "h": 350.0
+     },
+     "to": {
+      "prop": "bg_hull",
+      "x": -215.1,
+      "h": 58.0
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 229
+    },
+    {
+     "id": "bg_stay5",
+     "kind": "rope",
+     "from": {
+      "prop": "bg_hull",
+      "x": 85.8,
+      "h": 372.1
+     },
+     "to": {
+      "prop": "bg_hull",
+      "x": 178.8,
+      "h": 84.5
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 229
+    },
+    {
+     "id": "bg_stay6",
+     "kind": "rope",
+     "from": {
+      "prop": "bg_hull",
+      "x": 271.7,
+      "h": 386.3
+     },
+     "to": {
+      "prop": "bg_hull",
+      "x": 320.4,
+      "h": 80.1
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 229
+    },
+    {
+     "id": "haul_a",
+     "kind": "rope",
+     "from": {
+      "prop": "bg_hull",
+      "x": -237.2,
+      "h": 12.8
+     },
+     "to": {
+      "actor": "bw_hand_a",
+      "hand": "far"
+     },
+     "slack": 0.02,
+     "width": 2.2,
+     "depth": 276
+    },
+    {
+     "id": "haul_tail",
+     "kind": "rope",
+     "from": {
+      "actor": "bw_hand_a",
+      "hand": "far"
+     },
+     "to": {
+      "actor": "bw_hand_b",
+      "hand": "far"
+     },
+     "slack": 0.05,
+     "width": 2.2,
+     "depth": 277
+    },
+    {
+     "id": "surf_g",
+     "kind": "foam",
+     "from": {
+      "x": 970,
+      "y": 270
+     },
+     "to": {
+      "x": 1370,
+      "y": 262
+     },
+     "depth": 262,
+     "h": 2.6,
+     "n": 34,
+     "alpha": 0.55
+    },
+    {
+     "id": "bw_wreck_prints",
+     "kind": "prints",
+     "from": {
+      "x": 470,
+      "y": 292
+     },
+     "to": {
+      "x": 700,
+      "y": 330
+     },
+     "n": 11,
+     "depth": 243,
+     "pairs": 2
+    }
+   ],
+   "vessels": [
+    {
+     "id": "grounded",
+     "props": [
+      "bg_*"
+     ],
+     "pivot": {
+      "x": 1070,
+      "y": 266
+     },
+     "rot": -3.2
+    },
+    {
+     "id": "rose_ashore",
+     "props": [
+      "bw_br_*",
+      "bw_wreck_hull",
+      "bx_wreck_hull"
+     ],
+     "pivot": {
+      "x": 230,
+      "y": 264
+     },
+     "rot": 1.6
+    }
+   ]
   }
  ],
  "notes": "Greybox of 2.10 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."

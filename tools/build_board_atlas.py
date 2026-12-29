@@ -19,7 +19,8 @@ Manifest (shadows2d.board_atlas/1)
       {"id", "atlas", "meta_id", "cell": [w, h], "anchor": [ax, ay], "density", "cols", "lazy_levels", "notes",
        "characters": {char: {"height": logical px of the median "reference" pose, "source_heights": {source: px},
                              "reference": [frame names], "anchor": "base_feet"|"hip"|"bottom_center"|"pair"|"center",
-                             "frames": [{"name", "source", "rect", "anchor", "keep", "dx", "lift", "mirror"}],
+                             "frames": [{"name", "source", "rect", "anchor", "keep", "dx", "lift", "mirror",
+                                         "contacts": {what: [[x, y] board px, ...]} -> meta "contacts", logical px from the anchor}],
                              "anims", "fps", "hold_last", "no_mirror", "occlusion_only", "status", "notes",
                              "left": {frame: left-facing drawing shown instead of the mirrored frame}}}}]
   "kits": [ packed prop atlases (frames {x, y in atlas px; w, h logical; res}) merged into HENV.frames like every kit
@@ -478,12 +479,19 @@ def build_cast(M, C, check, report):
             nm = F['name'] if C.get('flat') else f"{cid}__{F['name']}"
             cells.append(cell)
             names.append(nm)
+            if 'contacts' in F:                     # opt-in (tow rope 2026-12-28): board points that touch a rope, a rail ...,
+                flip = lambda q: box[2] - (q[0] - box[0]) if F.get('mirror') else q[0] - box[0]  # noqa: E731   as logical px from the anchor
+                held = {k: [[round((x + flip(q) * s - AX) / D, 2), round((y + (q[1] - box[1]) * s - AY) / D, 2)] for q in v]
+                        for k, v in F['contacts'].items()}
+                A.setdefault('_contacts', {})[nm] = held
             frames_rec[nm] = dict(source=M['sources'][F['source']]['path'], rect=F['rect'], crop_box=box,
                                   scale=round(s, 5), anchor_mode=mode, placed=[x, y, sim.width, sim.height],
                                   logical_height=round(body_height(sim) / D, 1))
         ent = {k: A[k] for k in ('anims', 'fps', 'hold_last', 'no_mirror', 'no_shadow', 'status', 'notes', 'occlusion_only',
                                  'seated', 'pair', 'role') if k in A}
         ent['anims'] = {a: [f if C.get('flat') else f'{cid}__{f}' for f in fr] for a, fr in A.get('anims', {}).items()}
+        if A.get('_contacts'):
+            ent['contacts'] = A['_contacts']
         if 'left' in A:                          # {right-facing frame: its own left-facing drawing (a "mirror": true frame)}
             ent['left'] = {(k if C.get('flat') else f'{cid}__{k}'): (v if C.get('flat') else f'{cid}__{v}') for k, v in A['left'].items()}
         ent['scale_per_source'] = {k: round(v, 5) for k, v in scales.items()}

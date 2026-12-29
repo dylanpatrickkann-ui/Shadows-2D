@@ -3,21 +3,151 @@
  "id": "cine_a2_bw_wreck_tear",
  "title": "2.10: A thing she has felt once",
  "room": "bw_beach",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_bw_wreck_tear",
  "actors": {
   "hero": {
    "ref": "hero"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "bw_tulio"
+  }
+ },
+ "poses": {
+  "t_oath": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk2"
+   ],
+   "shadow": true
+  },
+  "s_turn": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__alarm"
+   ],
+   "shadow": true,
+   "mirror": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "place": {
+    "actor": "hero",
+    "x": 690,
+    "y": 296,
+    "face": "right"
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "tulio",
+    "x": 760,
+    "y": 296,
+    "face": "left"
+   }
+  },
+  {
+   "focus_between": {
+    "actors": [
+     "hero",
+     "tulio"
+    ],
+    "h": 44,
+    "zoom": 1.9,
+    "move": 0.8
+   }
+  },
+  {
+   "hold": 0.5
   }
  ],
+ "cues": {
+  "n0": [
+   {
+    "pose": {
+     "actor": "hero",
+     "pose": "s_turn"
+    }
+   },
+   {
+    "shot": {
+     "x": 900,
+     "y": 190,
+     "h": 60,
+     "zoom": 1.35,
+     "frame_y": 0.5,
+     "move": 2
+    }
+   },
+   {
+    "beam": {
+     "from": {
+      "x": 880,
+      "y": 196,
+      "h": 66
+     },
+     "to": {
+      "x": 866,
+      "y": 196,
+      "h": 132
+     },
+     "sweep": {
+      "x": 906,
+      "y": 196,
+      "h": 126
+     },
+     "t": 2.4,
+     "width": 1.3,
+     "color": "#b05ad0"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "x": 884,
+      "y": 196,
+      "h": 100
+     },
+     "n": 24,
+     "radius": 34,
+     "t": 3,
+     "color": "#c070e0"
+    }
+   },
+   {
+    "hold": 1.4
+   }
+  ],
+  "n0#2": [
+   {
+    "pose": {
+     "actor": "hero",
+     "pose": null
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "hero",
+      "tulio"
+     ],
+     "h": 44,
+     "zoom": 1.9,
+     "move": 1.2
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_oath"
+    }
+   }
+  ]
+ },
  "outro": [
   {
    "hold": 0.3
@@ -31,6 +161,10 @@
    }
   }
  ],
- "dialogue": "a2d_bw_wreck_tear",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: Aether distortion over the hills."
+ "release": {
+  "x": 690,
+  "y": 296,
+  "face": "right"
+ },
+ "notes": "Something opens beyond the hills, toward Couronne; not a second blast here. Words are placeholders."
 }

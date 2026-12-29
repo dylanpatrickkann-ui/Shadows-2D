@@ -65,6 +65,11 @@ def build(drafts=None):
     worn = {k for c in data["COSTUMES"].values() for k in [(c.get("sheet") or {}).get("atlas"), *(c.get("sheet") or {}).get("merge", [])]}
     META = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
     data["SHEETS"] = {k: {f: v for f, v in META[k].items() if not f.startswith("_")} for k in sorted(worn) if k in META}      # the sheets a costume names, for runtime/charfx.gd
+    # modular figures move in this game only; the page shows the still sheet tools/rigfx.py bakes from the same files
+    read = lambda ext: {d["id"]: {k: v for k, v in d.items() if not k.startswith("_")} for d in (json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "content/rigs").glob(f"*.{ext}.json")))}  # noqa: E731
+    data |= {"RIGS": read("rig"), "RIGPEOPLE": read("people")}
+    # which points of a drawing touch a rope or a rail (casts with "contacts", tools/build_board_atlas.py); the page has no use for them
+    data["CONTACTS"] = {who: ch["contacts"] for a in META.values() if isinstance(a, dict) for who, ch in (a.get("chars") or {}).items() if isinstance(ch, dict) and ch.get("contacts")}
     # sounds exist in this game only (design/rules/audio.md)
     sounds = audiofx.library(ROOT)
     data["AUDIO"] = {"sounds": {i: {k: v for k, v in d.items() if k not in ("format", "id", "name", "brief", "recipe", "source", "_notes")} for i, d in sounds.items()},

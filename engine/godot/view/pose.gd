@@ -325,6 +325,17 @@ func cine_pose(a, face: int) -> Dictionary:
 	var o: Array = w.nn(P.get("offset"), [0, 0])
 	out["dx"] = o[0] * w.K * face
 	out["dy"] = -o[1] * w.K
+	if a.get("rope") != null:            # the drawing's own hands and ankle on the rope; feet on the ground count for nothing here
+		var held = c.data["CONTACTS"].get(P["atlas"], {}).get(f)
+		var turn: float = a["rope"]["turn"]
+		if turn < 0.5:                   # rolling over: he still shows his other side
+			out["flip"] = not out["flip"]
+			out["ax"] = out["w"] - out["ax"]
+		if held:
+			var H: Dictionary = w.tackle.hang(a["rope"]["id"], a["rope"]["u"], held, out["flip"], out["scale"])
+			if not H.is_empty():
+				out["hang"] = H
+				out["squash"] = maxf(0.3, absf(cos(PI * turn)))
 	return out
 
 

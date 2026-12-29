@@ -3,21 +3,57 @@
  "id": "cine_a2_ts_escape_sight",
  "title": "2.07: Extra eyes",
  "room": "ts_cell",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ts_escape_sight",
  "actors": {
   "hero": {
    "ref": "hero"
   }
  },
+ "poses": {
+  "watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  }
+ },
  "intro": [
   {
-   "letterbox": true
+   "pose": {
+    "actor": "hero",
+    "pose": "watch"
+   }
   },
   {
-   "hold": 0.4
+   "focus": {
+    "actor": "hero",
+    "h": 44,
+    "zoom": 2.4,
+    "move": 0.8
+   }
+  },
+  {
+   "motes": {
+    "at": {
+     "actor": "hero",
+     "x": 0,
+     "h": 54
+    },
+    "n": 9,
+    "radius": 9,
+    "t": 2.2,
+    "color": "#b48cff"
+   }
+  },
+  {
+   "hold": 0.8
   }
  ],
+ "cues": {},
  "outro": [
   {
    "hold": 0.3
@@ -34,6 +70,5 @@
    "set_flag": "power_precognition_evan"
   }
  ],
- "dialogue": "a2d_ts_escape_sight",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: precognition ghost of the guard."
+ "notes": "The unlock is unchanged. Hazards show their previews from here on (foresight.gd); the guard himself is not previewed. Words are placeholders."
 }

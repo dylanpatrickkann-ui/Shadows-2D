@@ -43,7 +43,7 @@ Ordered by how many levels each item unblocks.
 
 | Who | Levels | Existing request | In the repo |
 |---|---|---|---|
-| Tulio | 8 | CH-035, PT-002 | utility data only (`content/characters/tulio.char.json`); no sheet |
+| Tulio | 8 | CH-035, PT-002 | narrative sheet and six portraits (2026-12-29); combat drawings for B02 still missing |
 | Yarth | 7 | CH-037 (crow), PT-004 | nothing; keep him distinct from the ambient crow (package A09) |
 | Gretta | 6 | CH-036, PT-002, PR-002 (axe) | utility data only (`content/characters/gretta.char.json`); no sheet |
 | Rainoc | 5 | CH-039, PT-003, PR-009 (sabre, knives) | nothing; `haven_warlock_coat` is a Haven extra, not him |

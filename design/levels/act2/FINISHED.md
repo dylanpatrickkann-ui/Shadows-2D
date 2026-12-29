@@ -26,10 +26,6 @@ Test: `engine/godot/tests/story.gd`. Look at one: `python tools/godot/preview.py
 ## Missing art (a labelled box or stand-in is on screen until it exists)
 | What | Request | Stand-in now |
 |---|---|---|
-| Tulio: sheet and portrait | CH-035, PT-002 | A Calais townsman |
-| Tulio's crew, about a dozen | none yet | Calais townsmen |
-| Tulio's ship: outside, deck, cabin | MV-006, BG-036 | Labelled box; plain planks |
-| The port city from the sea, with its temple | none yet | Labelled box |
 | Emera holding a length of deck wood; Evan with black tendrils at his back | none yet | Ordinary poses |
 | The chamber over the clouds | none yet | Plain walls, Arkham furniture, the approved cloud plate in the windows |
 | The attendant with glowing red eyes | none yet | The hospital receptionist |
@@ -43,6 +39,9 @@ Test: `engine/godot/tests/story.gd`. Look at one: `python tools/godot/preview.py
 | Alex's chamber; Huxley | BG-034 for the cell | The approved hospital plates of Act I |
 | Rose in bed, cuffed; the guard with a newspaper, and on the floor; coils with eyes and mouths | none yet | Rose's collapse from Fang's Point; a standing guard; the approved shadow coils |
 | Guards aiming, with red eyes | none yet | Enlisted guards standing |
+
+Filled 2026-12-29: Tulio, his crew, his ship and the port from the sea ([record](TULIO_SHIP_INTEGRATION.md)).
+The same package stages 2.07 and 2.10. Those two are playable with approved art, but their words are still placeholders, so they are not listed as finished above.
 
 ## Author's decisions, 2026-12-29
 - The fall is not playable: Act II starts after the splash.

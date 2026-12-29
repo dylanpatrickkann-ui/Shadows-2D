@@ -18,6 +18,8 @@
 | `charfx.gd` | What a costume can show: animations, actions, portraits, held objects, actions two people share | No |
 | `wardrobe.gd` | Who wears, holds and does what; temporary looks of a cinematic; what a save keeps of it | Yes |
 | `effects.gd` | Drawn effects with a life of their own (sheet pieces with clock, fades, anchor); no effect on the fight | Reads it only |
+| `tackle.gd` | Ships as one moving body (`vessels`), ropes with weight and slack (`rigging`), people hanging from a rope; no effect on the fight | Reads it only |
+| `rigs.gd` | Modular people: joints and motions from `content/rigs/`, feet kept on the ground (`view/puppet.gd` draws them) | No |
 | `audio.gd` | What should be heard now: moments of the game, cues of scenes, a room's music and ambience (`view/speaker.gd` plays it) | Reads it only |
 | `alex_moves.gd` | Alex's combat drawings over the phases of the fight, from `content/presentation/alex_combat_art.json`; the beat in which he falls | Yes |
 | `company.gd` | Followers, ally actions, switching between routes, level catch-up | Yes |

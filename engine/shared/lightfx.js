@@ -222,7 +222,7 @@ function lfxImgId(im){let i=LFX.ids.get(im);if(!i){i=LFX.nid++;LFX.ids.set(im,i)
 function lfxTinted(im,a,T){const ir=im.res||1;let sx,sy_,sw,sh,dx,dy,dw,dh;
   if(a.length===2){sx=0;sy_=0;sw=im.width;sh=im.height;dx=a[0];dy=a[1];dw=sw/ir;dh=sh/ir}
   else if(a.length===4){sx=0;sy_=0;sw=im.width;sh=im.height;[dx,dy,dw,dh]=a}else[sx,sy_,sw,sh,dx,dy,dw,dh]=a;
-  if(!(sw>0&&sh>0)||sw*sh>1.5e6)return LFX.di(im,...a);   // backdrop-sized: lit by the map instead
+  if(!(sw>0&&sh>0)||sw*sh/((im.rs||1)**2)>1.5e6)return LFX.di(im,...a);   // backdrop-sized: lit by the map instead (a copy resampled for the render scale counts at 1x, so a room is lit alike at 1x and 2x)
   const src=lfxImgId(im)+'|'+sx+','+sy_+','+sw+','+sh,key=src+'|'+T.k;let c=LFX.cache.get(key);
   if(c){LFX.cache.delete(key);LFX.cache.set(key,c)}
   else if(LFX.spent>=LFX.budget){const o=LFX.last.get(src);LFX.stats.deferred=(LFX.stats.deferred||0)+1;if(o&&LFX.cache.has(o))c=LFX.cache.get(o);else return LFX.di(im,...a)}   // build budget spent: the frame's previous tint (or untinted) until the next frame
