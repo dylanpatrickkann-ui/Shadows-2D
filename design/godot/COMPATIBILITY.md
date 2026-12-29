@@ -1,7 +1,7 @@
 # Godot runtime: what is missing, and defects found
 
 Counts per level: [COVERAGE.md](COVERAGE.md) (generated). Every effect, condition, script step, cinematic step and AI behaviour that an Act I level
-names is implemented (4,044 of 4,044 uses); of the Act II drafts, 5,967 of 6,160. Unknown content is skipped and reported at run time, never silent.
+names is implemented, and so is every one the Act II drafts name. Unknown content is skipped and reported at run time, never silent.
 
 ## Act I
 
@@ -12,7 +12,6 @@ Nothing known is missing that changes play. Small differences in look:
   (`utility_yard`, `alex_bedroom_test`, `test_hallway`) show a dark background.
 - New in Godot: the menu has a sixth tab, **System** (resume, return to title, quit, full screen, screen distortion, vibration). The title
   screen is plain and needs art.
-- Alex's dedicated combat art is not ported. Alex has no fight in Act I.
 
 ## Saves
 
@@ -21,11 +20,11 @@ of the whole person (`tpl`), so a save made here and opened in the page loses it
 
 ## Needed for Act II
 
-| System | Notes |
-|---|---|
-| Alex's combat art, Sophetia's light effects | Arts work and are drawn as simple shapes |
-| Character actions, paired actions, attachments (`charfx`) | Also what the Animation Workbench previews |
-| Room fog, light zones | |
+No system is missing. What waits for art or data, in both engines alike:
+
+- Held objects (six in `content/attachments/`) appear only where a costume says where its hand is. No costume has a hand anchor yet, so none is drawn.
+- Sophetia has no combat drawings; her cast stands in for them. Evan's and Sophetia's Arts other than light are simple shapes.
+- When an enemy without artwork is hit, its white flash is a little greyer than on the page.
 
 Audio: neither engine has a backend. Audio steps are accepted and silent.
 
@@ -52,4 +51,6 @@ Fixed in both engines (on `main` since 2026-12-26); the recordings were made aga
 | **Found while porting Arts:** Shadow Strike and other strikes pushed an enemy to the right always, so facing left it was pulled towards the hero | The push follows the hero's facing |
 | **Found while porting stealth:** a guard restrained earlier stood up and watched again after a save was loaded, and could not be restrained a second time | He stays down (`a2Enter`, `watchers.gd`) |
 | **Found while porting utilities, in Godot only:** E on something worth a look (crates in the errand, Arkham Park and Fang's Point) said nothing; the coverage count did not list it | It speaks (`utilities.gd` `examine()`); coverage counts every use of a prop or a person |
+| **Found while porting character actions, on the page only:** after two people shared an action such as sitting together, the next action of either never ended, and the player could stay locked. No level uses this yet | One controller per person, whoever asks first (`cfxCtl`) |
+| **Found while porting character actions:** giving someone a costume that has only seated drawings stopped the page's drawing with an error | They keep their own drawings, with a diagnostic, in both engines |
 | **Found while porting utilities, on the page only:** people in a level registered from its folder had no conversation, only "...". One test character was affected, and every new level would have been | They find it (`DLGS` in the page) |

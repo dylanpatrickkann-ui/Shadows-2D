@@ -4,14 +4,16 @@ extends RefCounted
 
 const EFFECTS := ["set_flag", "clear_flag", "sanity", "transfer_marks", "add_marks", "xp", "bark", "checkpoint", "start_encounter", "lead", "start_dialogue",
 	"give_item", "take_item", "anim", "end_level", "script", "cinematic", "npc_anim", "enemy_anim", "hero_place", "phone", "closeup", "prop_anim", "objective",
-	"board", "fade", "sparks", "event", "quest", "encounter", "status", "allegiance", "clue", "ward", "mist_command", "follower", "ally_action", "route", "catch_up", "memory", "devour", "drill", "blindfold", "background_speed", "perception", "perception_clear", "intrusion", "lighting"]
+	"board", "fade", "sparks", "event", "quest", "encounter", "status", "allegiance", "clue", "ward", "mist_command", "follower", "ally_action", "route", "catch_up", "memory", "devour", "drill", "blindfold", "background_speed", "perception", "perception_clear", "intrusion", "lighting",
+	"appearance", "prefetch_appearance", "expression", "action", "stop_action", "attach", "detach", "paired_action", "end_paired_action"]
 const CONDITIONS := ["flag", "not_flag", "marks_gte", "marks_lt", "inventory_empty", "has_item", "not_item", "in_party", "hero", "all", "any", "not", "sanity_lte",
 	"quest", "objective", "encounter", "status", "relation", "clues_gte", "follower", "route", "suppressed", "in_mist"]
 const SCRIPT_STEPS := ["wait", "walk_to", "move_to", "pose", "face", "go", "prop_move", "hide_hero", "hide_below", "coast_stop", "say", "bark", "branch",
-	"sequence", "parallel", "wait_until", "play", "camera_reveal", "marker", "event"]
+	"sequence", "parallel", "wait_until", "play", "camera_reveal", "marker", "event", "action", "paired_action"]
 const CINE_STEPS := ["wait", "hold", "shot", "focus", "focus_between", "follow", "walk", "move", "place", "path", "pose", "face", "prop_frame", "letterbox",
 	"portraits", "effects", "end", "sequence", "branch", "parallel", "wait_until", "dialogue", "shake", "restore_camera", "hide", "show", "prop", "prop_move",
-	"fade", "transition", "marker", "card", "event", "rig", "light", "beam", "motes", "perception", "perception_clear", "intrusion", "lighting"]
+	"fade", "transition", "marker", "card", "event", "rig", "light", "beam", "motes", "perception", "perception_clear", "intrusion", "lighting",
+	"action", "stop_action", "paired", "end_paired", "appearance", "expression", "attach", "detach", "fog", "ambient"]
 ## Neither engine has an audio backend yet: these are accepted and do nothing, as on the page.
 const SILENT := ["music", "ambience", "sfx", "volume"]
 const AI_MOVES := ["hold", "wander", "approach", "keep_distance", "retreat", "strafe", "to_anchor", "dash", "leap", "flee", "follow", "orbit", "shield_line", "to_ward"]
@@ -27,5 +29,5 @@ const AI_SYSTEMS := ["disposition", "guard", "targeting"]
 const RESOLUTIONS := ["defeat", "survive", "protect", "escort", "escape", "investigate", "spar"]
 ## Room fields drawn or simulated. "partial" ones load and play but look or behave differently (design/godot/COMPATIBILITY.md).
 const ROOM_FULL := ["painted", "camera", "floor", "spawns", "exits", "triggers", "colliders", "npcs", "encounters", "disabled", "skate", "hero_scale", "enemy_scale",
-	"hide_hero", "intro_dialogue", "interactions", "wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills"]
+	"hide_hero", "intro_dialogue", "interactions", "wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills", "fog"]
 const UTILITY := ["examine", "telekinesis", "telepathy", "charm", "repair", "arcane", "steal", "strength", "sketch", "scry", "lockpick"]

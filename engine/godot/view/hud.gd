@@ -415,49 +415,13 @@ func _narrator() -> void:
 		text(ls[i], W / 2, H + 3 - h + i * 22, "b4i", 17, "#e8dccb", 1)
 
 
-## what someone wears, for the portrait: the room's rule for the hero, the level's outfit, else the character's own
-## (design/rules/character-appearance.md). Others only when their costume asks for it.
-func _costume(who: String):
-	var L: Dictionary = w.c.data["COSTUMES"]
-	var mine := L.keys().filter(func(k): return L[k]["character"] == who)
-	var worn := func(field, v): return mine.filter(func(k): return v and w.nn(L[k].get("legacy"), {}).get(field) == v)
-	if who != w.hero:
-		for n in w.npcs_here():
-			for k in mine:
-				if n.actor and w.nn(L[k].get("portraits"), {}).get("from_npc") and w.nn(w.nn(L[k].get("legacy"), {}).get("actors"), []).has(n.actor):
-					return L[k]
-		return null
-	var R = w.room
-	var q: Array = worn.call("hero_sprite", null if R.hero_outfit_until and w.flags.get(R.hero_outfit_until) else R.hero_sprite) + worn.call("hero_outfit", R.hero_outfit)
-	for r in w.nn(w.LV.get("appearance"), []):
-		if q.is_empty() and (not r.get("character") or r["character"] == who) and r.get("outfit") and w.cond(r.get("if")):
-			q = worn.call("outfit", r["outfit"])
-	if q.is_empty():
-		q = mine.filter(func(k): return L[k].get("default"))
-	return L[q[0]] if not q.is_empty() else (L[mine[0]] if not mine.is_empty() else null)
-
-
+## the portrait of a line: the costume the speaker wears (wardrobe.gd), and the face the line or the scene asks for
 func _portrait(d: Dictionary, C):
-	if C != null and not C["portraits"]:
+	if (C != null and not C["portraits"]) or not d.get("pc"):
 		return null
-	var who = d.get("pc")
-	var all: Dictionary = w.c.data["PORT"]["chars"]
-	if not who or not all.has(who):
-		return null
-	var x = d.get("pe")
-	var cos = _costume(who)
-	var P: Dictionary = w.nn(cos.get("portraits"), {}) if cos else {}
-	var S: Dictionary = w.nn(all.get(w.nn(P.get("set"), who)), {})
-	var plain := func(k): return S[k] if S.has(k) and not S[k].get("explicit") else null
-	if x and P.get("map") and S.has(P["map"].get(x)):
-		return S[P["map"][x]]
-	var pre: String = w.nn(P.get("prefix"), "")
-	if pre and S.has(pre + str(x if x else "neutral")):
-		return S[pre + str(x if x else "neutral")]
-	match P.get("fallback"):
-		"none": return null
-		"costume_neutral": return plain.call(pre + "neutral")
-	return S[x] if x and S.has(x) else plain.call("neutral")
+	var W = w.wardrobe
+	var r = W.fx.portrait(d["pc"], W.portrait_costume(d["pc"]), d["pe"] if d.get("pe") else W.expr.get(d["pc"]))
+	return r[1] if r != null else null
 
 
 func _dialogue(d: Dictionary, C) -> void:

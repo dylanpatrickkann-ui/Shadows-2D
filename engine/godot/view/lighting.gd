@@ -10,6 +10,7 @@ const K := RB.K
 var w
 var src := []               ## [{x, y, r, aspect, col, i, linear, cone, dir, neg, on_if, flicker, pulse, aff, attach, ox, oh, glow}]
 var emissive := []
+var zones := []            ## what a place does to the picture: {x, y, attach, r, aspect, desaturate, darken, tint, tint_amount, hue, wash, wash_color}
 var cfg = null
 var layered := false
 var inf := {}
@@ -24,11 +25,11 @@ func refresh() -> void:
 	if cfg == null or authored.is_empty():
 		return
 	var P = w.perception
-	if P.light.is_empty() and not changed:
+	if P.light.is_empty() and w.pres_ambient == null and not changed:
 		return
-	changed = not P.light.is_empty()
+	changed = not P.light.is_empty() or w.pres_ambient != null
 	var ai: float = P.value("ambient_intensity", w.nn(cfg.get("ambient_intensity"), 1.0))
-	ambient = P.value("ambient", rgb(cfg.get("ambient", "#ffffff"))).map(func(v): return v * ai)
+	ambient = P.value("ambient", w.pres_ambient if w.pres_ambient != null else rgb(cfg.get("ambient", "#ffffff"))).map(func(v): return v * ai)
 	for k in authored[1]:
 		inf[k] = P.value("influence." + k, authored[1][k])
 	if grad:
@@ -49,6 +50,7 @@ static func rgb(h) -> Array:
 func enter_room() -> void:
 	src = []
 	emissive = []
+	zones = []
 	authored = []
 	changed = false
 	cfg = w.room.light
@@ -79,6 +81,37 @@ func enter_room() -> void:
 		o.merge({"id": s.get("id"), "col": rgb(s.get("color", "#ffffff")), "i": w.nn(s.get("intensity"), 1.0), "r": w.nn(s.get("radius"), 10.0) * K, "core": w.nn(s.get("core"), 0.35),
 			"pulse": s.get("pulse"), "flicker": s.get("flicker"), "on_if": s.get("on_if"), "enabled": s.get("enabled") != false})
 		emissive.append(o)
+	for s in w.nn(cfg.get("zones"), []):
+		var o: Dictionary = {"attach": null, "x": 0.0, "y": 0.0, "r": 0.0} if s.get("global") else _place(s)
+		if not s.get("global"):
+			o["r"] = w.nn(s.get("radius"), 80.0) * K
+		o.merge({"id": s.get("id"), "aspect": w.nn(s.get("aspect"), 0.6), "desaturate": w.nn(s.get("desaturate"), 0.0), "darken": w.nn(s.get("darken"), 0.0), "wash": w.nn(s.get("wash"), 0.0), "wash_color": rgb(w.nn(s.get("wash_color"), "#c8ccd4")),
+			"tint": rgb(s["tint"]) if s.get("tint") else null, "tint_amount": w.nn(s.get("tint_amount"), 0.35), "hue": s.get("mode") == "hue", "pulse": s.get("pulse"), "on_if": s.get("on_if"), "enabled": s.get("enabled") != false})
+		zones.append(o)
+
+
+## the zones at work now, handed to view/zones.gdshader. Returns whether there are any.
+func apply_zones(mat: ShaderMaterial) -> bool:
+	var L := [[], [], [], []]
+	for Z in zones:
+		var at: String = "zone.%s." % Z["id"]
+		var val := func(k: String) -> float: return w.perception.value(at + k, Z[k])
+		var k: float = w.perception.value(at + "on", 1.0 if Z["enabled"] and w.cond(Z["on_if"]) else 0.0) * _pulse(Z["pulse"])
+		var P = point(Z)
+		if k <= 0.005 or P == null or L[0].size() == 8:
+			continue
+		var c: Array = w.perception.value(at + "color", Z["tint"]) if Z["tint"] != null else [0.0, 0.0, 0.0]
+		L[0].append(Vector4(P.x, P.y, Z["r"], Z["aspect"]))
+		L[1].append(Vector4(val.call("desaturate"), val.call("darken"), val.call("tint_amount") if Z["tint"] != null else 0.0, val.call("wash")) * k)
+		L[2].append(Vector4(c[0], c[1], c[2], 1.0 if Z["hue"] else 0.0))
+		L[3].append(Vector4(Z["wash_color"][0], Z["wash_color"][1], Z["wash_color"][2], 1.0))
+	mat.set_shader_parameter("count", L[0].size())
+	if not L[0].is_empty():
+		var i := 0
+		for n in ["place", "amount", "tint", "wash"]:
+			mat.set_shader_parameter(n, PackedVector4Array(L[i]))
+			i += 1
+	return not L[0].is_empty()
 
 
 func _place(s: Dictionary) -> Dictionary:
@@ -139,13 +172,16 @@ func level(L: Dictionary) -> float:   ## intensity now: switch, flicker and puls
 	if f:
 		var q: float = w.t * w.nn(f.get("speed"), 5.0) + w.nn(f.get("seed"), 0.0)
 		k *= 1 - clampf(w.nn(f.get("amount"), 0.2), 0.0, 1.0) * (0.5 + 0.5 * (sin(q) + 0.5 * sin(q * 2.31) + 0.25 * sin(q * 5.13)) / 1.75)
-	var P = L["pulse"]
-	if P:
-		var s := sin(w.t * 2 * PI / maxf(0.05, w.nn(P.get("period"), 2.0)) + w.nn(P.get("phase"), 0.0))
-		if P.get("wave") == "square":
-			s = 1.0 if s >= 0 else -1.0
-		k *= 1 - clampf(w.nn(P.get("amount"), 0.3), 0.0, 1.0) * (0.5 + 0.5 * s)
-	return k
+	return k * _pulse(L["pulse"])
+
+
+func _pulse(P) -> float:
+	if not P:
+		return 1.0
+	var s := sin(w.t * 2 * PI / maxf(0.05, w.nn(P.get("period"), 2.0)) + w.nn(P.get("phase"), 0.0))
+	if P.get("wave") == "square":
+		s = 1.0 if s >= 0 else -1.0
+	return 1 - clampf(w.nn(P.get("amount"), 0.3), 0.0, 1.0) * (0.5 + 0.5 * s)
 
 
 func apply(mat: ShaderMaterial, kind: String, amount: float) -> void:

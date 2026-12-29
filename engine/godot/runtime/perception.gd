@@ -234,20 +234,22 @@ func _light_base(path: String):
 		return null
 	var q := path.split(".")
 	match q[0]:
-		"ambient": return rgb(w.nn(C.get("ambient"), "#ffffff"))
+		"ambient": return w.pres_ambient if w.pres_ambient != null else rgb(w.nn(C.get("ambient"), "#ffffff"))
 		"ambient_intensity": return w.nn(C.get("ambient_intensity"), 1.0)
 		"gradient": return rgb(C["gradient"].get(q[1], "#ffffff")) if C.get("gradient") else [1.0, 1.0, 1.0]
 		"influence":
 			if not C.get("influence"):
 				return null
 			return w.nn(C["influence"].get(q[1]), w.nn(C["influence"].get("characters"), 1.0) if q[1] == "props" else 1.0)
-	for L in w.nn(C.get("sources" if q[0] == "light" else "emissive"), []):
+	for L in w.nn(C.get({"light": "sources", "zone": "zones"}.get(q[0], "emissive")), []):
 		if L.get("id") == q[1]:
 			match q[2]:
 				"on": return 1.0 if L.get("enabled") != false and w.cond(L.get("on_if")) else 0.0
-				"color": return rgb(w.nn(L.get("color"), "#ffffff"))
+				"color": return rgb(w.nn(L.get("tint"), "#000000") if q[0] == "zone" else w.nn(L.get("color"), "#ffffff"))
 				"intensity": return w.nn(L.get("intensity"), 1.0)
-				"radius": return w.nn(L.get("radius"), 10.0)
+				"radius": return w.nn(L.get("radius"), 80.0 if q[0] == "zone" else 10.0)
+				"desaturate", "darken", "wash": return w.nn(L.get(q[2]), 0.0)
+				"tint_amount": return w.nn(L.get("tint_amount"), 0.35)
 	return null
 
 
@@ -276,7 +278,7 @@ func _targets(o: Dictionary, scope: String, dur: float, ease_: String) -> void:
 		if k in ["top", "bottom"]:
 			_target("gradient." + k, rgb(o["gradient"][k]), dur, ease_, scope)
 	var some := {}
-	for kind in ["light", "emissive"]:
+	for kind in ["light", "zone", "emissive"]:
 		for id in w.nn(o.get(kind + "s"), {}):
 			some[kind + "." + id] = o[kind + "s"][id]
 		if o.get(kind):
@@ -287,7 +289,7 @@ func _targets(o: Dictionary, scope: String, dur: float, ease_: String) -> void:
 			continue
 		if v.get("on") != null:
 			_target(at + ".on", 1.0 if v["on"] else 0.0, dur, ease_, scope)
-		for k in ["intensity", "radius"]:
+		for k in ["intensity", "radius", "desaturate", "darken", "tint_amount", "wash"]:
 			if v.get(k) != null:
 				_target("%s.%s" % [at, k], v[k], dur, ease_, scope)
 		if v.get("color"):

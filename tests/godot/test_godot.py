@@ -111,9 +111,12 @@ def main():
         r = subprocess.run(["node", str(ROOT / "tests/godot/quest_walk.cjs"), str(GD / "data/content.json"), str(OUT / "quest_walks.json")], capture_output=True, text=True)
         check("quest walks of the page", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
         walks = [OUT / "quest_walks.json"] if r.returncode == 0 else []
+        r = subprocess.run(["node", str(ROOT / "tests/godot/looks.cjs"), str(GD / "data/content.json"), str(OUT / "looks.json")], capture_output=True, text=True)
+        check("costumes of the page", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
+        walks += [OUT / "looks.json"] if r.returncode == 0 and walks else []
     godot("rules.gd", OUT / "rules.json", *walks)
     g = result(OUT / "rules.json")
-    check("quest, status, faction and encounter rules", g.get("failed") == 0 and g.get("checks", 0) > 100, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
+    check("quest, status, faction, encounter and appearance rules", g.get("failed") == 0 and g.get("checks", 0) > 100, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
 
     godot("geometry.gd", OUT / "geometry.json")
     g = result(OUT / "geometry.json")

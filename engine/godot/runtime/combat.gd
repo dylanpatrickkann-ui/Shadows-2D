@@ -302,6 +302,7 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 	if w.rnd() < w.stat["dodge"] * M["dodge"]:
 		pop(p.x, p.z, p.y + 70, "Dodge", "#9fd0ff")
 		p.inv = 0.3
+		w.alex.evaded()
 		return
 	var es := enemy_stats(e)
 	var F: Dictionary = w.ailments.foe_mods(e)
@@ -318,7 +319,7 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 	if not ab[1]:          # Layered Ward: the first hit's stagger is absorbed
 		p.inv = 0.8
 		sparks(p.x, p.z, p.y + 40, 8)
-		if p.hp <= 0:
+		if p.hp <= 0 and not w.alex.fall():
 			knocked_out()
 		return
 	var sr: float = w.arts.ally_mods()[1]
@@ -334,7 +335,8 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 	p.kbz = w.sgn(p.z - e.z) * 60.0 * (1 - sr)
 	w.hitstop = 0.06
 	sparks(p.x, p.z, p.y + 40, 8)
-	if p.hp <= 0:
+	w.alex.hurt(mult, d)
+	if p.hp <= 0 and not w.alex.fall():
 		knocked_out()
 
 
@@ -503,6 +505,7 @@ func update(dt: float) -> void:
 	if w.arts.freeze == null:
 		_update_scene(dt)
 	w.arts.update_world(dt)
+	w.alex.update(dt)
 	_update_systems(dt)
 	w.utilities.update(dt)
 	_update_state_of_play(dt)
@@ -1463,6 +1466,7 @@ func kill(e: E.Enemy, by_hero := true) -> void:        ## by_hero false: what th
 	grant_xp(es["xp"])
 	if by_hero and not w.terrain.suppressed():
 		w.arts.on_kill(e)
+	w.alex.killed(e)
 
 
 func on_death(e: E.Enemy) -> void:

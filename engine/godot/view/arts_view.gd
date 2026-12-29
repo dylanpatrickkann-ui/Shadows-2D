@@ -1,9 +1,10 @@
 extends RefCounted
 ## Arts in the world: shots, fields, constructs, shields. Drawn shapes, provisional like the page's own until the effect sheets exist
-## (design/rules/combat-art-inventory.md). Alex's approved combat effects are in alex_art.gd.
+## (design/rules/combat-art-inventory.md). Alex's approved effects are runtime/effects.gd + effects_view.gd; Sophetia's light is light_magic.gd.
 
 const RB := preload("res://runtime/room_builder.gd")
 const FT := RB.FT
+const Light := preload("res://view/light_magic.gd")
 
 var w                       ## World
 var assets
@@ -25,9 +26,38 @@ static func _oval(ci: Node2D, x: float, y: float, r: float, k: float, col: Color
 	ci.draw_set_transform(Vector2.ZERO)
 
 
+## Sophetia's Arts are light: what they draw is added to the picture
+func lit() -> bool:
+	var p = w.p
+	return w.hero == "sophetia" and (p.shield != null or p.reflect != null or not w.arts.shots.is_empty() or not w.arts.prisms.is_empty())
+
+
+func light_floor(ci: Node2D) -> void:
+	for P in w.arts.prisms:
+		Light.web(ci, Light.way(P["beads"]).map(func(b): return Vector2(b["x"], FT + b["z"] - 24)), minf(1.0, P["t"] * 3), w.t)
+
+
+func light_front(ci: Node2D) -> void:
+	var p = w.p
+	for s in w.arts.shots:
+		if s["h"].get("damage_type") == "light":
+			Light.bolt(ci, s["x"], FT + s["z"] - s["y"], s["vx"], s["vz"], s["r"], w.t)
+	for b in w.arts.beams:
+		Light.beam(ci, b["x0"], FT + b["z0"] - b["y"], b["x1"], FT + b["z1"] - b["y"], maxf(6.0, w.nn(b.get("w"), 12.0) * 0.6), minf(1.0, b["t"] * 10), w.t)
+	if w.hero == "sophetia" and p.shield != null:
+		Light.shield(ci, p.x, FT + p.z - p.y - 40, p.shield["hp"] / p.shield["max"], w.t)
+	if w.hero == "sophetia" and p.reflect != null:
+		Light.mirror(ci, p.x, FT + p.z - p.y - 40, p.face, int(p.reflect["left"]), w.t)
+
+
 func floor_(ci: Node2D) -> void:
 	var A = w.arts
 	for f in A.fields:
+		if f["ally"] and w.hero == "sophetia":
+			var on: float = minf(1.0, f["t"] / 0.4)
+			_oval(ci, f["x"], FT + f["z"], f["r"], A.DS, Color(1, 1, 1, 0.16 * on))
+			Light.ring(ci, f["x"], FT + f["z"], f["r"], A.DS, w.t, 0.85 * on, 12)
+			continue
 		var a: float = minf(1.0, f["t"] / 0.4) * 0.55
 		_oval(ci, f["x"], FT + f["z"], f["r"], A.DS, Color(0.94, 0.86, 0.55, 0.18 * a) if f["ally"] else (Color(0.04, 0.024, 0.08, 0.55 * a) if f["visual"] else Color(0.47, 0.588, 0.863, 0.18 * a)))
 		_oval(ci, f["x"], FT + f["z"], f["r"], A.DS, Color(Color("#f0dc8c") if f["ally"] else (Color("#3a2a50") if f["visual"] else Color("#8fb0ff")), a), 2.0)
@@ -36,7 +66,7 @@ func floor_(ci: Node2D) -> void:
 		_oval(ci, z["x"], FT + z["z"], maxf(1.0, z["r"] * u), A.DS, Color(0.85, 0.85, 0.85, 0.6), 1.5)
 		if not z["done"]:
 			ci.draw_rect(Rect2(z["x"] - 14, FT + z["z"] - 180 * (1 - u) - 18, 28, 18), Color(0.74, 0.74, 0.74, 0.9))
-	for P in A.prisms:
+	for P in (A.prisms if w.hero != "sophetia" else []):
 		var B: Array = P["beads"]
 		for i in B.size():
 			for j in range(i + 1, B.size()):
@@ -58,27 +88,29 @@ func front(ci: Node2D) -> void:
 	var A = w.arts
 	var p = w.p
 	for s in A.shots:
+		if s["h"].get("damage_type") == "light" or (s["id"] == "shadow_bolt" and w.alex.mine()):       # light_front, effects_view.gd
+			continue
 		var y: float = FT + s["z"] - s["y"]
-		var light: bool = s["h"].get("damage_type") == "light"
 		var col := Color(s["col"]) if s["col"] else (Color("#7a1020") if w.hero == "alex" else Color("#2a1640")) if s["id"] == "shadow_bolt" else Color("#fff2b0")
 		var rot := atan2(s["vz"], s["vx"])
 		_oval(ci, s["x"] - s["vx"] * 0.02, y - s["vz"] * 0.02, s["r"] + 8, 0.8, Color(col, 0.4), 0.0, rot)
-		_oval(ci, s["x"], y, s["r"] + 4, 0.6, Color(Color("#fffbe0") if light else col, 0.9), 0.0, rot)
-	for b in A.beams:
-		var a: float = minf(1.0, b["t"] * 10)
-		for q in [[1.6, 0.25], [0.8, 0.6], [0.3, 1.0]]:
-			ci.draw_line(Vector2(b["x0"], FT + b["z0"] - b["y"]), Vector2(b["x1"], FT + b["z1"] - b["y"]), Color(1, 0.965, 0.8, a * q[1]), maxf(1.0, b["w"] * q[0]))
+		_oval(ci, s["x"], y, s["r"] + 4, 0.6, Color(col, 0.9), 0.0, rot)
 	for d in A.decoys:
 		_oval(ci, d["x"], FT + d["z"] - 30, 12, 2.4, Color(0.85, 0.9, 1, 0.3 + 0.08 * sin(w.t * 9)))
 	var X: float = p.x
 	var Y: float = FT + p.z - p.y - 40
-	if p.shield != null:
+	if p.shield != null and w.hero != "sophetia":
 		_oval(ci, X, Y, 26, 46.0 / 26, Color(1, 0.94, 0.667, 0.4 + 0.4 * p.shield["hp"] / p.shield["max"]), 2.0)
-	if p.reflect != null:
+	if p.reflect != null and w.hero != "sophetia":
 		ci.draw_line(Vector2(X + p.face * 20, Y - 34), Vector2(X + p.face * 24, Y + 30), Color(0.863, 0.92, 1, 0.9), 3.0)
 	if p.parry != null:
 		ci.draw_arc(Vector2(X + p.face * 10, Y), 30, -1.0 if p.face > 0 else 2.1, 1.0 if p.face > 0 else 4.2, 20, Color(0.784, 0.667, 1, 0.9), 3.0)
+	if p.buffs.has("ambush"):           # his eyes, while the next blow is an ambush
+		for dx in [-4, 4]:
+			ci.draw_circle(Vector2(X + dx, Y - 30), 2, Color("#ff3040"))
 	for e in w.room.enemies:
+		if not e.dead and e.vuln != null:
+			Light.mark(ci, e.x, FT + e.z - e.y - 38, Color(0.91, 0.94, 1, 0.8))
 		if not e.dead and e.root != null:
 			for i in range(-2, 3):
 				ci.draw_line(Vector2(e.x + i * 5, FT + e.z), Vector2(e.x + i * 3, FT + e.z - 18), Color("#2e2e2e"), 1.5)
@@ -86,7 +118,7 @@ func front(ci: Node2D) -> void:
 		ci.draw_rect(Rect2(w.cam_x - 50, 0, 1060, 544), Color(0.56, 0.69, 0.847, 0.18))
 		ci.draw_arc(Vector2(X, Y), 40 + A.freeze["t"] / A.freeze["T"] * 600, 0, TAU, 64, Color(0.81, 0.88, 1, 0.6), 2.0)
 	var C = p.cast
-	if C != null and C["ph"] != "wind" and w.nn(C["a"].get("delivery"), "strike") == "strike" and w.hero != "evan":       # the page draws no arc for Evan's casts
+	if C != null and C["ph"] != "wind" and w.nn(C["a"].get("delivery"), "strike") == "strike" and w.hero != "evan" and not w.alex.active():       # the page draws no arc for Evan's casts
 		var a: float = 1.0 if C["ph"] == "act" else maxf(0.0, 1 - (C["t"] - C["wind"] - C["act"]) / C["rec"])
 		ci.draw_set_transform(Vector2(X + p.face * C["hit"]["reach"] * 0.55, Y), 0, Vector2(1, 14 / maxf(1.0, C["hit"]["reach"] * 0.5)))
 		for q in [[7.0, Color("#3b1f5c")], [2.0, Color("#b48cff")]]:

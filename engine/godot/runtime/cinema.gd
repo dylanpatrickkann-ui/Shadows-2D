@@ -39,6 +39,7 @@ func script_cleanup() -> void:
 		w.p.pose = null
 	w.p.kin = false
 	w.p.hidden = false
+	w.wardrobe.release_owner("script")
 
 
 func _script_run(Q: Dictionary, R) -> bool:
@@ -193,8 +194,17 @@ func _script_do(Q: Dictionary, R: Dictionary, k: String, v) -> bool:
 			w.events.queue(v)
 		"__ev_done":
 			w.events.done(v)
-		"action", "paired_action":
-			w.gap("script", k)
+		"action":
+			var who = v.get("actor")
+			if first:
+				Q["started"] = true
+				Q["ok"] = w.wardrobe.act(who, v["action"], v, "script")
+			return not (v.get("wait") and Q["ok"] and w.wardrobe.busy(who))
+		"paired_action":
+			if first:
+				Q["started"] = true
+				w.wardrobe.join(v)
+			return not (v.get("wait") and w.wardrobe.pair != null and w.wardrobe.pair["id"] == v["id"])
 		_:
 			w.run_effects([Q["cur"]])
 	return true
@@ -257,7 +267,7 @@ func start(id: String, o := {}) -> bool:
 	cine = {"id": id, "J": J, "room": w.rk, "phase": "dialogue" if J.get("attach") else "intro", "T": timeline(J.get("intro")), "cue": null, "line": null, "actors": {}, "npc0": {},
 		"lb": lb0 if J.get("letterbox") != false else 0.0, "lb_on": J.get("letterbox") != false, "portraits": J.get("portraits") != false, "skipping": false, "skip_hold": 0.0,
 		"owned": not J.get("attach"), "cam": null, "hero_moved": false, "block": false, "end_req": false, "p0": {"x": p.x, "z": p.z, "y": p.y, "face": p.face},
-		"clock": 0.0, "busy": 0.0, "talk": null, "follow": null, "shake": null, "reveal": 0.0, "prop_frame": null, "card": null, "beams": [], "rigs": {}, "own": {"hid": {}, "props": {}, "prop_pos": {}}}
+		"clock": 0.0, "busy": 0.0, "talk": null, "follow": null, "shake": null, "reveal": 0.0, "prop_frame": null, "card": null, "beams": [], "rigs": {}, "own": {"hid": {}, "props": {}, "prop_pos": {}, "appearance": {}, "expressions": {}, "attach": [], "pair": false}}
 	for k in w.nn(J.get("actors"), {}):
 		var a: Dictionary = J["actors"][k]
 		cine["actors"][k] = {"key": k, "ref": "hero" if a.get("ref") == "hero" else a.get("npc"), "scale": w.nn(a.get("scale"), 1.0), "pose": null, "pt": 0.0}
@@ -524,8 +534,12 @@ func _do(C: Dictionary, T: Dictionary, k: String, v, instant: bool) -> bool:
 			w.perception.clear(v)
 		"lighting":
 			w.perception.lighting(v.merged({"t": 0.0}, true) if instant else v, "cinematic")
-		"end_paired":
-			pass
+		"action", "stop_action", "paired", "end_paired", "appearance", "expression", "attach", "detach":
+			return _people(C, T, k, v, instant, first)
+		"fog":
+			w.fog = maxf(0.0, v["alpha"])
+		"ambient":
+			w.pres_ambient = w.perception.rgb(v) if v else null
 		_:
 			w.gap("cinematic_step", k)
 	return true
@@ -936,6 +950,8 @@ func end_cine(how: String) -> void:
 		return
 	cine = null
 	w.light_switch = {}
+	w.fog = 1.0
+	w.pres_ambient = null
 	w.cam_shot = null
 	if cx != null and is_same(cx["C"], C) and not cx["handing"]:
 		if how == "abort":
@@ -946,6 +962,7 @@ func end_cine(how: String) -> void:
 			cx["ended"] = true
 	elif cx != null and cx["phase"] == "in" and how == "abort":
 		cx = null
+	_undress(C)
 	var R: E.Room = w.rooms[C["room"]]
 	for n in R.npcs:
 		if C["own"]["hid"].has(n.id):
@@ -996,6 +1013,81 @@ func end_cine(how: String) -> void:
 	w.events.hook("cinematic_end", {"cinematic": C["id"]})
 	if w.finish_after and w.dlg.is_empty() and cine == null:
 		w.finish()
+
+
+## engine key of a cinematic's actor: "hero", an npc id, or the word itself
+func _ref(k) -> Variant:
+	return cine["actors"][k]["ref"] if cine["actors"].has(k) else k
+
+
+## costumes, faces, held things, actions and pairs. Returns whether the step is over.
+func _people(C: Dictionary, T: Dictionary, k: String, v, instant: bool, first: bool) -> bool:
+	var W = w.wardrobe
+	var own: Dictionary = C["own"]
+	match k:
+		"action":
+			var r = _ref(v.get("actor", "hero"))
+			if first:
+				T["ok"] = W.act(r, v["action"], v, "cine")
+			if v.get("wait") and T["ok"] and W.busy(r) and not W.holding(r):        # a pose that is held has been played once it holds
+				if not instant and T["t"] < w.nn(v.get("max"), 10.0):
+					return false
+				W.stop(r)
+		"stop_action":
+			W.stop(_ref(v["actor"]))
+		"paired":
+			if first:
+				var A := {}
+				for role in w.nn(v.get("actors"), {}):
+					A[role] = _ref(v["actors"][role])
+				var q: Dictionary = v.duplicate()
+				q["actors"] = A
+				W.join(q)
+				own["pair"] = true
+			return not (v.get("wait") and W.pair != null and W.pair["id"] == v["id"] and not instant)
+		"end_paired":
+			W.end_pair("cinematic")
+		"appearance", "expression":
+			var a = W.actor(_ref(v["actor"])) if k == "appearance" else null
+			if k == "appearance" and a == null:
+				return true
+			var ch: String = a["ch"] if a else v["character"]
+			var kept: Dictionary = own["appearance" if a else "expressions"]
+			var now: Dictionary = W.appearance if a else W.expr
+			if v.get("restore"):
+				_give_back(kept, now, ch)
+				return true
+			if not v.get("persist") and not kept.has(ch):
+				kept[ch] = now.get(ch)
+			W.effect(k, {"character": ch, "costume": v.get("costume"), "expression": v.get("expression")})
+		"attach", "detach":
+			var q: Dictionary = v.duplicate()
+			q["actor"] = _ref(v.get("actor"))
+			if k == "attach":
+				own["attach"].append([q["actor"], v["attachment"]])
+			W.effect(k, q)
+	return true
+
+
+static func _give_back(kept: Dictionary, now: Dictionary, ch: String) -> void:
+	if kept.get(ch) != null:
+		now[ch] = kept[ch]
+	elif kept.has(ch):
+		now.erase(ch)
+
+
+## what a cinematic borrowed from its people goes back when it ends, however it ends
+func _undress(C: Dictionary) -> void:
+	var W = w.wardrobe
+	W.release_owner("cine")
+	if C["own"]["pair"]:
+		W.end_pair("cinematic")
+	for ch in C["own"]["appearance"]:
+		_give_back(C["own"]["appearance"], W.appearance, ch)
+	for ch in C["own"]["expressions"]:
+		_give_back(C["own"]["expressions"], W.expr, ch)
+	for q in C["own"]["attach"]:
+		W.effect("detach", {"actor": q[0], "attachment": q[1]})
 
 
 # ------------------------------------------------------------------ transitions between shots

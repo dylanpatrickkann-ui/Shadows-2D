@@ -2,6 +2,8 @@ extends RefCounted
 ## Which frame an actor shows, from the state of the simulation. Presentation only: nothing here writes to the world,
 ## except the walked distance that drives an enemy's stride.
 
+const SRC_COMBAT := "art/atlases/prototype/alex_combat_atlas.webp"
+
 var w
 var c
 var assets
@@ -31,7 +33,7 @@ func make(kind: String, sheet: String, frame, face: int, m = null) -> Dictionary
 	var ax: float = m["ax"] if m and m.get("ax") != null else 56.0
 	var ay: float = m["ay"] if m and m.get("ay") != null else 108.0
 	var flip: bool = face <= 0 and not (m and m.get("no_mirror") is bool and m["no_mirror"])
-	return {"src": q[0], "rect": q[1], "w": q[2], "h": q[3], "ax": ax, "ay": ay, "flip": flip, "sheet": sheet, "left": _left(sheet, frame) if flip else null}
+	return {"src": q[0], "rect": q[1], "w": q[2], "h": q[3], "ax": ax, "ay": ay, "flip": flip, "kind": kind, "sheet": sheet, "frame": frame, "left": _left(sheet, frame) if flip else null}
 
 
 func _left(sheet: String, frame: String):   # casts with their own left-facing drawing
@@ -59,26 +61,15 @@ func _carry() -> bool:      ## level rule player.appearance: the board under the
 	return false
 
 
-func hero_sheet() -> String:
-	var R = w.room
-	if R.hero_sprite and not (R.hero_outfit_until and w.flags.get(R.hero_outfit_until)) and c.tables["spr"].has(R.hero_sprite):
-		return R.hero_sprite
-	for r in w.nn(w.LV.get("appearance"), []):
-		if (not r.get("character") or r["character"] == w.hero) and r.get("outfit") and w.cond(r.get("if")):
-			if c.tables["spr"].has(w.hero + "_" + r["outfit"]):
-				return w.hero + "_" + r["outfit"]
-			break
-	if w.hero == "rose" and R.hero_outfit == "rose_hospital":
-		return "rose_hospital"
-	return w.hero
-
-
 func hero() -> Dictionary:
 	var p = w.p
 	var ca = cine_pose(w.cinema.actor_for("hero"), p.face)
 	if not ca.is_empty():
 		return ca
-	var sheet := hero_sheet()
+	var ac := acting(p)
+	if not ac.is_empty():
+		return ac
+	var sheet: String = w.wardrobe.look_sheet()
 	var R = w.room
 	if R.hero_sprite and p.pose == null and not (R.hero_outfit_until and w.flags.get(R.hero_outfit_until)) and not c.tables["spr"].has(R.hero_sprite):
 		var A = c.meta(R.hero_sprite)      # a cast sheet with the role "hero": hospital clothes
@@ -93,16 +84,16 @@ func hero() -> Dictionary:
 	var mv: bool = sqrt(p.vx * p.vx + p.vz * p.vz) > 20
 	var t: float = w.t
 	var po = p.pose
-	if po == null and w.room.hero_idle and not mv and not w.flags.get(w.room.hero_outfit_until):
-		po = {"n": w.room.hero_idle, "t": 0.0, "once": false, "hold": false}
-	if po != null:
-		for hk in [w.room.hero_scene, w.hero + "_scene", w.hero + "_scene_b"]:
-			var HS = c.meta(hk) if hk else null
-			var fr = HS["anims"].get(po["n"]) if HS and HS.get("anims") else null
-			if fr:
-				var i := int(floor(po["t"] * w.nn(w.nn(HS.get("fps"), {}).get(po["n"]), 4.0)))
-				var hold: bool = w.nn(HS.get("hold_last"), []).has(po["n"])
-				return make("nsh", hk, fr[mini(i, fr.size() - 1) if hold else i % fr.size()], p.face, HS)
+	var sc = w.wardrobe.scene_pose()
+	if sc != null:
+		var HS: Dictionary = sc[1]
+		var fr: Array = HS["anims"][sc[2]["n"]]
+		var i := int(floor(sc[2]["t"] * w.nn(w.nn(HS.get("fps"), {}).get(sc[2]["n"]), 4.0)))
+		return make("nsh", sc[0], fr[mini(i, fr.size() - 1) if w.nn(HS.get("hold_last"), []).has(sc[2]["n"]) else i % fr.size()], p.face, HS)
+	if po == null and R.hero_idle and not mv and not w.flags.get(R.hero_outfit_until):
+		po = {"n": R.hero_idle, "t": 0.0, "once": false, "hold": false}
+	if w.alex.frame != null:
+		return combat_frame(w.alex.frame, p.face)
 	var n := "idle%d" % (int(floor(t * 5)) % 7)
 	if w.hero == "alex" and po != null and po["hold"] and (S.has(po["n"]) or S.has(po["n"] + "0")):   # scripted story poses win over board and air states
 		n = _posed(sheet, po) if S.has(po["n"] + "0") else po["n"]
@@ -217,7 +208,43 @@ func staged(ref) -> bool:
 	return a != null and a["pose"] != null
 
 
+## a semantic or shared action (wardrobe.gd) takes the place of what the actor would show
+func acting(o) -> Dictionary:
+	var W = w.wardrobe
+	var f = W.pair_frame(o)
+	if f == null:
+		f = W.frame(o) if o.act != null else null
+	if f == null:
+		return {}
+	var m = c.meta(f["sheet"])
+	var q := make(f["kind"], f["sheet"], f["frame"], 1 if f["anim"]["mirror"] == "never" else o.face, m.merged({"no_mirror": false}, true) if m else null)
+	if not q.is_empty() and f.has("index"):
+		q["held"] = [f["costume"], f["anim"], f["index"]]
+	return q
+
+
+## the animation a frame of the player's sheet belongs to, for what they hold: [costume, animation, index]
+func drawn(n: String) -> Variant:
+	var id := n.rstrip("0123456789").trim_suffix("_")
+	var cid = w.wardrobe.hero_costume()
+	var r: Dictionary = w.wardrobe.fx.animation(cid, id if id != "" else n, true) if cid else {"ok": false}
+	return [cid, r["anim"], n.trim_prefix(n.rstrip("0123456789")).to_int()] if r["ok"] else [cid, null, 0]
+
+
+## one of Alex's combat frames: cut to its drawing, placed between pixels
+func combat_frame(n: String, face: int) -> Dictionary:
+	var f: Dictionary = w.alex.frames[n]
+	var r: float = w.nn(f.get("res"), 1.0)
+	return {"src": SRC_COMBAT, "rect": Rect2(f["x"], f["y"], f["w"] * r, f["h"] * r), "w": f["w"], "h": f["h"], "ax": -f["ox"] if face > 0 else f["ox"] + f["w"], "ay": -f["oy"], "flip": face <= 0,
+		"nearest": false, "exact": true, "mip": true}
+
+
 func npc(n) -> Dictionary:
+	if n.pair_hidden:
+		return {}
+	var ac := acting(n)
+	if not ac.is_empty():
+		return ac
 	var booth = w.prop(n.booth_prop) if n.booth_prop else null
 	if booth and booth.composite:       # painted together with his booth
 		return {}
@@ -226,9 +253,10 @@ func npc(n) -> Dictionary:
 		return ca
 	var talking: bool = not w.dlg.is_empty() and w.dlg[0]["who"] == n.name
 	var t: float = w.t
-	if n.sheet:
-		var sh: String = n.sheet
-		if n.idle_sheet and n.anim == "idle" and not n.walking and c.meta(n.idle_sheet):
+	var worn = w.wardrobe.npc_sheet(n)
+	if n.sheet or worn:
+		var sh: String = worn if worn else n.sheet
+		if not worn and n.idle_sheet and n.anim == "idle" and not n.walking and c.meta(n.idle_sheet):
 			sh = n.idle_sheet
 		var A = c.meta(sh)
 		if A == null or not A.get("anims"):
