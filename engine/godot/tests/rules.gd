@@ -8,6 +8,8 @@ const Quests := preload("res://runtime/quests.gd")
 const Statuses := preload("res://runtime/statuses.gd")
 const Factions := preload("res://runtime/factions.gd")
 const Encounters := preload("res://runtime/encounters.gd")
+const Followers := preload("res://runtime/followers.gd")
+const Routes := preload("res://runtime/routes.gd")
 
 var checks := 0
 var bad := []
@@ -98,6 +100,8 @@ func _init() -> void:
 	statuses(load_json(a[0] + "/content/rules/status_effects.statuses.json"))
 	factions(load_json(a[0] + "/content/rules/factions.factions.json"))
 	encounters()
+	followers()
+	routes()
 	if a.size() > 2:
 		walk(load_json(a[2]))
 	var f := FileAccess.open(a[1], FileAccess.WRITE)
@@ -292,6 +296,45 @@ func encounters() -> void:
 	ok("a scripted clear pays nothing twice", X.effect({"clear": "r/a"}, R) and H.ran.size() == 2)
 	H.running = "a"
 	ok("active", X.state(en["a"], "r") == "active")
+
+
+func followers() -> void:
+	var F := Followers
+	var L := {"x": 600.0, "z": 100.0, "face": 1, "room": "a"}
+	var wall := func(x, _z): return x > 300 and x < 340
+	var env := {"blocked": func(_x, _z): return false, "dt": 1.0 / 60, "cond": func(q): return q["flag"] == "yes"}
+	var f := F.make("r", {"room": "a", "x": 200.0, "z": 100.0})
+	for i in 300:
+		F.step(f, L, env)
+	ok("walks up behind the leader and stops", absf(f["x"] - 552) < 9 and not F.step(f, L, env)["walking"], f["x"])
+	f = F.make("r", {"room": "a", "x": 200.0, "z": 100.0})
+	env["blocked"] = wall
+	for i in 400:
+		F.step(f, L, env)
+	ok("shut in by a wall: rejoins behind the leader", absf(f["x"] - 552) < 9, f["x"])
+	env["blocked"] = func(_x, _z): return false
+	f = F.make("r", {"room": "a", "x": 200.0, "z": 100.0}, {"if": {"flag": "no"}})
+	F.step(f, L, env)
+	ok("holds while its condition is false", f["x"] == 200.0)
+	var g := F.make("g", {"room": "a", "x": 1.0, "z": 1.0}, {"transitions": ["b"]})
+	f = F.make("r", {"room": "a", "x": 1.0, "z": 1.0})
+	var out := F.transition([f, g], "a", "b", L.merged({"room": "b"}, true), env)
+	ok("only those allowed change rooms", out == [["r", false], ["g", true]] and f["state"] == "separated" and f["room"] == "a" and g["room"] == "b", out)
+	ok("a separated one rejoins when the leader comes close", not F.reunite(f, L) and F.reunite(f, {"x": 30.0, "z": 20.0, "face": 1, "room": "a"}) and f["state"] == "follow")
+	ok("conditions", F.cond({"id": "x", "state": "none"}, [f], L) and F.cond({"id": "r", "state": ["wait", "follow"], "with_leader": true}, [f], L) and not F.cond({"id": "g", "room": "a"}, [g], L))
+
+
+func routes() -> void:
+	var R := Routes.make(["e", "a", "s"], {"order": "tiered", "hubs": 2})
+	ok("tiered: nobody runs ahead", Routes.finish_hub(R, "e") and not Routes.can_play(R, "e") and Routes.can_play(R, "a"))
+	Routes.store(R, "e", {"level": "one", "inv": [{"id": "key"}], "marks": 5.0, "flags": {"x": 1}, "goal": "mine"})
+	var sv = Routes.resume(R, "a", {"level": "one", "inv": [{"id": "key"}], "marks": 5.0, "flags": {"x": 1}, "goal": "mine", "chars": {"e": {}}}, {"level": "two"})
+	ok("a lead never inherits another's pockets, money or goal; flags are shared", sv["inv"] == [] and sv["marks"] == 0.0 and sv["goal"] == null and sv["flags"] == {"x": 1} and sv["level"] == "two" and sv["hero"] == "a", sv)
+	sv = Routes.resume(R, "e", {"level": "two", "inv": [], "marks": 9.0, "flags": {"x": 1, "y": 1}})
+	ok("and returns to their own", sv["inv"][0]["id"] == "key" and sv["marks"] == 5.0 and sv["flags"].has("y") and sv["level"] == "one", sv)
+	ok("nowhere to go without a start", Routes.resume(R, "s", {}) == null)
+	Routes.finish_hub(R, "e")
+	ok("done", R["leads"]["e"]["done"] and R["leads"]["e"]["snap"] == null and not Routes.finish_hub(R, "e") and not Routes.all_done(R) and Routes.cond(R, {"lead": "e", "done": true}) and not Routes.cond(null, {"all_done": false}))
 
 
 ## every quest of the game, step by step as the page's own module went through it

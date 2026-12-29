@@ -34,6 +34,38 @@ static func _statuses(c, bad: Array) -> void:
 	q.dispose()
 
 
+## followers and restrained people through a save (the page's own record too) and into the next level
+static func _company(c, bad: Array) -> void:
+	var w := World.new(c)
+	w.hero = "alex"
+	w.start_level("test_act2_systems")
+	w._enter("a2_escort")
+	w.run_effects([{"follower": {"add": "ref_1", "transitions": true}}, {"follower": {"add": "ref_2"}}, {"follower": {"wait": "ref_2"}}])
+	w.p.x = 700.0
+	w._enter("a2_mist")
+	w.flags["utility:test_act2_systems:a2_stealth:guard:restrained"] = 1
+	w.cp = {"room": "a2_mist", "x": 700.0, "z": 100.0}
+	var doc: Dictionary = JSON.parse_string(JSON.stringify(w.serialize()))
+	for f in doc["followers"]:
+		f.erase("level")            # the page keeps the whole person in "tpl" instead
+		f["tpl"] = {"id": f["id"]}
+	var q := World.new(c)
+	q.load_game(doc)
+	var at := func(room, id): return q.rooms[room].npcs.filter(func(n): return n.id == id).size()
+	if at.call("a2_mist", "ref_1") != 1 or at.call("a2_escort", "ref_1") != 0 or at.call("a2_escort", "ref_2") != 1 or q.company._record("ref_2")["state"] != "wait":
+		bad.append("followers after loading: %s" % [q.company.list])
+	q._enter("a2_stealth")
+	if not q.npc("guard").restrained or q.watchers.who({"ref": "npc:guard"}) != null:
+		bad.append("a restrained guard is up again after loading")
+	q.next_level = "test_enemy_ai"
+	q.company.list[0]["state"] = "follow"
+	q.finish()
+	if q.level != "test_enemy_ai" or q.company.list.size() != 1 or q.room.npcs.filter(func(n): return n.id == "ref_1" and n.follower).size() != 1:
+		bad.append("only a follower who may travel comes along to the next level: %s in %s" % [q.company.list, q.level])
+	w.dispose()
+	q.dispose()
+
+
 func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	var c := Content.new()
@@ -59,6 +91,7 @@ func _init() -> void:
 				bad.append("%s: %s is not written back" % [q["save"]["level"], k])
 		w.dispose()
 	_statuses(c, bad)
+	_company(c, bad)
 	var f := FileAccess.open(a[1], FileAccess.WRITE)
 	f.store_string(JSON.stringify({"saves": L.size(), "failed": bad.size(), "first": bad.slice(0, 20)}))
 	f.close()

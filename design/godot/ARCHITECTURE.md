@@ -6,14 +6,18 @@
 |---|---|---|
 | `quests.gd`, `encounters.gd` | Rules of quests and of which encounters are over. State only in story flags | No: they see it through `story_host.gd` |
 | `statuses.gd`, `factions.gd` | Rules of status effects and of who is whose enemy. Definitions are data | No |
+| `followers.gd`, `routes.gd` | Rules of people who walk with the hero, and of the three leads who each keep their own place and pockets | No |
 | `ailments.gd` | Statuses on the hero and enemies; the one place where damage to an enemy is adjusted | Yes |
 | `allegiance.gd` | Dispositions, targets, hits meant for someone else | Yes |
+| `terrain.gd` | What a room does to whoever stands in it: ward fields, Mist, traps, breakables, pressure plates | Yes |
+| `watchers.gd` | People who watch a room, and restraining one of them | Yes |
+| `company.gd` | Followers, ally actions, switching between routes, level catch-up | Yes |
 | `objectives.gd` | What ends an encounter; investigations | Yes |
 | `combat.gd` | Numbers, combo, waves, the enemy state machine and its basic vocabulary | Yes |
 | `ai_more.gd` | The rest of the enemy vocabulary (guard, vanish, support, flight, false images...) | Yes |
 | `arts.gd` | Magick: deliveries, fields, shots, barriers | Yes |
 
-The four rule modules are ports of the page's pure modules (`engine/shared/*fx.js`) and pass the same checks (`tests/rules.gd`).
+The six rule modules are ports of the page's pure modules (`engine/shared/*fx.js`) and pass the same checks (`tests/rules.gd`).
 
 ## Adding content
 
@@ -23,7 +27,8 @@ The four rule modules are ports of the page's pure modules (`engine/shared/*fx.j
 - **Looks are separate from behaviour.** `render.kind` picks the view: `sprite` (atlas), `drone`, or a code-drawn `figure`, `brute`, `beast`, `bird`, `orb`.
   A modular rig is one more kind with its own view file, fed by the same state (`st`, `ph`, `atk_id`, `st_t`); no behaviour file changes.
 - **Procedural magick** stays code-drawn from an Art's delivery and state (`view/arts_view.gd`); statuses, barriers and false images are drawn the same way.
-- **A room system** reads its own room field and is switched off when the field is absent.
+- **A room system** reads its own room field and is switched off when the field is absent. A new kind of trap is data (`kind` picks only its colour); its
+  numbers are in the Studio's Tuning tab under "Rooms".
 
 ## Decisions (author, 2026-12-28)
 

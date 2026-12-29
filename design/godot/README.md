@@ -20,7 +20,7 @@ hand and no schema changed. What the author has not done yet: play it on real ha
 
 | Question | Evidence |
 |---|---|
-| Same behaviour? | 49 recordings of the page are replayed and compared after every step: the 15 levels, the whole act in one run (27,653 steps), six random fights with every Art, a level-up and menu session, and (phase 5) every enemy archetype that needs no ward, 67 of the 84 Act II encounters, and arenas for statuses, factions and objectives. All equal. |
+| Same behaviour? | 59 recordings of the page are replayed and compared after every step: the 15 levels, the whole act in one run (27,653 steps), six random fights with every Art, a level-up and menu session, and (phase 5) all 84 enemy archetypes with AI, 81 of the 84 Act II encounters, every Act II room with traps, watchers or Mist, and scenes for statuses, factions, objectives, wards, breakables, restraint, followers and routes. All equal. |
 | Same quests? | Every one of the 92 quests is walked three ways through the page's own module and through ours: 6,371 steps, 0 differ. |
 | Same space? | 88 rooms, 12,081 checks of depth, elevation, colliders, props, spawns and camera: 0 differ. |
 | Same look? | A full frame of every 150th step of all recordings (171 frames, HUD included): median difference 0.2% of the picture; 4 frames over 2%, each explained. |
@@ -48,8 +48,8 @@ They stay the authoring tools and are unchanged: they write `content/`, and Godo
 
 - Preview in Godot: the Studio's "Play in Godot" button, or `python tools/godot/preview.py <level> [--room r | --cinematic c]`. Unsaved Studio edits are
   included; the window stays open and follows.
-- Tuning without code: the Studio tab "Tuning" (or `python tools/tuning.py`) edits the numbers of enemies, AI modules, statuses, faction relations and
-  encounter systems; the tab "Encounters" edits objectives, persistence and rewards. Both engines read the result.
+- Tuning without code: the Studio tab "Tuning" (or `python tools/tuning.py`) edits the numbers of enemies, AI modules, statuses, faction relations,
+  encounter systems, ally actions and what rooms do (wards, Mist, traps, watchers, breakables); the tab "Encounters" edits objectives, persistence and rewards. Both engines read the result.
 - Their built-in previews still embed the page, so the page stays in the repository as the preview engine for now (roadmap phase 6).
 
 ## Rules during the transition

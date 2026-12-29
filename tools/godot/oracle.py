@@ -233,7 +233,7 @@ ARENA_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HER
    if(i%%5===0){const q=r();if(dlg.length)press('use',true);else if(q<.42)press('art'+(1+Math.floor(r()*6)),true);else if(q<.62)press('attack',true);else if(q<.66)press('jump',true);else if(q<.70)press('dash',true);else if(q<.71)press('toggle',true)}}
    step(1/30);for(const q of ['attack','jump','dash','toggle','use','art1','art2','art3','art4','art5','art6'])if(keys[q])press(q,false);if(!R.on||i===A.stop)break}
  R.on=false;return{starts,left:R.f&&LEVEL!==k?levelIdOf(LEVEL):null,keys:R.keys,rooms:R.rooms,lines:R.lines,cines:R.cines||[],flagsets:R.flagsets,barks:R.barks||[],states:R.st}})()"""
-# what still needs porting, by the group of the roadmap that brings it: encounters that use it are left out of the recordings
+# what still needs porting (group 3): encounters that use it are left out of the recordings
 WARD_AI = re.compile(r'"(ward|in_ward|player_in_ward|has_ward|foreseen)":|"type": "to_ward"')     # recorded last, so earlier arenas keep their place
 LATER_FX = re.compile(r'"(devour|drill|memory)":')
 ARENA_HERO = {"evan": "arts_evan_shadow", "alex": "arts_alex_beast", "sophetia": "arts_sophetia_light"}
