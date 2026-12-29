@@ -140,8 +140,9 @@ static func segment(w, A: Dictionary, g: Dictionary) -> void:
 	w.run = null
 	w.cinema.queued = null
 	w.events.waiting = []
-	w.room.triggers = []
-	w.room.exits = []
+	if not g.get("keep"):
+		w.room.triggers = []
+		w.room.exits = []
 	w.room.enemies = [] as Array[E.Enemy]
 	w.ailments.reset()
 	w.combat_t = 0.0
@@ -162,6 +163,8 @@ static func segment(w, A: Dictionary, g: Dictionary) -> void:
 	p.hurt_t = 0.0
 	p.hp = g["hp"] if g.get("hp") else w.stat["max_hp"]
 	p.spawn = {"x": s["x"], "z": s["z"], "y": 0.0}
+	if g.get("face"):
+		p.face = int(g["face"])
 	var ch: Dictionary = w.arts.ch()
 	ch.merge({"cds": {}, "toggles": {}, "bd": 0.0, "bdLock": 0.0, "sanity": 100.0 if w.combat.is_warlock(w.hero) else 0.0, "mana": w.nn(w.c.data["CHARS"][w.hero].get("max_mana"), 0.0)}, true)
 	w.dis = {"board": true}
@@ -186,6 +189,30 @@ static func segment(w, A: Dictionary, g: Dictionary) -> void:
 
 static func _r3(v: float) -> float:
 	return RB.jsround(v * 1000) / 1000
+
+
+## what the room, its watchers, the followers and the routes are doing (world() in oracle.py)
+static func world_state(w) -> Array:
+	var Z = w.terrain
+	var C = w.company
+	var R = C.routes
+	return [Z.fields.map(func(f):
+			var q: Array = Z.at(f)
+			return [f["kind"], q[0], q[1], f["w"] if f["kind"] == "mist" else f["r"], -1.0 if f["t"] == INF else f["t"], int(Z.on(f))]),
+		Z.hazards.map(func(h): return [h["src"]["id"], int(h["live"] > 0), h["clock"], -1.0 if h["armed"] == null else h["armed"], maxf(0.0, h["hit_t"])]),
+		w.watchers.watch.keys().map(func(k): return [k, w.watchers.watch[k]["v"], w.watchers.watch[k]["t"]]), Z.plates.keys().map(func(k): return [k, int(Z.plates[k])]), int(Z.in_ward), int(Z.in_mist), int(Z.suppressed()),
+		w.room.props.filter(func(P): return P.hid).map(func(P): return P.id if P.id else ""), C.list.map(func(f): return [f["id"], f["state"], f["room"], f["x"], f["z"], f["face"]]),
+		w.watchers.hold["t"] if w.watchers.hold != null else -1, w.npcs_here().filter(func(n): return n.restrained).map(func(n): return n.id), C.cooldown.keys().map(func(k): return [k, maxf(0.0, C.cooldown[k])]),
+		[R["active"]] + R["leads"].keys().map(func(l): return [l, R["leads"][l]["hub"], int(R["leads"][l]["done"]), int(R["leads"][l]["snap"] != null)]) if R != null else [], w.hero, w.goal if w.goal else "",
+		w.chars[w.hero]["level"], w.chars[w.hero]["pending"], w.inv.map(func(i): return i["id"])]
+
+
+static func same(a, b) -> bool:
+	if a is Array:
+		return b is Array and a.size() == b.size() and range(a.size()).all(func(i): return same(a[i], b[i]))
+	if a is String or b is String:
+		return a is String and b is String and a == b
+	return absf(a - b) <= TOL
 
 
 static func arena_state(w) -> Array:
@@ -225,6 +252,11 @@ static func diff_arena(w, s: Array):
 		var b: PackedStringArray = s[9][j].split("|")
 		if a[0] != b[0] or not _same_statuses(a[1], b[1]) or absf(a[4] - b[4].to_float()) > 0.0015 or a[8] != b[8] or [2, 3, 5, 6, 7].any(func(i): return a[i] != b[i].to_int()):
 			return "enemy %d %s %s, expected %s" % [j, w.room.enemies[j].k, a, s[9][j]]
+	if s.size() > 10:
+		var W := world_state(w)
+		for i in W.size():
+			if not same(W[i], s[10][i]):
+				return "%s = %s, expected %s" % [["fields", "traps", "watchers", "plates", "in ward", "in mist", "suppressed", "gone props", "followers", "restraint", "restrained", "ally cooldowns", "routes", "hero", "goal", "level", "choices", "pockets"][i], W[i], s[10][i]]
 	return null
 
 

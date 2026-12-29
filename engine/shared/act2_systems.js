@@ -14,7 +14,8 @@ const a2Combat=()=>S.inCombat||hostileHere();
 function a2Enter(){const D=a2Raw(),A=room.a2={fields:[],hazards:[],plates:{},watch:{},fx:[],evT:0};S.sense=null;S.restrain=null;S.blind=false;S.a2Pred=[];
   for(const w of D.wards||[])a2AddField({...w,x:jx(w.pos.x),z:jz(w.pos.y)});
   for(const m of D.mist||[]){const r=a2Rect(m.area);A.fields.push({...m,kind:'mist',shape:'rect',...r,x0:r.x,w0:r.w,t:Infinity})}
-  for(const h of D.hazards||[])A.hazards.push({...h,...a2Rect(h.area),live:0,clock:0,armed:null,hitT:0})}
+  for(const h of D.hazards||[])A.hazards.push({...h,...a2Rect(h.area),live:0,clock:0,armed:null,hitT:0});
+  for(const n of room.npcs||[])if(n.restrain&&S.flags[utilityKey('restrained',n.id)])n.restrained=1}   // stays that way after a save is loaded
 
 // ---------- status effects ----------
 const a2StatusMap=id=>(S.statusBy||(S.statusBy={}))[id]||(S.statusBy[id]={});

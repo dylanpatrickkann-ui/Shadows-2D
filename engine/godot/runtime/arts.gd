@@ -207,7 +207,7 @@ func update_resources(dt: float) -> void:
 			continue
 		if id != w.hero:
 			continue
-		for k in q["toggles"].keys():
+		for k in ([] if w.terrain.suppressed() else q["toggles"].keys()):
 			var a := effective(k, id)
 			if a.get("periodic") and a["periodic"].get("sanity_self_per_s"):
 				sanity_change(id, a["periodic"]["sanity_self_per_s"] * cost_scale(a, "sanity", id) * dt, "self")
@@ -339,10 +339,13 @@ func move_speed() -> float:
 
 # ------------------------------------------------------------------ casting
 func blocked() -> bool:
-	return w.dis.has("powers") or (w.LV["key"] == "maintenance" and not RB.yes(w.flags.get("mr_awakened")))
+	return w.dis.has("powers") or w.terrain.suppressed() or (w.LV["key"] == "maintenance" and not RB.yes(w.flags.get("mr_awakened")))
 
 
 func _tip() -> void:
+	if w.terrain.suppressed():
+		w.say_toast("Nothing answers. The Chain has it.", 1.4)
+		return
 	if not w.seen.get("disTip"):
 		w.seen["disTip"] = 1
 		w.say_toast("No need for that in here.", 1.8)
@@ -351,6 +354,10 @@ func _tip() -> void:
 func busy() -> bool:
 	var p: E.Hero = w.p
 	return p.cast != null or p.channel != null or p.lunge != null or p.tp != null
+
+
+func precognition() -> bool:                       ## Evan sees blows coming
+	return not w.terrain.suppressed() and ch()["toggles"].keys().any(func(k): return AB.has(k) and AB[k].get("predict"))
 
 
 func toggles(id: String) -> Array:
@@ -568,6 +575,9 @@ func hit(e: E.Enemy, h: Dictionary, o := {}) -> float:
 	var p: E.Hero = w.p
 	if e.dead or e.invuln > 0:
 		return 0.0
+	if w.terrain.warded(e.x, e.z, h.get("damage_type")):
+		w.combat.pop(e.x, e.z, e.y + 40, "Warded", "#e8d9a0")
+		return 0.0
 	var es: Dictionary = w.combat.enemy_stats(e)
 	var ty = h.get("damage_type")
 	var d: float
@@ -668,6 +678,7 @@ func _fire(kind: String, C: Dictionary) -> void:
 	var h: Dictionary = C["hit"]
 	match kind:
 		"strike":
+			w.terrain.swing(h["reach"], h["depth"] if h.get("depth") else 26.0)
 			for e in strike_targets(h):
 				hit(e, h, {"bonus": C["bonus"], "dir": p.face, "kb": w.nn(h.get("knockback"), 0.0), "sparks": 10, "hitstop": 0.06})
 		"projectile":
@@ -722,6 +733,9 @@ func _fire(kind: String, C: Dictionary) -> void:
 				return
 			var tg := [first] + _alive().filter(func(e): return e != first and _far(e.x, e.z, first.x, first.z) <= w.nn(R.get("cluster_radius_tiles"), 0.0) * TILE)
 			for e in tg.slice(0, int(R["max_targets"]) if R.get("max_targets") else 1):
+				if w.terrain.warded(e.x, e.z, "eldritch"):
+					w.combat.pop(e.x, e.z, e.y + 30, "Warded", "#e8d9a0")
+					continue
 				var k := 1 - resist(e, "root")
 				if k <= 0:
 					w.combat.pop(e.x, e.z, e.y + 30, "Resists", "#bbbbbb")
@@ -781,7 +795,7 @@ func _pull(P: Dictionary, h: Dictionary, bonus: float) -> void:
 	for i in n:
 		var e: E.Enemy = tg[i]
 		hit(e, h, {"bonus": bonus, "kb": 0.0})
-		if e.dead or resist(e, "displace") >= 1:
+		if e.dead or resist(e, "displace") >= 1 or w.terrain.warded(e.x, e.z, h.get("damage_type")):
 			continue
 		var ang := (i - (n - 1) / 2.0) * 0.8
 		react(e, {"pull": {"tx": p.x + p.face * cos(ang) * P["to_px"], "tz": p.z + sin(ang) * P["to_px"] * 0.5, "t": 0.0, "T": P["duration_s"] if P.get("duration_s") else 0.25}})
@@ -964,6 +978,12 @@ func update_world(dt: float) -> void:
 			s["x"] += dx
 			s["z"] += dz
 			s["left"] -= sqrt(dx * dx + dz * dz)
+			if w.terrain.warded(s["x"], s["z"], s["h"].get("damage_type")):
+				s["left"] = 0.0
+				w.combat.sparks(s["x"], s["z"], s["y"], 10, "#e8d9a0")
+				break
+			if w.terrain.shot(s):
+				break
 			if s["blocked"] and _solid_at(s["x"], s["z"], s["y"]) != null:
 				s["left"] = 0.0
 				w.combat.sparks(s["x"], s["z"], s["y"], 6, s["col"] if s["col"] else "#b48cff")

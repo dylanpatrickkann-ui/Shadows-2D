@@ -19,11 +19,14 @@ const Encounters := preload("res://runtime/encounters.gd")
 const Ailments := preload("res://runtime/ailments.gd")
 const Allegiance := preload("res://runtime/allegiance.gd")
 const Objectives := preload("res://runtime/objectives.gd")
+const Terrain := preload("res://runtime/terrain.gd")
+const Watchers := preload("res://runtime/watchers.gd")
+const Company := preload("res://runtime/company.gd")
 const AiMore := preload("res://runtime/ai_more.gd")
 const Host := preload("res://runtime/story_host.gd")
 
 ## room systems of Act II that still need porting (design/godot/ROADMAP.md, phase 5 groups 2 and 3)
-const NOT_YET := ["wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills"]
+const NOT_YET := ["minds", "trails", "drills"]
 
 const FT := RB.FT
 const D := RB.D
@@ -54,6 +57,9 @@ var encounters              ## Encounters: which are over, state in flags
 var ailments
 var allegiance
 var objectives
+var terrain                 ## wards, Mist, traps, breakables, plates
+var watchers                ## people who watch a room, restraint
+var company                 ## followers, ally actions, routes
 var host                    ## what quests and encounters see of the game
 
 # --- world
@@ -171,6 +177,9 @@ func _init(content):
 	ailments = Ailments.new(self)
 	allegiance = Allegiance.new(self)
 	objectives = Objectives.new(self)
+	terrain = Terrain.new(self)
+	watchers = Watchers.new(self)
+	company = Company.new(self)
 	combat.more = AiMore.new(combat)
 
 
@@ -179,6 +188,9 @@ func dispose() -> void:     # RefCounted cycles are not collected
 	ailments.w = null
 	allegiance.w = null
 	objectives.w = null
+	terrain.w = null
+	watchers.w = null
+	company.w = null
 	combat.more.w = null
 	combat.more.c = null
 	combat.more = null
@@ -326,6 +338,9 @@ func start_level(id: String, carry = null, from = null) -> bool:
 	combat.sync_story_grants()
 	ailments.reset(carry)
 	allegiance.reset(carry)
+	terrain.reset()
+	company.reset(carry, s, sr)
+	company.quiet = true
 	quest_t = 0.0
 	if carry == null or not carry.get("restore"):
 		encounters.level_start(encounter_data())
@@ -340,6 +355,8 @@ func start_level(id: String, carry = null, from = null) -> bool:
 	quake["t"] = 0.0
 	perception.reset()
 	_enter(sr)
+	company.quiet = false
+	company.sync()
 	if ef and ef.get("cinematic"):
 		cinema.queued = ef["cinematic"]
 	events.hook("level_start")
@@ -370,8 +387,12 @@ func _enter(k: String) -> void:
 		run = null
 		p.kin = false
 	cam_shot = null
+	var from := rk if room != null else ""
 	rk = k
 	room = rooms[k]
+	company.room_change(from, k)
+	terrain.room_enter()
+	watchers.room_enter()
 	talk_npc = null
 	at_door = null
 	at_inspect = null
@@ -650,6 +671,14 @@ func step(dt: float) -> void:
 			arts.use(i)
 	if pressed.get("switch"):
 		combat.switch_char()
+	if pressed.get("ally"):
+		var a = company.prompt()
+		if a != null:
+			company.act(a["id"])
+	if company.switch_to != null:
+		pressed = {}
+		company.switch_route()
+		return
 	combat.update_attack(dt)
 	arts.update_cast(dt)
 	arts.update_hero(dt)
@@ -724,6 +753,13 @@ func _clock(dt: float) -> void:
 		banner -= dt
 	if fade > 0:
 		fade -= dt
+
+
+## the strongest quake wins; a weaker one never cuts it short
+func shake(a: float, sec: float) -> void:
+	if a >= quake["a"] * (quake["t"] / quake["d"]):
+		var d := maxf(0.05, sec)
+		quake = {"a": a, "t": d, "d": d}
 
 
 func update_presentation(dt: float) -> void:
@@ -816,7 +852,7 @@ func _move(dt: float, L: int, R: int, U: int, Dn: int) -> void:
 	elif p.lunge != null:
 		p.vx = 0.0 if p.lunge["held"] else p.lunge["vx"]
 		p.vz = 0.0
-	elif p.channel != null or p.tp != null:
+	elif p.channel != null or p.tp != null or watchers.hold != null:
 		p.vx = 0.0
 		p.vz = 0.0
 	elif p.hurt_t > 0:
@@ -1342,6 +1378,10 @@ func cond(q) -> bool:
 		"encounter": return encounters.cond(v, encounter_data())
 		"status": return ailments.has(v)
 		"relation": return allegiance.relation(v)
+		"follower": return Company.Rules.cond(v, company.list, company.leader())
+		"route": return Company.Routes.cond(company.routes, v)
+		"suppressed": return terrain.suppressed() == RB.yes(v)
+		"in_mist": return (terrain.mist_at(p.x, p.z) != null) == RB.yes(v)
 		"clues_gte": return objectives.found(v["investigation"]).size() >= v["n"]
 		"sanity_lte": return combat.is_warlock(hero) and chars[hero]["sanity"] <= v
 	gap("condition", k)
@@ -1486,6 +1526,18 @@ func _effect(k: String, v, src) -> void:
 			perception.intrusion(v)
 		"lighting":
 			perception.lighting(v)
+		"ward":
+			terrain.effect(v)
+		"mist_command":
+			terrain.command(v)
+		"follower":
+			company.effect(v)
+		"ally_action":
+			company.act(v)
+		"route":
+			company.route(v)
+		"catch_up":
+			company.catch_up(v)
 		"background_speed":
 			var o: Dictionary = v if v is Dictionary else {"target": v}
 			scene_speed = {"target": nn(o.get("target"), 0.0), "dur": nn(o.get("duration"), 0.0), "linear": o.get("ease") == "linear", "t0": t}
@@ -1679,7 +1731,7 @@ func finish() -> void:
 		else:
 			chars[hero]["hp"] = p.hp
 			var carry := {"hp": p.hp, "inv": inv, "marks": marks, "earned": earned, "flags": flags, "seen": seen, "from": from, "from_key": LV["key"],
-				"chars": chars, "roster": roster, "rosters": rosters, "hero": hero, "allegiance": allegiance.story, "statuses": ailments.held(ailments.by_hero)}
+				"chars": chars, "roster": roster, "rosters": rosters, "hero": hero, "allegiance": allegiance.story, "statuses": ailments.held(ailments.by_hero), "followers": company.save(), "routes": company.routes}
 			var LN: Dictionary = c.level_table(nx)
 			var np: Array = nn(LN.get("party"), [hero])
 			if not np.has(hero):
@@ -1732,6 +1784,10 @@ func serialize() -> Dictionary:
 	var st: Dictionary = ailments.held(ailments.by_hero)
 	if not st.is_empty():
 		o["statuses"] = st
+	if not company.list.is_empty():
+		o["followers"] = company.save()
+	if company.routes != null:
+		o["routes"] = company.routes.duplicate(true)
 	return o
 
 
@@ -1758,9 +1814,9 @@ func load_game(sv) -> bool:
 	if not (sv is Dictionary) or sv.get("save_version") != c.data["CAMPAIGN"]["save_version"] or not c.data["CHARS"].has(sv.get("hero")):
 		return false
 	hero = sv["hero"]
-	var h = sv["chars"][hero]["hp"]
+	var h = sv["chars"][hero]["hp"] if sv["chars"].has(hero) else null       # a lead whose route has not begun yet
 	var ok := start_level(sv["level"], {"hp": h if h != null else 1e9, "inv": nn(sv.get("inv"), []), "marks": nn(sv.get("marks"), 0.0), "earned": nn(sv.get("earned"), 0.0),
-		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "statuses": sv.get("statuses"), "restore": true})
+		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "statuses": sv.get("statuses"), "followers": sv.get("followers"), "routes": sv.get("routes"), "restore": true})
 	if not ok:
 		return false
 	goal = sv.get("goal")
@@ -1771,8 +1827,11 @@ func load_game(sv) -> bool:
 	var q = sv.get("cp")
 	if q and rooms.has(q["room"]):
 		cp = q.duplicate()
+		company.quiet = true
 		if q["room"] != rk:
 			_enter(q["room"])
+		company.quiet = false
+		company.sync()
 		p.x = q["x"]
 		p.z = q["z"]
 		p.y = 0.0

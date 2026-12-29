@@ -85,6 +85,7 @@ class Prop:
 	var rot := 0.0
 	var alpha := 1.0
 	var mv = null
+	var brk := 0            ## blows a breakable has taken
 	var ambient = null      ## ambient_motion + {x0, e0}
 	var pivot_top := false
 	var jxp := 0.0
@@ -136,6 +137,8 @@ class Npc:
 	var mode_ := ""
 	var mode_t := 0.0
 	var flash := 0.0
+	var follower := false   ## stands where their follower record says (company.gd)
+	var restrained := false
 
 
 class Enemy:

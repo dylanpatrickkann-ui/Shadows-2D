@@ -117,6 +117,7 @@ func fail(en: Dictionary, text: String) -> void:       ## the fight re-arms like
 	room.enemies = room.enemies.filter(func(e): return not en["mobs"].has(e))
 	w.shots = []
 	w.zones = []
+	w.terrain.drop_owned()
 	en["active"] = false
 	en["threat"] = 0.0
 	if en.get("trig"):
