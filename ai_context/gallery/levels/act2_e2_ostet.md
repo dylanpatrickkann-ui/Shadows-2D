@@ -2,7 +2,7 @@
 
 `act2_e2_ostet` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e2_ostet.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52055804632/artifacts/17955107960)** (10.8 MB, until 26 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52555086959/artifacts/18158567881)** (10.8 MB, until 28 Jan 2027)
 
 <a id="act2-e2-ostet-e2-relay"></a>
 

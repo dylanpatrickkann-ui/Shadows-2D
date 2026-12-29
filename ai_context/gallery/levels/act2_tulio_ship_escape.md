@@ -2,7 +2,7 @@
 
 `act2_tulio_ship_escape` · [← all levels](../README.md) · [scene notes](../../scenes/act2_tulio_ship_escape.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929436833)** (0.3 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52555086959/artifacts/18158213488)** (0.3 MB, until 28 Jan 2027)
 
 <a id="act2-tulio-ship-escape-ts-cell"></a>
 

@@ -2,7 +2,7 @@
 
 `act2_e5_veyrac` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e5_veyrac.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928283697)** (14.8 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52555086959/artifacts/18158058605)** (14.8 MB, until 28 Jan 2027)
 
 <a id="act2-e5-veyrac-e5-field"></a>
 
