@@ -4,6 +4,58 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929156278)** (4.8 MB, until 25 Jan 2027)
 
+<a id="act2-a4-bellereve-a4-hideout"></a>
+
+## Mercenary hideout
+
+Room `a4_hideout` · changed 26 Dec 2026
+
+On arrival
+
+![Mercenary hideout, On arrival](../thumbs/act2_a4_bellereve/a4_hideout.webp)
+
+<details><summary>Whole room</summary>
+
+![Mercenary hideout, whole room](../../previews/rooms/act2_a4_bellereve__a4_hideout.webp)
+
+</details>
+
+<a id="act2-a4-bellereve-a4-hideout-encounter-a4-q1-captain"></a>
+
+### a4_q1_captain (archer, mercenary_captain, spearman, swordsman)
+
+Encounter `a4_q1_captain` · changed 29 Dec 2026
+
+Encounter
+
+![a4_q1_captain (archer, mercenary_captain, spearman, swordsman), Encounter](../thumbs/act2_a4_bellereve/encounter--a4_q1_captain.webp)
+
+<a id="act2-a4-bellereve-a4-ruin-a"></a>
+
+## Folded ruin: hall
+
+Room `a4_ruin_a` · changed 26 Dec 2026
+
+On arrival
+
+![Folded ruin: hall, On arrival](../thumbs/act2_a4_bellereve/a4_ruin_a.webp)
+
+<details><summary>Whole room</summary>
+
+![Folded ruin: hall, whole room](../../previews/rooms/act2_a4_bellereve__a4_ruin_a.webp)
+
+</details>
+
+<a id="act2-a4-bellereve-a4-ruin-a-encounter-a4-ruin-a-patrol"></a>
+
+### a4_ruin_a_patrol (archer, swordsman)
+
+Encounter `a4_ruin_a_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![a4_ruin_a_patrol (archer, swordsman), Encounter](../thumbs/act2_a4_bellereve/encounter--a4_ruin_a_patrol.webp)
+
 <a id="act2-a4-bellereve-a4-inn"></a>
 
 ## Bellereve inn
@@ -111,58 +163,6 @@ On arrival
 ![Mercenary trail, whole room](../../previews/rooms/act2_a4_bellereve__a4_trail.webp)
 
 </details>
-
-<a id="act2-a4-bellereve-a4-hideout"></a>
-
-## Mercenary hideout
-
-Room `a4_hideout` · changed 26 Dec 2026
-
-On arrival
-
-![Mercenary hideout, On arrival](../thumbs/act2_a4_bellereve/a4_hideout.webp)
-
-<details><summary>Whole room</summary>
-
-![Mercenary hideout, whole room](../../previews/rooms/act2_a4_bellereve__a4_hideout.webp)
-
-</details>
-
-<a id="act2-a4-bellereve-a4-hideout-encounter-a4-q1-captain"></a>
-
-### a4_q1_captain (archer, mercenary_captain, spearman, swordsman)
-
-Encounter `a4_q1_captain` · changed 26 Dec 2026
-
-Encounter
-
-![a4_q1_captain (archer, mercenary_captain, spearman, swordsman), Encounter](../thumbs/act2_a4_bellereve/encounter--a4_q1_captain.webp)
-
-<a id="act2-a4-bellereve-a4-ruin-a"></a>
-
-## Folded ruin: hall
-
-Room `a4_ruin_a` · changed 26 Dec 2026
-
-On arrival
-
-![Folded ruin: hall, On arrival](../thumbs/act2_a4_bellereve/a4_ruin_a.webp)
-
-<details><summary>Whole room</summary>
-
-![Folded ruin: hall, whole room](../../previews/rooms/act2_a4_bellereve__a4_ruin_a.webp)
-
-</details>
-
-<a id="act2-a4-bellereve-a4-ruin-a-encounter-a4-ruin-a-patrol"></a>
-
-### a4_ruin_a_patrol (archer, swordsman)
-
-Encounter `a4_ruin_a_patrol` · changed 26 Dec 2026
-
-Encounter
-
-![a4_ruin_a_patrol (archer, swordsman), Encounter](../thumbs/act2_a4_bellereve/encounter--a4_ruin_a_patrol.webp)
 
 <a id="act2-a4-bellereve-a4-ruin-b"></a>
 

@@ -4,6 +4,86 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18103575902)** (7.2 MB, until 28 Jan 2027)
 
+<a id="act2-a5-mireval-a5-trails"></a>
+
+## Countryside trails
+
+Room `a5_trails` · changed 26 Dec 2026
+
+On arrival
+
+![Countryside trails, On arrival](../thumbs/act2_a5_mireval/a5_trails.webp)
+
+<details><summary>Whole room</summary>
+
+![Countryside trails, whole room](../../previews/rooms/act2_a5_mireval__a5_trails.webp)
+
+</details>
+
+<a id="act2-a5-mireval-a5-trails-encounter-a5-trails-patrol"></a>
+
+### a5_trails_patrol (bandit, brigand)
+
+Encounter `a5_trails_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![a5_trails_patrol (bandit, brigand), Encounter](../thumbs/act2_a5_mireval/encounter--a5_trails_patrol.webp)
+
+<a id="act2-a5-mireval-a5-gate"></a>
+
+## Imperial checkpoint
+
+Room `a5_gate` · changed 26 Dec 2026
+
+On arrival
+
+![Imperial checkpoint, On arrival](../thumbs/act2_a5_mireval/a5_gate.webp)
+
+<details><summary>Whole room</summary>
+
+![Imperial checkpoint, whole room](../../previews/rooms/act2_a5_mireval__a5_gate.webp)
+
+</details>
+
+<a id="act2-a5-mireval-a5-gate-encounter-a5-q2-warden"></a>
+
+### a5_q2_warden (chainer_acolyte, roadwarden_captain)
+
+Encounter `a5_q2_warden` · changed 29 Dec 2026
+
+Encounter
+
+![a5_q2_warden (chainer_acolyte, roadwarden_captain), Encounter](../thumbs/act2_a5_mireval/encounter--a5_q2_warden.webp)
+
+<a id="act2-a5-mireval-a5-gate-cinematic-cine-a2-a5-q2-stop"></a>
+
+### A5: The checkpoint
+
+Cinematic `cine_a2_a5_q2_stop` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A5: The checkpoint, Cinematic 1/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_stop--1.webp)
+
+Cinematic 2/2
+
+![A5: The checkpoint, Cinematic 2/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_stop--2.webp)
+
+<a id="act2-a5-mireval-a5-gate-cinematic-cine-a2-a5-q2-wolf"></a>
+
+### A5: Little wolf
+
+Cinematic `cine_a2_a5_q2_wolf` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A5: Little wolf, Cinematic 1/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_wolf--1.webp)
+
+Cinematic 2/2
+
+![A5: Little wolf, Cinematic 2/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_wolf--2.webp)
+
 <a id="act2-a5-mireval-a5-inn"></a>
 
 ## Mireval inn
@@ -64,32 +144,6 @@ On arrival
 
 </details>
 
-<a id="act2-a5-mireval-a5-trails"></a>
-
-## Countryside trails
-
-Room `a5_trails` · changed 26 Dec 2026
-
-On arrival
-
-![Countryside trails, On arrival](../thumbs/act2_a5_mireval/a5_trails.webp)
-
-<details><summary>Whole room</summary>
-
-![Countryside trails, whole room](../../previews/rooms/act2_a5_mireval__a5_trails.webp)
-
-</details>
-
-<a id="act2-a5-mireval-a5-trails-encounter-a5-trails-patrol"></a>
-
-### a5_trails_patrol (bandit, brigand)
-
-Encounter `a5_trails_patrol` · changed 26 Dec 2026
-
-Encounter
-
-![a5_trails_patrol (bandit, brigand), Encounter](../thumbs/act2_a5_mireval/encounter--a5_trails_patrol.webp)
-
 <a id="act2-a5-mireval-a5-race"></a>
 
 ## Race course
@@ -147,57 +201,3 @@ On arrival
 ![North-west road, whole room](../../previews/rooms/act2_a5_mireval__a5_road.webp)
 
 </details>
-
-<a id="act2-a5-mireval-a5-gate"></a>
-
-## Imperial checkpoint
-
-Room `a5_gate` · changed 26 Dec 2026
-
-On arrival
-
-![Imperial checkpoint, On arrival](../thumbs/act2_a5_mireval/a5_gate.webp)
-
-<details><summary>Whole room</summary>
-
-![Imperial checkpoint, whole room](../../previews/rooms/act2_a5_mireval__a5_gate.webp)
-
-</details>
-
-<a id="act2-a5-mireval-a5-gate-encounter-a5-q2-warden"></a>
-
-### a5_q2_warden (chainer_acolyte, roadwarden_captain)
-
-Encounter `a5_q2_warden` · changed 26 Dec 2026
-
-Encounter
-
-![a5_q2_warden (chainer_acolyte, roadwarden_captain), Encounter](../thumbs/act2_a5_mireval/encounter--a5_q2_warden.webp)
-
-<a id="act2-a5-mireval-a5-gate-cinematic-cine-a2-a5-q2-stop"></a>
-
-### A5: The checkpoint
-
-Cinematic `cine_a2_a5_q2_stop` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A5: The checkpoint, Cinematic 1/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_stop--1.webp)
-
-Cinematic 2/2
-
-![A5: The checkpoint, Cinematic 2/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_stop--2.webp)
-
-<a id="act2-a5-mireval-a5-gate-cinematic-cine-a2-a5-q2-wolf"></a>
-
-### A5: Little wolf
-
-Cinematic `cine_a2_a5_q2_wolf` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A5: Little wolf, Cinematic 1/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_wolf--1.webp)
-
-Cinematic 2/2
-
-![A5: Little wolf, Cinematic 2/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_wolf--2.webp)

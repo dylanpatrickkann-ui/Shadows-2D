@@ -2,7 +2,69 @@
 
 `act2_e3_hopes_crossing` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e3_hopes_crossing.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18102512958)** (14.6 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52431577949/artifacts/18107423216)** (14.6 MB, until 28 Jan 2027)
+
+<a id="act2-e3-hopes-crossing-e3-shelter"></a>
+
+## Roadside shelter
+
+Room `e3_shelter` · changed 26 Dec 2026
+
+On arrival
+
+![Roadside shelter, On arrival](../thumbs/act2_e3_hopes_crossing/e3_shelter.webp)
+
+<details><summary>Whole room</summary>
+
+![Roadside shelter, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_shelter.webp)
+
+</details>
+
+<a id="act2-e3-hopes-crossing-e3-shelter-encounter-e3-q3-phantoms"></a>
+
+### e3_q3_phantoms (whisperer)
+
+Encounter `e3_q3_phantoms` · changed 29 Dec 2026
+
+Encounter
+
+![e3_q3_phantoms (whisperer), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q3_phantoms.webp)
+
+<a id="act2-e3-hopes-crossing-e3-approach"></a>
+
+## Mountain approach
+
+Room `e3_approach` · changed 26 Dec 2026
+
+On arrival
+
+![Mountain approach, On arrival](../thumbs/act2_e3_hopes_crossing/e3_approach.webp)
+
+<details><summary>Whole room</summary>
+
+![Mountain approach, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_approach.webp)
+
+</details>
+
+<a id="act2-e3-hopes-crossing-e3-approach-encounter-e3-q1-defenders"></a>
+
+### e3_q1_defenders (archer, spearman, swordsman)
+
+Encounter `e3_q1_defenders` · changed 29 Dec 2026
+
+Encounter
+
+![e3_q1_defenders (archer, spearman, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_defenders.webp)
+
+<a id="act2-e3-hopes-crossing-e3-approach-encounter-e3-q1-second"></a>
+
+### e3_q1_second (archer, swordsman)
+
+Encounter `e3_q1_second` · changed 29 Dec 2026
+
+Encounter
+
+![e3_q1_second (archer, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_second.webp)
 
 <a id="act2-e3-hopes-crossing-e3-camp"></a>
 
@@ -170,32 +232,6 @@ Encounter
 
 ![e3_q2_station_b (stoneback, wolf), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q2_station_b.webp)
 
-<a id="act2-e3-hopes-crossing-e3-shelter"></a>
-
-## Roadside shelter
-
-Room `e3_shelter` · changed 26 Dec 2026
-
-On arrival
-
-![Roadside shelter, On arrival](../thumbs/act2_e3_hopes_crossing/e3_shelter.webp)
-
-<details><summary>Whole room</summary>
-
-![Roadside shelter, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_shelter.webp)
-
-</details>
-
-<a id="act2-e3-hopes-crossing-e3-shelter-encounter-e3-q3-phantoms"></a>
-
-### e3_q3_phantoms (whisperer)
-
-Encounter `e3_q3_phantoms` · changed 26 Dec 2026
-
-Encounter
-
-![e3_q3_phantoms (whisperer), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q3_phantoms.webp)
-
 <a id="act2-e3-hopes-crossing-e3-glen"></a>
 
 ## Peaceful glen
@@ -225,42 +261,6 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E3: The glen, Cinematic 2/2](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_q4_night--2.webp)
-
-<a id="act2-e3-hopes-crossing-e3-approach"></a>
-
-## Mountain approach
-
-Room `e3_approach` · changed 26 Dec 2026
-
-On arrival
-
-![Mountain approach, On arrival](../thumbs/act2_e3_hopes_crossing/e3_approach.webp)
-
-<details><summary>Whole room</summary>
-
-![Mountain approach, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_approach.webp)
-
-</details>
-
-<a id="act2-e3-hopes-crossing-e3-approach-encounter-e3-q1-defenders"></a>
-
-### e3_q1_defenders (archer, spearman, swordsman)
-
-Encounter `e3_q1_defenders` · changed 26 Dec 2026
-
-Encounter
-
-![e3_q1_defenders (archer, spearman, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_defenders.webp)
-
-<a id="act2-e3-hopes-crossing-e3-approach-encounter-e3-q1-second"></a>
-
-### e3_q1_second (archer, swordsman)
-
-Encounter `e3_q1_second` · changed 26 Dec 2026
-
-Encounter
-
-![e3_q1_second (archer, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_second.webp)
 
 <a id="act2-e3-hopes-crossing-e3-pass"></a>
 

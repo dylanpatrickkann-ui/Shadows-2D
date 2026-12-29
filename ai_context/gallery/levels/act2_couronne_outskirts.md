@@ -24,7 +24,7 @@ On arrival
 
 ### co_gate_crawlers (beyond_crawler, skitterer)
 
-Encounter `co_gate_crawlers` · changed 26 Dec 2026
+Encounter `co_gate_crawlers` · changed 29 Dec 2026
 
 Encounter
 
@@ -64,7 +64,7 @@ On arrival
 
 ### co_gate_hold (beyond_crawler)
 
-Encounter `co_gate_hold` · changed 26 Dec 2026
+Encounter `co_gate_hold` · changed 29 Dec 2026
 
 Encounter
 

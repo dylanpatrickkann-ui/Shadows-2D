@@ -4,6 +4,58 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929101432)** (6.9 MB, until 25 Jan 2027)
 
+<a id="act2-s1-refugee-camp-s1-streets"></a>
+
+## Ruined streets
+
+Room `s1_streets` · changed 26 Dec 2026
+
+On arrival
+
+![Ruined streets, On arrival](../thumbs/act2_s1_refugee_camp/s1_streets.webp)
+
+<details><summary>Whole room</summary>
+
+![Ruined streets, whole room](../../previews/rooms/act2_s1_refugee_camp__s1_streets.webp)
+
+</details>
+
+<a id="act2-s1-refugee-camp-s1-streets-encounter-s1-q1-looters"></a>
+
+### s1_q1_looters (bandit, highwayman)
+
+Encounter `s1_q1_looters` · changed 29 Dec 2026
+
+Encounter
+
+![s1_q1_looters (bandit, highwayman), Encounter](../thumbs/act2_s1_refugee_camp/encounter--s1_q1_looters.webp)
+
+<a id="act2-s1-refugee-camp-s1-barracks"></a>
+
+## Ruined barracks
+
+Room `s1_barracks` · changed 26 Dec 2026
+
+On arrival
+
+![Ruined barracks, On arrival](../thumbs/act2_s1_refugee_camp/s1_barracks.webp)
+
+<details><summary>Whole room</summary>
+
+![Ruined barracks, whole room](../../previews/rooms/act2_s1_refugee_camp__s1_barracks.webp)
+
+</details>
+
+<a id="act2-s1-refugee-camp-s1-barracks-encounter-s1-q4-squatters"></a>
+
+### s1_q4_squatters (bandit, brigand, poacher)
+
+Encounter `s1_q4_squatters` · changed 29 Dec 2026
+
+Encounter
+
+![s1_q4_squatters (bandit, brigand, poacher), Encounter](../thumbs/act2_s1_refugee_camp/encounter--s1_q4_squatters.webp)
+
 <a id="act2-s1-refugee-camp-s1-camp"></a>
 
 ## Refugee camp
@@ -96,32 +148,6 @@ On arrival
 
 </details>
 
-<a id="act2-s1-refugee-camp-s1-streets"></a>
-
-## Ruined streets
-
-Room `s1_streets` · changed 26 Dec 2026
-
-On arrival
-
-![Ruined streets, On arrival](../thumbs/act2_s1_refugee_camp/s1_streets.webp)
-
-<details><summary>Whole room</summary>
-
-![Ruined streets, whole room](../../previews/rooms/act2_s1_refugee_camp__s1_streets.webp)
-
-</details>
-
-<a id="act2-s1-refugee-camp-s1-streets-encounter-s1-q1-looters"></a>
-
-### s1_q1_looters (bandit, highwayman)
-
-Encounter `s1_q1_looters` · changed 26 Dec 2026
-
-Encounter
-
-![s1_q1_looters (bandit, highwayman), Encounter](../thumbs/act2_s1_refugee_camp/encounter--s1_q1_looters.webp)
-
 <a id="act2-s1-refugee-camp-s1-annex"></a>
 
 ## Witch Hunter annex
@@ -147,32 +173,6 @@ Encounter `s1_q3_hunter` · changed 26 Dec 2026
 Encounter
 
 ![s1_q3_hunter (witch_hunter), Encounter](../thumbs/act2_s1_refugee_camp/encounter--s1_q3_hunter.webp)
-
-<a id="act2-s1-refugee-camp-s1-barracks"></a>
-
-## Ruined barracks
-
-Room `s1_barracks` · changed 26 Dec 2026
-
-On arrival
-
-![Ruined barracks, On arrival](../thumbs/act2_s1_refugee_camp/s1_barracks.webp)
-
-<details><summary>Whole room</summary>
-
-![Ruined barracks, whole room](../../previews/rooms/act2_s1_refugee_camp__s1_barracks.webp)
-
-</details>
-
-<a id="act2-s1-refugee-camp-s1-barracks-encounter-s1-q4-squatters"></a>
-
-### s1_q4_squatters (bandit, brigand, poacher)
-
-Encounter `s1_q4_squatters` · changed 26 Dec 2026
-
-Encounter
-
-![s1_q4_squatters (bandit, brigand, poacher), Encounter](../thumbs/act2_s1_refugee_camp/encounter--s1_q4_squatters.webp)
 
 <a id="act2-s1-refugee-camp-s1-cathedral"></a>
 
