@@ -4,6 +4,144 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929436822)** (9.9 MB, until 25 Jan 2027)
 
+<a id="act2-s3-fort-grossir-s3-tunnels"></a>
+
+## Maintenance tunnels
+
+Room `s3_tunnels` · changed 26 Dec 2026
+
+On arrival
+
+![Maintenance tunnels, On arrival](../thumbs/act2_s3_fort_grossir/s3_tunnels.webp)
+
+<details><summary>Whole room</summary>
+
+![Maintenance tunnels, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_tunnels.webp)
+
+</details>
+
+<a id="act2-s3-fort-grossir-s3-tunnels-encounter-s3-q2-ambush"></a>
+
+### s3_q2_ambush (construct_drone_swarm, tick)
+
+Encounter `s3_q2_ambush` · changed 29 Dec 2026
+
+Encounter
+
+![s3_q2_ambush (construct_drone_swarm, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q2_ambush.webp)
+
+<a id="act2-s3-fort-grossir-s3-tunnels-encounter-s3-tunnels-patrol"></a>
+
+### s3_tunnels_patrol (construct_drone_swarm, tick)
+
+Encounter `s3_tunnels_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![s3_tunnels_patrol (construct_drone_swarm, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_tunnels_patrol.webp)
+
+<a id="act2-s3-fort-grossir-s3-stores"></a>
+
+## Storerooms
+
+Room `s3_stores` · changed 26 Dec 2026
+
+On arrival
+
+![Storerooms, On arrival](../thumbs/act2_s3_fort_grossir/s3_stores.webp)
+
+<details><summary>Whole room</summary>
+
+![Storerooms, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_stores.webp)
+
+</details>
+
+<a id="act2-s3-fort-grossir-s3-stores-encounter-s3-q2-nest"></a>
+
+### s3_q2_nest (construct_gunner, tick)
+
+Encounter `s3_q2_nest` · changed 29 Dec 2026
+
+Encounter
+
+![s3_q2_nest (construct_gunner, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q2_nest.webp)
+
+<a id="act2-s3-fort-grossir-s3-watch"></a>
+
+## Damaged watchpost
+
+Room `s3_watch` · changed 26 Dec 2026
+
+On arrival
+
+![Damaged watchpost, On arrival](../thumbs/act2_s3_fort_grossir/s3_watch.webp)
+
+<details><summary>Whole room</summary>
+
+![Damaged watchpost, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_watch.webp)
+
+</details>
+
+<a id="act2-s3-fort-grossir-s3-watch-encounter-s3-q4-escort"></a>
+
+### s3_q4_escort (construct_drone_swarm)
+
+Encounter `s3_q4_escort` · changed 29 Dec 2026
+
+Encounter
+
+![s3_q4_escort (construct_drone_swarm), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q4_escort.webp)
+
+<a id="act2-s3-fort-grossir-s3-watch-encounter-s3-q4-machines"></a>
+
+### s3_q4_machines (construct_drone_swarm, construct_gunner)
+
+Encounter `s3_q4_machines` · changed 29 Dec 2026
+
+Encounter
+
+![s3_q4_machines (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q4_machines.webp)
+
+<a id="act2-s3-fort-grossir-s3-siege"></a>
+
+## The wall, under attack
+
+Room `s3_siege` · changed 26 Dec 2026
+
+On arrival
+
+![The wall, under attack, On arrival](../thumbs/act2_s3_fort_grossir/s3_siege.webp)
+
+Later state
+
+![The wall, under attack, Later state](../thumbs/act2_s3_fort_grossir/s3_siege--later.webp)
+
+<details><summary>Whole room</summary>
+
+![The wall, under attack, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_siege.webp)
+
+</details>
+
+<a id="act2-s3-fort-grossir-s3-siege-encounter-s3-q1-first"></a>
+
+### s3_q1_first (construct_drone_swarm, shrike, spearman, swordsman)
+
+Encounter `s3_q1_first` · changed 29 Dec 2026
+
+Encounter
+
+![s3_q1_first (construct_drone_swarm, shrike, spearman, swordsman), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_first.webp)
+
+<a id="act2-s3-fort-grossir-s3-siege-encounter-s3-q1-second"></a>
+
+### s3_q1_second (construct_gunner, tick)
+
+Encounter `s3_q1_second` · changed 29 Dec 2026
+
+Encounter
+
+![s3_q1_second (construct_gunner, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_second.webp)
+
 <a id="act2-s3-fort-grossir-s3-yard"></a>
 
 ## Central courtyard
@@ -66,68 +204,6 @@ On arrival
 
 </details>
 
-<a id="act2-s3-fort-grossir-s3-tunnels"></a>
-
-## Maintenance tunnels
-
-Room `s3_tunnels` · changed 26 Dec 2026
-
-On arrival
-
-![Maintenance tunnels, On arrival](../thumbs/act2_s3_fort_grossir/s3_tunnels.webp)
-
-<details><summary>Whole room</summary>
-
-![Maintenance tunnels, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_tunnels.webp)
-
-</details>
-
-<a id="act2-s3-fort-grossir-s3-tunnels-encounter-s3-q2-ambush"></a>
-
-### s3_q2_ambush (construct_drone_swarm, tick)
-
-Encounter `s3_q2_ambush` · changed 26 Dec 2026
-
-Encounter
-
-![s3_q2_ambush (construct_drone_swarm, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q2_ambush.webp)
-
-<a id="act2-s3-fort-grossir-s3-tunnels-encounter-s3-tunnels-patrol"></a>
-
-### s3_tunnels_patrol (construct_drone_swarm, tick)
-
-Encounter `s3_tunnels_patrol` · changed 26 Dec 2026
-
-Encounter
-
-![s3_tunnels_patrol (construct_drone_swarm, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_tunnels_patrol.webp)
-
-<a id="act2-s3-fort-grossir-s3-stores"></a>
-
-## Storerooms
-
-Room `s3_stores` · changed 26 Dec 2026
-
-On arrival
-
-![Storerooms, On arrival](../thumbs/act2_s3_fort_grossir/s3_stores.webp)
-
-<details><summary>Whole room</summary>
-
-![Storerooms, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_stores.webp)
-
-</details>
-
-<a id="act2-s3-fort-grossir-s3-stores-encounter-s3-q2-nest"></a>
-
-### s3_q2_nest (construct_gunner, tick)
-
-Encounter `s3_q2_nest` · changed 26 Dec 2026
-
-Encounter
-
-![s3_q2_nest (construct_gunner, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q2_nest.webp)
-
 <a id="act2-s3-fort-grossir-s3-towers"></a>
 
 ## Defensive towers
@@ -175,82 +251,6 @@ On arrival
 ![Outer gate, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_gate.webp)
 
 </details>
-
-<a id="act2-s3-fort-grossir-s3-watch"></a>
-
-## Damaged watchpost
-
-Room `s3_watch` · changed 26 Dec 2026
-
-On arrival
-
-![Damaged watchpost, On arrival](../thumbs/act2_s3_fort_grossir/s3_watch.webp)
-
-<details><summary>Whole room</summary>
-
-![Damaged watchpost, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_watch.webp)
-
-</details>
-
-<a id="act2-s3-fort-grossir-s3-watch-encounter-s3-q4-escort"></a>
-
-### s3_q4_escort (construct_drone_swarm)
-
-Encounter `s3_q4_escort` · changed 26 Dec 2026
-
-Encounter
-
-![s3_q4_escort (construct_drone_swarm), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q4_escort.webp)
-
-<a id="act2-s3-fort-grossir-s3-watch-encounter-s3-q4-machines"></a>
-
-### s3_q4_machines (construct_drone_swarm, construct_gunner)
-
-Encounter `s3_q4_machines` · changed 26 Dec 2026
-
-Encounter
-
-![s3_q4_machines (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q4_machines.webp)
-
-<a id="act2-s3-fort-grossir-s3-siege"></a>
-
-## The wall, under attack
-
-Room `s3_siege` · changed 26 Dec 2026
-
-On arrival
-
-![The wall, under attack, On arrival](../thumbs/act2_s3_fort_grossir/s3_siege.webp)
-
-Later state
-
-![The wall, under attack, Later state](../thumbs/act2_s3_fort_grossir/s3_siege--later.webp)
-
-<details><summary>Whole room</summary>
-
-![The wall, under attack, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_siege.webp)
-
-</details>
-
-<a id="act2-s3-fort-grossir-s3-siege-encounter-s3-q1-first"></a>
-
-### s3_q1_first (construct_drone_swarm, shrike, spearman, swordsman)
-
-Encounter `s3_q1_first` · changed 26 Dec 2026
-
-Encounter
-
-![s3_q1_first (construct_drone_swarm, shrike, spearman, swordsman), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_first.webp)
-
-<a id="act2-s3-fort-grossir-s3-siege-encounter-s3-q1-second"></a>
-
-### s3_q1_second (construct_gunner, tick)
-
-Encounter `s3_q1_second` · changed 26 Dec 2026
-
-Encounter
-
-![s3_q1_second (construct_gunner, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_second.webp)
 
 <a id="act2-s3-fort-grossir-s3-arena"></a>
 

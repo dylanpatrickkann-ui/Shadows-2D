@@ -4,6 +4,32 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52055804632/artifacts/17955107960)** (10.8 MB, until 26 Jan 2027)
 
+<a id="act2-e2-ostet-e2-relay"></a>
+
+## Relay approach
+
+Room `e2_relay` · changed 26 Dec 2026
+
+On arrival
+
+![Relay approach, On arrival](../thumbs/act2_e2_ostet/e2_relay.webp)
+
+<details><summary>Whole room</summary>
+
+![Relay approach, whole room](../../previews/rooms/act2_e2_ostet__e2_relay.webp)
+
+</details>
+
+<a id="act2-e2-ostet-e2-relay-encounter-e2-relay-guards"></a>
+
+### e2_relay_guards (archer, spearman, swordsman)
+
+Encounter `e2_relay_guards` · changed 29 Dec 2026
+
+Encounter
+
+![e2_relay_guards (archer, spearman, swordsman), Encounter](../thumbs/act2_e2_ostet/encounter--e2_relay_guards.webp)
+
 <a id="act2-e2-ostet-e2-camp"></a>
 
 ## Second Camp: clearing
@@ -241,32 +267,6 @@ Encounter `e2_q5_beast` · changed 26 Dec 2026
 Encounter
 
 ![e2_q5_beast (giant_spider), Encounter](../thumbs/act2_e2_ostet/encounter--e2_q5_beast.webp)
-
-<a id="act2-e2-ostet-e2-relay"></a>
-
-## Relay approach
-
-Room `e2_relay` · changed 26 Dec 2026
-
-On arrival
-
-![Relay approach, On arrival](../thumbs/act2_e2_ostet/e2_relay.webp)
-
-<details><summary>Whole room</summary>
-
-![Relay approach, whole room](../../previews/rooms/act2_e2_ostet__e2_relay.webp)
-
-</details>
-
-<a id="act2-e2-ostet-e2-relay-encounter-e2-relay-guards"></a>
-
-### e2_relay_guards (archer, spearman, swordsman)
-
-Encounter `e2_relay_guards` · changed 26 Dec 2026
-
-Encounter
-
-![e2_relay_guards (archer, spearman, swordsman), Encounter](../thumbs/act2_e2_ostet/encounter--e2_relay_guards.webp)
 
 <a id="act2-e2-ostet-e2-mast"></a>
 

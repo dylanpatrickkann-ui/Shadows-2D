@@ -28,7 +28,7 @@ Later state
 
 ### hm_street_fight (haven_tough)
 
-Encounter `hm_street_fight` · changed 21 Dec 2026
+Encounter `hm_street_fight` · changed 29 Dec 2026
 
 Encounter
 

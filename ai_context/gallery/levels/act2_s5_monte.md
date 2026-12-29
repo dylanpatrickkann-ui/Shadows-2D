@@ -2,7 +2,33 @@
 
 `act2_s5_monte` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s5_monte.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18102527500)** (9.2 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52431577949/artifacts/18107447005)** (9.2 MB, until 28 Jan 2027)
+
+<a id="act2-s5-monte-s5-hills"></a>
+
+## Leyline viewpoint, west
+
+Room `s5_hills` · changed 26 Dec 2026
+
+On arrival
+
+![Leyline viewpoint, west, On arrival](../thumbs/act2_s5_monte/s5_hills.webp)
+
+<details><summary>Whole room</summary>
+
+![Leyline viewpoint, west, whole room](../../previews/rooms/act2_s5_monte__s5_hills.webp)
+
+</details>
+
+<a id="act2-s5-monte-s5-hills-encounter-s5-hills-patrol"></a>
+
+### s5_hills_patrol (beyond_crawler)
+
+Encounter `s5_hills_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![s5_hills_patrol (beyond_crawler), Encounter](../thumbs/act2_s5_monte/encounter--s5_hills_patrol.webp)
 
 <a id="act2-s5-monte-s5-ride"></a>
 
@@ -143,32 +169,6 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![S5: Kantsville, Cinematic 2/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_ride--2.webp)
-
-<a id="act2-s5-monte-s5-hills"></a>
-
-## Leyline viewpoint, west
-
-Room `s5_hills` · changed 26 Dec 2026
-
-On arrival
-
-![Leyline viewpoint, west, On arrival](../thumbs/act2_s5_monte/s5_hills.webp)
-
-<details><summary>Whole room</summary>
-
-![Leyline viewpoint, west, whole room](../../previews/rooms/act2_s5_monte__s5_hills.webp)
-
-</details>
-
-<a id="act2-s5-monte-s5-hills-encounter-s5-hills-patrol"></a>
-
-### s5_hills_patrol (beyond_crawler)
-
-Encounter `s5_hills_patrol` · changed 26 Dec 2026
-
-Encounter
-
-![s5_hills_patrol (beyond_crawler), Encounter](../thumbs/act2_s5_monte/encounter--s5_hills_patrol.webp)
 
 <a id="act2-s5-monte-s5-ridge"></a>
 

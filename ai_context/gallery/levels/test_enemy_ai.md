@@ -24,7 +24,7 @@ On arrival
 
 ### ai_squad (construct_drone_swarm, construct_gunner, street_thug)
 
-Encounter `ai_squad` · changed 2 Dec 2026
+Encounter `ai_squad` · changed 29 Dec 2026
 
 Encounter
 
@@ -50,7 +50,7 @@ On arrival
 
 ### pen_beyond (beyond_crawler, beyond_lost, beyond_watcher, whisperer)
 
-Encounter `pen_beyond` · changed 21 Dec 2026
+Encounter `pen_beyond` · changed 29 Dec 2026
 
 Encounter
 
@@ -60,7 +60,7 @@ Encounter
 
 ### pen_guard (archer, sentinel, spearman, swordsman)
 
-Encounter `pen_guard` · changed 21 Dec 2026
+Encounter `pen_guard` · changed 29 Dec 2026
 
 Encounter
 

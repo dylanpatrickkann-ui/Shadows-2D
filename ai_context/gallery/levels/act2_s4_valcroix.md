@@ -4,6 +4,68 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929083549)** (13.3 MB, until 25 Jan 2027)
 
+<a id="act2-s4-valcroix-s4-waystation"></a>
+
+## Courier road
+
+Room `s4_waystation` · changed 26 Dec 2026
+
+On arrival
+
+![Courier road, On arrival](../thumbs/act2_s4_valcroix/s4_waystation.webp)
+
+<details><summary>Whole room</summary>
+
+![Courier road, whole room](../../previews/rooms/act2_s4_valcroix__s4_waystation.webp)
+
+</details>
+
+<a id="act2-s4-valcroix-s4-waystation-encounter-s4-q5-beast"></a>
+
+### s4_q5_beast (direwolf)
+
+Encounter `s4_q5_beast` · changed 26 Dec 2026
+
+Encounter
+
+![s4_q5_beast (direwolf), Encounter](../thumbs/act2_s4_valcroix/encounter--s4_q5_beast.webp)
+
+<a id="act2-s4-valcroix-s4-waystation-encounter-s4-waystation-patrol"></a>
+
+### s4_waystation_patrol (bandit, highwayman)
+
+Encounter `s4_waystation_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![s4_waystation_patrol (bandit, highwayman), Encounter](../thumbs/act2_s4_valcroix/encounter--s4_waystation_patrol.webp)
+
+<a id="act2-s4-valcroix-s4-h-bastion"></a>
+
+## Fifteen years ago: the last bastion
+
+Room `s4_h_bastion` · changed 26 Dec 2026
+
+On arrival
+
+![Fifteen years ago: the last bastion, On arrival](../thumbs/act2_s4_valcroix/s4_h_bastion.webp)
+
+<details><summary>Whole room</summary>
+
+![Fifteen years ago: the last bastion, whole room](../../previews/rooms/act2_s4_valcroix__s4_h_bastion.webp)
+
+</details>
+
+<a id="act2-s4-valcroix-s4-h-bastion-encounter-s4-q1-bastion"></a>
+
+### s4_q1_bastion (bulwark, construct_gunner)
+
+Encounter `s4_q1_bastion` · changed 29 Dec 2026
+
+Encounter
+
+![s4_q1_bastion (bulwark, construct_gunner), Encounter](../thumbs/act2_s4_valcroix/encounter--s4_q1_bastion.webp)
+
 <a id="act2-s4-valcroix-s4-market"></a>
 
 ## Valcroix market
@@ -128,42 +190,6 @@ On arrival
 
 </details>
 
-<a id="act2-s4-valcroix-s4-waystation"></a>
-
-## Courier road
-
-Room `s4_waystation` · changed 26 Dec 2026
-
-On arrival
-
-![Courier road, On arrival](../thumbs/act2_s4_valcroix/s4_waystation.webp)
-
-<details><summary>Whole room</summary>
-
-![Courier road, whole room](../../previews/rooms/act2_s4_valcroix__s4_waystation.webp)
-
-</details>
-
-<a id="act2-s4-valcroix-s4-waystation-encounter-s4-q5-beast"></a>
-
-### s4_q5_beast (direwolf)
-
-Encounter `s4_q5_beast` · changed 26 Dec 2026
-
-Encounter
-
-![s4_q5_beast (direwolf), Encounter](../thumbs/act2_s4_valcroix/encounter--s4_q5_beast.webp)
-
-<a id="act2-s4-valcroix-s4-waystation-encounter-s4-waystation-patrol"></a>
-
-### s4_waystation_patrol (bandit, highwayman)
-
-Encounter `s4_waystation_patrol` · changed 26 Dec 2026
-
-Encounter
-
-![s4_waystation_patrol (bandit, highwayman), Encounter](../thumbs/act2_s4_valcroix/encounter--s4_waystation_patrol.webp)
-
 <a id="act2-s4-valcroix-s4-outpost"></a>
 
 ## Imperial outpost
@@ -249,32 +275,6 @@ On arrival
 ![Fifteen years ago: Kingsport, whole room](../../previews/rooms/act2_s4_valcroix__s4_h_kingsport.webp)
 
 </details>
-
-<a id="act2-s4-valcroix-s4-h-bastion"></a>
-
-## Fifteen years ago: the last bastion
-
-Room `s4_h_bastion` · changed 26 Dec 2026
-
-On arrival
-
-![Fifteen years ago: the last bastion, On arrival](../thumbs/act2_s4_valcroix/s4_h_bastion.webp)
-
-<details><summary>Whole room</summary>
-
-![Fifteen years ago: the last bastion, whole room](../../previews/rooms/act2_s4_valcroix__s4_h_bastion.webp)
-
-</details>
-
-<a id="act2-s4-valcroix-s4-h-bastion-encounter-s4-q1-bastion"></a>
-
-### s4_q1_bastion (bulwark, construct_gunner)
-
-Encounter `s4_q1_bastion` · changed 26 Dec 2026
-
-Encounter
-
-![s4_q1_bastion (bulwark, construct_gunner), Encounter](../thumbs/act2_s4_valcroix/encounter--s4_q1_bastion.webp)
 
 <a id="act2-s4-valcroix-s4-h-victory"></a>
 

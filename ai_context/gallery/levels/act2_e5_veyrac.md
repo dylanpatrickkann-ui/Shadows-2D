@@ -4,6 +4,68 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928283697)** (14.8 MB, until 25 Jan 2027)
 
+<a id="act2-e5-veyrac-e5-field"></a>
+
+## Battlefield wreckage
+
+Room `e5_field` · changed 26 Dec 2026
+
+On arrival
+
+![Battlefield wreckage, On arrival](../thumbs/act2_e5_veyrac/e5_field.webp)
+
+<details><summary>Whole room</summary>
+
+![Battlefield wreckage, whole room](../../previews/rooms/act2_e5_veyrac__e5_field.webp)
+
+</details>
+
+<a id="act2-e5-veyrac-e5-field-encounter-e5-field-patrol"></a>
+
+### e5_field_patrol (construct_drone_swarm, construct_gunner)
+
+Encounter `e5_field_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![e5_field_patrol (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_field_patrol.webp)
+
+<a id="act2-e5-veyrac-e5-field-encounter-e5-q3-machines"></a>
+
+### e5_q3_machines (construct_drone_swarm, construct_gunner)
+
+Encounter `e5_q3_machines` · changed 29 Dec 2026
+
+Encounter
+
+![e5_q3_machines (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q3_machines.webp)
+
+<a id="act2-e5-veyrac-e5-woods"></a>
+
+## Woodland road
+
+Room `e5_woods` · changed 26 Dec 2026
+
+On arrival
+
+![Woodland road, On arrival](../thumbs/act2_e5_veyrac/e5_woods.webp)
+
+<details><summary>Whole room</summary>
+
+![Woodland road, whole room](../../previews/rooms/act2_e5_veyrac__e5_woods.webp)
+
+</details>
+
+<a id="act2-e5-veyrac-e5-woods-encounter-e5-q2-party"></a>
+
+### e5_q2_party (archer, spearman, swordsman)
+
+Encounter `e5_q2_party` · changed 29 Dec 2026
+
+Encounter
+
+![e5_q2_party (archer, spearman, swordsman), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q2_party.webp)
+
 <a id="act2-e5-veyrac-e5-camp"></a>
 
 ## Fifth Camp: clearing
@@ -187,68 +249,6 @@ On arrival
 ![Abandoned building, whole room](../../previews/rooms/act2_e5_veyrac__e5_empty.webp)
 
 </details>
-
-<a id="act2-e5-veyrac-e5-field"></a>
-
-## Battlefield wreckage
-
-Room `e5_field` · changed 26 Dec 2026
-
-On arrival
-
-![Battlefield wreckage, On arrival](../thumbs/act2_e5_veyrac/e5_field.webp)
-
-<details><summary>Whole room</summary>
-
-![Battlefield wreckage, whole room](../../previews/rooms/act2_e5_veyrac__e5_field.webp)
-
-</details>
-
-<a id="act2-e5-veyrac-e5-field-encounter-e5-field-patrol"></a>
-
-### e5_field_patrol (construct_drone_swarm, construct_gunner)
-
-Encounter `e5_field_patrol` · changed 26 Dec 2026
-
-Encounter
-
-![e5_field_patrol (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_field_patrol.webp)
-
-<a id="act2-e5-veyrac-e5-field-encounter-e5-q3-machines"></a>
-
-### e5_q3_machines (construct_drone_swarm, construct_gunner)
-
-Encounter `e5_q3_machines` · changed 26 Dec 2026
-
-Encounter
-
-![e5_q3_machines (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q3_machines.webp)
-
-<a id="act2-e5-veyrac-e5-woods"></a>
-
-## Woodland road
-
-Room `e5_woods` · changed 26 Dec 2026
-
-On arrival
-
-![Woodland road, On arrival](../thumbs/act2_e5_veyrac/e5_woods.webp)
-
-<details><summary>Whole room</summary>
-
-![Woodland road, whole room](../../previews/rooms/act2_e5_veyrac__e5_woods.webp)
-
-</details>
-
-<a id="act2-e5-veyrac-e5-woods-encounter-e5-q2-party"></a>
-
-### e5_q2_party (archer, spearman, swordsman)
-
-Encounter `e5_q2_party` · changed 26 Dec 2026
-
-Encounter
-
-![e5_q2_party (archer, spearman, swordsman), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q2_party.webp)
 
 <a id="act2-e5-veyrac-e5-road"></a>
 

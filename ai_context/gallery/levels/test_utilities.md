@@ -24,7 +24,7 @@ On arrival
 
 ### utility_target_encounter (construct_drone)
 
-Encounter `utility_target_encounter` · changed 30 Nov 2026
+Encounter `utility_target_encounter` · changed 29 Dec 2026
 
 Encounter
 

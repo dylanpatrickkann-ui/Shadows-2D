@@ -2,7 +2,59 @@
 
 `level1_errand` · [← all levels](../README.md) · [scene notes](../../scenes/level1_errand.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18102329112)** (12.9 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52431577949/artifacts/18107542905)** (12.9 MB, until 28 Jan 2027)
+
+<a id="level1-errand-market-crossing"></a>
+
+## Market crossing
+
+Room `market_crossing` · changed 1 Dec 2026
+
+On arrival
+
+![Market crossing, On arrival](../thumbs/level1_errand/market_crossing.webp)
+
+<details><summary>Whole room</summary>
+
+![Market crossing, whole room](../../previews/rooms/level1_errand__market_crossing.webp)
+
+</details>
+
+<a id="level1-errand-market-crossing-encounter-first-drone"></a>
+
+### first_drone (construct_drone)
+
+Encounter `first_drone` · changed 29 Dec 2026
+
+Encounter
+
+![first_drone (construct_drone), Encounter](../thumbs/level1_errand/encounter--first_drone.webp)
+
+<a id="level1-errand-service-yard"></a>
+
+## Service yard
+
+Room `service_yard` · changed 5 Dec 2026
+
+On arrival
+
+![Service yard, On arrival](../thumbs/level1_errand/service_yard.webp)
+
+<details><summary>Whole room</summary>
+
+![Service yard, whole room](../../previews/rooms/level1_errand__service_yard.webp)
+
+</details>
+
+<a id="level1-errand-service-yard-encounter-yard-drones"></a>
+
+### yard_drones (construct_drone)
+
+Encounter `yard_drones` · changed 29 Dec 2026
+
+Encounter
+
+![yard_drones (construct_drone), Encounter](../thumbs/level1_errand/encounter--yard_drones.webp)
 
 <a id="level1-errand-residential-street"></a>
 
@@ -220,32 +272,6 @@ Cinematic 3/3
 
 ![The balcony, Cinematic 3/3](../thumbs/level1_errand/cinematic--steamworks_balcony--3.webp)
 
-<a id="level1-errand-service-yard"></a>
-
-## Service yard
-
-Room `service_yard` · changed 5 Dec 2026
-
-On arrival
-
-![Service yard, On arrival](../thumbs/level1_errand/service_yard.webp)
-
-<details><summary>Whole room</summary>
-
-![Service yard, whole room](../../previews/rooms/level1_errand__service_yard.webp)
-
-</details>
-
-<a id="level1-errand-service-yard-encounter-yard-drones"></a>
-
-### yard_drones (construct_drone)
-
-Encounter `yard_drones` · changed 1 Dec 2026
-
-Encounter
-
-![yard_drones (construct_drone), Encounter](../thumbs/level1_errand/encounter--yard_drones.webp)
-
 <a id="level1-errand-diner-district"></a>
 
 ## Diner district
@@ -261,29 +287,3 @@ On arrival
 ![Diner district, whole room](../../previews/rooms/level1_errand__diner_district.webp)
 
 </details>
-
-<a id="level1-errand-market-crossing"></a>
-
-## Market crossing
-
-Room `market_crossing` · changed 1 Dec 2026
-
-On arrival
-
-![Market crossing, On arrival](../thumbs/level1_errand/market_crossing.webp)
-
-<details><summary>Whole room</summary>
-
-![Market crossing, whole room](../../previews/rooms/level1_errand__market_crossing.webp)
-
-</details>
-
-<a id="level1-errand-market-crossing-encounter-first-drone"></a>
-
-### first_drone (construct_drone)
-
-Encounter `first_drone` · changed 1 Dec 2026
-
-Encounter
-
-![first_drone (construct_drone), Encounter](../thumbs/level1_errand/encounter--first_drone.webp)

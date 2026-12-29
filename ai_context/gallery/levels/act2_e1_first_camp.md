@@ -2,7 +2,7 @@
 
 `act2_e1_first_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e1_first_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18103575910)** (14.8 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52431577949/artifacts/18107462963)** (14.8 MB, until 28 Jan 2027)
 
 <a id="act2-e1-first-camp-e1-road"></a>
 
@@ -24,7 +24,7 @@ On arrival
 
 ### e1_q0_patrol (archer, levy)
 
-Encounter `e1_q0_patrol` · changed 26 Dec 2026
+Encounter `e1_q0_patrol` · changed 29 Dec 2026
 
 Encounter
 
@@ -57,6 +57,110 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E1: The man in the black coat, Cinematic 2/2](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--2.webp)
+
+<a id="act2-e1-first-camp-e1-wreck"></a>
+
+## Downed drone
+
+Room `e1_wreck` · changed 26 Dec 2026
+
+On arrival
+
+![Downed drone, On arrival](../thumbs/act2_e1_first_camp/e1_wreck.webp)
+
+<details><summary>Whole room</summary>
+
+![Downed drone, whole room](../../previews/rooms/act2_e1_first_camp__e1_wreck.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-wreck-encounter-e1-q2-bandits"></a>
+
+### e1_q2_bandits (bandit, brigand)
+
+Encounter `e1_q2_bandits` · changed 29 Dec 2026
+
+Encounter
+
+![e1_q2_bandits (bandit, brigand), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q2_bandits.webp)
+
+<a id="act2-e1-first-camp-e1-outskirts"></a>
+
+## Couronne outskirts
+
+Room `e1_outskirts` · changed 26 Dec 2026
+
+On arrival
+
+![Couronne outskirts, On arrival](../thumbs/act2_e1_first_camp/e1_outskirts.webp)
+
+<details><summary>Whole room</summary>
+
+![Couronne outskirts, whole room](../../previews/rooms/act2_e1_first_camp__e1_outskirts.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-outskirts-encounter-e1-outskirts-patrol"></a>
+
+### e1_outskirts_patrol (bandit, highwayman)
+
+Encounter `e1_outskirts_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![e1_outskirts_patrol (bandit, highwayman), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_outskirts_patrol.webp)
+
+<a id="act2-e1-first-camp-e1-streets"></a>
+
+## Ruined streets
+
+Room `e1_streets` · changed 26 Dec 2026
+
+On arrival
+
+![Ruined streets, On arrival](../thumbs/act2_e1_first_camp/e1_streets.webp)
+
+<details><summary>Whole room</summary>
+
+![Ruined streets, whole room](../../previews/rooms/act2_e1_first_camp__e1_streets.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-streets-encounter-e1-q4-looters"></a>
+
+### e1_q4_looters (bandit, highwayman)
+
+Encounter `e1_q4_looters` · changed 29 Dec 2026
+
+Encounter
+
+![e1_q4_looters (bandit, highwayman), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q4_looters.webp)
+
+<a id="act2-e1-first-camp-e1-temple"></a>
+
+## Abandoned temple
+
+Room `e1_temple` · changed 26 Dec 2026
+
+On arrival
+
+![Abandoned temple, On arrival](../thumbs/act2_e1_first_camp/e1_temple.webp)
+
+<details><summary>Whole room</summary>
+
+![Abandoned temple, whole room](../../previews/rooms/act2_e1_first_camp__e1_temple.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-temple-encounter-e1-q5-phantoms"></a>
+
+### e1_q5_phantoms (whisperer)
+
+Encounter `e1_q5_phantoms` · changed 29 Dec 2026
+
+Encounter
+
+![e1_q5_phantoms (whisperer), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q5_phantoms.webp)
 
 <a id="act2-e1-first-camp-e1-camp"></a>
 
@@ -166,32 +270,6 @@ On arrival
 
 </details>
 
-<a id="act2-e1-first-camp-e1-wreck"></a>
-
-## Downed drone
-
-Room `e1_wreck` · changed 26 Dec 2026
-
-On arrival
-
-![Downed drone, On arrival](../thumbs/act2_e1_first_camp/e1_wreck.webp)
-
-<details><summary>Whole room</summary>
-
-![Downed drone, whole room](../../previews/rooms/act2_e1_first_camp__e1_wreck.webp)
-
-</details>
-
-<a id="act2-e1-first-camp-e1-wreck-encounter-e1-q2-bandits"></a>
-
-### e1_q2_bandits (bandit, brigand)
-
-Encounter `e1_q2_bandits` · changed 26 Dec 2026
-
-Encounter
-
-![e1_q2_bandits (bandit, brigand), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q2_bandits.webp)
-
 <a id="act2-e1-first-camp-e1-grove"></a>
 
 ## Elemental grove
@@ -227,81 +305,3 @@ Encounter `e1_q3_spirits_b` · changed 26 Dec 2026
 Encounter
 
 ![e1_q3_spirits_b (salamander, wisp), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q3_spirits_b.webp)
-
-<a id="act2-e1-first-camp-e1-outskirts"></a>
-
-## Couronne outskirts
-
-Room `e1_outskirts` · changed 26 Dec 2026
-
-On arrival
-
-![Couronne outskirts, On arrival](../thumbs/act2_e1_first_camp/e1_outskirts.webp)
-
-<details><summary>Whole room</summary>
-
-![Couronne outskirts, whole room](../../previews/rooms/act2_e1_first_camp__e1_outskirts.webp)
-
-</details>
-
-<a id="act2-e1-first-camp-e1-outskirts-encounter-e1-outskirts-patrol"></a>
-
-### e1_outskirts_patrol (bandit, highwayman)
-
-Encounter `e1_outskirts_patrol` · changed 26 Dec 2026
-
-Encounter
-
-![e1_outskirts_patrol (bandit, highwayman), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_outskirts_patrol.webp)
-
-<a id="act2-e1-first-camp-e1-streets"></a>
-
-## Ruined streets
-
-Room `e1_streets` · changed 26 Dec 2026
-
-On arrival
-
-![Ruined streets, On arrival](../thumbs/act2_e1_first_camp/e1_streets.webp)
-
-<details><summary>Whole room</summary>
-
-![Ruined streets, whole room](../../previews/rooms/act2_e1_first_camp__e1_streets.webp)
-
-</details>
-
-<a id="act2-e1-first-camp-e1-streets-encounter-e1-q4-looters"></a>
-
-### e1_q4_looters (bandit, highwayman)
-
-Encounter `e1_q4_looters` · changed 26 Dec 2026
-
-Encounter
-
-![e1_q4_looters (bandit, highwayman), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q4_looters.webp)
-
-<a id="act2-e1-first-camp-e1-temple"></a>
-
-## Abandoned temple
-
-Room `e1_temple` · changed 26 Dec 2026
-
-On arrival
-
-![Abandoned temple, On arrival](../thumbs/act2_e1_first_camp/e1_temple.webp)
-
-<details><summary>Whole room</summary>
-
-![Abandoned temple, whole room](../../previews/rooms/act2_e1_first_camp__e1_temple.webp)
-
-</details>
-
-<a id="act2-e1-first-camp-e1-temple-encounter-e1-q5-phantoms"></a>
-
-### e1_q5_phantoms (whisperer)
-
-Encounter `e1_q5_phantoms` · changed 26 Dec 2026
-
-Encounter
-
-![e1_q5_phantoms (whisperer), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q5_phantoms.webp)
