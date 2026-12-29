@@ -2,7 +2,7 @@
 
 `act2_e1_first_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e1_first_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928208879)** (14.8 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18103575910)** (14.8 MB, until 28 Jan 2027)
 
 <a id="act2-e1-first-camp-e1-road"></a>
 

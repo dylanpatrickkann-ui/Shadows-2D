@@ -2,7 +2,7 @@
 
 `act2_s5_monte` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s5_monte.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928902911)** (9.2 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18102527500)** (9.2 MB, until 28 Jan 2027)
 
 <a id="act2-s5-monte-s5-ride"></a>
 

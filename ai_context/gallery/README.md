@@ -2,8 +2,6 @@
 
 Every level, room, cinematic and encounter at gameplay scale, newest changes first. Generated; do not edit.
 
-> ⚠ 0 picture(s) could not be refreshed and show the last good version; 2 item(s) have no picture yet. [Run log](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/workflows/ai-context.yml)
-
 **Jump to:** [recent changes](#recent-changes) · [levels](#levels) · [test levels](#test-levels)
 
 ## Recent changes
@@ -88,13 +86,13 @@ Room · 26 Dec 2026
 - **[The crossroads](levels/act2_crossroads.md)** · 26 Dec 2026<br>1 room
 - **[Couronne](levels/act2_couronne_streets.md)** · 26 Dec 2026<br>4 rooms, 5 cinematics, 1 encounter
 - **[Out of Couronne](levels/act2_couronne_outskirts.md)** · 26 Dec 2026<br>2 rooms, 2 cinematics, 2 encounters
-- **[The Mist](levels/act2_couronne_mist.md)** · 26 Dec 2026<br>3 rooms, 3 cinematics, 2 encounters · ⚠
+- **[The Mist](levels/act2_couronne_mist.md)** · 26 Dec 2026<br>3 rooms, 3 cinematics, 2 encounters
 - **[The wreck](levels/act2_blue_rose_wreck.md)** · 26 Dec 2026<br>2 rooms, 3 cinematics
 - **[The Blue Rose falls](levels/act2_blue_rose_fall.md)** · 26 Dec 2026<br>3 rooms, 5 cinematics
 - **[The crow](levels/act2_alex_cell.md)** · 26 Dec 2026<br>6 rooms, 4 cinematics
 - **[Alainne: the inn](levels/act2_alainne_inn.md)** · 26 Dec 2026<br>1 room, 1 cinematic
 - **[Alainne: arrival](levels/act2_alainne_arrival.md)** · 26 Dec 2026<br>3 rooms, 3 cinematics
-- **[Mireval](levels/act2_a5_mireval.md)** · 26 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters · ⚠
+- **[Mireval](levels/act2_a5_mireval.md)** · 26 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters
 - **[Bellereve](levels/act2_a4_bellereve.md)** · 26 Dec 2026<br>14 rooms, 3 cinematics, 2 encounters
 - **[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md)** · 26 Dec 2026<br>9 rooms, 4 cinematics, 4 encounters
 - **[Calais](levels/act2_a2_calais.md)** · 26 Dec 2026<br>10 rooms, 3 cinematics, 8 encounters

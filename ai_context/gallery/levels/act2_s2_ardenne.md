@@ -2,7 +2,7 @@
 
 `act2_s2_ardenne` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s2_ardenne.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929485488)** (6.4 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18103431019)** (6.4 MB, until 28 Jan 2027)
 
 <a id="act2-s2-ardenne-s2-market"></a>
 
