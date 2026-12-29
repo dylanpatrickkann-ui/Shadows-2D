@@ -259,6 +259,8 @@ func factions(F: Dictionary) -> void:
 	st = Factions.change(F, st, {"from": "imperial", "toward": "outlaw", "is": "friendly"})
 	ok("one record a pair", st.size() == 1)
 	ok("and can be forgotten", Factions.relation(F, "imperial", "outlaw", Factions.change(F, st, {"from": "imperial", "toward": "outlaw", "is": null})) == "hostile")
+	var v := {"default": "outlaw", "rules": [{"if": "x", "is": "imperial"}]}
+	ok("a faction may depend on conditions", Factions.pick("beyond", no) == "beyond" and Factions.pick(v, no) == "outlaw" and Factions.pick(v, yes) == "imperial" and Factions.pick(null, no) == null)
 	ok("unknown factions are refused", Factions.change(F, [], {"from": "witches", "toward": "imperial", "is": "hostile"}) == null)
 
 

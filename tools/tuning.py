@@ -6,7 +6,7 @@
     python tools/tuning.py set enemy/bandit stats.hp=130 ai.attacks.jab.cooldown=[0.4,0.9]
 
 Only values that exist can change, and only to the same kind of value; nothing here adds states, attacks or statuses. An enemy also
-lists what it inherits from its AI modules (content/ai): changing such a value writes an override into the enemy's own file, so other
+has its faction here, and lists what it inherits from its AI modules (content/ai): changing such a value writes an override into the enemy's own file, so other
 enemies keep theirs. To change it for everyone, open the module. A save that content validation rejects is undone.
 """
 import copy
@@ -23,6 +23,7 @@ GROUPS = {"enemy": ("Enemies", "content/enemies/*.enemy.json"), "ai": ("AI modul
           "system": ("Encounter systems", "content/rules/act2_systems.systems.json")}
 TOP = {"enemy": ("stats", "damage_types", "resist", "rewards", "ai"), "ai": None, "status": None, "faction": ("relations", "default_relation", "warlock_kin"), "system": None}
 SKIP = {"id", "format", "status", "open_values", "render", "sprites", "todo", "items"}
+FACTIONS = "content/rules/factions.factions.json"
 RELATIONS = ["hostile", "neutral", "friendly", "afraid"]
 
 
@@ -136,7 +137,7 @@ def inherited(doc, mods):
 
 def listing():
     U = users()
-    return {"groups": [{"id": g, "title": t} for g, (t, _) in GROUPS.items()], "relations": RELATIONS,
+    return {"groups": [{"id": g, "title": t} for g, (t, _) in GROUPS.items()], "relations": RELATIONS, "factions": _load(ROOT / FACTIONS)["factions"],
             "files": [{"ref": f"{g}/{n}" if g in ("enemy", "ai") else g, "group": g, "name": n, "path": str(p.relative_to(ROOT)), "used_by": U.get(n, []) if g == "ai" else None} for g, n, p in _files()]}
 
 
@@ -144,6 +145,8 @@ def show(ref):
     g, p = path_of(ref)
     doc = _load(p)
     rows = [{"path": list(at), "value": v, "kind": k, "from": None} for at, v, k, _ in leaves(doc, g)]
+    if g == "enemy" and not isinstance(doc.get("faction"), dict):       # {default, rules} depends on conditions: edited in the file
+        rows.insert(0, {"path": ["faction"], "value": doc.get("faction"), "kind": "faction", "from": None if doc.get("faction") else "not set"})
     if g == "enemy" and doc.get("ai"):
         rows += [{"path": list(at), "value": v, "kind": k, "from": m} for at, (v, k, m) in inherited(doc, modules()).items()]
     return {"ref": ref, "path": str(p.relative_to(ROOT)), "revision": digest(p), "name": doc.get("name") or doc.get("id"), "draft": doc.get("status") == "draft", "summary": doc.get("summary") or (doc.get("behaviour") or {}).get("summary"),
@@ -182,6 +185,8 @@ def spans(text):
 def _same_kind(old, new, kind):
     if kind == "switch":
         return isinstance(new, bool)
+    if kind == "faction":
+        return new in _load(ROOT / FACTIONS)["factions"]
     if kind == "relation":
         return new in RELATIONS
     if kind == "numbers":
@@ -230,7 +235,10 @@ def save(ref, revision, changes, check=validate):
             d = doc
             for k in at[:-1]:
                 d = d.setdefault(k, {})
-            d[at[-1]] = copy.deepcopy(v)
+            if at == ("faction",):              # next to the name, where the other files have it
+                doc = {q: w for k, x in doc.items() for q, w in ([(k, x), ("faction", v)] if k == "name" else [(k, x)])}
+            else:
+                d[at[-1]] = copy.deepcopy(v)
         text = json.dumps(doc, indent=indent, ensure_ascii=False) + ("\n" if before.endswith("\n") else "")
     if text != before:
         _write(p, text)
@@ -238,7 +246,7 @@ def save(ref, revision, changes, check=validate):
         if why:
             _write(p, before)
             raise Bad("Content validation refused it, nothing was saved:\n" + why)
-    return show(ref) | {"overrides": len(over), "changed": text != before}
+    return show(ref) | {"overrides": sum(at != ("faction",) for at, _ in over), "changed": text != before}
 
 
 def main():
@@ -262,7 +270,7 @@ def main():
             k, _, v = q.partition("=")
             if k not in rows:
                 raise SystemExit(f"{k} is not a value of {a[1]} (python tools/tuning.py show {a[1]})")
-            ch.append({"path": rows[k], "value": v if v in RELATIONS else json.loads(v)})
+            ch.append({"path": rows[k], "value": v if v.isidentifier() and v not in ("true", "false", "null") else json.loads(v)})
         try:
             r = save(a[1], None, ch)
         except (Bad, Conflict) as e:

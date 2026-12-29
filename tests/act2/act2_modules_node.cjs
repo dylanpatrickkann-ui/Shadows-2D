@@ -135,6 +135,8 @@ const J = JSON.stringify;
   ok('Haven military spares Evan only while he travels with Rainoc', X.towardHero(Fa, 'haven_military', 'evan', { cond: no, warlock: true }) === 'hostile' && X.towardHero(Fa, 'haven_military', 'evan', { cond: () => true, warlock: true }) === 'friendly' && X.towardHero(Fa, 'haven_military', 'alex', { cond: () => true, warlock: true }) === 'hostile');
   let st = X.set(Fa, [], { from: 'imperial', toward: 'outlaw', is: 'neutral' });
   ok('a story change overrides, is one record, and can be forgotten', X.relation(Fa, 'imperial', 'outlaw', st) === 'neutral' && (st = X.set(Fa, st, { from: 'imperial', toward: 'outlaw', is: 'friendly' })).length === 1 && X.relation(Fa, 'imperial', 'outlaw', X.set(Fa, st, { from: 'imperial', toward: 'outlaw', is: null })) === 'hostile');
+  const v = { default: 'outlaw', rules: [{ if: 'x', is: 'imperial' }] };
+  ok('an enemy file or a spawn may give a faction that depends on conditions', X.pick('beyond', no) === 'beyond' && X.pick(v, no) === 'outlaw' && X.pick(v, c => c === 'x') === 'imperial' && X.pick(undefined, no) === null);
   ok('unknown factions are refused', X.set(Fa, [], { from: 'witches', toward: 'imperial', is: 'hostile' }) === null);
 }
 // ---------------- routes

@@ -150,6 +150,10 @@ available with `{"quest": {"reset": id}}` (`max` runs).
 **Leads.** A quest with `lead` progresses only while that lead is in the story party (`S.party`): switching route pauses
 it, nothing leaks across routes.
 
+**Hubs.** A quest runs only in the levels of its hub (`scope.hub`, or `scope.level` alone): elsewhere it is neither polled, nor told what happens,
+nor listed in the journal (author, 2026-12-28). Its flags stay, so coming back resumes it. Without a `scope.level` it runs everywhere. So a quest
+must not wait for something that happens in another hub. Rule: `questHere()` on the page, `story_host.gd` in Godot.
+
 **Rewards** are authored effects only (`give_item`, `add_marks`, `transfer_marks`, `set_flag`, `objective`, `quest`,
 `bark`); the editor proposes no values. Personal items, collectibles and normal loot are not quest `items`.
 

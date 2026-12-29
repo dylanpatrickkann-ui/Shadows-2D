@@ -33,6 +33,7 @@ function a2Apply(target,v){const o=typeof v==='string'?{apply:v}:v,id=o.apply,he
   return r}
 function a2Statuses(list,target){for(const v of [].concat(list||[]))a2Apply(target,v)}
 function a2TickStatus(dt){
+  for(const id in S.statusBy||{})if(id!==HERO)StatusFX.tick(STATUSES,S.statusBy[id],dt,{warlock:isWarlock(id),mana:(CHARS[id].max_mana||0)>0},{});   // out of control: only the clock runs
   if(S.ctlImm>0)S.ctlImm-=dt;
   const m=S.statusBy&&S.statusBy[HERO];if(m&&Object.keys(m).length){let ko=false;
     StatusFX.tick(STATUSES,m,dt,a2HeroCtx(),{dot:(id,f)=>{if(S.debug&&S.debug.invuln)return;const d=Math.max(1,Math.round(STAT.maxHp*f));p.hp-=d;S.regenT=0;pop(p.x,p.z,p.y+70,'-'+d,STATUSES.statuses[id].color);if(p.hp<=0)ko=true},
@@ -123,7 +124,8 @@ function a2TickPlates(){const A=room.a2;for(const q of a2Raw().plates||[]){const
     if(on===!!st)continue;A.plates[q.id]=on;if(q.latch&&!on)continue;runEffects(on?q.on_press:q.on_release);evHook('prop',{prop:q.id,event:on?'pressed':'released'})}}
 
 // ---------- factions, dynamic hostility, eligible targets ----------
-const a2Faction=e=>e.faction||(ENEMIES[e.k]||{}).faction||FACTIONS.enemies[e.k]||null;
+// the enemy's own file says its faction; one spawn may say otherwise. Either can depend on conditions.
+const a2Faction=e=>FactionFX.pick((e.spawnCfg||{}).faction||(ENEMIES[e.k]||{}).faction,cond);
 const a2HeroSide=()=>FactionFX.heroFaction(FACTIONS,HERO,cond);
 const a2ToHero=e=>FactionFX.towardHero(FACTIONS,a2Faction(e),HERO,{cond,story:S.allegiance,warlock:isWarlock(HERO),no_kin:(e.ai.targeting||{}).warlock_kin===false});
 const a2Rel=(e,f)=>FactionFX.relation(FACTIONS,a2Faction(e),f,S.allegiance);
@@ -346,9 +348,11 @@ const A2_CD={
   follower:v=>FollowFX.cond(v,S.followers||[],folLeader()), encounter:v=>EncounterFX.cond(v,ROOMS,encHost()), route:v=>RouteFX.cond(S.routes,v),
   status:v=>!!((S.statusBy||{})[HERO]||{})[v], suppressed:v=>heroSuppressed()===!!v, in_mist:v=>!!a2MistAt(p.x,p.z)===!!v,
   relation:v=>FactionFX.relation(FACTIONS,v.from,v.toward||a2HeroSide(),S.allegiance)===v.is, clues_gte:v=>a2Clues(v.investigation).length>=v.n, hero:v=>[].concat(v).includes(HERO)};
-const a2Saved=()=>({...(S.followers&&S.followers.length?{followers:FollowFX.save(S.followers)}:{}),...(S.allegiance&&S.allegiance.length?{allegiance:S.allegiance}:{}),...(S.routes?{routes:S.routes}:{})});
+// statuses keep their remaining time through saves and level changes (author, 2026-12-28); a knockout still clears them
+const a2HeldStatuses=m=>{const o={};for(const id in m||{}){if(!CHARS[id])continue;for(const k in m[id]){const s=m[id][k];if(STATUSES.statuses[k]&&s&&s.t>0)(o[id]=o[id]||{})[k]={t:s.t,T:s.T||s.t,acc:s.acc||0,mag:s.mag??1}}}return o};
+const a2Saved=()=>({...(Object.keys(a2HeldStatuses(S.statusBy)).length?{statuses:a2HeldStatuses(S.statusBy)}:{}),...(S.followers&&S.followers.length?{followers:FollowFX.save(S.followers)}:{}),...(S.allegiance&&S.allegiance.length?{allegiance:S.allegiance}:{}),...(S.routes?{routes:S.routes}:{})});
 // followers: a loaded save puts them where they stood; a hand-over brings only those allowed to travel; others are reported
-function a2Restore(carry,at,start){S.followers=[];S.allegiance=JSON.parse(JSON.stringify((carry&&carry.allegiance)||[]));S.routes=carry&&carry.routes?JSON.parse(JSON.stringify(carry.routes)):null;
+function a2Restore(carry,at,start){S.followers=[];S.statusBy=a2HeldStatuses(carry&&carry.statuses);S.allegiance=JSON.parse(JSON.stringify((carry&&carry.allegiance)||[]));S.routes=carry&&carry.routes?JSON.parse(JSON.stringify(carry.routes)):null;
   for(const f0 of (carry&&carry.followers)||[]){const f={...f0,stuck:0};if(carry.restore){if(ROOMS[f.room])S.followers.push(f);else cineDiag('follower_lost_room',{npc:f.id,room:f.room})}
     else if(f.state==='follow'&&f.transitions===true){f.room=start;f.x=at.x-f.dist;f.z=at.z;S.followers.push(f)}
     else if(f.state!=='dismissed')cineDiag('follower_left_behind',{npc:f.id,level:carry.from})}}

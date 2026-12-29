@@ -6,6 +6,34 @@ const Content := preload("res://runtime/content.gd")
 const World := preload("res://runtime/world.gd")
 
 
+## what is left of a status goes through a save and to the next level, runs out by itself, and a knockout clears it
+static func _statuses(c, bad: Array) -> void:
+	var w := World.new(c)
+	w.hero = "alex"
+	w.start_level("test_enemy_ai")
+	w.ailments.apply("hero", {"apply": "intoxicated"})
+	w.ailments.by_hero["evan"] = {"hexed": {"t": 5.0, "T": 8.0, "acc": 0.0, "mag": 1.0}}
+	for i in 60:
+		w.ailments.tick(1.0 / 30)
+	var left: float = w.ailments.by_hero["alex"]["intoxicated"]["t"]
+	var doc: Dictionary = JSON.parse_string(JSON.stringify(w.serialize()))
+	doc["statuses"]["evan"]["no_such_status"] = {"t": 9.0}
+	var q := World.new(c)
+	q.load_game(doc)
+	var A: Dictionary = q.ailments.by_hero.get("alex", {})
+	if not A.has("intoxicated") or absf(A["intoxicated"]["t"] - left) > 0.001 or absf(q.ailments.by_hero["evan"]["hexed"]["t"] - 3.0) > 0.001 or q.ailments.by_hero["evan"].size() != 1:
+		bad.append("statuses after loading: %s, expected intoxicated %s and hexed 3.0" % [q.ailments.by_hero, left])
+	for i in 120:
+		q.ailments.tick(1.0 / 30)
+	if q.ailments.by_hero["evan"].has("hexed"):
+		bad.append("a status of someone who is not in control never runs out")
+	q.combat.knocked_out()
+	if not q.ailments.by_hero["alex"].is_empty():
+		bad.append("a knockout must clear statuses")
+	w.dispose()
+	q.dispose()
+
+
 func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	var c := Content.new()
@@ -30,6 +58,7 @@ func _init() -> void:
 			if not back.has(k):
 				bad.append("%s: %s is not written back" % [q["save"]["level"], k])
 		w.dispose()
+	_statuses(c, bad)
 	var f := FileAccess.open(a[1], FileAccess.WRITE)
 	f.store_string(JSON.stringify({"saves": L.size(), "failed": bad.size(), "first": bad.slice(0, 20)}))
 	f.close()

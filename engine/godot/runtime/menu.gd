@@ -4,7 +4,7 @@ extends RefCounted
 ## page does not have: a desktop game needs a way to change the window and to leave.
 
 const RB := preload("res://runtime/room_builder.gd")
-const TABS := [["character", "Character"], ["stats", "Stats"], ["equipment", "Equipment"], ["inventory", "Inventory"], ["powers", "Powers"], ["system", "System"]]
+const TABS := [["character", "Character"], ["stats", "Stats"], ["equipment", "Equipment"], ["inventory", "Inventory"], ["powers", "Powers"], ["quests", "Quests"], ["system", "System"]]
 const KINDS := [["key", "Key items"], ["consumable", "Consumables"], ["weapon", "Weapons"], ["gear", "Gear"], ["material", "Materials"], ["other", "Other"]]
 const KIND := {"active": "Active", "toggle": "Toggle", "passive": "Passive", "utility": "Utility", "basic": "Basic attack", "foundation": "Foundation"}
 
@@ -41,7 +41,7 @@ func hp_of(id: String) -> float:
 
 
 func tabs() -> Array:
-	return TABS if not system.is_empty() else TABS.slice(0, 5)
+	return TABS if not system.is_empty() else TABS.slice(0, 6)
 
 
 func _locked(rule) -> bool:
@@ -122,6 +122,7 @@ func rows() -> Array:
 		"equipment": return _equipment()
 		"inventory": return _inventory()
 		"powers": return _powers()
+		"quests": return _quests()
 		"system": return system
 	return []
 
@@ -129,6 +130,7 @@ func rows() -> Array:
 func empty_text() -> String:
 	match tab:
 		"equipment": return "Nothing to equip."
+		"quests": return "Nothing on your list."
 		"inventory": return "Lint. A lighter that doesn't work."
 		"powers": return "No powers yet." if w.combat.is_warlock(who) and not w.arts.is_open(who) else "No powers learned yet."
 	return ""
@@ -286,6 +288,24 @@ func _inventory() -> Array:
 			var n: int = int(w.nn(i.get("qty"), 1))
 			out.append({"label": i["name"] + (" ×%d" % n if n > 1 else ""), "right": "on " + name_of(own) if own else (w.num(it["price_marks"]) + " m" if it.get("price_marks") else ""), "hint": "{use} use" if usable else "",
 				"pick": use_item.bind(i["id"]) if usable else null, "detail": {"kind": "item", "item": i, "own": own, "group": q[1].trim_suffix("s"), "keep": not usable and it.get("kind") == "key"}})
+	return out
+
+
+# ------------------------------------------------------------------ quests of the hub the party is in
+func _quests() -> Array:
+	var J: Array = w.quests.journal()
+	var out := []
+	if w.goal:
+		out = [{"header": true, "label": "Now"}, {"label": w.goal if w.goal.length() <= 34 else w.goal.left(33).strip_edges(false, true) + "…", "hint": "", "detail": {"kind": "goal", "text": w.goal}}]
+	for g in [["Main", func(q): return q["section"] == "active" and q["mandatory"]], ["Side", func(q): return q["section"] == "active" and not q["mandatory"]],
+			["Done", func(q): return q["section"] in ["completed", "archived"]], ["Failed", func(q): return q["section"] == "failed"]]:
+		var L: Array = J.filter(g[1])
+		if not L.is_empty():
+			out.append({"header": true, "label": g[0]})
+		for q in L:
+			var need: Array = q["objectives"].filter(func(o): return not o["optional"])
+			var fin: bool = q["section"] != "active"
+			out.append({"label": q["title"], "dim": fin, "hint": "", "right": "" if fin else ("ready" if q["turn_in"] else "%d / %d" % [need.filter(func(o): return o["done"]).size(), need.size()]), "detail": {"kind": "quest", "quest": q}})
 	return out
 
 

@@ -324,7 +324,7 @@ func start_level(id: String, carry = null, from = null) -> bool:
 	if LV.get("marks") != null and (carry == null or LV.get("topUpMarks")):
 		marks = maxf(marks, LV["marks"]) if carry != null else LV["marks"]
 	combat.sync_story_grants()
-	ailments.reset()
+	ailments.reset(carry)
 	allegiance.reset(carry)
 	quest_t = 0.0
 	if carry == null or not carry.get("restore"):
@@ -1679,7 +1679,7 @@ func finish() -> void:
 		else:
 			chars[hero]["hp"] = p.hp
 			var carry := {"hp": p.hp, "inv": inv, "marks": marks, "earned": earned, "flags": flags, "seen": seen, "from": from, "from_key": LV["key"],
-				"chars": chars, "roster": roster, "rosters": rosters, "hero": hero, "allegiance": allegiance.story}
+				"chars": chars, "roster": roster, "rosters": rosters, "hero": hero, "allegiance": allegiance.story, "statuses": ailments.held(ailments.by_hero)}
 			var LN: Dictionary = c.level_table(nx)
 			var np: Array = nn(LN.get("party"), [hero])
 			if not np.has(hero):
@@ -1729,6 +1729,9 @@ func serialize() -> Dictionary:
 		o["rosters"] = rosters.duplicate(true)
 	if not allegiance.story.is_empty():
 		o["allegiance"] = allegiance.story.duplicate(true)
+	var st: Dictionary = ailments.held(ailments.by_hero)
+	if not st.is_empty():
+		o["statuses"] = st
 	return o
 
 
@@ -1757,7 +1760,7 @@ func load_game(sv) -> bool:
 	hero = sv["hero"]
 	var h = sv["chars"][hero]["hp"]
 	var ok := start_level(sv["level"], {"hp": h if h != null else 1e9, "inv": nn(sv.get("inv"), []), "marks": nn(sv.get("marks"), 0.0), "earned": nn(sv.get("earned"), 0.0),
-		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "restore": true})
+		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "statuses": sv.get("statuses"), "restore": true})
 	if not ok:
 		return false
 	goal = sv.get("goal")

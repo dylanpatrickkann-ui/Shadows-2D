@@ -28,8 +28,6 @@ Nothing known is missing that changes play. Small differences in look:
 
 Audio: neither engine has a backend. Audio steps are accepted and silent.
 
-A quest journal screen exists in neither engine: both can work out its rows, nothing shows them.
-
 ## Defects found in this runtime
 
 | Defect | Fix |

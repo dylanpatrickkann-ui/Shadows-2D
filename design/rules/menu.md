@@ -28,6 +28,7 @@ footer with general hints, the selected row's hint, and short messages (`menuSay
 | 20 | Stats | draw | The five attributes (bonus from level-up choices + gear in green) and the derived numbers from `stats.md`, plus the per-class Resilience effect where a formula exists in data |
 | 30 | Equipment | list | Slots from `RULES.equipment.slots`, then gear in pockets. E equips / cycles, J removes. The detail panel previews the stat change |
 | 40 | Inventory | list | `S.inv` grouped by item kind. E uses items that are `usable` with a non-TODO `effect` (consumables are removed) |
+| 55 | Quests | list | The current goal, then the quests of this hub from `QuestFX.journal`: Main, Side, Done, Failed, with progress. Undiscovered quests, later stages and hidden objectives never show |
 | 50 | Powers | list | Arts loadout slots 1–6 (E cycles known actives, swapping instead of duplicating; J clears), toggles (E toggles for the controlled hero), forms, talents (utilities). Warlocks before Awakening: "No powers yet." |
 
 Classes are never named (`in_game_name` stays null), so the menu never shows them.

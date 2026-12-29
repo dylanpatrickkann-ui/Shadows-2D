@@ -2,6 +2,7 @@ extends RefCounted
 ## What the quest and encounter rules see of the game. They stay pure: tests give them a stand-in with the same members.
 
 var w                       ## World
+var hubs := {}              ## level -> hub
 
 var quests: Dictionary:
 	get: return w.c.data["QUESTS"]
@@ -15,6 +16,21 @@ var level: String:
 
 func _init(world) -> void:
 	w = world
+
+
+## a quest belongs to the levels of its hub (scope.hub; scope.level when it names no hub); without either it belongs everywhere
+func here(q: Dictionary) -> bool:
+	var s = q.get("scope")
+	if not s or not s.get("level") or s["level"] == w.level:
+		return true
+	if not s.get("hub"):
+		return false
+	if hubs.is_empty():
+		for o in quests.values():
+			var c = o.get("scope")
+			if c and c.get("hub") and c.get("level"):
+				hubs[c["level"]] = c["hub"]
+	return hubs.get(w.level) == s["hub"]
 
 
 func cond(q) -> bool:
