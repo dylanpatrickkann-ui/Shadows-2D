@@ -74,11 +74,18 @@ def check_all(docs=None):
         for f in [d["default"], *[x["is"] for x in d.get("rules", [])]]:
             if h not in chars or f not in factions:
                 E.append(f"factions.heroes.{h}: unknown hero or faction {f!r}")
-    for k, f in FA["enemies"].items():
-        if k not in enemies or f not in factions:
-            E.append(f"factions.enemies.{k}: unknown enemy or faction {f!r}")
+
+    def faction(v, where):       # a name, or {default, rules: [{if, is}]}
+        if isinstance(v, dict) and not (set(v) <= {"default", "rules"} and v.get("default") and all(set(x) == {"if", "is"} for x in v.get("rules", []))):
+            E.append(f"{where}: a faction is a name or {{default, rules: [{{if, is}}]}}")
+            return
+        for f in [v] if isinstance(v, str) else [v["default"], *[x["is"] for x in v.get("rules", [])]] if isinstance(v, dict) else [v]:
+            if f not in factions:
+                E.append(f"{where}: unknown faction {f!r}")
 
     for rel_, t, d in docs:
+        if t == "enemy" and d.get("faction") is not None:
+            faction(d["faction"], f"{rel_}: faction")
         if t in ("enemy", "ai_module"):
             for x in _walk(d):
                 for k in ("projectile", "zone", "hit"):
@@ -158,6 +165,8 @@ def check_all(docs=None):
                     E.append(f"{ew}: rewards need persistence, or a revisit could not know they were paid")
                 for v in e["waves"]:
                     for s in v["spawns"]:
+                        if s.get("faction") is not None:
+                            faction(s["faction"], f"{ew}: spawn {s.get('id') or s['enemy_type']}")
                         if s.get("devour_memory") and s["devour_memory"] not in memories:
                             E.append(f"{ew}: devour_memory -> unknown memory {s['devour_memory']!r}")
                 R = e.get("resolution")

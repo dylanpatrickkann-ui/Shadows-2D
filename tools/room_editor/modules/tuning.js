@@ -37,7 +37,7 @@
   function cell(r) {
     const k = key(r), v = edits.has(k) ? edits.get(k).value : r.value, on = f => e => { const n = f(e.target); if (n === undefined) { e.target.style.outline = '1px solid #d0603c'; return; } W.set(k, n); };
     if (r.kind === 'switch') { const c = $('input', { type: 'checkbox', checked: v }); c.onchange = on(t => t.checked); return c; }
-    if (r.kind === 'relation') { const s = $('select'); opt(s, lib.relations.map(x => [x, x]), v); s.onchange = on(t => t.value); return s; }
+    if (r.kind === 'relation' || r.kind === 'faction') { const s = $('select'); opt(s, [...(v ? [] : [['', '(none: neutral)']]), ...(r.kind === 'faction' ? lib.factions : lib.relations).map(x => [x, x])], v || ''); s.onchange = on(t => t.value || undefined); return s; }
     const i = $('input', { value: r.kind === 'numbers' ? v.join(' – ') : v, style: 'width:100px;text-align:right' });
     i.onchange = on(t => { const n = t.value.split(/[^0-9.eE+-]+/).filter(Boolean).map(Number); return n.length && n.every(Number.isFinite) && n.length === (r.kind === 'numbers' ? r.value.length : 1) ? (r.kind === 'numbers' ? n : n[0]) : undefined; });
     return i;

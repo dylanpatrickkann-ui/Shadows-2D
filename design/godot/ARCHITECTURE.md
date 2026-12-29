@@ -25,12 +25,12 @@ The four rule modules are ports of the page's pure modules (`engine/shared/*fx.j
 - **Procedural magick** stays code-drawn from an Art's delivery and state (`view/arts_view.gd`); statuses, barriers and false images are drawn the same way.
 - **A room system** reads its own room field and is switched off when the field is absent.
 
-## Decisions for the author
+## Decisions (author, 2026-12-28)
 
-| # | Question | Why it matters | Current behaviour (as on the page) |
-|---|---|---|---|
-| D1 | Which stat curve do enemies follow? | `design/rules/stats.md` has none, so every enemy number is a draft typed by hand. With 180 archetypes, retuning one level band means editing each file. A curve (level band × role) with per-enemy multipliers would make it one table | Fixed numbers per file; the Tuning tab edits them one enemy at a time |
-| D2 | Where does an enemy's faction live? | `factions.factions.json` has a central list; 35 archetypes are not in it and count as neutral if they ever use the shared table. An enemy file may also say `"faction"` itself | Both work. Recommended for new archetypes: in the enemy's own file |
-| D3 | Do statuses survive a save? | Long ones (Intoxicated 60 s, Hangover 90 s) disappear on loading | Never saved |
-| D4 | Is there a journal screen? | 92 quests run; the player only sees toasts and the goal line | None in either engine |
-| D5 | Do quests run outside their level? | Every quest listens everywhere. A check of all 92 takes 1.3 to 2.3 ms, five times a second, on the test machine; fine now, worth limiting to the current level's quests if the count grows several times | All quests, always |
+| Question | Decision | Where |
+|---|---|---|
+| Stat curve for enemies | None: the author tunes each enemy by hand | Studio tab "Tuning", `tools/tuning.py` |
+| Where an enemy's faction lives | In its own file; open to change by character and circumstances | `faction` in the enemy file or on a spawn: a name, or `{default, rules}` (`design/rules/act2-systems.md`) |
+| Statuses and saves | They wear off after their time, which persists through saves | `ailments.gd` `held()`, `a2HeldStatuses()` on the page |
+| Journal | Yes | Menu tab "Quests" in both engines (`design/rules/menu.md`) |
+| Quests outside their hub | They don't run or show; flags stay | `design/rules/narrative.md` "Hubs" |

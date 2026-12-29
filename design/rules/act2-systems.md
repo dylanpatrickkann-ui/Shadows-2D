@@ -11,7 +11,8 @@ Distances in level files are room JSON px, times are seconds, areas are `{x, y, 
 
 ## Status effects
 Rules and targets: `book-one-status-effects.md`. Weaker on stronger is ignored, equal refreshes, stronger replaces.
-Periodic damage ignores armour and is capped on bosses. Not saved: a knockout or reload clears them. Bound is
+Periodic damage ignores armour and is capped on bosses. The time left is saved and goes along to the next level
+(author, 2026-12-28); it also runs down for a hero who is not in control. Only a knockout clears them. Bound is
 removed by leaving the ward, never by purification.
 - Effect `{"status": {"apply": id, "duration_s"?, "target"?}}`, cure `{"status": {"cure": [ids]}}`. Condition `{"status": id}`.
 - Enemy hits, hazards, Mist and abilities apply the same ids. Well Fed and Caffeinated belong to the item runtime (not built).
@@ -20,6 +21,9 @@ removed by leaving the ward, never by purification.
 `factions.factions.json` holds who is hostile, neutral, friendly or afraid. Only enemies that `use` the module
 `faction_table` read it; all others keep their own disposition. Such enemies pick targets among the hero, other enemies and
 people under an objective's protection. Striking someone makes an enemy of them.
+- An enemy's faction is in its own file: `"faction": "imperial"` (author, 2026-12-28). One spawn may say otherwise with the same field. Where it
+  depends on who leads or on what has happened: `{"default": "outlaw", "rules": [{"if": COND, "is": "imperial"}]}`, first rule that holds. No
+  faction means neutral to everyone. Studio: Tuning, "faction".
 - Alex and Evan are `haven_fugitive` (Evan `haven_military` once `evan_with_rainoc` is set); Sophetia is `imperial`.
 - Beyond creatures ignore warlocks until struck; `targeting.warlock_kin: false` on a spawn is the authored exception.
 - Effect `{"allegiance": {"from", "toward", "is"}}` (saved). Condition `{"relation": {"from", "toward"?, "is"}}`.

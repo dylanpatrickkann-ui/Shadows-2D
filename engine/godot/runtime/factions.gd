@@ -17,14 +17,18 @@ static func relation(F: Dictionary, from, toward, story: Array) -> String:
 	return q if q else F["default_relation"]
 
 
-static func hero_faction(F: Dictionary, hero: String, cond: Callable):
-	var q = F["heroes"].get(hero)
-	if q == null:
-		return null
-	for r in (q["rules"] if q.get("rules") else []):
+## a faction is a name, or {default, rules: [{if, is}]} where the first rule that holds decides (who leads, what has happened)
+static func pick(v, cond: Callable):
+	if not v is Dictionary:
+		return v if v else null
+	for r in (v["rules"] if v.get("rules") else []):
 		if cond.call(r.get("if")):
 			return r["is"]
-	return q["default"]
+	return v.get("default")
+
+
+static func hero_faction(F: Dictionary, hero: String, cond: Callable):
+	return pick(F["heroes"].get(hero), cond)
 
 
 ## one record per pair; is: null forgets it. Returns the new list, or null when a name is unknown.

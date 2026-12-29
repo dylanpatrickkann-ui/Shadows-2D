@@ -3369,8 +3369,11 @@ function cineSeek(id,target,o){o=o||{};if(!cinePreview(id,{auto:true,choices:o.c
 function evQueue(id){if(!EVENTS[id]){cineDiag('event_unknown',{event:id});return}const Q=S.evQ||(S.evQ=[]);if(!Q.includes(id))Q.push(id)}
 function evMatch(tr,data){const P=tr[1]||{};for(const k in P){if(k==='area'||k==='clear')continue;if(P[k]!==data[k])return false}return!!P.clear===!!data.clear}
 // the engine host of the quest runtime (engine/shared/questfx.js): flags, conditions, effects and inventory are the game's own
-let QH=null;
-function questHost(){return QH||(QH={get quests(){return QUESTS},get flags(){return S.flags},get party(){return S.party},get level(){return levelIdOf(LEVEL)},
+let QH=null,QHUB=null;
+// a quest belongs to the levels of its hub (scope.hub; scope.level when it names no hub); without either it belongs everywhere
+function questHere(q,level){const s=q.scope||{};if(!s.level||s.level===level)return true;if(!s.hub)return false;
+  if(!QHUB){QHUB={};for(const id in QUESTS){const c=QUESTS[id].scope||{};if(c.hub&&c.level)QHUB[c.level]=c.hub}}return QHUB[level]===s.hub}
+function questHost(){return QH||(QH={get quests(){return QUESTS},get flags(){return S.flags},get party(){return S.party},get level(){return levelIdOf(LEVEL)},here:q=>questHere(q,levelIdOf(LEVEL)),
   cond:c=>cond(c),runEffects:l=>runEffects(l),hasItem:id=>S.inv.some(i=>i.id===id),takeItem:id=>{S.inv=S.inv.filter(i=>i.id!==id)},
   set:f=>{S.flags[f]=1;evHook('flag',{flag:f})},clear:f=>{delete S.flags[f]},
   notify:(k,d)=>{if(k==='quest'){evHook('quest',d);const q=QUESTS[d.quest];if(q&&!S.preview&&q.category!=='hidden'&&q.notify!==false)toast={t:2.6,s:(d.state==='active'?'New quest: ':d.state==='completed'?'Quest complete: ':'Quest failed: ')+(q.title||d.quest)}}}})}
@@ -5102,7 +5105,7 @@ function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null'
 function loadGame(raw){const sv=migrate(raw===undefined?readSave():raw),lk=sv&&(LEVEL_BY_ID[sv.level]||sv.level);if(!sv||lk==='bossarena'||!LEVELS[lk]||!CHARS[sv.hero])return false;
   LEVEL=lk;HERO=sv.hero;hideTitleOverlays();arenaUI(false);
   const hp=sv.chars[HERO]&&sv.chars[HERO].hp!=null?sv.chars[HERO].hp:1e9;
-  reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null,restore:true,followers:sv.followers||null,allegiance:sv.allegiance||null,routes:sv.routes||null});
+  reset({hp,inv:sv.inv||[],marks:sv.marks||0,earned:sv.earned||0,flags:sv.flags||{},seen:sv.seen||{},chars:sv.chars,from:null,rosters:sv.rosters||null,restore:true,followers:sv.followers||null,allegiance:sv.allegiance||null,routes:sv.routes||null,statuses:sv.statuses||null});
   if(typeof sv.goal==='string')S.goal=sv.goal;
   if(sv.roster)S.roster=sv.roster;   // saved while a level's other lead was in control ("lead" effect)
   if(!(LEVELS[LEVEL].party||[HERO]).includes(HERO)){S.party=[HERO];STAT=charStat(HERO)}   // the story lead stays alone, as setLead left it
@@ -6241,6 +6244,23 @@ menuTab({id:'inventory',label:'Inventory',order:40,
             let y=mWrap(i.desc||(it&&it.description)||'',D.x,D.y+72,D.w)+8;if(own){mText('Equipped by '+mName(own)+'.',D.x,y+4,{font:'14px Barlow, sans-serif',col:MC.acc});y+=24}
             if(!fx_&&it&&it.kind==='key'){mText('Kept for now.',D.x,y+4,{font:'italic 14px Barlow, sans-serif',col:MC.faint});y+=24}
             const art=it&&it.icon&&HF(it.icon);if(art){const room_=D.y+D.h-y-12,s=Math.min(D.w*.8/art.w,room_/art.h,4);if(s>0.3)hBlitS(ctx,it.icon,D.x+(D.w-art.w*s)/2,y+8+(room_-art.h*s)/2,s)}}})}}
+    return out}});
+
+// ---------- quests: the journal of the hub the party is in (QuestFX.journal decides what may be shown) ----------
+const mCut=(s,n=34)=>s.length>n?s.slice(0,n-1).trimEnd()+'…':s;
+const questGoal=()=>S.goal?[{header:1,label:'Now'},{label:mCut(S.goal),detail:D=>{mText('Now',D.x,D.y+22,{font:'700 20px Oswald, sans-serif'});mWrap(S.goal,D.x,D.y+50,D.w)}}]:[];
+menuTab({id:'quests',label:'Quests',order:55,
+  empty:()=>'Nothing on your list.',
+  rows(){const J=QuestFX.journal(questHost()),out=questGoal();
+    for(const[lab,ok]of[['Main',q=>q.section==='active'&&q.mandatory],['Side',q=>q.section==='active'&&!q.mandatory],['Done',q=>q.section==='completed'||q.section==='archived'],['Failed',q=>q.section==='failed']]){
+      const L=J.filter(ok);if(!L.length)continue;out.push({header:1,label:lab});
+      for(const q of L){const need=q.objectives.filter(o=>!o.optional),fin=q.section!=='active';
+        out.push({label:q.title,dim:fin,right:fin?'':q.turn_in?'ready':need.filter(o=>o.done).length+' / '+need.length,
+          detail:D=>{let y=mWrap(q.title,D.x,D.y+22,D.w,{font:'700 20px Oswald, sans-serif',lh:24});
+            mText([q.mandatory?'Main':'Side',q.stage].filter(Boolean).join('  ·  '),D.x,y-2,{font:'13px Barlow, sans-serif',col:MC.dim});y+=28;
+            if(q.text)y=mWrap(q.text,D.x,y,D.w,{col:MC.dim})+8;
+            for(const o of q.objectives){mText(o.done?'✓':'•',D.x,y,{col:o.done?MC.good:MC.acc,font:'600 15px Barlow, sans-serif'});y=mWrap(o.title+(o.optional?' (optional)':''),D.x+18,y,D.w-18,{col:o.done?MC.faint:MC.txt})}
+            for(const i of q.items){mText('Carrying: '+((ITEMS[i]||{}).name||i),D.x,y+6,{font:'13px Barlow, sans-serif',col:MC.xp});y+=20}}})}}
     return out}});
 
 function abilityLine(a){const c=a.cost||{},b=[];if(c.sanity)b.push(c.sanity+' Sanity');if(c.mana)b.push(c.mana+' Mana');

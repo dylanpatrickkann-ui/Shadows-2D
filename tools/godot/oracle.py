@@ -286,6 +286,8 @@ def arena_sets():
     ]
     for h in ("evan", "sophetia"):
         out[f"systems_{h}"] = {"level": "test_enemy_ai", "hero": h, "n": 300, "segments": systems}
+    # the same story in the quests' own hub, where they start, progress and finish by themselves
+    out["systems_hub"] = {"level": "level3_arkham_park", "hero": "evan", "n": 300, "segments": [{**systems[-1], "room": L["level3_arkham_park"]["rooms"][0]["id"], "ops": systems[-1]["ops"][:4]}]}
     for i, (k, v) in enumerate(out.items()):
         v |= {"seed": 501 + i, "slots": ARTS[ARENA_HERO[v["hero"]]][3], "known": ARTS[ARENA_HERO[v["hero"]]][4]}
     return out

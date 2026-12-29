@@ -9,11 +9,13 @@ const FactionFX = (() => {
     if (from === toward) return 'friendly';
     return (F.relations[from] || {})[toward] || F.default_relation;
   }
-  function heroFaction(F, hero, cond) {
-    const H = F.heroes[hero]; if (!H) return null;
-    for (const r of H.rules || []) if (cond(r.if)) return r.is;
-    return H.default;
+  // a faction is a name, or {default, rules: [{if, is}]} where the first rule that holds decides (who leads, what has happened)
+  function pick(v, cond) {
+    if (!v || typeof v === 'string') return v || null;
+    for (const r of v.rules || []) if (cond(r.if)) return r.is;
+    return v.default || null;
   }
+  const heroFaction = (F, hero, cond) => pick(F.heroes[hero], cond);
   // story change: one record per pair; is: null forgets it
   function set(F, story, v) {
     if (!F.factions.includes(v.from) || !F.factions.includes(v.toward) || (v.is != null && !RELATIONS.includes(v.is))) return null;
@@ -27,6 +29,6 @@ const FactionFX = (() => {
     if (o.warlock && K && K.factions.includes(f) && !o.no_kin) return K.is;
     return relation(F, f, heroFaction(F, hero, o.cond), o.story);
   }
-  return { RELATIONS, relation, heroFaction, set, towardHero };
+  return { RELATIONS, relation, pick, heroFaction, set, towardHero };
 })();
 if (typeof module !== 'undefined') module.exports = FactionFX;

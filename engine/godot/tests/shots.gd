@@ -1,6 +1,6 @@
 extends SceneTree
 ## xvfb-run godot --path engine/godot -s tests/shots.gd -- <repo root> <job.json> <out dir>
-## job: [{name, level, room, x, z, t, hide_ui, replay (step of the level's trace)}]. Draws the state with the real stage and saves 1920 x 1088 PNGs.
+## job: [{name, level, room, x, z, t, hide_ui, replay (step of the level's trace), effects, menu (a tab), row}]. Draws the state with the real stage and saves 1920 x 1088 PNGs.
 
 const Content := preload("res://runtime/content.gd")
 const World := preload("res://runtime/world.gd")
@@ -8,6 +8,7 @@ const Assets := preload("res://view/assets.gd")
 const Stage := preload("res://view/stage.gd")
 const Hud := preload("res://view/hud.gd")
 const Overlay := preload("res://view/overlay.gd")
+const MenuView := preload("res://view/menu.gd")
 const Replay := preload("res://tests/replay.gd")
 
 
@@ -53,6 +54,7 @@ func _initialize() -> void:
 			w.t = w.nn(j.get("t"), 0.0)
 			w.snap_cam()
 			w.after_step()
+			w.run_effects(j.get("effects"))
 		var root2 := Node2D.new()
 		root2.scale = Vector2(2, 2)
 		root.add_child(root2)
@@ -73,6 +75,14 @@ func _initialize() -> void:
 		st.render()
 		ov.render()
 		hd.queue_redraw()
+		if j.has("menu"):
+			w.menu.open()
+			w.menu.tab = j["menu"]
+			w.menu.sel[j["menu"]] = int(w.nn(j.get("row"), 0))
+			var mv = MenuView.new()
+			root2.add_child(mv)
+			mv.setup(w, hd, assets)
+			mv.render()
 		await process_frame
 		await process_frame
 		root.get_texture().get_image().save_png(a[2] + "/" + j["name"] + ".png")

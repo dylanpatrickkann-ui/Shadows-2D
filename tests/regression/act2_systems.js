@@ -48,6 +48,12 @@
       until(() => !!put(500) || true, 1); tick(1); until(() => { put(500); tick(1); put(570); tick(1); return !!S.enc; }, 400); const U = S.enc.mobs[0], xp = CH().xp; T.v.damage_mult = 1; U.hp = 2; artDamage(U, { multiplier: 9, damage_type: 'physical' });
       ok('winning ends it: nobody dies, no kill, no Devour', S.flags.test_a2_sparred && !U.dead && U.hp >= 1 && !U.killCredited && CH().xp === xp && !S.enc, [U.dead, U.hp]); });
 
+    // statuses keep their time through a save (author, 2026-12-28)
+    group('status saves', () => { open('objects'); S.statusBy = {}; a2Apply('hero', { apply: 'intoxicated' }); a2StatusMap('evan').hexed = { t: 5, T: 8, acc: 0, mag: 1 }; for (let i = 0; i < 60; i++) a2TickStatus(1 / 30);
+      const left = S.statusBy.alex.intoxicated.t, doc = JSON.parse(JSON.stringify(serialize())); doc.statuses.alex.no_such_status = { t: 9 }; const ok1 = loadGame(doc);
+      ok('a status goes on where the save left it, and an unknown one is dropped', ok1 && near(S.statusBy.alex.intoxicated.t, left) && Object.keys(S.statusBy.alex).length === 1, JSON.stringify(S.statusBy));
+      ok('it runs down for whoever is not in control too', near(S.statusBy.evan.hexed.t, 3) && (() => { for (let i = 0; i < 120; i++) a2TickStatus(1 / 30); return !S.statusBy.evan.hexed; })()); });
+
     // ---------- 4. Sketch
     group('sketch', () => { open('sketch'); put(300); const P = room.props.find(q => q.id === 'bridge_site'); ok('the gap blocks until it is bridged', !!blocker(jx(370), jz(290), 0)); p.x = P.cx; p.z = P.zf; contextUtility(); tick(1);
       ok('a drawn bridge stays (flag), and the way is open', S.flags.test_a2_bridge && !blocker(jx(370), jz(290), 0)); });

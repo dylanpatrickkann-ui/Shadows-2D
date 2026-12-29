@@ -206,6 +206,25 @@ func _detail(M, d: Dictionary, D: Rect2) -> void:
 	match d["kind"]:
 		"text":
 			para(keys(d["text"]), x, y + 22, a, "b4", 15, FAINT)
+		"goal":
+			text("Now", x, y + 22, "o7", 20)
+			para(d["text"], x, y + 50, a)
+		"quest":
+			var q: Dictionary = d["quest"]
+			var z := y + 22
+			for l in hud.fold(q["title"], "o7", 20, a):
+				text(l, x, z, "o7", 20)
+				z += 24
+			text(("Main" if q["mandatory"] else "Side") + ("  ·  " + q["stage"] if q["stage"] else ""), x, z - 2, "b4", 13, DIM)
+			z += 28
+			if q["text"]:
+				z = para(q["text"], x, z, a, "b4", 15, DIM) + 8
+			for o in q["objectives"]:
+				text("✓" if o["done"] else "•", x, z, "b6", 15, GOOD if o["done"] else ACC)
+				z = para(o["title"] + (" (optional)" if o["optional"] else ""), x + 18, z, a - 18, "b4", 15, FAINT if o["done"] else TXT)
+			for i in q["items"]:
+				text("Carrying: " + w.nn(M._item(i).get("name"), i), x, z + 6, "b4", 13, XP)
+				z += 20
 		"talent":
 			text(d["name"], x, y + 22, "o7", 20)
 			para(d["text"], x, y + 50, a)

@@ -40,9 +40,9 @@ func relation(v: Dictionary) -> bool:                  ## condition {"relation":
 	return Rules.relation(w.c.data["FACTIONS"], v["from"], v["toward"] if v.get("toward") else hero_side(), story) == v["is"]
 
 
-func faction_of(e: E.Enemy):
-	var f = w.nn(w.c.enemy(e.k), {}).get("faction")
-	return f if f else w.c.data["FACTIONS"]["enemies"].get(e.k)
+func faction_of(e: E.Enemy):                           ## its own file says it; one spawn may say otherwise; either can depend on conditions
+	var f = e.spawn_cfg.get("faction") if e.spawn_cfg else null
+	return Rules.pick(f if f else w.nn(w.c.enemy(e.k), {}).get("faction"), w.cond)
 
 
 func to_hero(e: E.Enemy) -> String:

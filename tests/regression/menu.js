@@ -22,8 +22,8 @@
   // 2. tabs: registry order, wrap-around, extensibility
   menuOpen('character');
   const ids = menuTabsShown().map(t => t.id);
-  ok('default tabs in order', ids.join() === 'character,stats,equipment,inventory,powers', ids);
-  tap('left'); ok('← from the first tab wraps to the last', MENU.tab === 'powers', MENU.tab);
+  ok('default tabs in order', ids.join() === 'character,stats,equipment,inventory,powers,quests', ids);
+  tap('left'); ok('← from the first tab wraps to the last', MENU.tab === 'quests', MENU.tab);
   tap('right'); tap('right'); ok('→ moves to the next tab', MENU.tab === 'stats', MENU.tab);
   menuTab({ id: '__probe', label: 'Probe', order: 25, rows: () => [{ header: 1, label: 'H' }, { label: 'a' }, { label: 'b', pick: () => { S.__picked = 1 } }] });
   ok('menuTab() inserts a new tab by order', menuTabsShown().map(t => t.id).indexOf('__probe') === 2);
@@ -79,5 +79,17 @@
   ok('tapping a tab switches to it', MENU.tab === 'inventory', MENU.tab);
   menuPointer(5, 5); step(DT); ok('tapping outside the panel closes the menu', !S.invOpen);
   delete ITEMS.__test_blade; delete ITEMS.__test_coat;
+  // quests: only the hub the party is in, the current goal on top (author, 2026-12-28)
+  { const keepQ = { ...QUESTS }; for (const k in QUESTS) delete QUESTS[k];
+    start('errand', 'evan'); const here = levelIdOf('errand'), mk = (id, o) => ({ format: 'shadows2d.quest/1', id, title: id, status: 'implemented', stages: [{ id: 's', title: 'Stage', objectives: [{ id: 'a', type: 'discover', title: 'A', target: { flag: 'zz_a' } }, { id: 'b', type: 'discover', title: 'B', target: { flag: 'zz_b' } }] }], start: { when: { flag: 'zz_go' } }, journal: { summary: 'Why.' }, ...o });
+    Object.assign(QUESTS, { zz_here: mk('zz_here', { scope: { level: here } }), zz_main: mk('zz_main', { scope: { level: here }, mandatory: true }), zz_there: mk('zz_there', { scope: { level: 'level3_arkham_park' } }) }); QHUB = null;
+    S.goal = 'A goal that is far too long to fit into one row of the list'; S.flags.zz_go = 1; S.flags['quest:zz_there:active'] = 1; for (let i = 0; i < 30; i++) step(DT); S.flags.zz_a = 1; for (let i = 0; i < 30; i++) step(DT);
+    const rows = () => menuRowsOf(MENU.tabs.find(t => t.id === 'quests')), lab = () => rows().map(r => r.label + (r.right ? '|' + r.right : '')).join();
+    ok('the journal lists this hub only, main before side, with progress', /^Now,.*…,Main,zz_main\|1 \/ 2,Side,zz_here\|1 \/ 2$/.test(lab()), lab());
+    ok('a quest of another hub stands still and keeps its flags', !S.flags['quest:zz_there:obj:a'] && !!S.flags['quest:zz_there:active']);
+    S.flags.zz_b = 1; for (let i = 0; i < 30; i++) step(DT); ok('finished quests move to Done', /Done,zz_main,zz_here$/.test(lab()), lab());
+    menuOpen('quests'); let bad = null; try { for (let i = 0; i < 4; i++) { tap('down'); draw(); } } catch (e) { bad = String(e); } ok('the journal draws every row', !bad, bad); menuClose();
+    for (const k in QUESTS) delete QUESTS[k]; Object.assign(QUESTS, keepQ); QHUB = null; }
+
   return { checks };
 })();

@@ -8,11 +8,13 @@ const OVER := ["completed", "failed", "archived"]
 
 var h
 var depth := 0
+var scoped := false        ## the host knows which hub a quest belongs to
 var listed := {}            ## quest id -> objectives_of(): the quest files never change while the game runs
 
 
 func _init(host) -> void:
 	h = host
+	scoped = host.has_method("here")
 
 
 static func key(q: String, k: String) -> String:
@@ -45,6 +47,12 @@ func _all(q: Dictionary) -> Array:
 	if not listed.has(q["id"]):
 		listed[q["id"]] = objectives_of(q)
 	return listed[q["id"]]
+
+
+## Quests run in their own hub only (author, 2026-12-28). Flags of the others stay, so coming back resumes them.
+## A host without here() (tests) runs every quest.
+func _here(q: Dictionary) -> bool:
+	return not scoped or h.here(q)
 
 
 func _lead_ok(q: Dictionary) -> bool:
@@ -306,6 +314,8 @@ func _progress(q: Dictionary) -> void:
 func tick() -> void:
 	for id in h.quests:
 		var q: Dictionary = h.quests[id]
+		if not _here(q):
+			continue
 		var s = q.get("start")
 		if s and s.get("when") and _lead_ok(q) and state(id) == "available" and h.cond(s["when"]):
 			start(id)
@@ -320,7 +330,7 @@ func hook(type: String, data := {}) -> void:
 	data = {"level": h.level}.merged(data, true)
 	for id in h.quests:
 		var q: Dictionary = h.quests[id]
-		if not _running(id) or not _lead_ok(q):
+		if not _running(id) or not _here(q) or not _lead_ok(q):
 			continue
 		for e in _all(q):
 			var on: Variant = trigger_of(e[2])
@@ -389,14 +399,14 @@ func force_state(id: String, st: String) -> bool:
 	return true
 
 
-# ------------------------------------------------------------------ what a journal would show (no screen uses it yet, in either engine)
+# ------------------------------------------------------------------ what a journal would show (menu.gd, tab "Quests")
 ## started quests of leads in the party; never undiscovered ones, later stages, hidden objectives or the alternatives a choice closed
 func journal(tracked = null) -> Array:
 	var out := []
 	for id in h.quests:
 		var q: Dictionary = h.quests[id]
 		var s := state(id)
-		if s in ["available", "unavailable"] or not _lead_ok(q):
+		if s in ["available", "unavailable"] or not _lead_ok(q) or not _here(q):
 			continue
 		var cur := _current(q)
 		var fin := OVER.has(s)

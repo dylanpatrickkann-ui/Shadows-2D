@@ -20,7 +20,7 @@ hand and no schema changed. What the author has not done yet: play it on real ha
 
 | Question | Evidence |
 |---|---|
-| Same behaviour? | 48 recordings of the page are replayed and compared after every step: the 15 levels, the whole act in one run (27,653 steps), six random fights with every Art, a level-up and menu session, and (phase 5) every enemy archetype that needs no ward, 67 of the 84 Act II encounters, and arenas for statuses, factions and objectives. All equal. |
+| Same behaviour? | 49 recordings of the page are replayed and compared after every step: the 15 levels, the whole act in one run (27,653 steps), six random fights with every Art, a level-up and menu session, and (phase 5) every enemy archetype that needs no ward, 67 of the 84 Act II encounters, and arenas for statuses, factions and objectives. All equal. |
 | Same quests? | Every one of the 92 quests is walked three ways through the page's own module and through ours: 6,371 steps, 0 differ. |
 | Same space? | 88 rooms, 12,081 checks of depth, elevation, colliders, props, spawns and camera: 0 differ. |
 | Same look? | A full frame of every 150th step of all recordings (171 frames, HUD included): median difference 0.2% of the picture; 4 frames over 2%, each explained. |

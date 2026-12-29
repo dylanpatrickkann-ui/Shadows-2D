@@ -178,10 +178,13 @@ const QuestFX = (() => {
     }
     if (!q.turn_in && requiredDone(H, q) && (!q.complete_if || H.cond(q.complete_if))) complete(q.id, H);
   }
+  // Quests run in their own hub only (author, 2026-12-28): one of another level is neither polled, nor told what happens, nor listed. Its flags
+  // stay, so coming back resumes it. A host without `here(quest)` (tests, tools) runs every quest.
+  const isHere = (q, H) => !H.here || H.here(q);
   function tick(H) {
     host(H);
     for (const id in H.quests || {}) {
-      const q = H.quests[id];
+      const q = H.quests[id]; if (!isHere(q, H)) continue;
       if (q.start && q.start.when && leadOk(q, H) && state(id, H) === 'available' && H.cond(q.start.when)) start(id, H);
       progress(H, q);
     }
@@ -196,7 +199,7 @@ const QuestFX = (() => {
   function hook1(type, data, H) {
     host(H); data = Object.assign({ level: H.level }, data || {});
     for (const id in H.quests || {}) {
-      const q = H.quests[id]; if (!leadOk(q, H)) continue;
+      const q = H.quests[id]; if (!isHere(q, H) || !leadOk(q, H)) continue;
       const s = state(id, H); if (s !== 'active' && s !== 'ready') continue;
       for (const o of allObjectives(q)) { const tr = triggerOf(o), g = guardOf(o); if (tr && tr[0] === type && match(tr, data) && objectiveOpen(H, q, o) && (!g || H.cond(g))) completeObjective(id, o.id, H); }
       progress(H, q);
@@ -262,7 +265,7 @@ const QuestFX = (() => {
     host(H); opts = opts || {}; const out = [];
     for (const id in H.quests || {}) {
       const q = H.quests[id], s = state(id, H);
-      if (s === 'available' || s === 'unavailable' || !leadOk(q, H)) continue;
+      if (s === 'available' || s === 'unavailable' || !leadOk(q, H) || !isHere(q, H)) continue;
       const cur = currentStage(H, q), fin = s === 'completed' || s === 'failed' || s === 'archived', stg = stagesOf(q);
       const objs = [];
       for (const o of allObjectives(q)) {

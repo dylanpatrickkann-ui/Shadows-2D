@@ -100,6 +100,17 @@ class TuningTests(unittest.TestCase):
         self.assertEqual((row["value"], row["from"]), (0.9, None))
         self.assertEqual((self.r / "content/ai/melee_brawler.ai.json").read_bytes(), module)
 
+    def test_faction(self):
+        f = self.r / "content/enemies/bandit.enemy.json"
+        before = f.read_text()
+        self.save("enemy/bandit", (["faction"], "beyond"))
+        self.assertEqual(f.read_text(), before.replace('"faction": "outlaw"', '"faction": "beyond"'))
+        f.write_text(before.replace('  "faction": "outlaw",\n', ""))
+        self.save("enemy/bandit", (["faction"], "outlaw"))
+        self.assertEqual(f.read_text(), before)
+        with self.assertRaises(self.T.Bad):
+            self.save("enemy/bandit", (["faction"], "witches"))
+
     def test_refusals(self):
         f = self.r / "content/enemies/bandit.enemy.json"
         before = f.read_bytes()

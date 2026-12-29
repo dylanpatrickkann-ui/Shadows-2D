@@ -1,6 +1,7 @@
 extends RefCounted
 ## Statuses on the hero and on enemies, and the one place where damage to an enemy is adjusted (statuses, damage types, exposure,
-## barriers, false images). Rules: statuses.gd; numbers: content/rules/status_effects.statuses.json. Statuses are never saved.
+## barriers, false images). Rules: statuses.gd; numbers: content/rules/status_effects.statuses.json. What is left of a status is saved
+## and goes along to the next level; a knockout clears it.
 
 const E := preload("res://runtime/entities.gd")
 const RB := preload("res://runtime/room_builder.gd")
@@ -17,9 +18,26 @@ func _init(world) -> void:
 	none = Rules.mods({"statuses": {}}, {})
 
 
-func reset() -> void:
-	by_hero = {}
+func reset(carry = null) -> void:
+	by_hero = held(carry.get("statuses")) if carry else {}
 	hero_immune = 0.0
+
+
+## the statuses worth keeping, as plain data; also what a save may bring back (an unknown status or hero is left out)
+func held(m = null) -> Dictionary:
+	if m == null:
+		return {}
+	var o := {}
+	for id in m:
+		if not w.c.data["CHARS"].has(id):
+			continue
+		for k in m[id]:
+			var s = m[id][k]
+			if table()["statuses"].has(k) and s and s["t"] > 0:
+				if not o.has(id):
+					o[id] = {}
+				o[id][k] = {"t": s["t"], "T": w.nn(s.get("T"), s["t"]), "acc": w.nn(s.get("acc"), 0.0), "mag": w.nn(s.get("mag"), 1.0)}
+	return o
 
 
 func table() -> Dictionary:
@@ -103,6 +121,9 @@ func has(id: String) -> bool:
 
 func tick(dt: float) -> void:
 	var R := table()
+	for id in by_hero:                  # out of control: only the clock runs
+		if id != w.hero:
+			Rules.tick(R, by_hero[id], dt, {"warlock": w.combat.is_warlock(id), "mana": w.nn(w.c.data["CHARS"][id].get("max_mana"), 0.0) > 0}, {})
 	var hard := func(id): return w.nn(R["statuses"][id].get("tags"), []).has("hard_control")
 	if hero_immune > 0:
 		hero_immune -= dt
