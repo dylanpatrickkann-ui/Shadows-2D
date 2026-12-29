@@ -1,25 +1,13 @@
 {
  "format": "shadows2d.cinematic_coverage/1",
  "vocabulary": "engine/shared/cine_vocabulary.json",
- "counts": {"cinematics": 140, "events": 2, "templates": 14, "staging": 9, "errors": 0, "warnings": 26},
+ "counts": {"cinematics": 140, "events": 2, "templates": 14, "staging": 9, "errors": 0, "warnings": 15},
  "by_code": {
   "missing_actor": [],
   "missing_appearance": [],
   "missing_animation": [],
   "missing_portrait": [],
-  "unsupported_action": [
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "intro[0].parallel[6][1]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_cabinet.cinematic.json", "msg": "cues.n5[7]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_cabinet.cinematic.json", "msg": "cues.n5[12].parallel[0][3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_discovery.cinematic.json", "msg": "intro[5]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_draw_3.cinematic.json", "msg": "outro[3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_first_reach.cinematic.json", "msg": "intro[8]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_voicemail.cinematic.json", "msg": "outro[9]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "intro[1]: ambience is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[4]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-   {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.feel[6]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"}
-  ],
+  "unsupported_action": [],
   "invalid_attachment": [],
   "invalid_attachment_anchor": [],
   "invalid_camera_target": [],
@@ -48,7 +36,6 @@
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "intro[0]: persistent effect checkpoint inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "intro[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_arrival.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "intro[0].parallel[6][1]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
   {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip gather: parallel on a props track", "heuristic": true},
   {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip cruise: parallel on a props track", "heuristic": true},
   {"severity": "warning", "code": "track_kind_mismatch", "where": "content/levels/emera_lift_restaurant/cinematics/cine_el_ascent.cinematic.json", "msg": "clip settle: parallel on a props track", "heuristic": true},
@@ -56,20 +43,10 @@
   {"severity": "warning", "code": "crosses_sync", "where": "content/levels/fangs_point/cinematics/cine_fp_hostage.cinematic.json", "msg": "clip soph_dock runs past dialogue clip aboard: the dialogue starts when it finishes", "heuristic": true},
   {"severity": "warning", "code": "crosses_sync", "where": "content/levels/fangs_point/cinematics/cine_fp_window.cinematic.json", "msg": "clip s1_back runs past dialogue clip say_doctor: the dialogue starts when it finishes", "heuristic": true},
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/haven_morning/cinematics/cine_hm_wake.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_cabinet.cinematic.json", "msg": "cues.n5[7]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_cabinet.cinematic.json", "msg": "cues.n5[12].parallel[0][3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_discovery.cinematic.json", "msg": "intro[5]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_draw_3.cinematic.json", "msg": "outro[3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_first_reach.cinematic.json", "msg": "intro[8]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/maintenance_room/cinematics/cine_mr_privacy.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/maintenance_room/cinematics/cine_mr_voicemail.cinematic.json", "msg": "outro[9]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[3]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_alarm.cinematic.json", "msg": "intro[5]: persistent effect clear_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
   {"severity": "warning", "code": "possible_duplicate_persistent_effect", "where": "content/levels/opening/cinematics/cine_op_project.cinematic.json", "msg": "cues.n1[0]: persistent effect set_flag inside the staging of a replayable cinematic (no once, no end flag): it applies again on every replay", "heuristic": true},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "intro[1]: ambience is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[3]: sfx is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.slam[4]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
-  {"severity": "warning", "code": "unsupported_action", "where": "content/levels/skyway_bar/cinematics/cine_skyway_bar.cinematic.json", "msg": "cues.feel[6]: volume is accepted and logged, but the engine has no audio bus yet (silent)", "backend": "audio"},
   {"severity": "warning", "code": "missing_completion_behavior", "where": "content/levels/prologue_party/cinematics/prologue_rooftop_sit.cinematic.json", "msg": "no end effects and not once: nothing records that it played (replays on every start)", "heuristic": true}
  ],
  "cinematics": {
@@ -1189,7 +1166,7 @@
    "assets": {"pose_atlases": ["emera_lift"], "costumes": [], "costume_atlases": []},
    "decoded_mb": 0.0,
    "errors": 0,
-   "warnings": 4
+   "warnings": 3
   },
   "cine_el_departure": {
    "level": "emera_lift_restaurant",
@@ -1475,7 +1452,7 @@
    "assets": {"pose_atlases": ["alex_maint", "evan_hospital_walk", "evan_maint"], "costumes": [], "costume_atlases": []},
    "decoded_mb": 0.0,
    "errors": 0,
-   "warnings": 2
+   "warnings": 0
   },
   "cine_mr_discovery": {
    "level": "maintenance_room",
@@ -1488,7 +1465,7 @@
    "assets": {"pose_atlases": ["alex_maint", "evan_hospital_walk", "evan_maint"], "costumes": [], "costume_atlases": []},
    "decoded_mb": 0.0,
    "errors": 0,
-   "warnings": 1
+   "warnings": 0
   },
   "cine_mr_draw_1": {
    "level": "maintenance_room",
@@ -1527,7 +1504,7 @@
    "assets": {"pose_atlases": ["evan_maint"], "costumes": [], "costume_atlases": []},
    "decoded_mb": 0.0,
    "errors": 0,
-   "warnings": 1
+   "warnings": 0
   },
   "cine_mr_first_reach": {
    "level": "maintenance_room",
@@ -1540,7 +1517,7 @@
    "assets": {"pose_atlases": ["alex_maint", "evan_maint"], "costumes": [], "costume_atlases": []},
    "decoded_mb": 0.0,
    "errors": 0,
-   "warnings": 1
+   "warnings": 0
   },
   "cine_mr_future": {
    "level": "maintenance_room",
@@ -1605,7 +1582,7 @@
    "assets": {"pose_atlases": ["alex_maint", "evan_maint"], "costumes": [], "costume_atlases": []},
    "decoded_mb": 0.0,
    "errors": 0,
-   "warnings": 1
+   "warnings": 0
   },
   "cine_op_alarm": {
    "level": "opening",
@@ -1787,7 +1764,7 @@
    "assets": {"pose_atlases": ["alex", "evan", "rooftop_cine", "rose", "sophetia"], "costumes": [], "costume_atlases": []},
    "decoded_mb": 111.2,
    "errors": 0,
-   "warnings": 4
+   "warnings": 0
   },
   "diner_booth_plate": {
    "level": "level2_breakfast",
