@@ -20,14 +20,15 @@ const Ailments := preload("res://runtime/ailments.gd")
 const Allegiance := preload("res://runtime/allegiance.gd")
 const Objectives := preload("res://runtime/objectives.gd")
 const Terrain := preload("res://runtime/terrain.gd")
+const Popups := preload("res://runtime/popups.gd")
+const Senses := preload("res://runtime/senses.gd")
+const Foresight := preload("res://runtime/foresight.gd")
 const Watchers := preload("res://runtime/watchers.gd")
 const Company := preload("res://runtime/company.gd")
 const AiMore := preload("res://runtime/ai_more.gd")
 const Host := preload("res://runtime/story_host.gd")
 
 ## room systems of Act II that still need porting (design/godot/ROADMAP.md, phase 5 groups 2 and 3)
-const NOT_YET := ["minds", "trails", "drills"]
-
 const FT := RB.FT
 const D := RB.D
 const K := RB.K
@@ -58,6 +59,9 @@ var ailments
 var allegiance
 var objectives
 var terrain                 ## wards, Mist, traps, breakables, plates
+var popups                  ## what stops the world: minds, puzzles, scrying, memories
+var senses                  ## mind sweep, trails, bearings
+var foresight               ## Precognition, evades, drills
 var watchers                ## people who watch a room, restraint
 var company                 ## followers, ally actions, routes
 var host                    ## what quests and encounters see of the game
@@ -179,6 +183,9 @@ func _init(content):
 	objectives = Objectives.new(self)
 	terrain = Terrain.new(self)
 	watchers = Watchers.new(self)
+	popups = Popups.new(self)
+	senses = Senses.new(self)
+	foresight = Foresight.new(self)
 	company = Company.new(self)
 	combat.more = AiMore.new(combat)
 
@@ -190,6 +197,10 @@ func dispose() -> void:     # RefCounted cycles are not collected
 	objectives.w = null
 	terrain.w = null
 	watchers.w = null
+	popups.w = null
+	senses.w = null
+	foresight.w = null
+	foresight.seen = {}
 	company.w = null
 	combat.more.w = null
 	combat.more.c = null
@@ -335,10 +346,16 @@ func start_level(id: String, carry = null, from = null) -> bool:
 			p.hp = minf(ch["hp"], stat["max_hp"]) if ch["hp"] != null else stat["max_hp"]
 	if LV.get("marks") != null and (carry == null or LV.get("topUpMarks")):
 		marks = maxf(marks, LV["marks"]) if carry != null else LV["marks"]
+	if id == "test_utilities":      # the practice yard opens every utility, as on the page
+		for q in ["awakening_evan", "awakening_alex", "power_telepathy_evan", "power_telepathy_send_alex"]:
+			flags[q] = 1
 	combat.sync_story_grants()
 	ailments.reset(carry)
 	allegiance.reset(carry)
 	terrain.reset()
+	popups.reset()
+	foresight.reset()
+	utilities.mash = {}
 	company.reset(carry, s, sr)
 	company.quiet = true
 	quest_t = 0.0
@@ -393,14 +410,14 @@ func _enter(k: String) -> void:
 	company.room_change(from, k)
 	terrain.room_enter()
 	watchers.room_enter()
+	popups.open = null
+	senses.sweep = null
+	foresight.room_enter()
 	talk_npc = null
 	at_door = null
 	at_inspect = null
 	visited[k] = true
 	vfx = []
-	for q in NOT_YET:
-		if room.data.get(q):
-			gap("room system", q)
 	scene_speed = null
 	light_switch = {}
 	perception.room_enter()
@@ -563,7 +580,7 @@ func press(k: String, down: bool) -> void:
 	if down and not keys.get(k, false):
 		pressed[k] = true
 		if k in ["left", "right", "up", "down"] and running and dlg.is_empty():
-			if last_tap["k"] == k and t - last_tap["t"] < 0.22:
+			if popups.open == null and last_tap["k"] == k and t - last_tap["t"] < 0.22:
 				var d: Array = {"left": [-1, 0], "right": [1, 0], "up": [0, -1], "down": [0, 1]}[k]
 				combat.start_dash(d[0], d[1])
 				last_tap["k"] = ""
@@ -585,6 +602,10 @@ func step(dt: float) -> void:
 	if quest_t >= 0.2:         # automatic starts and latched objectives, also during dialogue
 		quest_t = 0.0
 		quests.tick()
+	if popups.open != null:    # the world waits
+		popups.step(dt)
+		pressed = {}
+		return
 	if cinema.cine != null:
 		cinema.step(dt)
 		pressed = {}
@@ -594,6 +615,9 @@ func step(dt: float) -> void:
 	if pressed.get("utility") and run == null:
 		utilities.use()
 		pressed["utility"] = false
+		if popups.open != null:
+			pressed = {}
+			return
 	if hitstop > 0 and dlg.is_empty():
 		hitstop -= dt
 		pressed = {}
@@ -882,14 +906,19 @@ func _move(dt: float, L: int, R: int, U: int, Dn: int) -> void:
 			var b := blocker(p.x + d, p.z, p.y)
 			if b == null:
 				p.x += d
+			elif b.prop != null and b.prop.data.get("strength") and p.y < 1:
+				utilities.push(b, true, d, sd)
 			elif SK:
 				_skate_hit(SK)
 			else:
 				p.vx = 0.0
 		d = p.vz * sd
 		if d:
-			if blocker(p.x, p.z + d, p.y) == null:
+			var b := blocker(p.x, p.z + d, p.y)
+			if b == null:
 				p.z += d
+			elif b.prop != null and b.prop.data.get("strength") and p.y < 1:
+				utilities.push(b, false, d, sd)
 			else:
 				p.vz = 0.0
 	p.z = maxf(room.zr[0], minf(room.zr[1], p.z))
@@ -1109,7 +1138,7 @@ func _use_door(door: Dictionary) -> void:
 	if not exit_locked(door):
 		_take_exit(door)
 		return
-	if not stealth.start_lockpick(door):
+	if not door.get("lockpick") or not utilities.apply("lockpick", door):
 		_locked_bark(door)
 
 
@@ -1133,6 +1162,9 @@ func _use() -> void:
 			continue
 		if not n.sit:
 			n.face = 1 if p.x > n.x else -1
+		if utilities.refuses(n):
+			dlg.append({"who": n.name, "s": "Stay out of my head. We have nothing to discuss."})
+			return
 		talk_npc = n
 		if events.npc(n.id):
 			return
@@ -1146,6 +1178,8 @@ func _use() -> void:
 		else:
 			dlg.append({"who": n.name, "s": n.lines[n.talks % n.lines.size()]})
 			n.talks += 1
+		return
+	if utilities.examine():
 		return
 	if at_inspect != null:
 		_fire(at_inspect)
@@ -1538,6 +1572,14 @@ func _effect(k: String, v, src) -> void:
 			company.route(v)
 		"catch_up":
 			company.catch_up(v)
+		"memory":
+			popups.remember(v)
+		"devour":
+			arts.devour(v)
+		"drill":
+			foresight.start(v)
+		"blindfold":
+			foresight.blind = RB.yes(v)
 		"background_speed":
 			var o: Dictionary = v if v is Dictionary else {"target": v}
 			scene_speed = {"target": nn(o.get("target"), 0.0), "dur": nn(o.get("duration"), 0.0), "linear": o.get("ease") == "linear", "t0": t}
@@ -1658,7 +1700,19 @@ func enter_node(id: String, n: String) -> void:
 		last["sel"] = 0
 	elif nd.get("next") and nd["next"] != "@end":
 		last["next"] = [id, nd["next"]]
+	_offer_charm(last, id)
 	dlg.append_array(lines)
+
+
+## Tulio's extra answer at the end of whatever the person is saying; one try each
+func _offer_charm(last: Dictionary, id: String) -> void:
+	var n = talk_npc
+	if n == null or hero != "tulio" or n.tree != id or not n.data.get("charm") or utilities.has("charm_attempted", n.id) or not near_npc(n):
+		return
+	if last.get("ch") == null:
+		last["ch"] = [{"text": "Goodbye.", "next": null, "action": true}]
+		last["sel"] = 0
+	last["ch"].append({"text": "Charm: " + (n.data["charm"]["label"] if n.data["charm"].get("label") else "Tell me more."), "next": null, "action": true, "call": func(): utilities.apply("charm", n)})
 
 
 func dlg_input() -> void:

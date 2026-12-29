@@ -211,7 +211,7 @@ def do_arts(names):
 # of its encounters or a list of spawns; "ops" are effects run at a step. The replay sets up exactly the same (tests/replay.gd _segment).
 ARENA_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HERO=A.hero;begin(k);
  let b=A.seed;const r=()=>(b=(b*16807)%%2147483647)/2147483647,set=(q,v)=>{if(!!keys[q]!==!!v)press(q,v)};
- S.party=[A.hero];S.chars[A.hero]=newChar(A.hero);const ch=CH();for(const a of [...A.slots,...A.known])learn(HERO,a,'story');ch.loadout=[...A.slots];STAT=charStat(HERO);
+ S.party=[A.hero];S.chars[A.hero]=newChar(A.hero);const ch=CH();for(const a of [...A.slots,...A.known])if(a)learn(HERO,a,'story');ch.loadout=[...A.slots];STAT=charStat(HERO);
  const seg=g=>{S.enc=null;S.run=null;S.cineQ=null;S.cine=null;CX=null;PC.fade=null;dlg=[];S.evQ=[];enter(g.room);dlg=[];S.run=null;S.cineQ=null;S.evQ=[];if(!g.keep){room.triggers=[];room.exits=[]}room.enemies=[];room.aiShots=[];room.aiZones=[];S.statusBy={};S.ctlImm=0;S.combatT=0;hitstop=0;
    const s=g.at?{x:jx(g.at[0]),z:jz(g.at[1])}:Object.values(room.spawns)[0];Object.assign(p,{x:s.x,z:s.z,y:0,vx:0,vz:0,vy:0,on:true,atk:null,dash:null,cast:null,inv:0,hurtT:0,hp:g.hp||STAT.maxHp,face:g.face||p.face});p.spawn={x:s.x,z:s.z,y:0};
    ch.cds={};ch.toggles={};ch.bd=0;ch.bdLock=0;ch.sanity=isWarlock(HERO)?100:0;ch.mana=CHARS[HERO].max_mana||0;S.dis=new Set(['board']);
@@ -222,7 +222,9 @@ ARENA_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HER
  const world=()=>{const A=room.a2||{fields:[],hazards:[],watch:{},plates:{}},b=v=>v?1:0;return [A.fields.map(f=>{const q=a2FieldPos(f);return [f.kind,n2(q.x),n2(q.z),n2(f.kind==='mist'?f.w:f.r),f.t===Infinity?-1:n2(f.t),b(a2FieldOn(f))]}),
    A.hazards.map(h=>[h.id,b(h.live>0),n2(h.clock),h.armed==null?-1:n2(h.armed),n2(Math.max(0,h.hitT))]),Object.keys(A.watch).map(w=>[w,n2(A.watch[w].v),n2(A.watch[w].t)]),Object.keys(A.plates).map(q=>[q,b(A.plates[q])]),b(S.inWard),b(S.inMist),b(heroSuppressed()),
    (room.props||[]).filter(P=>P.hid).map(P=>P.id||''),(S.followers||[]).map(f=>[f.id,f.state,f.room,n2(f.x),n2(f.z),f.face]),S.restrain?n2(S.restrain.t):-1,npcsHere().filter(n=>n.restrained).map(n=>n.id),Object.keys(S.allyCd||{}).map(a=>[a,n2(Math.max(0,S.allyCd[a]))]),
-   S.routes?[S.routes.active,...Object.keys(S.routes.leads).map(l=>[l,S.routes.leads[l].hub,b(S.routes.leads[l].done),b(S.routes.leads[l].snap)])]:[],HERO,S.goal||'',CH().level,CH().pending,S.inv.map(i=>i.id)]};
+   S.routes?[S.routes.active,...Object.keys(S.routes.leads).map(l=>[l,S.routes.leads[l].hub,b(S.routes.leads[l].done),b(S.routes.leads[l].snap)])]:[],HERO,S.goal||'',CH().level,CH().pending,S.inv.map(i=>i.id),
+   (m=>!m?[]:m.kind==='telepathy'?[m.kind,n2(m.pos),n2(m.start),n2(m.width)]:m.kind==='charm_result'?[m.kind,m.roll,b(m.success)]:m.kind==='repair'?[m.kind,m.selected,m.cells.map(c=>c.rotation),m.message]:m.kind==='arcane'?[m.kind,m.stage,m.selected,m.slots.map(v=>v||''),m.message]:m.kind==='scry'?[m.kind,n2(m.t),m.dir,n2(m.conf)]:[m.kind,m.id,m.i,n2(m.t),m.miss||0])(S.utilityModal),
+   S.drill?[S.drill.D.id,S.drill.i,S.drill.n,n2(S.drill.t)]:[],b(S.blind),S.sense?[n2(S.sense.t),n2(S.sense.r)]:[],[...(S.memQ||[])],Object.values(S.strengthMash||{}).map(n2),(room.props||[]).filter(P=>P.strength||P.telekinesis).map(P=>[P.id,n2(P.cx),n2(P.zf)]),(T=>T?[T.dir,b(T.near),T.kind||'']:[])(a2Track())]};
  R.level=k;R.extra=()=>{const m=(S.statusBy||{})[HERO]||{};return [S.enc?S.enc.id+':'+n2(S.enc.rt||0)+':'+n2(S.enc.threat||0):'',Object.keys(m).map(i=>i+':'+n2(m[i].t)).join(),(room.aiShots||[]).length,(room.aiZones||[]).length,n2(CH().sanity),n2(CH().mana),CH().xp,toast.t>0?toast.s:'',S.marks,
    (room.enemies||[]).map(e=>[e.disp||'',Object.keys(e.status||{}).map(i=>i+':'+n2(e.status[i].t)).join(),e.hidden?1:0,e.emerge?1:0,e.absorb?n2(e.absorb.hp):0,e.guardHits||0,e.rally?1:0,e.fly?1:0,e.tgt?e.tgt.type+':'+(e.tgt.type==='npc'?e.tgt.o.id:room.enemies.indexOf(e.tgt.o)):''].join('|')),world()]};
  let gi=-1,g=null,t0=0;const starts=[];
@@ -233,9 +235,7 @@ ARENA_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HER
    if(i%%5===0){const q=r();if(dlg.length)press('use',true);else if(q<.42)press('art'+(1+Math.floor(r()*6)),true);else if(q<.62)press('attack',true);else if(q<.66)press('jump',true);else if(q<.70)press('dash',true);else if(q<.71)press('toggle',true)}}
    step(1/30);for(const q of ['attack','jump','dash','toggle','use','art1','art2','art3','art4','art5','art6'])if(keys[q])press(q,false);if(!R.on||i===A.stop)break}
  R.on=false;return{starts,left:R.f&&LEVEL!==k?levelIdOf(LEVEL):null,keys:R.keys,rooms:R.rooms,lines:R.lines,cines:R.cines||[],flagsets:R.flagsets,barks:R.barks||[],states:R.st}})()"""
-# what still needs porting (group 3): encounters that use it are left out of the recordings
 WARD_AI = re.compile(r'"(ward|in_ward|player_in_ward|has_ward|foreseen)":|"type": "to_ward"')     # recorded last, so earlier arenas keep their place
-LATER_FX = re.compile(r'"(devour|drill|memory)":')
 ARENA_HERO = {"evan": "arts_evan_shadow", "alex": "arts_alex_beast", "sophetia": "arts_sophetia_light"}
 
 
@@ -261,7 +261,7 @@ def arena_sets():
         for r in L[lv]["rooms"]:
             for en in r.get("encounters") or []:
                 mobs = [(s["enemy_type"], s.get("ai")) for w in en["waves"] for s in w["spawns"]]
-                if LATER_FX.search(json.dumps(en)) or not (mobs or en.get("resolution")):
+                if not (mobs or en.get("resolution")):
                     continue
                 segs.append({"room": r["id"], "enc": en["id"], "hp": 0 if (en.get("resolution") or {}).get("type") else 1e6})
             if lv != "test_act2_systems" and any(r.get(q) for q in ("wards", "mist", "hazards", "stealth")):       # what the room itself does
@@ -292,9 +292,10 @@ def arena_sets():
         out[f"systems_{h}"] = {"level": "test_enemy_ai", "hero": h, "n": 300, "segments": systems}
     # the same story in the quests' own hub, where they start, progress and finish by themselves
     out["systems_hub"] = {"level": "level3_arkham_park", "hero": "evan", "n": 300, "segments": [{**systems[-1], "room": L["level3_arkham_park"]["rooms"][0]["id"], "ops": systems[-1]["ops"][:4]}]}
-    out |= {k: {"level": "test_act2_systems", "hero": h, "n": 300, "segments": s} for k, (h, s) in world_sets().items()}
+    out |= {k: {"level": "test_act2_systems", "hero": h, "n": 300, "segments": s, **(o[0] if o else {})} for k, (h, s, *o) in world_sets().items()}
     for i, (k, v) in enumerate(out.items()):
-        v |= {"seed": 501 + i, "slots": ARTS[ARENA_HERO[v["hero"]]][3], "known": ARTS[ARENA_HERO[v["hero"]]][4]}
+        a = ARTS.get(ARENA_HERO.get(v["hero"])) or (0, 0, 0, [None] * 6, [])
+        v |= {"seed": 501 + i, "slots": a[3], "known": a[4] + v.get("extra", [])}
     return out
 
 
@@ -315,6 +316,10 @@ def world_sets():
     traps = [seg("a2_timestop", 260, 290, 330, "right 20 60", "right 90 140", "dash 150", "right 170 300"), seg("a2_precog", 180, 290, 500, "right 10 50", "right 120 200", "up 200 215", "right 230 330", "right 380 480"),
              seg("a2_shadowstep", 400, 290, 260, "right 5 20", "jump 100", "right 110 190"), seg("a2_scry", 740, 290, 260, "right 5 40", "right 150 220"), seg("a2_timestop", 300, 290, 400, hp=8)]
     escort = seg("a2_escort", 170, 290, 1000, "right 10 200", "attack 210", "right 260 620", "up 400 430", "right 700 990", keep=True)
+    mind = [[2, [{"set_flag": "awakening_evan"}, {"set_flag": "power_telepathy_evan"}]]]
+    drill = lambda room, enc, x, n: seg(room, x, 290, n, "toggle 6", *[f"attack {i}" for i in range(60, n, 34)], *[f"dash {i}" for i in range(75, n, 68)], ops=[[4, [{"start_encounter": enc}]]], hp=1e6)      # noqa: E731
+    J = json.loads((ROOT / "content/levels/fangs_point/fangs_point.level.json").read_text(encoding="utf-8"))
+    trunks = [(p["pos"]["x"], p["pos"]["y"] + 14) for r in J["rooms"] if r["id"] == "fp_checkpoint" for p in r["props"] if p.get("examine")]
     return {
         # Alex: smothered by a ward, helped by Rose, breaking things, restraining
         "world_alex": ("alex", [
@@ -330,6 +335,27 @@ def world_sets():
         "world_late": ("alex", [seg("a2_stealth", 408, 292, 300, "utility 10 200"), seg("a2_stealth", 260, 250, 500, "right 200 330")]),
         "world_evan": ("evan", [*traps, seg("a2_mist", 500, 290, 1500, "right 10 60", "left 500 640"), escort, seg("a2_inquisitor", 300, 292, 5, ops=[]), {"room": "a2_inquisitor", "enc": "keeper", "hp": 1e6, "n": 900}]),
         "world_sophetia": ("sophetia", [seg("a2_mist", 700, 290, 900, "right 10 60", "left 400 640"), seg("a2_kindred", 180, 290, 500, "right 10 200", keep=True), traps[4], escort, {"room": "a2_ward", "enc": "ward_pair", "hp": 1e6, "n": 700}]),
+        # what stops the world, and what only a trained eye or mind finds
+        "world_minds": ("evan", [
+            seg("a2_mind", 350, 296, 200, "utility 20", "utility 41", *[f"use {i}" for i in range(60, 200, 13)], ops=mind), seg("a2_mind", 350, 296, 60, "use 10", "utility 40", ops=mind),
+            seg("a2_sketch", 300, 290, 260, "utility 20", "utility 60", "right 90 230"), seg("a2_precog", 180, 290, 300, "toggle 5", "right 10 50", "right 120 200"),
+            {"room": "a2_spar", "enc": "pebble_drill", "hp": 1e6, "n": 900}, drill("a2_spar", "pebble_drill", 560, 1500), drill("a2_precog", "precog_archers", 1000, 1500)], {"extra": ["precognition", "evan_sketch_platform", "evan_sketch_creation"]}),
+        "world_refused": ("evan", [seg("a2_mind", 350, 296, 200, "utility 20", "utility 60", "use 90", "use 110", "utility 130", "use 150", ops=mind)]),
+        "world_sweep": ("alex", [seg("a2_sense", 240, 300, 900, "sense 10 700", "right 60 640", "sense 720 880", "right 730 860", ops=[[2, [{"set_flag": "awakening_alex"}, {"set_flag": "power_telepathy_send_alex"}, {"set_flag": "power_pull_alex"}]]], keep=True),
+            seg("a2_sense", 960, 290, 120, "sense 10 110", "attack 20"), seg("a2_pull", 700, 290, 200, "right 10 180"), {"room": "a2_devour", "enc": "seven", "hp": 1e6, "n": 700},
+            seg("a2_devour", 300, 290, 200, "use 80", "attack 120", ops=[[5, [{"memory": "act2_patchwork"}]]]), seg("a2_devour", 300, 290, 120, "inv 60", ops=[[5, [{"memory": "act2_patchwork"}]]])]),
+        "world_glyphs": ("sophetia", [seg("a2_scry", 640, 270, 200, "use 5", "utility 10", "use 20", "utility 30", "utility 34", "use 40", "right 45", "right 50", "utility 55", "use 60", "use 90"),
+               seg("a2_scry", 960, 290, 200, "utility 10", "use 30", "use 90", "utility 120", "inv 140"), seg("a2_scry", 1060, 290, 60, "utility 10")]
+            + [seg("a2_scry", 360, 290, 260, *[f"use {i}" for i in range(20, 60, 12)], "right 70 100", *[f"use {i}" for i in range(110, 150, 12)], ops=[])]),
+        "world_devour": ("alex", [{"room": "a1_road", "enc": "a1_q1_bandits", "hp": 1e6, "n": 700}], {"level": "act2_a1_alainne"}),
+        "world_look": ("evan", [seg("fp_checkpoint", x, y, 60, "use 10", "use 30") for x, y in trunks], {"level": "fangs_point"}),
+        **{f"use_{h}": (h, [seg("utility_yard", x, y, n, *k, **o) for x, y, n, k, o in L], {"level": "test_utilities"}) for h, L in {
+            "gretta": [(310, 280, 200, ["right 10 190"], {}), (430, 280, 200, [f"utility {i}" for i in range(10, 90, 4)] + ["right 110 190"], {}), (350, 240, 120, ["down 10 110"], {})],
+            "evan": [(260, 236, 200, ["utility 20", "utility 45", "use 80", "use 100", "use 120"], {"ops": mind}), (260, 236, 120, ["utility 10", "use 30", "use 60"], {"ops": mind}), (320, 280, 90, ["right 10 80"], {})],
+            "tulio": [(260, 236, 260, ["use 10", "down 20", "use 30", "utility 60", "use 80", "use 100", "use 130", "use 150"], {}), (260, 236, 120, ["utility 10", "utility 40", "use 60"], {})],
+            "emera": [(80, 240, 260, ["use 5", "use 15", "utility 25", "use 35", "utility 40", "right 45", "utility 50", "right 55", "utility 60", "left 62", "down 64", "up 66", "use 75", "use 100", "use 110", "utility 130"], {}), (80, 240, 60, ["utility 10", "inv 30"], {})],
+            "sophetia": [(520, 236, 260, ["use 5", "use 15", "utility 25", "use 35", "utility 40", "utility 44", "use 50", "right 55", "utility 57", "right 60", "utility 65", "use 75", "use 90", "utility 110", "use 130"], {})],
+            "veraken": [(310, 316, 120, ["use 10", "use 20", "utility 30", "utility 50"], {}), (260, 236, 120, ["utility 10", "utility 40", "use 60"], {})]}.items()},
         # followers under orders and through a door; then three leads who each keep their own place and pockets
         "world_company": ("evan", [
             seg("a2_escort", 300, 290, 900, "right 10 60", "right 300 420", "left 500 560", keep=True, ops=[[3, [add("ref_1", 40, transitions=True), add("ref_2", 70)]], [100, [{"follower": {"wait": "ref_1"}}]], [180, [{"follower": {"follow": "ref_1"}}]],

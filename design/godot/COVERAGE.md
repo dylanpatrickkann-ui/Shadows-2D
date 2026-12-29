@@ -6,55 +6,55 @@ implementation is skipped and reported at run time (`World.gaps`), never silent.
 
 ## Act I
 
-**4044 of 4044 uses implemented (100.0%).**
+**4052 of 4052 uses implemented (100.0%).**
 
 | Level | Uses | Not implemented | What is missing |
 |---|---:|---:|---|
 | `opening` | 60 | 0 | none |
 | `haven_morning` | 204 | 0 | none |
 | `prologue_party` | 68 | 0 | none |
-| `level1_errand` | 232 | 0 | none |
-| `level3_arkham_park` | 100 | 0 | none |
+| `level1_errand` | 234 | 0 | none |
+| `level3_arkham_park` | 101 | 0 | none |
 | `level4_sneaking_out` | 200 | 0 | none |
 | `level5_the_study` | 368 | 0 | none |
 | `interlude_01_blue_rose` | 40 | 0 | none |
 | `level6_infiltration` | 95 | 0 | none |
 | `hospital_awakening` | 141 | 0 | none |
-| `maintenance_room` | 497 | 0 | none |
+| `maintenance_room` | 500 | 0 | none |
 | `emera_drone_bay` | 102 | 0 | none |
 | `emera_lift_restaurant` | 425 | 0 | none |
 | `skyway_bar` | 75 | 0 | none |
-| `fangs_point` | 1437 | 0 | none |
+| `fangs_point` | 1439 | 0 | none |
 
 ## Act II (drafts)
 
-**6157 of 6176 uses implemented (99.7%).**
+**6203 of 6203 uses implemented (100.0%).**
 
 | Level | Uses | Not implemented | What is missing |
 |---|---:|---:|---|
-| `act2_a1_alainne` | 418 | 2 | effect: devour; room system: trails |
-| `act2_a2_calais` | 449 | 2 | effect: memory; room system: trails |
-| `act2_a3_geralt_manor` | 256 | 0 | none |
+| `act2_a1_alainne` | 421 | 0 | none |
+| `act2_a2_calais` | 449 | 0 | none |
+| `act2_a3_geralt_manor` | 263 | 0 | none |
 | `act2_a4_bellereve` | 375 | 0 | none |
-| `act2_a5_mireval` | 236 | 1 | effect: memory |
+| `act2_a5_mireval` | 241 | 0 | none |
 | `act2_alainne_arrival` | 44 | 0 | none |
 | `act2_alainne_inn` | 22 | 0 | none |
 | `act2_alex_cell` | 112 | 0 | none |
 | `act2_blue_rose_fall` | 63 | 0 | none |
-| `act2_blue_rose_wreck` | 48 | 1 | utility: arcane |
-| `act2_couronne_mist` | 69 | 1 | effect: memory |
+| `act2_blue_rose_wreck` | 49 | 0 | none |
+| `act2_couronne_mist` | 69 | 0 | none |
 | `act2_couronne_outskirts` | 71 | 0 | none |
-| `act2_couronne_streets` | 136 | 0 | none |
+| `act2_couronne_streets` | 137 | 0 | none |
 | `act2_crossroads` | 158 | 0 | none |
-| `act2_e1_first_camp` | 551 | 3 | effect: drill ×2; room system: drills |
+| `act2_e1_first_camp` | 551 | 0 | none |
 | `act2_e2_ostet` | 350 | 0 | none |
 | `act2_e3_hopes_crossing` | 461 | 0 | none |
 | `act2_e4_fourth_camp` | 278 | 0 | none |
-| `act2_e5_veyrac` | 318 | 0 | none |
+| `act2_e5_veyrac` | 319 | 0 | none |
 | `act2_s1_refugee_camp` | 408 | 0 | none |
-| `act2_s2_ardenne` | 290 | 2 | utility: arcane ×2 |
-| `act2_s3_fort_grossir` | 360 | 2 | utility: arcane ×2 |
+| `act2_s2_ardenne` | 292 | 0 | none |
+| `act2_s3_fort_grossir` | 362 | 0 | none |
 | `act2_s4_valcroix` | 394 | 0 | none |
-| `act2_s5_monte` | 212 | 4 | utility: scry ×3, arcane |
-| `act2_tulio_ship_escape` | 64 | 0 | none |
-| `act2_xeras_debrief` | 33 | 1 | room system: minds |
+| `act2_s5_monte` | 216 | 0 | none |
+| `act2_tulio_ship_escape` | 65 | 0 | none |
+| `act2_xeras_debrief` | 33 | 0 | none |

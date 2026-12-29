@@ -4,9 +4,9 @@ extends RefCounted
 
 const KEYS := {KEY_LEFT: "left", KEY_A: "left", KEY_RIGHT: "right", KEY_D: "right", KEY_UP: "up", KEY_W: "up", KEY_DOWN: "down", KEY_S: "down",
 	KEY_SPACE: "jump", KEY_Z: "jump", KEY_K: "jump", KEY_E: "use", KEY_X: "use", KEY_ENTER: "use", KEY_B: "board", KEY_I: "inv", KEY_TAB: "inv", KEY_ESCAPE: "inv",
-	KEY_J: "attack", KEY_F: "attack", KEY_SHIFT: "dash", KEY_L: "dash", KEY_Q: "toggle", KEY_U: "utility", KEY_C: "switch", KEY_R: "ally",
+	KEY_J: "attack", KEY_F: "attack", KEY_SHIFT: "dash", KEY_L: "dash", KEY_Q: "toggle", KEY_U: "utility", KEY_C: "switch", KEY_R: "ally", KEY_V: "sense",
 	KEY_1: "art1", KEY_2: "art2", KEY_3: "art3", KEY_4: "art4", KEY_5: "art5", KEY_6: "art6"}
-const WORLD := {JOY_BUTTON_A: "jump", JOY_BUTTON_B: "dash", JOY_BUTTON_X: "attack", JOY_BUTTON_Y: "use", JOY_BUTTON_LEFT_SHOULDER: "switch", JOY_BUTTON_BACK: "toggle", JOY_BUTTON_START: "inv", JOY_BUTTON_RIGHT_STICK: "ally", "lt": "board", "rt": "utility"}
+const WORLD := {JOY_BUTTON_A: "jump", JOY_BUTTON_B: "dash", JOY_BUTTON_X: "attack", JOY_BUTTON_Y: "use", JOY_BUTTON_LEFT_SHOULDER: "switch", JOY_BUTTON_BACK: "toggle", JOY_BUTTON_START: "inv", JOY_BUTTON_RIGHT_STICK: "ally", JOY_BUTTON_LEFT_STICK: "sense", "lt": "board", "rt": "utility"}
 const ARTS := {JOY_BUTTON_A: "art1", JOY_BUTTON_B: "art2", JOY_BUTTON_X: "art3", JOY_BUTTON_Y: "art4", "lt": "art5", "rt": "art6"}      # with RB held
 const UI := {JOY_BUTTON_A: "use", JOY_BUTTON_B: "inv", JOY_BUTTON_X: "attack", JOY_BUTTON_Y: "jump"}
 const DPAD := {JOY_BUTTON_DPAD_LEFT: "left", JOY_BUTTON_DPAD_RIGHT: "right", JOY_BUTTON_DPAD_UP: "up", JOY_BUTTON_DPAD_DOWN: "down"}

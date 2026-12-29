@@ -59,7 +59,7 @@ def build(drafts=None):
     levels, dialogue = levels_and_dialogue(drafts)
     frames, facades, floors, types = registry.kit_frames(ROOT)
     names = ["CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "CINE",
-             "EVENTS", "QUESTS", "PORT", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "PROPMAP", "PERC", "AMBP", "STATUSES", "FACTIONS", "ACT2R", "ALLYACT", "GFX", "KEYNAME"]
+             "EVENTS", "QUESTS", "PORT", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "PROPMAP", "PERC", "AMBP", "STATUSES", "FACTIONS", "ACT2R", "ALLYACT", "MEMORIES", "GFX", "KEYNAME"]
     data = {n: value_of(n) for n in names if n in MAP}
     data |= {"format": VERSION, "levels": levels, "dialogue": dialogue, "frames": frames, "facades": facades, "floors": floors, "types": types, "tables": tables}
     return data

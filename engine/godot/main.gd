@@ -309,7 +309,7 @@ func _input(ev: InputEvent) -> void:
 		elif world.menu.is_open:
 			menu_view.click(at)
 		return
-	var ui: bool = menu or card != null or world.menu.is_open
+	var ui: bool = menu or card != null or world.menu.is_open or world.popups.open != null
 	for q in controls.read(ev, ui, _near):
 		if menu or card != null:
 			if q[1]:

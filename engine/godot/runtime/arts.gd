@@ -334,7 +334,7 @@ func move_speed() -> float:
 	for b in w.p.buffs.values():
 		k *= b["move_speed"] if b.get("move_speed") else 1.0
 	var M: Dictionary = w.ailments.hero_mods()
-	return 0.0 if M["no_move"] or M["no_act"] else k * M["move"]
+	return 0.0 if M["no_move"] or M["no_act"] else k * M["move"] * (w.c.data["ACT2R"]["sense"]["move_scale"] if w.senses.sweep != null else 1.0)
 
 
 # ------------------------------------------------------------------ casting
@@ -377,8 +377,6 @@ func toggle(aid: String) -> bool:
 		ch()["toggles"].erase(aid)
 	else:
 		ch()["toggles"][aid] = 1
-		if AB[aid].get("predict"):
-			w.gap("system", "foresight display")
 	w.say_toast(AB[aid]["name"] + (" on" if ch()["toggles"].has(aid) else " off"), 1.4)
 	return true
 
@@ -605,6 +603,7 @@ func hit(e: E.Enemy, h: Dictionary, o := {}) -> float:
 	d = w.ailments.foe_takes(e, d, ty if ty else "physical")
 	if e.illusion:
 		return 0.0
+	w.foresight.landed()
 	e.hp -= d
 	e.flash = 0.12
 	var dir: float = w.sgn(e.x - p.x)
@@ -1221,6 +1220,7 @@ func incoming(e: E.Enemy, mult: float, kind: String, src) -> bool:
 	if p.parry != null and w.nn(p.parry["a"]["parry"].get("eligible"), []).has("melee" if kind == "contact" else kind):
 		var P: Dictionary = p.parry["a"]["parry"]
 		p.parry = null
+		w.foresight.parried(e)
 		w.combat.sparks(p.x + p.face * 16, p.z, p.y + 44, 16, "#d9c8ff")
 		w.combat.pop(p.x, p.z, p.y + 80, "Parry", "#d9c8ff")
 		if not e.dead:
@@ -1283,13 +1283,31 @@ func basic():
 	return null
 
 
-func on_kill() -> void:
+## the scripted first Devour: one named enemy, at any health, whatever Alex has learned; nothing else comes of it
+func devour(id: String) -> void:
+	var e = w.combat.enemy_by_id(id)
+	if e == null or e.dead or w.hero != "alex":
+		return
+	var ok: Dictionary = effective("devour")["on_kill"]
+	e.kill_credited = true
+	e.dead = true
+	e.dead_t = 0.0
+	w.combat.on_death(e)
+	w.combat.sparks(e.x, e.z, e.y, 26, "#7a1020")
+	w.p.hp = minf(w.stat["max_hp"], w.p.hp + w.stat["max_hp"] * ok["heal_fraction_of_max"])
+	sanity_change(w.hero, ok["sanity_self"], "self")
+	w.popups.devoured(e)
+
+
+func on_kill(e: E.Enemy) -> void:
 	var p: E.Hero = w.p
 	for k in ch()["toggles"].keys():
 		var a := effective(k)
 		var ok = a.get("on_kill")
 		if not ok:
 			continue
+		if k == "devour":
+			w.popups.devoured(e)
 		if ok.get("heal_fraction_of_max"):
 			p.hp = minf(w.stat["max_hp"], p.hp + w.stat["max_hp"] * ok["heal_fraction_of_max"])
 		if ok.get("sanity_self"):

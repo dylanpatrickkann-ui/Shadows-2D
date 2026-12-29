@@ -124,6 +124,8 @@ func fail(en: Dictionary, text: String) -> void:       ## the fight re-arms like
 		en["trig"]["fired"] = false
 		en["trig"]["inside"] = false
 	w.enc = null
+	if R.get("trainer"):
+		w.foresight.start("stop")
 	w.run_effects(en["d"].get("reset_effects"))
 	w.run_effects(R.get("on_fail"))
 	w.ailments.by_hero[w.hero] = {}

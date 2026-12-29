@@ -219,7 +219,11 @@ func update_attack(dt: float) -> void:
 		a["a2"] = true
 		w.terrain.swing(B["hits"][a["n"]]["reach"])
 		var acc: float = w.ailments.hero_mods()["accuracy"]
-		a["miss"] = acc < 1 and w.rnd() >= acc
+		if w.foresight.deflect():
+			a["hit"] = true
+			a["miss"] = true
+		else:
+			a["miss"] = acc < 1 and w.rnd() >= acc
 	if ph == "act" and not a["hit"] and not a["miss"]:
 		var hd: Dictionary = B["hits"][a["n"]]
 		var reach: float = B["finisher_reach_by_character"].get(w.hero, hd["reach"]) if a["n"] == last else hd["reach"]
@@ -233,6 +237,7 @@ func update_attack(dt: float) -> void:
 				var d: float = w.ailments.foe_takes(e, _guarded(e, damage(w.stat["atk"] * w.arts.vs_mult(e), hd["multiplier"] * a["bonus"], es["armor"], w.stat["pierce"]), p.x, "physical"), "physical")
 				if e.illusion:
 					continue
+				w.foresight.landed()
 				e.hp -= d
 				e.flash = 0.12
 				var fin: bool = a["n"] == 2
@@ -288,6 +293,8 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 		w.allegiance.strike(e, mult)
 		return
 	if p.inv > 0 or (p.dash != null and p.dash["inv"] > 0) or (p.tp != null and p.tp["inv"] > 0):
+		if p.dash != null or p.tp != null:
+			w.foresight.evaded(e, "dash" if p.dash != null else "step")
 		return
 	if w.arts.incoming(e, mult, kind, src):
 		return
@@ -302,6 +309,7 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 		* (1.0 if es["eldritch"] else F["physical_out"])))))
 	var d: float = ab[0]
 	p.hp -= d
+	w.foresight.struck(e)
 	if hit_status:
 		w.ailments.apply_all(hit_status, "hero")
 	if d > 0:
@@ -504,6 +512,7 @@ func _update_systems(dt: float) -> void:     # in the page's order; a trap can e
 	var here: int = w.terrain.visit
 	w.company.tick(dt)
 	w.watchers.tick_hold(dt)
+	w.senses.tick(dt)
 	if w.arts.freeze == null:
 		w.terrain.tick_fields(dt)
 		if w.terrain.visit != here:
@@ -512,9 +521,11 @@ func _update_systems(dt: float) -> void:     # in the page's order; a trap can e
 		if w.terrain.visit != here:
 			return
 		w.watchers.tick(dt)
+		w.foresight.tick(dt)
 	w.terrain.tick_plates()
 	w.ailments.tick(dt)
 	w.company.update(dt)
+	w.popups.next_memory()
 
 
 ## a fight is on, or something here is hostile and awake
@@ -1175,7 +1186,7 @@ func _shoot(e: E.Enemy, v: Dictionary) -> void:
 		var a := base + ((float(i) / (n - 1) - 0.5) * spread if n > 1 else 0.0)
 		var arc: float = w.nn(v.get("arc"), 0.0)
 		w.shots.append({"x": e.x + e.face * 14, "z": e.z, "y": e.y, "vx": cos(a) * sp, "vz": sin(a) * sp * 0.7, "r": w.nn(v.get("radius"), 7.0), "mult": w.nn(v.get("multiplier"), 1.0),
-			"life": w.nn(v.get("life"), 2.5), "owner": e, "col": v["color"] if v.get("color") else "#ffb040", "arc": arc, "vy": arc, "cover": v.get("ignores_cover") != true, "status": v.get("status"), "px": w.allegiance.proxy})
+			"life": w.nn(v.get("life"), 2.5), "owner": e, "col": v["color"] if v.get("color") else "#ffb040", "arc": arc, "vy": arc, "cover": v.get("ignores_cover") != true, "status": v.get("status"), "deflect": v.get("deflect"), "px": w.allegiance.proxy})
 
 
 func _update_shots(dt: float) -> void:
@@ -1356,6 +1367,7 @@ func _guarded(e: E.Enemy, d: float, from_x: float, dtype) -> float:
 func _hurt(e: E.Enemy, d: float) -> void:
 	if e.ai == null:
 		return
+	w.senses.sweep = null
 	e.last_hurt = w.t
 	e.hits += 1
 	if e.ai.get("disposition"):
@@ -1450,7 +1462,7 @@ func kill(e: E.Enemy, by_hero := true) -> void:        ## by_hero false: what th
 		on_death(e)
 	grant_xp(es["xp"])
 	if by_hero and not w.terrain.suppressed():
-		w.arts.on_kill()
+		w.arts.on_kill(e)
 
 
 func on_death(e: E.Enemy) -> void:

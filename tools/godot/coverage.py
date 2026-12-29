@@ -193,6 +193,9 @@ class Level:
             self.cond(t.get("if"))
             self.effects(t.get("effects"))
         for n in r.get("npcs") or []:
+            for k in ("telepathy", "charm", "steal"):
+                if n.get(k):
+                    self.hit("utility", k, SUP["UTILITY"])
             self.cond(n.get("if"))
             if n.get("dialogue"):
                 self.dialogue(n["dialogue"])
@@ -203,9 +206,9 @@ class Level:
                     self.gap["utility"][k] += 1
         for p in r.get("props") or []:
             self.cond(p.get("if"))
-            for k in ("repair", "arcane", "steal", "sketch", "strength", "scry"):
+            for k in ("examine", "telekinesis", "repair", "arcane", "steal", "sketch", "strength", "scry"):
                 if p.get(k):
-                    self.gap["utility"][k] += 1
+                    self.hit("utility", k, SUP["UTILITY"])
         for k in ROOM_SYSTEMS:
             if r.get(k):
                 self.hit("room system", k, SUP["ROOM_FULL"])
