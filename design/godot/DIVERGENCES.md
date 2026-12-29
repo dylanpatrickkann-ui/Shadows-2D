@@ -1,0 +1,29 @@
+# Two engines: what each is for, and where they differ
+
+Author's decision, 2026-12-29: **Godot is the game.** It is the primary gameplay engine and the only one that ships. The page
+(`engine/prototype/`) stays as the preview engine of the Studio, the Cinematic Director and the Animation Workbench.
+
+## What that means for work
+
+- New gameplay, sound and presentation are written in Godot only. They are not ported to the page.
+- The page is changed only when a preview would otherwise fail or mislead an author: it must load every level, room, dialogue and cinematic, show people,
+  costumes, props and lights where they will be, and step over what it does not know without an error.
+- The data formats stay independent of both engines. A new word goes into `engine/shared/cine_vocabulary.json` with `"support": "godot"` when only the game runs it;
+  the Studio then offers it and says so.
+- A defect found in both is fixed in Godot; on the page only if authors meet it.
+- The recordings in `tests/godot/golden/` were made on the page. They now guard Godot against accidental change. When Godot is changed on purpose and a recording
+  no longer applies, name it with a reason in `tests/godot/retired.json` and cover the new behaviour with a test of its own (`engine/godot/tests/`).
+
+## Differences today
+
+| Topic | Godot | Page |
+|---|---|---|
+| Sound | Yes ([audio.md](../rules/audio.md)) | Cues are logged, nothing is heard |
+| Menu | Tab "System" with window, sound and comfort settings | None |
+| Saves | Written by the game; the page's saves load | Its own; a Godot save loses its followers and sound cues there |
+| Followers in a save | Name the level they come from | A copy of the person |
+| Streets and interiors | Drawn from the same recipes; sub-pixel differences | Reference |
+| Three old test rooms without a recipe | Dark background | Painted by old code |
+| White flash on code-drawn enemies | Slightly greyer | Reference |
+
+Add a row whenever a change to one engine is not made in the other.

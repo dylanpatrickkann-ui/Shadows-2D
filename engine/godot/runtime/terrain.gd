@@ -296,6 +296,7 @@ func harm(share: float, status, stagger) -> void:      ## the hero, by a share o
 		var d: float = w.arts.absorb(w.arts.mitigate(maxf(1.0, RB.jsround(w.stat["max_hp"] * share * w.ailments.hero_mods()["damage_in"]))))[0]
 		p.hp -= d
 		w.regen_t = 0.0
+		w.audio.emit("trap", p)
 		if d:
 			w.combat.pop(p.x, p.z, p.y + 70, "-" + w.num(d), "#ff7060")
 	p.inv = maxf(p.inv, 0.5)
@@ -336,6 +337,7 @@ func smash(P: E.Prop, n := 1) -> void:                 ## broken stays broken
 	if not B or P.hid or w.utilities.has("removed", P.id):
 		return
 	P.brk += n
+	w.audio.emit("smash" if P.brk >= w.nn(B.get("hits"), 1) else "hit", [P.cx, P.zf, 0.0])
 	w.combat.sparks(P.cx, P.zf, 24.0, 8, "#c8a878")
 	if P.brk < (B["hits"] if B.get("hits") else 1):
 		return

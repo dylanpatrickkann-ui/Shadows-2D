@@ -187,6 +187,7 @@ func sanity_change(id: String, amt: float, kind := "external") -> void:
 		if RU["sanity"]["breakdown"]["disables_toggles"]:
 			q["toggles"] = {}
 		if id == w.hero:
+			w.audio.emit("sanity_breaks")
 			w.say_toast(w.c.data["CHARS"][id]["name"] + " breaks down.", 2.4)
 
 
@@ -408,6 +409,7 @@ func use(slot: int) -> bool:
 	if mana:
 		if q["mana"] < mana:
 			w.say_toast("Not enough mana.", 1.2)
+			w.audio.emit("refused")
 			return false
 		q["mana"] -= mana
 	if san:
@@ -419,6 +421,7 @@ func use(slot: int) -> bool:
 	hit["reach"] = _reach(a["hit"])
 	p.cast = {"aid": aid, "a": a, "t": 0.0, "ph": "wind", "hit": hit, "done": false, "wind": w.nn(a.get("cast_s"), 0.0) * _cast_scale(a), "act": a["active_s"] if a.get("active_s") else 0.1,
 		"rec": a["recovery_s"] if a.get("recovery_s") else 0.2, "bonus": bonus["damage_mult"] if bonus and bonus.get("damage_mult") else 1.0}
+	w.audio.emit("cast", p, [aid, a["hit"].get("damage_type")], a.get("sounds"))
 	p.board = false
 	if p.on:
 		p.vx *= 0.3
@@ -455,6 +458,7 @@ func _can(a: Dictionary) -> bool:
 			return false
 	if d == "dispel" and nearest(a["dispel"]["range_tiles"] * TILE) == null:
 		w.say_toast("No target in range.", 1.0)
+		w.audio.emit("refused")
 		return false
 	return true
 
@@ -615,6 +619,7 @@ func hit(e: E.Enemy, h: Dictionary, o := {}) -> float:
 		w.hitstop = o["hitstop"] if o.has("hitstop") else maxf(w.hitstop, 0.05)
 	react(e, {"kb": dir * w.nn(o.get("kb"), w.nn(h.get("knockback"), 0.0)), "stagger": w.nn(h.get("stagger_s"), 0.0), "hurt": d})
 	w.alex.hit(e, h)
+	w.audio.emit("hit", e, [ty, "magick" if ty != "physical" else ""])
 	if e.hp <= 0:
 		w.combat.kill(e)
 	return d

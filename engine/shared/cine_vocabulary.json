@@ -1141,7 +1141,7 @@
     "script"
    ],
    "blocking": "never",
-   "support": "no_backend",
+   "support": "godot",
    "params": {
     "id": {
      "type": "any",
@@ -1152,9 +1152,12 @@
     },
     "fade": {
      "type": "number"
+    },
+    "persist": {
+     "type": "bool"
     }
    },
-   "doc": "Music cue (null stops). Logged: the engine has no audio bus yet."
+   "doc": "Music cue; null: silence. Lasts until the cinematic ends (cinematic step) or the room changes (script step, effect); persist: true keeps it through the level and its saves. Plays in the Godot game; logged on the page."
   },
   "ambience": {
    "category": "audio",
@@ -1163,7 +1166,7 @@
     "script"
    ],
    "blocking": "never",
-   "support": "no_backend",
+   "support": "godot",
    "params": {
     "id": {
      "type": "any",
@@ -1174,9 +1177,12 @@
     },
     "fade": {
      "type": "number"
+    },
+    "persist": {
+     "type": "bool"
     }
    },
-   "doc": "Ambience loop (null stops). Logged only."
+   "doc": "Ambience loop in place of the room's; null: none. Lasts like music. Plays in the Godot game; logged on the page."
   },
   "sfx": {
    "category": "audio",
@@ -1185,7 +1191,7 @@
     "script"
    ],
    "blocking": "never",
-   "support": "no_backend",
+   "support": "godot",
    "params": {
     "id": {
      "type": "id",
@@ -1193,9 +1199,12 @@
     },
     "volume": {
      "type": "number"
+    },
+    "at": {
+     "type": "any"
     }
    },
-   "doc": "One-shot sound. Logged only."
+   "doc": "One sound; at: an actor or {x, y} makes it come from there. Plays in the Godot game; logged on the page."
   },
   "volume": {
    "category": "audio",
@@ -1204,7 +1213,7 @@
     "script"
    ],
    "blocking": "never",
-   "support": "no_backend",
+   "support": "godot",
    "params": {
     "channel": {
      "type": "string",
@@ -1218,7 +1227,7 @@
      "type": "number"
     }
    },
-   "doc": "Channel volume. Logged only."
+   "doc": "Raises or lowers a channel (master, music, ambience, effects, dialogue) over fade seconds. Back to normal when the cinematic ends or the room changes. Plays in the Godot game; logged on the page."
   },
   "effects": {
    "category": "gameplay",
@@ -1745,6 +1754,26 @@
   "catch_up": {
    "persistent": true,
    "doc": "{id, level}: one-time level catch-up of the controlled lead (GDD G6). design/rules/act2-systems.md"
+  },
+  "music": {
+   "persistent": false,
+   "support": "godot",
+   "doc": "Music cue; null: silence. Lasts until the cinematic ends (cinematic step) or the room changes (script step, effect); persist: true keeps it through the level and its saves. Plays in the Godot game; logged on the page."
+  },
+  "ambience": {
+   "persistent": false,
+   "support": "godot",
+   "doc": "Ambience loop in place of the room's; null: none. Lasts like music. Plays in the Godot game; logged on the page."
+  },
+  "sfx": {
+   "persistent": false,
+   "support": "godot",
+   "doc": "One sound; at: an actor or {x, y} makes it come from there. Plays in the Godot game; logged on the page."
+  },
+  "volume": {
+   "persistent": false,
+   "support": "godot",
+   "doc": "Raises or lowers a channel (master, music, ambience, effects, dialogue) over fade seconds. Back to normal when the cinematic ends or the room changes. Plays in the Godot game; logged on the page."
   }
  },
  "conditions": [
@@ -2067,7 +2096,7 @@
    "categories": [
     "audio"
    ],
-   "doc": "Music, ambience, sound effects (logged until the engine has audio)."
+   "doc": "Music, ambience, sound effects, volumes (heard in the Godot game)."
   },
   "transitions": {
    "categories": [

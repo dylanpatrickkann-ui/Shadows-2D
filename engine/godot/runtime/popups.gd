@@ -166,6 +166,7 @@ func submit() -> void:
 		m["message"] = "The circuit is still open. Keep adjusting." if m["kind"] == "repair" else "The inscription is incomplete. Check the clues."
 		return
 	open = null
+	w.audio.emit("puzzle_done")
 	w.flags[w.utilities.key("repaired" if m["kind"] == "repair" else "arcane_done", m["prop"].id)] = 1
 	w.run_effects(m["cfg"].get("effects"))
 	w.say_toast("Repair complete." if m["kind"] == "repair" else "The glyph responds.", 2.5)
@@ -173,6 +174,7 @@ func submit() -> void:
 
 func change() -> void:                                 ## turn the chosen cell, or put the next glyph in the chosen gap
 	var m: Dictionary = open
+	w.audio.emit("puzzle_turn")
 	if m["kind"] == "repair":
 		if not m["cells"][m["sel"]].get("fixed"):
 			m["cells"][m["sel"]]["rotation"] = (m["cells"][m["sel"]]["rotation"] + 1) % 4

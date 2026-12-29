@@ -52,6 +52,9 @@ TYPES = {  # suffix -> (type name, required fields)
     "systems": ("systems", ["id", "format"]),
     "ally": ("ally_action", ["id", "format", "actor", "trigger", "effect"]),
     "memory": ("memory", ["id", "format", "fragments"]),
+    "sound": ("sound", ["id", "format", "kind", "status", "files"]),      # design/rules/audio.md; cross-file rules in tools/audiofx.py
+    "audio": ("audio", ["id", "format", "events", "mix", "volumes"]),
+    "level_audio": ("level_audio", ["id", "format", "level"]),
     "level": ("level", ["id", "title", "rooms", "player"]),
     "dialogue": ("dialogue", ["id", "entry", "nodes"]),
     "artreq": ("artreq", ["id", "kind", "grid", "prompt"]),
@@ -969,6 +972,10 @@ def main():
     ce += ai_checks(docs)
     import act2fx
     ce += act2fx.check_all(docs)
+    import audiofx
+    ae, aw = audiofx.check()
+    ce += ae
+    cw += aw
     # authoring cinematics (timelines, templates, staging, markers) are checked as the engine receives them
     try:
         import cinefx

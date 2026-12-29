@@ -11,6 +11,7 @@ const Cinema := preload("res://runtime/cinema.gd")
 const Wardrobe := preload("res://runtime/wardrobe.gd")
 const Effects := preload("res://runtime/effects.gd")
 const AlexMoves := preload("res://runtime/alex_moves.gd")
+const Audio := preload("res://runtime/audio.gd")
 const Events := preload("res://runtime/events.gd")
 const Stealth := preload("res://runtime/stealth.gd")
 const Utilities := preload("res://runtime/utilities.gd")
@@ -51,6 +52,7 @@ var builder
 var combat
 var cinema
 var wardrobe                ## costumes, actions, held things, shared actions
+var audio                   ## what should be heard now (view/speaker.gd plays it)
 var effects                 ## drawn effects with a life of their own
 var alex                    ## Alex's combat drawings over the phases of the fight
 var fog := 1.0              ## a cinematic's say over the room's fog
@@ -198,6 +200,7 @@ func _init(content):
 	combat.more = AiMore.new(combat)
 	effects = Effects.new()
 	effects.w = self
+	audio = Audio.new(self)
 	wardrobe = Wardrobe.new(self)
 	alex = AlexMoves.new(self)
 
@@ -216,6 +219,7 @@ func dispose() -> void:     # RefCounted cycles are not collected
 	company.w = null
 	effects.w = null
 	effects.live = []
+	audio.w = null
 	wardrobe.w = null
 	alex.w = null
 	alex.st = {}
@@ -368,6 +372,7 @@ func start_level(id: String, carry = null, from = null) -> bool:
 			flags[q] = 1
 	combat.sync_story_grants()
 	wardrobe.reset(carry)
+	audio.reset(carry if carry != null and carry.get("restore") else null)
 	alex.reset()
 	ailments.reset(carry)
 	allegiance.reset(carry)
@@ -415,6 +420,7 @@ func start_level(id: String, carry = null, from = null) -> bool:
 func _enter(k: String) -> void:
 	arts.clear_room()
 	alex.room_enter()
+	audio.drop("room")
 	if cinema.cine != null:
 		cinema.end_cine("abort")
 	wardrobe.interrupt_all()
@@ -963,6 +969,7 @@ func _vertical(dt: float) -> void:
 	if pressed.get("jump") and p.on and p.atk == null and p.cast == null and p.hurt_t <= 0:
 		p.vy = SK["ollie_v"] * K if SK and SK.get("ollie_v") else 540.0
 		p.on = false
+		audio.emit("jump", p)
 	var prev := p.y
 	if SK:
 		var g := 1900.0 + (2600.0 if not key("jump") and p.vy > 200 else 0.0)
@@ -977,6 +984,7 @@ func _vertical(dt: float) -> void:
 	if p.y <= g:
 		if not p.on and p.vy < -250:
 			p.land = 0.12
+			audio.emit("land", p)
 		p.y = g
 		p.vy = 0.0
 		p.on = true
@@ -1002,6 +1010,8 @@ func _skate(q: Dictionary, dt: float, ix: int, iz: int) -> void:
 	if p.on:
 		if ix and ix == p.face:
 			sk["push"] = true
+			if sk["ph"] == 0 or fmod(sk["ph"], 1.0) + dt / q["push_period"] >= 1:
+				audio.emit("board", p)
 			sk["ph"] += dt / q["push_period"]
 			if fmod(sk["ph"], 1.0) < q["push_kick"]:
 				v += jx(q["push_accel"]) * dt
@@ -1062,6 +1072,7 @@ func _locked_bark(ex: Dictionary) -> void:
 	if lb_t > 0:
 		return
 	lb_t = 2.2
+	audio.emit("door_locked")
 	var missing: Array = nn(ex.get("locked_bark_missing"), []).filter(func(q): return not flags.get(q["flag"])).map(func(q): return q["label"])
 	var s: String
 	if not missing.is_empty():
@@ -1082,6 +1093,8 @@ func _take_exit(ex: Dictionary) -> void:
 		return
 	var keep = {"vx": p.vx, "vz": p.vz, "z": p.z, "board": p.board, "sk": sk} if ex.get("keep_motion") else null
 	fade = 0.25 if keep else 0.5
+	if not keep:
+		audio.emit("door")
 	enter_at(ex["to_room"], R.spawns[ex["to_spawn"]])
 	if keep:
 		p.vx = keep["vx"]
@@ -1235,6 +1248,7 @@ func _use() -> void:
 func _go(o: Dictionary) -> void:
 	var at: Dictionary = rooms[o["to"]].spawns[o["spawn"]]
 	fade = 0.5
+	audio.emit("door")
 	p.x = at["x"]
 	p.z = at["z"]
 	p.y = 0.0
@@ -1629,6 +1643,8 @@ func _effect(k: String, v, src) -> void:
 					"col": v["color"] if v.get("color") else ("#ffe08a" if rnd() < 0.5 else "#ffffff")})
 		"appearance", "prefetch_appearance", "expression", "action", "stop_action", "attach", "detach", "paired_action", "end_paired_action":
 			wardrobe.effect(k, v)
+		"music", "ambience", "sfx", "volume":
+			audio.command(k, v, "room")
 		_:
 			gap("effect", k)
 
@@ -1654,12 +1670,14 @@ func add_item(id, name, desc, reward = null) -> void:
 				i["name"] = name
 				i["desc"] = desc
 			say_toast("Got: %s  (I for menu)" % name, 2.2)
+			audio.emit("item")
 			events.hook("item", {"item": id})
 			return
 	var it := {"id": id, "name": name, "desc": desc}
 	if reward:
 		it["rewards"] = [reward]
 	inv.append(it)
+	audio.emit("item")
 	say_toast("Got: %s  (I for menu)" % name, 2.2)
 	events.hook("item", {"item": id})
 
@@ -1719,6 +1737,9 @@ func enter_node(id: String, n: String) -> void:
 		var it := {"who": "" if s == "narrator" else str(nn(q.get("name"), nn(s, ""))), "s": fmt(txt), "pc": pc, "pe": expr, "tree": id, "node": n, "li": lines.size() + 1}
 		if q.get("voice"):
 			it["voice"] = q["voice"]
+		for k in ["sfx", "voice_line"]:      # heard when the line appears
+			if o.get(k):
+				it[k] = o[k]
 		lines.append(it)
 	if lines.is_empty():
 		lines.append({"who": "", "s": "...", "tree": id, "node": n, "li": 1})
@@ -1878,6 +1899,7 @@ func serialize() -> Dictionary:
 	if company.routes != null:
 		o["routes"] = company.routes.duplicate(true)
 	o.merge(wardrobe.saved())
+	o.merge(audio.saved())
 	return o
 
 
@@ -1906,7 +1928,7 @@ func load_game(sv) -> bool:
 	hero = sv["hero"]
 	var h = sv["chars"][hero]["hp"] if sv["chars"].has(hero) else null       # a lead whose route has not begun yet
 	var ok := start_level(sv["level"], {"hp": h if h != null else 1e9, "inv": nn(sv.get("inv"), []), "marks": nn(sv.get("marks"), 0.0), "earned": nn(sv.get("earned"), 0.0),
-		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "statuses": sv.get("statuses"), "followers": sv.get("followers"), "routes": sv.get("routes"), "appearance": sv.get("appearance"), "expressions": sv.get("expressions"), "restore": true})
+		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "statuses": sv.get("statuses"), "followers": sv.get("followers"), "routes": sv.get("routes"), "appearance": sv.get("appearance"), "expressions": sv.get("expressions"), "audio": sv.get("audio"), "restore": true})
 	if not ok:
 		return false
 	goal = sv.get("goal")

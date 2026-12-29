@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import build_prototype as bp  # noqa: E402
+import audiofx  # noqa: E402
 import registry  # noqa: E402
 from proto_map import DATA_ONLY, MAP  # noqa: E402
 
@@ -64,6 +65,10 @@ def build(drafts=None):
     worn = {k for c in data["COSTUMES"].values() for k in [(c.get("sheet") or {}).get("atlas"), *(c.get("sheet") or {}).get("merge", [])]}
     META = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
     data["SHEETS"] = {k: {f: v for f, v in META[k].items() if not f.startswith("_")} for k in sorted(worn) if k in META}      # the sheets a costume names, for runtime/charfx.gd
+    # sounds exist in this game only (design/rules/audio.md)
+    sounds = audiofx.library(ROOT)
+    data["AUDIO"] = {"sounds": {i: {k: v for k, v in d.items() if k not in ("format", "id", "name", "brief", "recipe", "source", "_notes")} for i, d in sounds.items()},
+                     "rules": audiofx.rules(ROOT), "levels": audiofx.level_audio(ROOT)}
     data |= {"format": VERSION, "levels": levels, "dialogue": dialogue, "frames": frames, "facades": facades, "floors": floors, "types": types, "tables": tables}
     return data
 

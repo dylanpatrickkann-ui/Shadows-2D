@@ -5,7 +5,7 @@ extends RefCounted
 
 const RB := preload("res://runtime/room_builder.gd")
 const CHANNELS := ["vignette", "tint", "desaturate", "haze", "distortion", "whispers_gain", "muffle", "intrusion_alpha"]
-const SILENT := ["whispers_gain", "muffle"]      ## mixed for the audio to come
+const SILENT := ["whispers_gain", "muffle"]      ## heard, not seen (audio.gd)
 const CAP := 0.85
 
 var w                       ## World

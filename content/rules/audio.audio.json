@@ -1,0 +1,78 @@
+{
+ "format": "shadows2d.audio/1",
+ "id": "audio",
+ "_notes": "DRAFT values; every number is the author's. Which moment of the game makes which sound: 'event.detail' is tried before 'event' (hit.eldritch, then hit; enemy_down.<enemy id>, enemy_down.<kind of figure>, enemy_down). A list plays one of its sounds. An enemy or Art overrides with its own \"sounds\": {event: sound}. design/rules/audio.md.",
+ "title_music": "mus_title",
+ "volumes": {
+  "master": 1,
+  "music": 0.7,
+  "ambience": 0.8,
+  "effects": 1,
+  "dialogue": 1
+ },
+ "mix": {
+  "music_fade_s": 2,
+  "combat_fade_s": 0.6,
+  "combat_hold_s": 4,
+  "ambience_fade_s": 1.5,
+  "dialogue_music": 0.65,
+  "voice_music": 0.45,
+  "voice_ambience": 0.6,
+  "hear_beyond_view_tiles": 6,
+  "pan": 0.7,
+  "muffle_hz": [
+   16000,
+   700
+  ],
+  "whispers": "whispers"
+ },
+ "events": {
+  "step": "step",
+  "board": "board_roll",
+  "jump": "jump",
+  "land": "land",
+  "dash": "dash",
+  "swing": "swing",
+  "hit": "hit_body",
+  "hit.finisher": "hit_finisher",
+  "hit.eldritch": "dark_hit",
+  "hit.light": "light_hit",
+  "hit.magick": "magick_hit",
+  "hurt": "hurt",
+  "evade": "evade",
+  "guarded": "guarded",
+  "knocked_out": "knocked_out",
+  "enemy_down": "enemy_down",
+  "enemy_down.drone": "construct_down",
+  "enemy_attack": "enemy_swing",
+  "enemy_shot": "enemy_shot",
+  "cast": "magick_cast",
+  "cast.eldritch": "dark_cast",
+  "cast.light": "light_cast",
+  "refused": "refused",
+  "item": "item_got",
+  "door": "door",
+  "door_locked": "door_locked",
+  "ui_move": "ui_move",
+  "ui_pick": "ui_pick",
+  "ui_open": "ui_open",
+  "ui_close": "ui_close",
+  "line": "line_next",
+  "quest_active": "quest_new",
+  "quest_completed": "quest_done",
+  "level_up": "level_up",
+  "smash": "smash",
+  "trap": "trap",
+  "telekinesis": "mind_grip",
+  "spotted": "spotted",
+  "puzzle_turn": "puzzle_turn",
+  "puzzle_done": "puzzle_done",
+  "sanity_breaks": "sanity_breaks"
+ },
+ "animation": {
+  "*": {
+   "walk1": "step",
+   "walk5": "step"
+  }
+ }
+}

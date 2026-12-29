@@ -754,8 +754,12 @@ def check_steps(steps, runner, where, path, env, out):
             return
         if runner not in spec["runner"] and k not in MACROS:
             out.append(finding("error", "unsupported_action", where, f"{p}: {k} is not a {runner} step (runs in: {', '.join(spec['runner'])})"))
-        if spec.get("support") == "no_backend":
-            out.append(finding("warning", "unsupported_action", where, f"{p}: {k} is accepted and logged, but the engine has no audio bus yet (silent)", backend="audio"))
+        if k in ("music", "ambience", "sfx"):
+            import audiofx
+            i = v.get("id") if isinstance(v, dict) else v
+            s = audiofx.library().get(i)
+            if isinstance(i, str) and "{" not in i and (s is None or s["kind"] != k):
+                out.append(finding("error", "unknown_sound", where, f"{p}: no {k} '{i}' in content/sounds" + (f" (it is {s['kind']})" if s else "")))
         _params_ok(k, v, spec, where, p, out)
         if not isinstance(v, dict):
             v = {"_": v}

@@ -126,7 +126,7 @@ tween integrates exactly, so arrival distance is the same at any frame rate, and
 Rules: same document §B. Library: `content/rules/perception.presentation.json` (`shadows2d.perception/1`): `profiles`
 keyed by the existing Sanity state ids (never new thresholds) and named `cues`. Channels (0–1): `vignette`, `tint`
 (+ `tint_color`), `desaturate`, `haze`, `distortion`, `whispers_gain`, `muffle`, `intrusion_alpha` (the two audio channels
-are mixed but silent until the prototype has an audio bus). Visual channels are capped at 0.85 for readability.
+are heard in Godot, see design/rules/audio.md). Visual channels are capped at 0.85 for readability.
 Level: `"perception": {"ambient": true, "smoothing_s", "cues": {...}}` opts the level in: after the controlled
 warlock's Awakening flag (their `art_requires_flag`), their current Sanity state (Breakdown while it runs) drives the
 matching profile and replaces the legacy Sanity overlay. Levels without it keep the legacy overlay exactly.
@@ -194,7 +194,7 @@ Spawn keys `id`, `ai` (patch), `render` (look patch), `boss`, `stats` {hp_mult, 
 
 - `event` / `cancel_event` (2026-12-08): queue an event (`shadows2d.event/1`) / cancel the running one. Events, timelines,
   flow steps (`sequence`, `parallel`, `branch`, `wait_until`, `marker`, `play`) and the audio interface (`music`, `ambience`,
-  `sfx`, `volume`; logged, no audio bus yet): design/rules/cinematics.md "Event scripting and timelines". The whole
+  `sfx`, `volume`; design/rules/audio.md): design/rules/cinematics.md "Event scripting and timelines". The whole
   vocabulary is `engine/shared/cine_vocabulary.json`.
 
 - Character framework effects (`appearance` ... `end_paired_action`) and the script steps `action` / `paired_action`:

@@ -901,6 +901,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(_narr()[2].Index().flag(q['id']))
             if path == '/api/flags/findings':
                 return self.send({'findings': _narr()[2].Index().findings()})
+            if path == '/api/sounds':
+                import audiofx
+                return self.send(audiofx.studio())
+            if path == '/api/sound_file':       # only files a sound names
+                import audiofx
+                if q['path'] not in {p for d in audiofx.library().values() for p in d['files']}:
+                    return self.send({'error': 'no such sound file'}, 404)
+                return self.send((ROOT / q['path']).read_bytes(), mime='audio/ogg')
             if path == '/api/tuning/list':
                 import tuning
                 return self.send(tuning.listing())
@@ -1031,6 +1039,10 @@ class Handler(BaseHTTPRequestHandler):
                         return self.send(F.rename(req['old'], req['new'], apply=bool(req.get('apply')), revisions=req.get('revisions')))
                     except D.Conflict as e:
                         raise Conflict(str(e))
+            if route == '/api/sounds/level':
+                import audiofx
+                with WRITE_LOCK:
+                    return self.send(audiofx.save_level(req['level'], req['document'], req.get('was')))
             if route == '/api/tuning/save':
                 import tuning
                 with WRITE_LOCK:

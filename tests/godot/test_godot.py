@@ -97,7 +97,8 @@ def main():
     if not any((GD / ".godot").glob("global_script_class_cache.cfg")):
         subprocess.run([GODOT, "--headless", "--path", str(GD), "--import"], capture_output=True, timeout=600)
 
-    want = a.level or sorted(p.name.split(".")[0] for p in (ROOT / "tests/godot/golden").glob("*.trace.json.gz"))
+    retired = json.loads((ROOT / "tests/godot/retired.json").read_text(encoding="utf-8"))
+    want = a.level or sorted({p.name.split(".")[0] for p in (ROOT / "tests/godot/golden").glob("*.trace.json.gz")} - set(retired))
     godot("replay.gd", OUT / "replay.json", *a.level)
     res = result(OUT / "replay.json")
     for k in want:
@@ -125,6 +126,10 @@ def main():
     godot("saves.gd", OUT / "saves.json")
     g = result(OUT / "saves.json")
     check("saves of the page", g.get("failed") == 0 and g.get("saves", 0) > 0, f"{g.get('saves')} loaded, {g.get('failed')} differ {g.get('first') or ''}"[:400])
+
+    godot("audio.gd", OUT / "audio.json")
+    g = result(OUT / "audio.json")
+    check("sound", g.get("bad") == [] and g.get("checks", 0) > 80, f"{g.get('checks')} checks {g.get('bad') or ''}"[:600])
 
     godot("controls.gd", OUT / "controls.json")
     g = result(OUT / "controls.json")

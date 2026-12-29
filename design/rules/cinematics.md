@@ -171,7 +171,7 @@ Studio preview and the validator read identical data. Legacy cinematics are pass
 | `{"marker": "name"}` | Named point (preview jumps here). |
 | `{"event": "id"}` | Queue an event (its conditions and repeat rules apply). |
 | `{"play": {"cinematic": id}}` (script) | The script yields to the cinematic and continues when it ends. |
-| `{"music"|"ambience"|"sfx"|"volume": {...}}` | Audio interface. The prototype has no audio bus yet: commands are validated, logged in `S.audio` and reported (`audio_no_backend`, validator warning). Never silently "played". |
+| `{"music"|"ambience"|"sfx"|"volume": {...}}` | Sound cues, heard in the Godot game (`design/rules/audio.md`). The page logs them in `S.audio` and reports `audio_no_backend`. |
 
 `__ev_done` is an internal script step that closes an event (applies `on_complete`); authors never write it.
 

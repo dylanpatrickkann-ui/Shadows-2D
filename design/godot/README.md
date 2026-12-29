@@ -35,7 +35,7 @@ The recordings cover one route through the story and random fights. They do not 
 |---|---|---|
 | Drawing, tint, particles, light map, colour effects | Native canvas items and shaders | Direct match, and the graphics card does the work. |
 | Threaded image loading, fonts, input, windows, export | Native | No reason to own these. |
-| Audio | Native (buses), not started | Neither engine has sound yet. |
+| Audio | Native buses and players; what is heard is decided by `runtime/audio.gd` | [audio.md](../rules/audio.md). Only this engine has sound. |
 | Depth order | Ours, on native draw order | Godot's Y-sort has no second key; rooms rely on `floor depth + sort offset`, then list order. |
 | Movement, floor depth, elevation, collision, hits | Ours | Boxes in x/z with a height. Godot's 2D physics has no floor depth. |
 | Enemy AI, encounters, Arts, quests | Ours | They run existing data. |
@@ -52,8 +52,8 @@ They stay the authoring tools and are unchanged: they write `content/`, and Godo
   encounter systems, ally actions, utilities, Alex's combat drawings and what rooms do (wards, Mist, traps, watchers, breakables, drills, readings, fog); the tab "Encounters" edits objectives, persistence and rewards. Both engines read the result.
 - Their built-in previews still embed the page, so the page stays in the repository as the preview engine for now (roadmap phase 6).
 
-## Rules during the transition
+## Rules (author, 2026-12-29: Godot is the game, the page previews; [DIVERGENCES.md](DIVERGENCES.md))
 
 - Masters stay in `content/` and `art/`. Nothing under `engine/godot/data/` is edited.
-- Behaviour is ported, not improved. A defect is fixed in both engines and recorded again.
-- A new mechanic needs a recording from the page, or a test of its own once the page is retired.
+- New gameplay is written in Godot only, with a test of its own in `engine/godot/tests/`. The page changes only when a preview would fail or mislead.
+- The page's recordings stay as a guard. One that no longer applies is named in `tests/godot/retired.json` with a reason.

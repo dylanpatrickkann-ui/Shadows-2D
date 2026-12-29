@@ -16,6 +16,7 @@ const Overlay := preload("res://view/overlay.gd")
 const Hud := preload("res://view/hud.gd")
 const MenuView := preload("res://view/menu.gd")
 const Title := preload("res://view/title.gd")
+const Speaker := preload("res://view/speaker.gd")
 const Controls := preload("res://controls.gd")
 const SETTINGS := "user://settings.cfg"
 
@@ -23,6 +24,7 @@ var world
 var assets
 var stage
 var overlay
+var speaker
 var hud
 var menu_view
 var title
@@ -71,6 +73,9 @@ func _ready() -> void:
 	title.setup(hud)
 	for q in [stage, overlay, hud]:
 		q.visible = false
+	speaker = Speaker.new()
+	add_child(speaker)
+	speaker.setup(world, assets)
 	world.level_finished.connect(_finished)
 	_settings()
 	var on := func(b): return "on" if b else "off"
@@ -84,6 +89,7 @@ func _ready() -> void:
 		{"label": "Screen distortion", "right": func(): return on.call(world.perception.distortion > 0), "hint": "{use} change", "pick": func():
 			world.perception.distortion = 0.0 if world.perception.distortion > 0 else 1.0
 			_store(), "detail": {"kind": "text", "text": "The picture sways when Sanity runs low. Turn this off if it is uncomfortable."}},
+		_loud("Volume", "master"), _loud("Music", "music"), _loud("Ambience", "ambience"), _loud("Effects", "effects"), _loud("Voices", "dialogue"),
 		{"label": "Controller vibration", "right": func(): return on.call(controls.rumble), "hint": "{use} change", "pick": func():
 			controls.rumble = not controls.rumble
 			_store()}]
@@ -96,6 +102,13 @@ func _ready() -> void:
 
 
 # ------------------------------------------------------------------ window and settings
+func _loud(label: String, channel: String) -> Dictionary:
+	var turn := func(d: int):
+		speaker.volumes[channel] = posmod(roundi(speaker.volumes[channel] * 10) + d, 11) / 10.0
+		_store()
+	return {"label": label, "right": func(): return "%d%%" % roundi(speaker.volumes[channel] * 100), "hint": "{use} louder   {alt} quieter", "pick": turn.bind(1), "alt": turn.bind(-1)}
+
+
 func _full() -> bool:
 	return DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 
@@ -110,6 +123,8 @@ func _settings() -> void:
 	f.load(SETTINGS)
 	controls.rumble = f.get_value("input", "rumble", true)
 	world.perception.distortion = f.get_value("picture", "distortion", 1.0)
+	for c in speaker.volumes:
+		speaker.volumes[c] = clampf(f.get_value("sound", c, speaker.volumes[c]), 0.0, 1.0)
 	if not f.get_value("picture", "fullscreen", OS.has_feature("template")):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
@@ -119,6 +134,8 @@ func _store() -> void:
 	f.set_value("input", "rumble", controls.rumble)
 	f.set_value("picture", "distortion", world.perception.distortion)
 	f.set_value("picture", "fullscreen", _full())
+	for c in speaker.volumes:
+		f.set_value("sound", c, speaker.volumes[c])
 	f.save(SETTINGS)
 
 
@@ -229,6 +246,7 @@ func _process(delta: float) -> void:
 	stage.visible = world.room != null
 	hud.visible = stage.visible
 	overlay.visible = overlay.visible and stage.visible
+	speaker.update(delta, world.room != null and not menu)
 	if world.room == null:
 		return
 	if watch >= 0:
@@ -315,6 +333,7 @@ func _input(ev: InputEvent) -> void:
 	for q in controls.read(ev, ui, _near):
 		if menu or card != null:
 			if q[1]:
+				world.audio.emit("ui_pick" if q[0] in ["use", "jump"] else "ui_move")
 				title.press(q[0])
 			continue
 		if q.size() > 2 and q[1] and world.last_tap["k"] == q[0]:      # the stick never double-tap dashes; the d-pad does, like the keys

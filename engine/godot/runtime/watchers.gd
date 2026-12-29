@@ -115,6 +115,7 @@ func tick(dt: float) -> void:
 			w.p.vx = 0.0
 			w.p.vz = 0.0
 			w.snap_cam()
+			w.audio.emit("spotted")
 			w.say_toast("Spotted. Back to the way in.", 2.2)
 			return
 

@@ -287,6 +287,7 @@ func _telekinesis(P) -> bool:
 	if not w.dlg.is_empty() or P == null:
 		return false
 	var tk: Dictionary = _tk(P)
+	w.audio.emit("telekinesis", [P.cx, P.zf, 0.0])
 	var magick = w.room.data.get("first_magick")
 	if tk.get("activate"):
 		w.flags[key("activated", P.id)] = 1
