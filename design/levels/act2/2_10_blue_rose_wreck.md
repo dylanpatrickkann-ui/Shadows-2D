@@ -6,6 +6,8 @@ An unnamed officer draws above Couronne. On the beach Sophetia reads the wreck, 
 
 Lead: Sophetia. Rooms: 2. Quests: 1. State: playable greybox; all text marked `[Placeholder: ...]` is still to be written.
 
+**Approved art staged in Godot 2026-12-29** ([record](TULIO_SHIP_INTEGRATION.md)). The lists below describe the greybox this level started from; its words are still placeholders.
+
 ## Quests
 
 | Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
@@ -27,7 +29,7 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Who | Stand-in | In the repo | Existing request |
 |---|---|---|---|
-| Tulio | `civ_calais_02` | utility data only (`content/characters/tulio.char.json`); no sheet | CH-035, PT-002 |
+| Tulio | `civ_calais_02` | narrative sheet and six portraits (2026-12-29); combat drawings for B02 still missing | CH-035, PT-002 |
 
 ### Props and story objects
 

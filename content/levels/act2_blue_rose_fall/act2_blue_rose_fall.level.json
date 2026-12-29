@@ -311,15 +311,16 @@
      "notes": "keeps feet on the open deck"
     },
     {
-     "id": "br_boat_far",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Tulio's ship, far off (no art yet: MV-006)",
+     "id": "tf_bowsprit",
+     "sprite": "ts_bowsprit",
      "pos": {
-      "x": 600,
+      "x": 640,
       "y": 226
      },
+     "elev": 0,
      "solid": false,
+     "sort_offset": -36.0,
+     "scale": 0.17,
      "if": {
       "all": [
        {
@@ -342,15 +343,772 @@
      }
     },
     {
-     "id": "br_boat_near",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Tulio's ship, alongside (no art yet: MV-006)",
+     "id": "tf_rail_far_a",
+     "sprite": "ts_rail_far_a",
      "pos": {
-      "x": 500,
-      "y": 244
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -35.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_rail_far_b",
+     "sprite": "ts_rail_far_b",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -35.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_rail_far_c",
+     "sprite": "ts_rail_far_c",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -35.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_hull",
+     "sprite": "ts_hull",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -35.0,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_rail_roof_far",
+     "sprite": "ts_rail_roof_far",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.8,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_sail_fore",
+     "sprite": "ts_sail_fore",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.7,
+     "scale": 0.17,
+     "cloth": {
+      "amp": 4.2,
+      "rate": 1.0
+     },
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_sail_main",
+     "sprite": "ts_sail_main",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.7,
+     "scale": 0.17,
+     "cloth": {
+      "amp": 5.3999999999999995,
+      "rate": 0.9
+     },
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_gaff_fore",
+     "sprite": "ts_gaff_fore",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.6,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_boom_fore",
+     "sprite": "ts_boom_fore",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.6,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_gaff_main",
+     "sprite": "ts_gaff_main",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.6,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_boom_main",
+     "sprite": "ts_boom_main",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.6,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_mast_fore",
+     "sprite": "ts_mast_fore",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_mast_main",
+     "sprite": "ts_mast_main",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_stairs",
+     "sprite": "ts_stairs",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.3,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_house",
+     "sprite": "ts_house",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.2,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_column_small",
+     "sprite": "ts_column_small",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.1,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_wheel_small",
+     "sprite": "ts_wheel_small",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -34.05,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_rail_roof_near",
+     "sprite": "ts_rail_roof_near",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -33.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_rail_roof_stern",
+     "sprite": "ts_rail_roof_stern",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -33.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_rail_near_bow",
+     "sprite": "ts_rail_near_bow",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -31.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_rail_near_mid",
+     "sprite": "ts_rail_near_mid",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -31.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "tf_rail_near_aft",
+     "sprite": "ts_rail_near_aft",
+     "pos": {
+      "x": 640,
+      "y": 226
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -31.5,
+     "scale": 0.17,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "sea_far",
+     "pos": {
+      "x": 556.5,
+      "y": 254
      },
      "solid": false,
+     "depth_offset": 0,
+     "sort_offset": -50,
+     "composite": {
+      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 1113,
+      "height": 24,
+      "smooth": true,
+      "crop": [
+       0,
+       448.8,
+       2172,
+       46.8
+      ]
+     },
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     },
+     "notes": "the plate's own water over the far ship's keel"
+    },
+    {
+     "id": "ts_bowsprit",
+     "sprite": "ts_bowsprit",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -22.0,
      "if": {
       "objective": {
        "quest": "act2_br_fall",
@@ -358,6 +1116,569 @@
        "done": true
       }
      }
+    },
+    {
+     "id": "ts_rudder",
+     "sprite": "ts_rudder",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -21.75,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_far_a",
+     "sprite": "ts_rail_far_a",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -21.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_far_b",
+     "sprite": "ts_rail_far_b",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -21.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_far_c",
+     "sprite": "ts_rail_far_c",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -21.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_hull",
+     "sprite": "ts_hull",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -21.0,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_hatch_small",
+     "sprite": "ts_hatch_small",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.9,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_roof_far",
+     "sprite": "ts_rail_roof_far",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.8,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_sail_fore",
+     "sprite": "ts_sail_fore",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.7,
+     "cloth": {
+      "amp": 7,
+      "rate": 1.0
+     },
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_sail_main",
+     "sprite": "ts_sail_main",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.7,
+     "cloth": {
+      "amp": 9,
+      "rate": 0.9
+     },
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_gaff_fore",
+     "sprite": "ts_gaff_fore",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.6,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_boom_fore",
+     "sprite": "ts_boom_fore",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.6,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_gaff_main",
+     "sprite": "ts_gaff_main",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.6,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_boom_main",
+     "sprite": "ts_boom_main",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.6,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_shroud_fore",
+     "sprite": "ts_shroud_fore",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.55,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_mast_fore",
+     "sprite": "ts_mast_fore",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_shroud_main",
+     "sprite": "ts_shroud_main",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.55,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_mast_main",
+     "sprite": "ts_mast_main",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_stairs",
+     "sprite": "ts_stairs",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.3,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_house",
+     "sprite": "ts_house",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.2,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_column_small",
+     "sprite": "ts_column_small",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.1,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_wheel_small",
+     "sprite": "ts_wheel_small",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -20.05,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_roof_near",
+     "sprite": "ts_rail_roof_near",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -19.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_roof_stern",
+     "sprite": "ts_rail_roof_stern",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -19.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_near_bow",
+     "sprite": "ts_rail_near_bow",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -17.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_near_mid",
+     "sprite": "ts_rail_near_mid",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -17.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_rail_near_aft",
+     "sprite": "ts_rail_near_aft",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -17.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_anchor",
+     "sprite": "ts_anchor",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -17.4,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_tow_ring",
+     "sprite": "ts_tow_ring",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "elev": 20,
+     "solid": false,
+     "sort_offset": -17.4,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "sea_mid",
+     "pos": {
+      "x": 556.5,
+      "y": 330
+     },
+     "solid": false,
+     "depth_offset": 0,
+     "sort_offset": -103,
+     "composite": {
+      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 1113,
+      "height": 88,
+      "smooth": true,
+      "crop": [
+       0,
+       472.2,
+       2172,
+       171.7
+      ]
+     },
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     },
+     "notes": "the plate's own water between the two ships, over the keel of the farther one"
+    },
+    {
+     "id": "ts_gangway",
+     "sprite": "tsd_plank",
+     "pos": {
+      "x": 303,
+      "y": 234
+     },
+     "elev": 9,
+     "solid": false,
+     "sort_offset": -4.2,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     },
+     "notes": "from the rail of the Blue Rose up to the gate of the ship behind her"
     }
    ],
    "npcs": [
@@ -387,8 +1708,8 @@
     },
     {
      "id": "br_tulio",
-     "character": "civ_calais_02",
-     "name": "Tulio (stand-in)",
+     "character": "tulio",
+     "name": "Captain Lisandro",
      "pos": {
       "x": 318,
       "y": 234
@@ -401,13 +1722,12 @@
        "id": "word",
        "done": true
       }
-     },
-     "notes": "STAND-IN: Captain Lisandro has no approved sheet (CH-035, PT-002)."
+     }
     },
     {
      "id": "br_sailor",
-     "character": "civ_calais_03",
-     "name": "Crewman (stand-in)",
+     "character": "crew_warren",
+     "name": "Crewman",
      "pos": {
       "x": 296,
       "y": 233.6
@@ -420,8 +1740,67 @@
        "id": "word",
        "done": true
       }
+     }
+    },
+    {
+     "id": "br_hand_a",
+     "character": "crew_grey",
+     "name": "Crewman",
+     "pos": {
+      "x": 207.9,
+      "y": 234
      },
-     "notes": "STAND-IN: Tulio's crew have no approved sheets."
+     "facing": "left",
+     "anim": "idle",
+     "elevation": 29.3,
+     "sort_offset": -17,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "br_hand_b",
+     "character": "crew_dark",
+     "name": "Crewman",
+     "pos": {
+      "x": 438.0,
+      "y": 234
+     },
+     "facing": "left",
+     "anim": "idle",
+     "elevation": 29.3,
+     "sort_offset": -17,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "br_hand_c",
+     "character": "crew_red",
+     "name": "Crewman",
+     "pos": {
+      "x": 296.4,
+      "y": 234
+     },
+     "facing": "left",
+     "anim": "idle",
+     "elevation": 38.1,
+     "sort_offset": -17,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
     }
    ],
    "triggers": [
@@ -568,7 +1947,1184 @@
     }
    ],
    "exits": [],
-   "notes": "2.01. Opens on the line after the one Act I ends on (cine_fp_splashdown). Approved Fang's Point plate and ship; only Tulio, his crew and his ship are stand-ins. The deck is still: a rig rocks a ship only inside a cinematic."
+   "notes": "2.01. Opens on the line after the one Act I ends on (cine_fp_splashdown). Tulio's ship is the approved schooner (kit tulio_ship, one origin for every part), drawn far off and then alongside, behind the Blue Rose. Vessels rock and ropes hang in the Godot game.",
+   "rigging": [
+    {
+     "id": "ts_stay0",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": -162.0,
+      "h": 358.0
+     },
+     "to": {
+      "prop": "ts_hull",
+      "x": -431.9,
+      "h": 69.5
+     },
+     "slack": 0.004,
+     "width": 1.0,
+     "depth": 219,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_stay1",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": -162.0,
+      "h": 345.6
+     },
+     "to": {
+      "prop": "ts_hull",
+      "x": -343.4,
+      "h": 51.3
+     },
+     "slack": 0.004,
+     "width": 1.0,
+     "depth": 219,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_stay2",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": 85.8,
+      "h": 381.9
+     },
+     "to": {
+      "prop": "ts_hull",
+      "x": -122.1,
+      "h": 15.9
+     },
+     "slack": 0.004,
+     "width": 1.0,
+     "depth": 219,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_stay3",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": 85.8,
+      "h": 372.1
+     },
+     "to": {
+      "prop": "ts_hull",
+      "x": -60.2,
+      "h": 15.9
+     },
+     "slack": 0.004,
+     "width": 1.0,
+     "depth": 219,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_stay4",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": -162.0,
+      "h": 350.0
+     },
+     "to": {
+      "prop": "ts_hull",
+      "x": -215.1,
+      "h": 58.0
+     },
+     "slack": 0.004,
+     "width": 1.0,
+     "depth": 219,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_stay5",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": 85.8,
+      "h": 372.1
+     },
+     "to": {
+      "prop": "ts_hull",
+      "x": 178.8,
+      "h": 84.5
+     },
+     "slack": 0.004,
+     "width": 1.0,
+     "depth": 219,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_stay6",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": 271.7,
+      "h": 386.3
+     },
+     "to": {
+      "prop": "ts_hull",
+      "x": 320.4,
+      "h": 80.1
+     },
+     "slack": 0.004,
+     "width": 1.0,
+     "depth": 219,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "moor_bow",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": -146.5,
+      "h": 18.1
+     },
+     "to": {
+      "prop": "br_hull",
+      "x": 66,
+      "h": 24
+     },
+     "slack": 0.1,
+     "width": 2.4,
+     "depth": 227,
+     "hidden": true,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "moor_stern",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_hull",
+      "x": 125.7,
+      "h": 15.9
+     },
+     "to": {
+      "prop": "br_hull",
+      "x": 176,
+      "h": 26
+     },
+     "slack": 0.1,
+     "width": 2.4,
+     "depth": 227,
+     "hidden": true,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "wash_ts",
+     "kind": "foam",
+     "from": {
+      "x": -10,
+      "y": 244
+     },
+     "to": {
+      "x": 690,
+      "y": 242
+     },
+     "depth": 228,
+     "h": 2.2,
+     "n": 44,
+     "alpha": 0.5,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "wash_br",
+     "kind": "foam",
+     "from": {
+      "x": 206,
+      "y": 252
+     },
+     "to": {
+      "x": 470,
+      "y": 250
+     },
+     "depth": 352,
+     "h": 2,
+     "n": 20,
+     "alpha": 0.45
+    }
+   ],
+   "vessels": [
+    {
+     "id": "far_ship",
+     "props": [
+      "tf_*"
+     ],
+     "pivot": {
+      "x": 640,
+      "y": 226
+     },
+     "sway": {
+      "h": 0.5,
+      "rot": 0.5,
+      "period": 5.5
+     }
+    },
+    {
+     "id": "tulio_ship",
+     "props": [
+      "ts_*"
+     ],
+     "actors": [
+      "br_hand_a",
+      "br_hand_b",
+      "br_hand_c"
+     ],
+     "pivot": {
+      "x": 330,
+      "y": 234
+     },
+     "sway": {
+      "h": 1.4,
+      "rot": 0.35,
+      "period": 6.2
+     },
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "br_passage",
+   "name": "Off Couronne",
+   "size": {
+    "w": 1113,
+    "h": 371
+   },
+   "floor": {
+    "top": 280,
+    "bottom": 330,
+    "walk_padding": 4
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 0,
+     "w": 1113,
+     "h": 371
+    },
+    "outside_fill": "#000000"
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     0,
+     1
+    ]
+   },
+   "painted": {
+    "image": "art/rooms/tulio_ship/couronne_harbor.webp",
+    "top": 0,
+    "height": 371,
+    "smooth": true
+   },
+   "lighting": "Painted plates; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 300,
+     "y": 300
+    }
+   },
+   "background": [],
+   "hide_hero": true,
+   "props": [
+    {
+     "id": "pv_bowsprit",
+     "sprite": "ts_bowsprit",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -16.0,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rudder",
+     "sprite": "ts_rudder",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.75,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_far_a",
+     "sprite": "ts_rail_far_a",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_far_b",
+     "sprite": "ts_rail_far_b",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_far_c",
+     "sprite": "ts_rail_far_c",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_hull",
+     "sprite": "ts_hull",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.0,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_hatch_small",
+     "sprite": "ts_hatch_small",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.9,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_roof_far",
+     "sprite": "ts_rail_roof_far",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.8,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_sail_fore",
+     "sprite": "ts_sail_fore",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.7,
+     "scale": 0.46,
+     "cloth": {
+      "amp": 7,
+      "rate": 1.0
+     }
+    },
+    {
+     "id": "pv_sail_main",
+     "sprite": "ts_sail_main",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.7,
+     "scale": 0.46,
+     "cloth": {
+      "amp": 9,
+      "rate": 0.9
+     }
+    },
+    {
+     "id": "pv_gaff_fore",
+     "sprite": "ts_gaff_fore",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_boom_fore",
+     "sprite": "ts_boom_fore",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_gaff_main",
+     "sprite": "ts_gaff_main",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_boom_main",
+     "sprite": "ts_boom_main",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_shroud_fore",
+     "sprite": "ts_shroud_fore",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.55,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_mast_fore",
+     "sprite": "ts_mast_fore",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_shroud_main",
+     "sprite": "ts_shroud_main",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.55,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_mast_main",
+     "sprite": "ts_mast_main",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_stairs",
+     "sprite": "ts_stairs",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.3,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_house",
+     "sprite": "ts_house",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.2,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_column_small",
+     "sprite": "ts_column_small",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.1,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_wheel_small",
+     "sprite": "ts_wheel_small",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.05,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_roof_near",
+     "sprite": "ts_rail_roof_near",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -13.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_roof_stern",
+     "sprite": "ts_rail_roof_stern",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -13.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_near_bow",
+     "sprite": "ts_rail_near_bow",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_near_mid",
+     "sprite": "ts_rail_near_mid",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_rail_near_aft",
+     "sprite": "ts_rail_near_aft",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_anchor",
+     "sprite": "ts_anchor",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.4,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_coil_small",
+     "sprite": "ts_coil_small",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.4,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_tow_ring",
+     "sprite": "ts_tow_ring",
+     "pos": {
+      "x": 430,
+      "y": 290
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.4,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 657.9512101997682,
+      "y": 293
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -9.5,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_hull",
+     "sprite": "br_hull_damaged",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 657.9512101997682,
+      "y": 293
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -9,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 657.9512101997682,
+      "y": 293
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -8.5,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 657.9512101997682,
+      "y": 293
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -3.5,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 657.9512101997682,
+      "y": 293
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -3.5,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_gate_closed",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 657.9512101997682,
+      "y": 293
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -3.4,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_drive_p1",
+     "sprite": "br_drive_burnt",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 687.85,
+      "y": 293
+     },
+     "elev": -3.59,
+     "solid": false,
+     "sort_offset": -4.5,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_drive_s1",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 689.23,
+      "y": 293
+     },
+     "elev": 6.99,
+     "solid": false,
+     "sort_offset": -11,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_drive_p2",
+     "sprite": "br_drive_open",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 720.79,
+      "y": 293
+     },
+     "elev": -2.12,
+     "solid": false,
+     "sort_offset": -4.5,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_drive_s2",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 722.17,
+      "y": 293
+     },
+     "elev": 8.46,
+     "solid": false,
+     "sort_offset": -11,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_drive_p3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 755.47,
+      "y": 293
+     },
+     "elev": 0.46,
+     "solid": false,
+     "sort_offset": -4.5,
+     "scale": 0.46
+    },
+    {
+     "id": "tw_drive_s3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 756.85,
+      "y": 293
+     },
+     "elev": 11.04,
+     "solid": false,
+     "sort_offset": -11,
+     "scale": 0.46
+    },
+    {
+     "id": "pv_sea_front",
+     "pos": {
+      "x": 556.5,
+      "y": 371
+     },
+     "solid": false,
+     "depth_offset": 0,
+     "sort_offset": 20,
+     "composite": {
+      "image": "art/rooms/tulio_ship/couronne_harbor.webp",
+      "columns": 1,
+      "rows": 1,
+      "width": 1113,
+      "height": 62,
+      "smooth": true,
+      "crop": [
+       0,
+       603,
+       2172,
+       121
+      ]
+     },
+     "notes": "the plate's own water again, in front of both keels"
+    }
+   ],
+   "rigging": [
+    {
+     "id": "pv_stay0",
+     "kind": "rope",
+     "from": {
+      "prop": "pv_hull",
+      "x": -162.0,
+      "h": 358.0
+     },
+     "to": {
+      "prop": "pv_hull",
+      "x": -431.9,
+      "h": 69.5
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 281
+    },
+    {
+     "id": "pv_stay1",
+     "kind": "rope",
+     "from": {
+      "prop": "pv_hull",
+      "x": -162.0,
+      "h": 345.6
+     },
+     "to": {
+      "prop": "pv_hull",
+      "x": -343.4,
+      "h": 51.3
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 281
+    },
+    {
+     "id": "pv_stay2",
+     "kind": "rope",
+     "from": {
+      "prop": "pv_hull",
+      "x": 85.8,
+      "h": 381.9
+     },
+     "to": {
+      "prop": "pv_hull",
+      "x": -122.1,
+      "h": 15.9
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 281
+    },
+    {
+     "id": "pv_stay3",
+     "kind": "rope",
+     "from": {
+      "prop": "pv_hull",
+      "x": 85.8,
+      "h": 372.1
+     },
+     "to": {
+      "prop": "pv_hull",
+      "x": -60.2,
+      "h": 15.9
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 281
+    },
+    {
+     "id": "pv_stay4",
+     "kind": "rope",
+     "from": {
+      "prop": "pv_hull",
+      "x": -162.0,
+      "h": 350.0
+     },
+     "to": {
+      "prop": "pv_hull",
+      "x": -215.1,
+      "h": 58.0
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 281
+    },
+    {
+     "id": "pv_stay5",
+     "kind": "rope",
+     "from": {
+      "prop": "pv_hull",
+      "x": 85.8,
+      "h": 372.1
+     },
+     "to": {
+      "prop": "pv_hull",
+      "x": 178.8,
+      "h": 84.5
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 281
+    },
+    {
+     "id": "pv_stay6",
+     "kind": "rope",
+     "from": {
+      "prop": "pv_hull",
+      "x": 271.7,
+      "h": 386.3
+     },
+     "to": {
+      "prop": "pv_hull",
+      "x": 320.4,
+      "h": 80.1
+     },
+     "slack": 0.004,
+     "width": 1,
+     "depth": 281
+    },
+    {
+     "id": "tow",
+     "kind": "rope",
+     "from": {
+      "prop": "pv_hull",
+      "x": 343.4,
+      "h": 27.0
+     },
+     "to": {
+      "prop": "tw_hull",
+      "x": 5,
+      "h": 24
+     },
+     "slack": 0.05,
+     "width": 2,
+     "depth": 290,
+     "water": 313
+    },
+    {
+     "id": "wake_ts",
+     "kind": "foam",
+     "from": {
+      "x": 265,
+      "y": 313
+     },
+     "to": {
+      "x": 602,
+      "y": 314
+     },
+     "depth": 395,
+     "h": 2.4,
+     "n": 40,
+     "alpha": 0.7,
+     "run": true,
+     "speed": 0.08
+    },
+    {
+     "id": "wake_br",
+     "kind": "foam",
+     "from": {
+      "x": 665.9512101997682,
+      "y": 314
+     },
+     "to": {
+      "x": 797.9512101997682,
+      "y": 315
+     },
+     "depth": 396,
+     "h": 2,
+     "n": 18,
+     "alpha": 0.65,
+     "run": true,
+     "speed": 0.1
+    }
+   ],
+   "vessels": [
+    {
+     "id": "tulio_ship",
+     "props": [
+      "pv_*"
+     ],
+     "actors": [
+      "pa_helm",
+      "pa_look",
+      "pa_mid"
+     ],
+     "pivot": {
+      "x": 430,
+      "y": 290
+     },
+     "sway": {
+      "h": 1.3,
+      "rot": 0.7,
+      "period": 5.2
+     }
+    },
+    {
+     "id": "tow_ship",
+     "props": [
+      "tw_*"
+     ],
+     "pivot": {
+      "x": 737.9512101997682,
+      "y": 290
+     },
+     "sway": {
+      "h": 1.6,
+      "rot": 1.1,
+      "period": 4.1,
+      "phase": 1.1
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pa_helm",
+     "character": "crew_old",
+     "name": "Crewman",
+     "pos": {
+      "x": 563.1,
+      "y": 290
+     },
+     "facing": "left",
+     "anim": "idle",
+     "elevation": 38.5,
+     "scale": 0.46,
+     "sort_offset": -11.2
+    },
+    {
+     "id": "pa_look",
+     "character": "crew_lad",
+     "name": "Crewman",
+     "pos": {
+      "x": 327.0,
+      "y": 290
+     },
+     "facing": "left",
+     "anim": "idle",
+     "elevation": 14.5,
+     "scale": 0.46,
+     "sort_offset": -11.2
+    },
+    {
+     "id": "pa_mid",
+     "character": "crew_ginger",
+     "name": "Crewman",
+     "pos": {
+      "x": 422.7,
+      "y": 290
+     },
+     "facing": "right",
+     "anim": "idle",
+     "elevation": 12.4,
+     "scale": 0.46,
+     "sort_offset": -11.2
+    }
+   ],
+   "triggers": [
+    {
+     "id": "passage",
+     "area": {
+      "x": 0,
+      "y": 270,
+      "w": 1113,
+      "h": 80
+     },
+     "once": false,
+     "until_ready": true,
+     "effects": [
+      {
+       "cinematic": "cine_a2_br_passage"
+      }
+     ]
+    }
+   ],
+   "exits": [],
+   "notes": "2.02, seen from outside: Tulio's ship under sail with the Blue Rose in tow, off Couronne by day. A cinematic only; nobody walks here."
   },
   {
    "id": "br_tow",
@@ -606,46 +3162,166 @@
      "y": 300
     }
    },
-   "background": [
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#6a523a"
-     },
-     "notes": "greybox deck: no approved art of Tulio's ship (BG-036, MV-006)"
-    }
-   ],
+   "background": [],
    "props": [
     {
-     "id": "br_tow_coast",
+     "id": "br_tow_city",
      "pos": {
       "x": 450,
-      "y": 250
+      "y": 252
      },
      "solid": false,
      "depth_offset": 0,
      "sort_offset": -90,
      "composite": {
-      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+      "image": "art/rooms/tulio_ship/couronne_harbor.webp",
       "columns": 1,
       "rows": 1,
-      "width": 900,
-      "height": 207,
+      "width": 940,
+      "height": 206,
       "smooth": true,
       "crop": [
        0,
        0,
        2172,
-       500
+       476
       ]
      },
-     "notes": "the approved coast plate beyond the deck"
+     "layer": "wall",
+     "notes": "Couronne from the sea, with the Church's links on its roofs"
+    },
+    {
+     "id": "br_tow_deck",
+     "sprite": "tsd_deck",
+     "pos": {
+      "x": -24,
+      "y": 250
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "br_tow_rail0",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 90,
+      "y": 251
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "br_tow_rail1",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 331,
+      "y": 251
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "br_tow_rail2",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 572,
+      "y": 251
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "br_tow_rail3",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 813,
+      "y": 251
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "br_tow_mast_a",
+     "sprite": "tsd_mast_fore",
+     "pos": {
+      "x": 118,
+      "y": 262
+     },
+     "solid": true,
+     "height": 300,
+     "footprint": {
+      "x": 104,
+      "y": 254,
+      "w": 28,
+      "h": 9
+     }
+    },
+    {
+     "id": "br_tow_mast_b",
+     "sprite": "tsd_mast_main",
+     "pos": {
+      "x": 508,
+      "y": 262
+     },
+     "solid": true,
+     "height": 300,
+     "footprint": {
+      "x": 494,
+      "y": 254,
+      "w": 28,
+      "h": 9
+     }
+    },
+    {
+     "id": "br_tow_house",
+     "sprite": "tsd_house",
+     "pos": {
+      "x": 640,
+      "y": 262
+     },
+     "depth_offset": 0,
+     "solid": true,
+     "height": 90,
+     "footprint": {
+      "x": 640,
+      "y": 246,
+      "w": 180,
+      "h": 15
+     }
+    },
+    {
+     "id": "br_tow_stairs",
+     "sprite": "tsd_stairs",
+     "pos": {
+      "x": 584,
+      "y": 266
+     },
+     "depth_offset": 0,
+     "solid": true,
+     "height": 60,
+     "footprint": {
+      "x": 570,
+      "y": 254,
+      "w": 70,
+      "h": 10
+     }
+    },
+    {
+     "id": "br_tow_hatch",
+     "sprite": "tsd_hatch_shut",
+     "pos": {
+      "x": 236,
+      "y": 276
+     },
+     "solid": false,
+     "sort_offset": -14
     },
     {
      "id": "br_tow_barrel_a",
      "sprite": "imp_store_barrel_closed",
      "pos": {
-      "x": 96,
+      "x": 52,
       "y": 268
      },
      "solid": false
@@ -654,8 +3330,8 @@
      "id": "br_tow_barrel_b",
      "sprite": "imp_store_barrel_closed",
      "pos": {
-      "x": 130,
-      "y": 262
+      "x": 76,
+      "y": 263
      },
      "solid": false
     },
@@ -663,7 +3339,7 @@
      "id": "br_tow_crate",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 520,
+      "x": 434,
       "y": 262
      },
      "solid": false
@@ -672,30 +3348,35 @@
      "id": "br_tow_sack",
      "sprite": "imp_store_sack_tied",
      "pos": {
-      "x": 556,
+      "x": 462,
       "y": 268
      },
      "solid": false
     },
     {
-     "id": "br_tow_city",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "the port city (no art yet)",
+     "id": "br_tow_coil",
+     "sprite": "tsd_coil",
      "pos": {
-      "x": 400,
-      "y": 280
+      "x": 404,
+      "y": 266
      },
      "solid": false
     },
     {
-     "id": "br_tow_cabin",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "cabin (no art yet)",
+     "id": "br_tow_shroud",
+     "sprite": "tsd_shroud",
      "pos": {
-      "x": 790,
-      "y": 268
+      "x": 152,
+      "y": 254
+     },
+     "solid": false
+    },
+    {
+     "id": "br_tow_shroud_b",
+     "sprite": "tsd_shroud",
+     "pos": {
+      "x": 542,
+      "y": 254
      },
      "solid": false
     }
@@ -715,8 +3396,8 @@
     },
     {
      "id": "br_watch_a",
-     "character": "civ_calais_03",
-     "name": "Crewman (stand-in)",
+     "character": "crew_shaved",
+     "name": "Crewman",
      "pos": {
       "x": 180,
       "y": 284
@@ -727,8 +3408,8 @@
     },
     {
      "id": "br_watch_b",
-     "character": "civ_calais_01",
-     "name": "Crewman (stand-in)",
+     "character": "crew_bosun",
+     "name": "Crewman",
      "pos": {
       "x": 450,
       "y": 282
@@ -739,8 +3420,8 @@
     },
     {
      "id": "br_watch_c",
-     "character": "civ_calais_08",
-     "name": "Crewman (stand-in)",
+     "character": "crew_cap",
+     "name": "Crewman",
      "pos": {
       "x": 620,
       "y": 300
@@ -751,8 +3432,8 @@
     },
     {
      "id": "br_tulio2",
-     "character": "civ_calais_02",
-     "name": "Tulio (stand-in)",
+     "character": "tulio",
+     "name": "Captain Lisandro",
      "pos": {
       "x": 720,
       "y": 290
@@ -765,8 +3446,7 @@
        "id": "mindvoice",
        "done": true
       }
-     },
-     "notes": "STAND-IN: see br_tulio."
+     }
     },
     {
      "id": "br_sophetia2",
@@ -935,7 +3615,60 @@
     }
    ],
    "exits": [],
-   "notes": "2.02. The deck, the cabin and the city are greybox; the coast is the approved plate. The manuscript cuts to Alex between the two halves of this scene; the game plays Evan's half through and then goes to Alex (register order 2.02, 2.03)."
+   "notes": "2.02. Playable deck from the approved boards; Couronne is the approved harbour plate. The ship rolls by moving the horizon, so nobody slides on the planks (Godot).",
+   "rigging": [
+    {
+     "id": "fall_a",
+     "kind": "rope",
+     "from": {
+      "x": 126,
+      "y": 262,
+      "h": 262
+     },
+     "to": {
+      "x": 196,
+      "y": 252,
+      "h": 26
+     },
+     "slack": 0.02,
+     "width": 1.8,
+     "depth": 255
+    },
+    {
+     "id": "fall_b",
+     "kind": "rope",
+     "from": {
+      "x": 516,
+      "y": 262,
+      "h": 262
+     },
+     "to": {
+      "x": 440,
+      "y": 252,
+      "h": 26
+     },
+     "slack": 0.03,
+     "width": 1.8,
+     "depth": 255
+    }
+   ],
+   "vessels": [
+    {
+     "id": "horizon",
+     "props": [
+      "br_tow_city"
+     ],
+     "pivot": {
+      "x": 450,
+      "y": 250
+     },
+     "sway": {
+      "h": 1.5,
+      "rot": 0.28,
+      "period": 7.4
+     }
+    }
+   ]
   }
  ],
  "notes": "Hand-owned since 2026-12-29 (tools/act2/prelude.py names it in FINISHED; every unit is `manual` in the generator's ledger). The greybox's playable fall is gone: Act I now ends with the fall, Emera's repair and the splash as approved cinematics, so playing them again would show them twice."

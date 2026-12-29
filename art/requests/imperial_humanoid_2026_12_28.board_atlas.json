@@ -1,0 +1,1474 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "imperial_humanoid_2026_12_28",
+ "density": 8,
+ "library": "art/sheets/imperial_humanoid",
+ "_notes": "Modular Imperial body, approved 2026-12-28 for sailors and for any generic Imperial. Pivot = the joint nearer the body; anchors.end = the next joint; sockets of torso and pelvis are anchors too. Skeleton, motions and people: content/rigs/. Boards from tools/derive_tulio_ship.py (joint caps removed).",
+ "sources": {
+  "lean": {
+   "path": "art/sheets/tulio_ship/derived/rig_lean.png",
+   "sha256": "e28e8c20ae6a963429161fd376d47efe7373cc938e320d873f7470b3510dce6b",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "heavy": {
+   "path": "art/sheets/tulio_ship/derived/rig_heavy.png",
+   "sha256": "1cd2860f1d52f525009d05e2e2b0a4ac3c44ab5be4d9fda6d611b478e56212a3",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "clothed": {
+   "path": "art/sheets/tulio_ship/derived/rig_clothed.png",
+   "sha256": "735c36aa2a3f7ab65add09f9dc07863a0e8ecad51908a16fc50eb286e5bd3f55",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "heads": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/05_crew/17_ts06b_heads_accessories.png",
+   "sha256": "b2ac6a7bc2a36a1ee0180e460a47e0051cd35d763e1486fea866a73ae430f99c",
+   "matte": "magenta",
+   "despill_edge": 3
+  }
+ },
+ "kits": [
+  {
+   "id": "imperial_humanoid",
+   "atlas": "art/atlases/prototype/imperial_humanoid_atlas.webp",
+   "json": "art/atlases/prototype/imperial_humanoid.json",
+   "im": 74,
+   "density": 8,
+   "native_max": 8,
+   "notes": "Body parts of the modular Imperial (three builds), eight heads, headwear.",
+   "pieces": [
+    {
+     "id": "imh_lean_torso",
+     "source": "lean",
+     "rect": [
+      150,
+      16,
+      173,
+      249
+     ],
+     "scale": 0.069484,
+     "keep": "canvas",
+     "pivot": [
+      6.371,
+      1.038
+     ],
+     "anchors": {
+      "end": [
+       0.481,
+       15.052
+      ],
+      "shoulder_near": [
+       -3.967,
+       3.114
+      ],
+      "shoulder_far": [
+       4.448,
+       3.287
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_pelvis",
+     "source": "lean",
+     "rect": [
+      505,
+      32,
+      185,
+      227
+     ],
+     "scale": 0.068523,
+     "keep": "canvas",
+     "pivot": [
+      6.338,
+      1.089
+     ],
+     "anchors": {
+      "end": [
+       0.0,
+       13.688
+      ],
+      "hip_near": [
+       -2.155,
+       5.133
+      ],
+      "hip_far": [
+       2.789,
+       4.822
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_arm_near",
+     "source": "lean",
+     "rect": [
+      900,
+      21,
+      127,
+      232
+     ],
+     "scale": 0.060631,
+     "keep": "canvas",
+     "pivot": [
+      5.082,
+      2.391
+     ],
+     "anchors": {
+      "end": [
+       -2.926,
+       10.128
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_arm_far",
+     "source": "lean",
+     "rect": [
+      1276,
+      32,
+      108,
+      219
+     ],
+     "scale": 0.064701,
+     "keep": "canvas",
+     "pivot": [
+      4.612,
+      2.409
+     ],
+     "anchors": {
+      "end": [
+       -2.655,
+       10.202
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_forearm_near",
+     "source": "lean",
+     "rect": [
+      189,
+      286,
+      75,
+      206
+     ],
+     "scale": 0.055989,
+     "keep": "canvas",
+     "pivot": [
+      2.016,
+      1.038
+     ],
+     "anchors": {
+      "end": [
+       0.756,
+       9.458
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_forearm_far",
+     "source": "lean",
+     "rect": [
+      548,
+      289,
+      81,
+      201
+     ],
+     "scale": 0.057864,
+     "keep": "canvas",
+     "pivot": [
+      2.015,
+      1.047
+     ],
+     "anchors": {
+      "end": [
+       1.125,
+       9.421
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_hand_open",
+     "source": "lean",
+     "rect": [
+      906,
+      296,
+      116,
+      190
+     ],
+     "scale": 0.039156,
+     "keep": "canvas",
+     "pivot": [
+      1.226,
+      0.967
+     ],
+     "anchors": {
+      "end": [
+       1.272,
+       5.729
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_hand_grip",
+     "source": "lean",
+     "rect": [
+      1271,
+      313,
+      126,
+      145
+     ],
+     "scale": 0.039156,
+     "keep": "canvas",
+     "pivot": [
+      1.233,
+      1.136
+     ],
+     "anchors": {
+      "end": [
+       2.417,
+       2.044
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_hand_fist",
+     "source": "lean",
+     "rect": [
+      874,
+      833,
+      132,
+      135
+     ],
+     "scale": 0.039156,
+     "keep": "canvas",
+     "pivot": [
+      1.292,
+      1.057
+     ],
+     "anchors": {
+      "end": [
+       2.326,
+       2.643
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_hand_point",
+     "source": "lean",
+     "rect": [
+      1220,
+      848,
+      206,
+      107
+     ],
+     "scale": 0.039156,
+     "keep": "canvas",
+     "pivot": [
+      0.807,
+      1.257
+     ],
+     "anchors": {
+      "end": [
+       6.856,
+       0.0
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_thigh_near",
+     "source": "lean",
+     "rect": [
+      142,
+      515,
+      152,
+      272
+     ],
+     "scale": 0.069161,
+     "keep": "canvas",
+     "pivot": [
+      6.097,
+      1.317
+     ],
+     "anchors": {
+      "end": [
+       -2.47,
+       15.238
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_thigh_far",
+     "source": "lean",
+     "rect": [
+      526,
+      516,
+      118,
+      267
+     ],
+     "scale": 0.070359,
+     "keep": "canvas",
+     "pivot": [
+      4.4,
+      1.127
+     ],
+     "anchors": {
+      "end": [
+       -0.996,
+       15.404
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_calf_near",
+     "source": "lean",
+     "rect": [
+      885,
+      517,
+      116,
+      269
+     ],
+     "scale": 0.082265,
+     "keep": "canvas",
+     "pivot": [
+      5.821,
+      2.766
+     ],
+     "anchors": {
+      "end": [
+       -2.099,
+       17.04
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_calf_far",
+     "source": "lean",
+     "rect": [
+      1262,
+      518,
+      99,
+      267
+     ],
+     "scale": 0.083411,
+     "keep": "canvas",
+     "pivot": [
+      4.129,
+      2.784
+     ],
+     "anchors": {
+      "end": [
+       -0.826,
+       17.149
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_foot_near",
+     "source": "lean",
+     "rect": [
+      119,
+      813,
+      199,
+      186
+     ],
+     "scale": 0.041415,
+     "keep": "canvas",
+     "pivot": [
+      2.39,
+      1.155
+     ],
+     "anchors": {
+      "end": [
+       3.791,
+       6.163
+      ],
+      "sole": [
+       0,
+       6.278
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_lean_foot_far",
+     "source": "lean",
+     "rect": [
+      485,
+      818,
+      202,
+      176
+     ],
+     "scale": 0.041415,
+     "keep": "canvas",
+     "pivot": [
+      2.175,
+      1.093
+     ],
+     "anchors": {
+      "end": [
+       4.099,
+       5.831
+      ],
+      "sole": [
+       0,
+       5.941
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_torso",
+     "source": "heavy",
+     "rect": [
+      126,
+      11,
+      218,
+      258
+     ],
+     "scale": 0.0787,
+     "keep": "canvas",
+     "pivot": [
+      9.093,
+      1.218
+     ],
+     "anchors": {
+      "end": [
+       0.686,
+       17.665
+      ],
+      "shoulder_near": [
+       -5.662,
+       3.858
+      ],
+      "shoulder_far": [
+       5.49,
+       3.655
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_pelvis",
+     "source": "heavy",
+     "rect": [
+      469,
+      32,
+      226,
+      244
+     ],
+     "scale": 0.0762,
+     "keep": "canvas",
+     "pivot": [
+      8.611,
+      1.301
+     ],
+     "anchors": {
+      "end": [
+       0.0,
+       16.362
+      ],
+      "hip_near": [
+       -2.928,
+       6.136
+      ],
+      "hip_far": [
+       3.789,
+       5.764
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_arm_near",
+     "source": "heavy",
+     "rect": [
+      868,
+      18,
+      152,
+      237
+     ],
+     "scale": 0.059217,
+     "keep": "canvas",
+     "pivot": [
+      5.941,
+      2.386
+     ],
+     "anchors": {
+      "end": [
+       -3.42,
+       10.105
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_arm_far",
+     "source": "heavy",
+     "rect": [
+      1253,
+      22,
+      128,
+      232
+     ],
+     "scale": 0.061318,
+     "keep": "canvas",
+     "pivot": [
+      5.18,
+      2.418
+     ],
+     "anchors": {
+      "end": [
+       -2.983,
+       10.243
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_forearm_near",
+     "source": "heavy",
+     "rect": [
+      149,
+      280,
+      115,
+      218
+     ],
+     "scale": 0.05166,
+     "keep": "canvas",
+     "pivot": [
+      2.852,
+      1.014
+     ],
+     "anchors": {
+      "end": [
+       1.069,
+       9.235
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_forearm_far",
+     "source": "heavy",
+     "rect": [
+      518,
+      288,
+      113,
+      207
+     ],
+     "scale": 0.054733,
+     "keep": "canvas",
+     "pivot": [
+      2.659,
+      1.02
+     ],
+     "anchors": {
+      "end": [
+       1.484,
+       9.177
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_hand_open",
+     "source": "heavy",
+     "rect": [
+      880,
+      296,
+      146,
+      200
+     ],
+     "scale": 0.042672,
+     "keep": "canvas",
+     "pivot": [
+      1.682,
+      1.109
+     ],
+     "anchors": {
+      "end": [
+       1.744,
+       6.571
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_hand_grip",
+     "source": "heavy",
+     "rect": [
+      1256,
+      310,
+      153,
+      162
+     ],
+     "scale": 0.042672,
+     "keep": "canvas",
+     "pivot": [
+      1.632,
+      1.383
+     ],
+     "anchors": {
+      "end": [
+       3.199,
+       2.489
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_hand_fist",
+     "source": "heavy",
+     "rect": [
+      845,
+      828,
+      165,
+      153
+     ],
+     "scale": 0.042672,
+     "keep": "canvas",
+     "pivot": [
+      1.76,
+      1.306
+     ],
+     "anchors": {
+      "end": [
+       3.168,
+       3.264
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_hand_point",
+     "source": "heavy",
+     "rect": [
+      1204,
+      843,
+      241,
+      128
+     ],
+     "scale": 0.042672,
+     "keep": "canvas",
+     "pivot": [
+      1.028,
+      1.639
+     ],
+     "anchors": {
+      "end": [
+       8.741,
+       0.0
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_thigh_near",
+     "source": "heavy",
+     "rect": [
+      122,
+      509,
+      185,
+      281
+     ],
+     "scale": 0.068398,
+     "keep": "canvas",
+     "pivot": [
+      7.339,
+      1.345
+     ],
+     "anchors": {
+      "end": [
+       -2.974,
+       15.568
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_thigh_far",
+     "source": "heavy",
+     "rect": [
+      501,
+      510,
+      158,
+      280
+     ],
+     "scale": 0.068797,
+     "keep": "canvas",
+     "pivot": [
+      5.761,
+      1.156
+     ],
+     "anchors": {
+      "end": [
+       -1.304,
+       15.796
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_calf_near",
+     "source": "heavy",
+     "rect": [
+      861,
+      518,
+      138,
+      269
+     ],
+     "scale": 0.077167,
+     "keep": "canvas",
+     "pivot": [
+      6.496,
+      2.595
+     ],
+     "anchors": {
+      "end": [
+       -2.343,
+       15.984
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_calf_far",
+     "source": "heavy",
+     "rect": [
+      1252,
+      518,
+      127,
+      271
+     ],
+     "scale": 0.077273,
+     "keep": "canvas",
+     "pivot": [
+      4.907,
+      2.618
+     ],
+     "anchors": {
+      "end": [
+       -0.981,
+       16.125
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_foot_near",
+     "source": "heavy",
+     "rect": [
+      104,
+      812,
+      227,
+      187
+     ],
+     "scale": 0.04191,
+     "keep": "canvas",
+     "pivot": [
+      2.759,
+      1.176
+     ],
+     "anchors": {
+      "end": [
+       4.376,
+       6.27
+      ],
+      "sole": [
+       0,
+       6.387
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_heavy_foot_far",
+     "source": "heavy",
+     "rect": [
+      469,
+      814,
+      237,
+      181
+     ],
+     "scale": 0.04191,
+     "keep": "canvas",
+     "pivot": [
+      2.582,
+      1.138
+     ],
+     "anchors": {
+      "end": [
+       4.867,
+       6.069
+      ],
+      "sole": [
+       0,
+       6.182
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_torso",
+     "source": "clothed",
+     "rect": [
+      121,
+      15,
+      191,
+      251
+     ],
+     "scale": 0.073994,
+     "keep": "canvas",
+     "pivot": [
+      7.49,
+      1.114
+     ],
+     "anchors": {
+      "end": [
+       0.565,
+       16.158
+      ],
+      "shoulder_near": [
+       -4.523,
+       3.9
+      ],
+      "shoulder_far": [
+       4.664,
+       3.529
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_pelvis",
+     "source": "clothed",
+     "rect": [
+      469,
+      32,
+      197,
+      228
+     ],
+     "scale": 0.073696,
+     "keep": "canvas",
+     "pivot": [
+      7.259,
+      1.176
+     ],
+     "anchors": {
+      "end": [
+       0.0,
+       14.786
+      ],
+      "hip_near": [
+       -2.468,
+       5.545
+      ],
+      "hip_far": [
+       3.194,
+       5.209
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_arm_near",
+     "source": "clothed",
+     "rect": [
+      864,
+      19,
+      150,
+      229
+     ],
+     "scale": 0.06121,
+     "keep": "canvas",
+     "pivot": [
+      6.06,
+      2.383
+     ],
+     "anchors": {
+      "end": [
+       -3.489,
+       10.092
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_arm_far",
+     "source": "clothed",
+     "rect": [
+      1241,
+      28,
+      133,
+      221
+     ],
+     "scale": 0.06396,
+     "keep": "canvas",
+     "pivot": [
+      5.614,
+      2.403
+     ],
+     "anchors": {
+      "end": [
+       -3.233,
+       10.177
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_forearm_near",
+     "source": "clothed",
+     "rect": [
+      156,
+      288,
+      87,
+      205
+     ],
+     "scale": 0.055678,
+     "keep": "canvas",
+     "pivot": [
+      2.325,
+      1.027
+     ],
+     "anchors": {
+      "end": [
+       0.872,
+       9.359
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_forearm_far",
+     "source": "clothed",
+     "rect": [
+      523,
+      290,
+      92,
+      202
+     ],
+     "scale": 0.056934,
+     "keep": "canvas",
+     "pivot": [
+      2.252,
+      1.035
+     ],
+     "anchors": {
+      "end": [
+       1.257,
+       9.316
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_hand_open",
+     "source": "clothed",
+     "rect": [
+      874,
+      296,
+      126,
+      194
+     ],
+     "scale": 0.039104,
+     "keep": "canvas",
+     "pivot": [
+      1.33,
+      0.986
+     ],
+     "anchors": {
+      "end": [
+       1.38,
+       5.841
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_hand_grip",
+     "source": "clothed",
+     "rect": [
+      1258,
+      313,
+      136,
+      155
+     ],
+     "scale": 0.039104,
+     "keep": "canvas",
+     "pivot": [
+      1.33,
+      1.212
+     ],
+     "anchors": {
+      "end": [
+       2.606,
+       2.182
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_hand_fist",
+     "source": "clothed",
+     "rect": [
+      849,
+      832,
+      138,
+      140
+     ],
+     "scale": 0.039104,
+     "keep": "canvas",
+     "pivot": [
+      1.349,
+      1.095
+     ],
+     "anchors": {
+      "end": [
+       2.428,
+       2.737
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_hand_point",
+     "source": "clothed",
+     "rect": [
+      1205,
+      846,
+      213,
+      112
+     ],
+     "scale": 0.039104,
+     "keep": "canvas",
+     "pivot": [
+      0.833,
+      1.314
+     ],
+     "anchors": {
+      "end": [
+       7.08,
+       0.0
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_thigh_near",
+     "source": "clothed",
+     "rect": [
+      126,
+      515,
+      144,
+      273
+     ],
+     "scale": 0.068912,
+     "keep": "canvas",
+     "pivot": [
+      5.756,
+      1.317
+     ],
+     "anchors": {
+      "end": [
+       -2.332,
+       15.239
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_thigh_far",
+     "source": "clothed",
+     "rect": [
+      510,
+      516,
+      121,
+      269
+     ],
+     "scale": 0.069738,
+     "keep": "canvas",
+     "pivot": [
+      4.472,
+      1.126
+     ],
+     "anchors": {
+      "end": [
+       -1.013,
+       15.383
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_calf_near",
+     "source": "clothed",
+     "rect": [
+      870,
+      516,
+      117,
+      271
+     ],
+     "scale": 0.078687,
+     "keep": "canvas",
+     "pivot": [
+      5.616,
+      2.666
+     ],
+     "anchors": {
+      "end": [
+       -2.025,
+       16.42
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_calf_far",
+     "source": "clothed",
+     "rect": [
+      1251,
+      516,
+      105,
+      271
+     ],
+     "scale": 0.079183,
+     "keep": "canvas",
+     "pivot": [
+      4.157,
+      2.682
+     ],
+     "anchors": {
+      "end": [
+       -0.831,
+       16.523
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_foot_near",
+     "source": "clothed",
+     "rect": [
+      99,
+      815,
+      204,
+      183
+     ],
+     "scale": 0.042112,
+     "keep": "canvas",
+     "pivot": [
+      2.491,
+      1.156
+     ],
+     "anchors": {
+      "end": [
+       3.952,
+       6.165
+      ],
+      "sole": [
+       0,
+       6.281
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_clothed_foot_far",
+     "source": "clothed",
+     "rect": [
+      465,
+      817,
+      202,
+      177
+     ],
+     "scale": 0.042112,
+     "keep": "canvas",
+     "pivot": [
+      2.212,
+      1.118
+     ],
+     "anchors": {
+      "end": [
+       4.168,
+       5.963
+      ],
+      "sole": [
+       0,
+       6.075
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_head_tousled",
+     "source": "heads",
+     "rect": [
+      88,
+      23,
+      230,
+      294
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      4.33,
+      10.348
+     ],
+     "anchors": {
+      "brow": [
+       4.676,
+       -5.802
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_head_ginger",
+     "source": "heads",
+     "rect": [
+      475,
+      30,
+      205,
+      287
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      3.897,
+      10.045
+     ],
+     "anchors": {
+      "brow": [
+       4.46,
+       -6.062
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_head_curly",
+     "source": "heads",
+     "rect": [
+      855,
+      31,
+      204,
+      286
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      4.113,
+      10.002
+     ],
+     "anchors": {
+      "brow": [
+       4.33,
+       -6.062
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_head_longbeard",
+     "source": "heads",
+     "rect": [
+      1230,
+      21,
+      230,
+      296
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      3.983,
+      10.435
+     ],
+     "anchors": {
+      "brow": [
+       5.109,
+       -6.495
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_head_shaved",
+     "source": "heads",
+     "rect": [
+      96,
+      371,
+      203,
+      279
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      4.07,
+      9.829
+     ],
+     "anchors": {
+      "brow": [
+       4.2,
+       -6.841
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_head_greying",
+     "source": "heads",
+     "rect": [
+      463,
+      363,
+      215,
+      289
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      4.416,
+      10.262
+     ],
+     "anchors": {
+      "brow": [
+       4.46,
+       -6.235
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_head_shortbeard",
+     "source": "heads",
+     "rect": [
+      842,
+      369,
+      233,
+      282
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      4.027,
+      9.915
+     ],
+     "anchors": {
+      "brow": [
+       5.326,
+       -6.495
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_head_dark",
+     "source": "heads",
+     "rect": [
+      1229,
+      362,
+      234,
+      291
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      4.719,
+      10.305
+     ],
+     "anchors": {
+      "brow": [
+       4.416,
+       -6.668
+      ]
+     },
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_bandana_pale",
+     "source": "heads",
+     "rect": [
+      60,
+      745,
+      259,
+      235
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      10.911,
+      2.381
+     ],
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_bandana_red",
+     "source": "heads",
+     "rect": [
+      442,
+      722,
+      258,
+      269
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      10.868,
+      3.637
+     ],
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_cap",
+     "source": "heads",
+     "rect": [
+      839,
+      734,
+      235,
+      164
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      9.829,
+      3.377
+     ],
+     "role": "rig_part"
+    },
+    {
+     "id": "imh_sash",
+     "source": "heads",
+     "rect": [
+      1219,
+      714,
+      253,
+      294
+     ],
+     "scale": 0.043298,
+     "keep": "canvas",
+     "pivot": [
+      5.455,
+      1.212
+     ],
+     "role": "rig_part"
+    }
+   ]
+  }
+ ]
+}

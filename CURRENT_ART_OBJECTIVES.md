@@ -18,6 +18,23 @@ Update this file whenever the author changes priorities, approves a sheet, packa
 
 All character art must match the approved illustrated Evan benchmark (`art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png`) in the project sources, plus the character's own approved identity, clothing, scale and palette. Full bodies, clear separation, clean transparent backgrounds, consistent anchors, separate effect layers where appropriate. Generate one requested animation sheet at a time for author approval; package approved sheets with manifests/instructions. Keep original bytes intact. No new combat stats or unapproved story beats.
 
+## Act II: Tulio's ship and the wreck (2026-12-29)
+
+Source approved and staged in Godot; **author review in the engine is pending**, so nothing here is DONE. Record: [integration](design/levels/act2/TULIO_SHIP_INTEGRATION.md); plan: [art plan](design/levels/act2/TULIO_SHIP_ART_PLAN.md) (from draft PR #50).
+
+| Package | Source | Processed | Integrated | Tested | Author review in engine |
+|---|---|---|---|---|---|
+| TS-01 ship, masts, sails, helm (MV-006) | approved | yes | yes | yes | pending |
+| TS-02 deck (BG-036), TS-03 below decks (BG-037) | approved | yes | yes | yes | pending |
+| TS-05 Tulio (CH-035, PT-002) | approved, frame 9 replaced by TS-05D-F09 | yes | narrative poses and six portraits | yes | pending |
+| TS-06 modular crew (NPC-005) | approved | yes | 3 bodies, 12 men, 14 motions | yes | pending |
+| TS-07B Couronne harbour (BG-031) | approved | yes, crosses and banners replaced by approved heraldry | yes | yes | pending |
+| TS-08 Evan and Emera on the rope | approved | yes | yes | yes | pending |
+| TS-09 beach and Blue Rose wreck (BG-039) | approved | yes | yes | yes | pending |
+
+- [ ] **DRAW, later:** archaic pistols (a code-drawn stand-in is in the crew's hands); Tulio's fencing and wind magic for B02 stay a separate package.
+- [ ] **CHECK:** Evan drawing with smoke in street clothes; Evan lifting the sword out of the wheel (nearest approved poses are used).
+
 ## Fang's Point finale: art complete (author, 2026-12-24)
 
 **No new Fang's Point art is requested.** Every beat from Xeras's entrance to the sea plays in the campaign level `fangs_point` with approved art; in-engine review found no gap that needs a drawing. **Author review of the staging is pending**, so nothing here is DONE. Record: [Fang's Point integration](design/levels/fangs_point/INTEGRATION.md); in-engine frames: [finale](design/levels/fangs_point/finale_2026_12_24_review.webp), [split and descent](design/levels/fangs_point/continuation_2026_12_24_review.webp).

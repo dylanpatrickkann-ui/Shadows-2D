@@ -4,7 +4,8 @@
     python tools/crop_portraits.py art/requests/rose_portraits.json
 
 Manifest (shadows2d.portrait_crops/1): "source", "library", "cells": [{"id", "rect": [x, y, w, h], "status", "notes",
-"source" (optional per-cell board)}]; optional "matte": {"alpha": [lo, hi]} for RGBA boards.
+"source" (optional per-cell board)}]; optional "matte": {"alpha": [lo, hi]} for RGBA boards, {"magenta": px of edge despill}
+for boards on a flat magenta backing.
 Writes <library>/<id>.png at source resolution, <library>/portraits.json (provenance) and <library>/contact.png.
 Labels printed on the board are excluded by the rects. The source board is only read.
 """
@@ -21,6 +22,11 @@ def load_board(path, matte):
     """RGB as before; with "matte": {"alpha": [lo, hi]} an RGBA board keeps its cleaned alpha (haze below lo dropped)."""
     if not matte:
         return Image.open(path).convert('RGB')
+    if 'magenta' in matte:
+        import numpy as np
+        from build_board_atlas import apply_matte
+        rgb, a = apply_matte(np.asarray(Image.open(path).convert('RGB')), {'matte': 'magenta', 'despill_edge': matte['magenta']})
+        return Image.fromarray(np.dstack([rgb * (a[..., None] > 0), a * 255]).clip(0, 255).astype(np.uint8), 'RGBA')
     lo, hi = matte['alpha']
     im = Image.open(path).convert('RGBA')
     im.putalpha(im.getchannel('A').point([round(255 * min(1, max(0, (v - lo) / (hi - lo)))) for v in range(256)]))

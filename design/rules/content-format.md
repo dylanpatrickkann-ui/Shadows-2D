@@ -301,6 +301,15 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
   `catch_up`, `follower`, `encounter`: same references.
 - Room `floor.walk_top`: the highest walkable line when the painted floor starts higher than people may walk.
 
+## Ships, ropes and modular people (2026-12-29; all optional, absent = old behaviour; Godot only)
+- Room `vessels`: `[{id, props: ["ts_*"], actors, pivot: {x, y}, sway: {h, rot, period}, rot, scale}]`. All parts and the people aboard share one transform, in play and in scenes.
+- Room `rigging`: `{id, kind, ...}`. `rope`: `from` / `to` are a point `{x, y, h}` or a place on a prop `{prop, x, h}`; `slack`, `width`, `depth`, `water`, `if`.
+  `foam`: a waterline between two points. `prints`: footprints. Ropes end on moving parts and follow them.
+- Prop `cloth`: a sail as a mesh held at its edges; it swells and slackens.
+- NPC and cinematic pose `motion`: a motion of `content/rigs/<rig>.rig.json` for a person of `content/rigs/*.people.json` (body, head, colours, cap, held thing).
+- Atlas frames may carry `contacts` (hands, ankle), written by `tools/build_board_atlas.py`. A person on a rope is placed so that these touch it.
+- Check: `python tools/rigfx.py check`, `engine/godot/tests/ships.gd`. Example: `act2_tulio_ship_escape`, room `ts_deck`.
+
 ## Haven morning additions (2026-12-19; all optional, absent = old behaviour)
 - Level `player.entry_from`: `{"<level id>": {"room", "spawn", "cinematic"}}`: where this level starts when that level hands over to it
   as a fresh start (the opening resumes at Alex's alarm after `haven_morning`).

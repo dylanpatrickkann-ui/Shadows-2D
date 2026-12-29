@@ -47,8 +47,14 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
-    "outside_fill": "#0d0c10"
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 96,
+     "w": 760,
+     "h": 264
+    },
+    "outside_fill": "#0a0709"
    },
    "spawns": {
     "start": {
@@ -69,48 +75,272 @@
    },
    "background": [
     {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#3b3026",
-      "stripe": "#4a3c2e"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 760,
-      "h": 196
-     },
-     "notes": "greybox wall"
-    },
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#5a4632"
-     },
-     "notes": "greybox floor"
+     "sprite": "tsd_floor",
+     "floor": true
     }
    ],
    "props": [
     {
+     "id": "ts_c_wall0",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 161.3,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_c_wall1",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 477.9,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_c_wall2",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 794.6,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_c_rib0",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 4,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": false
+    },
+    {
+     "id": "ts_c_rib1",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 253.3,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": false
+    },
+    {
+     "id": "ts_c_rib2",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 506.7,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": true
+    },
+    {
+     "id": "ts_c_rib3",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 756,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": true
+    },
+    {
+     "id": "ts_c_beam0",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 149,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_c_beam1",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 441,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_c_beam2",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 733,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
      "id": "ts_escape_smoke",
+     "sprite": "tsd_lantern",
      "pos": {
       "x": 235,
-      "y": 304
+      "y": 214
+     },
+     "elev": 58,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 3.1,
+      "range_x": 0,
+      "sway": 0.14,
+      "pivot": "top"
+     },
+     "notes": "the lantern whose smoke he draws in; low enough to walk into"
+    },
+    {
+     "id": "ts_c_smoke",
+     "sprite": "imp_fx_smoke_00",
+     "anim": "smoke",
+     "anims": {
+      "smoke": {
+       "frames": [
+        "imp_fx_smoke_00",
+        "imp_fx_smoke_01",
+        "imp_fx_smoke_02",
+        "imp_fx_smoke_03",
+        "imp_fx_smoke_04",
+        "imp_fx_smoke_05"
+       ],
+       "fps": 5,
+       "mode": "loop"
+      }
+     },
+     "pos": {
+      "x": 235,
+      "y": 214
+     },
+     "elev": 60,
+     "scale": 0.5,
+     "solid": false,
+     "sort_offset": 1
+    },
+    {
+     "id": "ts_c_ringplate",
+     "sprite": "tsd_ringplate",
+     "pos": {
+      "x": 96,
+      "y": 193
+     },
+     "elev": 62,
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_c_ringplate_b",
+     "sprite": "tsd_ringplate",
+     "pos": {
+      "x": 172,
+      "y": 193
+     },
+     "elev": 62,
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_c_hammock",
+     "sprite": "tsd_hammock",
+     "pos": {
+      "x": 134,
+      "y": 206
+     },
+     "elev": 56,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 4.3,
+      "range_x": 0,
+      "sway": 0.03,
+      "pivot": "top"
+     }
+    },
+    {
+     "id": "ts_c_post",
+     "sprite": "tsd_post",
+     "pos": {
+      "x": 400,
+      "y": 212
+     },
+     "solid": true,
+     "height": 90,
+     "footprint": {
+      "x": 394,
+      "y": 242,
+      "w": 1,
+      "h": 1
+     }
+    },
+    {
+     "id": "ts_c_frame",
+     "sprite": "tsd_doorway",
+     "pos": {
+      "x": 330,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_c_door",
+     "sprite": "tsd_door_shut",
+     "pos": {
+      "x": 330,
+      "y": 233.4
      },
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "lantern smoke"
+     "states": [
+      {
+       "if": {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "lock",
+         "done": true
+        }
+       },
+       "sprite": "tsd_door_open"
+      },
+      {
+       "if": {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "lock",
+         "done": false
+        }
+       },
+       "sprite": "tsd_door_shut"
+      }
+     ]
     },
     {
      "id": "ts_escape_lock",
      "pos": {
-      "x": 330,
-      "y": 304
+      "x": 341,
+      "y": 234.4
      },
+     "elev": 25,
      "solid": false,
+     "sprite": "tsd_bolt_shut",
      "if": {
       "all": [
        {
@@ -135,9 +365,6 @@
        }
       ]
      },
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "cell lock",
      "tags": [
       "telekinesis"
      ],
@@ -157,6 +384,76 @@
         }
        }
       ]
+     }
+    },
+    {
+     "id": "ts_c_bolt_open",
+     "pos": {
+      "x": 341,
+      "y": 234.4
+     },
+     "elev": 25,
+     "solid": false,
+     "sprite": "tsd_bolt_open",
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "lock",
+       "done": true
+      }
+     }
+    },
+    {
+     "id": "ts_c_store_a",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 520,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_c_store_b",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 560,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_c_store_c",
+     "sprite": "imp_store_sack_tied",
+     "pos": {
+      "x": 488,
+      "y": 218
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_c_coil",
+     "sprite": "tsd_coil",
+     "pos": {
+      "x": 596,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_c_lantern_b",
+     "sprite": "tsd_lantern",
+     "pos": {
+      "x": 620,
+      "y": 214
+     },
+     "elev": 62,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 3.1,
+      "phase": 6.2,
+      "range_x": 0,
+      "sway": 0.13,
+      "pivot": "top"
      }
     }
    ],
@@ -183,10 +480,10 @@
     {
      "id": "escape_smoke",
      "area": {
-      "x": 209,
-      "y": 284,
-      "w": 52,
-      "h": 44
+      "x": 205,
+      "y": 242,
+      "w": 60,
+      "h": 46
      },
      "on": "interact",
      "once": false,
@@ -286,7 +583,91 @@
      "locked_bark": "Locked."
     }
    ],
-   "notes": "GREYBOX (2.07). Scenery: greybox (ship). Generated by tools/layout_act2_campaign.py."
+   "notes": "2.07, the cell: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned. The words are still placeholders.",
+   "lighting": {
+    "ambient": "#8d7f86",
+    "influence": {
+     "background": 1,
+     "characters": 0.9,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 235,
+       "y": 214,
+       "h": 76
+      },
+      "radius": 170,
+      "color": "#ffbf73",
+      "intensity": 0.95,
+      "falloff": "smooth",
+      "glow": 0.55,
+      "flicker": {
+       "amount": 0.12,
+       "speed": 5,
+       "seed": 1
+      }
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 620,
+       "y": 214,
+       "h": 76
+      },
+      "radius": 140,
+      "color": "#ffbf73",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "glow": 0.55,
+      "flicker": {
+       "amount": 0.12,
+       "speed": 5,
+       "seed": 2
+      }
+     }
+    ],
+    "notes": "DRAFT. Below decks: lantern light only."
+   },
+   "rigging": [
+    {
+     "id": "ts_c_hook",
+     "kind": "rope",
+     "from": {
+      "x": 235,
+      "y": 214,
+      "h": 84
+     },
+     "to": {
+      "x": 235,
+      "y": 214,
+      "h": 58
+     },
+     "slack": 0,
+     "width": 1.3,
+     "depth": 212
+    },
+    {
+     "id": "ts_c_hook_b",
+     "kind": "rope",
+     "from": {
+      "x": 620,
+      "y": 214,
+      "h": 88
+     },
+     "to": {
+      "x": 620,
+      "y": 214,
+      "h": 62
+     },
+     "slack": 0,
+     "width": 1.3,
+     "depth": 212
+    }
+   ]
   },
   {
    "id": "ts_hold",
@@ -302,8 +683,14 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
-    "outside_fill": "#0d0c10"
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 96,
+     "w": 1300,
+     "h": 264
+    },
+    "outside_fill": "#0a0709"
    },
    "spawns": {
     "start": {
@@ -332,51 +719,554 @@
    },
    "background": [
     {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#3b3026",
-      "stripe": "#4a3c2e"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 1300,
-      "h": 196
-     },
-     "notes": "greybox wall"
-    },
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#5a4632"
-     },
-     "notes": "greybox floor"
+     "sprite": "tsd_floor",
+     "floor": true
     }
    ],
    "props": [
     {
+     "id": "ts_h_wall0",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 161.3,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_wall1",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 477.9,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_wall2",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 794.6,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_wall3",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 1111.2,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_wall4",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 1427.8,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_rib0",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 4,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": false
+    },
+    {
+     "id": "ts_h_rib1",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 325.0,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": false
+    },
+    {
+     "id": "ts_h_rib2",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 650.0,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": false
+    },
+    {
+     "id": "ts_h_rib3",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 975.0,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": true
+    },
+    {
+     "id": "ts_h_rib4",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 1296,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": true
+    },
+    {
+     "id": "ts_h_beam0",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 149,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_beam1",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 441,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_beam2",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 733,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_beam3",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 1025,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_h_beam4",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 1317,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
      "id": "ts_hold_way_emcell",
-     "sprite": "wld_trail_signpost",
+     "sprite": "tsd_doorway",
+     "pos": {
+      "x": 190,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_door",
+     "sprite": "tsd_door_open",
+     "pos": {
+      "x": 172,
+      "y": 233.4
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_l0",
+     "sprite": "tsd_lantern",
      "pos": {
       "x": 224,
+      "y": 214
+     },
+     "elev": 62,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 3.1,
+      "phase": 2.24,
+      "range_x": 0,
+      "sway": 0.13,
+      "pivot": "top"
+     }
+    },
+    {
+     "id": "ts_h_l1",
+     "sprite": "tsd_lantern",
+     "pos": {
+      "x": 620,
+      "y": 214
+     },
+     "elev": 50,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 3.1,
+      "phase": 6.2,
+      "range_x": 0,
+      "sway": 0.13,
+      "pivot": "top"
+     },
+     "notes": "hangs low: the one his precognition warns him of"
+    },
+    {
+     "id": "ts_h_l2",
+     "sprite": "tsd_lantern",
+     "pos": {
+      "x": 980,
+      "y": 214
+     },
+     "elev": 62,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 3.1,
+      "phase": 9.8,
+      "range_x": 0,
+      "sway": 0.13,
+      "pivot": "top"
+     }
+    },
+    {
+     "id": "ts_h_l3",
+     "sprite": "tsd_lantern",
+     "pos": {
+      "x": 1230,
+      "y": 214
+     },
+     "elev": 62,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 3.1,
+      "phase": 12.3,
+      "range_x": 0,
+      "sway": 0.13,
+      "pivot": "top"
+     }
+    },
+    {
+     "id": "ts_h_keg0",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 1040,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_keg1",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 1062,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_keg2",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 1084,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_keg3",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 1106,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_keg4",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 1128,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_keg5",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 1150,
+      "y": 220
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_keg6",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 1172,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_cradle0",
+     "sprite": "imp_store_barrel_on_cradle",
+     "pos": {
+      "x": 1006,
+      "y": 204
+     },
+     "elev": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_h_cradle1",
+     "sprite": "imp_store_barrel_on_cradle",
+     "pos": {
+      "x": 1072,
+      "y": 204
+     },
+     "elev": 22,
+     "solid": false
+    },
+    {
+     "id": "ts_h_cradle2",
+     "sprite": "imp_store_barrel_on_cradle",
+     "pos": {
+      "x": 1140,
+      "y": 204
+     },
+     "elev": 22,
+     "solid": false
+    },
+    {
+     "id": "ts_h_hide_a",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 446,
+      "y": 244
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_hide_a2",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 476,
       "y": 240
      },
      "solid": false
+    },
+    {
+     "id": "ts_h_hide_a3",
+     "sprite": "imp_store_sack_tied",
+     "pos": {
+      "x": 506,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_hide_b",
+     "sprite": "imp_store_barrel_open",
+     "pos": {
+      "x": 724,
+      "y": 242
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_hide_b2",
+     "sprite": "imp_store_crate_open",
+     "pos": {
+      "x": 756,
+      "y": 244
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_hide_b3",
+     "sprite": "tsd_coil",
+     "pos": {
+      "x": 790,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_stairs",
+     "sprite": "tsd_stairs",
+     "pos": {
+      "x": 1236,
+      "y": 232
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_h_post0",
+     "sprite": "tsd_post",
+     "pos": {
+      "x": 650,
+      "y": 210
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_post1",
+     "sprite": "tsd_post",
+     "pos": {
+      "x": 900,
+      "y": 210
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_h_board00",
+     "sprite": "tsd_board_loose",
+     "pos": {
+      "x": 327,
+      "y": 262
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
+    },
+    {
+     "id": "ts_h_board01",
+     "sprite": "tsd_board_broken",
+     "pos": {
+      "x": 327,
+      "y": 292
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
+    },
+    {
+     "id": "ts_h_board02",
+     "sprite": "tsd_board_loose",
+     "pos": {
+      "x": 327,
+      "y": 322
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
+    },
+    {
+     "id": "ts_h_board10",
+     "sprite": "tsd_board_loose",
+     "pos": {
+      "x": 587,
+      "y": 262
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
+    },
+    {
+     "id": "ts_h_board11",
+     "sprite": "tsd_board_broken",
+     "pos": {
+      "x": 587,
+      "y": 292
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
+    },
+    {
+     "id": "ts_h_board12",
+     "sprite": "tsd_board_loose",
+     "pos": {
+      "x": 587,
+      "y": 322
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
+    },
+    {
+     "id": "ts_h_board20",
+     "sprite": "tsd_board_loose",
+     "pos": {
+      "x": 887,
+      "y": 262
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
+    },
+    {
+     "id": "ts_h_board21",
+     "sprite": "tsd_board_broken",
+     "pos": {
+      "x": 887,
+      "y": 292
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
+    },
+    {
+     "id": "ts_h_board22",
+     "sprite": "tsd_board_loose",
+     "pos": {
+      "x": 887,
+      "y": 322
+     },
+     "solid": false,
+     "sort_offset": -40,
+     "scale": 0.62
     }
    ],
    "npcs": [
     {
      "id": "ts_drunk",
-     "character": "civ_calais_04",
+     "character": "crew_drunk",
      "name": "Drunk crewman",
      "pos": {
       "x": 980,
       "y": 276
      },
      "facing": "left",
-     "anim": "idle",
+     "anim": "drunk",
      "dialogue": "a2d_ts_drunk"
     }
    ],
@@ -506,7 +1396,179 @@
     ],
     "reset": true
    },
-   "notes": "GREYBOX (2.07). Scenery: greybox (ship). Stealth with Precognition: it shows hazards and turns before they happen. Generated by tools/layout_act2_campaign.py."
+   "notes": "2.07, the hold: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned. The words are still placeholders.",
+   "lighting": {
+    "ambient": "#8d7f86",
+    "influence": {
+     "background": 1,
+     "characters": 0.9,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 224,
+       "y": 214,
+       "h": 76
+      },
+      "radius": 170,
+      "color": "#ffbf73",
+      "intensity": 0.8,
+      "falloff": "smooth",
+      "glow": 0.55,
+      "flicker": {
+       "amount": 0.12,
+       "speed": 5,
+       "seed": 1
+      }
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 620,
+       "y": 214,
+       "h": 76
+      },
+      "radius": 150,
+      "color": "#ffbf73",
+      "intensity": 0.95,
+      "falloff": "smooth",
+      "glow": 0.55,
+      "flicker": {
+       "amount": 0.12,
+       "speed": 5,
+       "seed": 2
+      }
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 980,
+       "y": 214,
+       "h": 76
+      },
+      "radius": 170,
+      "color": "#ffbf73",
+      "intensity": 0.95,
+      "falloff": "smooth",
+      "glow": 0.55,
+      "flicker": {
+       "amount": 0.12,
+       "speed": 5,
+       "seed": 3
+      }
+     },
+     {
+      "id": "lamp_3",
+      "at": {
+       "x": 1230,
+       "y": 214,
+       "h": 76
+      },
+      "radius": 130,
+      "color": "#ffbf73",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.55,
+      "flicker": {
+       "amount": 0.12,
+       "speed": 5,
+       "seed": 4
+      }
+     }
+    ],
+    "notes": "DRAFT. Below decks: lantern light only."
+   },
+   "rigging": [
+    {
+     "id": "ts_h_k0",
+     "kind": "rope",
+     "from": {
+      "x": 224,
+      "y": 214,
+      "h": 88
+     },
+     "to": {
+      "x": 224,
+      "y": 214,
+      "h": 62
+     },
+     "slack": 0,
+     "width": 1.3,
+     "depth": 212
+    },
+    {
+     "id": "ts_h_k1",
+     "kind": "rope",
+     "from": {
+      "x": 620,
+      "y": 214,
+      "h": 76
+     },
+     "to": {
+      "x": 620,
+      "y": 214,
+      "h": 50
+     },
+     "slack": 0,
+     "width": 1.3,
+     "depth": 212
+    },
+    {
+     "id": "ts_h_k2",
+     "kind": "rope",
+     "from": {
+      "x": 980,
+      "y": 214,
+      "h": 88
+     },
+     "to": {
+      "x": 980,
+      "y": 214,
+      "h": 62
+     },
+     "slack": 0,
+     "width": 1.3,
+     "depth": 212
+    },
+    {
+     "id": "ts_h_k3",
+     "kind": "rope",
+     "from": {
+      "x": 1230,
+      "y": 214,
+      "h": 88
+     },
+     "to": {
+      "x": 1230,
+      "y": 214,
+      "h": 62
+     },
+     "slack": 0,
+     "width": 1.3,
+     "depth": 212
+    }
+   ],
+   "triggers": [
+    {
+     "id": "below",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
+      "h": 104
+     },
+     "once": true,
+     "until_ready": true,
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "ts_emcell",
@@ -522,8 +1584,14 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
-    "outside_fill": "#0d0c10"
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 96,
+     "w": 760,
+     "h": 264
+    },
+    "outside_fill": "#0a0709"
    },
    "spawns": {
     "start": {
@@ -544,27 +1612,8 @@
    },
    "background": [
     {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#3b3026",
-      "stripe": "#4a3c2e"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 760,
-      "h": 196
-     },
-     "notes": "greybox wall"
-    },
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#5a4632"
-     },
-     "notes": "greybox floor"
+     "sprite": "tsd_floor",
+     "floor": true
     }
    ],
    "npcs": [
@@ -595,7 +1644,305 @@
      "to_spawn": "from_emcell"
     }
    ],
-   "notes": "GREYBOX (2.07). Scenery: greybox (ship). Generated by tools/layout_act2_campaign.py."
+   "notes": "2.07, the nicer cell: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned. The words are still placeholders.",
+   "lighting": {
+    "ambient": "#a39488",
+    "influence": {
+     "background": 1,
+     "characters": 0.9,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 300,
+       "y": 214,
+       "h": 76
+      },
+      "radius": 200,
+      "color": "#ffbf73",
+      "intensity": 1.05,
+      "falloff": "smooth",
+      "glow": 0.55,
+      "flicker": {
+       "amount": 0.12,
+       "speed": 5,
+       "seed": 1
+      }
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 560,
+       "y": 214,
+       "h": 76
+      },
+      "radius": 170,
+      "color": "#ffbf73",
+      "intensity": 0.7,
+      "falloff": "smooth",
+      "glow": 0.55,
+      "flicker": {
+       "amount": 0.12,
+       "speed": 5,
+       "seed": 2
+      }
+     }
+    ],
+    "notes": "DRAFT. Below decks: lantern light only."
+   },
+   "props": [
+    {
+     "id": "ts_e_wall0",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 161.3,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_e_wall1",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 477.9,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_e_wall2",
+     "sprite": "tsd_wall",
+     "pos": {
+      "x": 794.6,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_e_rib0",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 4,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": false
+    },
+    {
+     "id": "ts_e_rib1",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 253.3,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": false
+    },
+    {
+     "id": "ts_e_rib2",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 506.7,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": true
+    },
+    {
+     "id": "ts_e_rib3",
+     "sprite": "tsd_rib",
+     "pos": {
+      "x": 756,
+      "y": 193
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall",
+     "flip_x": true
+    },
+    {
+     "id": "ts_e_beam0",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 149,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_e_beam1",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 441,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_e_beam2",
+     "sprite": "tsd_beam",
+     "pos": {
+      "x": 733,
+      "y": 112
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "ts_e_cot",
+     "sprite": "imp_bed_officer_cot",
+     "pos": {
+      "x": 250,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_e_desk",
+     "sprite": "imp_furn_portable_writing_desk",
+     "pos": {
+      "x": 400,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_e_drawers",
+     "sprite": "tsd_drawers",
+     "pos": {
+      "x": 478,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_e_lamp",
+     "sprite": "imp_light_oil_lantern",
+     "pos": {
+      "x": 478,
+      "y": 214.5
+     },
+     "elev": 30,
+     "solid": false
+    },
+    {
+     "id": "ts_e_frame",
+     "sprite": "tsd_doorway",
+     "pos": {
+      "x": 60,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_e_door",
+     "sprite": "tsd_door_open",
+     "pos": {
+      "x": 42,
+      "y": 233.4
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_e_l0",
+     "sprite": "tsd_lantern",
+     "pos": {
+      "x": 300,
+      "y": 214
+     },
+     "elev": 62,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 3.1,
+      "phase": 3.0,
+      "range_x": 0,
+      "sway": 0.13,
+      "pivot": "top"
+     }
+    },
+    {
+     "id": "ts_e_l1",
+     "sprite": "tsd_lantern",
+     "pos": {
+      "x": 560,
+      "y": 214
+     },
+     "elev": 62,
+     "solid": false,
+     "ambient_motion": {
+      "period_s": 3.1,
+      "phase": 5.6,
+      "range_x": 0,
+      "sway": 0.13,
+      "pivot": "top"
+     }
+    },
+    {
+     "id": "ts_e_post",
+     "sprite": "tsd_post",
+     "pos": {
+      "x": 640,
+      "y": 210
+     },
+     "solid": false
+    }
+   ],
+   "rigging": [
+    {
+     "id": "ts_e_k0",
+     "kind": "rope",
+     "from": {
+      "x": 300,
+      "y": 214,
+      "h": 88
+     },
+     "to": {
+      "x": 300,
+      "y": 214,
+      "h": 62
+     },
+     "slack": 0,
+     "width": 1.3,
+     "depth": 212
+    },
+    {
+     "id": "ts_e_k1",
+     "kind": "rope",
+     "from": {
+      "x": 560,
+      "y": 214,
+      "h": 88
+     },
+     "to": {
+      "x": 560,
+      "y": 214,
+      "h": 62
+     },
+     "slack": 0,
+     "width": 1.3,
+     "depth": 212
+    }
+   ]
   },
   {
    "id": "ts_deck",
@@ -611,17 +1958,23 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
-    "outside_fill": "#0d0c10"
+    "zoom": 1.4,
+    "bounds": {
+     "x": 0,
+     "y": 40,
+     "w": 1300,
+     "h": 320
+    },
+    "outside_fill": "#070a14"
    },
    "spawns": {
     "start": {
-     "x": 70,
-     "y": 300
+     "x": 120,
+     "y": 316
     },
     "from_hold": {
-     "x": 60,
-     "y": 300
+     "x": 126,
+     "y": 316
     }
    },
    "style": {
@@ -634,68 +1987,718 @@
    "background": [
     {
      "placeholder": {
-      "kind": "panel",
-      "color": "#6f8aa0",
-      "stripe": "#5f7a90"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 1300,
-      "h": 196
-     },
-     "notes": "greybox wall"
-    },
-    {
-     "placeholder": {
       "kind": "floor",
-      "color": "#6a523a"
+      "color": "#0f1c33",
+      "line": "#0f1c33"
      },
-     "notes": "greybox floor"
+     "notes": "night water; the painted water lies over it"
     }
    ],
    "props": [
     {
-     "id": "ts_escape_wheel",
+     "id": "ts_d_sky",
      "pos": {
-      "x": 235,
-      "y": 304
+      "x": 650,
+      "y": 190.5
      },
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "ship's wheel"
+     "depth_offset": 0,
+     "sort_offset": -250,
+     "composite": {
+      "image": "art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 1420,
+      "height": 206,
+      "smooth": true,
+      "crop": [
+       0,
+       0,
+       2172,
+       316
+      ]
+     },
+     "unlit": true,
+     "notes": "night sky, sea and far coast of the approved beach plate, above its surf"
+    },
+    {
+     "id": "ts_d_sea",
+     "pos": {
+      "x": 1010,
+      "y": 372
+     },
+     "solid": false,
+     "depth_offset": 0,
+     "sort_offset": -372,
+     "composite": {
+      "image": "art/rooms/tulio_ship/couronne_harbor.webp",
+      "columns": 1,
+      "rows": 1,
+      "width": 1240,
+      "height": 182,
+      "smooth": true,
+      "crop": [
+       300,
+       470,
+       1872,
+       254
+      ]
+     },
+     "notes": "open water of the harbour plate, darkened by the night"
+    },
+    {
+     "id": "ts_d_deck",
+     "sprite": "tsd_deck",
+     "pos": {
+      "x": -90,
+      "y": 190
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": -150
+    },
+    {
+     "id": "ts_d_rail0",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 60,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_d_rail1",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 301,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_d_rail2",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 542,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_d_rail3",
+     "sprite": "tsd_rail_gap",
+     "pos": {
+      "x": 758,
+      "y": 191
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_d_rail_stern",
+     "sprite": "tsd_rail_stern",
+     "pos": {
+      "x": 736,
+      "y": 341
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 14
+    },
+    {
+     "id": "ts_d_rail_near0",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 616,
+      "y": 342
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 14
+    },
+    {
+     "id": "ts_d_rail_near1",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 375,
+      "y": 342
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 14
+    },
+    {
+     "id": "ts_d_rail_near2",
+     "sprite": "tsd_rail_long",
+     "pos": {
+      "x": 134,
+      "y": 342
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": 14
+    },
+    {
+     "id": "ts_d_mast_a",
+     "sprite": "tsd_mast_fore",
+     "pos": {
+      "x": 236,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_d_mast_b",
+     "sprite": "tsd_mast_main",
+     "pos": {
+      "x": 508,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_d_shroud_a",
+     "sprite": "tsd_shroud",
+     "pos": {
+      "x": 276,
+      "y": 200
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_d_house",
+     "sprite": "tsd_house",
+     "pos": {
+      "x": 572,
+      "y": 216
+     },
+     "depth_offset": 0,
+     "solid": false
+    },
+    {
+     "id": "ts_d_house_lamp",
+     "sprite": "imp_light_wall_lantern",
+     "pos": {
+      "x": 618,
+      "y": 217
+     },
+     "elev": 40,
+     "solid": false
+    },
+    {
+     "id": "ts_d_hatch",
+     "sprite": "tsd_hatch_open",
+     "pos": {
+      "x": 110,
+      "y": 298
+     },
+     "solid": false,
+     "sort_offset": -60
+    },
+    {
+     "id": "ts_d_crate_a",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 330,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_d_crate_b",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 362,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_d_barrel",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 396,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_d_coil",
+     "sprite": "tsd_coil",
+     "pos": {
+      "x": 436,
+      "y": 218
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_d_column",
+     "sprite": "tsd_column",
+     "pos": {
+      "x": 776,
+      "y": 276
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "wheel",
+         "done": true
+        }
+       },
+       "sprite": "tsd_column_broken"
+      },
+      {
+       "if": {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "wheel",
+         "done": false
+        }
+       },
+       "sprite": "tsd_column"
+      }
+     ]
+    },
+    {
+     "id": "ts_escape_wheel",
+     "sprite": "tsd_wheel",
+     "pos": {
+      "x": 773.4,
+      "y": 276.3
+     },
+     "elev": 26.5,
+     "solid": false,
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "wheel",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "ts_d_sword",
+     "sprite": "tsd_sword",
+     "pos": {
+      "x": 787,
+      "y": 276.8
+     },
+     "elev": 34,
+     "solid": false,
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "wheel",
+       "done": false
+      }
+     },
+     "notes": "jammed through the wheel; not the rapier"
     },
     {
      "id": "ts_escape_rope",
+     "sprite": "tsd_cleat",
      "pos": {
-      "x": 330,
-      "y": 304
+      "x": 838,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "ts_d_ring",
+     "sprite": "tsd_ring",
+     "pos": {
+      "x": 838,
+      "y": 300.4
+     },
+     "elev": 2,
+     "solid": false
+    },
+    {
+     "id": "ts_d_stop_stern",
+     "pos": {
+      "x": 870,
+      "y": 290
+     },
+     "solid": true,
+     "height": 90,
+     "footprint": {
+      "x": 850,
+      "y": 238,
+      "w": 60,
+      "h": 110
+     },
+     "hidden": true,
+     "label": "",
+     "notes": "the end of the deck"
+    },
+    {
+     "id": "ts_d_stop_near",
+     "pos": {
+      "x": 430,
+      "y": 345
      },
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "tow rope"
+     "hidden": true,
+     "label": ""
+    },
+    {
+     "id": "tb_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1014,
+      "y": 300
+     },
+     "elev": 4,
+     "solid": false,
+     "sort_offset": -6.5
+    },
+    {
+     "id": "tb_hull",
+     "sprite": "br_hull_damaged",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1014,
+      "y": 300
+     },
+     "elev": 4,
+     "solid": false,
+     "sort_offset": -6
+    },
+    {
+     "id": "tb_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1014,
+      "y": 300
+     },
+     "elev": 4,
+     "solid": false,
+     "sort_offset": -5.5
+    },
+    {
+     "id": "tb_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1014,
+      "y": 300
+     },
+     "elev": 4,
+     "solid": false,
+     "sort_offset": -0.5
+    },
+    {
+     "id": "tb_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1014,
+      "y": 300
+     },
+     "elev": 4,
+     "solid": false,
+     "sort_offset": -0.5
+    },
+    {
+     "id": "tb_gate_closed",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1014,
+      "y": 300
+     },
+     "elev": 4,
+     "solid": false,
+     "sort_offset": -0.4
+    },
+    {
+     "id": "tb_drive_p1",
+     "sprite": "br_drive_burnt",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1079,
+      "y": 300
+     },
+     "elev": -3.81,
+     "solid": false,
+     "sort_offset": -1.5
+    },
+    {
+     "id": "tb_drive_s1",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1082,
+      "y": 300
+     },
+     "elev": 19.19,
+     "solid": false,
+     "sort_offset": -8
+    },
+    {
+     "id": "tb_drive_p2",
+     "sprite": "br_drive_open",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1150.6,
+      "y": 300
+     },
+     "elev": -0.61,
+     "solid": false,
+     "sort_offset": -1.5
+    },
+    {
+     "id": "tb_drive_s2",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1153.6,
+      "y": 300
+     },
+     "elev": 22.39,
+     "solid": false,
+     "sort_offset": -8
+    },
+    {
+     "id": "tb_drive_p3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1226,
+      "y": 300
+     },
+     "elev": 4.99,
+     "solid": false,
+     "sort_offset": -1.5
+    },
+    {
+     "id": "tb_drive_s3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 1229,
+      "y": 300
+     },
+     "elev": 27.99,
+     "solid": false,
+     "sort_offset": -8
+    },
+    {
+     "id": "ts_d_sea_front",
+     "pos": {
+      "x": 1079,
+      "y": 360
+     },
+     "solid": false,
+     "depth_offset": 0,
+     "sort_offset": 30,
+     "composite": {
+      "image": "art/rooms/tulio_ship/couronne_harbor.webp",
+      "columns": 1,
+      "rows": 1,
+      "width": 442,
+      "height": 26,
+      "smooth": true,
+      "crop": [
+       1006.5,
+       671,
+       667.3,
+       36.3
+      ]
+     },
+     "notes": "the same water again, over her keel"
+    },
+    {
+     "id": "ts_d_edge",
+     "sprite": "tsd_edge",
+     "pos": {
+      "x": 854,
+      "y": 340
+     },
+     "depth_offset": 0,
+     "solid": false,
+     "sort_offset": -139,
+     "notes": "the cap of the bulwark across the stern"
     }
    ],
    "npcs": [
     {
      "id": "ts_tulio",
-     "character": "civ_calais_02",
-     "name": "Tulio (stand-in)",
+     "character": "tulio",
+     "name": "Tulio",
      "pos": {
-      "x": 1050,
-      "y": 276
+      "x": 662,
+      "y": 262
      },
      "facing": "left",
      "anim": "idle",
-     "dialogue": "a2d_ts_tulio",
-     "notes": "STAND-IN: Tulio has no approved in-game sheet; civ_calais_02 is borrowed."
+     "dialogue": "a2d_ts_tulio"
+    },
+    {
+     "id": "ts_hand0",
+     "character": "crew_bosun",
+     "name": "Crewman",
+     "pos": {
+      "x": 330,
+      "y": 268
+     },
+     "facing": "left",
+     "anim": "aim",
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "bluff",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "ts_hand1",
+     "character": "crew_ginger",
+     "name": "Crewman",
+     "pos": {
+      "x": 372,
+      "y": 306
+     },
+     "facing": "left",
+     "anim": "aim",
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "bluff",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "ts_hand2",
+     "character": "crew_grey",
+     "name": "Crewman",
+     "pos": {
+      "x": 300,
+      "y": 320
+     },
+     "facing": "left",
+     "anim": "threaten",
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "bluff",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "ts_hand3",
+     "character": "crew_shaved",
+     "name": "Crewman",
+     "pos": {
+      "x": 410,
+      "y": 282
+     },
+     "facing": "left",
+     "anim": "threaten",
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "bluff",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "ts_hand4",
+     "character": "crew_dark",
+     "name": "Crewman",
+     "pos": {
+      "x": 352,
+      "y": 250
+     },
+     "facing": "left",
+     "anim": "threaten",
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "bluff",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "ts_emera_deck",
+     "character": "emera",
+     "name": "Emera",
+     "pos": {
+      "x": 92,
+      "y": 284
+     },
+     "facing": "right",
+     "anim": "idle",
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "bluff",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "ts_emera_over",
+     "character": "emera",
+     "name": "Emera",
+     "pos": {
+      "x": 1126,
+      "y": 300.5
+     },
+     "facing": "left",
+     "anim": "idle",
+     "elevation": 4,
+     "sort_offset": -1.5,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "bluff",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "rope",
+         "done": false
+        }
+       }
+      ]
+     }
     }
    ],
    "triggers": [
+    {
+     "id": "on_deck",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 860,
+      "h": 104
+     },
+     "once": true,
+     "until_ready": true,
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
     {
      "id": "escape_bluff",
      "area": {
@@ -739,10 +2742,10 @@
     {
      "id": "escape_wheel",
      "area": {
-      "x": 209,
-      "y": 284,
-      "w": 52,
-      "h": 44
+      "x": 746,
+      "y": 262,
+      "w": 58,
+      "h": 48
      },
      "on": "interact",
      "once": false,
@@ -773,26 +2776,17 @@
      },
      "effects": [
       {
-       "quest": {
-        "quest": "act2_ts_escape",
-        "objective": "wheel"
-       }
-      },
-      {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: A sword through the steering column]"
-       }
+       "cinematic": "cine_a2_ts_escape_wheel"
       }
      ]
     },
     {
      "id": "escape_rope",
      "area": {
-      "x": 304,
-      "y": 284,
-      "w": 52,
-      "h": 44
+      "x": 812,
+      "y": 280,
+      "w": 40,
+      "h": 46
      },
      "on": "interact",
      "once": false,
@@ -823,26 +2817,1006 @@
      },
      "effects": [
       {
-       "quest": {
-        "quest": "act2_ts_escape",
-        "objective": "rope"
-       }
-      },
-      {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: Shadow, sharpened]"
-       }
+       "cinematic": "cine_a2_ts_escape_rope"
       }
      ]
+    }
+   ],
+   "notes": "2.07, the deck: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned. The words are still placeholders.",
+   "lighting": {
+    "ambient": "#7484b8",
+    "influence": {
+     "background": 1,
+     "characters": 0.85,
+     "props": 1,
+     "foreground": 1
     },
+    "sources": [
+     {
+      "id": "house_lamp",
+      "at": {
+       "x": 618,
+       "y": 246,
+       "h": 62
+      },
+      "radius": 170,
+      "color": "#ffbf73",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.6,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 2
+      }
+     },
+     {
+      "id": "hatch_glow",
+      "at": {
+       "x": 110,
+       "y": 300,
+       "h": 6
+      },
+      "radius": 90,
+      "color": "#ffb469",
+      "intensity": 0.25,
+      "falloff": "smooth"
+     }
+    ],
+    "notes": "DRAFT. Moonlit deck; the plate is already a night picture and stays as painted."
+   },
+   "rigging": [
+    {
+     "id": "tow",
+     "kind": "rope",
+     "from": {
+      "prop": "ts_escape_rope",
+      "x": 0,
+      "h": 14
+     },
+     "to": {
+      "prop": "tb_hull",
+      "x": 6,
+      "h": 24
+     },
+     "slack": 0.012,
+     "width": 3,
+     "depth": 301,
+     "water": 345,
+     "if": {
+      "objective": {
+       "quest": "act2_ts_escape",
+       "id": "rope",
+       "done": false
+      }
+     }
+    },
+    {
+     "id": "ts_d_fall",
+     "kind": "rope",
+     "from": {
+      "x": 514,
+      "y": 214,
+      "h": 250
+     },
+     "to": {
+      "x": 452,
+      "y": 192,
+      "h": 26
+     },
+     "slack": 0.03,
+     "width": 1.8,
+     "depth": 204
+    },
+    {
+     "id": "ts_d_wash",
+     "kind": "foam",
+     "from": {
+      "x": 864,
+      "y": 352
+     },
+     "to": {
+      "x": 968,
+      "y": 356
+     },
+     "depth": 346,
+     "h": 3,
+     "n": 16,
+     "alpha": 0.5,
+     "run": true,
+     "speed": 0.12
+    },
+    {
+     "id": "ts_d_bowwave",
+     "kind": "foam",
+     "from": {
+      "x": 1030,
+      "y": 334
+     },
+     "to": {
+      "x": 1296,
+      "y": 333
+     },
+     "depth": 350,
+     "h": 2.4,
+     "n": 22,
+     "alpha": 0.5,
+     "run": true,
+     "speed": 0.1
+    }
+   ],
+   "vessels": [
+    {
+     "id": "tow_ship",
+     "props": [
+      "tb_*"
+     ],
+     "actors": [
+      "ts_emera_over"
+     ],
+     "pivot": {
+      "x": 1154,
+      "y": 300
+     },
+     "sway": {
+      "h": 2,
+      "rot": 0.8,
+      "period": 4.6
+     }
+    },
+    {
+     "id": "horizon",
+     "props": [
+      "ts_d_sky"
+     ],
+     "pivot": {
+      "x": 650,
+      "y": 190
+     },
+     "sway": {
+      "h": 1.3,
+      "rot": 0.25,
+      "period": 7.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "ts_shore",
+   "name": "The shore",
+   "size": {
+    "w": 1113,
+    "h": 371
+   },
+   "floor": {
+    "top": 280,
+    "bottom": 360,
+    "walk_padding": 4
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "bounds": {
+     "x": 0,
+     "y": 0,
+     "w": 1113,
+     "h": 371
+    },
+    "outside_fill": "#000000"
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     4,
+     0
+    ]
+   },
+   "painted": {
+    "image": "art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png",
+    "top": 0,
+    "height": 371,
+    "smooth": true
+   },
+   "lighting": {
+    "ambient": "#7484b4",
+    "influence": {
+     "background": 0,
+     "characters": 1,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": []
+   },
+   "spawns": {
+    "start": {
+     "x": 300,
+     "y": 320
+    }
+   },
+   "background": [],
+   "hide_hero": true,
+   "props": [
+    {
+     "id": "sg_bowsprit",
+     "sprite": "ts_bowsprit",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -16.0,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rudder",
+     "sprite": "ts_rudder",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.75,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_far_a",
+     "sprite": "ts_rail_far_a",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_far_b",
+     "sprite": "ts_rail_far_b",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_far_c",
+     "sprite": "ts_rail_far_c",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_hull",
+     "sprite": "ts_hull",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -15.0,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_hatch_small",
+     "sprite": "ts_hatch_small",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.9,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_roof_far",
+     "sprite": "ts_rail_roof_far",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.8,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_sail_fore",
+     "sprite": "ts_sail_fore",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.7,
+     "scale": 0.42,
+     "cloth": {
+      "amp": 2.4499999999999997,
+      "rate": 1.0
+     }
+    },
+    {
+     "id": "sg_sail_main",
+     "sprite": "ts_sail_main",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.7,
+     "scale": 0.42,
+     "cloth": {
+      "amp": 3.15,
+      "rate": 0.9
+     }
+    },
+    {
+     "id": "sg_gaff_fore",
+     "sprite": "ts_gaff_fore",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_boom_fore",
+     "sprite": "ts_boom_fore",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_gaff_main",
+     "sprite": "ts_gaff_main",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_boom_main",
+     "sprite": "ts_boom_main",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.6,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_shroud_fore",
+     "sprite": "ts_shroud_fore",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.55,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_mast_fore",
+     "sprite": "ts_mast_fore",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_shroud_main",
+     "sprite": "ts_shroud_main",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.55,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_mast_main",
+     "sprite": "ts_mast_main",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_stairs",
+     "sprite": "ts_stairs",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.3,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_house",
+     "sprite": "ts_house",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.2,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_column_small",
+     "sprite": "ts_column_small",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.1,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_wheel_small",
+     "sprite": "ts_wheel_small",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.05,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_roof_near",
+     "sprite": "ts_rail_roof_near",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -13.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_roof_stern",
+     "sprite": "ts_rail_roof_stern",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -13.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_near_bow",
+     "sprite": "ts_rail_near_bow",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_near_mid",
+     "sprite": "ts_rail_near_mid",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_rail_near_aft",
+     "sprite": "ts_rail_near_aft",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_anchor",
+     "sprite": "ts_anchor",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.4,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_coil_small",
+     "sprite": "ts_coil_small",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -14.4,
+     "scale": 0.42
+    },
+    {
+     "id": "sg_tow_ring",
+     "sprite": "ts_tow_ring",
+     "pos": {
+      "x": 300,
+      "y": 206
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -11.4,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 610,
+      "y": 216
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -10.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_hull",
+     "sprite": "br_hull_damaged",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 610,
+      "y": 216
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -10,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 610,
+      "y": 216
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -9.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 610,
+      "y": 216
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -4.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 610,
+      "y": 216
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -4.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_gate_closed",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 610,
+      "y": 216
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -4.4,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_drive_p1",
+     "sprite": "br_drive_burnt",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 637.3,
+      "y": 216
+     },
+     "elev": -3.28,
+     "solid": false,
+     "sort_offset": -5.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_drive_s1",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 638.56,
+      "y": 216
+     },
+     "elev": 6.38,
+     "solid": false,
+     "sort_offset": -12,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_drive_p2",
+     "sprite": "br_drive_open",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 667.37,
+      "y": 216
+     },
+     "elev": -1.94,
+     "solid": false,
+     "sort_offset": -5.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_drive_s2",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 668.63,
+      "y": 216
+     },
+     "elev": 7.72,
+     "solid": false,
+     "sort_offset": -12,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_drive_p3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 699.04,
+      "y": 216
+     },
+     "elev": 0.42,
+     "solid": false,
+     "sort_offset": -5.5,
+     "scale": 0.42
+    },
+    {
+     "id": "sw_drive_s3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 700.3,
+      "y": 216
+     },
+     "elev": 10.08,
+     "solid": false,
+     "sort_offset": -12,
+     "scale": 0.42
+    }
+   ],
+   "rigging": [
+    {
+     "id": "sg_stay0",
+     "kind": "rope",
+     "from": {
+      "prop": "sg_hull",
+      "x": -162.0,
+      "h": 358.0
+     },
+     "to": {
+      "prop": "sg_hull",
+      "x": -431.9,
+      "h": 69.5
+     },
+     "slack": 0.004,
+     "width": 0.8,
+     "depth": 201
+    },
+    {
+     "id": "sg_stay1",
+     "kind": "rope",
+     "from": {
+      "prop": "sg_hull",
+      "x": -162.0,
+      "h": 345.6
+     },
+     "to": {
+      "prop": "sg_hull",
+      "x": -343.4,
+      "h": 51.3
+     },
+     "slack": 0.004,
+     "width": 0.8,
+     "depth": 201
+    },
+    {
+     "id": "sg_stay2",
+     "kind": "rope",
+     "from": {
+      "prop": "sg_hull",
+      "x": 85.8,
+      "h": 381.9
+     },
+     "to": {
+      "prop": "sg_hull",
+      "x": -122.1,
+      "h": 15.9
+     },
+     "slack": 0.004,
+     "width": 0.8,
+     "depth": 201
+    },
+    {
+     "id": "sg_stay3",
+     "kind": "rope",
+     "from": {
+      "prop": "sg_hull",
+      "x": 85.8,
+      "h": 372.1
+     },
+     "to": {
+      "prop": "sg_hull",
+      "x": -60.2,
+      "h": 15.9
+     },
+     "slack": 0.004,
+     "width": 0.8,
+     "depth": 201
+    },
+    {
+     "id": "sg_stay4",
+     "kind": "rope",
+     "from": {
+      "prop": "sg_hull",
+      "x": -162.0,
+      "h": 350.0
+     },
+     "to": {
+      "prop": "sg_hull",
+      "x": -215.1,
+      "h": 58.0
+     },
+     "slack": 0.004,
+     "width": 0.8,
+     "depth": 201
+    },
+    {
+     "id": "sg_stay5",
+     "kind": "rope",
+     "from": {
+      "prop": "sg_hull",
+      "x": 85.8,
+      "h": 372.1
+     },
+     "to": {
+      "prop": "sg_hull",
+      "x": 178.8,
+      "h": 84.5
+     },
+     "slack": 0.004,
+     "width": 0.8,
+     "depth": 201
+    },
+    {
+     "id": "sg_stay6",
+     "kind": "rope",
+     "from": {
+      "prop": "sg_hull",
+      "x": 271.7,
+      "h": 386.3
+     },
+     "to": {
+      "prop": "sg_hull",
+      "x": 320.4,
+      "h": 80.1
+     },
+     "slack": 0.004,
+     "width": 0.8,
+     "depth": 201
+    },
+    {
+     "id": "surf_ts",
+     "kind": "foam",
+     "from": {
+      "x": 172,
+      "y": 230
+     },
+     "to": {
+      "x": 440,
+      "y": 229
+     },
+     "depth": 232,
+     "h": 2.6,
+     "n": 34,
+     "alpha": 0.75
+    },
+    {
+     "id": "surf_br",
+     "kind": "foam",
+     "from": {
+      "x": 616,
+      "y": 226
+     },
+     "to": {
+      "x": 732,
+      "y": 226
+     },
+     "depth": 228,
+     "h": 2,
+     "n": 16,
+     "alpha": 0.7
+    },
+    {
+     "id": "tow_end",
+     "kind": "rope",
+     "from": {
+      "prop": "sg_hull",
+      "x": 343.4,
+      "h": 27.0
+     },
+     "to": {
+      "x": 486,
+      "y": 236
+     },
+     "slack": 0.12,
+     "width": 1.2,
+     "depth": 231,
+     "water": 237
+    }
+   ],
+   "npcs": [
+    {
+     "id": "sg_tulio",
+     "character": "tulio",
+     "name": "Tulio",
+     "pos": {
+      "x": 391.8,
+      "y": 206
+     },
+     "facing": "right",
+     "anim": "idle",
+     "elevation": 34.4,
+     "scale": 0.42,
+     "sort_offset": -11.2
+    },
+    {
+     "id": "sg_sophetia",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 408.5,
+      "y": 206
+     },
+     "facing": "right",
+     "anim": "idle",
+     "elevation": 35.1,
+     "scale": 0.42,
+     "sort_offset": -11.2
+    },
+    {
+     "id": "sg_hand",
+     "character": "crew_old",
+     "name": "Crewman",
+     "pos": {
+      "x": 311.9,
+      "y": 206
+     },
+     "facing": "right",
+     "anim": "brace",
+     "elevation": 11.3,
+     "scale": 0.42,
+     "sort_offset": -11.2
+    }
+   ],
+   "vessels": [
+    {
+     "id": "grounded",
+     "props": [
+      "sg_*"
+     ],
+     "actors": [
+      "sg_tulio",
+      "sg_sophetia",
+      "sg_hand"
+     ],
+     "pivot": {
+      "x": 240,
+      "y": 228
+     },
+     "rot": -3.4
+    },
+    {
+     "id": "rose_ashore",
+     "props": [
+      "sw_*"
+     ],
+     "pivot": {
+      "x": 630,
+      "y": 228
+     },
+     "rot": 2.2,
+     "sway": {
+      "h": 0.3,
+      "rot": 0.3,
+      "period": 4
+     }
+    }
+   ],
+   "triggers": [
     {
      "id": "escape_aground",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 1300,
-      "h": 104
+      "y": 270,
+      "w": 1113,
+      "h": 100
      },
      "once": false,
      "until_ready": true,
@@ -877,8 +3851,9 @@
      ]
     }
    ],
-   "notes": "GREYBOX (2.07). Scenery: greybox (deck). Generated by tools/layout_act2_campaign.py."
+   "exits": [],
+   "notes": "2.07, the end, from outside: his ship ashore with her steering gone, the Blue Rose ashore on her own farther along. Both are whole. A cinematic only."
   }
  ],
- "notes": "Greybox of 2.07 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+ "notes": "Art staged 2026-12-29; quest, flags and unlocks are those of the greybox. Words marked [Placeholder: ...] are still to be written, so the level is not in FINISHED."
 }

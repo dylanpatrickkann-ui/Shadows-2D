@@ -440,6 +440,8 @@ class BuildIntegration(unittest.TestCase):
         self.assertIn("/*@include engine/shared/cine_vocabulary.json*/", code)
         V = cinefx.vocab()
         for k, s in V["steps"].items():
+            if s.get("support") == "godot":   # only the game runs it; the page steps over it (design/godot/DIVERGENCES.md)
+                continue
             if "cinematic" in s["runner"] and not s.get("compiled"):
                 with self.subTest(k):
                     self.assertTrue(f"k==='{k}'" in code or f"'{k}'" in code, f"engine has no handler for cinematic step {k}")

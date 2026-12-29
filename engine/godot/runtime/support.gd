@@ -12,7 +12,7 @@ const SCRIPT_STEPS := ["wait", "walk_to", "move_to", "pose", "face", "go", "prop
 	"sequence", "parallel", "wait_until", "play", "camera_reveal", "marker", "event", "action", "paired_action"]
 const CINE_STEPS := ["wait", "hold", "shot", "focus", "focus_between", "follow", "walk", "move", "place", "path", "pose", "face", "prop_frame", "letterbox",
 	"portraits", "effects", "end", "sequence", "branch", "parallel", "wait_until", "dialogue", "shake", "restore_camera", "hide", "show", "prop", "prop_move",
-	"fade", "transition", "marker", "card", "event", "rig", "light", "beam", "motes", "perception", "perception_clear", "intrusion", "lighting",
+	"fade", "transition", "marker", "card", "event", "rig", "rope", "traverse", "light", "beam", "motes", "perception", "perception_clear", "intrusion", "lighting",
 	"action", "stop_action", "paired", "end_paired", "appearance", "expression", "attach", "detach", "fog", "ambient"]
 ## Sound exists in this engine only: the page logs these.
 const AUDIO := ["music", "ambience", "sfx", "volume"]
@@ -29,5 +29,5 @@ const AI_SYSTEMS := ["disposition", "guard", "targeting"]
 const RESOLUTIONS := ["defeat", "survive", "protect", "escort", "escape", "investigate", "spar"]
 ## Room fields drawn or simulated. "partial" ones load and play but look or behave differently (design/godot/COMPATIBILITY.md).
 const ROOM_FULL := ["painted", "camera", "floor", "spawns", "exits", "triggers", "colliders", "npcs", "encounters", "disabled", "skate", "hero_scale", "enemy_scale",
-	"hide_hero", "intro_dialogue", "interactions", "wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills", "fog"]
+	"hide_hero", "intro_dialogue", "interactions", "wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills", "fog", "vessels", "rigging"]
 const UTILITY := ["examine", "telekinesis", "telepathy", "charm", "repair", "arcane", "steal", "strength", "sketch", "scry", "lockpick"]

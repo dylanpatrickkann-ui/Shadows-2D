@@ -6,6 +6,8 @@ Evan paints with smoke, sees trouble before it happens, finds Emera, bluffs a bo
 
 Lead: Evan. Rooms: 4. Quests: 1. State: playable greybox; all text marked `[Placeholder: ...]` is still to be written.
 
+**Approved art staged in Godot 2026-12-29** ([record](TULIO_SHIP_INTEGRATION.md)). The lists below describe the greybox this level started from; its words are still placeholders.
+
 ## Quests
 
 | Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
@@ -16,10 +18,10 @@ Lead: Evan. Rooms: 4. Quests: 1. State: playable greybox; all text marked `[Plac
 
 | Room | Name | Width | Now | Existing request to use |
 |---|---|---|---|---|
-| `ts_cell` | Below decks: the cell | 760 | **needs a set** | BG-037 (below decks) |
-| `ts_hold` | Below decks: the hold | 1300 | **needs a set** | BG-037 (below decks) |
-| `ts_emcell` | The nicer cell | 760 | **needs a set** | BG-037 (below decks) |
-| `ts_deck` | On deck | 1300 | **needs a set** | BG-036 (deck), MV-006 |
+| `ts_cell` | Below decks: the cell | 760 | **needs a set** | BG-037 (below decks; in game 2026-12-29, `tulio_ship_rooms`) |
+| `ts_hold` | Below decks: the hold | 1300 | **needs a set** | BG-037 (below decks; in game 2026-12-29, `tulio_ship_rooms`) |
+| `ts_emcell` | The nicer cell | 760 | **needs a set** | BG-037 (below decks; in game 2026-12-29, `tulio_ship_rooms`) |
+| `ts_deck` | On deck | 1300 | **needs a set** | BG-036 (deck), MV-006 (in game 2026-12-29, `tulio_ship`) |
 
 ## Art still needed
 
@@ -29,7 +31,7 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Who | Stand-in | In the repo | Existing request |
 |---|---|---|---|
-| Tulio | `civ_calais_02` | utility data only (`content/characters/tulio.char.json`); no sheet | CH-035, PT-002 |
+| Tulio | `civ_calais_02` | narrative sheet and six portraits (2026-12-29); combat drawings for B02 still missing | CH-035, PT-002 |
 
 ### Props and story objects
 

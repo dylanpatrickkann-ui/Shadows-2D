@@ -7,7 +7,8 @@
   const ok = (name, cond, got) => checks.push({ name, ok: !!cond, got: cond ? undefined : got });
   const quiet = () => { toast.t = 0; banner = 0; fade = 0; bcur = null; bq = []; dlg = []; };
   const seed = () => { let s = 12345; Math.random = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; };
-  const frame = () => { quiet(); t = 1.25; draw(); return ctx.getImageData(0, 0, cv.width, cv.height).data; };
+  // a room with many lit parts tints them over several frames (LFX.budget): drawn until nothing is left waiting
+  const frame = () => { quiet(); t = 1.25; for (let i = 0; i < 40; i++) { draw(); if (!LFX.stats.deferred) break; } return ctx.getImageData(0, 0, cv.width, cv.height).data; };
   const view = () => JSON.stringify({ z: V.zoom, vx: V.vx, vy: V.vy, vw: V.vw, vh: V.vh, ox: V.ox, oy: V.oy });
   // share of logical pixels whose 2x2 block average differs from the 1x pixel by more than `tol` (sum of RGB)
   const mismatch = (a, b, tol = 60) => { let bad = 0, n = 0;

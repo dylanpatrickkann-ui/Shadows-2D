@@ -88,7 +88,7 @@ def main():
     if not GODOT:
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json"):
+    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json", "ships.json"):
         (OUT / f).unlink(missing_ok=True)
     r = subprocess.run([sys.executable, str(ROOT / "tools/godot/build_content.py")], capture_output=True, text=True)
     check("bundle", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
@@ -134,6 +134,10 @@ def main():
     godot("story.gd", OUT / "story.json")
     g = result(OUT / "story.json")
     check("Act II on foot, from Act I's card", g.get("bad") == [] and g.get("checks", 0) >= 11 and not g.get("missing"), f"{len(g.get('trail') or [])} rooms, {g.get('lines')} lines, ends in {g.get('ended')} {g.get('bad') or ''}"[:600])
+
+    godot("ships.gd", OUT / "ships.json")
+    g = result(OUT / "ships.json")
+    check("Tulio's ship: ropes, crew, 2.07 and 2.10 on foot", g.get("bad") == [] and g.get("checks", 0) > 180, f"{g.get('checks')} checks {g.get('bad') or ''}"[:900])
 
     godot("controls.gd", OUT / "controls.json")
     g = result(OUT / "controls.json")

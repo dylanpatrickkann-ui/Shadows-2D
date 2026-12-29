@@ -1,0 +1,1173 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "tulio_cast_2026_12_28",
+ "density": 4,
+ "library": "art/sheets/tulio_ship/cast",
+ "_notes": "Captain Tulio and the two rope crossings, approved 2026-12-28 (art/source/tulio_ship_2026_12_28). Frame 9 of the sword board is rejected and not listed; its approved replacement is.",
+ "sources": {
+  "idle_walk": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/11_ts05b_idle_walk.png",
+   "sha256": "7f7705cc202fb55c08617881db6f2391b7728338e60fc1da5fe50d00347e2a27",
+   "matte": "magenta",
+   "despill_edge": 1
+  },
+  "run_talk": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/12_ts05c_run_dialogue.png",
+   "sha256": "51fe3c3e8d4eec016f9d9bcfdf9a816c8a221589ee94834e950f131e971556be",
+   "matte": "magenta",
+   "despill_edge": 1
+  },
+  "sword": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/13_ts05d_sword_confront_stumble.png",
+   "sha256": "650cadea4f49b264e56c893c77ce74a480e2d1852b4fb9ed205d4c6d1b42d7d3",
+   "matte": "magenta",
+   "despill_edge": 1
+  },
+  "sword_f09": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/04_tulio/14_ts05d_f09_approved_replacement.png",
+   "sha256": "a1e50ab32bd38ed02fb40146bee5c409797f2d5af2468101ab6912805ea6485e",
+   "matte": "magenta",
+   "despill_edge": 2
+  },
+  "evan_rope": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/07_traversal/22_ts08a_evan_tow_rope.png",
+   "sha256": "867eb8a09cf33705f1e9e0f31c5ac1bc9858a1587826cc74f8466f8da724acca",
+   "matte": "magenta",
+   "despill_edge": 3
+  },
+  "emera_rope": {
+   "path": "art/source/tulio_ship_2026_12_28/original_pngs/07_traversal/23_ts08b_emera_tow_rope.png",
+   "sha256": "018839cc7cd8cfa71628663b7a7a852f3c21de1c0a0348717fce69467a6ae49a",
+   "matte": "magenta",
+   "despill_edge": 3
+  }
+ },
+ "casts": [
+  {
+   "id": "tulio",
+   "atlas": "art/atlases/prototype/tulio_atlas.webp",
+   "meta_id": "tulio_cast",
+   "cell": [
+    144,
+    96
+   ],
+   "anchor": [
+    72,
+    88
+   ],
+   "density": 4,
+   "cols": 7,
+   "notes": "Captain Tulio.",
+   "characters": {
+    "tulio": {
+     "height": 77,
+     "source_heights": {
+      "idle_walk": 77.772,
+      "run_talk": 76.56,
+      "sword": 77.04,
+      "sword_f09": 72.513
+     },
+     "reference": [
+      "idle0",
+      "idle1",
+      "idle2",
+      "idle3",
+      "talk1",
+      "talk2",
+      "talk3",
+      "draw0",
+      "ready0",
+      "stumble"
+     ],
+     "anchor": "base_feet",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "idle_walk",
+       "rect": [
+        151,
+        7,
+        116,
+        323
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "idle1",
+       "source": "idle_walk",
+       "rect": [
+        535,
+        7,
+        116,
+        323
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "idle2",
+       "source": "idle_walk",
+       "rect": [
+        919,
+        7,
+        115,
+        323
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "idle3",
+       "source": "idle_walk",
+       "rect": [
+        1303,
+        7,
+        116,
+        323
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "walk0",
+       "source": "idle_walk",
+       "rect": [
+        104,
+        348,
+        199,
+        309
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "idle_walk",
+       "rect": [
+        507,
+        348,
+        142,
+        310
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "idle_walk",
+       "rect": [
+        898,
+        347,
+        125,
+        311
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "idle_walk",
+       "rect": [
+        1262,
+        348,
+        207,
+        306
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "idle_walk",
+       "rect": [
+        102,
+        686,
+        213,
+        313
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "idle_walk",
+       "rect": [
+        515,
+        686,
+        133,
+        314
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk6",
+       "source": "idle_walk",
+       "rect": [
+        900,
+        686,
+        132,
+        313
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk7",
+       "source": "idle_walk",
+       "rect": [
+        1256,
+        686,
+        207,
+        313
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run0",
+       "source": "run_talk",
+       "rect": [
+        64,
+        9,
+        283,
+        324
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run1",
+       "source": "run_talk",
+       "rect": [
+        481,
+        10,
+        188,
+        322
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run2",
+       "source": "run_talk",
+       "rect": [
+        850,
+        8,
+        209,
+        325
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run3",
+       "source": "run_talk",
+       "rect": [
+        1203,
+        8,
+        247,
+        311
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run4",
+       "source": "run_talk",
+       "rect": [
+        59,
+        349,
+        271,
+        317
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run5",
+       "source": "run_talk",
+       "rect": [
+        485,
+        350,
+        182,
+        315
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run6",
+       "source": "run_talk",
+       "rect": [
+        863,
+        351,
+        186,
+        314
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run7",
+       "source": "run_talk",
+       "rect": [
+        1220,
+        348,
+        229,
+        288
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "talk0",
+       "source": "run_talk",
+       "rect": [
+        107,
+        682,
+        183,
+        334
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk1",
+       "source": "run_talk",
+       "rect": [
+        502,
+        682,
+        192,
+        334
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk2",
+       "source": "run_talk",
+       "rect": [
+        883,
+        682,
+        204,
+        334
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "talk3",
+       "source": "run_talk",
+       "rect": [
+        1260,
+        682,
+        202,
+        334
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "draw0",
+       "source": "sword",
+       "rect": [
+        130,
+        5,
+        129,
+        325
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "draw1",
+       "source": "sword",
+       "rect": [
+        502,
+        5,
+        140,
+        325
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "ready0",
+       "source": "sword",
+       "rect": [
+        886,
+        4,
+        193,
+        326
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "ready1",
+       "source": "sword",
+       "rect": [
+        1256,
+        5,
+        231,
+        325
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "demand",
+       "source": "sword",
+       "rect": [
+        121,
+        343,
+        209,
+        326
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "advance",
+       "source": "sword",
+       "rect": [
+        473,
+        345,
+        217,
+        318
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "recoil",
+       "source": "sword",
+       "rect": [
+        844,
+        355,
+        225,
+        315
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "topple",
+       "source": "sword",
+       "rect": [
+        1205,
+        364,
+        268,
+        304
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "stumble",
+       "source": "sword_f09",
+       "rect": [
+        129,
+        38,
+        1050,
+        1187
+       ],
+       "anchor": "base_feet",
+       "notes": "approved replacement for frame 9 of TS-05D; the rejected drawing is never cut"
+      },
+      {
+       "name": "recover0",
+       "source": "sword",
+       "rect": [
+        475,
+        693,
+        223,
+        315
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "recover1",
+       "source": "sword",
+       "rect": [
+        873,
+        684,
+        203,
+        324
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "recover2",
+       "source": "sword",
+       "rect": [
+        1259,
+        684,
+        220,
+        324
+       ],
+       "anchor": "base_feet"
+      }
+     ],
+     "status": "approved",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle1",
+       "idle2",
+       "idle3",
+       "idle2",
+       "idle1"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5",
+       "walk6",
+       "walk7"
+      ],
+      "run": [
+       "run0",
+       "run1",
+       "run2",
+       "run3",
+       "run4",
+       "run5",
+       "run6",
+       "run7"
+      ],
+      "talk": [
+       "talk0",
+       "talk1",
+       "talk2",
+       "talk3"
+      ],
+      "armed": [
+       "ready0",
+       "ready1"
+      ],
+      "draw": [
+       "draw0",
+       "draw1",
+       "ready0"
+      ],
+      "advance": [
+       "ready1",
+       "advance"
+      ],
+      "stagger": [
+       "recoil",
+       "topple",
+       "stumble",
+       "recover0",
+       "recover1",
+       "recover2"
+      ]
+     },
+     "fps": {
+      "idle": 3,
+      "walk": 9,
+      "run": 12,
+      "talk": 1.2,
+      "armed": 2,
+      "draw": 5,
+      "advance": 5,
+      "stagger": 6
+     },
+     "hold_last": [
+      "draw",
+      "stagger"
+     ],
+     "notes": "6 ft 2 in = 72 logical px from sole to crown; hat and feather stand above that. Boards are matched on eye-to-sole height, never on the feather."
+    }
+   }
+  },
+  {
+   "id": "tow_rope",
+   "atlas": "art/atlases/prototype/tow_rope_cast_atlas.webp",
+   "meta_id": "tow_rope_cast",
+   "cell": [
+    92,
+    100
+   ],
+   "anchor": [
+    46,
+    60
+   ],
+   "density": 5,
+   "cols": 8,
+   "notes": "Crossing a rope hand over hand; what touches the rope is the contacts of each frame.",
+   "characters": {
+    "evan_rope": {
+     "height": 47.56,
+     "reference": [
+      "mount0"
+     ],
+     "frames": [
+      {
+       "name": "mount0",
+       "source": "evan_rope",
+       "rect": [
+        117,
+        76,
+        216,
+        237
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "mount1",
+       "source": "evan_rope",
+       "rect": [
+        478,
+        67,
+        236,
+        246
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "mount2",
+       "source": "evan_rope",
+       "rect": [
+        862,
+        85,
+        180,
+        229
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          999,
+          100
+         ],
+         [
+          1026,
+          98
+         ]
+        ]
+       }
+      },
+      {
+       "name": "mount3",
+       "source": "evan_rope",
+       "rect": [
+        1214,
+        82,
+        286,
+        216
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          1347,
+          97
+         ],
+         [
+          1380,
+          99
+         ]
+        ],
+        "ankle": [
+         [
+          1458,
+          190
+         ]
+        ]
+       }
+      },
+      {
+       "name": "cross0",
+       "source": "evan_rope",
+       "rect": [
+        39,
+        406,
+        280,
+        180
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          203,
+          420
+         ],
+         [
+          234,
+          419
+         ]
+        ],
+        "ankle": [
+         [
+          75,
+          462
+         ]
+        ]
+       }
+      },
+      {
+       "name": "cross1",
+       "source": "evan_rope",
+       "rect": [
+        419,
+        399,
+        285,
+        166
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          597,
+          424
+         ],
+         [
+          646,
+          413
+         ]
+        ],
+        "ankle": [
+         [
+          455,
+          462
+         ]
+        ]
+       }
+      },
+      {
+       "name": "cross2",
+       "source": "evan_rope",
+       "rect": [
+        787,
+        399,
+        305,
+        179
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          984,
+          425
+         ],
+         [
+          1041,
+          413
+         ]
+        ],
+        "ankle": [
+         [
+          828,
+          440
+         ]
+        ]
+       }
+      },
+      {
+       "name": "cross3",
+       "source": "evan_rope",
+       "rect": [
+        1183,
+        398,
+        301,
+        148
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          1385,
+          419
+         ],
+         [
+          1430,
+          412
+         ]
+        ],
+        "ankle": [
+         [
+          1213,
+          440
+         ]
+        ]
+       }
+      },
+      {
+       "name": "land0",
+       "source": "evan_rope",
+       "rect": [
+        32,
+        711,
+        322,
+        156
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          226,
+          723
+         ]
+        ],
+        "ankle": [
+         [
+          66,
+          755
+         ]
+        ]
+       }
+      },
+      {
+       "name": "land1",
+       "source": "evan_rope",
+       "rect": [
+        533,
+        701,
+        144,
+        293
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          590,
+          715
+         ],
+         [
+          630,
+          714
+         ]
+        ]
+       }
+      },
+      {
+       "name": "land2",
+       "source": "evan_rope",
+       "rect": [
+        870,
+        701,
+        210,
+        283
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "land3",
+       "source": "evan_rope",
+       "rect": [
+        1247,
+        742,
+        205,
+        224
+       ],
+       "anchor": "base_feet"
+      }
+     ],
+     "status": "approved",
+     "anims": {
+      "cross": [
+       "cross0",
+       "cross1",
+       "cross2",
+       "cross3"
+      ],
+      "mount": [
+       "mount0",
+       "mount1",
+       "mount2",
+       "mount3"
+      ],
+      "land": [
+       "land0",
+       "land1",
+       "land2",
+       "land3"
+      ]
+     },
+     "fps": {
+      "cross": 5,
+      "mount": 5,
+      "land": 6
+     },
+     "hold_last": [
+      "mount",
+      "land"
+     ]
+    },
+    "emera_rope": {
+     "height": 47.15,
+     "reference": [
+      "mount0"
+     ],
+     "frames": [
+      {
+       "name": "mount0",
+       "source": "emera_rope",
+       "rect": [
+        99,
+        79,
+        218,
+        235
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "mount1",
+       "source": "emera_rope",
+       "rect": [
+        477,
+        64,
+        262,
+        251
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "mount2",
+       "source": "emera_rope",
+       "rect": [
+        850,
+        82,
+        189,
+        239
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          996,
+          97
+         ],
+         [
+          1023,
+          98
+         ]
+        ]
+       }
+      },
+      {
+       "name": "mount3",
+       "source": "emera_rope",
+       "rect": [
+        1179,
+        80,
+        332,
+        226
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          1346,
+          96
+         ],
+         [
+          1380,
+          98
+         ]
+        ],
+        "ankle": [
+         [
+          1452,
+          190
+         ]
+        ]
+       }
+      },
+      {
+       "name": "cross0",
+       "source": "emera_rope",
+       "rect": [
+        33,
+        408,
+        286,
+        183
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          198,
+          424
+         ],
+         [
+          229,
+          423
+         ]
+        ],
+        "ankle": [
+         [
+          72,
+          450
+         ]
+        ]
+       }
+      },
+      {
+       "name": "cross1",
+       "source": "emera_rope",
+       "rect": [
+        408,
+        401,
+        302,
+        185
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          595,
+          424
+         ],
+         [
+          645,
+          414
+         ]
+        ],
+        "ankle": [
+         [
+          447,
+          452
+         ]
+        ]
+       }
+      },
+      {
+       "name": "cross2",
+       "source": "emera_rope",
+       "rect": [
+        782,
+        398,
+        314,
+        188
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          985,
+          425
+         ],
+         [
+          1040,
+          414
+         ]
+        ],
+        "ankle": [
+         [
+          822,
+          440
+         ]
+        ]
+       }
+      },
+      {
+       "name": "cross3",
+       "source": "emera_rope",
+       "rect": [
+        1177,
+        400,
+        305,
+        163
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          1384,
+          420
+         ],
+         [
+          1429,
+          413
+         ]
+        ],
+        "ankle": [
+         [
+          1207,
+          440
+         ]
+        ]
+       }
+      },
+      {
+       "name": "land0",
+       "source": "emera_rope",
+       "rect": [
+        29,
+        709,
+        327,
+        162
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          219,
+          722
+         ]
+        ],
+        "ankle": [
+         [
+          73,
+          748
+         ]
+        ]
+       }
+      },
+      {
+       "name": "land1",
+       "source": "emera_rope",
+       "rect": [
+        512,
+        683,
+        145,
+        314
+       ],
+       "anchor": "centroid",
+       "contacts": {
+        "hands": [
+         [
+          583,
+          697
+         ],
+         [
+          625,
+          697
+         ]
+        ]
+       }
+      },
+      {
+       "name": "land2",
+       "source": "emera_rope",
+       "rect": [
+        852,
+        701,
+        235,
+        289
+       ],
+       "anchor": "base_feet"
+      },
+      {
+       "name": "land3",
+       "source": "emera_rope",
+       "rect": [
+        1238,
+        745,
+        221,
+        218
+       ],
+       "anchor": "base_feet"
+      }
+     ],
+     "status": "approved",
+     "anims": {
+      "cross": [
+       "cross0",
+       "cross1",
+       "cross2",
+       "cross3"
+      ],
+      "mount": [
+       "mount0",
+       "mount1",
+       "mount2",
+       "mount3"
+      ],
+      "land": [
+       "land0",
+       "land1",
+       "land2",
+       "land3"
+      ]
+     },
+     "fps": {
+      "cross": 5,
+      "mount": 5,
+      "land": 6
+     },
+     "hold_last": [
+      "mount",
+      "land"
+     ]
+    }
+   }
+  }
+ ]
+}

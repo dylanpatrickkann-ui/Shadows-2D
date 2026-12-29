@@ -14,6 +14,7 @@ const Atmosphere := preload("res://view/atmosphere.gd")
 const ArtsView := preload("res://view/arts_view.gd")
 const ForesightView := preload("res://view/foresight_view.gd")
 const EffectsView := preload("res://view/effects_view.gd")
+const Puppet := preload("res://view/puppet.gd")
 const FogView := preload("res://view/fog_view.gd")
 const SystemsView := preload("res://view/systems_view.gd")
 const Facade := preload("res://view/facade.gd")
@@ -57,6 +58,7 @@ var atmosphere
 var arts_view
 var systems_view
 var effects_view
+var puppet                  ## loose-limbed figures, ropes, sails, foam
 var fog_view
 var fog_back: Layer
 var fog_front: Layer
@@ -98,6 +100,8 @@ func setup(world, a) -> void:
 	systems_view.setup(w)
 	effects_view = EffectsView.new()
 	effects_view.setup(w, a)
+	puppet = Puppet.new()
+	puppet.setup(w, a)
 	fog_view = FogView.new()
 	fog_view.setup(w, a)
 	foresight_view = ForesightView.new(w)
@@ -554,7 +558,12 @@ func _exterior(ci: Node2D, e: Dictionary) -> void:
 func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, scale := 1.0, alpha := 1.0, tint := Color.WHITE, rot := 0.0) -> void:
 	if q.is_empty():
 		return
-	if carried != null:
+	if q.has("hang"):         # on a rope: the rope already knows which ship it is tied to
+		x = q["hang"]["at"].x
+		y = q["hang"]["at"].y
+		rot = q["hang"]["rot"]
+		q["exact"] = true
+	elif carried != null:
 		q["rig"] = carried
 	var src: Rect2 = q["rect"]
 	var flip: bool = q["flip"]
@@ -573,7 +582,8 @@ func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, sc
 	if rot == 0.0 and sc == 1.0:
 		at = Vector2(RB.jsround(x + off.x + q.get("dx", 0.0)), RB.jsround(y + off.y + q.get("dy", 0.0)))
 	if q.get("exact"):       # smoothed plates are placed between pixels
-		at = Vector2(x, y) + off
+		var sq: float = q.get("squash", 1.0)
+		at = Vector2(x, y) + Vector2(off.x * sq, off.y).rotated(rot)
 	elif q.get("mirror") and rot == 0.0:      # props with flip_x are mirrored about their own position after rounding
 		at.x = 2 * x - at.x - q["w"] * sc
 	var rig: Variant = q.get("rig")
@@ -581,7 +591,7 @@ func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, sc
 		at = rig * at
 		rot += rig.get_rotation()
 		sc *= rig.get_scale().x
-	var sz := Vector2(q["w"] * sc / src.size.x, q["h"] * sc / src.size.y)
+	var sz := Vector2(q["w"] * sc * q.get("squash", 1.0) / src.size.x, q["h"] * sc / src.size.y)
 	var T: Array = assets.packed(q["src"], src)
 	if T[0] != src:
 		if T[0].size.x == 0.0:
@@ -591,6 +601,15 @@ func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, sc
 	if q.get("clip_y") != null and rot == 0.0:      # someone behind a counter: nothing below its edge
 		src.size.y = minf(src.size.y, maxf(0.0, (q["clip_y"] - at.y) / sz.y))
 	list.append([k, h, list.size(), tx, src, flip, sz, q.get("nearest", true), rot, at, Color(tint.r, tint.g, tint.b, alpha), q.get("mat")])
+
+
+## something that paints itself (a figure, a rope, a sail) at its place in the paint order
+func _own(list: Array, k: float, h: float, at: Vector2, size: Vector2, rot: float, paint: Callable, rig: Variant = null) -> void:
+	if rig != null:
+		at = rig * at
+		rot += rig.get_rotation()
+		size *= rig.get_scale().x
+	list.append([k, h, list.size(), null, Rect2(), false, size, false, rot, at, Color.WHITE, null, null, paint])
 
 
 func _quad(list: Array, k: float, x: float, y: float, a: float, b: float, col: Color) -> void:
@@ -622,7 +641,19 @@ func _show(list: Array, into: Node2D) -> void:
 		s.self_modulate = q[10]
 		s.material = q[11]
 		var F = figures.get(s)
-		if q.size() > 12:
+		var own = painters.get(s)
+		if q.size() > 13:
+			if own == null:
+				own = Layer.new()
+				own.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+				s.add_child(own)
+				painters[s] = own
+			own.paint = q[13]
+			own.visible = true
+			own.queue_redraw()
+		elif own != null:
+			own.visible = false
+		if q.size() > 12 and q[12] != null:
 			if F == null:
 				F = Figure.new()
 				s.add_child(F)
@@ -635,6 +666,7 @@ func _show(list: Array, into: Node2D) -> void:
 	pools[into][1] = list.size()
 
 
+var painters := {}              ## pool sprite -> the self-painting layer hanging under it
 var figures := {}               ## pool sprite -> the code-drawn enemy hanging under it
 var carried: Variant = null     ## rig transform of the prop or actor being placed
 
@@ -693,6 +725,11 @@ func _actors() -> void:
 			q["clip_y"] = n.clip_below
 		var k: float = n.z + (18 if n.sit else 0) + n.sort_off
 		var t: Color = lighting.tint(n.x, y - 30, "characters")
+		if n.sheet and w.rigs.has(n.sheet) and not n.pair_hidden:
+			var m: Array = w.tackle.motion_of(n)
+			var z: float = n.scale * w.rigs.people[n.sheet]["man"].get("scale", 1.0)
+			_own(list, k, n.y, Vector2(n.x, y), Vector2(-z if n.face <= 0 else z, z), 0.0, puppet.figure.bind(n.sheet, w.rigs.at(n.sheet, m[0], m[1]), t, m[0] in ["aim", "threaten", "drunk"]), carried)
+			continue
 		_held(list, k, n.y, n.id, q, "behind", n.x, y, n.face, n.scale, t)
 		_put(list, k, n.y, q, n.x, y, n.scale, 1.0, t)
 		_held(list, k, n.y, n.id, q, "front", n.x, y, n.face, n.scale, t)
@@ -724,9 +761,32 @@ func _actors() -> void:
 		_held(list, k, p.y, "hero", q, "behind", p.x, y, p.face, R.hero_scale, t)
 		_put(list, k, p.y, q, p.x, y, R.hero_scale, a, t, rot)
 		_held(list, k, p.y, "hero", q, "front", p.x, y, p.face, R.hero_scale, t)
+	_rigging(list)
 	list.sort_custom(func(a, b): return a[0] < b[0] if a[0] != b[0] else (a[1] < b[1] if a[1] != b[1] else a[2] < b[2]))
 	carried = null
 	_show(list, actors)
+
+
+## ropes and foam of the room and of the running scene
+func _rigging(list: Array) -> void:
+	carried = null
+	for id in w.tackle.ropes:
+		var q: Dictionary = w.tackle.ropes[id]
+		if q["on"] and q["pts"].size() > 0:
+			var m: Vector2 = q["pts"][q["pts"].size() / 2]
+			_own(list, w.jz(w.nn(q["d"].get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, puppet.rope.bind(q, lighting.tint(m.x, m.y, "props")))
+	for d in w.nn(w.room.data.get("rigging"), []):
+		if d.get("kind") in ["foam", "prints"] and (d.get("if") == null or w.cond(d["if"])):
+			var A: Variant = w.tackle.spot(d["from"])
+			var B: Variant = w.tackle.spot(d["to"])
+			if A != null and B != null:
+				_own(list, w.jz(w.nn(d.get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, (puppet.foam if d["kind"] == "foam" else puppet.prints).bind(d, A, B, lighting.tint((A.x + B.x) / 2, A.y, "props")))
+
+
+## how far a ship under someone's feet has carried them, for their shadow
+func _afloat(id: String, x: float, y: float) -> Vector2:
+	var r: Variant = w.tackle.vessel_of("actors", id)
+	return r * Vector2(x, y) - Vector2(x, y) if r != null else Vector2.ZERO
 
 
 ## what someone holds, at the anchor of the frame they show (content/attachments; anchors live in the costume)
@@ -783,6 +843,9 @@ func _prop(list: Array, P, k: float) -> void:
 	var yy: float = b.y - P.elev
 	if P.scale != 1.0:       # scaled about its authored floor point, as the page does
 		yy = P.wy - P.elev + (b.y - P.wy) * P.scale
+	if P.data.get("cloth") and f.get("anchors") and f["anchors"].has("clew"):
+		_own(list, k, 0.0, Vector2(b.x, yy), Vector2(P.scale, P.scale), P.rot, puppet.sail.bind(f, P.data["cloth"], Color(tint.r, tint.g, tint.b, P.alpha)), carried)
+		return
 	_put(list, k, 0.0, {"src": w.c.kit_image(f), "rect": Rect2(f["x"], f["y"], f["w"] * r, f["h"] * r), "w": f["w"], "h": f["h"], "ax": ax, "ay": ay, "flip": P.flip_x, "nearest": r == 1.0, "mat": _special(P), "mirror": P.flip_x}, b.x, yy, P.scale, P.alpha, tint, P.rot)
 
 
@@ -865,8 +928,9 @@ func _paint_floor(ci: Node2D) -> void:
 		if n.pair_hidden or (n.act != null and not n.act["anim"]["shadow"]):
 			continue
 		if n.clip_below == null and not pose.staged(n.id) and not (M and w.nn(M.get("no_shadow"), []).has(n.anim)):
-			if not atmosphere.shadow(ci, n.x, n.z, n.y, 20.0 if n.sit else 13.0, 4.0):
-				ellipse(ci, n.x, FT + n.z - n.y, 20.0 if n.sit else 13.0, 4.0, sh)
+			var sea := _afloat(n.id, n.x, FT + n.z - n.y)
+			if not atmosphere.shadow(ci, n.x + sea.x, n.z + sea.y, n.y, 20.0 if n.sit else 13.0, 4.0):
+				ellipse(ci, n.x + sea.x, FT + n.z - n.y + sea.y, 20.0 if n.sit else 13.0, 4.0, sh)
 	for e in R.enemies:
 		if e.emerge != null and e.hidden and not e.dead:       # where it is about to come out
 			var u: float = 1 - e.emerge["t"] / maxf(0.01, e.emerge["T"])
@@ -879,8 +943,9 @@ func _paint_floor(ci: Node2D) -> void:
 				ellipse(ci, e.x, FT + e.z, maxf(2.0, s - e.y * 0.08), s / 4, sh)
 	if not p.hidden and not R.hide_hero and p.hide_below == null and not pose.staged("hero"):
 		var gy: float = maxf(0.0, w.ground_at(p.x, p.z, p.y + 1))
-		if not atmosphere.shadow(ci, p.x, p.z, gy, 14.0, 4.0, p.y - gy):
-			ellipse(ci, p.x, FT + p.z - gy, 14 - minf(8.0, (p.y - gy) * 0.06), 4.0, Color(sh, 0.35))
+		var sea := _afloat("hero", p.x, FT + p.z - gy)
+		if not atmosphere.shadow(ci, p.x + sea.x, p.z + sea.y, gy, 14.0, 4.0, p.y - gy):
+			ellipse(ci, p.x + sea.x, FT + p.z - gy + sea.y, 14 - minf(8.0, (p.y - gy) * 0.06), 4.0, Color(sh, 0.35))
 	if w.wardrobe.pair != null and w.wardrobe.pair["plan"]["combined"] != null:
 		var o = w.wardrobe.pair["acts"][w.wardrobe.pair["anchor"]]["o"]
 		ellipse(ci, o.x, FT + o.z - o.y, 24.0, 5.0, sh)

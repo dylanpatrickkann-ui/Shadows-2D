@@ -142,7 +142,7 @@ def inject(code):
             value = TRANSFORMS[name](value)
         if isinstance(value, dict) and value.get("format") == "shadows2d.level/1":
             mark_painted_assets(value)
-        if name == "XLV":
+        if name in ("XLV", "A2LV"):   # groups {id: level}
             for level in value.values():
                 mark_painted_assets(level)
         if name in DATA_ONLY:

@@ -1,0 +1,420 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ts_escape_rope",
+ "title": "2.07: The tow rope",
+ "room": "ts_deck",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "actors": {
+  "hero": {
+   "ref": "hero"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "ts_tulio"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "ts_emera_over"
+  }
+ },
+ "poses": {
+  "e_ready": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__mount0"
+   ],
+   "shadow": false
+  },
+  "e_reach": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__mount1"
+   ],
+   "shadow": false
+  },
+  "e_hang": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__mount2"
+   ],
+   "shadow": false
+  },
+  "e_swing": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__mount3"
+   ],
+   "shadow": false,
+   "mirror": true
+  },
+  "e_cross": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__cross0",
+    "evan_rope__cross1",
+    "evan_rope__cross2",
+    "evan_rope__cross3"
+   ],
+   "shadow": false,
+   "fps": 5
+  },
+  "e_let": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__land0"
+   ],
+   "shadow": false
+  },
+  "e_drop": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__land1"
+   ],
+   "shadow": false
+  },
+  "e_fall": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__land2"
+   ],
+   "shadow": false
+  },
+  "e_land": {
+   "atlas": "evan_rope",
+   "frames": [
+    "evan_rope__land3"
+   ],
+   "shadow": false
+  },
+  "t_come": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__ready1",
+    "tulio__advance"
+   ],
+   "fps": 4,
+   "once": false,
+   "shadow": true
+  },
+  "t_demand": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__demand"
+   ],
+   "shadow": true
+  },
+  "e_cast": {
+   "atlas": "evan",
+   "frames": [
+    "cast0",
+    "cast1",
+    "cast2",
+    "cast3",
+    "cast4",
+    "cast5"
+   ],
+   "fps": 12,
+   "once": true,
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "hero",
+    "x": 828,
+    "y": 302,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 920,
+    "y": 300,
+    "h": 46,
+    "zoom": 1.9,
+    "frame_y": 0.5,
+    "move": 0.9
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "pose": {
+       "actor": "hero",
+       "pose": "e_ready"
+      }
+     },
+     {
+      "hold": 0.35
+     },
+     {
+      "pose": {
+       "actor": "hero",
+       "pose": "e_reach"
+      }
+     },
+     {
+      "hold": 0.3
+     },
+     {
+      "traverse": {
+       "actor": "hero",
+       "rope": "tow",
+       "from": 0.1,
+       "to": 0.12,
+       "t": 0.45,
+       "pose": "e_hang",
+       "face": "right"
+      }
+     },
+     {
+      "traverse": {
+       "actor": "hero",
+       "rope": "tow",
+       "from": 0.12,
+       "to": 0.4,
+       "t": 0.7,
+       "pose": "e_swing",
+       "face": "right",
+       "turn": 0.5
+      }
+     },
+     {
+      "traverse": {
+       "actor": "hero",
+       "rope": "tow",
+       "from": 0.4,
+       "to": 0.9,
+       "t": 2.4,
+       "pose": "e_cross",
+       "face": "right",
+       "ease": "linear"
+      }
+     },
+     {
+      "traverse": {
+       "actor": "hero",
+       "rope": "tow",
+       "from": 0.9,
+       "to": 0.93,
+       "t": 0.35,
+       "pose": "e_let",
+       "face": "right"
+      }
+     },
+     {
+      "traverse": {
+       "actor": "hero",
+       "rope": "tow",
+       "from": 0.93,
+       "to": 0.95,
+       "t": 0.4,
+       "pose": "e_drop",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 1.2
+     },
+     {
+      "move": {
+       "actor": "tulio",
+       "x": 796,
+       "y": 288,
+       "t": 3.2,
+       "ease": "linear",
+       "pose": "t_come",
+       "face": "right"
+      }
+     },
+     {
+      "pose": {
+       "actor": "tulio",
+       "pose": "t_demand"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "move": {
+    "actor": "hero",
+    "x": 1060,
+    "y": 300.6,
+    "h": 4,
+    "t": 0.35,
+    "pose": "e_fall",
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "hero",
+    "pose": "e_land"
+   }
+  },
+  {
+   "hold": 0.45
+  },
+  {
+   "pose": {
+    "actor": "hero",
+    "pose": null
+   }
+  },
+  {
+   "face": {
+    "actor": "hero",
+    "dir": "left"
+   }
+  },
+  {
+   "hold": 0.2
+  },
+  {
+   "pose": {
+    "actor": "hero",
+    "pose": "e_cast"
+   }
+  },
+  {
+   "hold": 0.35
+  },
+  {
+   "beam": {
+    "from": {
+     "x": 1030,
+     "y": 300,
+     "h": 34
+    },
+    "to": {
+     "x": 992,
+     "y": 300,
+     "h": 30
+    },
+    "sweep": {
+     "x": 1008,
+     "y": 300,
+     "h": 0
+    },
+    "t": 0.22,
+    "width": 2.2,
+    "color": "#7a3fb0",
+    "depth": 302
+   }
+  },
+  {
+   "hold": 0.12
+  },
+  {
+   "rope": {
+    "id": "tow",
+    "cut": 0.9
+   }
+  },
+  {
+   "shake": {
+    "amp": 1.6,
+    "t": 0.25
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "hero",
+    "pose": null
+   }
+  },
+  {
+   "rig": {
+    "id": "adrift",
+    "props": [
+     "tb_*"
+    ],
+    "actors": [
+     "hero",
+     "emera"
+    ],
+    "pivot": {
+     "x": 1154,
+     "y": 300
+    },
+    "x": 46,
+    "t": 4,
+    "ease": "out",
+    "sway": {
+     "h": 2.4,
+     "rot": 1.2,
+     "period": 4.2
+    }
+   }
+  },
+  {
+   "shot": {
+    "x": 990,
+    "y": 300,
+    "h": 52,
+    "zoom": 1.5,
+    "frame_y": 0.5,
+    "move": 2.6
+   }
+  },
+  {
+   "hold": 2.6
+  }
+ ],
+ "cues": {},
+ "outro": [
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.8,
+    "wait": true
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ts_escape",
+    "objective": "rope"
+   }
+  },
+  {
+   "bark": {
+    "speaker": "narrator",
+    "text": "[Placeholder: Shadow, sharpened]"
+   }
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "go": {
+      "room": "ts_shore",
+      "spawn": "start"
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "x": 806,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": "Hands and ankle of every drawing are put on the rope, which gives under him; the cut comes only when he is across. The blade is a stroke of dark light, no new attack."
+}

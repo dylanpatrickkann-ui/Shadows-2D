@@ -299,7 +299,8 @@ CINEMATIC = obj(["id", "format", "room", "actors"], {
         "atlas": ID, "frames": {**IDS, "minItems": 1}, "fps": {"type": "number", "minimum": 0}, "once": {"type": "boolean"},
         "anchor": {"type": "array", "items": NUM, "minItems": 2, "maxItems": 2}, "offset": {"type": "array", "items": NUM, "minItems": 2, "maxItems": 2},
         "density": {"type": "number", "exclusiveMinimum": 0}, "mirror": {"type": "boolean"}, "booth": {"type": "boolean"},
-        "shadow": {"type": "boolean"}, "art_needed": TEXT}, extra=False)},
+        "shadow": {"type": "boolean"}, "art_needed": TEXT,
+        "motion": ID}, extra=False)},     # a modular figure (content/rigs/): the game plays this motion, the page shows the frame
     "release": obj(["x", "y"], {"x": NUM, "y": NUM, "face": {"enum": ["left", "right"]}}, extra=False),
     "intro": CINE_STEPS, "outro": CINE_STEPS, "cues": {"type": "object", "additionalProperties": CINE_STEPS}, "end": {"type": "array"},
 })

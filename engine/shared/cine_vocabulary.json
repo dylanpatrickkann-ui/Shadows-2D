@@ -444,6 +444,99 @@
    },
    "doc": "One shared transform for a set of props (ids, or a prefix ending in *) and actors: offset x / h (JSON px), rot (degrees, clockwise) and scale about pivot {x, y, h}, tweened over t (ease linear | fall | out | smooth); sway {x, h, rot, period} rocks it. Members keep their own positions, poses, prop_move and depth. Later steps with the same id add members or move it on; drop removes members; release ends it. Presentation only, gone when the cinematic ends."
   },
+  "rope": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "support": "godot",
+   "params": {
+    "id": {
+     "type": "string",
+     "req": true
+    },
+    "from": {
+     "type": "any"
+    },
+    "to": {
+     "type": "any"
+    },
+    "t": {
+     "type": "number"
+    },
+    "arc": {
+     "type": "number"
+    },
+    "slack": {
+     "type": "number"
+    },
+    "width": {
+     "type": "number"
+    },
+    "depth": {
+     "type": "number"
+    },
+    "color": {
+     "type": "string"
+    },
+    "visible": {
+     "type": "bool"
+    },
+    "cut": {
+     "type": "number"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "A rope drawn and moved in code: one of the room's (rooms[].rigging) or a new one. An end is {prop, x, h} on a prop, {actor, x, h} or {actor, hand: near | far} on somebody, {x, y, h, vessel} in the room. With t its far end flies to 'to' (arc = height of the throw); slack 0 = taut; cut 0..1 parts it there and both ends fall. As the room has it again when the cinematic ends. Plays in the Godot game; skipped on the page."
+  },
+  "traverse": {
+   "category": "actor",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "always",
+   "support": "godot",
+   "params": {
+    "actor": {
+     "type": "actor",
+     "req": true
+    },
+    "rope": {
+     "type": "string",
+     "req": true
+    },
+    "from": {
+     "type": "number",
+     "req": true
+    },
+    "to": {
+     "type": "number",
+     "req": true
+    },
+    "t": {
+     "type": "number"
+    },
+    "pose": {
+     "type": "id"
+    },
+    "face": {
+     "type": "dir"
+    },
+    "turn": {
+     "type": "number"
+    },
+    "ease": {
+     "type": "string"
+    },
+    "weight": {
+     "type": "number"
+    }
+   },
+   "doc": "Move an actor along a rope from 0..1 to 0..1. Hands and ankle of every frame ('contacts' of its sheet) stay on the rope, which gives under the weight; turn = seconds of rolling over from the other side. Holds on until the next move or place. Plays in the Godot game; skipped on the page."
+  },
   "beam": {
    "category": "environment",
    "runner": [
