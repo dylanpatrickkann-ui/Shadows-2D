@@ -6,6 +6,31 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step) · 2.05: all places are one**  
+Cinematic · 29 Dec 2026
+
+[![2.05: all places are one](thumbs/act2_alex_cell/cinematic--cine_a2_ac_step--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step)
+
+**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-summon) · 2.05: No Tepal Yarth**  
+Cinematic · 29 Dec 2026
+
+[![2.05: No Tepal Yarth](thumbs/act2_alex_cell/cinematic--cine_a2_ac_summon--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-summon)
+
+**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-church-cinematic-cine-a2-ac-church) · 2.04: Couronne**  
+Cinematic · 29 Dec 2026
+
+[![2.04: Couronne](thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-church-cinematic-cine-a2-ac-church)
+
+**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-roserm-cinematic-cine-a2-ac-rescue) · 2.06: like a hawk**  
+Cinematic · 29 Dec 2026
+
+[![2.06: like a hawk](thumbs/act2_alex_cell/cinematic--cine_a2_ac_rescue--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-roserm-cinematic-cine-a2-ac-rescue)
+
+**[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival) · 2.01: the stand-off**  
+Cinematic · 29 Dec 2026
+
+[![2.01: the stand-off](thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--1.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival)
+
 **[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell) · A private chamber**  
 Room · 29 Dec 2026
 
@@ -21,20 +46,15 @@ Cinematic · 29 Dec 2026
 
 [![2.05: the pact](thumbs/act2_alex_cell/cinematic--cine_a2_ac_pact--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-pact)
 
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step) · 2.05: all places are one**  
+**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-wall) · 2.05: no hero**  
 Cinematic · 29 Dec 2026
 
-[![2.05: all places are one](thumbs/act2_alex_cell/cinematic--cine_a2_ac_step--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-step)
+[![2.05: no hero](thumbs/act2_alex_cell/cinematic--cine_a2_ac_wall--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell-cinematic-cine-a2-ac-wall)
 
 **[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift) · The Blue Rose, adrift**  
 Room · 29 Dec 2026
 
 [![The Blue Rose, adrift](thumbs/act2_blue_rose_fall/br_adrift.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift)
-
-**[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival) · 2.01: the stand-off**  
-Cinematic · 29 Dec 2026
-
-[![2.01: the stand-off](thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--1.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival)
 
 **[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-coast) · 2.01: actual mountains**  
 Cinematic · 29 Dec 2026
@@ -46,28 +66,10 @@ Cinematic · 29 Dec 2026
 
 [![2.02: Captain Lisandro](thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_tulio--1.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-tulio)
 
-**[Out of Couronne](levels/act2_couronne_outskirts.md#act2-couronne-outskirts-co-gate) · The outer gate**  
-Room · 29 Dec 2026
-
-[![The outer gate](thumbs/act2_couronne_outskirts/co_gate.webp)](levels/act2_couronne_outskirts.md#act2-couronne-outskirts-co-gate)
-
-**[Refugee Camp](levels/act2_s1_refugee_camp.md#act2-s1-refugee-camp-s1-camp) · Refugee camp**  
-Room · 29 Dec 2026
-
-[![Refugee camp](thumbs/act2_s1_refugee_camp/s1_camp.webp)](levels/act2_s1_refugee_camp.md#act2-s1-refugee-camp-s1-camp)
-
-**[Ardenne](levels/act2_s2_ardenne.md#act2-s2-ardenne-s2-market) · Ardenne market**  
-Room · 29 Dec 2026
-
-[![Ardenne market](thumbs/act2_s2_ardenne/s2_market.webp)](levels/act2_s2_ardenne.md#act2-s2-ardenne-s2-market)
-
-**[Fort Grossir](levels/act2_s3_fort_grossir.md#act2-s3-fort-grossir-s3-yard) · Central courtyard**  
-Room · 29 Dec 2026
-
-[![Central courtyard](thumbs/act2_s3_fort_grossir/s3_yard.webp)](levels/act2_s3_fort_grossir.md#act2-s3-fort-grossir-s3-yard)
-
 ## Levels
 
+- **[Below](levels/act2_blue_rose_fall.md)** · 29 Dec 2026<br>2 rooms, 5 cinematics
+- **[The Crow](levels/act2_alex_cell.md)** · 29 Dec 2026<br>5 rooms, 9 cinematics
 - **[The debrief](levels/act2_xeras_debrief.md)** · 29 Dec 2026<br>1 room, 2 cinematics
 - **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 29 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
 - **[Valcroix](levels/act2_s4_valcroix.md)** · 29 Dec 2026<br>12 rooms, 5 cinematics, 4 encounters
@@ -75,8 +77,6 @@ Room · 29 Dec 2026
 - **[Ardenne](levels/act2_s2_ardenne.md)** · 29 Dec 2026<br>9 rooms, 1 cinematic, 4 encounters
 - **[Refugee Camp](levels/act2_s1_refugee_camp.md)** · 29 Dec 2026<br>10 rooms, 2 cinematics, 7 encounters
 - **[Out of Couronne](levels/act2_couronne_outskirts.md)** · 29 Dec 2026<br>2 rooms, 2 cinematics, 2 encounters
-- **[Below](levels/act2_blue_rose_fall.md)** · 29 Dec 2026<br>2 rooms, 5 cinematics
-- **[The Crow](levels/act2_alex_cell.md)** · 29 Dec 2026<br>5 rooms, 9 cinematics
 - **[Level 1: The Errand](levels/level1_errand.md)** · 29 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
 - **[Haven, early morning](levels/haven_morning.md)** · 29 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Fifth Camp, near Veyrac](levels/act2_e5_veyrac.md)** · 29 Dec 2026<br>9 rooms, 8 cinematics, 4 encounters

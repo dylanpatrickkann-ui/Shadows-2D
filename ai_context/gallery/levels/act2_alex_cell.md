@@ -2,7 +2,7 @@
 
 `act2_alex_cell` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alex_cell.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18156893698)** (2.9 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52573281165/artifacts/18167446614)** (2.9 MB, until 28 Jan 2027)
 
 <a id="act2-alex-cell-ac-church"></a>
 
@@ -188,22 +188,6 @@ Cinematic 3/3
 
 ![2.05: a pilot, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_pilot--3.webp)
 
-<a id="act2-alex-cell-ac-ward"></a>
-
-## Huxley Medical Center
-
-Room `ac_ward` · changed 29 Dec 2026
-
-On arrival
-
-![Huxley Medical Center, On arrival](../thumbs/act2_alex_cell/ac_ward.webp)
-
-<details><summary>Whole room</summary>
-
-![Huxley Medical Center, whole room](../../previews/rooms/act2_alex_cell__ac_ward.webp)
-
-</details>
-
 <a id="act2-alex-cell-ac-roserm"></a>
 
 ## Rose's room
@@ -237,3 +221,19 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![2.06: like a hawk, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_rescue--3.webp)
+
+<a id="act2-alex-cell-ac-ward"></a>
+
+## Huxley Medical Center
+
+Room `ac_ward` · changed 29 Dec 2026
+
+On arrival
+
+![Huxley Medical Center, On arrival](../thumbs/act2_alex_cell/ac_ward.webp)
+
+<details><summary>Whole room</summary>
+
+![Huxley Medical Center, whole room](../../previews/rooms/act2_alex_cell__ac_ward.webp)
+
+</details>
