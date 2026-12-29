@@ -2,7 +2,7 @@
 
 `act2_s4_valcroix` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s4_valcroix.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929083549)** (13.3 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52436103309/artifacts/18110205714)** (13.3 MB, until 28 Jan 2027)
 
 <a id="act2-s4-valcroix-s4-waystation"></a>
 

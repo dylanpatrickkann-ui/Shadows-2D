@@ -2,7 +2,7 @@
 
 `act2_crossroads` · [← all levels](../README.md) · [scene notes](../../scenes/act2_crossroads.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52431577949/artifacts/18106134700)** (1.1 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52436103309/artifacts/18109092401)** (1.1 MB, until 28 Jan 2027)
 
 <a id="act2-crossroads-xr-roads"></a>
 
