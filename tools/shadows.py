@@ -147,6 +147,7 @@ SUITES = [  # name, command, quick?
     ("editor server", [PY, "-m", "unittest", "discover", "-s", "tools/room_editor", "-p", "test_*server.py"], True),
     ("pipeline (build graph, art, QC, handoffs, audit)", [PY, "-m", "unittest", "discover", "-s", "tests/pipeline", "-p", "test_*.py"], True),
     ("character framework", [PY, "tests/charfx/test_charfx.py"], True),
+    ("sound registry", [PY, "tests/audio/test_audiofx.py"], True),
     ("cinematic director", [PY, "tests/cinefx/test_cinefx.py"], True),
     ("narrative (dialogue, flags, conformance)", [PY, "tests/narrative/test_narrative.py"], True),
     ("quests and world authoring", [PY, "tests/questfx/test_questfx.py"], True),

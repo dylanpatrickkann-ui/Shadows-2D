@@ -154,6 +154,15 @@ def main():
             r = A("return await Studio.tuning.save()")
             check("tuning: a value that does not fit is refused and nothing is written", "error" in r and json.loads(f.read_text())["stats"]["hp"] == hp + 5, r)
             E("Studio.tuning.revert()")
+            # ---- sound: listen, and give the open room its music
+            page.click("#tabs button[data-tab=sound]")
+            page.wait_for_function("Studio.sound.ready", timeout=30000)
+            check("sound: the library is listed and a file plays", E("Studio.sound.lib.sounds.length") > 40 and A("return await Studio.sound.play('mus_haven').then(() => new Promise(r => setTimeout(() => r(true), 300)))") is True)
+            here = E("Studio.currentRoom().id")
+            r = A(f"return await Studio.sound.assign('music', {json.dumps(here)}, 'mus_boss')")
+            check("sound: a room's music is saved to the level's sound file", r["rooms"][here]["music"] == "mus_boss" and json.loads((tmp / "content/level_audio/test_enemy_ai_audio.level_audio.json").read_text()) == r, r)
+            r = A(f"return await Studio.sound.assign('music', {json.dumps(here)}, 'step')")
+            check("sound: a footstep is refused as music", r["rooms"][here]["music"] == "mus_boss" and "not music" in E("document.querySelector('[data-panel=sound] .error').textContent"))
             page.click("#tabs button[data-tab=world]")
             E("document.getElementById('save').click()")
             lvp = tmp / "content/levels/test_enemy_ai/test_enemy_ai.level.json"

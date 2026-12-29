@@ -121,5 +121,6 @@ func update_observer(dt: float) -> bool:
 	if suspicion < 1:
 		return false
 	w.load_game(safe if safe != null else w.read_save())
+	w.audio.emit("spotted")
 	w.say_toast("Spotted! Returned to the last safe checkpoint.", 2.4)
 	return true

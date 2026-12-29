@@ -687,6 +687,8 @@ func _actors() -> void:
 		var y: float = FT + n.z - n.y
 		carried = w.cinema.rig_of("actors", n.id)
 		var q: Dictionary = pose.npc(n)
+		if q.has("frame"):
+			w.audio.frame(n, q["sheet"], q["frame"])
 		if n.clip_below != null:
 			q["clip_y"] = n.clip_below
 		var k: float = n.z + (18 if n.sit else 0) + n.sort_off
@@ -697,6 +699,8 @@ func _actors() -> void:
 	carried = w.cinema.rig_of("actors", "hero")
 	if not p.hidden and not R.hide_hero and not p.pair_hidden:
 		var q: Dictionary = pose.hero()
+		if q.has("frame"):
+			w.audio.frame(p, q["sheet"], q["frame"])
 		var y: float = FT + p.z - p.y
 		var k: float = p.z
 		if p.hide_below != null:

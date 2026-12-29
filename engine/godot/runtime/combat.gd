@@ -103,6 +103,7 @@ func grant_xp(n: float) -> void:
 			ch["pending"] += 1
 			if id == w.hero:
 				refresh_stat()
+				w.audio.emit("level_up")
 				w.say_toast("%s reached level %d" % [w.hero_name(), ch["level"]], 2.4)
 
 
@@ -217,6 +218,7 @@ func update_attack(dt: float) -> void:
 	var last: int = B["hits"].size() - 1
 	if ph == "act" and not a["a2"]:
 		a["a2"] = true
+		w.audio.emit("swing", p)
 		w.terrain.swing(B["hits"][a["n"]]["reach"])
 		var acc: float = w.ailments.hero_mods()["accuracy"]
 		if w.foresight.deflect():
@@ -243,6 +245,7 @@ func update_attack(dt: float) -> void:
 				var fin: bool = a["n"] == 2
 				pop(e.x, e.z, e.y + 26, w.num(d), "#ffd060" if fin else "#ffffff")
 				sparks(e.x - p.face * 6, e.z, e.y, 12 if fin else 6)
+				w.audio.emit("hit", e, ["finisher" if fin else ""])
 				w.hitstop = 0.09 if fin else 0.05
 				w.arts.react(e, {"kb": p.face * hd["knockback"], "stagger": w.nn(hd.get("stagger_s"), 0.0), "hurt": d})
 				if e.hp <= 0:
@@ -269,6 +272,7 @@ func start_dash(dx: float, dz: float) -> void:
 	var v: float = w.stat["dash_dist"] / 0.16
 	p.dash = {"t": 0.16, "vx": dx / m * v, "vz": dz / m * v * 0.7, "inv": w.stat["dash_inv"]}
 	p.dash_cd = w.stat["dash_cd"]
+	w.audio.emit("dash", p)
 	p.board = false
 	if dx:
 		p.face = w.sgn(dx)
@@ -303,6 +307,7 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 		pop(p.x, p.z, p.y + 70, "Dodge", "#9fd0ff")
 		p.inv = 0.3
 		w.alex.evaded()
+		w.audio.emit("evade", p)
 		return
 	var es := enemy_stats(e)
 	var F: Dictionary = w.ailments.foe_mods(e)
@@ -336,12 +341,14 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 	w.hitstop = 0.06
 	sparks(p.x, p.z, p.y + 40, 8)
 	w.alex.hurt(mult, d)
+	w.audio.emit("hurt", p)
 	if p.hp <= 0 and not w.alex.fall():
 		knocked_out()
 
 
 func knocked_out() -> void:
 	var p: E.Hero = w.p
+	w.audio.emit("knocked_out")
 	w.ailments.by_hero[w.hero] = {}
 	if w.objectives.hero_down():
 		return
@@ -801,6 +808,8 @@ func _phase(e: E.Enemy, from: int) -> void:
 		e.mv = null
 		e.fired = {}
 		e.state = e.atk_id + ":" + e.ph
+		if e.ph == "active" and not JSON.stringify(P).contains("projectile"):
+			w.audio.emit("enemy_attack", e, _voice(e), w.c.enemy(e.k).get("sounds"))
 		_do(e, P.get("on_start"))
 		return
 	var then = null
@@ -1185,6 +1194,7 @@ func _shoot(e: E.Enemy, v: Dictionary) -> void:
 	var sp: float = w.nn(v.get("speed"), 260.0)
 	if tx != e.x:
 		e.face = w.sgn(tx - e.x)
+	w.audio.emit("enemy_shot", e, _voice(e), w.c.enemy(e.k).get("sounds"))
 	for i in n:
 		var a := base + ((float(i) / (n - 1) - 0.5) * spread if n > 1 else 0.0)
 		var arc: float = w.nn(v.get("arc"), 0.0)
@@ -1454,6 +1464,7 @@ func kill(e: E.Enemy, by_hero := true) -> void:        ## by_hero false: what th
 	e.root = null
 	e.pull = null
 	sparks(e.x, e.z, e.y, 24, "#ffb040")
+	w.audio.emit("enemy_down", e, _voice(e), d.get("sounds") if d else null)
 	var es := enemy_stats(e)
 	w.say_toast("The drone sputters, and drops." if e.k == "" or e.k == "construct_drone" else es["name"] + " goes down.", 2.0)
 	if e.ai != null:
@@ -1467,6 +1478,12 @@ func kill(e: E.Enemy, by_hero := true) -> void:        ## by_hero false: what th
 	if by_hero and not w.terrain.suppressed():
 		w.arts.on_kill(e)
 	w.alex.killed(e)
+
+
+## how an enemy is looked up in the sound table: its own name, then what kind of figure it is
+func _voice(e: E.Enemy) -> Array:
+	var d = w.c.enemy(e.k)
+	return [e.k, w.nn(d.get("render"), {}).get("kind")] if d else ["drone"]
 
 
 func on_death(e: E.Enemy) -> void:

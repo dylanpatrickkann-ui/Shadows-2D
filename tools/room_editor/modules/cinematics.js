@@ -271,7 +271,7 @@
     if (!el.addTrack) return; opt(el.addTrack, tracks().map(t => [t.id, t.id]));
     const t = tracks().find(x => x.id === el.addTrack.value) || tracks()[0], K = t && V.track_kinds[t.kind];
     const ok = Object.entries(V.steps).filter(([k, s]) => s.runner.includes('cinematic') && (!K || (K.steps ? K.steps.includes(k) : (K.categories.includes(s.category) || s.category === 'flow' || (t.kind === 'dialogue' && k === 'dialogue')))));
-    opt(el.addStep, ok.map(([k, s]) => [k, k + (s.support === 'no_backend' ? ' (logged only)' : '')]));
+    opt(el.addStep, ok.map(([k, s]) => [k, k + (s.support === 'godot' ? ' (heard in Godot)' : '')]));
   }
   function defaultStep(k) {
     const spec = V.steps[k], v = {}, actors = Object.keys(cur.doc.actors || {}), c = S.bridge().viewCenter();

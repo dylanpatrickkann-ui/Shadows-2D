@@ -14,8 +14,8 @@ const CINE_STEPS := ["wait", "hold", "shot", "focus", "focus_between", "follow",
 	"portraits", "effects", "end", "sequence", "branch", "parallel", "wait_until", "dialogue", "shake", "restore_camera", "hide", "show", "prop", "prop_move",
 	"fade", "transition", "marker", "card", "event", "rig", "light", "beam", "motes", "perception", "perception_clear", "intrusion", "lighting",
 	"action", "stop_action", "paired", "end_paired", "appearance", "expression", "attach", "detach", "fog", "ambient"]
-## Neither engine has an audio backend yet: these are accepted and do nothing, as on the page.
-const SILENT := ["music", "ambience", "sfx", "volume"]
+## Sound exists in this engine only: the page logs these.
+const AUDIO := ["music", "ambience", "sfx", "volume"]
 const AI_MOVES := ["hold", "wander", "approach", "keep_distance", "retreat", "strafe", "to_anchor", "dash", "leap", "flee", "follow", "orbit", "shield_line", "to_ward"]
 const AI_ACTIONS := ["goto", "attack", "set", "add", "say", "heal", "invulnerable", "cooldown", "face_player", "aggro", "push_player", "hit", "die", "leave",
 	"hitstop", "bark", "sparks", "projectile", "zone", "spawn", "teleport", "vfx", "shake",

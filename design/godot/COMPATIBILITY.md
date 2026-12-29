@@ -26,7 +26,7 @@ No system is missing. What waits for art or data, in both engines alike:
 - Sophetia has no combat drawings; her cast stands in for them. Evan's and Sophetia's Arts other than light are simple shapes.
 - When an enemy without artwork is hit, its white flash is a little greyer than on the page.
 
-Audio: neither engine has a backend. Audio steps are accepted and silent.
+Sound exists in Godot only. All of it is placeholder audio ([audio.md](../rules/audio.md)).
 
 ## Defects found in this runtime
 

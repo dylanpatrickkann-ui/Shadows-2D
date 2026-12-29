@@ -188,8 +188,10 @@ func _script_do(Q: Dictionary, R: Dictionary, k: String, v) -> bool:
 			return cine == null
 		"camera_reveal":
 			return _camera_reveal(Q, v)
-		"marker", "music", "ambience", "sfx", "volume":
+		"marker":
 			pass
+		"music", "ambience", "sfx", "volume":
+			w.audio.command(k, v, "room")
 		"event":
 			w.events.queue(v)
 		"__ev_done":
@@ -522,8 +524,11 @@ func _do(C: Dictionary, T: Dictionary, k: String, v, instant: bool) -> bool:
 					return false
 				_begin(C, v, instant and not C["skipping"])
 			return false
-		"marker", "music", "ambience", "sfx", "volume":
+		"marker":
 			pass
+		"music", "ambience", "sfx", "volume":
+			if not (instant and k == "sfx"):
+				w.audio.command(k, v, "cine")
 		"event":
 			w.events.queue(v)
 		"perception":
@@ -949,6 +954,7 @@ func end_cine(how: String) -> void:
 	if C == null:
 		return
 	cine = null
+	w.audio.drop("cine")
 	w.light_switch = {}
 	w.fog = 1.0
 	w.pres_ambient = null

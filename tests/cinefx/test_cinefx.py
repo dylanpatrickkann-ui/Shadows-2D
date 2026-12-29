@@ -267,9 +267,9 @@ class Findings(unittest.TestCase):
         self.assertIn("invalid_room_transition", E({"outro": [{"transition": {"spawn": "start"}}]}))     # a spawn needs its room
         self.assertIn("unknown_param", E({"outro": [{"transition": {"dissolve": 1}}]}))
 
-    def test_audio_is_flagged_not_pretended(self):
-        F = findings({"intro": [{"music": {"id": "theme"}}], "end": [{"set_flag": "x"}]})
-        self.assertTrue(any(f["code"] == "unsupported_action" and f["severity"] == "warning" and f.get("backend") == "audio" for f in F))
+    def test_sound_cues_name_real_sounds(self):
+        F = findings({"intro": [{"music": {"id": "mus_quiet"}}, {"music": None}, {"sfx": {"id": "theme"}}, {"ambience": {"id": "mus_quiet"}}], "end": [{"set_flag": "x"}]})
+        self.assertEqual(sum(f["code"] == "unknown_sound" and f["severity"] == "error" for f in F), 2, F)
 
     def test_timeline_track_conflicts(self):
         tl = {"tracks": [{"id": "c1", "kind": "camera", "clips": [clip("a", 0, {"shot": {"x": 1, "y": 1}})]},

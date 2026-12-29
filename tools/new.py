@@ -5,7 +5,7 @@ Usage:
   python tools/new.py <type> <id> [--name "Display Name"]
 
 Types:
-  character  npc  enemy  item  ability  tree  utility  ai  level  artreq  dialogue  scene
+  character  npc  enemy  item  ability  tree  utility  ai  sound  level  artreq  dialogue  scene
 
 Examples:
   python tools/new.py enemy rust_hound --name "Rust Hound"
@@ -33,6 +33,7 @@ SIMPLE = {
     "tree": (C / "trees", "tree"),
     "utility": (C / "utilities", "utility"),
     "ai": (C / "ai", "ai"),
+    "sound": (C / "sounds", "sound"),
 }
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 

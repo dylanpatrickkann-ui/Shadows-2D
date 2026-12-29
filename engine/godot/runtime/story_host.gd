@@ -68,4 +68,5 @@ func notify(kind: String, d: Dictionary) -> void:
 	w.events.hook("quest", d)
 	var q: Dictionary = quests[d["quest"]]
 	if q.get("category") != "hidden" and not (q.get("notify") is bool and q["notify"] == false):
+		w.audio.emit("quest_" + d["state"])
 		w.say_toast({"active": "New quest: ", "completed": "Quest complete: "}.get(d["state"], "Quest failed: ") + (q["title"] if q.get("title") else d["quest"]), 2.6)

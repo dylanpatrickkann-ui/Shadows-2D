@@ -14,11 +14,12 @@ var tab := "character"
 var who := ""
 var sel := {}
 var msg := {"s": "", "t": 0.0}
-var system := []            ## rows the program adds: [{label, right (Callable or text), pick}]
+var system := []            ## rows the program adds: [{label, right (Callable or text), pick, alt}]
 
 
 func open() -> void:
 	is_open = true
+	w.audio.emit("ui_open")
 	who = w.hero
 	msg["t"] = 0.0
 
@@ -87,6 +88,7 @@ func step(dt: float) -> void:
 	w.pressed = {}
 	if P.get("inv") or P.get("close"):
 		is_open = false
+		w.audio.emit("ui_close")
 		return
 	if P.get("who") or P.get("switch"):
 		who = P["who"] if P.get("who") else w.party[(w.party.find(who) + 1) % w.party.size()]
@@ -98,6 +100,8 @@ func step(dt: float) -> void:
 	if not P.get("tab"):
 		ti = posmod(ti + (-1 if P.get("left") else (1 if P.get("right") else 0)), T.size())
 	tab = T[ti][0]
+	if P.get("left") or P.get("right") or P.get("tab"):
+		w.audio.emit("ui_move")
 	var L := rows()
 	var i := index(L)
 	if i < 0:
@@ -106,12 +110,15 @@ func step(dt: float) -> void:
 		i = _move(L, i, -1)
 	if P.get("down"):
 		i = _move(L, i, 1)
+	if P.get("up") or P.get("down"):
+		w.audio.emit("ui_move")
 	var go: bool = P.get("use", false) or P.get("jump", false)
 	if P.get("pick") != null and P["pick"] < L.size() and can_pick(L[P["pick"]]):
 		go = go or P["pick"] == i
 		i = P["pick"]
 	sel[tab] = i
 	if go and L[i].get("pick"):
+		w.audio.emit("ui_pick")
 		L[i]["pick"].call()
 	elif P.get("attack") and L[i].get("alt"):
 		L[i]["alt"].call()

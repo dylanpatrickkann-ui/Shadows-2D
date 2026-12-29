@@ -42,6 +42,7 @@ def campaign_only(data):
     data["levels"] = {k: v for k, v in data["levels"].items() if k in keep}
     data["tables"]["levels"] = {k: v for k, v in data["tables"]["levels"].items() if k in keep}
     data["QUESTS"] = {k: q for k, q in data["QUESTS"].items() if (q.get("scope") or {}).get("level") in keep}
+    data["AUDIO"]["levels"] = {k: v for k, v in data["AUDIO"]["levels"].items() if k in keep}
     text = json.dumps(data) + "".join(f.read_text(encoding="utf-8") for f in (GD / "runtime").glob("*.gd"))
     while back := [q for q in away if f'"{q[1]}"' in text]:
         for kind, i in back:
@@ -93,6 +94,9 @@ def main():
     files = {"data/content.json": OUT / "content.json", "data/packs.json": GD / "data/packs.json"}
     for p in sorted(artwork(data)):
         files["data/" + packs[p][0] if p in packs else p] = GD / "data" / packs[p][0] if p in packs else ROOT / p
+    files |= {p: ROOT / p for s in data["AUDIO"]["sounds"].values() for p in s["files"]}
+    soon = sorted(i for i, s in data["AUDIO"]["sounds"].items() if s["status"] == "placeholder")
+    print(f"sound: {len(data['AUDIO']['sounds'])} sounds, {len(soon)} still placeholders")
     files |= {f.relative_to(GD).as_posix(): f for f in (GD / "fonts").iterdir() if f.suffix != ".gdignore" and f.name != ".gdignore"}
     (OUT / "files.json").write_text(json.dumps({k: str(v) for k, v in files.items()}))
     subprocess.run([GODOT, "--headless", "--path", str(GD), "-s", "packaging/pack.gd", "--", str(OUT / "files.json"), str(OUT / "content.pck")], check=True, stdout=subprocess.DEVNULL)

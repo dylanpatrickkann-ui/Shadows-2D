@@ -22,6 +22,7 @@ The master copy of everything in the game. If it isn't in this folder, it doesn'
 | `art/source/` | Raw generated images, untouched | ChatGPT output |
 | `art/sheets/` | Normalised sheets (grid, baseline, alpha fixed) | Claude (tools) |
 | `art/atlases/` | Packed atlases + meta the engine loads | Claude (tools) |
+| `audio/` | Sound files; `audio/placeholder/` is synthesized stand-ins, not final (`design/rules/audio.md`) | Made and approved separately |
 | `tools/` | Scripts | Claude |
 | `tests/` | Regression + acceptance tests for the prototype, validator tests | Claude |
 | `build/` | Generated: registry.json, gpt-pack, engine bundle | Nobody (generated) |
