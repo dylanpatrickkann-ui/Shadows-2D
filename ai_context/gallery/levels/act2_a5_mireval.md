@@ -2,7 +2,7 @@
 
 `act2_a5_mireval` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a5_mireval.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17927869782)** (6.6 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18103575902)** (7.2 MB, until 28 Jan 2027)
 
 <a id="act2-a5-mireval-a5-inn"></a>
 
@@ -112,7 +112,9 @@ On arrival
 
 Encounter `a5_q4_run` · changed 26 Dec 2026
 
-_No picture yet: rendering failed (see the run log)._
+Encounter
+
+![a5_q4_run (no waves), Encounter](../thumbs/act2_a5_mireval/encounter--a5_q4_run.webp)
 
 <a id="act2-a5-mireval-a5-temple"></a>
 
