@@ -215,8 +215,11 @@ def runtime_tables(root=ROOT, drafts=None):
         for c, x in A["chars"].items():
             sets["NSH"][c] = L
             M[c] = {**x, "cell": A["cell"] / r, "cw": (A.get("cw") or A["cell"]) / r, "ax": A["ax"] / r, "ay": A["ay"] / r, "_cast": k}
+    late = {}
     for k, s in R["late_sheets"].items():
-        m = M[s["meta"]] = _logical(M[s["meta"]])
+        if s["meta"] not in late:   # one sheet may serve a hero and a story character
+            late[s["meta"]] = M[s["meta"]] = _logical(M[s["meta"]])
+        m = late[s["meta"]]
         if s["into"] == "SPR":
             L = sets["SPR"].setdefault(s.get("merge") or k, [])
         else:

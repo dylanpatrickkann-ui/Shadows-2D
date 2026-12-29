@@ -1,0 +1,91 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "a2d_ac_church",
+ "title": "Couronne",
+ "speakers": {
+  "pastor": {
+   "name": "Pastor",
+   "portrait": false
+  },
+  "gretta": {
+   "name": "Gretta",
+   "portrait": false
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  }
+ },
+ "entry": [
+  {
+   "node": "outrider"
+  }
+ ],
+ "nodes": {
+  "outrider": {
+   "speaker": "pastor",
+   "lines": [
+    "Outrider?"
+   ],
+   "next": "aye"
+  },
+  "aye": {
+   "speaker": "gretta",
+   "lines": [
+    "Aye, Father."
+   ],
+   "next": "read"
+  },
+  "read": {
+   "speaker": "pastor",
+   "lines": [
+    "I… have read your report."
+   ],
+   "next": "penned"
+  },
+  "penned": {
+   "speaker": "gretta",
+   "lines": [
+    "It weren’t me wha’ penned it. Oswald’s a far be’er scribe."
+   ],
+   "next": "copy"
+  },
+  "copy": {
+   "speaker": "pastor",
+   "lines": [
+    "Be that as it may… I’ve sent a copy ahead. To the heart of the Church in LaCoeur."
+   ],
+   "next": "far"
+  },
+  "far": {
+   "speaker": "gretta",
+   "lines": [
+    "Eh? Tha’ far?"
+   ],
+   "next": "senior"
+  },
+  "senior": {
+   "speaker": "pastor",
+   "lines": [
+    "Indeed. I believe the senior clergy may wish to know what you have observed.",
+    "You are to remain in Couronne until further notice."
+   ],
+   "next": "rest"
+  },
+  "rest": {
+   "speaker": "gretta",
+   "lines": [
+    "Aye, Father. Sure the lads’ll be ‘appy fer a rest."
+   ],
+   "next": "crow"
+  },
+  "crow": {
+   "speaker": "narrator",
+   "lines": [
+    "*The Crow has found our Heralds.*"
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 7 \"The Crow\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes. The last line is the phrase that echoes in Gretta's head; it stays narration."
+}

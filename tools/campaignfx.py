@@ -89,6 +89,9 @@ def level_chain(ctx):
         for cid, c in ctx.cinematics.items():
             if ctx.rel(ctx.cinematic_paths[cid]).startswith(f"content/levels/{lid}/"):
                 nexts |= set(re.findall(r'"end_level":\s*"([a-z0-9_]+)"', json.dumps(c)))
+        for q in ctx.quests.values():   # a quest that ends its level when it is done
+            if (q.get("scope") or {}).get("level") == lid:
+                nexts |= set(re.findall(r'"end_level":\s*"([a-z0-9_]+)"', json.dumps(q)))
         for did, d in ctx.dialogues.items():
             if ctx.dialogue_level.get(did) == lid:
                 nexts |= set(re.findall(r'"end_level":\s*"([a-z0-9_]+)"', json.dumps(d)))

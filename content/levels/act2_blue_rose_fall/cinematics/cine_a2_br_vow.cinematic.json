@@ -1,0 +1,398 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_br_vow",
+ "title": "2.02: hospitality",
+ "room": "br_tow",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_br_vow",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "br_emera2"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "br_tulio2"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "br_sophetia2"
+  }
+ },
+ "poses": {
+  "guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "e_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  },
+  "s_raise": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__warn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_aim": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__aim"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_turn": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__turn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_cast": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__cast"
+   ],
+   "shadow": true,
+   "mirror": true
+  }
+ },
+ "intro": [
+  {
+   "shot": {
+    "x": 700,
+    "y": 290,
+    "h": 36,
+    "zoom": 1.6,
+    "frame_y": 0.4,
+    "move": 0.6
+   }
+  },
+  {
+   "hold": 0.4
+  },
+  {
+   "parallel": [
+    [
+     {
+      "move": {
+       "actor": "tulio",
+       "x": 372,
+       "y": 298,
+       "t": 3.4,
+       "ease": "linear",
+       "face": "left"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.5
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "br_sophetia2",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "sophetia",
+       "x": 430,
+       "y": 290,
+       "t": 3.2,
+       "ease": "linear",
+       "face": "left"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "br_sophetia2",
+         "anim": "idle"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "shot": {
+       "x": 330,
+       "y": 290,
+       "h": 36,
+       "zoom": 1.8,
+       "frame_y": 0.4,
+       "move": 3.0
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 262,
+    "y": 302,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 300,
+    "y": 294,
+    "face": "right"
+   }
+  }
+ ],
+ "cues": {
+  "honor": [
+   {
+    "shot": {
+     "x": 330,
+     "y": 296,
+     "h": 36,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   }
+  ],
+  "okay": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 296,
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "charged": [
+   {
+    "shot": {
+     "x": 330,
+     "y": 296,
+     "h": 36,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "blunt": [
+   {
+    "shot": {
+     "x": 350,
+     "y": 296,
+     "h": 36,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "supposed": [
+   {
+    "move": {
+     "actor": "tulio",
+     "x": 560,
+     "y": 290,
+     "t": 1.8,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "right"
+    }
+   },
+   {
+    "shot": {
+     "x": 262,
+     "y": 300,
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "homeland": [
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "br_sophetia2",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "sophetia",
+     "x": 352,
+     "y": 296,
+     "t": 1.1,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "br_sophetia2",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "shot": {
+     "x": 312,
+     "y": 296,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "mainland": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "s_turn"
+    }
+   },
+   {
+    "shot": {
+     "x": 340,
+     "y": 296,
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "whatiam": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "watch"
+    }
+   },
+   {
+    "shot": {
+     "x": 290,
+     "y": 298,
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "nor": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": null
+    }
+   },
+   {
+    "shot": {
+     "x": 346,
+     "y": 296,
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "again": [
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "right"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ]
+ },
+ "outro": [
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "br_sophetia2",
+      "anim": "walk"
+     }
+    }
+   ]
+  },
+  {
+   "move": {
+    "actor": "sophetia",
+    "x": 470,
+    "y": 290,
+    "t": 2.2,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.9
+   }
+  }
+ ],
+ "end": [],
+ "notes": "Tulio glides because the stand-in has no walk; his own sheet (CH-035) needs idle, walk, talk, hand on rapier."
+}

@@ -1,0 +1,64 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "a2d_br_word",
+ "title": "A word with Emera",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "emera": {
+   "name": "Emera",
+   "character": "emera"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  }
+ },
+ "entry": [
+  {
+   "node": "again"
+  }
+ ],
+ "nodes": {
+  "again": {
+   "speaker": "evan",
+   "lines": [
+    "Any chance we can get this thing airborne again?"
+   ],
+   "next": "fat"
+  },
+  "fat": {
+   "speaker": "emera",
+   "lines": [
+    "Fat chance. Even if I could, I doubt that witch would let us.",
+    "Evan, what in the nine hells did you get me into?!"
+   ],
+   "next": "sorry"
+  },
+  "sorry": {
+   "speaker": "evan",
+   "lines": [
+    "Sorry, I…"
+   ],
+   "next": "near"
+  },
+  "near": {
+   "speaker": "narrator",
+   "lines": [
+    "*The vessel has drawn near enough to see the men on its deck.*"
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_br_fall",
+      "objective": "word"
+     }
+    }
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 6 \"Below\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes."
+}

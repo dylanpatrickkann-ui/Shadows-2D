@@ -1,0 +1,238 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_wall",
+ "title": "2.05: no hero",
+ "room": "ac_cell",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ac_wall",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "winded": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 206,
+    "y": 214,
+    "face": "left",
+    "pose": "clutch"
+   }
+  },
+  {
+   "shot": {
+    "x": 206,
+    "y": 214,
+    "h": 30,
+    "zoom": 3,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "cues": {
+  "skiff": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   }
+  ],
+  "skiff#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "fists"
+    }
+   }
+  ],
+  "alive": [
+   {
+    "sfx": {
+     "id": "shadow_lash"
+    }
+   },
+   {
+    "prop": {
+     "id": "ac_claw",
+     "visible": true,
+     "anim": "lash"
+    }
+   },
+   {
+    "shake": {
+     "amp": 3,
+     "t": 0.4
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "startled"
+    }
+   },
+   {
+    "hold": 0.7
+   },
+   {
+    "prop": {
+     "id": "ac_claw",
+     "visible": false
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "clutch"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ac_crow",
+    "objective": "wall"
+   }
+  },
+  {
+   "objective": "Go to the mirror."
+  }
+ ],
+ "release": {
+  "x": 206,
+  "y": 218,
+  "face": "left"
+ },
+ "notes": "The crack the claw leaves has no art."
+}

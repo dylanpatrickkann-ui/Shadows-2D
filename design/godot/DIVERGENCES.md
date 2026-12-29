@@ -25,5 +25,6 @@ Author's decision, 2026-12-29: **Godot is the game.** It is the primary gameplay
 | Streets and interiors | Drawn from the same recipes; sub-pixel differences | Reference |
 | Three old test rooms without a recipe | Dark background | Painted by old code |
 | White flash on code-drawn enemies | Slightly greyer | Reference |
+| The campaign from Act II on | Played by `tests/story.gd`, keys only, with a save and reload in each level | Loads and previews; the end-to-end player stops at Act I's card, the structure test still walks every Act II level |
 
 Add a row whenever a change to one engine is not made in the other.

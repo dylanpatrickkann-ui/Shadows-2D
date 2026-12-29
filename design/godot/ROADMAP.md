@@ -9,7 +9,7 @@
 | 4. One set of masters | Levels, sheets, casts and kits come from registries both engines read ([art-registry.md](../rules/art-registry.md)); streets and interiors drawn natively; Studio button "Play in Godot" with unsaved edits; tests on GitHub | Done 2026-12-26 |
 | 5. Act II systems | Four groups, below | Group 1 on `main` since 2026-12-28; so are the author's five decisions; groups 2 and 3 too; group 4 since 2026-12-29. Phase done |
 | 6. Switch | Godot is the game and the only engine that ships; the page stays as the Studio's preview engine ([DIVERGENCES.md](DIVERGENCES.md)). Sound system with placeholders ([audio.md](../rules/audio.md)) | Decided and built 2026-12-29. **Open: original audio, made and approved separately** |
-| 7. Act II production | The Act II greyboxes become finished, connected scenes in play order | Started 2026-12-29 |
+| 7. Act II production | The Act II greyboxes become finished, connected scenes in play order ([FINISHED.md](../levels/act2/FINISHED.md)) | Units 2.01 to 2.06 done 2026-12-29 (Chapter Six and Chapter Seven up to Rose's rescue). **Next: 2.07, off Tulio's ship. Open: the author's look at the scenes; the art listed there** |
 
 Phase 5 comes before new Act II content. With group 4 everything the Act II drafts name has an implementation here.
 

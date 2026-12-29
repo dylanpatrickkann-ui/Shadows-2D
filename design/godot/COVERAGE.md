@@ -6,7 +6,7 @@ implementation is skipped and reported at run time (`World.gaps`), never silent.
 
 ## Act I
 
-**4052 of 4052 uses implemented (100.0%).**
+**4567 of 4567 uses implemented (100.0%).**
 
 | Level | Uses | Not implemented | What is missing |
 |---|---:|---:|---|
@@ -25,10 +25,13 @@ implementation is skipped and reported at run time (`World.gaps`), never silent.
 | `emera_lift_restaurant` | 425 | 0 | none |
 | `skyway_bar` | 75 | 0 | none |
 | `fangs_point` | 1439 | 0 | none |
+| `act2_blue_rose_fall` | 158 | 0 | none |
+| `act2_xeras_debrief` | 114 | 0 | none |
+| `act2_alex_cell` | 243 | 0 | none |
 
 ## Act II (drafts)
 
-**6203 of 6203 uses implemented (100.0%).**
+**6510 of 6510 uses implemented (100.0%).**
 
 | Level | Uses | Not implemented | What is missing |
 |---|---:|---:|---|
@@ -39,8 +42,8 @@ implementation is skipped and reported at run time (`World.gaps`), never silent.
 | `act2_a5_mireval` | 241 | 0 | none |
 | `act2_alainne_arrival` | 44 | 0 | none |
 | `act2_alainne_inn` | 22 | 0 | none |
-| `act2_alex_cell` | 112 | 0 | none |
-| `act2_blue_rose_fall` | 63 | 0 | none |
+| `act2_alex_cell` | 243 | 0 | none |
+| `act2_blue_rose_fall` | 158 | 0 | none |
 | `act2_blue_rose_wreck` | 49 | 0 | none |
 | `act2_couronne_mist` | 69 | 0 | none |
 | `act2_couronne_outskirts` | 71 | 0 | none |
@@ -57,4 +60,4 @@ implementation is skipped and reported at run time (`World.gaps`), never silent.
 | `act2_s4_valcroix` | 394 | 0 | none |
 | `act2_s5_monte` | 216 | 0 | none |
 | `act2_tulio_ship_escape` | 65 | 0 | none |
-| `act2_xeras_debrief` | 33 | 0 | none |
+| `act2_xeras_debrief` | 114 | 0 | none |

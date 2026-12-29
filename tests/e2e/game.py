@@ -13,6 +13,7 @@ from proto_serve import PAGE_URL, host_args, serve  # noqa: E402
 
 ANCHOR = "reset();draw();requestAnimationFrame(loop);"
 CHAIN = json.loads((ROOT / "content/campaigns/book_one.campaign.json").read_text())["levels"]
+CHAIN = CHAIN[:CHAIN.index("fangs_point") + 1]   # Act I. From Act II on the campaign is played in Godot, the engine that ships: engine/godot/tests/story.gd
 # The reel resumes after the playable morning, so it appears twice in play order.
 PLAY_ORDER = CHAIN[:2] + ["opening"] + CHAIN[2:]
 

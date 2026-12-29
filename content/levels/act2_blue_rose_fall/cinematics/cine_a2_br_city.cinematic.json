@@ -1,0 +1,82 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_br_city",
+ "title": "2.02: the city",
+ "room": "br_tow",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_br_city",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "br_emera2"
+  }
+ },
+ "poses": {
+  "guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "e_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "shot": {
+    "x": 470,
+    "y": 250,
+    "h": 70,
+    "zoom": 1.15,
+    "frame_y": 0.5,
+    "move": 1.6
+   }
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "cues": {},
+ "outro": [
+  {
+   "hold": 0.4
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_br_fall",
+    "objective": "city"
+   }
+  },
+  {
+   "objective": "Think at Emera."
+  }
+ ],
+ "notes": "The city itself is a labelled box until it has art."
+}

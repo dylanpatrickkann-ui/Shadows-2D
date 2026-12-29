@@ -1,0 +1,420 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_rescue",
+ "title": "2.06: like a hawk",
+ "room": "ac_roserm",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ac_rescue",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "ac_rose"
+  },
+  "guard": {
+   "ref": "npc",
+   "npc": "ac_guard"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "winded": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  },
+  "r_down": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__down"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_slump": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__slump"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "r_winded": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__winded"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "g_alert": {
+   "atlas": "haven_enlisted_guard",
+   "frames": [
+    "haven_enlisted_guard__alert"
+   ],
+   "shadow": true
+  },
+  "g_halt": {
+   "atlas": "haven_enlisted_guard",
+   "frames": [
+    "haven_enlisted_guard__halt"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "hide": {
+    "actor": "alex"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 226,
+    "y": 207,
+    "h": 13,
+    "face": "left",
+    "pose": "r_down"
+   }
+  },
+  {
+   "place": {
+    "actor": "guard",
+    "x": 122,
+    "y": 214,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 170,
+    "y": 214,
+    "h": 32,
+    "zoom": 2.6,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.9
+  },
+  {
+   "sfx": {
+    "id": "table_thump"
+   }
+  },
+  {
+   "shake": {
+    "amp": 1,
+    "t": 0.25
+   }
+  },
+  {
+   "pose": {
+    "actor": "guard",
+    "pose": "g_alert"
+   }
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "cues": {
+  "found": [
+   {
+    "sfx": {
+     "id": "shadow_lash"
+    }
+   },
+   {
+    "prop": {
+     "id": "ac_coils",
+     "visible": true,
+     "anim": "coil"
+    }
+   },
+   {
+    "shake": {
+     "amp": 2,
+     "t": 0.4
+    }
+   },
+   {
+    "pose": {
+     "actor": "guard",
+     "pose": "g_halt"
+    }
+   },
+   {
+    "hold": 0.8
+   },
+   {
+    "prop": {
+     "id": "ac_crow_ward",
+     "visible": true
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "rose": [
+   {
+    "place": {
+     "actor": "alex",
+     "x": 160,
+     "y": 212,
+     "face": "right",
+     "pose": "winded"
+    }
+   },
+   {
+    "show": {
+     "actor": "alex"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "alex": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "r_slump"
+    }
+   },
+   {
+    "shot": {
+     "x": 206,
+     "y": 212,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   }
+  ],
+  "look": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "fists"
+    }
+   }
+  ],
+  "look#2": [
+   {
+    "prop": {
+     "id": "ac_coils",
+     "visible": false
+    }
+   },
+   {
+    "hide": {
+     "actor": "guard"
+    }
+   },
+   {
+    "place": {
+     "actor": "alex",
+     "x": 140,
+     "y": 216,
+     "face": "left",
+     "pose": "knee"
+    }
+   },
+   {
+    "shot": {
+     "x": 146,
+     "y": 214,
+     "h": 26,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "need": [
+   {
+    "move": {
+     "actor": "alex",
+     "x": 194,
+     "y": 214,
+     "t": 0.7,
+     "ease": "smooth",
+     "face": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "listen"
+    }
+   },
+   {
+    "sfx": {
+     "id": "mind_grip"
+    }
+   },
+   {
+    "shot": {
+     "x": 208,
+     "y": 212,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "fly": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   }
+  ],
+  "hawk": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "r_winded"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.8
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 1.0
+   }
+  }
+ ],
+ "end": [
+  {
+   "checkpoint": true
+  }
+ ],
+ "notes": "Seen from Rose's side, as in the novel. The guard drops out of frame, breathing. Art missing: Rose cuffed to the bed, the guard with a newspaper and on the floor, coils with eyes and mouths, the crow."
+}

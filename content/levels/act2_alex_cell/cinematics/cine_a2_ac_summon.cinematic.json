@@ -1,0 +1,290 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_summon",
+ "title": "2.05: No Tepal Yarth",
+ "room": "ac_cell",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ac_summon",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "winded": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 112,
+    "y": 214,
+    "face": "right",
+    "pose": "knee"
+   }
+  },
+  {
+   "shot": {
+    "x": 140,
+    "y": 214,
+    "h": 26,
+    "zoom": 3,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "hold": 0.8
+  }
+ ],
+ "cues": {
+  "name": [
+   {
+    "hold": 0.5
+   }
+  ],
+  "did": [
+   {
+    "ambience": {
+     "id": "whispers"
+    }
+   },
+   {
+    "prop": {
+     "id": "ac_rite",
+     "visible": true,
+     "anim": "churn"
+    }
+   },
+   {
+    "shake": {
+     "amp": 3,
+     "t": 1.4
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "recoil"
+    }
+   },
+   {
+    "effects": [
+     {
+      "sparks": {
+       "x": 146,
+       "y": 218,
+       "h": 4,
+       "n": 26,
+       "spread": 1.2,
+       "color": "#7a2a3a"
+      }
+     }
+    ]
+   },
+   {
+    "hold": 1.6
+   },
+   {
+    "effects": [
+     {
+      "set_flag": "act2_ac_yarth"
+     }
+    ]
+   },
+   {
+    "prop": {
+     "id": "ac_rite",
+     "visible": false
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   }
+  ],
+  "talk": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "insist"
+    }
+   }
+  ],
+  "left": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   },
+   {
+    "shot": {
+     "x": 140,
+     "y": 214,
+     "h": 28,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   }
+  ],
+  "dark": [
+   {
+    "sfx": {
+     "id": "door_locked"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alarm"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "power_chronokinesis_alex"
+  },
+  {
+   "quest": {
+    "quest": "act2_ac_crow",
+    "objective": "sigil"
+   }
+  },
+  {
+   "objective": "Step into the dark corner."
+  }
+ ],
+ "release": {
+  "x": 112,
+  "y": 216,
+  "face": "right"
+ },
+ "notes": "Art missing: the sigil (a circular seal with characters round the edge, barbs and curving lines) and the crow (CH-037)."
+}

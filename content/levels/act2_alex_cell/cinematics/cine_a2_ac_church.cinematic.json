@@ -1,0 +1,159 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_church",
+ "title": "2.04: Couronne",
+ "room": "ac_church",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ac_church",
+ "actors": {
+  "gretta": {
+   "ref": "npc",
+   "npc": "ac_gretta"
+  },
+  "pastor": {
+   "ref": "npc",
+   "npc": "ac_pastor"
+  }
+ },
+ "poses": {},
+ "intro": [
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
+  },
+  {
+   "card": {
+    "text": "The Crow",
+    "t": 2.6
+   }
+  },
+  {
+   "hold": 2.7
+  },
+  {
+   "shot": {
+    "x": 310,
+    "y": 240,
+    "h": 46,
+    "zoom": 1.5,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 0.9
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "shot": {
+    "x": 316,
+    "y": 254,
+    "h": 36,
+    "zoom": 2.4,
+    "frame_y": 0.4,
+    "move": 1.4
+   }
+  }
+ ],
+ "cues": {
+  "penned": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 254,
+     "h": 34,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "copy": [
+   {
+    "shot": {
+     "x": 330,
+     "y": 254,
+     "h": 34,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "rest": [
+   {
+    "shot": {
+     "x": 290,
+     "y": 254,
+     "h": 34,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "crow": [
+   {
+    "shot": {
+     "x": 284,
+     "y": 254,
+     "h": 40,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 1.2
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "fade": {
+    "to": 1,
+    "duration": 1.0
+   }
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "act2_ac_arrived"
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "go": {
+      "room": "ac_cell",
+      "spawn": "start"
+     }
+    },
+    {
+     "wait": 0.4
+    },
+    {
+     "checkpoint": true
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.8
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Art missing: Gretta, the pastor, the church, group prayer."
+}

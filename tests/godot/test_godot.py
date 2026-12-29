@@ -131,6 +131,10 @@ def main():
     g = result(OUT / "audio.json")
     check("sound", g.get("bad") == [] and g.get("checks", 0) > 80, f"{g.get('checks')} checks {g.get('bad') or ''}"[:600])
 
+    godot("story.gd", OUT / "story.json")
+    g = result(OUT / "story.json")
+    check("Act II on foot, from Act I's card", g.get("bad") == [] and g.get("checks", 0) >= 11 and not g.get("missing"), f"{len(g.get('trail') or [])} rooms, {g.get('lines')} lines, ends in {g.get('ended')} {g.get('bad') or ''}"[:600])
+
     godot("controls.gd", OUT / "controls.json")
     g = result(OUT / "controls.json")
     check("gamepad map", g.get("failed") == 0, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:400])

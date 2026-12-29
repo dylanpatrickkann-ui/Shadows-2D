@@ -1,19 +1,108 @@
 {
- "id": "a2d_br_arrival",
  "format": "shadows2d.dialogue/1",
- "speakers": {},
+ "id": "a2d_br_arrival",
+ "title": "The stand-off",
+ "speakers": {
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
+  },
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "emera": {
+   "name": "Emera",
+   "character": "emera"
+  }
+ },
  "entry": [
   {
-   "node": "n0"
+   "node": "angry"
   }
  ],
  "nodes": {
-  "n0": {
-   "speaker": "narrator",
+  "angry": {
+   "speaker": "sophetia",
    "lines": [
-    "*[Placeholder: sky and ocean change places; Evan has the rail and nothing else]*"
+    "I know you’re both very angry, and you have every right to be, but I need you to calm down for just—"
+   ],
+   "next": "calm"
+  },
+  "calm": {
+   "speaker": "evan",
+   "lines": [
+    "Calm down? You almost killed us!",
+    "You lying, filthy barbari—"
+   ],
+   "next": "force"
+  },
+  "force": {
+   "speaker": "sophetia",
+   "lines": [
+    "I’m offering to explain, but if you don’t care to listen, I will use force."
+   ],
+   "next": "what"
+  },
+  "what": {
+   "speaker": "emera",
+   "lines": [
+    "I, for one, would really like to know what the hell is going on!"
+   ],
+   "next": "imperial"
+  },
+  "imperial": {
+   "speaker": "evan",
+   "lines": [
+    "She’s an Imperial."
+   ],
+   "next": "name"
+  },
+  "name": {
+   "speaker": "sophetia",
+   "lines": [
+    "He’s not lying. I’m a Novian mage.",
+    "My name is Alexandra Sophetia, wizard of the Bright Order.",
+    "I’m going to ask you, though, to put that aside for a second."
+   ],
+   "next": "need"
+  },
+  "need": {
+   "speaker": "sophetia",
+   "lines": [
+    "I wasn’t lying when I told you that there is another war coming. That is why I need you."
+   ],
+   "next": "screw"
+  },
+  "screw": {
+   "speaker": "evan",
+   "lines": [
+    "Screw that. I’d rather throw myself overboard."
+   ],
+   "next": "wait"
+  },
+  "wait": {
+   "speaker": "emera",
+   "lines": [
+    "You don’t need to. They’ll send someone after us.",
+    "We just have to wait. And since this Imperial here destroyed the electrical systems, this ship’s going nowhere."
+   ],
+   "next": "nobody"
+  },
+  "nobody": {
+   "speaker": "sophetia",
+   "lines": [
+    "They’re not going to send anyone down here. Not if they want to keep their first strike a surprise."
+   ],
+   "next": "coast"
+  },
+  "coast": {
+   "speaker": "sophetia",
+   "lines": [
+    "We’re within sight of the coast."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 6 \"Below\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes. Follows fp_sea_talk (Act I) without a gap. The novel stresses \"will\" in \"I will use force\"."
 }

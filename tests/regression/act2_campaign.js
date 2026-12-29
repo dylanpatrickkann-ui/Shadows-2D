@@ -20,6 +20,7 @@
       for (const t_ of R.triggers || []) { const q = qOf(t_.if); if (/^(rest|travel|disc_|back_)/.test(t_.id) || /^go_(?!..?_q).*_patrol$/.test(t_.id) || !cond(t_.if)) continue; const D = /^talk_/.test(t_.id) && A2LVDLG[t_.effects[0].start_dialogue], e = D && D.entry.find(e => !e.if || cond(e.if)); if (D) { if (pass(qOf(e && e.if))) L.push({ room: k, id: t_.id, quest: qOf(e.if), t: t_ }); continue; }
         if (t_.id === 'arrival' || pass(q)) L.push({ room: k, id: t_.id, quest: q, t: t_, commit: JSON.stringify(t_.effects).includes('_ready"') }); }
       for (const n of R.npcs || []) { if (n.cond && !cond(n.cond)) continue; const d = A2LVDLG[(n.tree || '').slice(4)]; if (!d) continue; const e = d.entry.find(e => !e.if || cond(e.if)), q = e && qOf(e.if); if (q && pass(q)) L.push({ room: k, id: n.id, quest: q, npc: n }); }
+      for (const n of R.npcs || []) if (n.restrain && !(n.cond && !cond(n.cond)) && !L.some(q => q.hold === n)) { const q = qOf(n.restrain.effects), e = n.restrain.effects.find(e => e.quest && e.quest.objective); if (q && e && pass(q) && QuestFX.state(q, questHost()) === 'active' && !S.flags['quest:' + q + ':obj:' + e.quest.objective] && !S.flags['quest:' + q + ':' + e.quest.objective]) L.push({ room: k, id: n.id, quest: q, hold: n }); }   // held from behind: the effect alone, the grip itself is tested in act2_systems.js
       for (const P of R.props || []) { if (!(P.telekinesis || P.arcane || P.scry) || (P.cond && !cond(P.cond))) continue; const q = qOf(P.cond); if (pass(q)) L.push({ room: k, id: P.id, quest: q, prop: P }); }
       for (const m of (R.act2 || {}).minds || []) if (cond(m.if) && pass(qOf(m.if))) L.push({ room: k, id: m.id, quest: qOf(m.if), mind: m }); }
     return L; }
@@ -41,6 +42,7 @@
   function act(w) { const lv = LEVEL, s = act1(w); return LEVEL !== lv ? 'moved' : s; }
   function act1(w) { let s = go(w.room); if (s) return s;
     if (w.t) { const a = w.t.area; if (lit(w.t)) { for (let i = 0; i < 6; i++) { place(a.x + a.w / 2, a.y + a.h / 2 + 6); tick(2); if ((s = settle())) return s; if (S.atInspect && S.atInspect.id === w.t.id) break; } if (S.atInspect !== room.triggers.find(q => q.id === w.t.id)) return 'prompt ' + w.t.id + ' is hidden behind ' + (S.atInspect && S.atInspect.id); pressed.use = true; tick(); } else { place(Math.max(20, a.x + Math.min(a.w / 2, 200)), 300); tick(2); } }
+    else if (w.hold) runEffects(w.hold.restrain.effects);
     else if (w.npc) { for (let i = 0; i < 6; i++) { place(w.npc.x / K + 14, 276); tick(2); if (!dlg.length) break; if ((s = settle())) return s; } if (S.atInspect && S.atInspect.label) return 'a prompt (' + S.atInspect.id + ') hides ' + w.npc.id; pressed.use = true; tick(); if (!dlg.length && !S.cine) return w.npc.id + ' did not answer'; }
     else if (w.prop) { place(w.prop.cx / K, w.prop.zf ? FY0 + w.prop.zf / K + 4 : 300); p.face = 1; tick(); pressed.utility = true; tick(); if (!S.utilityModal && cond(w.prop.cond)) { tick(20); if (cond(w.prop.cond) && !S.utilityModal) return 'utility did nothing on ' + w.prop.id; } }
     else if (w.mind) { place(w.mind.pos.x - 60, 290); keys.sense = true; tick(50); keys.sense = false; }
