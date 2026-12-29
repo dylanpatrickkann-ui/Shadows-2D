@@ -11,12 +11,14 @@ var w
 var assets
 var fonts := {}
 var snapshot: ImageTexture     ## outgoing shot of a dissolve
+var popups                     ## PopupsView
 var hidden_ui := false         ## picture tests compare the world only
 
 
 func setup(world, a) -> void:
 	w = world
 	assets = a
+	popups = preload("res://view/popups_view.gd").new(self)
 	for k in {"b4": "barlow-latin-400-normal", "b4i": "barlow-latin-400-italic", "b6": "barlow-latin-600-normal", "b6i": "barlow-latin-600-italic", "b7": "barlow-latin-700-normal",
 			"o6": "oswald-latin-600-normal", "o7": "oswald-latin-700-normal"}.keys():
 		var f := FontFile.new()
@@ -88,6 +90,7 @@ func _draw() -> void:
 		text(w.toast["s"], W / 2, 87, "b6", 18, Color("#efe6dc", a), 1)
 	if w.fade > 0:
 		rect(0, 0, W, H, Color(0, 0, 0, clampf(w.fade * 1.6, 0, 1)))
+	popups.draw()
 	if w.phone != null:
 		_phone(w.phone)
 	if w.closeup != null:
@@ -174,6 +177,7 @@ func _status() -> void:
 		text(s, 22, 99, "b6", 13, "#efe6dc")
 	_objective()
 	_restraint()
+	_pull()
 	_offers()
 	var held: Dictionary = w.ailments.by_hero.get(w.hero, {})
 	for i in held.size():
@@ -196,6 +200,12 @@ func _status() -> void:
 ## what the running encounter asks for, with its clock and how much danger the people it protects are in
 func _objective() -> void:
 	var L: Array = w.objectives.line()
+	if w.foresight.drill != null:
+		var s: String = w.foresight.line()
+		var qd := maxf(180.0, width(s, "b6", 13) + 28)
+		var y := 76.0 if L.is_empty() else 114.0
+		rect(W / 2 - qd / 2, y, qd, 24, Color(0.047, 0.035, 0.07, 0.82))
+		text(s, W / 2, y + 16, "b6", 13, "#efe6dc", 1)
 	if L.is_empty():
 		return
 	var q := maxf(180.0, width(L[0], "b6", 13) + 28)
@@ -220,9 +230,22 @@ func _restraint() -> void:
 	text("Hold, then let go in time", W / 2, y - 7, "b6", 13, "#efe6dc", 1)
 
 
+## a direction, never a place: the arrow leans toward it, a ring means it is here
+func _pull() -> void:
+	var T = w.senses.track() if w.run == null else null
+	if T == null:
+		return
+	var col := Color("#c0304a" if T["kind"] == "pull" else "#f4f0e0", 0.45 + 0.45 * T["confidence"] * (0.6 + 0.4 * sin(w.t * 3)))
+	if T["near"]:
+		draw_arc(Vector2(W / 2, 54), 9, 0, TAU, 24, col, 3.0, true)
+	else:
+		var at := Vector2(W / 2 + T["dir"] * 150, 54)
+		draw_polyline(PackedVector2Array([at + Vector2(-T["dir"] * 10, -9), at, at + Vector2(-T["dir"] * 10, 9)]), col, 3.0, true)
+
+
 ## what the hero could do right now beside the usual: call an ally, take someone out quietly
 func _offers() -> void:
-	if not w.running or w.run != null or not w.dlg.is_empty():
+	if not w.running or w.run != null or not w.dlg.is_empty() or w.popups.open != null:
 		return
 	var L := []
 	var a = w.company.prompt()
@@ -231,6 +254,8 @@ func _offers() -> void:
 		L.append("R  %s: %s" % [who["name"] if who else str(a["actor"]).capitalize(), a["name"]])
 	if w.watchers.hold == null and not w.combat.busy() and w.watchers.target() != null:
 		L.append("Hold U  Restrain")
+	if w.popups.scry_prop() != null:
+		L.append("U  Scry")
 	for i in L.size():
 		var q := width(L[i], "b6", 13) + 18
 		var y := H - 64 - i * 28
@@ -311,7 +336,7 @@ func _labels(C) -> void:
 		text(q["txt"], at.x + 1, at.y + 1, "o7", 18, Color("#120a16", a), 1)
 		text(q["txt"], at.x, at.y, "o7", 18, Color(Color(q["col"]), a), 1)
 	for e in w.room.enemies:
-		if (e.dead and not e.say) or (e.hidden and not e.dead):
+		if (e.dead and not e.say) or (e.hidden and not e.dead) or w.foresight.blind:
 			continue
 		var h: float = 40.0 if e.ai == null else w.nn(w.combat.look(e).get("h"), 62.0)
 		var z: float = w.V["zoom"]      # marks on an enemy belong to the world and grow with the camera
@@ -361,6 +386,8 @@ func _labels(C) -> void:
 				if q and not _hero_bark() and (q == w.at_door or q.get("label") or not w.npcs_here().any(w.near_npc)):
 					var a: Dictionary = q["area"]
 					_prompt(world(RB.jx(a["x"] + a["w"] / 2), FT + RB.jz(a["y"]) - 70))
+		for q in w.utilities.offers():
+			text(q[0], world(q[1], 0).x, world(0, FT + q[2] - 90).y, "b4", 14, "#efe6dc", 1)
 		if w.stealth.guard_id():
 			var g = w.npc(w.stealth.guard_id())
 			var at := world(g.x, FT + g.z - 79)

@@ -167,6 +167,26 @@ func examine() -> bool:
 	return true
 
 
+## what the utility key would do to something near: [[words, x, z]]
+func offers() -> Array:
+	if w.run != null or w.popups.open != null:
+		return []
+	var out := []
+	var q = {"emera": ["repair", "repaired", "Repair"], "sophetia": ["arcane", "arcane_done", "Interpret"], "veraken": ["steal", "stolen", "Steal"]}.get(w.hero)
+	var P = _authored(q[0]) if q else null
+	if P != null and not has(q[1], P.id):
+		out.append(["U · " + q[2], _spot(P)[0], _spot(P)[1]])
+	if w.hero == "veraken":
+		var n = _person()
+		if n != null and n.data.get("steal") and not has("stolen", n.id):
+			out.append(["U · Steal", n.x, n.z])
+	if w.hero == "gretta":
+		var H = _heavy()
+		if H != null:
+			out.append(["Tap U repeatedly" if H.data["strength"].get("mode") == "mash" else "Walk against to push", H.cx, H.zf])
+	return out
+
+
 func _take_away(P: E.Prop) -> void:
 	w.flags[key("removed", P.id)] = 1
 	P.hid = true

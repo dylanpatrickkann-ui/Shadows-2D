@@ -12,6 +12,7 @@ const Lighting := preload("res://view/lighting.gd")
 const Pose := preload("res://view/pose.gd")
 const Atmosphere := preload("res://view/atmosphere.gd")
 const ArtsView := preload("res://view/arts_view.gd")
+const ForesightView := preload("res://view/foresight_view.gd")
 const SystemsView := preload("res://view/systems_view.gd")
 const Facade := preload("res://view/facade.gd")
 const FT := RB.FT
@@ -53,6 +54,11 @@ var white: ImageTexture
 var atmosphere
 var arts_view
 var systems_view
+var foresight_view
+var dark: Layer              ## blindfold or mind sweep: the room falls away
+var ghost: Node2D            ## the hero, still felt under a blindfold
+var ghost_mat := ShaderMaterial.new()
+var marks: Layer
 var still := false          ## picture tests: nothing that drifts
 var fill: Layer
 var motion_t := 0.0
@@ -77,6 +83,10 @@ func setup(world, a) -> void:
 	arts_view.setup(w, a)
 	systems_view = SystemsView.new()
 	systems_view.setup(w)
+	foresight_view = ForesightView.new(w)
+	ghost_mat.shader = preload("res://view/grade.gdshader")
+	ghost_mat.set_shader_parameter("saturation", 0.0)
+	ghost_mat.set_shader_parameter("brightness", 1.6)
 	light_mat.shader = preload("res://view/light_map.gdshader")
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 1))
@@ -132,6 +142,10 @@ func setup(world, a) -> void:
 	front = _layer(_paint_front)
 	world_light = _layer(_paint_light)
 	world_light.material = light_mat
+	dark = _layer(foresight_view.dark)
+	ghost = Node2D.new()
+	frame.add_child(ghost)
+	marks = _layer(foresight_view.paint)
 	air = _layer(atmosphere.paint)
 	glow = _layer(_paint_glow)
 	glow.material = CanvasItemMaterial.new()
@@ -215,6 +229,13 @@ func render() -> void:
 	_actors()
 	floor_layer.queue_redraw()
 	front.queue_redraw()
+	dark.visible = w.foresight.blind or w.senses.sweep != null
+	ghost.visible = w.foresight.blind
+	marks.visible = foresight_view.active()
+	if dark.visible:
+		dark.queue_redraw()
+	if marks.visible:
+		marks.queue_redraw()
 	var C = w.cinema.cine
 	atmosphere.update()
 	air.visible = not still and not atmosphere.emitters.is_empty()
@@ -645,6 +666,10 @@ func _actors() -> void:
 			for i in [0.06, 0.03]:
 				_put(list, k, p.y, q, p.x - p.dash["vx"] * i, y, R.hero_scale, 0.3, t)
 		var rot: float = sin(w.t * 2.1) * 0.07 + (p.lurch["vx"] * 0.0008 if p.lurch != null else 0.0) if w.drunk else 0.0
+		if w.foresight.blind:
+			var felt := []
+			_put(felt, k, p.y, q.merged({"mat": ghost_mat}, true), p.x, y, R.hero_scale, 0.6)
+			_show(felt, ghost)
 		_put(list, k, p.y, q, p.x, y, R.hero_scale, 0.45 if p.inv > 0 and p.dash == null and int(floor(w.t * 16)) % 2 else 1.0, t, rot)
 	list.sort_custom(func(a, b): return a[0] < b[0] if a[0] != b[0] else (a[1] < b[1] if a[1] != b[1] else a[2] < b[2]))
 	carried = null
