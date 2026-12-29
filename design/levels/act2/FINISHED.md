@@ -44,8 +44,11 @@ Test: `engine/godot/tests/story.gd`. Look at one: `python tools/godot/preview.py
 | Rose in bed, cuffed; the guard with a newspaper, and on the floor; coils with eyes and mouths | none yet | Rose's collapse from Fang's Point; a standing guard; the approved shadow coils |
 | Guards aiming, with red eyes | none yet | Enlisted guards standing |
 
+## Author's decisions, 2026-12-29
+- The fall is not playable: Act II starts after the splash.
+- No title cards for now.
+- Yarth is "A voice" until his name is given, "Yarth" from then on. The novel has no line in which he says it himself; the name is given when Alex
+  speaks it over the sigil, so the box changes on the line after that.
+
 ## For the author to decide
-- Is starting Act II after the splash right, or should the fall also be playable?
-- "ACT II / Below" and "The Crow" are shown as title cards, from the chapter titles. Act I shows none. Keep, change or drop?
-- Yarth is called "A voice" until he has a body and "The crow" afterwards, though Alex has said a name. Which name should the box show?
 - Tulio is "Captain Lisandro" in the box.
