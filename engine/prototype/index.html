@@ -455,6 +455,7 @@ function ensureSheet(k,only){const L=LAZY_SHEETS[k],m=L&&META[L.meta];if(!m)retu
 function ensureSheetReg(k,L,m){
   if(L.into==='SPR'){if(L.merge)loadAtlas(m,L.src,SPR[L.merge],null,'cached');else SPR[k]=loadAtlas(m,L.src,{},null,'cached');return}
   NSH[L.replaces]=loadAtlas(m,L.src,{},null,'cached');META[L.replaces]=m;NSH[L.meta]=NSH[L.replaces]}   // also under its own name, so a cinematic pose can name the sheet it was drawn on
+for(const k in LAZY_SHEETS)if(LAZY_SHEETS[k].into==='NSH'&&!NSH[LAZY_SHEETS[k].replaces])ensureSheet(k,true);   // a story character whose only sheet is a late one is known from the start: rooms are built before their level begins
 const frameCount=(SS,b)=>{let c=0;while(SS[b+c])c++;return c||1};   // frames <b>0..<b>n-1 present in a loaded sheet
 // Level "player.appearance" rules (content-format.md): the first matching rule per field sets the hero's outfit / carried prop.
 function heroLook(){const A=LEVELS[LEVEL]&&LEVELS[LEVEL].appearance,o={};
