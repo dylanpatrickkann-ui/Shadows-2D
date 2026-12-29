@@ -22,30 +22,12 @@
  "stages": [
   {
    "id": "s1",
-   "title": "Try the bar",
+   "title": "Go to the window",
    "objectives": [
-    {
-     "id": "drink",
-     "type": "inspect",
-     "title": "Try the bar",
-     "by_effect": true,
-     "target": {
-      "room": "xd_chamber"
-     }
-    },
-    {
-     "id": "door",
-     "type": "inspect",
-     "title": "Try the door",
-     "by_effect": true,
-     "target": {
-      "room": "xd_chamber"
-     }
-    },
     {
      "id": "window",
      "type": "inspect",
-     "title": "Look out",
+     "title": "Go to the window",
      "by_effect": true,
      "target": {
       "room": "xd_chamber"
@@ -55,12 +37,12 @@
   },
   {
    "id": "s2",
-   "title": "Reach out for minds (hold V)",
+   "title": "Reach out for Evan (hold the sense key)",
    "objectives": [
     {
      "id": "sweep",
      "type": "activate",
-     "title": "Reach out for minds (hold V)",
+     "title": "Reach out for Evan (hold the sense key)",
      "by_effect": true,
      "target": {
       "room": "xd_chamber"
@@ -70,14 +52,14 @@
   },
   {
    "id": "s3",
-   "title": "What the hospital was for",
+   "title": "Hear General Xeras out",
    "objectives": [
     {
      "id": "truth",
      "type": "complete_cinematic",
-     "title": "What the hospital was for",
+     "title": "Hear General Xeras out",
      "target": {
-      "cinematic": "cine_a2_xd_debrief_truth"
+      "cinematic": "cine_a2_xd_truth"
      }
     }
    ]
@@ -94,8 +76,8 @@
   }
  ],
  "journal": {
-  "summary": "They want something from him.",
-  "completed": "The debrief: done."
+  "summary": "Evan is gone. They want to commend Alex in person.",
+  "completed": "Chosen because no one would have batted an eye."
  },
- "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.03 debrief). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+ "notes": "Unit 2.03. Reward: none. XP is a draft (tools/act2/xp.py)."
 }

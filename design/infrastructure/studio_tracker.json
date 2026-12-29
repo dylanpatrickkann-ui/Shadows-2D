@@ -1254,6 +1254,39 @@
     "tests/godot/test_godot.py",
     "tests/charfx/test_charfx.py"
    ]
+  },
+  {
+   "id": "godot_audio",
+   "phase": "6D",
+   "track": "engine",
+   "status": "verified",
+   "what": "Sound system in Godot: registry of 72 sounds (all placeholder), music, ambience, positional effects, animation, cinematic and dialogue cues, five volumes; Studio tab \"Sound\".",
+   "where": [
+    "engine/godot/runtime/audio.gd",
+    "engine/godot/view/speaker.gd",
+    "tools/audiofx.py",
+    "design/rules/audio.md"
+   ],
+   "tests": [
+    "engine/godot/tests/audio.gd",
+    "tests/audio/test_audiofx.py"
+   ]
+  },
+  {
+   "id": "act2_prelude_ch6_7",
+   "phase": "6D",
+   "track": "content",
+   "status": "implemented",
+   "what": "Units 2.01 to 2.06 finished as connected scenes after Act I: manuscript dialogue, staging with approved art, labelled stand-ins for what has none. Played on foot by a Godot test, with a save and reload in each level.",
+   "where": [
+    "content/levels/act2_blue_rose_fall/",
+    "content/levels/act2_xeras_debrief/",
+    "content/levels/act2_alex_cell/",
+    "design/levels/act2/FINISHED.md"
+   ],
+   "tests": [
+    "engine/godot/tests/story.gd"
+   ]
   }
  ]
 }

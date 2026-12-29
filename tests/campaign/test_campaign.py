@@ -138,7 +138,8 @@ class Continuity(unittest.TestCase):
     def test_campaign_is_one_unbroken_chain(self):
         m = CF.model(CTX)
         levels = CTX.campaigns["book_one"]["levels"]
-        self.assertEqual((levels[0], levels[-1]), ("opening", "fangs_point"))
+        self.assertEqual(levels[0], "opening")
+        self.assertEqual(levels[levels.index("fangs_point") + 1], "act2_blue_rose_fall")   # Act I hands over to Act II, which grows level by level
         self.assertFalse([f for f in CF.check_model(m, CTX) if f["code"] == "campaign_break"])
         broken = json.loads(json.dumps(m))
         broken["levels"]["skyway_bar"]["next"] = []

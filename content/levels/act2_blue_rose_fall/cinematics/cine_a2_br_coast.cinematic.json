@@ -1,0 +1,190 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_br_coast",
+ "title": "2.01: actual mountains",
+ "room": "br_adrift",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_br_coast",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "br_emera"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "br_sophetia"
+  }
+ },
+ "poses": {
+  "guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "e_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  },
+  "s_raise": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__warn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_aim": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__aim"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_turn": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__turn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_cast": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__cast"
+   ],
+   "shadow": true,
+   "mirror": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 240,
+    "y": 234,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 820,
+    "y": 234,
+    "h": 130,
+    "zoom": 1.3,
+    "frame_y": 0.5,
+    "move": 2.2
+   }
+  },
+  {
+   "hold": 1.0
+  }
+ ],
+ "cues": {
+  "next": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 234,
+     "h": 32,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 1.4
+    }
+   }
+  ],
+  "shore": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "s_aim"
+    }
+   },
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "right"
+    }
+   }
+  ],
+  "friends": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": null
+    }
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "right"
+    }
+   }
+  ],
+  "prevent": [
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "left"
+    }
+   },
+   {
+    "shot": {
+     "x": 330,
+     "y": 234,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.5
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_br_fall",
+    "objective": "coast"
+   }
+  },
+  {
+   "objective": "Whisper to Emera."
+  }
+ ],
+ "release": {
+  "x": 240,
+  "y": 234,
+  "face": "right"
+ },
+ "notes": "The ship that comes from the shore is a labelled box until MV-006 exists."
+}

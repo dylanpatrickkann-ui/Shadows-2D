@@ -1,0 +1,109 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "a2d_ac_rescue",
+ "title": "Like a hawk",
+ "speakers": {
+  "guard": {
+   "name": "Guard",
+   "portrait": false
+  },
+  "yarth": {
+   "name": "The crow",
+   "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "rose": {
+   "name": "Rose",
+   "character": "rose"
+  }
+ },
+ "entry": [
+  {
+   "node": "gerhardt"
+  }
+ ],
+ "nodes": {
+  "gerhardt": {
+   "speaker": "guard",
+   "lines": [
+    "Gerhardt?"
+   ],
+   "next": "found"
+  },
+  "found": {
+   "speaker": "yarth",
+   "lines": [
+    "Found-located-saved her, yes?"
+   ],
+   "next": "you"
+  },
+  "you": {
+   "speaker": "guard",
+   "lines": [
+    "You—"
+   ],
+   "next": "rose"
+  },
+  "rose": {
+   "speaker": "alex",
+   "lines": [
+    "Rose."
+   ],
+   "next": "alex"
+  },
+  "alex": {
+   "speaker": "rose",
+   "lines": [
+    "Alex. What are…?"
+   ],
+   "next": "look"
+  },
+  "look": {
+   "speaker": "alex",
+   "lines": [
+    "Yo, what’s it look like?",
+    "Okay, okay, good, still breathing."
+   ],
+   "next": "need"
+  },
+  "need": {
+   "speaker": "alex",
+   "lines": [
+    "I need ya."
+   ],
+   "next": "kill"
+  },
+  "kill": {
+   "speaker": "rose",
+   "lines": [
+    "Not going to… kill me…?"
+   ],
+   "next": "fly"
+  },
+  "fly": {
+   "speaker": "alex",
+   "lines": [
+    "Can you still fly?"
+   ],
+   "next": "hawk"
+  },
+  "hawk": {
+   "speaker": "rose",
+   "lines": [
+    "Like a hawk."
+   ],
+   "next": "owe"
+  },
+  "owe": {
+   "speaker": "alex",
+   "lines": [
+    "Good. Cuz I need a pilot. And you owe me—big time."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 7 \"The Crow\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes."
+}

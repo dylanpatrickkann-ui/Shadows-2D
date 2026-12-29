@@ -1,0 +1,690 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_xd_truth",
+ "title": "2.03: what it was for",
+ "room": "xd_chamber",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_xd_truth",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "xeras": {
+   "ref": "npc",
+   "npc": "xd_xeras"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  },
+  "x_order": {
+   "atlas": "xeras_illustrated",
+   "frames": [
+    "orders3"
+   ],
+   "shadow": true
+  },
+  "x_talk": {
+   "atlas": "xeras_illustrated",
+   "frames": [
+    "talk2"
+   ],
+   "shadow": true
+  },
+  "x_away": {
+   "atlas": "xeras_illustrated",
+   "frames": [
+    "view_rear_3q_right"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "sfx": {
+    "id": "door"
+   }
+  },
+  {
+   "place": {
+    "actor": "alex",
+    "x": 240,
+    "y": 248,
+    "face": "right",
+    "pose": "stand"
+   }
+  },
+  {
+   "place": {
+    "actor": "xeras",
+    "x": 672,
+    "y": 226,
+    "face": "left"
+   }
+  },
+  {
+   "shot": {
+    "x": 600,
+    "y": 230,
+    "h": 36,
+    "zoom": 2.0,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.7
+  }
+ ],
+ "cues": {
+  "right": [
+   {
+    "shot": {
+     "x": 256,
+     "y": 248,
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "true": [
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "xd_xeras",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "shot": {
+     "x": 360,
+     "y": 246,
+     "h": 36,
+     "zoom": 1.7,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "move": {
+     "actor": "xeras",
+     "x": 430,
+     "y": 250,
+     "t": 3.2,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "xd_xeras",
+       "anim": "idle"
+      }
+     }
+    ]
+   }
+  ],
+  "rose": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "accuse"
+    }
+   }
+  ],
+  "huxley#2": [
+   {
+    "pose": {
+     "actor": "xeras",
+     "pose": "x_order"
+    }
+   }
+  ],
+  "stand": [
+   {
+    "pose": {
+     "actor": "xeras",
+     "pose": null
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   },
+   {
+    "shot": {
+     "x": 256,
+     "y": 248,
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "stand#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "insist"
+    }
+   }
+  ],
+  "country": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 250,
+     "h": 36,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "lie": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "clutch"
+    }
+   },
+   {
+    "shot": {
+     "x": 256,
+     "y": 248,
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "heroes": [
+   {
+    "shot": {
+     "x": 340,
+     "y": 248,
+     "h": 36,
+     "zoom": 1.9,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "coming": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 250,
+     "h": 36,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 1.2
+    }
+   }
+  ],
+  "how": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "accuse"
+    }
+   },
+   {
+    "shot": {
+     "x": 270,
+     "y": 248,
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "tell": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "fists"
+    }
+   },
+   {
+    "sfx": {
+     "id": "shadow_lash"
+    }
+   },
+   {
+    "prop": {
+     "id": "xd_coil",
+     "visible": true,
+     "anim": "coil"
+    }
+   },
+   {
+    "shake": {
+     "amp": 1.4,
+     "t": 0.4
+    }
+   }
+  ],
+  "control": [
+   {
+    "shot": {
+     "x": 340,
+     "y": 248,
+     "h": 36,
+     "zoom": 1.9,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "did": [
+   {
+    "prop": {
+     "id": "xd_coil",
+     "visible": false
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "insist"
+    }
+   }
+  ],
+  "junkie": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 250,
+     "h": 36,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "back": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "accuse"
+    }
+   },
+   {
+    "shot": {
+     "x": 262,
+     "y": 248,
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "scream": [
+   {
+    "shot": {
+     "x": 340,
+     "y": 248,
+     "h": 36,
+     "zoom": 1.9,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "alive": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "shaken"
+    }
+   },
+   {
+    "shot": {
+     "x": 262,
+     "y": 248,
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "dead": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 250,
+     "h": 36,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "stop": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "fists"
+    }
+   },
+   {
+    "shot": {
+     "x": 300,
+     "y": 248,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "why": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "shaken"
+    }
+   },
+   {
+    "shot": {
+     "x": 262,
+     "y": 248,
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "win": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 250,
+     "h": 36,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "us": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "insist"
+    }
+   },
+   {
+    "shot": {
+     "x": 262,
+     "y": 248,
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "chose": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 250,
+     "h": 38,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "special": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 250,
+     "h": 42,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 1.4
+    }
+   }
+  ],
+  "junkies": [
+   {
+    "shot": {
+     "x": 424,
+     "y": 250,
+     "h": 46,
+     "zoom": 3.8,
+     "frame_y": 0.4,
+     "move": 1.8
+    }
+   }
+  ],
+  "yy": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "back_off"
+    }
+   },
+   {
+    "shot": {
+     "x": 262,
+     "y": 248,
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "lucky": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 248,
+     "h": 36,
+     "zoom": 2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "somebody": [
+   {
+    "face": {
+     "actor": "xeras",
+     "dir": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "xd_xeras",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "xeras",
+        "x": 650,
+        "y": 228,
+        "t": 2.8,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     ],
+     [
+      {
+       "shot": {
+        "x": 560,
+        "y": 240,
+        "h": 36,
+        "zoom": 1.8,
+        "frame_y": 0.4,
+        "move": 2.6
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "xd_xeras",
+       "anim": "idle"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "outro": [
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "strain"
+   }
+  },
+  {
+   "shot": {
+    "x": 262,
+    "y": 248,
+    "h": 30,
+    "zoom": 2.6,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.7
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "kneel"
+   }
+  },
+  {
+   "prop": {
+    "id": "xd_board",
+    "visible": true
+   }
+  },
+  {
+   "sfx": {
+    "id": "table_thump"
+   }
+  },
+  {
+   "hold": 1.4
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 1.0
+   }
+  }
+ ],
+ "end": [],
+ "notes": "Art missing: the board under his arm."
+}

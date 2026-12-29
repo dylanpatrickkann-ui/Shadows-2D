@@ -460,6 +460,8 @@ def cinematic_checks(docs):
             missing = [f for f in P.get("frames", []) if f not in frames.get(P.get("atlas"), set())]
             if P.get("atlas") not in frames:
                 errors.append(f"{where}: pose {pid}: unknown atlas {P.get('atlas')!r}")
+            elif len(meta.get(P["atlas"], {}).get("chars") or {}) and P["atlas"] not in {c for m in meta.values() for c in (m.get("chars") or {})}:
+                errors.append(f"{where}: pose {pid}: {P['atlas']!r} is a cast's file; name the character on it ({(P.get('frames') or ['?'])[0].split('__')[0]!r}), or the pose is never drawn")
             elif missing:
                 errors.append(f"{where}: pose {pid}: atlas {P['atlas']} has no frame(s) {', '.join(missing)}")
             if P.get("art_needed"):

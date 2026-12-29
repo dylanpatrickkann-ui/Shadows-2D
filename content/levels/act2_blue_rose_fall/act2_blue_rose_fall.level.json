@@ -1,25 +1,26 @@
 {
  "format": "shadows2d.level/1",
  "id": "act2_blue_rose_fall",
- "title": "The Blue Rose falls",
+ "title": "Below",
  "order": "7.01",
  "status": "draft",
  "region": "empire",
- "summary": "Evan rides the Blue Rose down into the sea, stands off Sophetia on the wet deck, sees the coast, and learns two-way telepathy under Tulio's eyes.",
- "goal": "Hold on.",
+ "summary": "Adrift within sight of the coast, Evan and Emera face Sophetia. Captain Lisandro comes for Rose and finds two prisoners instead, and Evan learns that Emera can think back at him.",
+ "goal": "Look at the shore.",
  "player": {
   "party": [
    "evan"
   ],
   "hero": "evan",
-  "start_room": "br_deck",
+  "start_room": "br_adrift",
   "start_spawn": "start",
   "disabled": [
    "board",
    "offense",
-   "attack"
+   "attack",
+   "dash",
+   "powers"
   ],
-  "knockout_text": "A crate takes his legs. Again.",
   "show_goal": true
  },
  "dev_start": {
@@ -33,75 +34,394 @@
  },
  "rooms": [
   {
-   "id": "br_deck",
-   "name": "The Blue Rose, falling",
+   "id": "br_adrift",
+   "name": "The Blue Rose, adrift",
    "size": {
-    "w": 1500,
-    "h": 360
+    "w": 1113,
+    "h": 371
    },
    "floor": {
-    "top": 190,
-    "bottom": 340,
-    "walk_top": 242
+    "top": 229,
+    "bottom": 239,
+    "walk_padding": 4
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
-    "outside_fill": "#0d0c10"
-   },
-   "spawns": {
-    "start": {
-     "x": 70,
-     "y": 300
+    "zoom": 2,
+    "bounds": {
+     "x": 0,
+     "y": 0,
+     "w": 1113,
+     "h": 371
     },
-    "from_adrift": {
-     "x": 1440,
-     "y": 300
-    }
+    "outside_fill": "#000000"
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      0,
      0
     ]
    },
-   "background": [
-    {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#6f8aa0",
-      "stripe": "#5f7a90"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 1500,
-      "h": 196
-     },
-     "notes": "greybox wall"
-    },
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#6a523a"
-     },
-     "notes": "greybox floor"
+   "painted": {
+    "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+    "top": 0,
+    "height": 371,
+    "smooth": true
+   },
+   "lighting": "Painted plates; no runtime lighting.",
+   "spawns": {
+    "start": {
+     "x": 262,
+     "y": 234
     }
-   ],
+   },
+   "background": [],
    "props": [
     {
-     "id": "br_fall_rail",
+     "id": "br_rail_far",
+     "sprite": "br_rail_far",
+     "atlas": "blue_rose_hd_atlas",
      "pos": {
-      "x": 235,
-      "y": 304
+      "x": 190,
+      "y": 234
      },
+     "elev": 0,
      "solid": false,
+     "sort_offset": -4.5,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_hull",
+     "sprite": "br_hull_damaged",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 234
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -4,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_cabin",
+     "sprite": "br_cabin",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 234
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": -3.5,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_rail_near_bow",
+     "sprite": "br_rail_near_bow",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 234
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_rail_near_stern",
+     "sprite": "br_rail_near_stern",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 234
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": 1.5,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_gate",
+     "sprite": "br_gate_closed",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 190,
+      "y": 234
+     },
+     "elev": 0,
+     "solid": false,
+     "sort_offset": 1.6,
+     "anims": {
+      "closed": {
+       "frames": [
+        "br_gate_closed"
+       ],
+       "fps": 1
+      },
+      "open": {
+       "frames": [
+        "br_gate_open"
+       ],
+       "fps": 1
+      }
+     },
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_drive_p1",
+     "sprite": "br_drive_burnt",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 255.0,
+      "y": 234
+     },
+     "elev": -7.81,
+     "solid": false,
+     "sort_offset": 0.5,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_drive_s1",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 258.0,
+      "y": 234
+     },
+     "elev": 15.19,
+     "solid": false,
+     "sort_offset": -6,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_drive_p2",
+     "sprite": "br_drive_open",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 326.6,
+      "y": 234
+     },
+     "elev": -4.61,
+     "solid": false,
+     "sort_offset": 0.5,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_drive_s2",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 329.6,
+      "y": 234
+     },
+     "elev": 18.39,
+     "solid": false,
+     "sort_offset": -6,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_drive_p3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 402.0,
+      "y": 234
+     },
+     "elev": 0.99,
+     "solid": false,
+     "sort_offset": 0.5,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "br_drive_s3",
+     "sprite": "br_drive_off",
+     "atlas": "blue_rose_hd_atlas",
+     "pos": {
+      "x": 405.0,
+      "y": 234
+     },
+     "elev": 23.99,
+     "solid": false,
+     "sort_offset": -6,
+     "notes": "Blue Rose afloat: the same registration as fp_open_sea after the splash, set so that its deck is the walkable floor"
+    },
+    {
+     "id": "sea_front",
+     "pos": {
+      "x": 556.5,
+      "y": 330
+     },
+     "elev": -41,
+     "solid": false,
+     "depth_offset": 0,
+     "sort_offset": 20,
+     "composite": {
+      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 1113,
+      "height": 121,
+      "smooth": true,
+      "crop": [
+       0,
+       487.9,
+       2172,
+       236.1
+      ]
+     },
+     "notes": "the plate's own water again, in front of the hull"
+    },
+    {
+     "id": "br_stop_bow",
+     "pos": {
+      "x": 182.0,
+      "y": 246
+     },
+     "solid": true,
+     "height": 80,
+     "footprint": {
+      "x": 140,
+      "y": 222,
+      "w": 84,
+      "h": 24
+     },
+     "hidden": true,
+     "label": "",
+     "notes": "keeps feet on the open deck"
+    },
+    {
+     "id": "br_stop_cabin",
+     "pos": {
+      "x": 392.0,
+      "y": 246
+     },
+     "solid": true,
+     "height": 80,
+     "footprint": {
+      "x": 362,
+      "y": 222,
+      "w": 60,
+      "h": 24
+     },
+     "hidden": true,
+     "label": "",
+     "notes": "keeps feet on the open deck"
+    },
+    {
+     "id": "br_boat_far",
      "sprite": "placeholder",
      "placeholder_box": true,
-     "label": "engine rail"
+     "label": "Tulio's ship, far off (no art yet: MV-006)",
+     "pos": {
+      "x": 600,
+      "y": 226
+     },
+     "solid": false,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_br_fall",
+          "id": "word",
+          "done": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "br_boat_near",
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "Tulio's ship, alongside (no art yet: MV-006)",
+     "pos": {
+      "x": 500,
+      "y": 244
+     },
+     "solid": false,
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "br_emera",
+     "character": "emera",
+     "name": "Emera",
+     "pos": {
+      "x": 292,
+      "y": 233.5
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_br_emera"
+    },
+    {
+     "id": "br_sophetia",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 346,
+      "y": 233.5
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_br_sophetia"
+    },
+    {
+     "id": "br_tulio",
+     "character": "civ_calais_02",
+     "name": "Tulio (stand-in)",
+     "pos": {
+      "x": 318,
+      "y": 234
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     },
+     "notes": "STAND-IN: Captain Lisandro has no approved sheet (CH-035, PT-002)."
+    },
+    {
+     "id": "br_sailor",
+     "character": "civ_calais_03",
+     "name": "Crewman (stand-in)",
+     "pos": {
+      "x": 296,
+      "y": 233.6
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "word",
+       "done": true
+      }
+     },
+     "notes": "STAND-IN: Tulio's crew have no approved sheets."
     }
    ],
    "triggers": [
@@ -109,9 +429,9 @@
      "id": "arrival",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 1500,
-      "h": 104
+      "y": 220,
+      "w": 1113,
+      "h": 40
      },
      "once": false,
      "until_ready": true,
@@ -125,16 +445,16 @@
      ]
     },
     {
-     "id": "fall_rail",
-     "area": {
-      "x": 209,
-      "y": 284,
-      "w": 52,
-      "h": 44
-     },
+     "id": "coast",
      "on": "interact",
      "once": false,
-     "label": "Hold on",
+     "area": {
+      "x": 224,
+      "y": 224,
+      "w": 28,
+      "h": 20
+     },
+     "label": "Look at the shore",
      "if": {
       "all": [
        {
@@ -146,7 +466,7 @@
        {
         "objective": {
          "quest": "act2_br_fall",
-         "id": "rail",
+         "id": "coast",
          "done": false
         }
        }
@@ -154,26 +474,58 @@
      },
      "effects": [
       {
-       "quest": {
-        "quest": "act2_br_fall",
-        "objective": "rail"
-       }
-      },
-      {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: Evan gets a hand on the rail by the engine]"
-       }
+       "cinematic": "cine_a2_br_coast"
       }
      ]
     },
     {
-     "id": "fall_repair",
+     "id": "word",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 268,
+      "y": 224,
+      "w": 46,
+      "h": 20
+     },
+     "label": "Whisper to Emera",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "coast",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "word",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_dialogue": "a2d_br_word"
+      }
+     ]
+    },
+    {
+     "id": "tulio",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 1500,
-      "h": 104
+      "y": 220,
+      "w": 1113,
+      "h": 40
      },
      "once": false,
      "until_ready": true,
@@ -188,14 +540,21 @@
        {
         "objective": {
          "quest": "act2_br_fall",
-         "id": "rail",
+         "id": "coast",
          "done": true
         }
        },
        {
         "objective": {
          "quest": "act2_br_fall",
-         "id": "repair",
+         "id": "word",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "tulio",
          "done": false
         }
        }
@@ -203,143 +562,36 @@
      },
      "effects": [
       {
-       "cinematic": "cine_a2_br_fall_repair"
+       "cinematic": "cine_a2_br_tulio"
       }
      ]
     }
    ],
-   "exits": [
-    {
-     "id": "to_adrift",
-     "kind": "edge",
-     "area": {
-      "x": 1488,
-      "y": 236,
-      "w": 12,
-      "h": 104
-     },
-     "to_room": "br_adrift",
-     "to_spawn": "from_deck",
-     "locked_if": {
-      "objective": {
-       "quest": "act2_br_fall",
-       "id": "repair",
-       "done": false
-      }
-     },
-     "locked_bark": "Hold on first."
-    }
-   ],
-   "hazards": [
-    {
-     "id": "crate_0",
-     "kind": "falling",
-     "area": {
-      "x": 320,
-      "y": 236,
-      "w": 60,
-      "h": 104
-     },
-     "cycle": {
-      "period_s": 3.0,
-      "warn_s": 0.9,
-      "active_s": 0.5,
-      "phase_s": 0
-     },
-     "damage_fraction": 0.12,
-     "stagger_s": 0.4,
-     "shake": 3
-    },
-    {
-     "id": "crate_1",
-     "kind": "falling",
-     "area": {
-      "x": 560,
-      "y": 236,
-      "w": 60,
-      "h": 104
-     },
-     "cycle": {
-      "period_s": 3.0,
-      "warn_s": 0.9,
-      "active_s": 0.5,
-      "phase_s": 1.1
-     },
-     "damage_fraction": 0.12,
-     "stagger_s": 0.4,
-     "shake": 3
-    },
-    {
-     "id": "crate_2",
-     "kind": "falling",
-     "area": {
-      "x": 800,
-      "y": 236,
-      "w": 60,
-      "h": 104
-     },
-     "cycle": {
-      "period_s": 3.0,
-      "warn_s": 0.9,
-      "active_s": 0.5,
-      "phase_s": 2.0
-     },
-     "damage_fraction": 0.12,
-     "stagger_s": 0.4,
-     "shake": 3
-    },
-    {
-     "id": "crate_3",
-     "kind": "falling",
-     "area": {
-      "x": 1040,
-      "y": 236,
-      "w": 60,
-      "h": 104
-     },
-     "cycle": {
-      "period_s": 3.0,
-      "warn_s": 0.9,
-      "active_s": 0.5,
-      "phase_s": 0.6
-     },
-     "damage_fraction": 0.12,
-     "stagger_s": 0.4,
-     "shake": 3
-    }
-   ],
-   "notes": "GREYBOX (2.01). Scenery: greybox (deck). Reactive hazards only; no combat. Generated by tools/layout_act2_campaign.py."
+   "exits": [],
+   "notes": "2.01. Opens on the line after the one Act I ends on (cine_fp_splashdown). Approved Fang's Point plate and ship; only Tulio, his crew and his ship are stand-ins. The deck is still: a rig rocks a ship only inside a cinematic."
   },
   {
-   "id": "br_adrift",
-   "name": "Waterlogged deck",
+   "id": "br_tow",
+   "name": "Tulio's deck",
    "size": {
-    "w": 1000,
-    "h": 360
+    "w": 900,
+    "h": 371
    },
    "floor": {
-    "top": 190,
-    "bottom": 340,
-    "walk_top": 242
+    "top": 250,
+    "bottom": 352,
+    "walk_padding": 6
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
-    "outside_fill": "#0d0c10"
-   },
-   "spawns": {
-    "start": {
-     "x": 70,
-     "y": 300
+    "zoom": 1.7,
+    "bounds": {
+     "x": 0,
+     "y": 0,
+     "w": 900,
+     "h": 371
     },
-    "from_deck": {
-     "x": 60,
-     "y": 300
-    },
-    "from_tow": {
-     "x": 940,
-     "y": 300
-    }
+    "outside_fill": "#000000"
    },
    "style": {
     "d": "kit",
@@ -348,320 +600,306 @@
      0
     ]
    },
+   "spawns": {
+    "start": {
+     "x": 250,
+     "y": 300
+    }
+   },
    "background": [
-    {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#6f8aa0",
-      "stripe": "#5f7a90"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 1000,
-      "h": 196
-     },
-     "notes": "greybox wall"
-    },
     {
      "placeholder": {
       "kind": "floor",
       "color": "#6a523a"
      },
-     "notes": "greybox floor"
+     "notes": "greybox deck: no approved art of Tulio's ship (BG-036, MV-006)"
     }
    ],
    "props": [
     {
-     "id": "br_fall_coast",
+     "id": "br_tow_coast",
      "pos": {
-      "x": 235,
-      "y": 304
+      "x": 450,
+      "y": 250
      },
      "solid": false,
+     "depth_offset": 0,
+     "sort_offset": -90,
+     "composite": {
+      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_over_the_rugged_coast.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 900,
+      "height": 207,
+      "smooth": true,
+      "crop": [
+       0,
+       0,
+       2172,
+       500
+      ]
+     },
+     "notes": "the approved coast plate beyond the deck"
+    },
+    {
+     "id": "br_tow_barrel_a",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 96,
+      "y": 268
+     },
+     "solid": false
+    },
+    {
+     "id": "br_tow_barrel_b",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 130,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "br_tow_crate",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 520,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "br_tow_sack",
+     "sprite": "imp_store_sack_tied",
+     "pos": {
+      "x": 556,
+      "y": 268
+     },
+     "solid": false
+    },
+    {
+     "id": "br_tow_city",
      "sprite": "placeholder",
      "placeholder_box": true,
-     "label": "the coastline"
+     "label": "the port city (no art yet)",
+     "pos": {
+      "x": 400,
+      "y": 280
+     },
+     "solid": false
+    },
+    {
+     "id": "br_tow_cabin",
+     "sprite": "placeholder",
+     "placeholder_box": true,
+     "label": "cabin (no art yet)",
+     "pos": {
+      "x": 790,
+      "y": 268
+     },
+     "solid": false
     }
    ],
    "npcs": [
-    {
-     "id": "br_emera",
-     "character": "emera",
-     "name": "Emera",
-     "pos": {
-      "x": 170,
-      "y": 276
-     },
-     "facing": "left",
-     "anim": "idle",
-     "dialogue": "a2d_br_emera"
-    },
-    {
-     "id": "br_sophetia",
-     "character": "sophetia",
-     "name": "Sophetia",
-     "pos": {
-      "x": 290,
-      "y": 276
-     },
-     "facing": "left",
-     "anim": "idle",
-     "dialogue": "a2d_br_sophetia"
-    }
-   ],
-   "triggers": [
-    {
-     "id": "fall_standoff",
-     "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1000,
-      "h": 104
-     },
-     "once": false,
-     "until_ready": true,
-     "if": {
-      "all": [
-       {
-        "quest": {
-         "id": "act2_br_fall",
-         "state": "active"
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_br_fall",
-         "id": "repair",
-         "done": true
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_br_fall",
-         "id": "standoff",
-         "done": false
-        }
-       }
-      ]
-     },
-     "effects": [
-      {
-       "cinematic": "cine_a2_br_fall_standoff"
-      }
-     ]
-    },
-    {
-     "id": "fall_coast",
-     "area": {
-      "x": 209,
-      "y": 284,
-      "w": 52,
-      "h": 44
-     },
-     "on": "interact",
-     "once": false,
-     "label": "Look",
-     "if": {
-      "all": [
-       {
-        "quest": {
-         "id": "act2_br_fall",
-         "state": "active"
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_br_fall",
-         "id": "standoff",
-         "done": true
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_br_fall",
-         "id": "coast",
-         "done": false
-        }
-       }
-      ]
-     },
-     "effects": [
-      {
-       "quest": {
-        "quest": "act2_br_fall",
-        "objective": "coast"
-       }
-      },
-      {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: Mountains. Evan has never seen anything that size stand still]"
-       }
-      }
-     ]
-    },
-    {
-     "id": "fall_tulio",
-     "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1000,
-      "h": 104
-     },
-     "once": false,
-     "until_ready": true,
-     "if": {
-      "all": [
-       {
-        "quest": {
-         "id": "act2_br_fall",
-         "state": "active"
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_br_fall",
-         "id": "coast",
-         "done": true
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_br_fall",
-         "id": "tulio",
-         "done": false
-        }
-       }
-      ]
-     },
-     "effects": [
-      {
-       "cinematic": "cine_a2_br_fall_tulio"
-      }
-     ]
-    }
-   ],
-   "exits": [
-    {
-     "id": "to_tow",
-     "kind": "edge",
-     "area": {
-      "x": 988,
-      "y": 236,
-      "w": 12,
-      "h": 104
-     },
-     "to_room": "br_tow",
-     "to_spawn": "from_adrift",
-     "locked_if": {
-      "objective": {
-       "quest": "act2_br_fall",
-       "id": "tulio",
-       "done": false
-      }
-     },
-     "locked_bark": "Not yet."
-    }
-   ],
-   "notes": "GREYBOX (2.01). Scenery: greybox (deck). Generated by tools/layout_act2_campaign.py."
-  },
-  {
-   "id": "br_tow",
-   "name": "Under tow: Tulio's ship",
-   "size": {
-    "w": 1000,
-    "h": 360
-   },
-   "floor": {
-    "top": 190,
-    "bottom": 340,
-    "walk_top": 242
-   },
-   "camera": {
-    "mode": "follow",
-    "zoom": 1,
-    "outside_fill": "#0d0c10"
-   },
-   "spawns": {
-    "start": {
-     "x": 70,
-     "y": 300
-    },
-    "from_adrift": {
-     "x": 60,
-     "y": 300
-    }
-   },
-   "style": {
-    "d": "kit",
-    "grid": [
-     2,
-     0
-    ]
-   },
-   "background": [
-    {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#3b3026",
-      "stripe": "#4a3c2e"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 1000,
-      "h": 196
-     },
-     "notes": "greybox wall"
-    },
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#5a4632"
-     },
-     "notes": "greybox floor"
-    }
-   ],
-   "npcs": [
-    {
-     "id": "br_tulio",
-     "character": "civ_calais_02",
-     "name": "Tulio (stand-in)",
-     "pos": {
-      "x": 170,
-      "y": 276
-     },
-     "facing": "left",
-     "anim": "idle",
-     "dialogue": "a2d_br_tulio",
-     "notes": "STAND-IN: Tulio has no approved in-game sheet; civ_calais_02 is borrowed."
-    },
     {
      "id": "br_emera2",
      "character": "emera",
      "name": "Emera",
      "pos": {
-      "x": 290,
-      "y": 276
+      "x": 310,
+      "y": 296
      },
      "facing": "left",
      "anim": "idle",
      "dialogue": "a2d_br_emera2"
+    },
+    {
+     "id": "br_watch_a",
+     "character": "civ_calais_03",
+     "name": "Crewman (stand-in)",
+     "pos": {
+      "x": 180,
+      "y": 284
+     },
+     "facing": "right",
+     "anim": "idle",
+     "dialogue": "a2d_br_crew"
+    },
+    {
+     "id": "br_watch_b",
+     "character": "civ_calais_01",
+     "name": "Crewman (stand-in)",
+     "pos": {
+      "x": 450,
+      "y": 282
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_br_crew"
+    },
+    {
+     "id": "br_watch_c",
+     "character": "civ_calais_08",
+     "name": "Crewman (stand-in)",
+     "pos": {
+      "x": 620,
+      "y": 300
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_br_crew"
+    },
+    {
+     "id": "br_tulio2",
+     "character": "civ_calais_02",
+     "name": "Tulio (stand-in)",
+     "pos": {
+      "x": 720,
+      "y": 290
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "mindvoice",
+       "done": true
+      }
+     },
+     "notes": "STAND-IN: see br_tulio."
+    },
+    {
+     "id": "br_sophetia2",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 760,
+      "y": 296
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "objective": {
+       "quest": "act2_br_fall",
+       "id": "mindvoice",
+       "done": true
+      }
+     }
     }
    ],
    "triggers": [
     {
-     "id": "fall_vow",
+     "id": "aboard",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 1000,
-      "h": 104
+      "y": 244,
+      "w": 900,
+      "h": 110
+     },
+     "once": true,
+     "until_ready": true,
+     "effects": [
+      {
+       "checkpoint": true
+      }
+     ]
+    },
+    {
+     "id": "city",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 366,
+      "y": 252,
+      "w": 68,
+      "h": 50
+     },
+     "label": "Look at the city",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "tulio",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "city",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_br_city"
+      }
+     ]
+    },
+    {
+     "id": "mindvoice",
+     "on": "interact",
+     "once": false,
+     "area": {
+      "x": 280,
+      "y": 270,
+      "w": 62,
+      "h": 50
+     },
+     "label": "Think at Emera",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_br_fall",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "tulio",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "city",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_br_fall",
+         "id": "mindvoice",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_dialogue": "a2d_br_mindvoice"
+      }
+     ]
+    },
+    {
+     "id": "vow",
+     "area": {
+      "x": 0,
+      "y": 244,
+      "w": 900,
+      "h": 110
      },
      "once": false,
      "until_ready": true,
@@ -676,7 +914,7 @@
        {
         "objective": {
          "quest": "act2_br_fall",
-         "id": "tulio",
+         "id": "mindvoice",
          "done": true
         }
        },
@@ -691,13 +929,14 @@
      },
      "effects": [
       {
-       "cinematic": "cine_a2_br_fall_vow"
+       "cinematic": "cine_a2_br_vow"
       }
      ]
     }
    ],
-   "notes": "GREYBOX (2.01). Scenery: greybox (ship). Generated by tools/layout_act2_campaign.py."
+   "exits": [],
+   "notes": "2.02. The deck, the cabin and the city are greybox; the coast is the approved plate. The manuscript cuts to Alex between the two halves of this scene; the game plays Evan's half through and then goes to Alex (register order 2.02, 2.03)."
   }
  ],
- "notes": "Greybox of 2.01 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+ "notes": "Hand-owned since 2026-12-29 (tools/act2/prelude.py names it in FINISHED; every unit is `manual` in the generator's ledger). The greybox's playable fall is gone: Act I now ends with the fall, Emera's repair and the splash as approved cinematics, so playing them again would show them twice."
 }

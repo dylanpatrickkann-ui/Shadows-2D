@@ -1,0 +1,225 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_mirror",
+ "title": "2.05: the mirror",
+ "room": "ac_cell",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ac_mirror",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "winded": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 78,
+    "y": 212,
+    "face": "left",
+    "pose": "strain"
+   }
+  },
+  {
+   "perception": {
+    "cue": "insanity",
+    "intensity": 1,
+    "duration": 30
+   }
+  },
+  {
+   "ambience": {
+    "id": "whispers"
+   }
+  },
+  {
+   "shot": {
+    "x": 78,
+    "y": 212,
+    "h": 34,
+    "zoom": 3.4,
+    "frame_y": 0.4,
+    "move": 1.0
+   }
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "cues": {
+  "eyes": [
+   {
+    "shake": {
+     "amp": 1.5,
+     "t": 0.8
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "recoil"
+    }
+   }
+  ],
+  "help": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "kneel"
+    }
+   }
+  ],
+  "need": [
+   {
+    "hold": 0.9
+   }
+  ],
+  "what": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "startled"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ac_crow",
+    "objective": "mirror"
+   }
+  },
+  {
+   "objective": "Take the ichor."
+  }
+ ],
+ "release": {
+  "x": 84,
+  "y": 216,
+  "face": "right"
+ },
+ "notes": "The reflection with too many eyes and antlers has no art: narration and the perception cue carry it."
+}

@@ -1,0 +1,237 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_pilot",
+ "title": "2.05: a pilot",
+ "room": "ac_skatepark",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ac_pilot",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "winded": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 806,
+    "y": 256,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 806,
+    "y": 250,
+    "h": 50,
+    "zoom": 1.9,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "cues": {
+  "trick": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "listen"
+    }
+   }
+  ],
+  "life": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "insist"
+    }
+   }
+  ],
+  "life#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "clutch"
+    }
+   }
+  ],
+  "calm": [
+   {
+    "hold": 0.4
+   }
+  ],
+  "ship": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.4
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 1.0
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ac_crow",
+    "objective": "pilot"
+   }
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "go": {
+      "room": "ac_ward",
+      "spawn": "start"
+     }
+    },
+    {
+     "wait": 0.4
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.8
+     }
+    }
+   ]
+  }
+ ],
+ "notes": ""
+}

@@ -1,19 +1,87 @@
 {
- "id": "a2d_xd_arrival",
  "format": "shadows2d.dialogue/1",
- "speakers": {},
+ "id": "a2d_xd_arrival",
+ "title": "Another drink",
+ "speakers": {
+  "aide": {
+   "name": "Attendant",
+   "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  }
+ },
  "entry": [
   {
-   "node": "n0"
+   "node": "drink"
   }
  ],
  "nodes": {
-  "n0": {
-   "speaker": "narrator",
+  "drink": {
+   "speaker": "aide",
    "lines": [
-    "*[Placeholder: an opulent room above the clouds, a red-eyed aide, clothes and a skateboard laid out]*"
+    "Do you need another drink?"
+   ],
+   "next": "yeah"
+  },
+  "yeah": {
+   "speaker": "alex",
+   "lines": [
+    "Yeah."
+   ],
+   "next": "happens"
+  },
+  "happens": {
+   "speaker": "aide",
+   "lines": [
+    "Don’t worry. Happens all the time. You’ll get the hang of it."
+   ],
+   "next": "long"
+  },
+  "long": {
+   "speaker": "alex",
+   "lines": [
+    "How long I gotta wait here?"
+   ],
+   "next": "soon"
+  },
+  "soon": {
+   "speaker": "aide",
+   "lines": [
+    "General Xeras should be here soon."
+   ],
+   "next": "doctor"
+  },
+  "doctor": {
+   "speaker": "alex",
+   "lines": [
+    "Xeras? Is that the doctor?"
+   ],
+   "next": "sadem"
+  },
+  "sadem": {
+   "speaker": "aide",
+   "lines": [
+    "Doctor? Oh, you mean Sadem. The man who rescued you?"
+   ],
+   "next": "myself"
+  },
+  "myself": {
+   "speaker": "alex",
+   "lines": [
+    "I rescued myself."
+   ],
+   "next": "hetran"
+  },
+  "hetran": {
+   "speaker": "aide",
+   "lines": [
+    "My apologies. No, he’s presently occupied. Xeras is the Hetran gentleman.",
+    "The top brass wanted to commend you in person."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 6 \"Below\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes."
 }

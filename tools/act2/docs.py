@@ -135,7 +135,7 @@ def write(levels):
     fr, raw = frames(), {r["ID"] for r in csv.DictReader(open(ROOT / "art/requests/book_one_raw_asset_list.csv", encoding="utf-8"))}
     cited = set(re.findall(r"\b(?:BG|CH|PT|PR|NPC|MV|KIT|CR)-\d{3}\b", json.dumps([PEOPLE, BEASTS, SETS])))
     assert cited <= raw, f"request ids that do not exist: {sorted(cited - raw)}"
-    keep = {"README.md"}
+    keep = {"README.md", "FINISHED.md"}
     for L in levels:
         name = page(L)
         keep.add(name)
@@ -170,5 +170,6 @@ def write(levels):
           "3. When a room gets real art or hand edits, adopt it (`python tools/generated_guard.py adopt <file>#room:<id>`); the generator then leaves it alone.",
           "4. Tests: `tests/regression/act2_campaign.js` walks every quest, exit and route; `tests/regression/act2_boss_bot.js` fights every boss with ordinary inputs. Both run in the regression harness.", "",
           "The levels start from the end of Act I, or one by one from the Testing menu. They are deliberately not in `book_one.campaign.json` yet: the end-to-end player and the performance suite treat that list as finished content.", ""]
+    o.insert(next(i for i, x in enumerate(o) if x.startswith("# ")) + 1, "\nLevels that are past this stage (final words, staged scenes) are in [FINISHED.md](FINISHED.md).")
     (OUT / "README.md").write_text("\n".join(o).rstrip() + "\n", encoding="utf-8")
     print(f"Docs: {len(levels) + 1} pages in {OUT.relative_to(ROOT)}")

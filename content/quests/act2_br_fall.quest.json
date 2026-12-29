@@ -22,55 +22,12 @@
  "stages": [
   {
    "id": "s1",
-   "title": "Reach the engine rail",
-   "objectives": [
-    {
-     "id": "rail",
-     "type": "inspect",
-     "title": "Reach the engine rail",
-     "by_effect": true,
-     "target": {
-      "room": "br_deck"
-     }
-    }
-   ]
-  },
-  {
-   "id": "s2",
-   "title": "Emera hot-wires the engine",
-   "objectives": [
-    {
-     "id": "repair",
-     "type": "complete_cinematic",
-     "title": "Emera hot-wires the engine",
-     "target": {
-      "cinematic": "cine_a2_br_fall_repair"
-     }
-    }
-   ]
-  },
-  {
-   "id": "s3",
-   "title": "The stand-off",
-   "objectives": [
-    {
-     "id": "standoff",
-     "type": "complete_cinematic",
-     "title": "The stand-off",
-     "target": {
-      "cinematic": "cine_a2_br_fall_standoff"
-     }
-    }
-   ]
-  },
-  {
-   "id": "s4",
-   "title": "See the coast",
+   "title": "Look at the shore",
    "objectives": [
     {
      "id": "coast",
      "type": "inspect",
-     "title": "See the coast",
+     "title": "Look at the shore",
      "by_effect": true,
      "target": {
       "room": "br_adrift"
@@ -79,44 +36,74 @@
    ]
   },
   {
-   "id": "s5",
-   "title": "Tulio finds them",
+   "id": "s2",
+   "title": "Whisper to Emera",
+   "objectives": [
+    {
+     "id": "word",
+     "type": "inspect",
+     "title": "Whisper to Emera",
+     "by_effect": true,
+     "target": {
+      "room": "br_adrift"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Meet the ship",
    "objectives": [
     {
      "id": "tulio",
      "type": "complete_cinematic",
-     "title": "Tulio finds them",
+     "title": "Meet the ship",
      "target": {
-      "cinematic": "cine_a2_br_fall_tulio"
+      "cinematic": "cine_a2_br_tulio"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Look at the city",
+   "objectives": [
+    {
+     "id": "city",
+     "type": "inspect",
+     "title": "Look at the city",
+     "by_effect": true,
+     "target": {
+      "room": "br_tow"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Think at Emera",
+   "objectives": [
+    {
+     "id": "mindvoice",
+     "type": "inspect",
+     "title": "Think at Emera",
+     "by_effect": true,
+     "target": {
+      "room": "br_tow"
      }
     }
    ]
   },
   {
    "id": "s6",
-   "title": "Prisoners",
+   "title": "Hear the captain out",
    "objectives": [
     {
      "id": "vow",
      "type": "complete_cinematic",
-     "title": "Prisoners",
+     "title": "Hear the captain out",
      "target": {
-      "cinematic": "cine_a2_br_fall_vow"
-     }
-    }
-   ]
-  },
-  {
-   "id": "s7",
-   "title": "Send Emera a thought",
-   "objectives": [
-    {
-     "id": "mindvoice",
-     "type": "talk",
-     "title": "Send Emera a thought",
-     "by_effect": true,
-     "target": {
-      "npc": "br_emera2"
+      "cinematic": "cine_a2_br_vow"
      }
     }
    ]
@@ -133,8 +120,8 @@
   }
  ],
  "journal": {
-  "summary": "The Blue Rose is going down.",
-  "completed": "Below: done."
+  "summary": "The Blue Rose is down in the sea, within sight of the coast.",
+  "completed": "Prisoners of Captain Lisandro, and headed for shore."
  },
- "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.01 fall). Reward category: power_telepathy_evan; XP is a draft (tools/act2/xp.py); crowns and items are not set."
+ "notes": "Units 2.01 and 2.02. Reward: power_telepathy_evan (two-way thought). XP is a draft (tools/act2/xp.py)."
 }

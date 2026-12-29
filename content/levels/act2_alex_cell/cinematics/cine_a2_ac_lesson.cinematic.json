@@ -1,0 +1,194 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_lesson",
+ "title": "2.05: lesson one",
+ "room": "ac_skatepark",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ac_lesson",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "winded": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 240,
+    "y": 256,
+    "face": "right",
+    "pose": "winded"
+   }
+  },
+  {
+   "shot": {
+    "x": 256,
+    "y": 250,
+    "h": 50,
+    "zoom": 1.9,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 1.0
+  }
+ ],
+ "cues": {
+  "what": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "startled"
+    }
+   }
+  ],
+  "one": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.4
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ac_crow",
+    "objective": "lesson"
+   }
+  },
+  {
+   "objective": "Get out of the park."
+  }
+ ],
+ "release": {
+  "x": 240,
+  "y": 256,
+  "face": "right"
+ },
+ "notes": ""
+}

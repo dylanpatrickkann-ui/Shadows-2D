@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.quest/1",
  "id": "act2_ac_crow",
- "title": "The crow",
+ "title": "The Crow",
  "status": "implemented",
  "design": "A",
  "lead": "alex",
@@ -22,65 +22,54 @@
  "stages": [
   {
    "id": "s1",
-   "title": "Look around",
+   "title": "Lie down",
    "objectives": [
     {
-     "id": "bed",
-     "type": "inspect",
-     "title": "Look around",
-     "by_effect": true,
+     "id": "wall",
+     "type": "complete_cinematic",
+     "title": "Lie down",
      "target": {
-      "room": "ac_cell"
-     }
-    },
-    {
-     "id": "mirror",
-     "type": "inspect",
-     "title": "The mirror",
-     "by_effect": true,
-     "target": {
-      "room": "ac_cell"
+      "cinematic": "cine_a2_ac_wall"
      }
     }
    ]
   },
   {
    "id": "s2",
-   "title": "The vial",
+   "title": "Go to the mirror",
    "objectives": [
     {
-     "id": "ichor",
-     "type": "inspect",
-     "title": "The vial",
-     "by_effect": true,
+     "id": "mirror",
+     "type": "complete_cinematic",
+     "title": "Go to the mirror",
      "target": {
-      "room": "ac_cell"
+      "cinematic": "cine_a2_ac_mirror"
      }
     }
    ]
   },
   {
    "id": "s3",
-   "title": "Something answers",
+   "title": "Take the ichor",
    "objectives": [
     {
-     "id": "voice",
+     "id": "ichor",
      "type": "complete_cinematic",
-     "title": "Something answers",
+     "title": "Take the ichor",
      "target": {
-      "cinematic": "cine_a2_ac_crow_voice"
+      "cinematic": "cine_a2_ac_pact"
      }
     }
    ]
   },
   {
    "id": "s4",
-   "title": "Draw the sigil",
+   "title": "Get the soap",
    "objectives": [
     {
-     "id": "sigil",
+     "id": "soap",
      "type": "inspect",
-     "title": "Draw the sigil",
+     "title": "Get the soap",
      "by_effect": true,
      "target": {
       "room": "ac_cell"
@@ -90,114 +79,93 @@
   },
   {
    "id": "s5",
-   "title": "The crow",
+   "title": "Draw the sigil",
    "objectives": [
     {
-     "id": "yarth",
+     "id": "sigil",
      "type": "complete_cinematic",
-     "title": "The crow",
+     "title": "Draw the sigil",
      "target": {
-      "cinematic": "cine_a2_ac_crow_yarth"
+      "cinematic": "cine_a2_ac_summon"
      }
     }
    ]
   },
   {
    "id": "s6",
-   "title": "The dark corner",
+   "title": "Step into the dark",
    "objectives": [
     {
      "id": "step",
-     "type": "inspect",
-     "title": "The dark corner",
-     "by_effect": true,
+     "type": "complete_cinematic",
+     "title": "Step into the dark",
      "target": {
-      "room": "ac_cell"
+      "cinematic": "cine_a2_ac_step"
      }
     }
    ]
   },
   {
    "id": "s7",
-   "title": "Talk to the crow",
+   "title": "Lesson one",
    "objectives": [
     {
-     "id": "plan",
-     "type": "inspect",
-     "title": "Talk to the crow",
-     "by_effect": true,
+     "id": "lesson",
+     "type": "complete_cinematic",
+     "title": "Lesson one",
      "target": {
-      "room": "ac_skatepark"
+      "cinematic": "cine_a2_ac_lesson"
      }
     }
    ]
   },
   {
    "id": "s8",
-   "title": "The guard by the bed",
+   "title": "Leave the park",
    "objectives": [
     {
-     "id": "guard",
-     "type": "inspect",
-     "title": "The guard by the bed",
-     "by_effect": true,
+     "id": "pilot",
+     "type": "complete_cinematic",
+     "title": "Leave the park",
      "target": {
-      "room": "ac_roserm"
+      "cinematic": "cine_a2_ac_pilot"
      }
     }
    ]
   },
   {
    "id": "s9",
-   "title": "Rose",
+   "title": "Take out the guard in the hall",
    "objectives": [
     {
-     "id": "rose",
-     "type": "complete_cinematic",
-     "title": "Rose",
+     "id": "gerhardt",
+     "type": "inspect",
+     "title": "Take out the guard in the hall",
+     "by_effect": true,
      "target": {
-      "cinematic": "cine_a2_ac_crow_rose"
+      "room": "ac_ward"
      }
     }
    ]
   },
   {
    "id": "s10",
-   "title": "Take the keys and the pistol",
+   "title": "Get Rose out",
    "objectives": [
     {
-     "id": "keys",
-     "type": "acquire",
-     "title": "Take the keys and the pistol",
-     "by_effect": true,
+     "id": "rescue",
+     "type": "complete_cinematic",
+     "title": "Get Rose out",
      "target": {
-      "room": "ac_roserm"
-     }
-    }
-   ]
-  },
-  {
-   "id": "s11",
-   "title": "The skiff",
-   "objectives": [
-    {
-     "id": "skiff",
-     "type": "inspect",
-     "title": "The skiff",
-     "by_effect": true,
-     "target": {
-      "room": "ac_roof"
+      "cinematic": "cine_a2_ac_rescue"
      }
     }
    ]
   }
  ],
- "items": [
-  "rose_pistol_key"
- ],
  "rewards": [
   {
-   "xp": 300
+   "xp": 100
   }
  ],
  "on_complete": [
@@ -206,8 +174,8 @@
   }
  ],
  "journal": {
-  "summary": "No way out of the cell. Then something speaks.",
-  "completed": "The crow: done."
+  "summary": "Locked in, off his ichor, and something is answering.",
+  "completed": "Out of the cell, with a teacher he does not understand and a pilot who owes him."
  },
- "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.05 crow). Reward category: power_chronokinesis_alex (with Shadow Step); XP is a draft (tools/act2/xp.py); crowns and items are not set."
+ "notes": "Units 2.04 to 2.06. Reward: power_chronokinesis_alex (with Shadow Step). XP is a draft (tools/act2/xp.py)."
 }

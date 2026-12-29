@@ -1,0 +1,279 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ac_step",
+ "title": "2.05: all places are one",
+ "room": "ac_cell",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ac_step",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "g0": {
+   "ref": "npc",
+   "npc": "ac_breach_0"
+  },
+  "g1": {
+   "ref": "npc",
+   "npc": "ac_breach_1"
+  },
+  "g2": {
+   "ref": "npc",
+   "npc": "ac_breach_2"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "winded": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "hide": {
+    "actor": "g0"
+   }
+  },
+  {
+   "hide": {
+    "actor": "g1"
+   }
+  },
+  {
+   "hide": {
+    "actor": "g2"
+   }
+  },
+  {
+   "place": {
+    "actor": "alex",
+    "x": 256,
+    "y": 218,
+    "face": "right",
+    "pose": "stand"
+   }
+  },
+  {
+   "shot": {
+    "x": 230,
+    "y": 216,
+    "h": 30,
+    "zoom": 2.8,
+    "frame_y": 0.4,
+    "move": 0.6
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "cues": {
+  "alex": [
+   {
+    "sfx": {
+     "id": "smash"
+    }
+   },
+   {
+    "shake": {
+     "amp": 3,
+     "t": 0.35
+    }
+   },
+   {
+    "show": {
+     "actor": "g0"
+    }
+   },
+   {
+    "show": {
+     "actor": "g1"
+    }
+   },
+   {
+    "show": {
+     "actor": "g2"
+    }
+   },
+   {
+    "shot": {
+     "x": 190,
+     "y": 214,
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ]
+ },
+ "outro": [
+  {
+   "ambience": {
+    "id": "whispers"
+   }
+  },
+  {
+   "hide": {
+    "actor": "alex"
+   }
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.35
+   }
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ac_crow",
+    "objective": "step"
+   }
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "go": {
+      "room": "ac_skatepark",
+      "spawn": "start"
+     }
+    },
+    {
+     "wait": 0.3
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.9
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Three guards, guns up, eyes blazing: the enlisted sheet has no aiming pose and no red eyes."
+}

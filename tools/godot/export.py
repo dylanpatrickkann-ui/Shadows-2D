@@ -43,6 +43,8 @@ def campaign_only(data):
     data["tables"]["levels"] = {k: v for k, v in data["tables"]["levels"].items() if k in keep}
     data["QUESTS"] = {k: q for k, q in data["QUESTS"].items() if (q.get("scope") or {}).get("level") in keep}
     data["AUDIO"]["levels"] = {k: v for k, v in data["AUDIO"]["levels"].items() if k in keep}
+    last = data["CAMPAIGN"]["levels"][-1]      # what it hands over to is not in the build: say so instead of ending on an empty card
+    data["tables"]["levels"][last].setdefault("end", {"title": "To be continued", "text": "This is as far as the game goes for now."})
     text = json.dumps(data) + "".join(f.read_text(encoding="utf-8") for f in (GD / "runtime").glob("*.gd"))
     while back := [q for q in away if f'"{q[1]}"' in text]:
         for kind, i in back:

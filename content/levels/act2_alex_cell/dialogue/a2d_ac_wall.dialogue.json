@@ -1,0 +1,46 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "a2d_ac_wall",
+ "title": "No hero",
+ "speakers": {
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  }
+ },
+ "entry": [
+  {
+   "node": "hero"
+  }
+ ],
+ "nodes": {
+  "hero": {
+   "speaker": "narrator",
+   "lines": [
+    "*He was no hero. He was a prisoner.*",
+    "*They told him to take his ichor, that he needed it now to keep those powers under control. He refused.*"
+   ],
+   "next": "skiff"
+  },
+  "skiff": {
+   "speaker": "alex",
+   "lines": [
+    "Could steal one of the skiff airships. They couldn’t be that hard to control…",
+    "What the hell am I talking about? A screwup like me? I’d crash and burn."
+   ],
+   "next": "alive"
+  },
+  "alive": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan had to be alive—Alex knew it. And it went beyond a gut feeling.*"
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 7 \"The Crow\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes. Alex's two lines are his thoughts in the text, turned into speech (he for I)."
+}

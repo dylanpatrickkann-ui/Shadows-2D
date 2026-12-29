@@ -1,26 +1,304 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_br_arrival",
- "title": "2.01: arrival",
- "room": "br_deck",
- "portraits": false,
+ "title": "2.01: the stand-off",
+ "room": "br_adrift",
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_br_arrival",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "br_emera"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "br_sophetia"
+  }
+ },
+ "poses": {
+  "guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "e_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  },
+  "s_raise": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__warn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_aim": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__aim"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_turn": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__turn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_cast": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__cast"
+   ],
+   "shadow": true,
+   "mirror": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "card": {
+    "text": "ACT II",
+    "sub": "Below",
+    "t": 2.8
+   }
+  },
+  {
+   "hold": 2.9
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 262,
+    "y": 234,
+    "face": "right",
+    "pose": "guard"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 288,
+    "y": 233.5,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "sophetia",
+    "x": 346,
+    "y": 233.5,
+    "face": "left",
+    "pose": "s_raise"
+   }
+  },
+  {
+   "shot": {
+    "x": 300,
+    "y": 234,
+    "h": 32,
+    "zoom": 2,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 0.8
+   }
+  },
+  {
+   "hold": 0.6
   }
  ],
+ "cues": {
+  "calm": [
+   {
+    "shot": {
+     "x": 276,
+     "y": 234,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   }
+  ],
+  "calm#2": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "recoil"
+    }
+   }
+  ],
+  "force": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "guard"
+    }
+   },
+   {
+    "shot": {
+     "x": 330,
+     "y": 234,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "s_cast"
+    }
+   }
+  ],
+  "what": [
+   {
+    "shot": {
+     "x": 290,
+     "y": 234,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "name": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "s_turn"
+    }
+   },
+   {
+    "shot": {
+     "x": 336,
+     "y": 234,
+     "h": 30,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "need": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": null
+    }
+   }
+  ],
+  "screw": [
+   {
+    "shot": {
+     "x": 276,
+     "y": 234,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "watch"
+    }
+   }
+  ],
+  "nobody": [
+   {
+    "shot": {
+     "x": 306,
+     "y": 234,
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "coast": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "s_aim"
+    }
+   },
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "right"
+    }
+   },
+   {
+    "shot": {
+     "x": 640,
+     "y": 234,
+     "h": 110,
+     "zoom": 1.3,
+     "frame_y": 0.5,
+     "move": 2.6
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "hold": 1.0
+  },
+  {
+   "shot": {
+    "x": 300,
+    "y": 234,
+    "h": 32,
+    "zoom": 2,
+    "frame_y": 0.4,
+    "move": 1.0
+   }
   }
  ],
  "end": [
@@ -32,8 +310,15 @@
     "id": "act2_3",
     "level": 3
    }
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_br_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: tilting deck plate or camera roll; Evan clinging pose."
+ "release": {
+  "x": 262,
+  "y": 234,
+  "face": "right"
+ },
+ "notes": "Poses borrowed from the approved Fang's Point sheets. Art still missing: Emera holding a length of deck wood, Evan with black tendrils at his back (the scene plays without either)."
 }

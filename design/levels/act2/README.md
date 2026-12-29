@@ -2,15 +2,14 @@
 
 # Act II greybox: coverage, art needs and blockers
 
+Levels that are past this stage (final words, staged scenes) are in [FINISHED.md](FINISHED.md).
+
 Structure only: every scene can be played through, no final art, no invented story lines, no balance. One page per level sits next to this one.
 
 ## Levels
 
 | Unit | Level | Lead | Rooms | Quests | Page |
 |---|---|---|---|---|---|
-| 2.01 | `act2_blue_rose_fall` | Evan | 3 | 1 | [The Blue Rose falls](2_01_blue_rose_fall.md) |
-| 2.03 | `act2_xeras_debrief` | Alex | 1 | 1 | [The debrief](2_03_xeras_debrief.md) |
-| 2.05 | `act2_alex_cell` | Alex | 6 | 1 | [The crow](2_05_alex_cell.md) |
 | 2.07 | `act2_tulio_ship_escape` | Evan | 4 | 1 | [Off Tulio's ship](2_07_tulio_ship_escape.md) |
 | 2.08 | `act2_alainne_arrival` | Alex | 3 | 1 | [Alainne: arrival](2_08_alainne_arrival.md) |
 | 2.10 | `act2_blue_rose_wreck` | Sophetia | 2 | 1 | [The wreck](2_10_blue_rose_wreck.md) |
@@ -44,8 +43,8 @@ Ordered by how many levels each item unblocks.
 
 | Who | Levels | Existing request | In the repo |
 |---|---|---|---|
-| Tulio | 9 | CH-035, PT-002 | utility data only (`content/characters/tulio.char.json`); no sheet |
-| Yarth | 8 | CH-037 (crow), PT-004 | nothing; keep him distinct from the ambient crow (package A09) |
+| Tulio | 8 | CH-035, PT-002 | utility data only (`content/characters/tulio.char.json`); no sheet |
+| Yarth | 7 | CH-037 (crow), PT-004 | nothing; keep him distinct from the ambient crow (package A09) |
 | Gretta | 6 | CH-036, PT-002, PR-002 (axe) | utility data only (`content/characters/gretta.char.json`); no sheet |
 | Rainoc | 5 | CH-039, PT-003, PR-009 (sabre, knives) | nothing; `haven_warlock_coat` is a Haven extra, not him |
 | Case | 5 | CH-041, PT-003 | nothing; `haven_officer` is a Haven extra, not him |

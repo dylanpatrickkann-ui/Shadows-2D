@@ -1,0 +1,77 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "a2d_br_mindvoice",
+ "title": "Mind to mind",
+ "speakers": {
+  "evan_mind": {
+   "name": "Evan",
+   "character": "evan",
+   "voice": "mind"
+  },
+  "emera_mind": {
+   "name": "Emera",
+   "character": "emera",
+   "voice": "mind"
+  }
+ },
+ "entry": [
+  {
+   "node": "holding"
+  }
+ ],
+ "nodes": {
+  "holding": {
+   "speaker": "evan_mind",
+   "lines": [
+    "How you holding up?"
+   ],
+   "next": "great"
+  },
+  "great": {
+   "speaker": "emera_mind",
+   "lines": [
+    "Doing great. Really. Never been better."
+   ],
+   "next": "sarcasm"
+  },
+  "sarcasm": {
+   "speaker": "evan_mind",
+   "lines": [
+    "Okay, good to know sarcasm comes across mind-to-mind.",
+    "You think we can get away?"
+   ],
+   "next": "fried"
+  },
+  "fried": {
+   "speaker": "emera_mind",
+   "lines": [
+    "The airship is fried. I’d need days and a lot of spare parts to get it running again, and I don’t think we’ll find any down here."
+   ],
+   "next": "hide"
+  },
+  "hide": {
+   "speaker": "evan_mind",
+   "lines": [
+    "We could run away and hide out. Maybe they’ll send someone after us."
+   ],
+   "next": "mage"
+  },
+  "mage": {
+   "speaker": "emera_mind",
+   "lines": [
+    "The problem is getting away from Sophetia. She’s a Novian mage.",
+    "She could probably kill us both by thinking about it."
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_br_fall",
+      "objective": "mindvoice"
+     }
+    }
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 6 \"Below\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes."
+}

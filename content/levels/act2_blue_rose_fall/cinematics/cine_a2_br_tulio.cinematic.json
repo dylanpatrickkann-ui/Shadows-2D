@@ -1,0 +1,322 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_br_tulio",
+ "title": "2.02: Captain Lisandro",
+ "room": "br_adrift",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_br_tulio",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "br_emera"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "br_sophetia"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "br_tulio"
+  },
+  "crew": {
+   "ref": "npc",
+   "npc": "br_sailor"
+  }
+ },
+ "poses": {
+  "guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "e_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  },
+  "s_raise": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__warn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_aim": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__aim"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_turn": {
+   "atlas": "sophetia_fpk",
+   "frames": [
+    "sophetia_fpk__turn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "s_cast": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__cast"
+   ],
+   "shadow": true,
+   "mirror": true
+  }
+ },
+ "intro": [
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.4
+   }
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 240,
+    "y": 234,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 264,
+    "y": 233.5,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "sophetia",
+    "x": 350,
+    "y": 233.4,
+    "face": "left",
+    "pose": "s_turn"
+   }
+  },
+  {
+   "place": {
+    "actor": "tulio",
+    "x": 320,
+    "y": 234.6,
+    "face": "left"
+   }
+  },
+  {
+   "place": {
+    "actor": "crew",
+    "x": 292,
+    "y": 234,
+    "face": "left"
+   }
+  },
+  {
+   "shot": {
+    "x": 420,
+    "y": 234,
+    "h": 70,
+    "zoom": 1.6,
+    "frame_y": 0.5,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 0.5
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "shot": {
+    "x": 300,
+    "y": 234,
+    "h": 32,
+    "zoom": 2.2,
+    "frame_y": 0.4,
+    "move": 1.4
+   }
+  },
+  {
+   "pose": {
+    "actor": "sophetia",
+    "pose": null
+   }
+  },
+  {
+   "face": {
+    "actor": "tulio",
+    "dir": "right"
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "cues": {
+  "guests#2": [
+   {
+    "face": {
+     "actor": "tulio",
+     "dir": "left"
+    }
+   }
+  ],
+  "rose": [
+   {
+    "face": {
+     "actor": "tulio",
+     "dir": "right"
+    }
+   },
+   {
+    "shot": {
+     "x": 326,
+     "y": 234,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   }
+  ],
+  "down": [
+   {
+    "hold": 0.5
+   }
+  ],
+  "meaning": [
+   {
+    "move": {
+     "actor": "tulio",
+     "x": 326,
+     "y": 234.6,
+     "t": 0.25,
+     "face": "right"
+    }
+   },
+   {
+    "shake": {
+     "amp": 1.2,
+     "t": 0.25
+    }
+   }
+  ],
+  "below": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 234,
+     "h": 32,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "face": {
+     "actor": "tulio",
+     "dir": "left"
+    }
+   }
+  ],
+  "play": [
+   {
+    "shot": {
+     "x": 256,
+     "y": 234,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   }
+  ],
+  "about": [
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "right"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.8
+   }
+  }
+ ],
+ "end": [
+  {
+   "set_flag": "power_telepathy_evan"
+  },
+  {
+   "quest": {
+    "quest": "act2_br_fall",
+    "objective": "tulio"
+   }
+  },
+  {
+   "objective": "Look at the city."
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "go": {
+      "room": "br_tow",
+      "spawn": "start"
+     }
+    },
+    {
+     "wait": 0.2
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.6
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "The ropes: the men throw them, Evan and Emera refuse to catch them, Sophetia ties them herself. That happens under the fade until there are poses and a ship for it. Art missing: Tulio (CH-035, PT-002), his crew, his ship (MV-006), ropes and boarding plank."
+}

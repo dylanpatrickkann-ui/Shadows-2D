@@ -1,24 +1,149 @@
 {
- "id": "a2d_br_tulio",
  "format": "shadows2d.dialogue/1",
+ "id": "a2d_br_tulio",
+ "title": "Captain Lisandro",
  "speakers": {
-  "civ_calais_02": {
-   "name": "Tulio (stand-in)",
+  "tulio": {
+   "name": "Captain Lisandro",
    "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
+  },
+  "crew": {
+   "name": "Crewmen",
+   "portrait": false
+  },
+  "evan_mind": {
+   "name": "Evan",
+   "character": "evan",
+   "voice": "mind"
+  },
+  "emera_mind": {
+   "name": "Emera",
+   "character": "emera",
+   "voice": "mind"
   }
  },
  "entry": [
   {
-   "node": "n0"
+   "node": "guests"
   }
  ],
  "nodes": {
-  "n0": {
-   "speaker": "narrator",
+  "guests": {
+   "speaker": "tulio",
    "lines": [
-    "*[Placeholder: Tulio does not look at him]*"
+    "Ah, Sophetia. I see you’ve returned with our guests from the sky kingdom.",
+    "Welcome to the great seas, my friends!"
+   ],
+   "next": "rose"
+  },
+  "rose": {
+   "speaker": "tulio",
+   "lines": [
+    "But tell me, Sophetia, where is my precious Rose?",
+    "Too long have we been parted already. Too heavy is the ache of my heart."
+   ],
+   "next": "down"
+  },
+  "down": {
+   "speaker": "sophetia",
+   "lines": [
+    "Tulio, she… she didn’t make it down."
+   ],
+   "next": "meaning"
+  },
+  "meaning": {
+   "speaker": "tulio",
+   "lines": [
+    "What is the meaning of this?!",
+    "Was it not she the one who ferried you from the heavens?"
+   ],
+   "next": "trust"
+  },
+  "trust": {
+   "speaker": "tulio",
+   "lines": [
+    "Was it not she the one who placed her life in your hands?",
+    "Is this the repayment of our trust?!"
+   ],
+   "next": "private"
+  },
+  "private": {
+   "speaker": "sophetia",
+   "lines": [
+    "Tulio, please, let us speak of this in private."
+   ],
+   "next": "length"
+  },
+  "length": {
+   "speaker": "tulio",
+   "lines": [
+    "We shall speak of this at length, wizard!"
+   ],
+   "next": "thanks"
+  },
+  "thanks": {
+   "speaker": "sophetia",
+   "lines": [
+    "Indeed. Thank you, Captain Lisandro."
+   ],
+   "next": "below"
+  },
+  "below": {
+   "speaker": "tulio",
+   "lines": [
+    "Take the sky people below deck and set a watch.",
+    "The wizard and I shall discuss this matter. In private!"
+   ],
+   "next": "aye"
+  },
+  "aye": {
+   "speaker": "crew",
+   "lines": [
+    "Aye, cap’n."
+   ],
+   "next": "play"
+  },
+  "play": {
+   "speaker": "evan_mind",
+   "lines": [
+    "Play along for now. We’ll find a way out."
+   ],
+   "next": "me"
+  },
+  "me": {
+   "speaker": "evan_mind",
+   "lines": [
+    "Yeah, it’s me. Just play along for now while I…"
+   ],
+   "next": "out"
+  },
+  "out": {
+   "speaker": "emera_mind",
+   "lines": [
+    "Think of a way out of this?",
+    "No, if we’re getting out, we’re both going to need to help each other."
+   ],
+   "next": "about"
+  },
+  "about": {
+   "speaker": "evan_mind",
+   "lines": [
+    "I’m sorry about all this."
+   ],
+   "next": "later"
+  },
+  "later": {
+   "speaker": "emera_mind",
+   "lines": [
+    "Apologize later.",
+    "Once we’ve gotten back to Haven."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 6 \"Below\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes. Named \"Captain Lisandro\" in the box because Sophetia names him so here; she also calls him Tulio."
 }

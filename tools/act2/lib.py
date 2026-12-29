@@ -24,7 +24,7 @@ CAST = {
     "evan": ("Evan", "evan_companion", True), "alex": ("Alex", "alex_companion", True), "emera": ("Emera", "emera", True),
     "rose": ("Rose", "rose", True), "veraken": ("Veraken", "veraken", True), "sophetia": ("Sophetia", "sophetia", True), "xeras": ("Xeras", "xeras", True), "sadem": ("Dr. Sadem", "sadem", True),
     "rainoc": ("Rainoc", "haven_warlock_coat", False), "case": ("Case", "haven_officer", False), "mays": ("Mays", "haven_red_eyed_guard", False),
-    "tulio": ("Tulio", "civ_calais_02", False), "gretta": ("Gretta", "civ_ardenne_05", False), "yarth": ("Yarth", None, False),
+    "tulio": ("Tulio", "civ_calais_02", False), "gretta": ("Gretta", "civ_ardenne_08", False), "yarth": ("Yarth", None, False),
     "monte": ("Captain Monte", "civ_ardenne_09", False), "sergeant": ("Sergeant", "civ_ardenne_10", False),
     "beyond": ("...", None, False), "narrator_voice": ("...", None, False), "knight": ("Knight", None, False), "scholar": ("Guild scholar", None, False), "officer": ("Imperial officer", None, False), "gareth": ("Gareth", None, False),
 }

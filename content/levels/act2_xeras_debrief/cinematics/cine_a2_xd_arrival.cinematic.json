@@ -1,26 +1,296 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_xd_arrival",
- "title": "2.03: arrival",
+ "title": "2.03: another drink",
  "room": "xd_chamber",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_xd_arrival",
  "actors": {
-  "hero": {
+  "alex": {
    "ref": "hero"
+  },
+  "aide": {
+   "ref": "npc",
+   "npc": "xd_aide"
+  }
+ },
+ "poses": {
+  "stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
+  },
+  "recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "alex",
+    "x": 318,
+    "y": 262,
+    "face": "right",
+    "pose": "clutch"
+   }
+  },
+  {
+   "place": {
+    "actor": "aide",
+    "x": 440,
+    "y": 254,
+    "face": "left"
+   }
+  },
+  {
+   "shot": {
+    "x": 360,
+    "y": 250,
+    "h": 36,
+    "zoom": 1.6,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 0.9
+   }
+  },
+  {
+   "hold": 0.8
   }
  ],
+ "cues": {
+  "drink": [
+   {
+    "shot": {
+     "x": 372,
+     "y": 250,
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "yeah": [
+   {
+    "shot": {
+     "x": 330,
+     "y": 254,
+     "h": 30,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "happens": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "fists"
+    }
+   },
+   {
+    "hold": 0.35
+   },
+   {
+    "prop": {
+     "id": "xd_bottle_b",
+     "visible": false
+    }
+   },
+   {
+    "sfx": {
+     "id": "smash"
+    }
+   },
+   {
+    "shake": {
+     "amp": 1.6,
+     "t": 0.3
+    }
+   },
+   {
+    "effects": [
+     {
+      "sparks": {
+       "x": 393,
+       "y": 247,
+       "h": 34,
+       "n": 16,
+       "spread": 1,
+       "color": "#c98a3a"
+      }
+     }
+    ]
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "recoil"
+    }
+   },
+   {
+    "hold": 0.7
+   },
+   {
+    "shot": {
+     "x": 372,
+     "y": 250,
+     "h": 32,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   }
+  ],
+  "long": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   }
+  ],
+  "doctor": [
+   {
+    "shot": {
+     "x": 330,
+     "y": 254,
+     "h": 30,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "sadem": [
+   {
+    "shot": {
+     "x": 410,
+     "y": 250,
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "myself": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "fists"
+    }
+   },
+   {
+    "shot": {
+     "x": 330,
+     "y": 254,
+     "h": 30,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "hetran": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "stand"
+    }
+   },
+   {
+    "shot": {
+     "x": 372,
+     "y": 250,
+     "h": 32,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "hold": 0.4
   }
  ],
  "end": [
@@ -32,8 +302,15 @@
     "id": "act2_3",
     "level": 3
    }
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_xd_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: chamber interior; red-eyed aide."
+ "release": {
+  "x": 300,
+  "y": 262,
+  "face": "left"
+ },
+ "notes": "Alex should be seated with his board under one arm; no such pose exists in these clothes, so he stands. Art missing: the attendant, the chamber, seated Alex with the skateboard."
 }

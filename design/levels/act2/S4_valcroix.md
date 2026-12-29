@@ -48,7 +48,7 @@ Everything here is missing from the asset registry today. Use the ids given befo
 | Who | Stand-in | In the repo | Existing request |
 |---|---|---|---|
 | Tulio | `civ_calais_02` | utility data only (`content/characters/tulio.char.json`); no sheet | CH-035, PT-002 |
-| Gretta | `civ_ardenne_05` | utility data only (`content/characters/gretta.char.json`); no sheet | CH-036, PT-002, PR-002 (axe) |
+| Gretta | `civ_ardenne_08` | utility data only (`content/characters/gretta.char.json`); no sheet | CH-036, PT-002, PR-002 (axe) |
 
 ### Enemies
 

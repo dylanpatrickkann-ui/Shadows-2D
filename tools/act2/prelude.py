@@ -1,11 +1,11 @@
-"""Act II prelude, units 2.01 to 2.17: the fixed canon sequence before the hubs, then the crossroads where the three routes open.
+"""Act II prelude, units 2.07 to 2.17: the fixed canon sequence before the hubs, then the crossroads where the three routes open.
 Sources: design/gdd/campaign_map.md (Act II Part 1), design/gdd/act2_three_routes.md §3, design/adaptation/chapters/act2_empire.md.
 The village of Avinci is Alainne (register notes 2.08, 2.14)."""
 from .lib import Level, bark, civ, fight, foe, full, glyph, look, memory, par, pull, said, scene, sense, take, talk
 
+FINISHED = ("act2_blue_rose_fall", "act2_xeras_debrief", "act2_alex_cell")   # past the greybox stage: their masters are edited by hand (or in the Studio) and never written from here
 CH = "design/adaptation/chapters/act2_empire.md"
-EV0 = ["awakening_evan", "awakening_alex", "power_telepathy_send_alex", "act1_complete"]
-EV1 = EV0 + ["power_telepathy_evan"]
+EV1 = ["awakening_evan", "awakening_alex", "power_telepathy_send_alex", "act1_complete", "power_telepathy_evan"]
 EV2 = EV1 + ["power_precognition_evan"]
 AL1 = EV1 + ["power_chronokinesis_alex"]
 CALM = ["attack", "offense", "board", "dash", "powers"]
@@ -17,75 +17,7 @@ def catch_up(lead, level):   # approved bands (GDD §7, G5/G6): the floor of the
 
 def levels():
     out = []
-    # ---------------------------------------------------------------- 2.01, 2.02
-    L = Level("act2_blue_rose_fall", "br", "evan", "The Blue Rose falls", "Hold on.", "2.01", "7.01", "Evan rides the Blue Rose down into the sea, stands off Sophetia on the wet deck, sees the coast, and learns two-way telepathy under Tulio's eyes.",
-              next_="act2_xeras_debrief", dev={"flags": EV0}, disabled=["board", "offense", "attack"], ko="A crate takes his legs. Again.")
-    L.room("deck", "The Blue Rose, falling", "deck", 1500, "Reactive hazards only; no combat.", hazards=[
-        {"id": f"crate_{i}", "kind": "falling", "area": full(x, 60), "cycle": {"period_s": 3.0, "warn_s": .9, "active_s": .5, "phase_s": ph}, "damage_fraction": .12, "stagger_s": .4, "shake": 3} for i, (x, ph) in enumerate(((320, 0), (560, 1.1), (800, 2.0), (1040, .6)))])
-    L.room("adrift", "Waterlogged deck", "deck", 1000)
-    L.room("tow", "Under tow: Tulio's ship", "ship", 1000)
-    L.connect("deck", "adrift", "R", locked={"objective": {"quest": "act2_br_fall", "id": "repair", "done": False}}, bark_="Hold on first.", back=False)
-    L.connect("adrift", "tow", "R", locked={"objective": {"quest": "act2_br_fall", "id": "tulio", "done": False}}, bark_="Not yet.", back=False)
-    L.npc("adrift", "emera", idle=["Emera catches her breath and checks the coast"]).npc("adrift", "sophetia", idle=["Sophetia keeps her distance and her dignity"]).npc("tow", "tulio", idle=["Tulio does not look at him"])
-    L.npc("tow", "emera2", ("Emera", "emera", True), idle=["Emera plays the prisoner"])
-    L.arrive("sky and ocean change places; Evan has the rail and nothing else", needs=["tilting deck plate or camera roll", "Evan clinging pose"], fx=[catch_up("evan", 3)])
-    L.quest("fall", "Below", None, [
-        look("deck", "rail", "Reach the engine rail", "Evan gets a hand on the rail by the engine", box="engine rail", label="Hold on"),
-        scene("deck", "repair", "Emera hot-wires the engine", "Emera climbs out to the engine and jumps a cable inches from the turbine", "The ship slows and strikes the sea bow first", needs=["Emera at the engine", "water impact"]),
-        scene("adrift", "standoff", "The stand-off", "Emera speaks first; Evan raises his shadows; Sophetia gives her name and order; nobody attacks", needs=["Emera with a plank", "Evan tendrils idle"]),
-        look("adrift", "coast", "See the coast", "Mountains. Evan has never seen anything that size stand still", box="the coastline", label="Look"),
-        scene("adrift", "tulio", "Tulio finds them", "Captain Lisandro arrives, asks for Rose and turns from grief to rage", "Ropes the boys will not catch; Sophetia ties them herself", needs=["Tulio sheet", "Tulio's ship alongside"]),
-        scene("tow", "vow", "Prisoners", "Tulio's vow, Haven's return to the mainland, and what being his guests means", needs=["Tulio sheet"], fx=[{"set_flag": "power_telepathy_evan"}]),
-        talk("emera2", "mindvoice", "Send Emera a thought", said("evan", "Play along for now.", f"{CH} §6.2"), "Emera answers inside his head: she wants an apology, later, at home", fx=[]),
-    ], mandatory=True, reward="power_telepathy_evan", summary="The Blue Rose is going down.", on_done=[{"end_level": "act2_xeras_debrief"}])
-    out.append(L)
-
-    # ---------------------------------------------------------------- 2.03
-    L = Level("act2_xeras_debrief", "xd", "alex", "The debrief", "Find out what they want.", "2.03", "7.02", "Alex wakes to a drink and a view, sweeps the building for minds, finds Xeras, and hears what he was for.", next_="act2_alex_cell", dev={"flags": EV1}, disabled=["attack", "offense", "board", "dash"])
-    L.room("chamber", "A chamber over the clouds", "chamber", 1000)
-    L.npc("chamber", "xeras", idle=["Xeras waits for the next question"], if_={"objective": {"quest": "act2_xd_debrief", "id": "sweep", "done": True}})
-    L.arrive("an opulent room above the clouds, a red-eyed aide, clothes and a skateboard laid out", needs=["chamber interior", "red-eyed aide"], fx=[catch_up("alex", 3)])
-    L.quest("debrief", "The debrief", None, [
-        par(look("chamber", "drink", "Try the bar", "A bottle bursts in his hand; the aide says it happens all the time", box="drinks cabinet"), look("chamber", "door", "Try the door", "Locked, politely", box="door"), look("chamber", "window", "Look out", "Clouds below, no city", box="window")),
-        sense("chamber", "sweep", "Reach out for minds (hold V)", "repel", "So many are like his own; one of them notices and shuts him out"),
-        scene("chamber", "truth", "What the hospital was for", "Xeras is thanked for nothing; the doctor gets a name: Sadem", "Rose is alive, at Huxley", "Junkies without a place in the world: no one was supposed to notice", said("xeras", "Such elevation requires sacrifice.", "design/gdd/campaign_map.md 2.3"), needs=["shadow tremors cracking glass"]),
-    ], mandatory=True, summary="They want something from him.", on_done=[{"end_level": "act2_alex_cell"}])
-    out.append(L)
-
-    # ---------------------------------------------------------------- 2.04 to 2.06
-    L = Level("act2_alex_cell", "ac", "alex", "The crow", "Get out.", "2.05", "7.03", "A church in Couronne hears that the Heralds are found. In a bare cell Alex draws a sigil, meets Yarth, steps through the dark to the skatepark, and breaks Rose out of Huxley.",
-              next_="act2_tulio_ship_escape", dev={"flags": EV1}, disabled=["board", "attack", "offense", "powers"], ko="Not like this. Again.")
-    L.room("church", "A small church in Couronne", "temple", 900, "Interlude 2.04 plays here before control passes to Alex.", hide_hero=True)
-    L.room("cell", "The cell", "cell", 760)
-    L.room("skatepark", "Skatepark, night", "haven", 1200, disabled=["attack", "offense"])
-    L.room("ward", "Huxley: ward corridor", "clinic", 1300, "Stealth: two watchers, dark corners.", disabled=["board", "attack", "offense"], stealth={
-        "watchers": [{"ref": "npc:ac_guard_hall", "patrol": [520, 900, 46]}], "hide": [{"x": 250, "y": 236, "w": 120, "h": 42}, {"x": 640, "y": 236, "w": 120, "h": 42}, {"x": 980, "y": 236, "w": 120, "h": 42}], "reset": True})
-    L.room("roserm", "Huxley: Rose's room", "clinic", 800, disabled=["board", "attack", "offense"])
-    L.room("roof", "Huxley: skiff dock", "night", 900, disabled=["board", "attack", "offense"])
-    q = "act2_ac_crow"
-    L.connect("skatepark", "ward", "R", locked={"objective": {"quest": q, "id": "plan", "done": False}}, bark_="No way down from here yet.", back=False)
-    L.connect("ward", "roserm", "R")
-    L.connect("roserm", "roof", "R", locked={"objective": {"quest": q, "id": "keys", "done": False}}, bark_="Not without her.", back=False)
-    L.npc("ward", "guard_hall", ("Huxley guard", "haven_enlisted_guard", True), idle=["The guard is not here to talk"], x=700)
-    L.npc("roserm", "guard", ("Guard with a newspaper", "haven_enlisted_guard", True), idle=["He hasn't looked up"], x=360, face="right", restrain={"effects": [{"quest": {"quest": q, "objective": "guard"}}, bark("[Placeholder: the shadows let go in time; he is breathing]")]})
-    L.npc("roserm", "rose", idle=["Rose, cuffed to the bed, taking stock of him"], x=600)
-    L.npc("skatepark", "yarth", idle=["The crow on the rail, pleased with itself"])
-    L.arrive("Gretta prays to no god in particular; the community's Chain; a report from LaCoeur", said("narrator_voice", "The Crow has found our Heralds.", "design/gdd/campaign_map.md 2.4"), needs=["Gretta sheet", "church interior plate"], fx=[{"script": [{"go": {"room": "ac_cell", "spawn": "start"}}]}])
-    L.quest("crow", "The crow", None, [
-        par(look("cell", "bed", "Look around", "Every escape plan ends with a screwup like him", box="cot"), look("cell", "mirror", "The mirror", "Too many eyes, antlers, mouths: not his face", box="mirror")),
-        look("cell", "ichor", "The vial", "He takes it; the room holds still again", box="ichor vial", label="Take it", fx=[{"sanity": 40}], stay=False),
-        scene("cell", "voice", "Something answers", "A voice in the walls offers a pact and keeps its promises", "Soap for the sigil, a bitten thumb for the name", needs=["Beyond voice presentation"]),
-        look("cell", "sigil", "Draw the sigil", "The shape closes under his hand", box="sigil on the floor", label="Draw"),
-        scene("cell", "yarth", "The crow", "He says the name; ozone and decay; a crow walks out of nothing", "Guards at the door", needs=["sigil art", "Yarth crow sheet", "guards bursting in"], fx=[{"set_flag": "power_chronokinesis_alex"}]),
-        look("cell", "step", "The dark corner", "All places are one. He steps", box="the dark corner", label="Step into the dark", fx=[{"script": [{"fade": {"to": 1, "duration": .3}}, {"wait": .3}, {"go": {"room": "ac_skatepark", "spawn": "start"}}, {"fade": {"to": 0, "duration": .5}}]}]),
-        talk("yarth", "plan", "Talk to the crow", "Lesson one, invisible eyes everywhere, and the problem of the ground", "He knows exactly where to find a pilot"),
-        look("roserm", "guard", "The guard by the bed", "Hold him from behind and let go in time (U), or slip past while he reads", box="newspaper", label="Slip past", stay=False),
-        scene("roserm", "rose", "Rose", "She calls him by another name first; the crow is introduced", said("alex", "Can you still fly?", f"{CH} §7.3"), said("rose", "Like a hawk.", f"{CH} §7.3"), needs=["Rose cuffed to the bed", "guard on the floor, breathing"]),
-        take("roserm", "keys", "Take the keys and the pistol", ("rose_pistol_key", "Guard's keys"), "Keys for her. The pistol he keeps, for now", box="keys and pistol"),
-        look("roof", "skiff", "The skiff", "It is not his, and it is not locked", box="skiff airship", label="Leave", stay=True),
-    ], mandatory=True, reward="power_chronokinesis_alex (with Shadow Step)", summary="No way out of the cell. Then something speaks.", on_done=[{"end_level": "act2_tulio_ship_escape"}])
-    out.append(L)
-
+    # 2.01 to 2.06 are finished (FINISHED above)
     # ---------------------------------------------------------------- 2.07
     L = Level("act2_tulio_ship_escape", "ts", "evan", "Off Tulio's ship", "Get to Emera.", "2.07", "7.04", "Evan paints with smoke, sees trouble before it happens, finds Emera, bluffs a bomb and cuts the rope.", next_="act2_alainne_arrival", dev={"flags": EV1}, disabled=["board", "attack", "offense"], ko="Caught. Back to the cell.")
     L.room("cell", "Below decks: the cell", "ship", 760)

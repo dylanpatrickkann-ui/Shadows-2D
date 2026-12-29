@@ -17,7 +17,7 @@ D = json.loads((ROOT / "engine/godot/data/content.json").read_text(encoding="utf
 SUP = {m[0]: set(re.findall(r'"(\w+)"', m[1])) for m in re.findall(r"const (\w+) := \[(.*?)\]", (ROOT / "engine/godot/runtime/support.gd").read_text(), re.S)}
 VOC = json.loads((ROOT / "engine/shared/cine_vocabulary.json").read_text(encoding="utf-8"))
 ACT1 = D["CAMPAIGN"]["levels"]
-SCRIPT, CINE = SUP["SCRIPT_STEPS"] | SUP["EFFECTS"] | SUP["SILENT"], SUP["CINE_STEPS"] | SUP["SILENT"]
+SCRIPT, CINE = SUP["SCRIPT_STEPS"] | SUP["EFFECTS"] | SUP["AUDIO"], SUP["CINE_STEPS"] | SUP["AUDIO"]
 ROOM_SYSTEMS = ("wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills")
 LOOK = {"zones": "light zones"}
 

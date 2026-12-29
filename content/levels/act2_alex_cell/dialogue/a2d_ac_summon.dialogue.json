@@ -1,0 +1,85 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "a2d_ac_summon",
+ "title": "The name",
+ "speakers": {
+  "voice": {
+   "name": "A voice",
+   "portrait": false,
+   "voice": "mind"
+  },
+  "narrator": {
+   "name": "",
+   "character": "narrator"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
+  },
+  "yarth": {
+   "name": "The crow",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "key"
+  }
+ ],
+ "nodes": {
+  "key": {
+   "speaker": "voice",
+   "lines": [
+    "Your ichor-blood is key-final piece. Merger of thought-flesh.",
+    "Just a drop on sigil. Then speak one of my names."
+   ],
+   "next": "bad"
+  },
+  "bad": {
+   "speaker": "narrator",
+   "lines": [
+    "*This was a bad idea, and he knew it. But what choice did he have?*"
+   ],
+   "next": "name"
+  },
+  "name": {
+   "speaker": "alex",
+   "lines": [
+    "No Tepal Yarth."
+   ],
+   "next": "did"
+  },
+  "did": {
+   "speaker": "yarth",
+   "lines": [
+    "Did well, yes.",
+    "Am solid-real. Much strange sense-thought. Move now. No let them catch-bind-end us."
+   ],
+   "next": "talk"
+  },
+  "talk": {
+   "speaker": "alex",
+   "lines": [
+    "All right, talk. How the hell are we getting outta here?"
+   ],
+   "next": "left"
+  },
+  "left": {
+   "speaker": "yarth",
+   "lines": [
+    "Could have just left-stepped entire time.",
+    "You are young-new. Know little of powers-abilities-revelations—that is why they leave you here.",
+    "They know you are infant. But already crawl. And I teach you to walk-run."
+   ],
+   "next": "dark"
+  },
+  "dark": {
+   "speaker": "yarth",
+   "lines": [
+    "Listen close now. Think of familiar place. Dark place. Night now. Many place will do. Think hard."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 7 \"The Crow\", verbatim; dialogue tags omitted, hyphen breaks set as dashes, long speeches split across boxes."
+}
