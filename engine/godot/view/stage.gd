@@ -13,6 +13,8 @@ const Pose := preload("res://view/pose.gd")
 const Atmosphere := preload("res://view/atmosphere.gd")
 const ArtsView := preload("res://view/arts_view.gd")
 const ForesightView := preload("res://view/foresight_view.gd")
+const EffectsView := preload("res://view/effects_view.gd")
+const FogView := preload("res://view/fog_view.gd")
 const SystemsView := preload("res://view/systems_view.gd")
 const Facade := preload("res://view/facade.gd")
 const FT := RB.FT
@@ -54,6 +56,17 @@ var white: ImageTexture
 var atmosphere
 var arts_view
 var systems_view
+var effects_view
+var fog_view
+var fog_back: Layer
+var fog_front: Layer
+var fx_back: Layer           ## drawn effects behind the actors
+var fx_front: Layer
+var light_floor: Layer       ## Sophetia's light, added to the picture: on the floor and in front
+var light_front: Layer
+var zones: Layer             ## what a light zone does to everything drawn before it
+var zones_copy: BackBufferCopy
+var zones_mat := ShaderMaterial.new()
 var foresight_view
 var dark: Layer              ## blindfold or mind sweep: the room falls away
 var ghost: Node2D            ## the hero, still felt under a blindfold
@@ -83,6 +96,10 @@ func setup(world, a) -> void:
 	arts_view.setup(w, a)
 	systems_view = SystemsView.new()
 	systems_view.setup(w)
+	effects_view = EffectsView.new()
+	effects_view.setup(w, a)
+	fog_view = FogView.new()
+	fog_view.setup(w, a)
 	foresight_view = ForesightView.new(w)
 	ghost_mat.shader = preload("res://view/grade.gdshader")
 	ghost_mat.set_shader_parameter("saturation", 0.0)
@@ -136,12 +153,29 @@ func setup(world, a) -> void:
 	frame.add_child(walls)
 	bg_light = _layer(_paint_light)
 	bg_light.material = light_mat
+	fog_back = _layer(fog_view.paint.bind("back"))
 	floor_layer = _layer(_paint_floor)
+	light_floor = _layer(arts_view.light_floor)
+	fx_back = _layer(effects_view.paint.bind("back"))
 	actors = Node2D.new()
 	frame.add_child(actors)
+	fog_front = _layer(fog_view.paint.bind("front"))
+	fx_front = _layer(effects_view.paint.bind("front"))
 	front = _layer(_paint_front)
+	light_front = _layer(arts_view.light_front)
+	for l in [light_floor, light_front]:
+		l.material = CanvasItemMaterial.new()
+		l.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	for l in [fog_back, fog_front, fx_back, fx_front]:
+		l.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	world_light = _layer(_paint_light)
 	world_light.material = light_mat
+	zones_copy = BackBufferCopy.new()
+	zones_copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	frame.add_child(zones_copy)
+	zones_mat.shader = preload("res://view/zones.gdshader")
+	zones = _layer(_paint_light)
+	zones.material = zones_mat
 	dark = _layer(foresight_view.dark)
 	ghost = Node2D.new()
 	frame.add_child(ghost)
@@ -229,6 +263,12 @@ func render() -> void:
 	_actors()
 	floor_layer.queue_redraw()
 	front.queue_redraw()
+	for on in [[fog_back, fog_view.any("back")], [fog_front, fog_view.any("front")], [fx_back, effects_view.any("back")], [fx_front, effects_view.any("front")], [light_floor, arts_view.lit() and not w.arts.prisms.is_empty()],
+			[light_front, arts_view.lit() or not w.arts.beams.is_empty()], [zones, not lighting.zones.is_empty() and lighting.apply_zones(zones_mat)]]:
+		on[0].visible = on[1]
+		if on[1]:
+			on[0].queue_redraw()
+	zones_copy.visible = zones.visible
 	dark.visible = w.foresight.blind or w.senses.sweep != null
 	ghost.visible = w.foresight.blind
 	marks.visible = foresight_view.active()
@@ -522,7 +562,7 @@ func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, sc
 		var i: Array = assets.cell("nsh", q.get("sheet", ""), q["left"])
 		if not i.is_empty():
 			src = i[1]
-	var tx: ImageTexture = assets.texture(q["src"])
+	var tx: ImageTexture = assets.texture(q["src"], q.get("mip", false))
 	if tx == null:
 		return
 	if src.get_area() > 1.5e6:      # plate-sized pieces are never tinted per entity (they are lit as scenery)
@@ -649,9 +689,13 @@ func _actors() -> void:
 		var q: Dictionary = pose.npc(n)
 		if n.clip_below != null:
 			q["clip_y"] = n.clip_below
-		_put(list, n.z + (18 if n.sit else 0) + n.sort_off, n.y, q, n.x, y, n.scale, 1.0, lighting.tint(n.x, y - 30, "characters"))
+		var k: float = n.z + (18 if n.sit else 0) + n.sort_off
+		var t: Color = lighting.tint(n.x, y - 30, "characters")
+		_held(list, k, n.y, n.id, q, "behind", n.x, y, n.face, n.scale, t)
+		_put(list, k, n.y, q, n.x, y, n.scale, 1.0, t)
+		_held(list, k, n.y, n.id, q, "front", n.x, y, n.face, n.scale, t)
 	carried = w.cinema.rig_of("actors", "hero")
-	if not p.hidden and not R.hide_hero:
+	if not p.hidden and not R.hide_hero and not p.pair_hidden:
 		var q: Dictionary = pose.hero()
 		var y: float = FT + p.z - p.y
 		var k: float = p.z
@@ -670,10 +714,27 @@ func _actors() -> void:
 			var felt := []
 			_put(felt, k, p.y, q.merged({"mat": ghost_mat}, true), p.x, y, R.hero_scale, 0.6)
 			_show(felt, ghost)
-		_put(list, k, p.y, q, p.x, y, R.hero_scale, 0.45 if p.inv > 0 and p.dash == null and int(floor(w.t * 16)) % 2 else 1.0, t, rot)
+		if not q.is_empty() and not q.has("held") and q.get("kind") == "spr" and not w.wardrobe.attach.get("hero", []).is_empty():
+			q["held"] = pose.drawn(q["frame"])
+		var a: float = 0.45 if p.inv > 0 and p.dash == null and w.alex.ko == null and int(floor(w.t * 16)) % 2 else (0.15 if p.tp != null and w.alex.frame == null else 1.0)
+		_held(list, k, p.y, "hero", q, "behind", p.x, y, p.face, R.hero_scale, t)
+		_put(list, k, p.y, q, p.x, y, R.hero_scale, a, t, rot)
+		_held(list, k, p.y, "hero", q, "front", p.x, y, p.face, R.hero_scale, t)
 	list.sort_custom(func(a, b): return a[0] < b[0] if a[0] != b[0] else (a[1] < b[1] if a[1] != b[1] else a[2] < b[2]))
 	carried = null
 	_show(list, actors)
+
+
+## what someone holds, at the anchor of the frame they show (content/attachments; anchors live in the costume)
+func _held(list: Array, k: float, h: float, key: String, q: Dictionary, layer: String, x: float, y: float, face: int, scale: float, tint: Color) -> void:
+	var F = q.get("held")
+	for id in (w.wardrobe.attach.get(key, []) if F else []):
+		var A: Dictionary = w.wardrobe.fx.attachment({"attachment": id, "costume": F[0], "anim": F[1], "frame": F[2], "face": face})
+		var f = w.c.kit_frame(A["sprite"]["frame"]) if A["ok"] and not A["hidden"] and A["draw"] == layer and A["sprite"] else null
+		if f:
+			var r: float = w.nn(f.get("res"), 1.0)
+			_put(list, k, h, {"src": w.c.kit_image(f), "rect": Rect2(f["x"], f["y"], f["w"] * r, f["h"] * r), "w": f["w"], "h": f["h"], "ax": f["w"] / 2, "ay": f["h"] / 2, "flip": A["flip"], "nearest": false, "mip": true},
+				x + A["x"] * scale, y + A["y"] * scale, A["scale"] * scale, 1.0, tint, deg_to_rad(A["rotate"]))
 
 
 func _prop(list: Array, P, k: float) -> void:
@@ -797,6 +858,8 @@ func _paint_floor(ci: Node2D) -> void:
 			atmosphere.shadow(ci, P.cx, P.zf, 0.0, w.nn(q.get("w"), 30.0) / 2, w.nn(q.get("d"), 8.0) / 2, P.elev, q.get("opacity"))
 	for n in w.npcs_here():
 		var M = w.c.meta(n.sheet) if n.sheet else null
+		if n.pair_hidden or (n.act != null and not n.act["anim"]["shadow"]):
+			continue
 		if n.clip_below == null and not pose.staged(n.id) and not (M and w.nn(M.get("no_shadow"), []).has(n.anim)):
 			if not atmosphere.shadow(ci, n.x, n.z, n.y, 20.0 if n.sit else 13.0, 4.0):
 				ellipse(ci, n.x, FT + n.z - n.y, 20.0 if n.sit else 13.0, 4.0, sh)
@@ -814,6 +877,9 @@ func _paint_floor(ci: Node2D) -> void:
 		var gy: float = maxf(0.0, w.ground_at(p.x, p.z, p.y + 1))
 		if not atmosphere.shadow(ci, p.x, p.z, gy, 14.0, 4.0, p.y - gy):
 			ellipse(ci, p.x, FT + p.z - gy, 14 - minf(8.0, (p.y - gy) * 0.06), 4.0, Color(sh, 0.35))
+	if w.wardrobe.pair != null and w.wardrobe.pair["plan"]["combined"] != null:
+		var o = w.wardrobe.pair["acts"][w.wardrobe.pair["anchor"]]["o"]
+		ellipse(ci, o.x, FT + o.z - o.y, 24.0, 5.0, sh)
 	if w.cinema.cine != null:       # a scene's own pose brings a shadow when it asks for one
 		for q in w.npcs_here() + [p]:
 			var A = w.cinema.actor_for("hero" if q == p else q.id)

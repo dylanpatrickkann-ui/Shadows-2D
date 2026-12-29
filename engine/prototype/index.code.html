@@ -576,14 +576,18 @@ function cfxHeroSheetKey(){const id=S&&S.appearance&&S.appearance[HERO];if(!id||
   const r=cfxSheet(id);if(r)return r.key;return p.sheetKey&&SPR[p.sheetKey]?.idle0?p.sheetKey:null}
 // NPC appearance: a character's explicit costume replaces the actor's sheet (npc / cast kinds), keeping the actor's id.
 function cfxNpcSheet(n){if(!S||!S.appearance)return null;const ch=n.actor&&CharFX.identityOf(CFX,n.actor),id=ch&&S.appearance[ch];
-  if(!id||!COSTUMES[id]||COSTUMES[id].sheet.kind==='hero')return null;const r=cfxSheet(id);return r&&r.key!==n.sheet?r.key:null}
+  if(!id||!COSTUMES[id]||COSTUMES[id].sheet.kind==='hero')return null;const r=cfxSheet(id);
+  if(r&&!META[r.key]?.anims?.idle){CharFX.diag(CFX,{code:'costume_cannot_stand',severity:'warn',costume:id,character:ch});return null}   // scene poses only: the actor keeps their own drawings
+  return r&&r.key!==n.sheet?r.key:null}
 function cfxActor(ref){if(!ref||ref==='hero'||ref===HERO)return{hero:true,o:p,ch:HERO,key:'hero'};const n=(room.npcs||[]).find(q=>q.id===ref);
   return n?{hero:false,o:n,ch:CharFX.identityOf(CFX,n.actor)||n.actor,key:n.id}:null}
 function cfxCostumeOf(a){return a.hero?heroCostume():(S.appearance&&S.appearance[a.ch])||CharFX.resolveCostume(CFX,a.ch,{actor:a.o.actor})}
+// One controller per actor, whoever asks first (an action or a paired action): when its state ends, the actor's action ends with it.
+function cfxCtl(o,key){return o.ctl||(o.ctl=CharFX.controller({on:(type,e)=>{if((type==='complete'||type==='end'||type==='interrupted')&&o.act&&o.act.state===e.state)cfxActEnd(o,key)}}))}
 // Semantic action: resolve through character -> costume -> animation library; play on the actor's controller.
 function cfxAct(ref,action,v,owner){const a=cfxActor(ref);if(!a)return false;const cid=cfxCostumeOf(a);if(!cid)return false;
   const r=CharFX.resolveAction(CFX,a.ch,cid,action,v||{});if(!r.ok)return false;const sh=cfxSheet(r.sourceCostume);if(!sh)return false;
-  const o=a.o,C=o.ctl||(o.ctl=CharFX.controller({on:(type,e)=>{if((type==='complete'||type==='end'||type==='interrupted')&&o.act&&o.act.state===e.state){cfxActEnd(o,a.key)}}}));
+  const o=a.o,C=cfxCtl(o,a.key);
   const res=C.request({state:action,anim:r.anim,priority:r.priority,once:r.once,hold:r.hold,interruptible:r.interruptible,owner:owner||null,duration:r.duration,data:{lock:a.hero&&r.lock}});
   if(!res.accepted)return false;
   o.act={state:action,costume:r.sourceCostume,anim:r.anim,sheet:sh,lock:a.hero&&r.lock,prop:r.prop,owner:owner||null,fx:r.fx};
@@ -623,7 +627,7 @@ function cfxPair(v){if(S.pair)cfxEndPair('replaced');const plan=CharFX.pairedPla
   S.pair={id:v.id,plan,acts,anchorRole,sheet:sh,t:0,owner:'pair:'+v.id,saved:{},walk:wr&&wr.ok?wr.anim:null};
   for(const q of plan.participants){const a=acts[q.role];S.pair.saved[q.role]={x:a.o.x,z:a.o.z,face:a.o.face};
     if(q.hidden&&q.role!==anchorRole)a.o.pairHidden=true;
-    if(!q.hidden){const r=CharFX.controller();a.o.ctl=a.o.ctl||r;a.o.ctl.request({state:'pair',anim:q.anim,priority:CharFX.PRIORITY.cinematic,once:!plan.loop,hold:!plan.loop,owner:S.pair.owner,data:{lock:a.hero}});
+    if(!q.hidden){cfxCtl(a.o,a.key).request({state:'pair',anim:q.anim,priority:CharFX.PRIORITY.cinematic,once:!plan.loop,hold:!plan.loop,owner:S.pair.owner,data:{lock:a.hero}});
       a.o.act={state:'pair',costume:q.costume,anim:q.anim,sheet:cfxSheet(q.costume),lock:a.hero,owner:S.pair.owner}}}
   if(anchor.hero){p.vx=p.vz=0;p.pose=null}cfxPairTick(0);return true}
 function cfxPairTick(dt){const P=S.pair;P.t+=dt;const A=P.acts[P.anchorRole].o,pos=CharFX.pairedPositions(P.plan,{x:A.x,z:A.z,face:A.face});

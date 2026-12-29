@@ -38,6 +38,9 @@ class Hero:
 	var hidden := false
 	var hide_below = null   ## {z, h}
 	var spawn := {"x": 0.0, "z": 0.0, "y": 0.0}
+	var ctl = null          ## CharFX.Controller of semantic actions
+	var act = null          ## the action being played (wardrobe.gd)
+	var pair_hidden := false
 
 
 class Block:
@@ -139,6 +142,9 @@ class Npc:
 	var flash := 0.0
 	var follower := false   ## stands where their follower record says (company.gd)
 	var restrained := false
+	var ctl = null          ## as the hero's
+	var act = null
+	var pair_hidden := false
 
 
 class Enemy:

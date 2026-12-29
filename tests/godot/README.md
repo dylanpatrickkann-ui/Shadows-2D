@@ -11,7 +11,8 @@ python tests/godot/test_godot.py --strip              # + a full frame of every 
 |---|---|---|
 | Replay | Full state after every 1/30 s step, same inputs and random numbers | `golden/<level>`, `act1` (New Game to the end card), `arts_*` (random fights with every Art), `growth_menu` (level-ups and the menu) |
 | Arenas | The same comparison for encounters: every archetype (`foes_*`), the Act II encounters (`enc_*`), statuses, factions, objectives and quest effects on purpose (`systems_*`), and scripted scenes for wards, Mist, traps, breakables, watchers, restraint, followers, routes, telepathy, scrying, memories, sweeps and drills (`world_*`); every character's utility (`use_*`). Also compares statuses, dispositions, targets, barriers, guard, messages, XP and marks | `golden/{foes,enc,systems,world,use}_*` from `oracle.py arenas` |
-| Rules | Quest, status, faction and encounter modules without a game (`engine/godot/tests/rules.gd`); every quest walked step by step next to the page's module | `tests/questfx/vectors.json`, `quest_walk.cjs` (needs node) |
+| Looks | What people show at every step: Alex's combat frame, every effect around him with place, size and age, his fall, semantic and shared actions, held objects, costumes, faces, fog, light zones | `golden/look_*` (`oracle.py arenas look_`) |
+| Rules | Quest, status, faction and encounter modules without a game (`engine/godot/tests/rules.gd`); every quest walked step by step, and every costume, action, portrait and pair resolved, next to the page's modules | `tests/questfx/vectors.json`, `quest_walk.cjs` (needs node) |
 | Geometry | Depth, elevation, colliders, props, NPCs, spawns, camera targets in 88 rooms | `golden/geometry.json.gz` |
 | Saves | Where each of the page's checkpoint saves leads | `golden/saves.json.gz` |
 | Gamepad | The button map | `design/rules/gamepad.md` |

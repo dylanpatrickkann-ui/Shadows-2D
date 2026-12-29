@@ -15,13 +15,17 @@
 | `popups.gd` | What stops the world: telepathy, charm, repair and glyph puzzles, scrying, memories | Yes |
 | `senses.gd` | Mind sweep, trails, the bearing toward another room | Yes |
 | `foresight.gd` | Precognition, noticing evades, deflecting, drills | Yes |
+| `charfx.gd` | What a costume can show: animations, actions, portraits, held objects, actions two people share | No |
+| `wardrobe.gd` | Who wears, holds and does what; temporary looks of a cinematic; what a save keeps of it | Yes |
+| `effects.gd` | Drawn effects with a life of their own (sheet pieces with clock, fades, anchor); no effect on the fight | Reads it only |
+| `alex_moves.gd` | Alex's combat drawings over the phases of the fight, from `content/presentation/alex_combat_art.json`; the beat in which he falls | Yes |
 | `company.gd` | Followers, ally actions, switching between routes, level catch-up | Yes |
 | `objectives.gd` | What ends an encounter; investigations | Yes |
 | `combat.gd` | Numbers, combo, waves, the enemy state machine and its basic vocabulary | Yes |
 | `ai_more.gd` | The rest of the enemy vocabulary (guard, vanish, support, flight, false images...) | Yes |
 | `arts.gd` | Magick: deliveries, fields, shots, barriers | Yes |
 
-The six rule modules are ports of the page's pure modules (`engine/shared/*fx.js`) and pass the same checks (`tests/rules.gd`).
+The seven rule modules are ports of the page's pure modules (`engine/shared/*fx.js`) and pass the same checks (`tests/rules.gd`).
 
 ## Adding content
 
@@ -31,6 +35,10 @@ The six rule modules are ports of the page's pure modules (`engine/shared/*fx.js
 - **Looks are separate from behaviour.** `render.kind` picks the view: `sprite` (atlas), `drone`, or a code-drawn `figure`, `brute`, `beast`, `bird`, `orb`.
   A modular rig is one more kind with its own view file, fed by the same state (`st`, `ph`, `atk_id`, `st_t`); no behaviour file changes.
 - **Procedural magick** stays code-drawn from an Art's delivery and state (`view/arts_view.gd`); statuses, barriers and false images are drawn the same way.
+  Sophetia's light is geometry too (`view/light_magic.gd`). Effects made of sheet pieces go through `effects.gd`: any kit frame, by name.
+- **Combat drawings for another hero** are data plus one switch: a file like `alex_combat_art.json` and a packed sheet. `alex_moves.gd` is written for Alex
+  alone, as on the page; it takes a hero's name instead when a second set of drawings exists.
+- **A light zone** (`lighting.zones`: take colour, darken, tint, veil) works in any room, up to eight at once.
 - **A room system** reads its own room field and is switched off when the field is absent. A new kind of trap is data (`kind` picks only its colour); its
   numbers are in the Studio's Tuning tab under "Rooms".
 

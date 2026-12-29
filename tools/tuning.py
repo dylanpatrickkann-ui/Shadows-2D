@@ -22,11 +22,12 @@ GROUPS = {"enemy": ("Enemies", "content/enemies/*.enemy.json"), "ai": ("AI modul
           "status": ("Statuses", "content/rules/status_effects.statuses.json"), "faction": ("Factions", "content/rules/factions.factions.json"),
           "system": ("Encounter systems", "content/rules/act2_systems.systems.json"),
           "ally": ("Ally actions", "content/ally_actions/*.ally.json"), "utility": ("Utilities", "content/utilities/*.utility.json"),
-          "room": ("Rooms: wards, traps, watchers, drills", "content/levels/*/*.level.json")}
+          "look": ("Combat drawings", "content/presentation/alex_combat_art.json"),
+          "room": ("Rooms: wards, traps, watchers, drills, fog", "content/levels/*/*.level.json")}
 NAMED = ("enemy", "ai", "ally", "utility", "room")          # one file each; the other groups are a single file
-ROOM = ("wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills")
+ROOM = ("wards", "mist", "hazards", "plates", "stealth", "minds", "trails", "drills", "fog")
 ON_PROP, ON_NPC = ("breakable", "scry", "strength", "telekinesis"), ("telepathy", "charm", "restrain")
-TOP = {"enemy": ("stats", "damage_types", "resist", "rewards", "ai"), "ai": None, "status": None, "faction": ("relations", "default_relation", "warlock_kin"), "system": None, "ally": ("trigger", "effect"), "utility": ("tuning",), "room": ()}
+TOP = {"enemy": ("stats", "damage_types", "resist", "rewards", "ai"), "ai": None, "status": None, "faction": ("relations", "default_relation", "warlock_kin"), "system": None, "ally": ("trigger", "effect"), "utility": ("tuning",), "look": ("combo", "states", "abilities", "impact", "sanity"), "room": ()}
 SKIP = {"id", "format", "status", "open_values", "render", "sprites", "todo", "items"}
 FACTIONS = "content/rules/factions.factions.json"
 RELATIONS = ["hostile", "neutral", "friendly", "afraid"]

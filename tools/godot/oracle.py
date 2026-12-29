@@ -209,7 +209,8 @@ def do_arts(names):
 
 # Arenas: encounters one after another ("segments") in one level, each fought by the same seeded fighter. A segment names a room and either one
 # of its encounters or a list of spawns; "ops" are effects run at a step. The replay sets up exactly the same (tests/replay.gd _segment).
-ARENA_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HERO=A.hero;begin(k);
+ARENA_RUN = r"""(async()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HERO=A.hero;begin(k);
+ const mix=(o,v)=>{for(const q in v)if(v[q]&&typeof v[q]==='object'&&!Array.isArray(v[q])&&o[q]&&typeof o[q]==='object')mix(o[q],v[q]);else o[q]=v[q]};mix(CINE,A.cines||{});mix(COSTUMES,A.costumes||{});if(A.look){cfxPrefetch(A.wear||[]);await AM.pinAll()}
  let b=A.seed;const r=()=>(b=(b*16807)%%2147483647)/2147483647,set=(q,v)=>{if(!!keys[q]!==!!v)press(q,v)};
  S.party=[A.hero];S.chars[A.hero]=newChar(A.hero);const ch=CH();for(const a of [...A.slots,...A.known])if(a)learn(HERO,a,'story');ch.loadout=[...A.slots];STAT=charStat(HERO);
  const seg=g=>{S.enc=null;S.run=null;S.cineQ=null;S.cine=null;CX=null;PC.fade=null;dlg=[];S.evQ=[];enter(g.room);dlg=[];S.run=null;S.cineQ=null;S.evQ=[];if(!g.keep){room.triggers=[];room.exits=[]}room.enemies=[];room.aiShots=[];room.aiZones=[];S.statusBy={};S.ctlImm=0;S.combatT=0;hitstop=0;
@@ -227,6 +228,11 @@ ARENA_RUN = r"""(()=>{const A=%s,R=window.__REC;const k=LEVEL_BY_ID[A.level];HER
    S.drill?[S.drill.D.id,S.drill.i,S.drill.n,n2(S.drill.t)]:[],b(S.blind),S.sense?[n2(S.sense.t),n2(S.sense.r)]:[],[...(S.memQ||[])],Object.values(S.strengthMash||{}).map(n2),(room.props||[]).filter(P=>P.strength||P.telekinesis).map(P=>[P.id,n2(P.cx),n2(P.zf)]),(T=>T?[T.dir,b(T.near),T.kind||'']:[])(a2Track())]};
  R.level=k;R.extra=()=>{const m=(S.statusBy||{})[HERO]||{};return [S.enc?S.enc.id+':'+n2(S.enc.rt||0)+':'+n2(S.enc.threat||0):'',Object.keys(m).map(i=>i+':'+n2(m[i].t)).join(),(room.aiShots||[]).length,(room.aiZones||[]).length,n2(CH().sanity),n2(CH().mana),CH().xp,toast.t>0?toast.s:'',S.marks,
    (room.enemies||[]).map(e=>[e.disp||'',Object.keys(e.status||{}).map(i=>i+':'+n2(e.status[i].t)).join(),e.hidden?1:0,e.emerge?1:0,e.absorb?n2(e.absorb.hp):0,e.guardHits||0,e.rally?1:0,e.fly?1:0,e.tgt?e.tgt.type+':'+(e.tgt.type==='npc'?e.tgt.o.id:room.enemies.indexOf(e.tgt.o)):''].join('|')),world()]};
+ /* what people look like: the frame each shows, effects around Alex, held things, costumes, pairs, fog. Drawing chooses some of it. */
+ const look=()=>{const L=ACOMBAT._st,b=L.frame,r0=window.__rng();L.frame=null;draw();window.__seed(r0);const shown=L.frame;if(shown==null)L.frame=b;const af=o=>{const F=o.act&&o.ctl&&o.ctl.frame();return F?o.act.costume+':'+F.name:''},P=S.pair;
+   return [shown||'',L.ko?n2(L.ko.t):-1,CVFX._live.map(e=>[e.drawFn?'tendril':e.frames[e.i],n2(e.x),n2(e.z),n2(e.y),n2(e.scale),n2(e.rot),e.face,e.layer,n2(e.t),n2(e.life)]),af(p),npcsHere().map(n=>af(n)+(n.pairHidden?'hidden':'')),P?[P.id,n2(P.t)]:[],
+     Object.keys(S.attach||{}).filter(q=>S.attach[q].length).map(q=>[q,...S.attach[q]]),Object.entries(S.appearance||{}),Object.entries(S.expr||{}),n2(PRES.fog),heroCostume()||'',p.act&&p.act.lock?1:0,Object.keys(LFX.ov).filter(q=>LFX.ov[q].v!=null&&!Array.isArray(LFX.ov[q].v)).sort().map(q=>[q,n2(LFX.ov[q].v)])]};
+ const extra0=R.extra;if(A.look)R.extra=()=>[...extra0(),look()];
  let gi=-1,g=null,t0=0;const starts=[];
  for(let i=0;;i++){if(!g||i-t0>=(g.n||A.n)){if(++gi>=A.segments.length)break;g=A.segments[gi];t0=i;starts.push(i);for(const q in keys)if(keys[q])press(q,false);seg(g);if(gi===0)window.__seed(12345);R.on=true}
    for(const o of g.ops||[])if(o[0]===i-t0)runEffects(o[1]);
@@ -293,9 +299,10 @@ def arena_sets():
     # the same story in the quests' own hub, where they start, progress and finish by themselves
     out["systems_hub"] = {"level": "level3_arkham_park", "hero": "evan", "n": 300, "segments": [{**systems[-1], "room": L["level3_arkham_park"]["rooms"][0]["id"], "ops": systems[-1]["ops"][:4]}]}
     out |= {k: {"level": "test_act2_systems", "hero": h, "n": 300, "segments": s, **(o[0] if o else {})} for k, (h, s, *o) in world_sets().items()}
+    out |= {k: {"hero": h, "n": 300, "segments": s, **o} for k, (h, s, o) in look_sets().items()}
     for i, (k, v) in enumerate(out.items()):
         a = ARTS.get(ARENA_HERO.get(v["hero"])) or (0, 0, 0, [None] * 6, [])
-        v |= {"seed": 501 + i, "slots": a[3], "known": a[4] + v.get("extra", [])}
+        v |= {"seed": 501 + i, "slots": v.get("slots", a[3]), "known": v.get("known", a[4]) + v.get("extra", [])}
     return out
 
 
@@ -364,6 +371,62 @@ def world_sets():
             seg("a2_routes", 200, 290, 400, ops=[[5, [{"route": {"begin": ["evan", "alex", "sophetia"], "hubs": 2, "entries": {h: entry(h) for h in ("evan", "alex", "sophetia")}}}, {"add_marks": 40}, {"give_item": "ichor_vial"}]],
                 [40, [{"route": {"switch": "alex"}}]], [90, [{"add_marks": 7}, {"route": {"finish_hub": True}}]], [120, [{"route": {"switch": "sophetia"}}]], [170, [{"route": {"switch": "evan"}}]], [230, [{"route": {"finish_hub": True}}, {"route": {"finish_hub": True}}]], [260, [{"route": {"switch": "alex"}}]], [300, [{"route": {"switch": "evan"}}]], [330, [{"route": {"switch": "sophetia"}}, {"catch_up": {"id": "t", "level": 6}}, {"catch_up": {"id": "t", "level": 9}}]]])]),
     }
+
+
+def look_sets():
+    """Scenes for what people look like: Alex's combat drawings and his fall, actions, pairs, held things, costumes, fog, light zones.
+    Every template of content/cinematic_templates that uses them is played with real people. {name: (hero, segments, options)}"""
+    import cinefx
+    ctx = cinefx.Ctx()
+
+    def scene(room, actors, **o):
+        return {"id": o.pop("id", "zz"), "name": "", "room": room, "actors": {k: {"ref": "hero"} if v == "hero" else {"ref": "npc", "npc": v} for k, v in actors.items()}, "letterbox": False, **o}
+
+    def made(room, template, actors, **params):
+        return cinefx.compile_cinematic({**scene(room, actors), "template": template, "params": params}, ctx, "zz")[0]
+    seg = lambda room, x, y, n, *ops, k=(), **o: {"room": room, "at": [x, y], "n": n, "idle": True, "script": sorted([[int(q.split()[1]), q.split()[0], 1] for q in k] + [[int(q.split()[-1]) + (len(q.split()) == 2), q.split()[0], 0] for q in k], key=lambda q: (q[0], q[2])), "face": 1, "ops": [list(q) for q in ops], **o}      # noqa: E731
+    two = [{"enemy_type": "street_thug", "pos": {"x": 640, "y": 290}}, {"enemy_type": "street_thug", "pos": {"x": 760, "y": 300}}]
+    awake = [2, [{"set_flag": "awakening_alex"}]]
+    fights = [{"room": "ai_yard", "spawns": two, "hp": 1e6, "foe_hp": 900, "n": 900}, {"room": "ai_yard", "spawns": two, "hp": 60, "foe_hp": 4000, "n": 700},
+              seg("ai_yard", 400, 290, 260, awake, k=["attack 5", "attack 30", "attack 34", "attack 60", "attack 66", "attack 72", "right 120 150", "attack 160", "attack 166", "attack 172"]),
+              *[seg("ai_yard", 400, 290, 260, awake, [4, [{"sanity": -q}]], k=["right 60 90", "art1 120", "jump 150"]) for q in (30, 55, 75, 95)]]
+    out = {f"look_{q}": ("alex", fights, {"level": "test_enemy_ai", "slots": ARTS["arts_" + q][3], "known": ARTS["arts_" + q][4]}) for q in ("alex_beast", "alex_time")}
+    out["look_sophetia"] = ("sophetia", [seg("ai_yard", 400, 290, 420, k=["art3 5", "art4 40", "art5 70", "art1 110", "art6 150", "art2 200", "attack 240", "attack 262", "attack 284"], spawns=two, hp=1e6, foe_hp=9000)], {"level": "test_enemy_ai"})
+    # the wing: Evan, a nurse with one sheet, Alex as a companion who wears hero drawings
+    W = "testing_wing"
+    cines = {"zz_give": made(W, "receive_item", {"a": "hero", "b": "alex"}, actor="a", giver="b"), "zz_look": made(W, "examine_object_scene", {"a": "hero"}, actor="a", to_x=200, to_y=210),
+             "zz_fall": made(W, "character_collapses", {"a": "alex"}, actor="a"), "zz_wake": made(W, "character_awakens", {"a": "alex"}, actor="a"),
+             "zz_sit": {**made(W, "seated_conversation", {"a": "hero", "b": "alex"}, a="a", b="b"), "dialogue": "l5_tests_alex"},
+             "zz_dress": made(W, "change_clothing", {"a": "alex"}, actor="a", costume="alex_tank_top"), "zz_dress_for_good": made(W, "change_clothing", {"a": "alex"}, actor="a", costume="alex_tank_top", persist=True),
+             "zz_all": scene(W, {"a": "hero", "b": "alex", "c": "doctor_vitals"}, intro=[{"action": {"actor": "b", "action": "sit", "wait": True, "max": 1}}, {"expression": {"character": "alex", "expression": "smirk"}}, {"attach": {"actor": "a", "attachment": "water_bottle_held"}},
+                 {"action": {"actor": "a", "action": "recoil", "wait": True}}, {"stop_action": {"actor": "b"}}, {"action": {"actor": "c", "action": "talk"}}, {"wait": .6}, {"expression": {"character": "alex", "restore": True}}, {"detach": {"actor": "a", "attachment": "water_bottle_held"}},
+                 {"ambient": "#6070a0"}, {"appearance": {"actor": "b", "costume": "alex_tank_top"}}, {"wait": .3}, {"appearance": {"actor": "b", "restore": True}}, {"appearance": {"actor": "b", "costume": "evan_default"}}, {"wait": .2}])}
+    act = lambda who, what, **o: {"action": {"actor": who, "action": what, **o}}      # noqa: E731
+    out["look_people"] = ("evan", [
+        seg(W, 160, 210, 420, [5, [act("hero", "inspect")]], [70, [act("hero", "kneel")]], [90, [act("hero", "recoil"), act("alex", "pick_up", target="hero", facing="target")]], [130, [{"stop_action": "hero"}, act("doctor_vitals", "talk")]],
+            [160, [act("alex", "sit"), act("alex", "gesture")]], [200, [{"stop_action": {"actor": "alex"}}, act("hero", "talk", owner="me", expression="angry")]], [240, [act("hero", "cast", duration=.4)]], [300, [act("hero", "dance"), act("nobody", "talk")]], k=["right 20 60", "right 215 230", "jump 280"]),
+        seg(W, 160, 210, 360, [5, [{"attach": {"actor": "hero", "attachment": "water_bottle_held"}}, {"attach": {"actor": "alex", "attachment": "evan_sketchpad"}}, act("alex", "talk", prop="haven_phone_held")]], [120, [{"stop_action": "alex"}]], [150, [{"detach": {"actor": "hero"}}]],
+            [170, [act("hero", "inspect", prop="water_bottle_held")]], k=["right 20 60", "left 70 100"]),
+        seg(W, 200, 215, 420, [5, [{"paired_action": {"id": "sit_together", "actors": {"left": "hero", "right": "alex"}}}]], [90, [{"end_paired_action": True}]], [110, [act("hero", "inspect")]], [200, [{"paired_action": {"id": "evan_alex_train_ride", "actors": {"evan": "hero", "alex": "alex"}, "anim": "jokes"}}]],
+            [300, [{"paired_action": {"id": "sit_together", "actors": {"left": "hero", "right": "alex"}}}]], [340, [{"paired_action": {"id": "sit_together", "actors": {"left": "hero"}}}]], [350, [{"end_paired_action": True}]], k=["right 20 60", "right 210 280", "right 360 400"]),
+        seg(W, 200, 215, 300, [5, [{"appearance": {"character": "alex", "costume": "alex_tank_top"}}, {"expression": {"character": "alex", "expression": "smirk"}}, {"prefetch_appearance": "alex_vitals"}]], [60, [{"appearance": {"character": "alex", "costume": "alex_vitals"}}]], [100, [act("alex", "sit")]],
+            [150, [{"appearance": {"costume": "evan_vitals"}}]], [180, [{"appearance": {"actor": "alex", "costume": "evan_default"}}]], [210, [{"appearance": {"character": "alex"}}, {"expression": {"character": "alex"}}]]),
+        seg(W, 160, 210, 300, [5, [{"script": [{"action": {"action": "inspect", "wait": True}}, {"action": {"actor": "alex", "action": "sit"}}, {"wait": .4}, {"paired_action": {"id": "sit_together", "actors": {"left": "hero", "right": "alex"}}}, {"wait": .5}, {"end_paired_action": True}]}]]),
+        *[seg(W, 190, 212, n, [5, [{"cinematic": c}]], k=[f"use {i}" for i in range(60, n, 25)], keep=True) for c, n in (("zz_give", 200), ("zz_look", 260), ("zz_fall", 160), ("zz_wake", 200), ("zz_sit", 420), ("zz_dress", 120), ("zz_all", 260), ("zz_dress_for_good", 120))],
+        seg(W, 190, 212, 200, [5, [{"cinematic": "zz_all"}]], k=["inv 20 90"], keep=True), seg("research_lounge", 100, 205, 30)],
+        {"level": "level5_the_study", "wear": ["alex_tank_top", "alex_vitals", "evan_vitals"], "cines": cines, "costumes": {"evan_default": {"anchors": {"hand_r": [15, -44]}}, "alex_hoodie": {"anchors": {"hand_r": [14, -42]}}}})
+    H = "hospital_subject_room"
+    out["look_pair"] = ("evan", [
+        seg(H, 120, 215, 400, [5, [{"paired_action": {"id": "evan_supports_alex", "actors": {"supporter": "hero", "supported": "alex_asleep"}}}]], [260, [{"end_paired_action": True}]], k=["right 20 90", "left 110 160", "right 280 330"]),
+        seg(H, 120, 215, 300, [5, [{"cinematic": "zz_support"}]], keep=True), seg("hospital_corridor", 120, 210, 200, [5, [{"paired_action": {"id": "evan_alex_corridor_scene", "actors": {"supporter": "hero", "supported": "rose"}, "anim": "point"}}]], [90, [{"action": {"actor": "rose", "action": "use_item"}}]])],
+        {"level": "hospital_awakening", "cines": {"zz_support": made(H, "paired_support", {"a": "hero", "b": "alex_asleep"}, supporter="a", supported="b", to_x=170, to_y=212, t=2)}})
+    P = json.loads((ROOT / "content/levels/test_lighting/test_lighting.level.json").read_text(encoding="utf-8"))
+    presets = [q for r in P["rooms"] if r["id"] == "magick_lab" for q in r["lighting"]["presets"]]
+    out["look_light"] = ("evan", [seg("magick_lab", 300, 210, 60 * len(presets) + 120, *[[5 + 60 * i, [{"lighting": {"preset": q, "t": .6}}]] for i, q in enumerate(presets)], [60 * len(presets) + 10, [{"lighting": {"zone": "mist", "on": True, "wash": .6, "color": "#ff8040", "t": 0}}]],
+        [60 * len(presets) + 60, [{"lighting": {"reset": True, "t": .5}}]], k=["right 30 200", "left 230 400"])], {"level": "test_lighting"})
+    out["look_fog"] = ("evan", [seg("wild_mist", 500, 290, 260, [60, [{"cinematic": "zz_fog"}]], k=["right 5 50", "right 190 240"], keep=True)],
+        {"level": "test_wilderness", "cines": {"zz_fog": scene("wild_mist", {"a": "hero"}, intro=[{"fog": {"alpha": 0}}, {"wait": 1}, {"fog": {"alpha": 1.4}}, {"wait": 1}])}})
+    return {k: (h, s, {"look": True, **o}) for k, (h, s, o) in out.items()}
 
 
 def do_arenas(names):

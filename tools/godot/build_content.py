@@ -59,8 +59,11 @@ def build(drafts=None):
     levels, dialogue = levels_and_dialogue(drafts)
     frames, facades, floors, types = registry.kit_frames(ROOT)
     names = ["CHARS", "CLASSES", "ABILITIES", "ARTTREES", "UTILITIES", "ENEMIES", "AIMOD", "RULES", "CAMPAIGN", "ITEMS", "CINE",
-             "EVENTS", "QUESTS", "PORT", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "PROPMAP", "PERC", "AMBP", "STATUSES", "FACTIONS", "ACT2R", "ALLYACT", "MEMORIES", "GFX", "KEYNAME"]
+             "EVENTS", "QUESTS", "PORT", "COSTUMES", "SACTIONS", "PAIRED", "ATTACH", "PROPMAP", "PERC", "AMBP", "STATUSES", "FACTIONS", "ACT2R", "ALLYACT", "MEMORIES", "GFX", "KEYNAME", "ACP", "ACX", "ACFX"]
     data = {n: value_of(n) for n in names if n in MAP}
+    worn = {k for c in data["COSTUMES"].values() for k in [(c.get("sheet") or {}).get("atlas"), *(c.get("sheet") or {}).get("merge", [])]}
+    META = json.loads((ROOT / "art/atlases/prototype/atlas_meta.json").read_text(encoding="utf-8"))
+    data["SHEETS"] = {k: {f: v for f, v in META[k].items() if not f.startswith("_")} for k in sorted(worn) if k in META}      # the sheets a costume names, for runtime/charfx.gd
     data |= {"format": VERSION, "levels": levels, "dialogue": dialogue, "frames": frames, "facades": facades, "floors": floors, "types": types, "tables": tables}
     return data
 

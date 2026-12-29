@@ -35,7 +35,17 @@ static func load_gz(path: String) -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_bytes(path).decompress_dynamic(-1, FileAccess.COMPRESSION_GZIP).get_string_from_utf8())
 
 
+static func mix(o: Dictionary, v: Dictionary) -> void:
+	for k in v:
+		if v[k] is Dictionary and o.get(k) is Dictionary:
+			mix(o[k], v[k])
+		else:
+			o[k] = v[k]
+
+
 static func begin(c, T: Dictionary):
+	for q in [["cines", "CINE"], ["costumes", "COSTUMES"]]:      # scenes a recording brings along
+		mix(c.data[q[1]], T.get("arena", {}).get(q[0], {}))
 	var w := World.new(c)
 	w.hero = T["start"]["hero"]
 	w.seeded = true
@@ -235,6 +245,21 @@ static func same(a, b) -> bool:
 	return absf(a - b) <= TOL
 
 
+## what people look like (look() in oracle.py)
+static func look_state(w) -> Array:
+	var W = w.wardrobe
+	var af := func(o) -> String:
+		var f = W.frame(o) if o.act != null else null
+		return "%s:%s" % [f["costume"], f["frame"]] if f else ""
+	var L: Dictionary = w.perception.light
+	var keys: Array = L.keys().filter(func(k): return L[k]["v"] != null and not L[k]["v"] is Array)
+	keys.sort()
+	return [w.alex.frame if w.alex.frame != null else "", w.alex.ko["t"] if w.alex.ko != null else -1.0,
+		w.effects.live.map(func(e): return ["tendril" if e["shape"] else e["frames"][e["i"]], e["x"], e["z"], e["y"], e["scale"], e["rot"], e["face"], e["layer"], e["t"], e["life"]]), af.call(w.p),
+		w.npcs_here().map(func(n): return af.call(n) + ("hidden" if n.pair_hidden else "")), [W.pair["id"], W.pair["t"]] if W.pair != null else [], W.attach.keys().filter(func(k): return not W.attach[k].is_empty()).map(func(k): return [k] + W.attach[k]),
+		W.appearance.keys().map(func(k): return [k, W.appearance[k]]), W.expr.keys().map(func(k): return [k, W.expr[k]]), w.fog, nn(W.hero_costume(), ""), int(W.locked()), keys.map(func(k): return [k, float(L[k]["v"])])]
+
+
 static func arena_state(w) -> Array:
 	var st := func(m): return m.keys().map(func(i): return [i, m[i]["t"]])
 	var en = w.enc
@@ -277,6 +302,11 @@ static func diff_arena(w, s: Array):
 		for i in mini(W.size(), s[10].size()):
 			if not same(W[i], s[10][i]):
 				return "%s = %s, expected %s" % [["fields", "traps", "watchers", "plates", "in ward", "in mist", "suppressed", "gone props", "followers", "restraint", "restrained", "ally cooldowns", "routes", "hero", "goal", "level", "choices", "pockets", "popup", "drill", "blindfold", "sweep", "memories", "strength", "objects", "pull"][i], W[i], s[10][i]]
+	if s.size() > 11:
+		var W := look_state(w)
+		for i in W.size():
+			if not same(W[i], s[11][i]):
+				return "%s = %s, expected %s" % [["combat frame", "fall", "effects", "action", "actions", "pair", "held", "costumes", "faces", "fog", "costume", "controls", "lights"][i], W[i], s[11][i]]
 	return null
 
 

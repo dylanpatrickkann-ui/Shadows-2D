@@ -49,7 +49,7 @@ They stay the authoring tools and are unchanged: they write `content/`, and Godo
 - Preview in Godot: the Studio's "Play in Godot" button, or `python tools/godot/preview.py <level> [--room r | --cinematic c]`. Unsaved Studio edits are
   included; the window stays open and follows.
 - Tuning without code: the Studio tab "Tuning" (or `python tools/tuning.py`) edits the numbers of enemies, AI modules, statuses, faction relations,
-  encounter systems, ally actions, utilities and what rooms do (wards, Mist, traps, watchers, breakables, drills, readings); the tab "Encounters" edits objectives, persistence and rewards. Both engines read the result.
+  encounter systems, ally actions, utilities, Alex's combat drawings and what rooms do (wards, Mist, traps, watchers, breakables, drills, readings, fog); the tab "Encounters" edits objectives, persistence and rewards. Both engines read the result.
 - Their built-in previews still embed the page, so the page stays in the repository as the preview engine for now (roadmap phase 6).
 
 ## Rules during the transition

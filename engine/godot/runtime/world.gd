@@ -8,6 +8,9 @@ const E := preload("res://runtime/entities.gd")
 const RB := preload("res://runtime/room_builder.gd")
 const Combat := preload("res://runtime/combat.gd")
 const Cinema := preload("res://runtime/cinema.gd")
+const Wardrobe := preload("res://runtime/wardrobe.gd")
+const Effects := preload("res://runtime/effects.gd")
+const AlexMoves := preload("res://runtime/alex_moves.gd")
 const Events := preload("res://runtime/events.gd")
 const Stealth := preload("res://runtime/stealth.gd")
 const Utilities := preload("res://runtime/utilities.gd")
@@ -47,6 +50,11 @@ var c                       ## Content
 var builder
 var combat
 var cinema
+var wardrobe                ## costumes, actions, held things, shared actions
+var effects                 ## drawn effects with a life of their own
+var alex                    ## Alex's combat drawings over the phases of the fight
+var fog := 1.0              ## a cinematic's say over the room's fog
+var pres_ambient = null     ## and over its ambient light
 var events
 var stealth
 var utilities
@@ -188,6 +196,10 @@ func _init(content):
 	foresight = Foresight.new(self)
 	company = Company.new(self)
 	combat.more = AiMore.new(combat)
+	effects = Effects.new()
+	effects.w = self
+	wardrobe = Wardrobe.new(self)
+	alex = AlexMoves.new(self)
 
 
 func dispose() -> void:     # RefCounted cycles are not collected
@@ -202,6 +214,11 @@ func dispose() -> void:     # RefCounted cycles are not collected
 	foresight.w = null
 	foresight.seen = {}
 	company.w = null
+	effects.w = null
+	effects.live = []
+	wardrobe.w = null
+	alex.w = null
+	alex.st = {}
 	combat.more.w = null
 	combat.more.c = null
 	combat.more = null
@@ -350,6 +367,8 @@ func start_level(id: String, carry = null, from = null) -> bool:
 		for q in ["awakening_evan", "awakening_alex", "power_telepathy_evan", "power_telepathy_send_alex"]:
 			flags[q] = 1
 	combat.sync_story_grants()
+	wardrobe.reset(carry)
+	alex.reset()
 	ailments.reset(carry)
 	allegiance.reset(carry)
 	terrain.reset()
@@ -395,8 +414,12 @@ func start_level(id: String, carry = null, from = null) -> bool:
 
 func _enter(k: String) -> void:
 	arts.clear_room()
+	alex.room_enter()
 	if cinema.cine != null:
 		cinema.end_cine("abort")
+	wardrobe.interrupt_all()
+	fog = 1.0
+	pres_ambient = null
 	events.room_change()
 	phone = null
 	events.hook("room_enter", {"room": k})
@@ -572,6 +595,7 @@ func after_step() -> void:
 		if m.get("pulse"):
 			P.alpha = 1 - m["pulse"] * (0.5 + 0.5 * sin(phase * m.get("pulse_rate", 1.0)))
 	cam_frame()
+	alex.choose()
 	cinema.after_draw()
 
 
@@ -662,6 +686,13 @@ func step(dt: float) -> void:
 			return
 		if not dlg.is_empty():
 			return
+	if wardrobe.locked():      # an action that takes the controls keeps them until it is done
+		pressed = {}
+		p.vx = 0.0
+		p.vz = 0.0
+		_barks(dt)
+		cam_ease(dt)
+		return
 	_barks(dt)
 	var L := key("left")
 	var R := key("right")
@@ -796,6 +827,7 @@ func update_presentation(dt: float) -> void:
 			pc_fade = null
 	perception.update(dt)
 	_prop_moves(dt)
+	wardrobe.tick(dt)
 
 
 func set_fade(v) -> void:
@@ -1595,6 +1627,8 @@ func _effect(k: String, v, src) -> void:
 				var l := 0.18 + rnd() * 0.28
 				fx.append({"x": jx(v["x"]), "z": jz(v["y"]), "y": nn(v.get("h"), 0.0) * K, "vx": a, "vz": b, "vy": u, "t": l, "sm": true,
 					"col": v["color"] if v.get("color") else ("#ffe08a" if rnd() < 0.5 else "#ffffff")})
+		"appearance", "prefetch_appearance", "expression", "action", "stop_action", "attach", "detach", "paired_action", "end_paired_action":
+			wardrobe.effect(k, v)
 		_:
 			gap("effect", k)
 
@@ -1786,6 +1820,7 @@ func finish() -> void:
 			chars[hero]["hp"] = p.hp
 			var carry := {"hp": p.hp, "inv": inv, "marks": marks, "earned": earned, "flags": flags, "seen": seen, "from": from, "from_key": LV["key"],
 				"chars": chars, "roster": roster, "rosters": rosters, "hero": hero, "allegiance": allegiance.story, "statuses": ailments.held(ailments.by_hero), "followers": company.save(), "routes": company.routes}
+			carry.merge(wardrobe.saved())
 			var LN: Dictionary = c.level_table(nx)
 			var np: Array = nn(LN.get("party"), [hero])
 			if not np.has(hero):
@@ -1842,6 +1877,7 @@ func serialize() -> Dictionary:
 		o["followers"] = company.save()
 	if company.routes != null:
 		o["routes"] = company.routes.duplicate(true)
+	o.merge(wardrobe.saved())
 	return o
 
 
@@ -1870,7 +1906,7 @@ func load_game(sv) -> bool:
 	hero = sv["hero"]
 	var h = sv["chars"][hero]["hp"] if sv["chars"].has(hero) else null       # a lead whose route has not begun yet
 	var ok := start_level(sv["level"], {"hp": h if h != null else 1e9, "inv": nn(sv.get("inv"), []), "marks": nn(sv.get("marks"), 0.0), "earned": nn(sv.get("earned"), 0.0),
-		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "statuses": sv.get("statuses"), "followers": sv.get("followers"), "routes": sv.get("routes"), "restore": true})
+		"flags": nn(sv.get("flags"), {}), "seen": nn(sv.get("seen"), {}), "chars": sv["chars"], "rosters": nn(sv.get("rosters"), {}), "allegiance": sv.get("allegiance"), "statuses": sv.get("statuses"), "followers": sv.get("followers"), "routes": sv.get("routes"), "appearance": sv.get("appearance"), "expressions": sv.get("expressions"), "restore": true})
 	if not ok:
 		return false
 	goal = sv.get("goal")

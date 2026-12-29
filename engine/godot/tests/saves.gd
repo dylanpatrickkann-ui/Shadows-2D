@@ -34,6 +34,31 @@ static func _statuses(c, bad: Array) -> void:
 	q.dispose()
 
 
+## clothes and faces a story gave go through a save and to the next level; what a running scene only borrowed does not
+static func _clothes(c, bad: Array) -> void:
+	var w := World.new(c)
+	w.hero = "evan"
+	w.start_level("level5_the_study")
+	w.run_effects([{"appearance": {"character": "alex", "costume": "alex_tank_top"}}, {"expression": {"character": "alex", "expression": "smirk"}}, {"attach": {"actor": "hero", "attachment": "water_bottle_held"}}])
+	w.cinema.cine = {"own": {"appearance": {"alex": null, "evan": "evan_vitals"}, "expressions": {}}}
+	var kept: Dictionary = w.wardrobe.saved()
+	w.cinema.cine = null
+	if kept != {"appearance": {"evan": "evan_vitals"}, "expressions": {"alex": "smirk"}}:
+		bad.append("a save during a scene keeps its borrowed clothes: %s" % kept)
+	var doc: Dictionary = JSON.parse_string(JSON.stringify(w.serialize()))
+	doc["appearance"]["evan"] = "alex_tank_top"            # not his: left out
+	var q := World.new(c)
+	q.load_game(doc)
+	if q.wardrobe.appearance != {"alex": "alex_tank_top"} or q.wardrobe.expr != {"alex": "smirk"} or not q.wardrobe.attach.is_empty():
+		bad.append("clothes after loading: %s %s %s" % [q.wardrobe.appearance, q.wardrobe.expr, q.wardrobe.attach])
+	q.next_level = "test_enemy_ai"
+	q.finish()
+	if q.wardrobe.appearance != {"alex": "alex_tank_top"}:
+		bad.append("clothes in the next level: %s" % q.wardrobe.appearance)
+	w.dispose()
+	q.dispose()
+
+
 ## followers and restrained people through a save (the page's own record too) and into the next level
 static func _company(c, bad: Array) -> void:
 	var w := World.new(c)
@@ -123,6 +148,7 @@ func _init() -> void:
 		w.dispose()
 	_statuses(c, bad)
 	_company(c, bad)
+	_clothes(c, bad)
 	_abilities(c, bad)
 	var f := FileAccess.open(a[1], FileAccess.WRITE)
 	f.store_string(JSON.stringify({"saves": L.size(), "failed": bad.size(), "first": bad.slice(0, 20)}))

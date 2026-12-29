@@ -171,6 +171,15 @@ func room_art(w, R) -> Dictionary:
 					_sheet(out, "castset", q)
 	for id in w.party + [w.hero]:
 		_sheet(out, "spr", id)
+	for id in w.wardrobe.appearance.values():      # what a story made someone wear
+		var q = w.wardrobe.sheet(id)
+		if q:
+			_sheet(out, q["kind"], q["sheet"])
+	if w.hero == "alex":
+		for q in ["art/atlases/prototype/alex_combat_atlas.webp", "art/atlases/prototype/alex_combat_fx_atlas.webp"]:
+			out[q] = true
+	for q in w.nn(w.nn(R.data.get("fog"), {}).get("layers"), []):
+		_kit(out, q.get("sprite"))
 	return out
 
 

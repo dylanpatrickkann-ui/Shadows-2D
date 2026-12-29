@@ -539,12 +539,12 @@ func strike_targets(h: Dictionary) -> Array:
 	return _sorted(L, func(e): return _shape(e, h)).slice(0, int(h["max_targets"]) if h.get("max_targets") else 99)
 
 
-func nearest(rng: float):
+func nearest(rng: float, front := true):
 	var p: E.Hero = w.p
 	var best: Variant = null
 	var bd := rng
 	for e in _alive():
-		if (e.x - p.x) * p.face < -8:
+		if front and (e.x - p.x) * p.face < -8:
 			continue
 		var d := _flat(e, p.x, p.z)
 		if d <= bd:
@@ -614,6 +614,7 @@ func hit(e: E.Enemy, h: Dictionary, o := {}) -> float:
 	if not o.get("no_hitstop"):
 		w.hitstop = o["hitstop"] if o.has("hitstop") else maxf(w.hitstop, 0.05)
 	react(e, {"kb": dir * w.nn(o.get("kb"), w.nn(h.get("knockback"), 0.0)), "stagger": w.nn(h.get("stagger_s"), 0.0), "hurt": d})
+	w.alex.hit(e, h)
 	if e.hp <= 0:
 		w.combat.kill(e)
 	return d

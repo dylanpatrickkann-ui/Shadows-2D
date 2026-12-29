@@ -9,6 +9,7 @@ const Statuses := preload("res://runtime/statuses.gd")
 const Factions := preload("res://runtime/factions.gd")
 const Encounters := preload("res://runtime/encounters.gd")
 const Followers := preload("res://runtime/followers.gd")
+const CharFX := preload("res://runtime/charfx.gd")
 const Routes := preload("res://runtime/routes.gd")
 
 var checks := 0
@@ -102,12 +103,107 @@ func _init() -> void:
 	encounters()
 	followers()
 	routes()
+	looks(load_json(a[0] + "/tests/charfx/fixture.json"), load_json(a[0] + "/tests/charfx/vectors.json")["vectors"])
 	if a.size() > 2:
 		walk(load_json(a[2]))
+	if a.size() > 3:
+		wardrobes(load_json("res://data/content.json"), load_json(a[3]))
 	var f := FileAccess.open(a[1], FileAccess.WRITE)
 	f.store_string(JSON.stringify({"checks": checks, "failed": bad.size(), "first": bad.slice(0, 5)}))
 	f.close()
 	quit()
+
+
+static func same(a, b) -> bool:
+	return JSON.stringify(a) == JSON.stringify(b) if not (a is float or a is int) else absf(a - b) < 1e-6
+
+
+## costumes, actions, portraits and pairs: the page's vectors, then the checks of tests/charfx/charfx_node.cjs
+func looks(fix: Dictionary, V: Array) -> void:
+	for v in V:
+		var L := CharFX.new(fix.duplicate(true))
+		var a: Array = v["args"]
+		var want = v["expect"]
+		var got = null
+		match v["fn"]:
+			"animation":
+				var r := L.animation(a[0], a[1], a.size() > 2 and a[2])
+				var q = r["anim"]
+				got = r.merged({"frames": q["frames"].map(func(f): return f["f"]), "ms": q["frames"].map(func(f): return roundf(f["ms"])), "markers": q["markers"], "priority": q["priority"], "loop": q["loop"], "hold_last": q["hold_last"]} if q else {}, true)
+			"action": got = L.action(a[0], a[1], a[2])
+			"portrait":
+				got = L.portrait(a[0], a[1], a[2])
+				got = got[0] if got else null
+			"costume": got = L.costume(a[0], a[1])
+			"identity": got = L.identity(a[0])
+			"paired":
+				var r := L.plan(a[0], a[1], a[2] if a.size() > 2 else null)
+				got = {"ok": r["ok"], "combined": r["combined"]["animId"] if r["combined"] else null, "hidden": {}, "frames": {}}
+				for q in r["participants"]:
+					got["hidden"][q["role"]] = q["hidden"]
+					if q["anim"]:
+						got["frames"][q["role"]] = q["anim"]["frames"].map(func(f): return f["f"])
+		ok("look: " + v["name"], want.keys().all(func(k): return same(want[k], got.get(k))) if want is Dictionary else same(got, want), got)
+	var L := CharFX.new(fix)
+	var cast: Dictionary = L.animation("tchar_default", "cast")["anim"]
+	var walk_: Dictionary = L.animation("tchar_default", "walk")["anim"]
+	var C := CharFX.Controller.new()
+	var ev := []
+	C.on = func(t, e): ev.append("%s:%s" % [t, e.get("name", e.get("state", ""))])
+	ok("controller: an idle one accepts", C.request({"state": "cast", "anim": cast, "priority": 20, "once": true}))
+	ok("controller: a lesser state cannot interrupt", not C.request({"state": "walk", "anim": walk_, "priority": 0}))
+	ok("controller: a greater one does", C.request({"state": "hit", "anim": walk_, "priority": 30, "once": true}) and C.cur["state"] == "hit")
+	C.reset()
+	C.request({"state": "cast", "anim": cast, "priority": 20, "once": true})
+	var seen := []
+	for dt in [0.05, 0.1, 0.2]:
+		C.update(dt)
+		seen.append(CharFX.frame_at(C.cur["anim"], C.cur["t"] * 1000, true)[0])
+	ok("controller: frames keep their own times", seen == [0, 1, 2] and ev.has("marker:release"), seen)
+	C.update(0.3)
+	ok("controller: a one-shot ends", C.cur == null and ev.has("complete:cast"))
+	C.request({"state": "sit", "anim": walk_, "priority": 10, "once": true, "hold": true, "owner": "a"})
+	C.update(1)
+	C.release("b")
+	ok("controller: held until its owner lets go", C.cur != null and C.cur["holding"])
+	C.release("a")
+	C.request({"state": "stuck", "anim": walk_, "priority": 40, "once": false, "duration": 1, "interruptible": false})
+	ok("controller: a stubborn state refuses", C.cur != null and not C.request({"state": "x", "anim": walk_, "priority": 50}))
+	for i in 80:
+		C.update(0.1)
+	ok("controller: the watchdog frees it", C.cur == null and ev.has("watchdog:stuck"))
+	C.request({"state": "death", "anim": walk_, "priority": 60, "once": true, "hold": true})
+	ok("controller: death is final until a reset", not C.request({"state": "idle", "anim": walk_, "priority": 99}))
+	C.on = Callable()
+	var at := func(cid, an, i, face): return L.attachment({"attachment": "tprop", "costume": cid, "anim": an, "frame": i, "face": face})
+	var q: Array = [at.call("tchar_default", cast, 0, 1), at.call("tchar_default", cast, 1, 1), at.call("tchar_default", cast, 1, -1)]
+	ok("held: the frame's anchor, else the costume's, mirrored", [q[0]["x"], q[0]["y"], q[1]["x"], q[1]["y"], q[2]["x"]] == [13.0, -40.0, 11.0, -38.0, -11.0] and q[2]["flip"], q)
+	ok("held: hidden, refused, no anchor", at.call("tchar_default", walk_, 0, 1)["hidden"] and at.call("tchar_captive", walk_, 0, 1)["code"] == "incompatible_attachment" and at.call("tchar_formal", null, 0, 1)["code"] == "missing_anchor")
+
+
+## the real costumes, against what the page's module makes of them (tests/godot/looks.cjs)
+func wardrobes(D: Dictionary, J: Dictionary) -> void:
+	var L := CharFX.new({"META": D["SHEETS"], "COSTUMES": D["COSTUMES"], "ACTIONS": D["SACTIONS"], "PAIRED": D["PAIRED"], "ATTACH": D["ATTACH"], "PORT": D["PORT"], "CHARS": D["CHARS"]})
+	var n := func(o): return JSON.parse_string(JSON.stringify(o))
+	for q in J["animations"]:
+		var r := L.animation(q[0], q[1])
+		var a = r["anim"]
+		var got = [a["frames"].map(func(f): return f["f"]), a["frames"].map(func(f): return snappedf(f["ms"], 0.001)), a["loop"], a["hold_last"], a["mirror"], a["shadow"], a["priority"]] if a else null
+		ok("costume %s plays %s" % [q[0], q[1]], n.call([r["ok"], r["via"], r["costume"], got]) == q.slice(2), got)
+	for q in J["actions"]:
+		var r := L.action(q[0], q[1], q[2])
+		var got = ["animId", "sourceCostume", "once", "hold", "priority", "interruptible", "lock", "prop", "fx", "expression"].map(func(k): return r[k]) if r["ok"] else null
+		ok("costume %s does %s" % [q[1], q[2]], n.call([r["ok"], got]) == q.slice(3), got)
+	for q in J["portraits"]:
+		var r = L.portrait(q[0], q[1], q[2])
+		ok("portrait %s %s" % [q[1], q[2]], (r[0] if r else null) == q[3], r)
+	for q in J["pairs"]:
+		var bind := {}
+		for role in D["PAIRED"][q[0]]["participants"]:
+			bind[role] = role
+		var r := L.plan(q[0], bind, q[1])
+		var where = CharFX.positions(r, 100, 20, -1, true) if r["ok"] else {}
+		ok("pair %s %s" % [q[0], q[1]], r["ok"] == q[2] and (r["combined"]["animId"] if r["combined"] else null) == q[3] and where.keys().all(func(k): return n.call(where[k]) == [q[4][k]["x"], q[4][k]["z"], q[4][k]["face"]]), where)
 
 
 func quests(V: Dictionary) -> void:
