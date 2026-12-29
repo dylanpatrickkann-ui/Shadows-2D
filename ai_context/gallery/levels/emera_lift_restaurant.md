@@ -2,7 +2,7 @@
 
 `emera_lift_restaurant` · [← all levels](../README.md) · [scene notes](../../scenes/emera_lift_restaurant.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52436103309/artifacts/18109836558)** (5.1 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52496218698/artifacts/18134926917)** (5.0 MB, until 28 Jan 2027)
 
 <a id="emera-lift-restaurant-lift-shaft"></a>
 
