@@ -51,6 +51,8 @@ CASES = [
     ("story grant names an optional node", "content/characters/evan.char.json", lambda d: d["story_grants"][0]["abilities"].append("evan_shadow_lance"), "is an optional (Art choice) node"),
     ("utility sold as an Art choice", "content/abilities/evan_sketch_creation.ability.json", lambda d: (d.__setitem__("acquisition", "art_choice"), d["unlock"].__setitem__("art", True)), "can't be bought with an Art choice"),
     ("grant without a story grant", "content/characters/alex.char.json", lambda d: d["story_grants"].pop(), "grant has no story_grants entry"),
+    ("prerequisite outside the owner's trees", "content/abilities/evan_shadow_lance.ability.json", lambda d: d["prerequisites"].append("devour"), "is in none of evan's trees"),
+    ("prerequisites in a circle", "content/abilities/evan_shadow_lance.ability.json", lambda d: d["prerequisites"].append("evan_piercing_edge"), "lead back to itself"),
     ("char lists another's tree", "content/characters/evan.char.json",
      lambda d: d["trees"].__setitem__(1, "alex_time"), "owned by 'alex'"),
     ("warlock with one utility", "content/characters/alex.char.json", lambda d: d["utilities"].pop(), "2 innate utilities"),

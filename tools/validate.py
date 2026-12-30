@@ -217,6 +217,21 @@ def v4_checks(docs, by_type, flags):
             err.append(f"{rel}: an optional node must be purchasable (unlock.art true) or marked as a grant")
         if a.get("kind") in ("basic", "foundation", "utility") and acq == "art_choice":
             err.append(f"{rel}: kind '{a['kind']}' can't be bought with an Art choice")
+    # the talent trees are drawn from the prerequisites: each must be in one of the owner's own trees, and never lead back to itself
+    for cid, (rel, c) in chars.items():
+        mine = {n for t in c.get("trees", []) if t in trees for n in trees[t][1].get("nodes", []) if n in abil}
+        for n in sorted(mine):
+            for pr in abil[n][1].get("prerequisites", []):
+                if pr in abil and pr not in mine:
+                    err.append(f"{abil[n][0]}: prerequisite '{pr}' is in none of {cid}'s trees")
+            seen, todo = set(), list(abil[n][1].get("prerequisites", []))
+            while todo:
+                pr = todo.pop()
+                if pr not in seen and pr in abil:
+                    seen.add(pr)
+                    todo += abil[pr][1].get("prerequisites", [])
+            if n in seen:
+                err.append(f"{abil[n][0]}: its prerequisites lead back to itself")
     granted = {}
     for cid, (rel, c) in chars.items():
         for g in c.get("story_grants", []):

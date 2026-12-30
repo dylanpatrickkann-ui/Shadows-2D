@@ -141,7 +141,7 @@ func choice_prompt() -> bool:
 		var rows := [["Body: " + _gain_text(choice_gain(id, "body")), func(): _chosen(id, "body", null, "%s: %s." % [nm, _gain_text(choice_gain(id, "body"))])],
 			["Mind: " + _gain_text(choice_gain(id, "mind")), func(): _chosen(id, "mind", null, "%s: %s." % [nm, _gain_text(choice_gain(id, "mind"))])]]
 		if not arts.is_empty():
-			rows.append(["Art: learn an ability", func(): _ask("Which Art?", arts.map(func(a): return [_art_label(a), func(): _chosen(id, "art", a, "%s learned %s." % [nm, AB[a]["name"]])]))])
+			rows.append(["Art: learn an ability", func(): w.menu.talents.choose(w.menu, id) if w.menu.has_own() else _ask("Which Art?", arts.map(func(a): return [_art_label(a), func(): _chosen(id, "art", a, "%s learned %s." % [nm, AB[a]["name"]])]))])
 		_ask("%s reached level %d. Choose one." % [nm, q["level"]], rows)
 		return true
 	return false

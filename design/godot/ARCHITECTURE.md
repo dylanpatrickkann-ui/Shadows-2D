@@ -24,6 +24,7 @@
 | `alex_moves.gd` | Alex's combat drawings over the phases of the fight, from `content/presentation/alex_combat_art.json`; the beat in which he falls | Yes |
 | `company.gd` | Followers, ally actions, switching between routes, level catch-up | Yes |
 | `objectives.gd` | What ends an encounter; investigations | Yes |
+| `talents.gd` | The talent trees of the menu: shape, what shows, learning a node | Yes |
 | `combat.gd` | Numbers, combo, waves, the enemy state machine and its basic vocabulary | Yes |
 | `ai_more.gd` | The rest of the enemy vocabulary (guard, vanish, support, flight, false images...) | Yes |
 | `arts.gd` | Magick: deliveries, fields, shots, barriers | Yes |

@@ -1,10 +1,12 @@
 extends RefCounted
 ## The game menu (design/rules/menu.md): tabs, rows, equipment, items, Arts loadout. State and rules only; view/menu.gd draws it.
-## The world waits while it is open. A row is {label, right, dim, hint, pick, alt, detail} or {header}. "System" is the one tab the
-## page does not have: a desktop game needs a way to change the window and to leave.
+## The world waits while it is open. A row is {label, right, dim, hint, pick, alt, detail} or {header}. "Talents" (talents.gd) and "System"
+## are the tabs the page does not have; they show once the program has set up its own rows, so the page's recordings still apply.
 
 const RB := preload("res://runtime/room_builder.gd")
-const TABS := [["character", "Character"], ["stats", "Stats"], ["equipment", "Equipment"], ["inventory", "Inventory"], ["powers", "Powers"], ["quests", "Quests"], ["system", "System"]]
+const Talents := preload("res://runtime/talents.gd")
+const TABS := [["character", "Character"], ["stats", "Stats"], ["equipment", "Equipment"], ["inventory", "Inventory"], ["powers", "Powers"], ["talents", "Talents"], ["quests", "Quests"], ["system", "System"]]
+const OWN := ["talents", "system"]      ## not on the page
 const KINDS := [["key", "Key items"], ["consumable", "Consumables"], ["weapon", "Weapons"], ["gear", "Gear"], ["material", "Materials"], ["other", "Other"]]
 const KIND := {"active": "Active", "toggle": "Toggle", "passive": "Passive", "utility": "Utility", "basic": "Basic attack", "foundation": "Foundation"}
 
@@ -14,6 +16,7 @@ var tab := "character"
 var who := ""
 var sel := {}
 var msg := {"s": "", "t": 0.0}
+var talents := Talents.new()
 var system := []            ## rows the program adds: [{label, right (Callable or text), pick, alt}]
 
 
@@ -22,6 +25,8 @@ func open() -> void:
 	w.audio.emit("ui_open")
 	who = w.hero
 	msg["t"] = 0.0
+	talents.inside = false
+	talents.armed = ""
 
 
 func say(s: String) -> bool:
@@ -42,7 +47,11 @@ func hp_of(id: String) -> float:
 
 
 func tabs() -> Array:
-	return TABS if not system.is_empty() else TABS.slice(0, 6)
+	return TABS if has_own() else TABS.filter(func(t): return not OWN.has(t[0]))
+
+
+func has_own() -> bool:
+	return not system.is_empty()
 
 
 func _locked(rule) -> bool:
@@ -92,6 +101,9 @@ func step(dt: float) -> void:
 		return
 	if P.get("who") or P.get("switch"):
 		who = P["who"] if P.get("who") else w.party[(w.party.find(who) + 1) % w.party.size()]
+		talents.armed = ""
+	if tab == "talents" and has_own() and not P.get("tab") and not P.get("who") and not P.get("switch") and talents.step(self, P):
+		return
 	var T := tabs()
 	var ti := 0
 	for i in T.size():
@@ -101,6 +113,7 @@ func step(dt: float) -> void:
 		ti = posmod(ti + (-1 if P.get("left") else (1 if P.get("right") else 0)), T.size())
 	tab = T[ti][0]
 	if P.get("left") or P.get("right") or P.get("tab"):
+		talents.inside = false
 		w.audio.emit("ui_move")
 	var L := rows()
 	var i := index(L)
@@ -139,7 +152,7 @@ func empty_text() -> String:
 		"equipment": return "Nothing to equip."
 		"quests": return "Nothing on your list."
 		"inventory": return "Lint. A lighter that doesn't work."
-		"powers": return "No powers yet." if w.combat.is_warlock(who) and not w.arts.is_open(who) else "No powers learned yet."
+		"powers", "talents": return "No powers yet." if w.combat.is_warlock(who) and not w.arts.is_open(who) else "No powers learned yet."
 	return ""
 
 

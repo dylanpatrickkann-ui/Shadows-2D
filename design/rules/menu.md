@@ -31,7 +31,26 @@ footer with general hints, the selected row's hint, and short messages (`menuSay
 | 55 | Quests | list | The current goal, then the quests of this hub from `QuestFX.journal`: Main, Side, Done, Failed, with progress. Undiscovered quests, later stages and hidden objectives never show |
 | 50 | Powers | list | Arts loadout slots 1–6 (E cycles known actives, swapping instead of duplicating; J clears), toggles (E toggles for the controlled hero), forms, talents (utilities). Warlocks before Awakening: "No powers yet." |
 
+| – | Talents | Godot only | The character's Art trees, and where a level-up's Art choice is spent (below) |
+
 Classes are never named (`in_game_name` stays null), so the menu never shows them.
+
+## Talents (Godot only)
+Code: `engine/godot/runtime/talents.gd` (rules, keys), `engine/godot/view/talent_tree.gd` (drawing). Test: `engine/godot/tests/talents.gd`.
+
+- **No second economy.** A node costs a level-up's Art choice, as before: one choice per level, Body, Mind or Art. Choosing Art in the
+  level-up question opens this tab; closing it without learning anything brings the question back. The question itself is unchanged.
+- **Nodes:** known (gold), can be learned (orange), needs another node first (grey), story power still to come ("?"). A disc is an Art of
+  its own, a diamond an upgrade of one.
+- **Learning takes two presses.** There is no respec for now (author, 2026-12-30), so a slip would be permanent. Not in a fight.
+- **Nothing is given away.** A tree in which nothing is known has no name ("? ? ?"); behind a "?" nothing is drawn, not even that
+  something follows. Before the Awakening the warlocks see "No powers yet."
+- **Keys:** down or E enters the tree, arrows move along it, left past the first column or up past the top row leaves it; J next tree, E learn.
+  Outside the tree the arrows change tabs as everywhere. Pointer: click selects, click again to learn.
+
+**Another character** needs data only: abilities with `owner`, `prerequisites` and `unlock.art`, listed in one of his trees' `nodes`
+(`content/abilities/README.md`). The layout follows from the prerequisites; any number of steps and branches scrolls. A tree without nodes is
+not shown. `tools/validate.py` refuses a prerequisite outside the owner's trees and prerequisites that run in a circle.
 
 ## Adding a tab
 Call `menuTab(def)` anywhere after the menu section. Registering an existing `id` replaces that tab. Nothing else needs to change.

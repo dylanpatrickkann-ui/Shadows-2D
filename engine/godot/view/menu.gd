@@ -2,6 +2,7 @@ extends Node2D
 ## Draws the game menu (runtime/menu.gd) with the page's own layout and colours, on the HUD's text helpers. Pointer: click a tab, a
 ## party member or a row; click the selected row to confirm.
 
+const TalentTree := preload("res://view/talent_tree.gd")
 const W := 960.0
 const H := 544.0
 const B := Rect2(36, 24, 888, 496)
@@ -28,6 +29,7 @@ var hud
 var assets
 var hits := []              ## [Rect2, {action: value}]
 var scroll := {}
+var talent_tree := TalentTree.new()
 var pad := false            ## show the pad's button names
 
 
@@ -124,6 +126,7 @@ func _draw() -> void:
 	match M.tab:
 		"character": _character(M)
 		"stats": _stats(M)
+		"talents": talent_tree.draw(self, M)
 		_:
 			if L.is_empty():
 				para(M.empty_text(), C.position.x, C.position.y + 24, C.size.x, "b4i", 17, FAINT)
@@ -131,7 +134,10 @@ func _draw() -> void:
 				_list(M, L)
 	var fy := B.end.y - 16
 	rect(B.position.x + 16, fy - 22, B.size.x - 32, 1, LINE)
-	text("←→ tab   ↑↓ select   A confirm   B close" if pad else "←→ tab   ↑↓ select   I / Esc close", B.position.x + 20, fy, "b4", 13, FAINT)
+	var how := "←→ tab   ↑↓ select"
+	if M.tab == "talents":
+		how = keys("arrows move   {alt} next tree" if M.talents.inside else ("←→ tab   ↓ into the tree   {alt} next tree" if M.talents.node(w, M.who) != null else "←→ tab   {alt} next tree"))
+	text(how + ("   A confirm   B close" if pad else "   I / Esc close"), B.position.x + 20, fy, "b4", 13, FAINT)
 	if M.msg["t"] > 0:
 		text(M.msg["s"], B.get_center().x, fy, "b6", 14, Color(XP, minf(1.0, M.msg["t"] * 2)), 1)
 	elif not L.is_empty() and M.index(L) >= 0:
