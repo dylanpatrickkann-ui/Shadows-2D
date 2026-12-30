@@ -226,7 +226,7 @@ outline were kept. To change one: Studio, tab "Dialogue", by the id in brackets;
 - Cave, `disc_025`: Whoever had left it wasn’t coming back for it.
 - Cave, `q6_gear`: Three packs, one boot. They had left at a run.
 - Cave, `q6_still`: It was very large and very quiet. It leaned down to look at him. It smelled like rain. *Hi,* he thought, and it blinked.
-- Cave, `q6_near`: **Yarth:** You needn’t be afraid of everything that frightens them, little wolf.
+- Cave, `q6_near`: “You needn’t be afraid of everything that frightens them, little wolf,” said the crow.
 - The road south, `q1_supplies`: **Rose:** Bread. Blankets. Enough coin for the road. …They won’t be needing it. Come on, Alex. Don’t look back there. Look at me.
 
 ### Journal
