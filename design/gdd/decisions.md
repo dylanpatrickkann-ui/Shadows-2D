@@ -149,9 +149,11 @@ All **[A 2026-12-30]**, after a full reread of the manuscript against the hubs.
 
 - **The Project (Ch13):** Rainoc tells Evan the truth about it in E2, in a mandatory scene, at the start of "Orders are Orders". The words in the game are a draft [P].
 - **Evan does not kill people.** He hates killing. Human enemies on his route visibly survive: they yield, run, or lie unconscious. Creatures, the
-  dead and machines fall as before; Alex and Sophetia are unchanged. In the game: `spares` in `content/characters/evan.char.json`; an enemy file may
-  say `"spare": false` for a death the story needs. *Reading to confirm:* the only people who die by his hand are the scout (E4) and Rainoc (G07).
-  This overrides the older "kill the necromancer" in E4.q4, who now survives too unless the author makes him an exception.
+  dead and machines fall as before. In the game: `spares` in `content/characters/evan.char.json`. The only people who die by his hand are the scout
+  (E4) and Rainoc (G07). He spares the necromancer of E4.q4, which replaces the older "kill the necromancer".
+- **Alex at least tries not to kill people, though he does when pushed.** In the game he leaves people alive by default. *How "pushed" works [P]:* they
+  die while Devour is on (`spares_unless` in his character file), and in fights the story makes deadly (`"to_the_death": true` on the encounter):
+  the seven bandits of A1 and the Witch Hunter of A2. Sophetia is unchanged; she has not been discussed.
 - **Rose's healing in A3 is partial.** She can travel. Alex's hurry undoes some of it, and that is the fever of Ch16.
 - **The Kantsville apothecary:** the army has bought all the stock, so the player's money is no use there.
 - **Act II takes three to four weeks.** Lines that date it shorter are corrected as they are met (E1.q4's journal: done; P01's "this week": when its

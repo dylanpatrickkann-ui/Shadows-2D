@@ -33,7 +33,8 @@ CHARACTER = obj(
         "melee_multiplier": NUM, "dash_multiplier": NUM, "max_sanity": NUM, "max_mana": NUM,
         "trees": {**IDS, "minItems": 3, "maxItems": 3},
         "utilities": {**IDS, "minItems": 1, "maxItems": 2},
-        "spares": {"type": "array", "items": {"enum": ["human"]}},   # kinds of enemy this character never kills (Godot: combat.gd spares)
+        "spares": {"type": "array", "items": {"enum": ["human"]}},   # kinds of enemy this character does not kill (Godot: combat.gd spares)
+        "spares_unless": IDS,   # his Arts that do kill while they are on
         "art_requires_flag": ID, "story_grants": {"type": "array"},
         "utility_requires": {"type": "object", "additionalProperties": ID},   # innate utility -> story flag that opens it (GDD §6, G1)
         "abilities": {"type": "array"},

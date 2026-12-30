@@ -172,6 +172,7 @@ class Enemy:
 	var tw := 0.0
 	var yielded := false
 	var spared := false     ## down, not dead (combat.gd spares)
+	var mortal := false     ## its fight ends in deaths: the encounter says "to_the_death"
 	var gone := false
 	var kill_credited := false
 	var death_fired := false

@@ -30,7 +30,7 @@ def levels():
         look("inn", "bottle", "Something to drink", "He looks for a bottle before he looks for breakfast", kit="imp_set_bottle_shelf", box="bottles", label="Look"),
         commit("room", "ready", "Leave with Rose", "They set off together with whatever they have. It will have to be enough."),
         scene("road", "seven", "Seven minds", "The crow warns him; seven people in the trees; Rose behind him", "He tries talking", "They talk about selling them. The leader hits him, and they laugh", needs=["bandit leader blow", "manuscript transcription Ch11", "red star"]),
-        fight("road", "bandits", "Hunger", [foe("brigand", 700, 290, "leader", start_state="idle", devour_memory="act2_bandit_leader"), foe("bandit", 820, 264), foe("bandit", 880, 300), foe("bandit", 940, 326), foe("highwayman", 1060, 268), foe("highwayman", 1100, 322), foe("poacher", 1260, 290)], boss=True,
+        fight("road", "bandits", "Hunger", [foe("brigand", 700, 290, "leader", start_state="idle", devour_memory="act2_bandit_leader"), foe("bandit", 820, 264), foe("bandit", 880, 300), foe("bandit", 940, 326), foe("highwayman", 1060, 268), foe("highwayman", 1100, 322), foe("poacher", 1260, 290)], boss=True, to_the_death=True,
               reactions=[{"on": "start", "do": [{"set_flag": "power_devour_alex"}, {"devour": "leader"}]}]),
         scene("road", "after", "What am I?", "Other people's mornings, other people's names", "Rose brings him back, a sentence at a time", needs=["aftermath staging", "stolen-memory overlay", "manuscript transcription Ch11"]),
         look("road", "supplies", "Abandoned supplies", "Rose finds what the bandits left behind: food, blankets, coin enough for the road", kit="imp_ruin_spilled_supply_cache", box="supplies"),
@@ -88,7 +88,7 @@ def levels():
         take("ground", "herbs", "Gather the ingredients", ("elemental_reagents", "Elemental reagents"), "Warm, bright, and gone by tomorrow", box="reagents"),
         commit("ground", "ready", "Go back to the cottage", "Once the mage has what she needs, they will have to leave Calais."),
         scene("cottage", "caught", "The man with the sword", "A Witch Hunter has her by the arm; he looks at Alex's eyes and lets go of her", needs=["Witch Hunter sheet", "mage held at sword point"]),
-        fight("cottage", "hunter", "The Witch Hunter", [foe("witch_hunter", 760, 290, "hunter", boss={"name": "Witch Hunter"})], boss=True),
+        fight("cottage", "hunter", "The Witch Hunter", [foe("witch_hunter", 760, 290, "hunter", boss={"name": "Witch Hunter"})], boss=True, to_the_death=True),
         scene("cottage", "treat", "Bitter medicine", "He would not stop, so Alex stopped him; it is not the same as last time and it is", "The mage treats Rose; it helps, it does not cure", "She packs. She has lived here a long time", needs=["defensive kill staging", "treatment scene"]),
     ], mandatory=True, reward="core progression; Rose's treatment", summary="Rose is getting worse.", on_done=fin("a2", "act2_a3_geralt_manor"))
     L.quest("q2", "Patchwork the Past", "yarth", [

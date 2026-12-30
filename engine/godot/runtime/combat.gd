@@ -425,6 +425,7 @@ func _spawn_wave(en: Dictionary, wi: int) -> void:
 		e.sz = e.z
 		e.x1 = w.room.w - 30
 		init_enemy(e, s)
+		e.mortal = en["d"].get("to_the_death") == true
 		if e.ai != null:
 			if not en["d"].get("ambient"):
 				_aggro(e, w.nn(s.get("delay"), 0.6 if q.get("when") else 1.3) + i * w.nn(q.get("stagger"), 1.2))
@@ -1450,16 +1451,20 @@ func give_up(e: E.Enemy) -> void:
 	w.say_toast(d["defeat"]["text"] if d["defeat"].get("text") else d["name"] + " gives up.", 2.0)
 
 
-## who the character at the controls never kills: kinds of enemy in his own file ("spares": ["human"], Evan). They are left lying,
-## alive; everything else about winning stays the same. An enemy file may say "spare": false for a death the story needs.
+## who the character at the controls does not kill: kinds of enemy in his own file ("spares": ["human"]: Evan, Alex). They are left lying,
+## alive; everything else about winning stays the same. "spares_unless": Arts that kill while they are on (Alex: Devour).
+## A death the story needs: "to_the_death" on the encounter, or "spare": false in the enemy file.
 var spares_on := true             ## the recordings of the page, which has no such rule, turn it off (tests/replay.gd)
 
 
 func spares(e: E.Enemy) -> bool:
 	var d = w.c.enemy(e.k)
-	if not spares_on or d == null or (d.get("spare") is bool and not d["spare"]):
+	if not spares_on or d == null or e.mortal or (d.get("spare") is bool and not d["spare"]):
 		return false
-	return w.nn(w.c.data["CHARS"].get(w.hero, {}).get("spares"), []).has(d.get("family"))
+	var who: Dictionary = w.c.data["CHARS"].get(w.hero, {})
+	if not w.nn(who.get("spares"), []).has(d.get("family")):
+		return false
+	return not w.nn(who.get("spares_unless"), []).any(func(k): return w.arts.ch()["toggles"].has(k))
 
 
 func kill(e: E.Enemy, by_hero := true) -> void:        ## by_hero false: what the hero gains from a kill of their own stays out
@@ -1505,7 +1510,6 @@ func on_death(e: E.Enemy) -> void:
 	if e.ai == null or e.death_fired:
 		return
 	e.death_fired = true
-	e.spared = spares(e)            # also when a companion or an ailment took the last of it
 	var dm = look(e).get("death")
 	if dm == "disperse":
 		sparks(e.x, e.z, e.y + 20, 22, "#2a1030")
