@@ -40,7 +40,7 @@ Source approved and staged in Godot; **author review in the engine is pending**,
 Source approved and staged in Godot; **author review in the engine is pending**, so nothing here is DONE. [record](design/levels/act2/APPROVED_ART_INTEGRATION.md); per board: [inventory](art/sheets/act2_approved/INVENTORY.csv).
 **Do not generate again:** YARTH-01 to 11, GRETTA-01 to 16, XD-01 to 07, AC-01 to 09, HX-01 to 08, AV-01 to 07, RN-01 to 13 with RN-09-F03.
 
-- [ ] **DECIDE (author):** Alex's Act II clothes. The new boards have an open brown zip hoodie and red shoes, the game's Alex a closed grey-brown one.
+- [ ] **LATER (author, 2026-12-30):** art consistency, Alex's Act II clothes among it, is a pass the author makes after the whole pre-alpha is done. Do not repaint or commission for it now.
 - [ ] **STAGE, later:** the pickpocket Gretta lifts by the collar; her strength drawings; Rainoc's ritual and fainting. Cut and registered, no scene yet.
 - [ ] **DRAW, later:** the craft's cockpit (deferred by the author).
 
