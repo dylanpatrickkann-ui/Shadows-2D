@@ -49,12 +49,14 @@ Dialogue, quests, flags, order, rewards and numbers are as they were. Speakers G
 - One character keeps one colour over many boards: a small multiplier per board (`grade`). No line or shape is changed.
 - The three plates and the park are as wide as their pictures at human scale: the debrief 427 instead of 760, the skatepark 740 instead of 1200, forest edge and village 926, the tavern 423.
 
-## For the author to decide
+## The author's answers, 2026-12-30
 
-1. **Alex's jacket.** These boards give him an open brown zip hoodie, a white shirt and red shoes; the game's Alex wears a closed grey-brown pullover and brown shoes. Drawn as approved, not
-   repainted. Within a scene only the new drawings are used, so he changes between a scene and walking about. Which one is he wearing in Act II?
-2. **The smaller rooms** above. The walk to the tavern is shorter than it was.
-3. **Rainoc's height.** No text gives it; 5 ft 10 without the cap is a guess.
+1. **Alex's clothes:** the difference stays for now (open brown zip hoodie and red shoes on these boards, the closed grey-brown hoodie on the hero sheet). The author makes the art consistent himself once the
+   whole pre-alpha is done. Do not repaint, and do not ask again before then.
+2. **The smaller rooms** look right.
+3. **Rainoc's height** is about right: 5 ft 10 without the cap, 70 px with it.
+
+These answer the questions only; the staging as a whole is still to be reviewed.
 
 ## Prepared, not yet played
 
