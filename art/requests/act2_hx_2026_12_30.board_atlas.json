@@ -1,0 +1,796 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "hx",
+ "density": 4,
+ "library": "art/sheets/act2_approved/hx",
+ "_notes": "Batch HX: 8 boards.",
+ "sources": {
+  "HX-01": {
+   "path": "art/sheets/act2_approved/derived/hx01_rose_cuff.png",
+   "sha256": "04e8db2cc9f88fa2431a6569b7b981e888eec4774df6d5786aabf0053b7097b4",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "HX-02": {
+   "path": "art/source/act2_approved_2026_12_30/originals/hx/HX-02.png",
+   "sha256": "cee84414ce99636c1cac6798b33d9eeb9f39ca2c6b0ce17f0543b2b378b92c51",
+   "matte": "magenta",
+   "despill_edge": 4,
+   "grade": [
+    1.03,
+    1.08,
+    1.05
+   ]
+  },
+  "HX-06": {
+   "path": "art/source/act2_approved_2026_12_30/originals/hx/HX-06.png",
+   "sha256": "97196c01eba3680a872c1c450a9d2d1545094597f041f77fe595d315e90fcf31",
+   "matte": "magenta",
+   "despill_edge": 4,
+   "grade": [
+    0.96,
+    1.01,
+    0.96
+   ]
+  },
+  "HX-07": {
+   "path": "art/source/act2_approved_2026_12_30/originals/hx/HX-07.png",
+   "sha256": "1d78ea33b2f95adf4ebd33ec5f65d81c646bcb86697ccc846d1a9d1209c0e471",
+   "matte": "magenta",
+   "despill_edge": 4,
+   "grade": [
+    0.904,
+    0.966,
+    0.892
+   ]
+  },
+  "HX-05": {
+   "path": "art/source/act2_approved_2026_12_30/originals/hx/HX-05.png",
+   "sha256": "9b8852ce1b9b202b49d4ad7c19f59ca8da30fabdec67744d0ad057742ab3c165",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "HX-03": {
+   "path": "art/source/act2_approved_2026_12_30/originals/hx/HX-03.png",
+   "sha256": "4cf81494e95dc0699c3b827ebd231a871113adbeeae6a5af640674017d2bb04c",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "HX-04": {
+   "path": "art/sheets/act2_approved/derived/hx04_coils.png",
+   "sha256": "27d1109a2d542b314512550508de359b6540b917b5fdaf1c61ac45f0a1555da5",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  },
+  "HX-08": {
+   "path": "art/source/act2_approved_2026_12_30/originals/hx/HX-08.png",
+   "sha256": "3e46932503f023743eaca3f2ab00a497009cb9c720b9ef67228a7f082ef9ff2e",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "hx_cast",
+   "atlas": "art/atlases/prototype/hx_cast_atlas.webp",
+   "meta_id": "hx_cast",
+   "cell": [
+    92,
+    78
+   ],
+   "anchor": [
+    46,
+    72
+   ],
+   "density": 5,
+   "cols": 8,
+   "lazy_levels": [],
+   "notes": "",
+   "characters": {
+    "rose_hx": {
+     "source_scales": {
+      "HX-01": 0.111,
+      "HX-02": 0.118,
+      "HX-06": 0.138,
+      "HX-07": 0.137
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 7
+     },
+     "notes": "Rose in the hospital gown. The cuff is on one wrist throughout (tools/derive_act2_approved.py).",
+     "frames": [
+      {
+       "name": "recline",
+       "source": "HX-01",
+       "rect": [
+        16,
+        92,
+        494,
+        276
+       ],
+       "anchor": "bottom_center",
+       "keep": "main"
+      },
+      {
+       "name": "recline_look",
+       "source": "HX-01",
+       "rect": [
+        483,
+        73,
+        487,
+        295
+       ],
+       "anchor": "bottom_center",
+       "keep": "main"
+      },
+      {
+       "name": "cuffed_reach",
+       "source": "HX-01",
+       "rect": [
+        974,
+        54,
+        530,
+        314
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "sit",
+       "source": "HX-01",
+       "rect": [
+        163,
+        511,
+        286,
+        478
+       ]
+      },
+      {
+       "name": "stand",
+       "source": "HX-01",
+       "rect": [
+        615,
+        408,
+        204,
+        577
+       ]
+      },
+      {
+       "name": "stand_offer",
+       "source": "HX-01",
+       "rect": [
+        1093,
+        404,
+        282,
+        588
+       ]
+      },
+      {
+       "name": "stand_look",
+       "source": "HX-02",
+       "rect": [
+        1171,
+        459,
+        191,
+        541
+       ],
+       "mirror": true
+      },
+      {
+       "name": "hold_arm",
+       "source": "HX-06",
+       "rect": [
+        48,
+        40,
+        231,
+        440
+       ]
+      },
+      {
+       "name": "halt",
+       "source": "HX-06",
+       "rect": [
+        809,
+        537,
+        215,
+        463
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "HX-07",
+       "rect": [
+        51,
+        37,
+        250,
+        442
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "HX-07",
+       "rect": [
+        437,
+        37,
+        228,
+        444
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "HX-07",
+       "rect": [
+        863,
+        35,
+        173,
+        448
+       ]
+      },
+      {
+       "name": "walk3",
+       "source": "HX-07",
+       "rect": [
+        1175,
+        35,
+        289,
+        446
+       ]
+      },
+      {
+       "name": "walk4",
+       "source": "HX-07",
+       "rect": [
+        83,
+        540,
+        208,
+        460
+       ]
+      },
+      {
+       "name": "walk5",
+       "source": "HX-07",
+       "rect": [
+        461,
+        535,
+        188,
+        465
+       ]
+      },
+      {
+       "name": "idle",
+       "source": "HX-07",
+       "rect": [
+        809,
+        537,
+        215,
+        464
+       ]
+      },
+      {
+       "name": "stumble",
+       "source": "HX-07",
+       "rect": [
+        1116,
+        535,
+        336,
+        465
+       ]
+      }
+     ]
+    },
+    "alex_hx": {
+     "source_scales": {
+      "HX-05": 0.13451,
+      "HX-02": 0.118,
+      "HX-06": 0.138
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "wary"
+      ],
+      "cast": [
+       "cast_two",
+       "cast"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "cast": 5
+     },
+     "hold_last": [
+      "cast"
+     ],
+     "frames": [
+      {
+       "name": "wary",
+       "source": "HX-05",
+       "rect": [
+        127,
+        15,
+        241,
+        481
+       ]
+      },
+      {
+       "name": "cast",
+       "source": "HX-05",
+       "rect": [
+        557,
+        42,
+        402,
+        454
+       ]
+      },
+      {
+       "name": "cast_two",
+       "source": "HX-05",
+       "rect": [
+        1079,
+        38,
+        375,
+        458
+       ]
+      },
+      {
+       "name": "reach",
+       "source": "HX-05",
+       "rect": [
+        126,
+        522,
+        322,
+        486
+       ]
+      },
+      {
+       "name": "crouch_reach",
+       "source": "HX-05",
+       "rect": [
+        584,
+        665,
+        351,
+        340
+       ]
+      },
+      {
+       "name": "keys",
+       "source": "HX-05",
+       "rect": [
+        1103,
+        523,
+        272,
+        484
+       ]
+      },
+      {
+       "name": "offer_hand",
+       "source": "HX-02",
+       "rect": [
+        882,
+        425,
+        257,
+        575
+       ]
+      },
+      {
+       "name": "lead",
+       "source": "HX-06",
+       "rect": [
+        348,
+        19,
+        347,
+        467
+       ]
+      },
+      {
+       "name": "halt",
+       "source": "HX-06",
+       "rect": [
+        1092,
+        522,
+        330,
+        484
+       ]
+      }
+     ]
+    },
+    "guard_hx": {
+     "source_scales": {
+      "HX-03": 0.14
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "read"
+      ],
+      "seized": [
+       "startled",
+       "recoil",
+       "choke"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "seized": 4
+     },
+     "hold_last": [
+      "seized"
+     ],
+     "notes": "The guard with the newspaper. Lying down is not a death.",
+     "frames": [
+      {
+       "name": "read",
+       "source": "HX-03",
+       "rect": [
+        153,
+        91,
+        252,
+        425
+       ]
+      },
+      {
+       "name": "startled",
+       "source": "HX-03",
+       "rect": [
+        543,
+        84,
+        285,
+        432
+       ]
+      },
+      {
+       "name": "recoil",
+       "source": "HX-03",
+       "rect": [
+        1087,
+        30,
+        258,
+        488
+       ]
+      },
+      {
+       "name": "choke",
+       "source": "HX-03",
+       "rect": [
+        157,
+        554,
+        182,
+        444
+       ]
+      },
+      {
+       "name": "kneel",
+       "source": "HX-03",
+       "rect": [
+        531,
+        624,
+        265,
+        372
+       ]
+      },
+      {
+       "name": "down",
+       "source": "HX-03",
+       "rect": [
+        938,
+        844,
+        516,
+        144
+       ],
+       "anchor": "bottom_center"
+      }
+     ]
+    },
+    "alex_rose_hx": {
+     "source_scales": {
+      "HX-02": 0.118,
+      "HX-06": 0.138
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "walk": [
+       "support0",
+       "support1"
+      ],
+      "idle": [
+       "support0"
+      ]
+     },
+     "fps": {
+      "walk": 4,
+      "idle": 1
+     },
+     "notes": "Alex and Rose drawn together.",
+     "frames": [
+      {
+       "name": "unlock",
+       "source": "HX-02",
+       "rect": [
+        789,
+        28,
+        692,
+        371
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "help_up",
+       "source": "HX-02",
+       "rect": [
+        146,
+        426,
+        581,
+        572
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "support0",
+       "source": "HX-06",
+       "rect": [
+        931,
+        18,
+        383,
+        471
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "support1",
+       "source": "HX-06",
+       "rect": [
+        141,
+        520,
+        448,
+        485
+       ],
+       "anchor": "bottom_center"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "hx_kit",
+   "atlas": "art/atlases/prototype/hx_kit_atlas.webp",
+   "json": "art/atlases/prototype/hx_kit.json",
+   "im": 79,
+   "density": 4,
+   "native_max": 6,
+   "notes": "The Wolf's coils in front and rear parts, and the small craft.",
+   "pieces": [
+    {
+     "id": "hx_tendril",
+     "source": "HX-04",
+     "rect": [
+      9,
+      193,
+      410,
+      92
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_tendrils",
+     "source": "HX-04",
+     "rect": [
+      455,
+      84,
+      419,
+      279
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_arc_rear",
+     "source": "HX-04",
+     "rect": [
+      909,
+      30,
+      170,
+      391
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_arc_front",
+     "source": "HX-04",
+     "rect": [
+      1150,
+      30,
+      160,
+      389
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_coil_a",
+     "source": "HX-04",
+     "rect": [
+      1352,
+      90,
+      404,
+      260
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_coil_b",
+     "source": "HX-04",
+     "rect": [
+      35,
+      563,
+      366,
+      221
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_coil_c",
+     "source": "HX-04",
+     "rect": [
+      466,
+      516,
+      395,
+      288
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_coil_break",
+     "source": "HX-04",
+     "rect": [
+      890,
+      450,
+      420,
+      380
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_eye",
+     "source": "HX-04",
+     "rect": [
+      1366,
+      554,
+      214,
+      93
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_wisp_a",
+     "source": "HX-04",
+     "rect": [
+      1368,
+      698,
+      192,
+      85
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_wisp_b",
+     "source": "HX-04",
+     "rect": [
+      1591,
+      696,
+      143,
+      97
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_mouth",
+     "source": "HX-04",
+     "rect": [
+      1610,
+      574,
+      123,
+      55
+     ],
+     "scale": 0.125,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "hx_craft_fly",
+     "source": "HX-08",
+     "rect": [
+      74,
+      147,
+      660,
+      251
+     ],
+     "scale": 0.32,
+     "role": "vehicle"
+    },
+    {
+     "id": "hx_craft_fly_turn",
+     "source": "HX-08",
+     "rect": [
+      849,
+      127,
+      598,
+      288
+     ],
+     "scale": 0.32,
+     "role": "vehicle"
+    },
+    {
+     "id": "hx_craft_landed",
+     "source": "HX-08",
+     "rect": [
+      74,
+      593,
+      661,
+      275
+     ],
+     "scale": 0.32,
+     "role": "vehicle"
+    },
+    {
+     "id": "hx_craft_open",
+     "source": "HX-08",
+     "rect": [
+      836,
+      593,
+      660,
+      275
+     ],
+     "scale": 0.32,
+     "role": "vehicle"
+    }
+   ]
+  }
+ ]
+}

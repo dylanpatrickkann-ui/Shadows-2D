@@ -23,6 +23,7 @@ Manifest (shadows2d.board_atlas/1)
                                          "contacts": {what: [[x, y] board px, ...]} -> meta "contacts", logical px from the anchor}],
                              "anims", "fps", "hold_last", "no_mirror", "occlusion_only", "status", "notes",
                              "left": {frame: left-facing drawing shown instead of the mirrored frame}}}}]
+  anims may name another character's drawings of the same sheet as "<char>__<frame>" (the crow every crow uses, and Yarth)
   "kits": [ packed prop atlases (frames {x, y in atlas px; w, h logical; res}) merged into HENV.frames like every kit
       {"id", "atlas", "json", "im", "density", "notes",
        "pieces": [{"id", "source", "rect", "height" | "width" (logical) | "scale_of": piece id | "scale_group",
@@ -274,6 +275,12 @@ def apply_matte(sub, S):
     raise SystemExit(f'unknown matte {m}')
 
 
+def grade(rgb, gain):
+    """Opt-in "grade": [r, g, b] of a source (Act II boards 2026-12-30): multipliers that bring one board to the colours of the
+    character's first board, so a figure drawn on sixteen boards does not change colour from one pose to the next."""
+    return np.clip(np.array(rgb, np.float32) * np.array(gain, np.float32), 0, 255)
+
+
 def isolate(alpha, keep, min_frac=0.002, grow=2):
     """Drop specks. keep='main': the largest connected part (plus nothing else); 'all': every part above min_frac."""
     if keep == 'none':
@@ -325,6 +332,8 @@ class Board:
                 r_, a_ = matte_white_fx(sub[a0:a1, b0:b1], gain=1.6)
                 rgb = np.array(rgb, np.float32)
                 rgb[a0:a1, b0:b1], alpha[a0:a1, b0:b1] = r_, a_
+        if self.S.get('grade'):
+            rgb = grade(rgb, self.S['grade'])
         # nothing outside the reviewed rect (+PAD) belongs to this frame; a neighbour's limb inside PAD is removed by
         # "keep" or an explicit erase box (board coordinates)
         for ex, ey, ew, eh in erase:
@@ -434,7 +443,9 @@ def build_cast(M, C, check, report):
             refs = [n for n in A.get('reference', []) if crops[n][2]['source'] == src] or \
                    [F['name'] for F in A['frames'] if F['source'] == src]
             med = statistics.median(body_height(crops[n][0]) for n in refs)
-            if src in A.get('match', {}):        # e.g. a walk board: this actor's own height on its idle board x factor
+            if src in A.get('source_scales', {}):  # opt-in (Act II boards 2026-12-30): logical px per board px, from the size of the head:
+                scales[src] = A['source_scales'][src] * D     # boards of seated, kneeling and lying drawings have no height to go by
+            elif src in A.get('match', {}):        # e.g. a walk board: this actor's own height on its idle board x factor
                 prim, fac = A['match'][src]
                 scales[src] = char_logical[cid, prim] * fac * D / med
             elif A.get('scale_with'):            # share another actor's scale on this board
@@ -489,7 +500,7 @@ def build_cast(M, C, check, report):
                                   logical_height=round(body_height(sim) / D, 1))
         ent = {k: A[k] for k in ('anims', 'fps', 'hold_last', 'no_mirror', 'no_shadow', 'status', 'notes', 'occlusion_only',
                                  'seated', 'pair', 'role') if k in A}
-        ent['anims'] = {a: [f if C.get('flat') else f'{cid}__{f}' for f in fr] for a, fr in A.get('anims', {}).items()}
+        ent['anims'] = {a: [f if C.get('flat') or '__' in f else f'{cid}__{f}' for f in fr] for a, fr in A.get('anims', {}).items()}
         if A.get('_contacts'):
             ent['contacts'] = A['_contacts']
         if 'left' in A:                          # {right-facing frame: its own left-facing drawing (a "mirror": true frame)}

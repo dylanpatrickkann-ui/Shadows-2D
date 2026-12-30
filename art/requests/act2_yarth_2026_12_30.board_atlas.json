@@ -1,0 +1,1320 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "yarth",
+ "density": 4,
+ "library": "art/sheets/act2_approved/yarth",
+ "_notes": "Batch YARTH: 11 boards. YARTH-08/09/10/11 from tools/derive_act2_approved.py.",
+ "sources": {
+  "YARTH-01": {
+   "path": "art/source/act2_approved_2026_12_30/originals/yarth/YARTH-01.png",
+   "sha256": "5744e449e378983f4d1a0b8de928259bbc8363d6effd41887c2a24fce66165f3",
+   "matte": "alpha",
+   "despill_edge": 3
+  },
+  "YARTH-02": {
+   "path": "art/source/act2_approved_2026_12_30/originals/yarth/YARTH-02.png",
+   "sha256": "73a722ab34e4740734edd4e92832fc31732fc73e4216cebc4971501a257ad8d6",
+   "matte": "alpha",
+   "despill_edge": 3,
+   "grade": [
+    0.856,
+    0.865,
+    0.875
+   ]
+  },
+  "YARTH-03": {
+   "path": "art/source/act2_approved_2026_12_30/originals/yarth/YARTH-03.png",
+   "sha256": "6f36114ca840d054d512f4713b4581710f2a79cb76630c072b88a5170261d332",
+   "matte": "magenta",
+   "despill_edge": 4,
+   "grade": [
+    0.737,
+    0.717,
+    0.699
+   ]
+  },
+  "YARTH-04": {
+   "path": "art/source/act2_approved_2026_12_30/originals/yarth/YARTH-04.png",
+   "sha256": "233da77260e511d379fae036f5c75cc02ee674a2d02b620b0dcb95ffd87161b3",
+   "matte": "magenta",
+   "despill_edge": 4,
+   "grade": [
+    0.674,
+    0.654,
+    0.632
+   ]
+  },
+  "YARTH-05": {
+   "path": "art/source/act2_approved_2026_12_30/originals/yarth/YARTH-05.png",
+   "sha256": "f9953aaf8d3c0457a4e55593f3ee3511abecc149a4cd1708a016916e86279d0b",
+   "matte": "magenta",
+   "despill_edge": 4,
+   "grade": [
+    0.676,
+    0.637,
+    0.639
+   ]
+  },
+  "YARTH-06": {
+   "path": "art/source/act2_approved_2026_12_30/originals/yarth/YARTH-06.png",
+   "sha256": "673752dc33edded70c9e78874e0a4fae90de82781709482d71c04cdb063d9467",
+   "matte": "magenta",
+   "despill_edge": 4,
+   "grade": [
+    0.684,
+    0.642,
+    0.645
+   ]
+  },
+  "YARTH-07": {
+   "path": "art/source/act2_approved_2026_12_30/originals/yarth/YARTH-07.png",
+   "sha256": "2d0dd22045b84f731f2b4d05acf29be62d210342468bc2533550b175b624320a",
+   "matte": "magenta",
+   "despill_edge": 4,
+   "grade": [
+    0.663,
+    0.638,
+    0.648
+   ]
+  },
+  "YARTH-08": {
+   "path": "art/sheets/act2_approved/derived/yarth08_form.png",
+   "sha256": "f6d0008f128b917104e095aa3565b4baeca9f52c8b5bfabe8e0b56095bb2898b",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  },
+  "YARTH-09": {
+   "path": "art/sheets/act2_approved/derived/yarth09_fx.png",
+   "sha256": "04a3ecef42285043869f926d89ee13c6c1da64ff6cc0d90681e068986f1cf0ca",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  },
+  "YARTH-10": {
+   "path": "art/sheets/act2_approved/derived/yarth10_seal_floor.png",
+   "sha256": "b6fe36b440ca3d56a78070ad7a4715852d2a015d1e11a25216d20cc50254a12c",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  },
+  "YARTH-11": {
+   "path": "art/sheets/act2_approved/derived/yarth11_intrusion.png",
+   "sha256": "36b22c4b893ed0103749f27f1ba0229a10b5832b5a54a6fb3ebb41619c12f7bf",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "yarth_cast",
+   "atlas": "art/atlases/prototype/yarth_cast_atlas.webp",
+   "meta_id": "yarth_cast",
+   "cell": [
+    36,
+    34
+   ],
+   "anchor": [
+    18,
+    28
+   ],
+   "density": 8,
+   "cols": 12,
+   "lazy_levels": [],
+   "notes": "Crows and Yarth.",
+   "characters": {
+    "crow": {
+     "source_scales": {
+      "YARTH-01": 0.0471,
+      "YARTH-02": 0.0471,
+      "YARTH-03": 0.04402,
+      "YARTH-04": 0.04486,
+      "YARTH-05": 0.04486,
+      "YARTH-06": 0.04486
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle2",
+       "idle3",
+       "idle2"
+      ],
+      "look": [
+       "look0",
+       "look1",
+       "look2",
+       "look2",
+       "look3"
+      ],
+      "caw": [
+       "caw0",
+       "caw1",
+       "caw2",
+       "caw1",
+       "caw3"
+      ],
+      "hop": [
+       "hop0",
+       "hop1",
+       "hop2",
+       "hop3"
+      ],
+      "walk": [
+       "step0",
+       "step1",
+       "step2",
+       "step3"
+      ],
+      "peck": [
+       "peck0",
+       "peck1",
+       "peck2",
+       "peck1",
+       "peck3"
+      ],
+      "takeoff": [
+       "take0",
+       "take1",
+       "take2",
+       "take3",
+       "take4",
+       "take5"
+      ],
+      "fly": [
+       "fly0",
+       "fly1",
+       "fly2",
+       "fly3",
+       "fly4",
+       "fly5"
+      ],
+      "land": [
+       "land0",
+       "land1",
+       "land2",
+       "land3",
+       "land4",
+       "land5"
+      ],
+      "fall": [
+       "flare",
+       "brace",
+       "flatten",
+       "collapsed"
+      ]
+     },
+     "fps": {
+      "idle": 4,
+      "look": 2.5,
+      "caw": 6,
+      "hop": 9,
+      "walk": 7,
+      "peck": 6,
+      "takeoff": 10,
+      "fly": 12,
+      "land": 10,
+      "fall": 8
+     },
+     "hold_last": [
+      "takeoff",
+      "land",
+      "fall"
+     ],
+     "notes": "Any crow; 13 logical px tall.",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "YARTH-01",
+       "rect": [
+        41,
+        51,
+        300,
+        276
+       ]
+      },
+      {
+       "name": "idle1",
+       "source": "YARTH-01",
+       "rect": [
+        398,
+        47,
+        290,
+        279
+       ]
+      },
+      {
+       "name": "idle2",
+       "source": "YARTH-01",
+       "rect": [
+        758,
+        39,
+        280,
+        288
+       ]
+      },
+      {
+       "name": "idle3",
+       "source": "YARTH-01",
+       "rect": [
+        1111,
+        54,
+        293,
+        272
+       ]
+      },
+      {
+       "name": "look0",
+       "source": "YARTH-01",
+       "rect": [
+        41,
+        409,
+        301,
+        280
+       ]
+      },
+      {
+       "name": "look1",
+       "source": "YARTH-01",
+       "rect": [
+        398,
+        404,
+        276,
+        284
+       ]
+      },
+      {
+       "name": "look2",
+       "source": "YARTH-01",
+       "rect": [
+        757,
+        404,
+        266,
+        285
+       ]
+      },
+      {
+       "name": "look3",
+       "source": "YARTH-01",
+       "rect": [
+        1112,
+        407,
+        292,
+        281
+       ]
+      },
+      {
+       "name": "caw0",
+       "source": "YARTH-01",
+       "rect": [
+        41,
+        770,
+        297,
+        280
+       ]
+      },
+      {
+       "name": "caw1",
+       "source": "YARTH-01",
+       "rect": [
+        400,
+        769,
+        293,
+        281
+       ]
+      },
+      {
+       "name": "caw2",
+       "source": "YARTH-01",
+       "rect": [
+        755,
+        751,
+        287,
+        299
+       ]
+      },
+      {
+       "name": "caw3",
+       "source": "YARTH-01",
+       "rect": [
+        1110,
+        773,
+        296,
+        276
+       ]
+      },
+      {
+       "name": "hop0",
+       "source": "YARTH-02",
+       "rect": [
+        40,
+        63,
+        305,
+        266
+       ]
+      },
+      {
+       "name": "hop1",
+       "source": "YARTH-02",
+       "rect": [
+        379,
+        101,
+        331,
+        227
+       ]
+      },
+      {
+       "name": "hop2",
+       "source": "YARTH-02",
+       "rect": [
+        740,
+        46,
+        324,
+        241
+       ],
+       "lift": 2
+      },
+      {
+       "name": "hop3",
+       "source": "YARTH-02",
+       "rect": [
+        1097,
+        84,
+        333,
+        244
+       ]
+      },
+      {
+       "name": "step0",
+       "source": "YARTH-02",
+       "rect": [
+        33,
+        421,
+        315,
+        268
+       ]
+      },
+      {
+       "name": "step1",
+       "source": "YARTH-02",
+       "rect": [
+        378,
+        415,
+        326,
+        273
+       ]
+      },
+      {
+       "name": "step2",
+       "source": "YARTH-02",
+       "rect": [
+        736,
+        413,
+        321,
+        276
+       ]
+      },
+      {
+       "name": "step3",
+       "source": "YARTH-02",
+       "rect": [
+        1110,
+        413,
+        322,
+        275
+       ]
+      },
+      {
+       "name": "peck0",
+       "source": "YARTH-02",
+       "rect": [
+        30,
+        798,
+        303,
+        252
+       ]
+      },
+      {
+       "name": "peck1",
+       "source": "YARTH-02",
+       "rect": [
+        380,
+        836,
+        312,
+        214
+       ]
+      },
+      {
+       "name": "peck2",
+       "source": "YARTH-02",
+       "rect": [
+        722,
+        833,
+        311,
+        217
+       ]
+      },
+      {
+       "name": "peck3",
+       "source": "YARTH-02",
+       "rect": [
+        1101,
+        778,
+        314,
+        272
+       ]
+      },
+      {
+       "name": "take0",
+       "source": "YARTH-03",
+       "rect": [
+        64,
+        160,
+        360,
+        303
+       ]
+      },
+      {
+       "name": "take1",
+       "source": "YARTH-03",
+       "rect": [
+        528,
+        190,
+        455,
+        270
+       ]
+      },
+      {
+       "name": "take2",
+       "source": "YARTH-03",
+       "rect": [
+        1067,
+        21,
+        395,
+        423
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "take3",
+       "source": "YARTH-03",
+       "rect": [
+        24,
+        648,
+        436,
+        332
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "take4",
+       "source": "YARTH-03",
+       "rect": [
+        531,
+        514,
+        409,
+        372
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "take5",
+       "source": "YARTH-03",
+       "rect": [
+        995,
+        586,
+        509,
+        288
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "fly0",
+       "source": "YARTH-04",
+       "rect": [
+        38,
+        35,
+        427,
+        346
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "fly1",
+       "source": "YARTH-04",
+       "rect": [
+        521,
+        236,
+        434,
+        237
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "fly2",
+       "source": "YARTH-04",
+       "rect": [
+        1017,
+        236,
+        490,
+        207
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "fly3",
+       "source": "YARTH-04",
+       "rect": [
+        21,
+        685,
+        446,
+        273
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "fly4",
+       "source": "YARTH-04",
+       "rect": [
+        532,
+        622,
+        435,
+        195
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "fly5",
+       "source": "YARTH-04",
+       "rect": [
+        1053,
+        561,
+        433,
+        256
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "land0",
+       "source": "YARTH-05",
+       "rect": [
+        29,
+        209,
+        488,
+        222
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "land1",
+       "source": "YARTH-05",
+       "rect": [
+        538,
+        231,
+        455,
+        238
+       ],
+       "anchor": "centroid",
+       "lift": 11
+      },
+      {
+       "name": "land2",
+       "source": "YARTH-05",
+       "rect": [
+        1067,
+        46,
+        412,
+        391
+       ],
+       "lift": 2
+      },
+      {
+       "name": "land3",
+       "source": "YARTH-05",
+       "rect": [
+        56,
+        571,
+        431,
+        364
+       ]
+      },
+      {
+       "name": "land4",
+       "source": "YARTH-05",
+       "rect": [
+        562,
+        656,
+        418,
+        272
+       ]
+      },
+      {
+       "name": "land5",
+       "source": "YARTH-05",
+       "rect": [
+        1069,
+        639,
+        401,
+        289
+       ]
+      },
+      {
+       "name": "stretch",
+       "source": "YARTH-06",
+       "rect": [
+        29,
+        106,
+        383,
+        286
+       ]
+      },
+      {
+       "name": "crouch",
+       "source": "YARTH-06",
+       "rect": [
+        473,
+        153,
+        358,
+        240
+       ]
+      },
+      {
+       "name": "flare",
+       "source": "YARTH-06",
+       "rect": [
+        907,
+        104,
+        397,
+        288
+       ]
+      },
+      {
+       "name": "upright",
+       "source": "YARTH-06",
+       "rect": [
+        1360,
+        100,
+        377,
+        292
+       ]
+      },
+      {
+       "name": "cower",
+       "source": "YARTH-06",
+       "rect": [
+        35,
+        625,
+        368,
+        188
+       ]
+      },
+      {
+       "name": "brace",
+       "source": "YARTH-06",
+       "rect": [
+        468,
+        585,
+        396,
+        227
+       ]
+      },
+      {
+       "name": "flatten",
+       "source": "YARTH-06",
+       "rect": [
+        907,
+        657,
+        380,
+        155
+       ]
+      },
+      {
+       "name": "collapsed",
+       "source": "YARTH-06",
+       "rect": [
+        1347,
+        677,
+        399,
+        135
+       ]
+      }
+     ]
+    },
+    "yarth": {
+     "source_scales": {
+      "YARTH-07": 0.03595,
+      "YARTH-08": 0.03595
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "crow__idle0",
+       "crow__idle0",
+       "crow__idle0",
+       "crow__idle0",
+       "crow__idle1",
+       "crow__idle2",
+       "crow__idle3",
+       "crow__idle2"
+      ],
+      "look": [
+       "crow__look0",
+       "crow__look1",
+       "crow__look2",
+       "crow__look2",
+       "crow__look3"
+      ],
+      "caw": [
+       "crow__caw0",
+       "crow__caw1",
+       "crow__caw2",
+       "crow__caw1",
+       "crow__caw3"
+      ],
+      "hop": [
+       "crow__hop0",
+       "crow__hop1",
+       "crow__hop2",
+       "crow__hop3"
+      ],
+      "walk": [
+       "crow__step0",
+       "crow__step1",
+       "crow__step2",
+       "crow__step3"
+      ],
+      "peck": [
+       "crow__peck0",
+       "crow__peck1",
+       "crow__peck2",
+       "crow__peck1",
+       "crow__peck3"
+      ],
+      "takeoff": [
+       "crow__take0",
+       "crow__take1",
+       "crow__take2",
+       "crow__take3",
+       "crow__take4",
+       "crow__take5"
+      ],
+      "fly": [
+       "crow__fly0",
+       "crow__fly1",
+       "crow__fly2",
+       "crow__fly3",
+       "crow__fly4",
+       "crow__fly5"
+      ],
+      "land": [
+       "crow__land0",
+       "crow__land1",
+       "crow__land2",
+       "crow__land3",
+       "crow__land4",
+       "crow__land5"
+      ],
+      "fall": [
+       "crow__flare",
+       "crow__brace",
+       "crow__flatten",
+       "crow__collapsed"
+      ],
+      "form": [
+       "form0",
+       "form1",
+       "form2",
+       "form3",
+       "form4"
+      ],
+      "dissolve": [
+       "form4",
+       "form3",
+       "form2",
+       "form1",
+       "form0"
+      ],
+      "speak": [
+       "grin",
+       "stare",
+       "maw",
+       "grin"
+      ],
+      "stare": [
+       "stare",
+       "front",
+       "tilt",
+       "front"
+      ]
+     },
+     "fps": {
+      "idle": 4,
+      "look": 2.5,
+      "caw": 6,
+      "hop": 9,
+      "walk": 7,
+      "peck": 6,
+      "takeoff": 10,
+      "fly": 12,
+      "land": 10,
+      "fall": 8,
+      "form": 7,
+      "dissolve": 8,
+      "speak": 5,
+      "stare": 1.5
+     },
+     "hold_last": [
+      "takeoff",
+      "land",
+      "fall",
+      "form",
+      "dissolve"
+     ],
+     "notes": "Yarth: every crow drawing, and his own. The human teeth are approved and stay.",
+     "frames": [
+      {
+       "name": "stare",
+       "source": "YARTH-07",
+       "rect": [
+        34,
+        82,
+        436,
+        365
+       ]
+      },
+      {
+       "name": "front",
+       "source": "YARTH-07",
+       "rect": [
+        546,
+        78,
+        375,
+        369
+       ]
+      },
+      {
+       "name": "tilt",
+       "source": "YARTH-07",
+       "rect": [
+        1058,
+        81,
+        400,
+        366
+       ]
+      },
+      {
+       "name": "grin",
+       "source": "YARTH-07",
+       "rect": [
+        34,
+        591,
+        440,
+        368
+       ]
+      },
+      {
+       "name": "maw",
+       "source": "YARTH-07",
+       "rect": [
+        546,
+        576,
+        423,
+        383
+       ]
+      },
+      {
+       "name": "bow",
+       "source": "YARTH-07",
+       "rect": [
+        1058,
+        593,
+        399,
+        366
+       ]
+      },
+      {
+       "name": "form0",
+       "source": "YARTH-08",
+       "rect": [
+        19,
+        251,
+        470,
+        204
+       ],
+       "keep": "none"
+      },
+      {
+       "name": "form1",
+       "source": "YARTH-08",
+       "rect": [
+        548,
+        44,
+        417,
+        411
+       ],
+       "keep": "none"
+      },
+      {
+       "name": "form2",
+       "source": "YARTH-08",
+       "rect": [
+        1040,
+        22,
+        474,
+        429
+       ],
+       "keep": "none"
+      },
+      {
+       "name": "form3",
+       "source": "YARTH-08",
+       "rect": [
+        11,
+        523,
+        476,
+        433
+       ],
+       "keep": "none"
+      },
+      {
+       "name": "form4",
+       "source": "YARTH-08",
+       "rect": [
+        520,
+        534,
+        480,
+        430
+       ],
+       "keep": "none"
+      },
+      {
+       "name": "form5",
+       "source": "YARTH-08",
+       "rect": [
+        1031,
+        532,
+        505,
+        422
+       ],
+       "keep": "none",
+       "anchor_px": [
+        250,
+        412
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "yarth_fx",
+   "atlas": "art/atlases/prototype/yarth_fx_atlas.webp",
+   "json": "art/atlases/prototype/yarth_fx.json",
+   "im": 75,
+   "density": 4,
+   "native_max": 6,
+   "notes": "Feathers, black smoke, the seal on the floor in three states, and what is seen when he looks in.",
+   "pieces": [
+    {
+     "id": "yfx_feather0",
+     "source": "YARTH-09",
+     "rect": [
+      62,
+      56,
+      339,
+      259
+     ],
+     "scale": 0.02,
+     "role": "fx"
+    },
+    {
+     "id": "yfx_feather1",
+     "source": "YARTH-09",
+     "rect": [
+      459,
+      96,
+      270,
+      199
+     ],
+     "scale": 0.02,
+     "role": "fx"
+    },
+    {
+     "id": "yfx_feather2",
+     "source": "YARTH-09",
+     "rect": [
+      874,
+      66,
+      221,
+      231
+     ],
+     "scale": 0.02,
+     "role": "fx"
+    },
+    {
+     "id": "yfx_feather3",
+     "source": "YARTH-09",
+     "rect": [
+      1185,
+      79,
+      289,
+      242
+     ],
+     "scale": 0.02,
+     "role": "fx"
+    },
+    {
+     "id": "yfx_wisp0",
+     "source": "YARTH-09",
+     "rect": [
+      87,
+      343,
+      225,
+      321
+     ],
+     "scale": 0.1,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_wisp1",
+     "source": "YARTH-09",
+     "rect": [
+      406,
+      394,
+      317,
+      244
+     ],
+     "scale": 0.1,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_wisp2",
+     "source": "YARTH-09",
+     "rect": [
+      779,
+      444,
+      365,
+      149
+     ],
+     "scale": 0.1,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_wisp3",
+     "source": "YARTH-09",
+     "rect": [
+      1175,
+      379,
+      335,
+      251
+     ],
+     "scale": 0.1,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_pool",
+     "source": "YARTH-09",
+     "rect": [
+      28,
+      852,
+      345,
+      87
+     ],
+     "scale": 0.13,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_erupt",
+     "source": "YARTH-09",
+     "rect": [
+      407,
+      761,
+      345,
+      191
+     ],
+     "scale": 0.13,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_column",
+     "source": "YARTH-09",
+     "rect": [
+      826,
+      665,
+      279,
+      326
+     ],
+     "scale": 0.13,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_scatter",
+     "source": "YARTH-09",
+     "rect": [
+      1200,
+      690,
+      290,
+      290
+     ],
+     "scale": 0.09,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_seal_soap",
+     "source": "YARTH-10",
+     "rect": [
+      12,
+      3,
+      687,
+      238
+     ],
+     "scale": 0.117,
+     "role": "decal",
+     "keep": "canvas"
+    },
+    {
+     "id": "yfx_seal_blood",
+     "source": "YARTH-10",
+     "rect": [
+      736,
+      3,
+      687,
+      238
+     ],
+     "scale": 0.117,
+     "role": "decal",
+     "keep": "canvas"
+    },
+    {
+     "id": "yfx_seal_dark",
+     "source": "YARTH-10",
+     "rect": [
+      1462,
+      3,
+      687,
+      238
+     ],
+     "scale": 0.117,
+     "role": "decal",
+     "keep": "canvas"
+    },
+    {
+     "id": "yfx_crack",
+     "source": "YARTH-11",
+     "rect": [
+      63,
+      136,
+      401,
+      239
+     ],
+     "scale": 0.3,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_rift",
+     "source": "YARTH-11",
+     "rect": [
+      528,
+      16,
+      474,
+      478
+     ],
+     "scale": 0.3,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_outline",
+     "source": "YARTH-11",
+     "rect": [
+      1052,
+      81,
+      460,
+      342
+     ],
+     "scale": 0.3,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_burst",
+     "source": "YARTH-11",
+     "rect": [
+      26,
+      535,
+      430,
+      438
+     ],
+     "scale": 0.3,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_shards",
+     "source": "YARTH-11",
+     "rect": [
+      538,
+      549,
+      462,
+      441
+     ],
+     "scale": 0.3,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "yfx_splinters",
+     "source": "YARTH-11",
+     "rect": [
+      1040,
+      520,
+      460,
+      460
+     ],
+     "scale": 0.3,
+     "role": "fx",
+     "keep": "none"
+    }
+   ]
+  }
+ ]
+}

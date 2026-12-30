@@ -1,0 +1,691 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "ac",
+ "density": 4,
+ "library": "art/sheets/act2_approved/ac",
+ "_notes": "Batch AC: 9 boards.",
+ "sources": {
+  "AC-05": {
+   "path": "art/source/act2_approved_2026_12_30/originals/ac/AC-05.png",
+   "sha256": "0b7270dff13497819eac9cc8b7ee03769c8ef202e1f4c9bee663afe794df11ac",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AC-06": {
+   "path": "art/source/act2_approved_2026_12_30/originals/ac/AC-06.png",
+   "sha256": "58998ecdc66e96efb60825a2fbb24128d6cbffc57a7243fed6bc267eb51e5a25",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AC-07": {
+   "path": "art/source/act2_approved_2026_12_30/originals/ac/AC-07.png",
+   "sha256": "0165d0c7d941c5c02cfda27063b21053756e4b29b9d049bfa1ddf7f70479e820",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AC-01": {
+   "path": "art/source/act2_approved_2026_12_30/originals/ac/AC-01.png",
+   "sha256": "d6b896c9cd0f49d98fbb19960338ec7273085e483ce27b993f6c5afc28a21203",
+   "matte": "none"
+  },
+  "AC-08": {
+   "path": "art/source/act2_approved_2026_12_30/originals/ac/AC-08.png",
+   "sha256": "c43e8bd1c5369e47a5faeb8a69768ee3826989bd036fbcec4b6cc126be2b8b3a",
+   "matte": "none"
+  },
+  "AC-02": {
+   "path": "art/source/act2_approved_2026_12_30/originals/ac/AC-02.png",
+   "sha256": "c81656385a7e558370044c519c6cbff7699436a1bb484658e55323798c0af6ce",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AC-03": {
+   "path": "art/source/act2_approved_2026_12_30/originals/ac/AC-03.png",
+   "sha256": "e0d0195efe7c935f491dfc31aa5f565ccbde03085e4c92752e566da8c5b37177",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AC-04": {
+   "path": "art/sheets/act2_approved/derived/ac04_damage.png",
+   "sha256": "8d77eeca746bc40eb3f33e6e16c0bb7f3a02e4878e6b38281beb7e296a5bb7ca",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  },
+  "AC-09": {
+   "path": "art/source/act2_approved_2026_12_30/originals/ac/AC-09.png",
+   "sha256": "63dc682bb24e52af40237a013254b546142bcec0ce86b5862756ff4ca34ef299",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "ac_cast",
+   "atlas": "art/atlases/prototype/ac_cast_atlas.webp",
+   "meta_id": "ac_cast",
+   "cell": [
+    84,
+    78
+   ],
+   "anchor": [
+    42,
+    72
+   ],
+   "density": 5,
+   "cols": 9,
+   "lazy_levels": [],
+   "notes": "",
+   "characters": {
+    "alex_ac": {
+     "source_scales": {
+      "AC-05": 0.12473,
+      "AC-06": 0.12473
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "hands_on_knees"
+      ],
+      "draw": [
+       "draw"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "draw": 1
+     },
+     "notes": "Alex alone in the chamber.",
+     "frames": [
+      {
+       "name": "lie",
+       "source": "AC-05",
+       "rect": [
+        24,
+        177,
+        459,
+        166
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "head_in_hands",
+       "source": "AC-05",
+       "rect": [
+        636,
+        60,
+        290,
+        393
+       ]
+      },
+      {
+       "name": "recoil",
+       "source": "AC-05",
+       "rect": [
+        1121,
+        25,
+        333,
+        435
+       ]
+      },
+      {
+       "name": "lean_sink",
+       "source": "AC-05",
+       "rect": [
+        130,
+        480,
+        248,
+        527
+       ]
+      },
+      {
+       "name": "hands_on_knees",
+       "source": "AC-05",
+       "rect": [
+        631,
+        525,
+        264,
+        461
+       ]
+      },
+      {
+       "name": "kneel_head",
+       "source": "AC-05",
+       "rect": [
+        1095,
+        601,
+        347,
+        381
+       ]
+      },
+      {
+       "name": "vial",
+       "source": "AC-06",
+       "rect": [
+        124,
+        65,
+        294,
+        430
+       ]
+      },
+      {
+       "name": "vial_low",
+       "source": "AC-06",
+       "rect": [
+        643,
+        50,
+        283,
+        444
+       ]
+      },
+      {
+       "name": "reach",
+       "source": "AC-06",
+       "rect": [
+        1133,
+        16,
+        266,
+        485
+       ]
+      },
+      {
+       "name": "draw",
+       "source": "AC-06",
+       "rect": [
+        85,
+        637,
+        373,
+        350
+       ],
+       "scale": 0.8661417322834646
+      },
+      {
+       "name": "kneel_offer",
+       "source": "AC-06",
+       "rect": [
+        612,
+        543,
+        295,
+        443
+       ],
+       "scale": 0.8661417322834646
+      },
+      {
+       "name": "crouch_offer",
+       "source": "AC-06",
+       "rect": [
+        1066,
+        577,
+        402,
+        413
+       ],
+       "scale": 0.8661417322834646
+      }
+     ]
+    },
+    "alex_crow": {
+     "source_scales": {
+      "AC-07": 0.1372
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "stand",
+       "stand",
+       "stand",
+       "heed"
+      ],
+      "ride": [
+       "ride",
+       "push",
+       "ride"
+      ],
+      "skate": [
+       "push",
+       "ride",
+       "ride",
+       "ride"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "ride": 2,
+      "skate": 3
+     },
+     "notes": "Alex with Yarth on his shoulder: the crow is part of the drawing, so hide the other one.",
+     "frames": [
+      {
+       "name": "stand",
+       "source": "AC-07",
+       "rect": [
+        161,
+        16,
+        192,
+        481
+       ]
+      },
+      {
+       "name": "heed",
+       "source": "AC-07",
+       "rect": [
+        655,
+        23,
+        193,
+        475
+       ]
+      },
+      {
+       "name": "walk",
+       "source": "AC-07",
+       "rect": [
+        1090,
+        19,
+        312,
+        480
+       ]
+      },
+      {
+       "name": "ride",
+       "source": "AC-07",
+       "rect": [
+        115,
+        534,
+        291,
+        462
+       ]
+      },
+      {
+       "name": "push",
+       "source": "AC-07",
+       "rect": [
+        511,
+        536,
+        399,
+        455
+       ]
+      },
+      {
+       "name": "sit",
+       "source": "AC-07",
+       "rect": [
+        1131,
+        554,
+        302,
+        444
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "ac_kit",
+   "atlas": "art/atlases/prototype/ac_kit_atlas.webp",
+   "json": "art/atlases/prototype/ac_kit.json",
+   "im": 78,
+   "density": 4,
+   "native_max": 6,
+   "notes": "The private chamber (AC-01, AC-02), the mirror in four states, damage, and the skatepark at night.",
+   "pieces": [
+    {
+     "id": "ac_plate",
+     "source": "AC-01",
+     "rect": [
+      0,
+      0,
+      1672,
+      941
+     ],
+     "scale": 0.25478,
+     "role": "plate",
+     "keep": "canvas"
+    },
+    {
+     "id": "ac_park_plate",
+     "source": "AC-08",
+     "rect": [
+      0,
+      0,
+      2172,
+      724
+     ],
+     "scale": 0.5,
+     "role": "plate",
+     "keep": "canvas"
+    },
+    {
+     "id": "ac_bed",
+     "source": "AC-02",
+     "rect": [
+      24,
+      120,
+      585,
+      316
+     ],
+     "scale": 0.14,
+     "role": "furniture"
+    },
+    {
+     "id": "ac_chair",
+     "source": "AC-02",
+     "rect": [
+      695,
+      42,
+      288,
+      442
+     ],
+     "scale": 0.092,
+     "role": "furniture"
+    },
+    {
+     "id": "ac_sink",
+     "source": "AC-02",
+     "rect": [
+      1153,
+      69,
+      303,
+      370
+     ],
+     "scale": 0.115,
+     "role": "furniture"
+    },
+    {
+     "id": "ac_mirror",
+     "source": "AC-02",
+     "rect": [
+      130,
+      522,
+      288,
+      451
+     ],
+     "scale": 0.115,
+     "role": "furniture"
+    },
+    {
+     "id": "ac_soap",
+     "source": "AC-02",
+     "rect": [
+      568,
+      620,
+      416,
+      295
+     ],
+     "scale": 0.013,
+     "role": "furniture"
+    },
+    {
+     "id": "ac_table",
+     "source": "AC-02",
+     "rect": [
+      1101,
+      596,
+      359,
+      351
+     ],
+     "scale": 0.088,
+     "role": "furniture"
+    },
+    {
+     "id": "ac_mirror_alex",
+     "source": "AC-03",
+     "rect": [
+      13,
+      50,
+      418,
+      781
+     ],
+     "scale": 0.0675,
+     "role": "prop",
+     "pair": "mirror"
+    },
+    {
+     "id": "ac_mirror_antlers",
+     "source": "AC-03",
+     "rect": [
+      456,
+      50,
+      418,
+      781
+     ],
+     "scale": 0.0675,
+     "role": "prop",
+     "pair": "mirror"
+    },
+    {
+     "id": "ac_mirror_wolf",
+     "source": "AC-03",
+     "rect": [
+      900,
+      50,
+      418,
+      781
+     ],
+     "scale": 0.0675,
+     "role": "prop",
+     "pair": "mirror"
+    },
+    {
+     "id": "ac_mirror_fading",
+     "source": "AC-03",
+     "rect": [
+      1344,
+      50,
+      418,
+      781
+     ],
+     "scale": 0.0675,
+     "role": "prop",
+     "pair": "mirror"
+    },
+    {
+     "id": "ac_crack_a",
+     "source": "AC-04",
+     "rect": [
+      50,
+      67,
+      327,
+      315
+     ],
+     "scale": 0.16,
+     "role": "decal",
+     "keep": "none"
+    },
+    {
+     "id": "ac_crack_b",
+     "source": "AC-04",
+     "rect": [
+      466,
+      56,
+      398,
+      373
+     ],
+     "scale": 0.16,
+     "role": "decal",
+     "keep": "none"
+    },
+    {
+     "id": "ac_gouges",
+     "source": "AC-04",
+     "rect": [
+      936,
+      75,
+      329,
+      342
+     ],
+     "scale": 0.16,
+     "role": "decal",
+     "keep": "none"
+    },
+    {
+     "id": "ac_crack_c",
+     "source": "AC-04",
+     "rect": [
+      1347,
+      40,
+      401,
+      374
+     ],
+     "scale": 0.16,
+     "role": "decal",
+     "keep": "none"
+    },
+    {
+     "id": "ac_rubble",
+     "source": "AC-04",
+     "rect": [
+      36,
+      616,
+      375,
+      174
+     ],
+     "scale": 0.12,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "ac_chunks",
+     "source": "AC-04",
+     "rect": [
+      500,
+      480,
+      280,
+      340
+     ],
+     "scale": 0.1,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "ac_dust",
+     "source": "AC-04",
+     "rect": [
+      900,
+      510,
+      380,
+      300
+     ],
+     "scale": 0.2,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "ac_pebbles",
+     "source": "AC-04",
+     "rect": [
+      1370,
+      550,
+      340,
+      210
+     ],
+     "scale": 0.1,
+     "role": "fx",
+     "keep": "none"
+    },
+    {
+     "id": "ac_rail",
+     "source": "AC-09",
+     "rect": [
+      41,
+      225,
+      361,
+      89
+     ],
+     "scale": 0.185,
+     "role": "prop"
+    },
+    {
+     "id": "ac_rail_down",
+     "source": "AC-09",
+     "rect": [
+      481,
+      176,
+      365,
+      150
+     ],
+     "scale": 0.185,
+     "role": "prop"
+    },
+    {
+     "id": "ac_ledge",
+     "source": "AC-09",
+     "rect": [
+      912,
+      221,
+      398,
+      87
+     ],
+     "scale": 0.185,
+     "role": "prop"
+    },
+    {
+     "id": "ac_steps",
+     "source": "AC-09",
+     "rect": [
+      1362,
+      185,
+      386,
+      129
+     ],
+     "scale": 0.185,
+     "role": "prop"
+    },
+    {
+     "id": "ac_ramp",
+     "source": "AC-09",
+     "rect": [
+      19,
+      611,
+      404,
+      124
+     ],
+     "scale": 0.185,
+     "role": "prop"
+    },
+    {
+     "id": "ac_quarter_pipe",
+     "source": "AC-09",
+     "rect": [
+      470,
+      565,
+      380,
+      185
+     ],
+     "scale": 0.185,
+     "role": "prop"
+    },
+    {
+     "id": "ac_funbox",
+     "source": "AC-09",
+     "rect": [
+      897,
+      628,
+      428,
+      92
+     ],
+     "scale": 0.185,
+     "role": "prop"
+    },
+    {
+     "id": "ac_bench",
+     "source": "AC-09",
+     "rect": [
+      1363,
+      591,
+      383,
+      157
+     ],
+     "scale": 0.185,
+     "role": "prop"
+    }
+   ]
+  }
+ ]
+}
