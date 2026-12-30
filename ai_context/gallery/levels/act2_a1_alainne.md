@@ -2,7 +2,69 @@
 
 `act2_a1_alainne` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a1_alainne.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928843232)** (10.2 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52685614880/artifacts/18213763020)** (9.9 MB, until 29 Jan 2027)
+
+<a id="act2-a1-alainne-a1-road"></a>
+
+## The road south
+
+Room `a1_road` · changed 30 Dec 2026
+
+On arrival
+
+![The road south, On arrival](../thumbs/act2_a1_alainne/a1_road.webp)
+
+<details><summary>Whole room</summary>
+
+![The road south, whole room](../../previews/rooms/act2_a1_alainne__a1_road.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-road-encounter-a1-q1-bandits"></a>
+
+### a1_q1_bandits (bandit, brigand, highwayman, poacher)
+
+Encounter `a1_q1_bandits` · changed 29 Dec 2026
+
+Encounter
+
+![a1_q1_bandits (bandit, brigand, highwayman, poacher), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q1_bandits.webp)
+
+<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-after"></a>
+
+### 11: what am I?
+
+Cinematic `cine_a2_a1_q1_after` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: what am I?, Cinematic 1/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--1.webp)
+
+Cinematic 2/3
+
+![11: what am I?, Cinematic 2/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--2.webp)
+
+Cinematic 3/3
+
+![11: what am I?, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--3.webp)
+
+<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven"></a>
+
+### 11: seven minds
+
+Cinematic `cine_a2_a1_q1_seven` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: seven minds, Cinematic 1/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--1.webp)
+
+Cinematic 2/3
+
+![11: seven minds, Cinematic 2/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--2.webp)
+
+Cinematic 3/3
+
+![11: seven minds, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--3.webp)
 
 <a id="act2-a1-alainne-a1-orepath"></a>
 
@@ -39,60 +101,6 @@ Encounter `a1_q4_beast` · changed 26 Dec 2026
 Encounter
 
 ![a1_q4_beast (stoneback), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q4_beast.webp)
-
-<a id="act2-a1-alainne-a1-road"></a>
-
-## The road south
-
-Room `a1_road` · changed 26 Dec 2026
-
-On arrival
-
-![The road south, On arrival](../thumbs/act2_a1_alainne/a1_road.webp)
-
-<details><summary>Whole room</summary>
-
-![The road south, whole room](../../previews/rooms/act2_a1_alainne__a1_road.webp)
-
-</details>
-
-<a id="act2-a1-alainne-a1-road-encounter-a1-q1-bandits"></a>
-
-### a1_q1_bandits (bandit, brigand, highwayman, poacher)
-
-Encounter `a1_q1_bandits` · changed 29 Dec 2026
-
-Encounter
-
-![a1_q1_bandits (bandit, brigand, highwayman, poacher), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q1_bandits.webp)
-
-<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-after"></a>
-
-### A1: What am I?
-
-Cinematic `cine_a2_a1_q1_after` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A1: What am I?, Cinematic 1/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--1.webp)
-
-Cinematic 2/2
-
-![A1: What am I?, Cinematic 2/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--2.webp)
-
-<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven"></a>
-
-### A1: Seven minds
-
-Cinematic `cine_a2_a1_q1_seven` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A1: Seven minds, Cinematic 1/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--1.webp)
-
-Cinematic 2/2
-
-![A1: Seven minds, Cinematic 2/2](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--2.webp)
 
 <a id="act2-a1-alainne-a1-room"></a>
 

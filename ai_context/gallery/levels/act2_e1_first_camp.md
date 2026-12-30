@@ -2,13 +2,13 @@
 
 `act2_e1_first_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e1_first_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18212317839)** (14.8 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52685614880/artifacts/18214530677)** (16.0 MB, until 29 Jan 2027)
 
 <a id="act2-e1-first-camp-e1-road"></a>
 
 ## Forest road
 
-Room `e1_road` · changed 26 Dec 2026
+Room `e1_road` · changed 30 Dec 2026
 
 On arrival
 
@@ -32,31 +32,91 @@ Encounter
 
 <a id="act2-e1-first-camp-e1-road-cinematic-cine-a2-e1-arrival"></a>
 
-### E1: arrival
+### 11: the crow has found our heralds
 
-Cinematic `cine_a2_e1_arrival` · changed 26 Dec 2026
+Cinematic `cine_a2_e1_arrival` · changed 30 Dec 2026
 
-Cinematic 1/2
+Cinematic 1/3
 
-![E1: arrival, Cinematic 1/2](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--1.webp)
+![11: the crow has found our heralds, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--1.webp)
 
-Cinematic 2/2
+Cinematic 2/3
 
-![E1: arrival, Cinematic 2/2](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--2.webp)
+![11: the crow has found our heralds, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--2.webp)
+
+Cinematic 3/3
+
+![11: the crow has found our heralds, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--3.webp)
 
 <a id="act2-e1-first-camp-e1-road-cinematic-cine-a2-e1-q0-rainoc"></a>
 
-### E1: The man in the black coat
+### 11: another warlock
 
-Cinematic `cine_a2_e1_q0_rainoc` · changed 26 Dec 2026
+Cinematic `cine_a2_e1_q0_rainoc` · changed 30 Dec 2026
 
-Cinematic 1/2
+Cinematic 1/3
 
-![E1: The man in the black coat, Cinematic 1/2](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--1.webp)
+![11: another warlock, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--1.webp)
 
-Cinematic 2/2
+Cinematic 2/3
 
-![E1: The man in the black coat, Cinematic 2/2](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--2.webp)
+![11: another warlock, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--2.webp)
+
+Cinematic 3/3
+
+![11: another warlock, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--3.webp)
+
+<a id="act2-e1-first-camp-e1-camp"></a>
+
+## First Camp: clearing
+
+Room `e1_camp` · changed 30 Dec 2026
+
+On arrival
+
+![First Camp: clearing, On arrival](../thumbs/act2_e1_first_camp/e1_camp.webp)
+
+<details><summary>Whole room</summary>
+
+![First Camp: clearing, whole room](../../previews/rooms/act2_e1_first_camp__e1_camp.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp"></a>
+
+### 11: a consolation prize
+
+Cinematic `cine_a2_e1_q0_camp` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: a consolation prize, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--1.webp)
+
+Cinematic 2/3
+
+![11: a consolation prize, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--2.webp)
+
+Cinematic 3/3
+
+![11: a consolation prize, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--3.webp)
+
+<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk"></a>
+
+### 11: then what's stopping you?
+
+Cinematic `cine_a2_e1_q0_talk` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: then what's stopping you?, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--1.webp)
+
+Cinematic 2/3
+
+![11: then what's stopping you?, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--2.webp)
+
+Cinematic 3/3
+
+![11: then what's stopping you?, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--3.webp)
 
 <a id="act2-e1-first-camp-e1-wreck"></a>
 
@@ -161,22 +221,6 @@ Encounter `e1_q5_phantoms` · changed 29 Dec 2026
 Encounter
 
 ![e1_q5_phantoms (whisperer), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q5_phantoms.webp)
-
-<a id="act2-e1-first-camp-e1-camp"></a>
-
-## First Camp: clearing
-
-Room `e1_camp` · changed 26 Dec 2026
-
-On arrival
-
-![First Camp: clearing, On arrival](../thumbs/act2_e1_first_camp/e1_camp.webp)
-
-<details><summary>Whole room</summary>
-
-![First Camp: clearing, whole room](../../previews/rooms/act2_e1_first_camp__e1_camp.webp)
-
-</details>
 
 <a id="act2-e1-first-camp-e1-ground"></a>
 

@@ -26,13 +26,15 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `a1_hunt` | Hunting grounds | 1300×360 |  | a1_fork | 12/2 |  |  |
 | `a1_orepath` | Ore road | 1300×360 |  | a1_fork | 14/5 |  |  |
 | `a1_cave` | Cave | 1100×360 |  | a1_fork | 4/4 |  |  |
-| `a1_road` | The road south | 1500×360 | rose |  | 12/4 |  |  |
+| `a1_road` | The road south | 1500×360 | rose, civ_calais_08, civ_ostet_02, civ_calais_02, civ_ardenne_05, civ_ostet_04, civ_ardenne_02, civ_ostet_01 |  | 12/4 |  |  |
 
 
-## Runtime art loaded for this level (61.17 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (69.23 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 3.28 | not_recorded |
+| `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 4.78 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_fx_kit_atlas.webp` | 4060×770 | 2.13 | not_recorded |
 | `art/atlases/prototype/imp_heraldry_kit_atlas.webp` | 3974×627 | 1.76 | not_recorded |
@@ -97,9 +99,9 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `a2d_a1_hand_b` | 1 | 1 | narrator |  |
 | `a2d_a1_keeper` | 2 | 2 | narrator |  |
 | `a2d_a1_merchant` | 2 | 2 | narrator |  |
-| `a2d_a1_q1_after` | 1 | 2 | narrator |  |
+| `a2d_a1_q1_after` | 15 | 17 | alex, m1_mind, m2_mind, m3_mind, narrator, rose |  |
 | `a2d_a1_q1_ready` | 2 | 4 | narrator |  |
-| `a2d_a1_q1_seven` | 1 | 3 | narrator |  |
+| `a2d_a1_q1_seven` | 39 | 42 | alex, alex_mind, ba, bb, bow, lead, narrator, rose, yarth_mind |  |
 | `a2d_a1_rose` | 2 | 3 | narrator |  |
 | `a2d_a1_rose2` | 1 | 1 | narrator |  |
 | `a2d_a1_smith` | 3 | 3 | narrator |  |

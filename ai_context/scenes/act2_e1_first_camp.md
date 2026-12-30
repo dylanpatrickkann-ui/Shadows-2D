@@ -16,8 +16,8 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `e1_road` | Forest road | 1300×360 |  | e1_camp | 11/3 |  |  |
-| `e1_camp` | First Camp: clearing | 1300×360 | haven_warlock_coat, haven_officer, haven_red_eyed_guard, haven_enlisted_guard | e1_ground, e1_living, e1_fork | 16/1 |  |  |
+| `e1_road` | Forest road | 1300×360 | emera, veraken, civ_calais_04, civ_ardenne_02, civ_ostet_03, haven_warlock_coat | e1_camp | 11/3 |  |  |
+| `e1_camp` | First Camp: clearing | 1300×360 | haven_warlock_coat, haven_officer, haven_warlock_coat, haven_enlisted_guard, emera, veraken | e1_ground, e1_living, e1_fork | 16/3 |  |  |
 | `e1_ground` | Training ground | 1200×360 |  | e1_camp | 12/5 |  |  |
 | `e1_living` | Living quarters | 1000×360 | emera, veraken | e1_camp | 13/3 |  |  |
 | `e1_fork` | Woodland fork | 1100×360 |  | e1_camp, e1_wreck, e1_grove, e1_outskirts | 11/0 |  |  |
@@ -28,15 +28,18 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 | `e1_temple` | Abandoned temple | 1000×360 |  | e1_streets | 3/5 |  |  |
 
 
-## Runtime art loaded for this level (59.72 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (70.43 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 3.02 | not_recorded |
+| `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 1.62 | not_recorded |
+| `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 3.28 | not_recorded |
+| `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 4.78 | not_recorded |
 | `art/atlases/prototype/haven_military_cast_atlas.webp` | 4032×2688 | 1.53 | not_recorded |
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 3977×1440 | 5.68 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 4034×694 | 2.42 | not_recorded |
-| `art/atlases/prototype/imp_military_kit_atlas.webp` | 4072×888 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_parallax_kit_atlas.webp` | 4073×611 | 2.22 | not_recorded |
 | `art/atlases/prototype/imp_ruins_kit_atlas.webp` | 3800×741 | 2.38 | not_recorded |
 | `art/atlases/prototype/imp_set_damage_kit_atlas.webp` | 4092×872 | 2.92 | not_recorded |
@@ -45,6 +48,7 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 3547×276 | 0.82 | not_recorded |
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
+| `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
@@ -61,7 +65,6 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_fort_kit_atlas.webp` |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 30 | `ai_context/previews/environments/imp_kitchen_kit_atlas.webp` |
-| `art/atlases/prototype/imp_military_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_military_kit_atlas.webp` |
 | `art/atlases/prototype/imp_parallax_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_parallax_kit_atlas.webp` |
 | `art/atlases/prototype/imp_ruins_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_ruins_kit_atlas.webp` |
 | `art/atlases/prototype/imp_set_damage_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_damage_kit_atlas.webp` |
@@ -81,11 +84,13 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 
 | id | nodes | lines | speakers | sets flags |
 |---|---|---|---|---|
-| `a2d_e1_arrival` | 1 | 1 | narrator |  |
+| `a2d_e1_arrival` | 43 | 48 | emera, evan, father, narrator, sa, sky_mind, veraken |  |
 | `a2d_e1_case` | 3 | 3 | narrator |  |
 | `a2d_e1_emera` | 1 | 1 | narrator |  |
 | `a2d_e1_mays` | 3 | 3 | narrator |  |
-| `a2d_e1_q0_rainoc` | 1 | 2 | narrator |  |
+| `a2d_e1_q0_camp` | 24 | 29 | case, emera, evan, mays, narrator, rainoc, veraken |  |
+| `a2d_e1_q0_rainoc` | 20 | 22 | cap, emera, evan, evan_mind, narrator, rainoc |  |
+| `a2d_e1_q0_talk` | 23 | 26 | evan, narrator, rainoc |  |
 | `a2d_e1_q1_praise` | 1 | 1 | narrator |  |
 | `a2d_e1_q1_ready` | 2 | 4 | narrator |  |
 | `a2d_e1_quartermaster` | 2 | 2 | narrator |  |
@@ -96,7 +101,7 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_enlisted_guard`, `haven_officer`, `haven_red_eyed_guard`, `haven_warlock_coat`, `veraken`
+`emera`, `evan`, `haven_enlisted_guard`, `haven_officer`, `haven_warlock_coat`, `veraken`
 
 ## Retrieval
 
