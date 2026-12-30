@@ -1,0 +1,242 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_cs_thief_kid",
+ "title": "2.11: the kid",
+ "room": "cs_alley",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cs_thief_kid",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cs_emera"
+  },
+  "boy": {
+   "ref": "npc",
+   "npc": "cs_veraken"
+  },
+  "ga": {
+   "ref": "npc",
+   "npc": "cs_guard_a"
+  },
+  "gb": {
+   "ref": "npc",
+   "npc": "cs_guard_b"
+  }
+ },
+ "poses": {
+  "boy_scout_look_back": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__scout_look_back"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__reach"
+   ],
+   "shadow": true
+  },
+  "boy_scout_alert": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__scout_alert"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 120,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 90,
+    "y": 294,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "boy",
+    "x": 420,
+    "y": 292,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 160,
+    "y": 280,
+    "h": 30,
+    "zoom": 1.9,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 280,
+     "h": 30,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 1.4
+    }
+   },
+   {
+    "hold": 1.2
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_scout_look_back"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n03": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "focus": {
+     "actor": "boy",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_scout_alert"
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ]
+ },
+ "outro": [
+  {
+   "music": {
+    "id": "mus_danger"
+   }
+  },
+  {
+   "shot": {
+    "x": 560,
+    "y": 280,
+    "h": 34,
+    "zoom": 1.7,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": null
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "cs_veraken",
+      "anim": "run"
+     }
+    }
+   ]
+  },
+  {
+   "move": {
+    "actor": "boy",
+    "x": 760,
+    "y": 296,
+    "t": 2.0,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "cs_veraken",
+      "anim": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "hold": 0.1
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": "boy_scout_look_back"
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_cs_thief",
+    "objective": "kid"
+   }
+  },
+  {
+   "objective": "Stop him (U)."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 150,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": ""
+}

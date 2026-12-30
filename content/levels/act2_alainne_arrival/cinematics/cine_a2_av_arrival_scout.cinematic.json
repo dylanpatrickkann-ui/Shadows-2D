@@ -1,0 +1,183 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_av_arrival_scout",
+ "title": "2.08: north-up",
+ "room": "av_edge",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_av_arrival_scout",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "av_rose"
+  }
+ },
+ "poses": {
+  "alex_listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "alex_insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "alex_stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "alex_fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 600,
+    "y": 288,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 640,
+    "y": 280,
+    "h": 40,
+    "zoom": 2,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "prop": {
+    "id": "av_yarth",
+    "visible": true
+   }
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "cues": {
+  "n03": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_listen"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_insist"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   }
+  ],
+  "n09": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   },
+   {
+    "shot": {
+     "x": 900,
+     "y": 250,
+     "h": 60,
+     "zoom": 1.5,
+     "frame_y": 0.4,
+     "move": 2
+    }
+   },
+   {
+    "hold": 1
+   }
+  ],
+  "n10": [
+   {
+    "shot": {
+     "x": 600,
+     "y": 286,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 1.2
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_fists"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_av_arrival",
+    "objective": "scout"
+   }
+  },
+  {
+   "objective": "Go back for Rose."
+  }
+ ],
+ "release": {
+  "x": 600,
+  "y": 288,
+  "face": "left"
+ },
+ "notes": ""
+}

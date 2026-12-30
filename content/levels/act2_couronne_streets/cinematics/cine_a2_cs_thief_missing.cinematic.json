@@ -1,26 +1,516 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_cs_thief_missing",
- "title": "2.11: It's gone",
+ "title": "2.11: in this together",
  "room": "cs_docks",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cs_thief_missing",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cs_emera"
+  }
+ },
+ "poses": {
+  "emera_arm_held": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__arm_held"
+   ],
+   "shadow": true
+  },
+  "evan_hands_up": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__hands_up"
+   ],
+   "shadow": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "emera_fear_hold": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__fear_hold"
+   ],
+   "shadow": true
+  },
+  "evan_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "emera_go_adjust": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__go_adjust"
+   ],
+   "shadow": true
+  },
+  "evan_recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  },
+  "evan_grab": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__grab"
+   ],
+   "shadow": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__reach"
+   ],
+   "shadow": true
+  },
+  "evan_wet": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__wet"
+   ],
+   "shadow": true
+  },
+  "evan_guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "emera_phone_lower": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_lower"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "place": {
+    "actor": "evan",
+    "x": 226,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 276,
+    "y": 296,
+    "face": "left"
+   }
+  },
+  {
+   "focus_between": {
+    "actors": [
+     "evan",
+     "emera"
+    ],
+    "h": 32,
+    "zoom": 2.4,
+    "frame_y": 0.4,
+    "move": 0.6
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "emera_arm_held"
+   }
   },
   {
    "hold": 0.4
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_hands_up"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n06": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_fear_hold"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n07": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   }
+  ],
+  "n08": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_go_adjust"
+    }
+   }
+  ],
+  "n09": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_recoil"
+    }
+   }
+  ],
+  "n11": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_grab"
+    }
+   }
+  ],
+  "n12": [
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n13": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   }
+  ],
+  "n14": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_wet"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "evan",
+      "x": 2,
+      "h": 54
+     },
+     "n": 5,
+     "radius": 6,
+     "t": 2.4,
+     "color": "#ff4a3a"
+    }
+   },
+   {
+    "hold": 0.9
+   }
+  ],
+  "n15": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.6,
+     "frame_y": 0.4,
+     "move": 1.6
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   },
+   {
+    "ambience": {
+     "id": "whispers"
+    }
+   }
+  ],
+  "n16": [
+   {
+    "ambience": {
+     "id": null
+    }
+   },
+   {
+    "hold": 0.8
+   },
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "hold": 1
+   }
+  ],
+  "n17": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_guard"
+    }
+   }
+  ],
+  "n19": [
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "right"
+    }
+   },
+   {
+    "hold": 0.9
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "left"
+    }
+   }
+  ],
+  "n20": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n22": [
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "right"
+    }
+   },
+   {
+    "shot": {
+     "x": 560,
+     "y": 230,
+     "h": 60,
+     "zoom": 1.4,
+     "frame_y": 0.4,
+     "move": 2.2
+    }
+   },
+   {
+    "hold": 1.4
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 1
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ],
+  "n26": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   }
+  ],
+  "n27": [
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_emera",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 316,
+     "y": 296,
+     "t": 0.51,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_emera",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_phone_lower"
+    }
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
   }
  ],
  "end": [
@@ -29,8 +519,18 @@
     "quest": "act2_cs_thief",
     "objective": "missing"
    }
+  },
+  {
+   "objective": "Walk out of the landward gate."
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_cs_thief_missing",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: Veraken bump; Evan and Emera close talk."
+ "release": {
+  "x": 226,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": ""
 }

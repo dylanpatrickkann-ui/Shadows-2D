@@ -193,6 +193,8 @@ Studio preview and the validator read identical data. Legacy cinematics are pass
   `speaker_shots` `{speaker: shot/focus step}` frames the active speaker when the speaker changes on a line with no cue.
 - Ropes (Godot only, 2026-12-29): `rope` (throw, tighten, slacken, cut or remove a rope of the room's `rigging`) and `traverse` (an actor crosses it hand over hand, `from` / `to`
   as shares of its length; hands and ankles follow the rope's own curve). The page steps over both.
+- Drawn magick (Godot only, 2026-12-29): `strokes` draws lines that grow in the air and fade: smoke, a glyph, a tendril (`at`, `lines` as lists of points, `color`, `w`, `draw`, `hold`,
+  `fade`, `sway`, `light`, `flat`; units and defaults in the vocabulary). Dark lines stand among the people, `light` ones shine over them. Whole scenes as text: [screenplay.md](screenplay.md).
 - Compiled away by `tools/cinefx.py`: `enter` (show, place at `from`, move), `leave` (move, hide), `camera_marker`, and
   `"to": "<marker>"` on `walk` / `move` / `place`.
 

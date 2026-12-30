@@ -1,33 +1,145 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_ai_arrival",
- "title": "2.14: arrival",
+ "title": "2.14: bone tired",
  "room": "ai_room",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ai_arrival",
  "actors": {
-  "hero": {
+  "alex": {
    "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "ai_rose"
+  }
+ },
+ "poses": {
+  "alex_kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "rose_down": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__down"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "alex_stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "alex",
+    "x": 610,
+    "y": 282,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_kneel"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 296,
+    "y": 268,
+    "h": 16,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": "rose_down"
+   }
+  },
+  {
+   "shot": {
+    "x": 450,
+    "y": 250,
+    "h": 50,
+    "zoom": 1.6,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "music": {
+    "id": "mus_quiet"
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.6
+   }
+  },
+  {
+   "hold": 1.2
+  },
+  {
+   "focus": {
+    "actor": "alex",
+    "h": 32,
+    "zoom": 2.8,
+    "frame_y": 0.4,
+    "move": 2
+   }
+  },
+  {
+   "hold": 0.8
   }
  ],
+ "cues": {},
  "outro": [
   {
    "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_stand"
+   }
   }
  ],
  "end": [
   {
    "set_flag": "act2_ai_arrived"
+  },
+  {
+   "objective": "Look out of the window."
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_ai_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: inn room at night, window and bed; tentacle helping Rose sit up."
+ "release": {
+  "x": 600,
+  "y": 282,
+  "face": "left"
+ },
+ "notes": "Art missing: Rose asleep under a blanket; Alex sitting up in bed with the board."
 }

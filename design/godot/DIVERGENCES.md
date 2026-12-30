@@ -21,6 +21,8 @@ Author's decision, 2026-12-29: **Godot is the game.** It is the primary gameplay
 | Sound | Yes ([audio.md](../rules/audio.md)) | Cues are logged, nothing is heard |
 | Menu | Tab "System" with window, sound and comfort settings | None |
 | Ships, ropes, sails, foam, modular people | Room `vessels` and `rigging`, prop `cloth`, steps `rope` and `traverse`, pose `motion` | Parts and people stand where they belong but do not move together; no ropes, sails hang still, the crew are baked standing pictures, rope crossings are stepped over |
+| Drawn magick | Step `strokes` | Stepped over |
+| Act II from 2.07 to 2.17, staging | Followers stand still when a scene starts; a level-up waits until the picture is back; a place that needs a finished fight waits until the fallen lie; a lost fight can always be started again | Previews only; none of these four |
 | Saves | Written by the game; the page's saves load | Its own; a Godot save loses its followers and sound cues there |
 | Followers in a save | Name the level they come from | A copy of the person |
 | Streets and interiors | Drawn from the same recipes; sub-pixel differences | Reference |

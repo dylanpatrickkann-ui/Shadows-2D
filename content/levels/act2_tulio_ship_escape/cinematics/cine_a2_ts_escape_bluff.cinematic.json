@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_ts_escape_bluff",
- "title": "2.07: The bluff",
+ "title": "2.07: protect the rum",
  "room": "ts_deck",
  "skippable": true,
  "letterbox": true,
@@ -34,10 +34,6 @@
   "emera": {
    "ref": "npc",
    "npc": "ts_emera_deck"
-  },
-  "tulio": {
-   "ref": "npc",
-   "npc": "ts_tulio"
   }
  },
  "poses": {
@@ -189,10 +185,24 @@
    ],
    "shadow": false
   },
-  "t_shout": {
-   "atlas": "tulio",
+  "m_warn": {
+   "atlas": "emera_fpr",
    "frames": [
-    "tulio__talk1"
+    "emera_fpr__alarm"
+   ],
+   "shadow": true
+  },
+  "e_hands": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__stand_surrender"
+   ],
+   "shadow": true
+  },
+  "e_tell": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__hands_up"
    ],
    "shadow": true
   }
@@ -229,11 +239,77 @@
   }
  ],
  "cues": {
-  "n0": [
+  "n01": [
    {
     "pose": {
-     "actor": "tulio",
-     "pose": "t_shout"
+     "actor": "emera",
+     "pose": "m_warn"
+    }
+   },
+   {
+    "shot": {
+     "x": 160,
+     "y": 300,
+     "h": 30,
+     "zoom": 2.6,
+     "frame_y": 0.45,
+     "move": 0.4
+    }
+   }
+  ],
+  "n02": [
+   {
+    "pose": {
+     "actor": "hero",
+     "pose": "e_hands"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   }
+  ],
+  "n03": [
+   {
+    "shot": {
+     "x": 356,
+     "y": 300,
+     "h": 30,
+     "zoom": 2.4,
+     "frame_y": 0.45,
+     "move": 0
+    }
+   }
+  ],
+  "n04": [
+   {
+    "shot": {
+     "x": 170,
+     "y": 300,
+     "h": 30,
+     "zoom": 2.4,
+     "frame_y": 0.45,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "hero",
+     "pose": "e_tell"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "shot": {
+     "x": 330,
+     "y": 300,
+     "h": 30,
+     "zoom": 2.2,
+     "frame_y": 0.45,
+     "move": 0
     }
    },
    {
@@ -241,7 +317,50 @@
      "amp": 0.7,
      "t": 0.3
     }
+   }
+  ],
+  "n06": [
+   {
+    "shot": {
+     "x": 180,
+     "y": 300,
+     "h": 30,
+     "zoom": 2.4,
+     "frame_y": 0.45,
+     "move": 0
+    }
    },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "m_warn"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "shot": {
+     "x": 236,
+     "y": 300,
+     "h": 44,
+     "zoom": 1.7,
+     "frame_y": 0.45,
+     "move": 0.4
+    }
+   },
+   {
+    "sfx": {
+     "id": "table_thump"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   }
+  ],
+  "n07#2": [
    {
     "parallel": [
      [
@@ -420,175 +539,188 @@
       }
      ]
     ]
-   },
-   {
-    "pose": {
-     "actor": "tulio",
-     "pose": null
-    }
    }
   ],
-  "n0#2": [
-   {
-    "shot": {
-     "x": 700,
-     "y": 300,
-     "h": 44,
-     "zoom": 1.5,
-     "frame_y": 0.5,
-     "move": 2.2
-    }
-   },
-   {
-    "move": {
-     "actor": "emera",
-     "x": 560,
-     "y": 320,
-     "t": 1.0,
-     "ease": "linear",
-     "face": "right"
-    }
-   },
-   {
-    "move": {
-     "actor": "emera",
-     "x": 826,
-     "y": 302,
-     "t": 1.9,
-     "ease": "linear",
-     "face": "right"
-    }
-   },
-   {
-    "shot": {
-     "x": 930,
-     "y": 300,
-     "h": 46,
-     "zoom": 1.9,
-     "frame_y": 0.5,
-     "move": 1.4
-    }
-   },
+  "n08": [
    {
     "pose": {
-     "actor": "emera",
-     "pose": "m_ready"
-    }
-   },
-   {
-    "hold": 0.35
-   },
-   {
-    "pose": {
-     "actor": "emera",
-     "pose": "m_reach"
-    }
-   },
-   {
-    "hold": 0.3
-   },
-   {
-    "traverse": {
-     "actor": "emera",
-     "rope": "tow",
-     "from": 0.1,
-     "to": 0.12,
-     "t": 0.45,
-     "pose": "m_hang",
-     "face": "right"
-    }
-   },
-   {
-    "traverse": {
-     "actor": "emera",
-     "rope": "tow",
-     "from": 0.12,
-     "to": 0.4,
-     "t": 0.7,
-     "pose": "m_swing",
-     "face": "right",
-     "turn": 0.5
-    }
-   },
-   {
-    "traverse": {
-     "actor": "emera",
-     "rope": "tow",
-     "from": 0.4,
-     "to": 0.9,
-     "t": 2.6,
-     "pose": "m_cross",
-     "face": "right",
-     "ease": "linear"
-    }
-   },
-   {
-    "traverse": {
-     "actor": "emera",
-     "rope": "tow",
-     "from": 0.9,
-     "to": 0.93,
-     "t": 0.35,
-     "pose": "m_let",
-     "face": "right"
-    }
-   },
-   {
-    "traverse": {
-     "actor": "emera",
-     "rope": "tow",
-     "from": 0.93,
-     "to": 0.95,
-     "t": 0.4,
-     "pose": "m_drop",
-     "face": "right"
-    }
-   },
-   {
-    "move": {
-     "actor": "emera",
-     "x": 1060,
-     "y": 300.5,
-     "h": 4,
-     "t": 0.35,
-     "pose": "m_fall",
-     "face": "right"
-    }
-   },
-   {
-    "pose": {
-     "actor": "emera",
-     "pose": "m_land"
+     "actor": "hero",
+     "pose": null
     }
    },
    {
     "hold": 0.5
    },
    {
-    "pose": {
-     "actor": "emera",
-     "pose": null
-    }
-   },
-   {
-    "move": {
-     "actor": "emera",
-     "x": 1126,
-     "y": 300.5,
-     "h": 4,
-     "t": 1.0,
-     "face": "right"
-    }
-   },
-   {
-    "face": {
-     "actor": "emera",
-     "dir": "left"
+    "shot": {
+     "x": 152,
+     "y": 300,
+     "h": 30,
+     "zoom": 2.6,
+     "frame_y": 0.45,
+     "move": 0.5
     }
    }
   ]
  },
  "outro": [
+  {
+   "shot": {
+    "x": 700,
+    "y": 300,
+    "h": 44,
+    "zoom": 1.5,
+    "frame_y": 0.5,
+    "move": 2.2
+   }
+  },
+  {
+   "move": {
+    "actor": "emera",
+    "x": 560,
+    "y": 320,
+    "t": 1.0,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "move": {
+    "actor": "emera",
+    "x": 826,
+    "y": 302,
+    "t": 1.9,
+    "ease": "linear",
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 930,
+    "y": 300,
+    "h": 46,
+    "zoom": 1.9,
+    "frame_y": 0.5,
+    "move": 1.4
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "m_ready"
+   }
+  },
+  {
+   "hold": 0.35
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "m_reach"
+   }
+  },
+  {
+   "hold": 0.3
+  },
+  {
+   "traverse": {
+    "actor": "emera",
+    "rope": "tow",
+    "from": 0.1,
+    "to": 0.12,
+    "t": 0.45,
+    "pose": "m_hang",
+    "face": "right"
+   }
+  },
+  {
+   "traverse": {
+    "actor": "emera",
+    "rope": "tow",
+    "from": 0.12,
+    "to": 0.4,
+    "t": 0.7,
+    "pose": "m_swing",
+    "face": "right",
+    "turn": 0.5
+   }
+  },
+  {
+   "traverse": {
+    "actor": "emera",
+    "rope": "tow",
+    "from": 0.4,
+    "to": 0.9,
+    "t": 2.6,
+    "pose": "m_cross",
+    "face": "right",
+    "ease": "linear"
+   }
+  },
+  {
+   "traverse": {
+    "actor": "emera",
+    "rope": "tow",
+    "from": 0.9,
+    "to": 0.93,
+    "t": 0.35,
+    "pose": "m_let",
+    "face": "right"
+   }
+  },
+  {
+   "traverse": {
+    "actor": "emera",
+    "rope": "tow",
+    "from": 0.93,
+    "to": 0.95,
+    "t": 0.4,
+    "pose": "m_drop",
+    "face": "right"
+   }
+  },
+  {
+   "move": {
+    "actor": "emera",
+    "x": 1060,
+    "y": 300.5,
+    "h": 4,
+    "t": 0.35,
+    "pose": "m_fall",
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "m_land"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": null
+   }
+  },
+  {
+   "move": {
+    "actor": "emera",
+    "x": 1126,
+    "y": 300.5,
+    "h": 4,
+    "t": 1.0,
+    "face": "right"
+   }
+  },
+  {
+   "face": {
+    "actor": "emera",
+    "dir": "left"
+   }
+  },
   {
    "hold": 0.3
   },
@@ -598,12 +730,12 @@
     "y": 300,
     "h": 44,
     "zoom": 1.4,
-    "frame_y": 0.5,
+    "frame_y": 0.45,
     "move": 1.2
    }
   },
   {
-   "hold": 1.2
+   "hold": 1.0
   }
  ],
  "end": [
@@ -612,6 +744,9 @@
     "quest": "act2_ts_escape",
     "objective": "bluff"
    }
+  },
+  {
+   "objective": "Get to the tow rope."
   }
  ],
  "release": {
@@ -619,5 +754,5 @@
   "y": 312,
   "face": "right"
  },
- "notes": "Five men with pistols and blades; the threat of a bomb that does not exist sends them below to the rum. Emera crosses first. No bomb is shown. The pistols are a stand-in drawn in code (no approved art). Words are placeholders."
+ "notes": "Five men with pistols and blades; the threat of a bomb that does not exist sends them below to the rum. Emera crosses first. No bomb is shown. The pistols are a stand-in drawn in code (no approved art). Tulio is still asleep: he comes with \"Halt!\"."
 }

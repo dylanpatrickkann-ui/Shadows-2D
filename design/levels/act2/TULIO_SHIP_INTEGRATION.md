@@ -54,11 +54,11 @@ the parts tray in the maintenance room (3 px) and the light on the Blue Rose in 
 
 ## Limits
 
-- Words in 2.07 and 2.10 are still placeholders. No manuscript text was written.
+- The manuscript's words for 2.07 and 2.10 came later the same day ([FINISHED.md](FINISHED.md)), and with them other steps, places and scenes than described above: no sentry below decks.
 - The crew's archaic pistols are drawn by code; no approved art exists.
 - Evan draws with smoke, and lifts the sword out of the wheel, in his nearest approved poses.
 - In the playable deck the helm stands on the deck; it is raised only on the ship seen from outside.
-- `bw_overlook` (2.10) is still a greybox. The frames around loose boards and hiding places in the hold are the game's ordinary marks for those rules.
+- `bw_overlook` (2.09) uses the approved harbour plate. The frames around loose boards and hiding places in the hold are the game's ordinary marks for those rules.
 - Texture memory in the review run: interiors 60 to 82 MB, rescue 140 to 158 MB, deck 121 to 141 MB, beach 166 to 184 MB. The highest reading, 263 MB, was read just
   after the hand-over from the shore to the next level; the art budget is 272 MB.
 

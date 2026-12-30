@@ -5,8 +5,8 @@
  "order": "7.07",
  "status": "draft",
  "region": "empire",
- "summary": "Evan and Emera slip in with the pilgrims, lose their only part to a pickpocket, catch him, and make enemies of the city guard. Above the city the ritual goes wrong.",
- "goal": "Get through the city unseen.",
+ "summary": "Evan and Emera slip in with the pilgrims, lose their only way out to a pickpocket, catch him, and make enemies of the city guard. Above the city Sophetia is too late.",
+ "goal": "Find a way out of the city.",
  "player": {
   "party": [
    "evan"
@@ -46,7 +46,7 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
+    "zoom": 1.4,
     "outside_fill": "#0d0c10"
    },
    "spawns": {
@@ -147,120 +147,257 @@
    },
    "props": [
     {
-     "id": "cs_gate_bg_set_ardenne_wall_0",
+     "id": "cs_gate_set_0",
+     "sprite": "imp_set_low_stone_wall",
+     "pos": {
+      "x": 60,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_1",
      "sprite": "imp_set_stone_corner_pillar",
      "pos": {
-      "x": 76.17,
-      "y": 226
+      "x": 116,
+      "y": 236
      },
      "solid": false
     },
     {
-     "id": "cs_gate_bg_set_ardenne_wall_1",
-     "sprite": "imp_set_low_stone_wall",
-     "pos": {
-      "x": 125.14,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_bg_set_ardenne_wall_2",
-     "sprite": "imp_set_low_stone_wall",
-     "pos": {
-      "x": 193.72,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_bg_set_ardenne_wall_3",
-     "sprite": "imp_set_low_stone_wall",
-     "pos": {
-      "x": 262.3,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_bg_set_ardenne_wall_4",
+     "id": "cs_gate_set_2",
      "sprite": "imp_set_double_gate",
      "pos": {
-      "x": 328.98,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_bg_set_ardenne_wall_5",
-     "sprite": "imp_set_low_stone_wall",
-     "pos": {
-      "x": 395.65,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_bg_set_ardenne_wall_6",
-     "sprite": "imp_set_low_stone_wall",
-     "pos": {
-      "x": 464.24,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_bg_set_ardenne_wall_7",
-     "sprite": "imp_set_collapsed_wall",
-     "pos": {
-      "x": 526.55,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_bg_set_ardenne_wall_8",
-     "sprite": "imp_set_ruined_stone_boundary",
-     "pos": {
-      "x": 583.71,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_bg_set_ardenne_entrance",
-     "sprite": "imp_set_ruined_entrance",
-     "pos": {
-      "x": 1200,
+      "x": 176,
       "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_3",
+     "sprite": "imp_set_stone_corner_pillar",
+     "pos": {
+      "x": 236,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_4",
+     "sprite": "imp_set_two_story_village_home",
+     "pos": {
+      "x": 380,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_5",
+     "sprite": "imp_set_timber_family_home",
+     "pos": {
+      "x": 600,
+      "y": 232
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_6",
+     "sprite": "imp_set_general_store",
+     "pos": {
+      "x": 800,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_7",
+     "sprite": "imp_set_weathered_dwelling",
+     "pos": {
+      "x": 985,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_8",
+     "sprite": "imp_set_prosperous_home",
+     "pos": {
+      "x": 1180,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_9",
+     "sprite": "imp_set_tailor",
+     "pos": {
+      "x": 1400,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_10",
+     "sprite": "imp_set_balcony",
+     "pos": {
+      "x": 500,
+      "y": 238
+     },
+     "solid": false,
+     "elev": 96.0
+    },
+    {
+     "id": "cs_gate_set_11",
+     "sprite": "imp_set_balcony",
+     "pos": {
+      "x": 905,
+      "y": 238
+     },
+     "solid": false,
+     "elev": 90.0,
+     "flip_x": true
+    },
+    {
+     "id": "cs_gate_set_12",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 300,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_13",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 710,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_14",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 1080,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_15",
+     "sprite": "imp_set_broken_hanging_sign",
+     "pos": {
+      "x": 690,
+      "y": 238
+     },
+     "solid": false,
+     "elev": 70.0
+    },
+    {
+     "id": "cs_gate_set_16",
+     "sprite": "imp_set_barrel_cart",
+     "pos": {
+      "x": 860,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_17",
+     "sprite": "imp_set_laundry_line",
+     "pos": {
+      "x": 492,
+      "y": 236
+     },
+     "solid": false,
+     "elev": 58.0
+    },
+    {
+     "id": "cs_gate_set_18",
+     "sprite": "imp_set_stone_bench",
+     "pos": {
+      "x": 440,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_gate_set_19",
+     "sprite": "imp_set_handcart",
+     "pos": {
+      "x": 1290,
+      "y": 252
      },
      "solid": false
     }
    ],
    "npcs": [
     {
-     "id": "cs_pilgrim",
-     "character": "civ_ardenne_03",
-     "name": "Pilgrim",
-     "pos": {
-      "x": 170,
-      "y": 276
-     },
-     "facing": "left",
-     "anim": "idle",
-     "dialogue": "a2d_cs_pilgrim"
-    },
-    {
      "id": "cs_emera",
      "character": "emera",
      "name": "Emera",
      "pos": {
-      "x": 290,
+      "x": 296,
+      "y": 292
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_pilgrim_a",
+     "character": "civ_ardenne_03",
+     "name": "Pilgrim",
+     "pos": {
+      "x": 420,
+      "y": 280
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_pilgrim_b",
+     "character": "civ_ardenne_08",
+     "name": "Pilgrim",
+     "pos": {
+      "x": 460,
+      "y": 306
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_pilgrim_c",
+     "character": "civ_ardenne_05",
+     "name": "Pilgrim",
+     "pos": {
+      "x": 610,
       "y": 276
      },
-     "facing": "left",
-     "anim": "idle",
-     "dialogue": "a2d_cs_emera"
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_pilgrim_d",
+     "character": "civ_ardenne_11",
+     "name": "Pilgrim",
+     "pos": {
+      "x": 900,
+      "y": 280
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_pilgrim_e",
+     "character": "civ_ardenne_01",
+     "name": "Pilgrim",
+     "pos": {
+      "x": 960,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
     }
    ],
    "triggers": [
@@ -298,7 +435,127 @@
      "to_spawn": "from_gate"
     }
    ],
-   "notes": "GREYBOX (2.11). Scenery: test_settlement:set_ardenne. Generated by tools/layout_act2_campaign.py."
+   "notes": "2.11. Couronne by night from the approved settlement kit. Pilgrims in brown robes have no art.",
+   "lighting": {
+    "ambient": "#5a649c",
+    "influence": {
+     "background": 1,
+     "characters": 0.6,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 306.0,
+       "y": 246.0,
+       "h": 62.0
+      },
+      "radius": 200.0,
+      "color": "#ffbf73",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 1
+      }
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 716.0,
+       "y": 246.0,
+       "h": 62.0
+      },
+      "radius": 200.0,
+      "color": "#ffbf73",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 2
+      }
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 1086.0,
+       "y": 246.0,
+       "h": 62.0
+      },
+      "radius": 200.0,
+      "color": "#ffbf73",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 3
+      }
+     },
+     {
+      "id": "lamp_3",
+      "at": {
+       "x": 380.0,
+       "y": 240.0,
+       "h": 30.0
+      },
+      "radius": 80.0,
+      "color": "#ffbf73",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 4
+      }
+     },
+     {
+      "id": "lamp_4",
+      "at": {
+       "x": 800.0,
+       "y": 240.0,
+       "h": 34.0
+      },
+      "radius": 90.0,
+      "color": "#ffbf73",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 5
+      }
+     },
+     {
+      "id": "lamp_5",
+      "at": {
+       "x": 1180.0,
+       "y": 240.0,
+       "h": 40.0
+      },
+      "radius": 90.0,
+      "color": "#ffbf73",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 6
+      }
+     }
+    ],
+    "notes": "DRAFT."
+   }
   },
   {
    "id": "cs_docks",
@@ -314,7 +571,7 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
+    "zoom": 1.4,
     "outside_fill": "#0d0c10"
    },
    "spawns": {
@@ -327,8 +584,8 @@
      "y": 300
     },
     "from_alley": {
-     "x": 1340,
-     "y": 300
+     "x": 322,
+     "y": 280
     }
    },
    "style": {
@@ -404,7 +661,7 @@
      "floor": true
     },
     {
-     "sprite": "wld_decal_trail_mud",
+     "sprite": "wld_decal_trail_dirt",
      "pos": {
       "x": 0,
       "y": 306
@@ -419,104 +676,246 @@
    },
    "props": [
     {
-     "id": "cs_docks_bg_set_calais_bakery",
-     "sprite": "imp_set_bakery",
+     "id": "cs_docks_set_city",
      "pos": {
-      "x": 230,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_docks_bg_set_calais_tailor",
-     "sprite": "imp_set_tailor",
-     "pos": {
-      "x": 600,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_docks_bg_set_calais_inn",
-     "sprite": "imp_set_inn",
-     "pos": {
-      "x": 1000,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_thief_part",
-     "pos": {
-      "x": 235,
-      "y": 304
+      "x": 880,
+      "y": 204
      },
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "dock stalls"
+     "depth_offset": 0,
+     "sort_offset": -90,
+     "composite": {
+      "image": "art/rooms/tulio_ship/couronne_harbor.webp",
+      "columns": 1,
+      "rows": 1,
+      "width": 1080,
+      "height": 237,
+      "smooth": true,
+      "crop": [
+       0,
+       0,
+       2172,
+       476
+      ]
+     },
+     "layer": "wall",
+     "notes": "Couronne from the sea (approved 2026-12-28), at night by the room's light"
+    },
+    {
+     "id": "cs_docks_set_0",
+     "sprite": "imp_set_inn",
+     "pos": {
+      "x": 170,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_1",
+     "sprite": "tsd_cleat",
+     "pos": {
+      "x": 520,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_2",
+     "sprite": "tsd_cleat",
+     "pos": {
+      "x": 760,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_3",
+     "sprite": "tsd_cleat",
+     "pos": {
+      "x": 1000,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_4",
+     "sprite": "imp_set_cargo_pallet",
+     "pos": {
+      "x": 440,
+      "y": 256
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_5",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 620,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_6",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 648,
+      "y": 254
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_7",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 680,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_8",
+     "sprite": "imp_set_fish_group",
+     "pos": {
+      "x": 720,
+      "y": 256
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_9",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 924,
+      "y": 276
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_10",
+     "sprite": "imp_set_barrel_cart",
+     "pos": {
+      "x": 1080,
+      "y": 256
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_11",
+     "sprite": "imp_store_barrel_closed",
+     "pos": {
+      "x": 1160,
+      "y": 252
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_12",
+     "sprite": "imp_set_cargo_pallet",
+     "pos": {
+      "x": 1220,
+      "y": 256
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_13",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 380,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_14",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 840,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_15",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 1280,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_16",
+     "sprite": "tsd_coil",
+     "pos": {
+      "x": 566,
+      "y": 258
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_docks_set_17",
+     "sprite": "tsd_anchor",
+     "pos": {
+      "x": 1130,
+      "y": 252
+     },
+     "solid": false
     }
    ],
    "npcs": [
     {
      "id": "cs_sailor",
-     "character": "civ_calais_06",
+     "character": "crew_old",
      "name": "Sailor",
      "pos": {
-      "x": 170,
-      "y": 276
+      "x": 928,
+      "y": 292
+     },
+     "facing": "left",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_boy",
+     "character": "veraken",
+     "name": "Boy",
+     "pos": {
+      "x": 960,
+      "y": 300
      },
      "facing": "left",
      "anim": "idle",
-     "dialogue": "a2d_cs_sailor"
+     "if": {
+      "not_flag": "act2_cs_robbed"
+     }
+    },
+    {
+     "id": "cs_docker_a",
+     "character": "crew_cap",
+     "name": "Docker",
+     "pos": {
+      "x": 560,
+      "y": 268
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_docker_b",
+     "character": "civ_calais_03",
+     "name": "Docker",
+     "pos": {
+      "x": 1190,
+      "y": 274
+     },
+     "facing": "left",
+     "anim": "idle"
     }
    ],
    "triggers": [
     {
-     "id": "thief_part",
-     "area": {
-      "x": 209,
-      "y": 284,
-      "w": 52,
-      "h": 44
-     },
-     "on": "interact",
-     "once": false,
-     "label": "Examine",
-     "if": {
-      "all": [
-       {
-        "quest": {
-         "id": "act2_cs_thief",
-         "state": "active"
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_cs_thief",
-         "id": "part",
-         "done": false
-        }
-       }
-      ]
-     },
-     "effects": [
-      {
-       "quest": {
-        "quest": "act2_cs_thief",
-        "objective": "part"
-       }
-      },
-      {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: A silver component worn as a bracelet, a crowd, a boy who bumps into her and apologises]"
-       }
-      }
-     ]
-    },
-    {
-     "id": "thief_missing",
+     "id": "docks",
      "area": {
       "x": 0,
       "y": 236,
@@ -536,7 +935,82 @@
        {
         "objective": {
          "quest": "act2_cs_thief",
-         "id": "part",
+         "id": "docks",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_thief_docks"
+      }
+     ]
+    },
+    {
+     "id": "passage",
+     "area": {
+      "x": 800,
+      "y": 262,
+      "w": 80,
+      "h": 60
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Ask for passage",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "docks",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "passage",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_thief_passage"
+      }
+     ]
+    },
+    {
+     "id": "missing",
+     "area": {
+      "x": 170,
+      "y": 250,
+      "w": 90,
+      "h": 80
+     },
+     "on": "interact",
+     "once": false,
+     "label": "Stop for a moment",
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "passage",
          "done": true
         }
        },
@@ -571,12 +1045,12 @@
     },
     {
      "id": "to_alley",
-     "kind": "edge",
+     "kind": "door",
      "area": {
-      "x": 1388,
+      "x": 292,
       "y": 236,
-      "w": 12,
-      "h": 104
+      "w": 60,
+      "h": 24
      },
      "to_room": "cs_alley",
      "to_spawn": "from_docks",
@@ -587,10 +1061,149 @@
        "done": false
       }
      },
-     "locked_bark": "Emera first."
+     "locked_bark": "Not without the bracelet.",
+     "label": "Into the streets"
     }
    ],
-   "notes": "GREYBOX (2.11). Scenery: test_settlement:set_calais. Generated by tools/layout_act2_campaign.py."
+   "notes": "2.11. The harbour plate of 2026-12-28 across the water. In the novel the piers are nearly empty.",
+   "lighting": {
+    "ambient": "#4c568e",
+    "influence": {
+     "background": 1,
+     "characters": 0.6,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 386.0,
+       "y": 246.0,
+       "h": 62.0
+      },
+      "radius": 200.0,
+      "color": "#ffbf73",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 1
+      }
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 846.0,
+       "y": 246.0,
+       "h": 62.0
+      },
+      "radius": 200.0,
+      "color": "#ffbf73",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 2
+      }
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 1286.0,
+       "y": 246.0,
+       "h": 62.0
+      },
+      "radius": 200.0,
+      "color": "#ffbf73",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 3
+      }
+     },
+     {
+      "id": "lamp_3",
+      "at": {
+       "x": 230.0,
+       "y": 240.0,
+       "h": 40.0
+      },
+      "radius": 120.0,
+      "color": "#ffbf73",
+      "intensity": 0.8,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 4
+      }
+     },
+     {
+      "id": "lamp_4",
+      "at": {
+       "x": 700.0,
+       "y": 190.0,
+       "h": 30.0
+      },
+      "radius": 70.0,
+      "color": "#ffbf73",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 5
+      }
+     },
+     {
+      "id": "lamp_5",
+      "at": {
+       "x": 900.0,
+       "y": 190.0,
+       "h": 60.0
+      },
+      "radius": 80.0,
+      "color": "#ffbf73",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 6
+      }
+     },
+     {
+      "id": "lamp_6",
+      "at": {
+       "x": 1050.0,
+       "y": 190.0,
+       "h": 50.0
+      },
+      "radius": 80.0,
+      "color": "#ffbf73",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 7
+      }
+     }
+    ],
+    "notes": "DRAFT."
+   }
   },
   {
    "id": "cs_alley",
@@ -606,7 +1219,7 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
+    "zoom": 1.4,
     "outside_fill": "#0d0c10"
    },
    "spawns": {
@@ -628,59 +1241,263 @@
    },
    "background": [
     {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#3f3b3a",
-      "stripe": "#4b4644"
-     },
+     "sprite": "wld_sky_b",
      "pos": {
       "x": 0,
-      "y": 196
+      "y": 190
      },
-     "size": {
-      "w": 1300,
-      "h": 196
-     },
-     "notes": "greybox wall"
+     "repeat_x": true
     },
     {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#55504a"
+     "sprite": "wld_px_b_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
      },
-     "notes": "greybox floor"
+     "motion": {
+      "id": "px_b_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_b_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_b_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_b_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_b_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_gravel",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
     }
    ],
    "props": [
     {
-     "id": "cs_thief_turn_a",
+     "id": "cs_alley_set_0",
+     "sprite": "imp_set_weathered_dwelling",
      "pos": {
-      "x": 235,
-      "y": 304
+      "x": 110,
+      "y": 238
      },
-     "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "swinging shutter"
+     "solid": false
     },
     {
-     "id": "cs_thief_turn_b",
+     "id": "cs_alley_set_1",
+     "sprite": "imp_set_timber_family_home",
      "pos": {
-      "x": 330,
-      "y": 304
+      "x": 320,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_2",
+     "sprite": "imp_set_weathered_dwelling",
+     "pos": {
+      "x": 520,
+      "y": 238
      },
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "wet footprints"
+     "flip_x": true
+    },
+    {
+     "id": "cs_alley_set_3",
+     "sprite": "imp_set_two_story_village_home",
+     "pos": {
+      "x": 740,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_4",
+     "sprite": "imp_set_stone_farmhouse",
+     "pos": {
+      "x": 960,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_5",
+     "sprite": "imp_set_timber_family_home",
+     "pos": {
+      "x": 1180,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_6",
+     "sprite": "imp_set_balcony",
+     "pos": {
+      "x": 215,
+      "y": 238
+     },
+     "solid": false,
+     "elev": 88.0
+    },
+    {
+     "id": "cs_alley_set_7",
+     "sprite": "imp_set_balcony",
+     "pos": {
+      "x": 640,
+      "y": 238
+     },
+     "solid": false,
+     "elev": 92.0,
+     "flip_x": true
+    },
+    {
+     "id": "cs_alley_set_8",
+     "sprite": "imp_set_laundry_line",
+     "pos": {
+      "x": 420,
+      "y": 236
+     },
+     "solid": false,
+     "elev": 60.0
+    },
+    {
+     "id": "cs_alley_set_9",
+     "sprite": "imp_set_laundry_line",
+     "pos": {
+      "x": 850,
+      "y": 236
+     },
+     "solid": false,
+     "elev": 64.0
+    },
+    {
+     "id": "cs_alley_set_10",
+     "sprite": "imp_set_broken_window",
+     "pos": {
+      "x": 560,
+      "y": 214
+     },
+     "solid": false,
+     "elev": 34.0,
+     "scale": 0.6
+    },
+    {
+     "id": "cs_alley_set_11",
+     "sprite": "imp_set_shutters_closed",
+     "pos": {
+      "x": 790,
+      "y": 212
+     },
+     "solid": false,
+     "elev": 60.0,
+     "scale": 0.7
+    },
+    {
+     "id": "cs_alley_set_12",
+     "sprite": "imp_set_doorstep_clutter",
+     "pos": {
+      "x": 440,
+      "y": 252
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_13",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 610,
+      "y": 254
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_14",
+     "sprite": "imp_ruin_broken_crate_pottery_cluster",
+     "pos": {
+      "x": 1060,
+      "y": 254
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_15",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 870,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_16",
+     "sprite": "imp_set_street_lantern",
+     "pos": {
+      "x": 240,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_alley_set_17",
+     "sprite": "imp_store_sack_tied",
+     "pos": {
+      "x": 690,
+      "y": 252
+     },
+     "solid": false
     },
     {
      "id": "cs_thief_snag",
+     "sprite": "imp_store_wicker_hamper",
      "pos": {
-      "x": 425,
-      "y": 304
+      "x": 800,
+      "y": 300
      },
      "solid": false,
+     "label": "the running boy",
+     "tags": [
+      "telekinesis"
+     ],
      "if": {
       "all": [
        {
@@ -692,14 +1509,7 @@
        {
         "objective": {
          "quest": "act2_cs_thief",
-         "id": "turn_a",
-         "done": true
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_cs_thief",
-         "id": "turn_b",
+         "id": "kid",
          "done": true
         }
        },
@@ -712,12 +1522,6 @@
        }
       ]
      },
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "the running boy",
-     "tags": [
-      "telekinesis"
-     ],
      "telekinesis": {
       "activate": true,
       "effects": [
@@ -728,13 +1532,37 @@
         }
        },
        {
-        "bark": {
-         "speaker": "narrator",
-         "text": "[Placeholder: A shadow takes his ankle]"
-        }
+        "objective": "Get the bracelet back."
        }
       ]
-     }
+     },
+     "notes": "what he is about to jump over; the tendril takes his ankle"
+    },
+    {
+     "id": "cs_fist",
+     "sprite": "fx_mod_ground_eruption",
+     "atlas": "alex_combat_fx_atlas",
+     "pos": {
+      "x": 850,
+      "y": 300
+     },
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 3,
+     "scale": 2.2,
+     "anims": {
+      "go": {
+       "frames": [
+        "fx_mod_ground_eruption",
+        "fx_mod_tendril_cluster",
+        "fx_mod_rising_claws"
+       ],
+       "fps": 7,
+       "mode": "once"
+      }
+     },
+     "notes": "a fist of black tendrils; Alex's approved shadow art borrowed"
     }
    ],
    "npcs": [
@@ -743,128 +1571,159 @@
      "character": "veraken",
      "name": "Veraken",
      "pos": {
-      "x": 170,
-      "y": 276
+      "x": 760,
+      "y": 296
      },
-     "facing": "left",
+     "facing": "right",
      "anim": "idle",
-     "dialogue": "a2d_cs_veraken",
      "if": {
       "objective": {
        "quest": "act2_cs_thief",
-       "id": "snag",
+       "id": "missing",
        "done": true
       }
      }
+    },
+    {
+     "id": "cs_guard_a",
+     "character": "civ_ardenne_09",
+     "name": "City guard (stand-in)",
+     "pos": {
+      "x": 1080,
+      "y": 286
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "snag",
+         "done": true
+        }
+       },
+       {
+        "not_flag": "act2_cs_guards"
+       }
+      ]
+     },
+     "notes": "STAND-IN: no approved city guard (NPC-006)"
+    },
+    {
+     "id": "cs_guard_b",
+     "character": "civ_ardenne_04",
+     "name": "City guard (stand-in)",
+     "pos": {
+      "x": 1120,
+      "y": 304
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "snag",
+         "done": true
+        }
+       },
+       {
+        "not_flag": "act2_cs_guards"
+       }
+      ]
+     },
+     "notes": "STAND-IN: no approved city guard (NPC-006)"
     }
    ],
    "triggers": [
     {
-     "id": "thief_turn_a",
+     "id": "kid",
      "area": {
-      "x": 209,
-      "y": 284,
-      "w": 52,
-      "h": 44
-     },
-     "on": "interact",
-     "once": false,
-     "label": "Examine",
-     "if": {
-      "all": [
-       {
-        "quest": {
-         "id": "act2_cs_thief",
-         "state": "active"
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_cs_thief",
-         "id": "missing",
-         "done": true
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_cs_thief",
-         "id": "turn_a",
-         "done": false
-        }
-       }
-      ]
-     },
-     "effects": [
-      {
-       "quest": {
-        "quest": "act2_cs_thief",
-        "objective": "turn_a"
-       }
-      },
-      {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: A loose shutter, still swinging]"
-       }
-      }
-     ]
-    },
-    {
-     "id": "thief_turn_b",
-     "area": {
-      "x": 304,
-      "y": 284,
-      "w": 52,
-      "h": 44
-     },
-     "on": "interact",
-     "once": false,
-     "label": "Examine",
-     "if": {
-      "all": [
-       {
-        "quest": {
-         "id": "act2_cs_thief",
-         "state": "active"
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_cs_thief",
-         "id": "missing",
-         "done": true
-        }
-       },
-       {
-        "objective": {
-         "quest": "act2_cs_thief",
-         "id": "turn_b",
-         "done": false
-        }
-       }
-      ]
-     },
-     "effects": [
-      {
-       "quest": {
-        "quest": "act2_cs_thief",
-        "objective": "turn_b"
-       }
-      },
-      {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: Wet footprints, small]"
-       }
-      }
-     ]
-    },
-    {
-     "id": "go_cs_thief_guards",
-     "area": {
-      "x": 286,
+      "x": 0,
       "y": 236,
-      "w": 650,
+      "w": 1300,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "missing",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "kid",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_thief_kid"
+      }
+     ]
+    },
+    {
+     "id": "mind",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_cs_thief",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "snag",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cs_thief",
+         "id": "mind",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_cs_thief_mind"
+      }
+     ]
+    },
+    {
+     "id": "guards",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
       "h": 104
      },
      "once": false,
@@ -895,18 +1754,12 @@
      },
      "effects": [
       {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: They know the boy and they start with him; Evan is on the ground before he decides anything]"
-       }
-      },
-      {
        "start_encounter": "cs_thief_guards"
       }
      ]
     },
     {
-     "id": "thief_run",
+     "id": "run",
      "area": {
       "x": 0,
       "y": 236,
@@ -957,22 +1810,15 @@
         {
          "enemy_type": "couronne_guard",
          "pos": {
-          "x": 760,
-          "y": 270
-         }
-        },
-        {
-         "enemy_type": "couronne_guard",
-         "pos": {
-          "x": 840,
-          "y": 316
-         }
-        },
-        {
-         "enemy_type": "couronne_guard",
-         "pos": {
           "x": 930,
-          "y": 290
+          "y": 286
+         }
+        },
+        {
+         "enemy_type": "couronne_guard",
+         "pos": {
+          "x": 1000,
+          "y": 306
          }
         }
        ]
@@ -994,7 +1840,78 @@
      "to_spawn": "from_alley"
     }
    ],
-   "notes": "GREYBOX (2.11). Scenery: greybox (ruin). Generated by tools/layout_act2_campaign.py."
+   "notes": "2.11. The road to the landward gate. Two guards, as in the novel.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "lighting": {
+    "ambient": "#626ca4",
+    "influence": {
+     "background": 1,
+     "characters": 0.6,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 246.0,
+       "y": 246.0,
+       "h": 62.0
+      },
+      "radius": 180.0,
+      "color": "#ffbf73",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 1
+      }
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 876.0,
+       "y": 246.0,
+       "h": 62.0
+      },
+      "radius": 200.0,
+      "color": "#ffbf73",
+      "intensity": 0.85,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 2
+      }
+     },
+     {
+      "id": "lamp_2",
+      "at": {
+       "x": 740.0,
+       "y": 240.0,
+       "h": 30.0
+      },
+      "radius": 80.0,
+      "color": "#ffbf73",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 3
+      }
+     }
+    ],
+    "notes": "DRAFT."
+   }
   },
   {
    "id": "cs_ruin",
@@ -1010,7 +1927,7 @@
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1,
+    "zoom": 1.4,
     "outside_fill": "#0d0c10"
    },
    "spawns": {
@@ -1028,32 +1945,81 @@
    },
    "background": [
     {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#2f2730",
-      "stripe": "#3d333e"
-     },
+     "sprite": "wld_sky_c",
      "pos": {
       "x": 0,
-      "y": 196
+      "y": 190
      },
-     "size": {
-      "w": 1000,
-      "h": 196
-     },
-     "notes": "greybox wall"
+     "repeat_x": true
     },
     {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#463c42"
+     "sprite": "wld_px_c_rocky_mountains",
+     "pos": {
+      "x": 0,
+      "y": 138
      },
-     "notes": "greybox floor"
+     "motion": {
+      "id": "px_c_1",
+      "travel_factor": 0,
+      "camera_factor": 0.82,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_rolling_hills",
+     "pos": {
+      "x": 0,
+      "y": 150
+     },
+     "motion": {
+      "id": "px_c_2",
+      "travel_factor": 0,
+      "camera_factor": 0.68,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_deciduous_treeline",
+     "pos": {
+      "x": 0,
+      "y": 168
+     },
+     "motion": {
+      "id": "px_c_3",
+      "travel_factor": 0,
+      "camera_factor": 0.5,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_px_c_conifer_treeline",
+     "pos": {
+      "x": 0,
+      "y": 192
+     },
+     "motion": {
+      "id": "px_c_4",
+      "travel_factor": 0,
+      "camera_factor": 0.35,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "wld_ground_gravel",
+     "floor": true
+    },
+    {
+     "sprite": "wld_decal_trail_dirt",
+     "pos": {
+      "x": 0,
+      "y": 306
+     },
+     "repeat_x": true
     }
    ],
    "triggers": [
     {
-     "id": "thief_ritual",
+     "id": "ritual",
      "area": {
       "x": 0,
       "y": 236,
@@ -1093,7 +2059,7 @@
      ]
     },
     {
-     "id": "thief_summoning",
+     "id": "summoning",
      "area": {
       "x": 0,
       "y": 236,
@@ -1134,8 +2100,313 @@
     }
    ],
    "hide_hero": true,
-   "notes": "GREYBOX (2.11). Scenery: greybox (temple). Cinematic 2.12 (Sophetia against Rainoc) and interlude 2.13. Generated by tools/layout_act2_campaign.py."
+   "notes": "2.12, 2.13. Ruins from the settlement kit, the fissure from the wilderness kit's magick set.",
+   "props": [
+    {
+     "id": "cs_ruin_set_0",
+     "sprite": "imp_set_ruined_entrance",
+     "pos": {
+      "x": 120,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_1",
+     "sprite": "imp_set_collapsed_wall",
+     "pos": {
+      "x": 230,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_2",
+     "sprite": "imp_set_ruined_stone_boundary",
+     "pos": {
+      "x": 330,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_3",
+     "sprite": "imp_set_collapsed_wall",
+     "pos": {
+      "x": 470,
+      "y": 236
+     },
+     "solid": false,
+     "flip_x": true
+    },
+    {
+     "id": "cs_ruin_set_4",
+     "sprite": "imp_set_ruined_stone_boundary",
+     "pos": {
+      "x": 820,
+      "y": 238
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_5",
+     "sprite": "imp_set_collapsed_wall",
+     "pos": {
+      "x": 930,
+      "y": 242
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_6",
+     "sprite": "wld_tree_weathered_bare_tree",
+     "pos": {
+      "x": 400,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_7",
+     "sprite": "wld_tree_mixed_dead_oak",
+     "pos": {
+      "x": 760,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_8",
+     "sprite": "wld_tree_weathered_twisted_old_tree",
+     "pos": {
+      "x": 40,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_9",
+     "sprite": "wld_rock_a_monolith",
+     "pos": {
+      "x": 560,
+      "y": 244
+     },
+     "solid": false,
+     "scale": 0.8
+    },
+    {
+     "id": "cs_ruin_set_10",
+     "sprite": "wld_rock_b_monolith",
+     "pos": {
+      "x": 712,
+      "y": 246
+     },
+     "solid": false,
+     "scale": 0.8,
+     "flip_x": true
+    },
+    {
+     "id": "cs_ruin_set_11",
+     "sprite": "imp_set_burned_fence",
+     "pos": {
+      "x": 880,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_ruin_set_12",
+     "sprite": "wld_rock_a_layered_slab",
+     "pos": {
+      "x": 300,
+      "y": 316
+     },
+     "solid": false,
+     "scale": 0.5
+    },
+    {
+     "id": "cs_fissure",
+     "sprite": "wld_magick_glowing_fissure",
+     "pos": {
+      "x": 640,
+      "y": 304
+     },
+     "solid": false,
+     "scale": 1.6,
+     "sort_offset": -30
+    },
+    {
+     "id": "cs_slab",
+     "sprite": "wld_rock_a_layered_slab",
+     "pos": {
+      "x": 520,
+      "y": 298
+     },
+     "solid": false,
+     "hidden": true,
+     "scale": 0.55
+    },
+    {
+     "id": "cs_erupt",
+     "sprite": "shx_erupt_0",
+     "atlas": "fp_finale_fx_atlas",
+     "pos": {
+      "x": 640,
+      "y": 306
+     },
+     "solid": false,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 3,
+     "scale": 2.4,
+     "anims": {
+      "go": {
+       "frames": [
+        "shx_erupt_0",
+        "shx_erupt_1",
+        "shx_erupt_2"
+       ],
+       "fps": 5,
+       "mode": "pingpong"
+      }
+     }
+    }
+   ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "lighting": {
+    "ambient": "#6e6394",
+    "influence": {
+     "background": 1,
+     "characters": 0.6,
+     "props": 1,
+     "foreground": 1
+    },
+    "sources": [
+     {
+      "id": "lamp_0",
+      "at": {
+       "x": 640.0,
+       "y": 300.0,
+       "h": 8.0
+      },
+      "radius": 190.0,
+      "color": "#b05ad0",
+      "intensity": 1.0,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 1
+      }
+     },
+     {
+      "id": "lamp_1",
+      "at": {
+       "x": 640.0,
+       "y": 300.0,
+       "h": 30.0
+      },
+      "radius": 90.0,
+      "color": "#ff5a7a",
+      "intensity": 0.8,
+      "falloff": "smooth",
+      "glow": 0.5,
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 2
+      }
+     }
+    ],
+    "notes": "DRAFT."
+   },
+   "npcs": [
+    {
+     "id": "cs_sophetia",
+     "character": "sophetia",
+     "name": "Sophetia",
+     "pos": {
+      "x": 90,
+      "y": 300
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_mirror_a",
+     "character": "sophetia",
+     "name": "Mirror image",
+     "pos": {
+      "x": 216,
+      "y": 276
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_mirror_b",
+     "character": "sophetia",
+     "name": "Mirror image",
+     "pos": {
+      "x": 250,
+      "y": 318
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_mirror_c",
+     "character": "sophetia",
+     "name": "Mirror image",
+     "pos": {
+      "x": 140,
+      "y": 284
+     },
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "cs_rainoc",
+     "character": "haven_warlock_coat",
+     "name": "Rainoc (stand-in)",
+     "pos": {
+      "x": 600,
+      "y": 290
+     },
+     "facing": "left",
+     "anim": "idle",
+     "notes": "STAND-IN: CH-039"
+    },
+    {
+     "id": "cs_mays",
+     "character": "haven_warlock_coat",
+     "name": "Mays (stand-in)",
+     "pos": {
+      "x": 590,
+      "y": 304
+     },
+     "facing": "right",
+     "anim": "idle",
+     "notes": "STAND-IN: CH-040"
+    },
+    {
+     "id": "cs_third",
+     "character": "haven_warlock_coat",
+     "name": "Warlock",
+     "pos": {
+      "x": 696,
+      "y": 300
+     },
+     "facing": "left",
+     "anim": "idle"
+    }
+   ]
   }
  ],
- "notes": "Greybox of 2.11 generated by tools/layout_act2_campaign.py (data in tools/act2/). Edit the generator, or adopt a room with tools/generated_guard.py."
+ "notes": "Hand-owned since 2026-12-29."
 }

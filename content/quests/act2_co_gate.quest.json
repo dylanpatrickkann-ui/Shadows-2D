@@ -22,12 +22,12 @@
  "stages": [
   {
    "id": "s1",
-   "title": "Clear the street",
+   "title": "Get to the outer gate",
    "objectives": [
     {
      "id": "crawlers",
      "type": "clear_encounter",
-     "title": "Clear the street",
+     "title": "Get to the outer gate",
      "target": {
       "room": "co_streets",
       "encounter": "co_gate_crawlers"
@@ -37,12 +37,26 @@
   },
   {
    "id": "s2",
-   "title": "Hold the gate",
+   "title": "Follow the shouting",
+   "objectives": [
+    {
+     "id": "line",
+     "type": "complete_cinematic",
+     "title": "Follow the shouting",
+     "target": {
+      "cinematic": "cine_a2_co_gate_line"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Keep them off the survivors",
    "objectives": [
     {
      "id": "hold",
      "type": "clear_encounter",
-     "title": "Hold the gate",
+     "title": "Keep them off the survivors",
      "target": {
       "room": "co_gate",
       "encounter": "co_gate_hold"
@@ -51,13 +65,13 @@
    ]
   },
   {
-   "id": "s3",
-   "title": "The child-faced thing",
+   "id": "s4",
+   "title": "Get to the gate",
    "objectives": [
     {
      "id": "spider",
      "type": "complete_cinematic",
-     "title": "The child-faced thing",
+     "title": "Get to the gate",
      "target": {
       "cinematic": "cine_a2_co_gate_spider"
      }
@@ -65,31 +79,15 @@
    ]
   },
   {
-   "id": "s4",
-   "title": "Meet Gretta",
-   "objectives": [
-    {
-     "id": "gretta",
-     "type": "talk",
-     "title": "Meet Gretta",
-     "by_effect": true,
-     "target": {
-      "npc": "co_gretta"
-     }
-    }
-   ]
-  },
-  {
    "id": "s5",
-   "title": "Leave with them",
+   "title": "Go with them",
    "objectives": [
     {
      "id": "leave",
-     "type": "talk",
-     "title": "Leave with them",
-     "by_effect": true,
+     "type": "complete_cinematic",
+     "title": "Go with them",
      "target": {
-      "npc": "co_tulio"
+      "cinematic": "cine_a2_co_gate_leave"
      }
     }
    ]
@@ -141,7 +139,7 @@
  ],
  "journal": {
   "summary": "Get out ahead of the Mist, with whoever can still walk.",
-  "completed": "Those from beyond: done."
+  "completed": "Out through the gate, with a privateer, an Outrider and too few others."
  },
  "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.17 gate). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: B11 spider horror stays a cinematic (D10); no optional fight is approved in detail"
 }

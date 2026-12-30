@@ -1,0 +1,805 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_cs_thief_mind",
+ "title": "2.11: I'm already in your head",
+ "room": "cs_alley",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cs_thief_mind",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "boy": {
+   "ref": "npc",
+   "npc": "cs_veraken"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cs_emera"
+  },
+  "ga": {
+   "ref": "npc",
+   "npc": "cs_guard_a"
+  },
+  "gb": {
+   "ref": "npc",
+   "npc": "cs_guard_b"
+  }
+ },
+ "poses": {
+  "evan_reach": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__reach"
+   ],
+   "shadow": true
+  },
+  "boy_run2": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__run2"
+   ],
+   "shadow": true
+  },
+  "boy_hit_stumble": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_stumble"
+   ],
+   "shadow": true
+  },
+  "boy_hit_crouch": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_crouch"
+   ],
+   "shadow": true
+  },
+  "boy_hit_recoil": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_recoil"
+   ],
+   "shadow": true
+  },
+  "evan_grab": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__grab"
+   ],
+   "shadow": true
+  },
+  "boy_hit_ready": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_ready"
+   ],
+   "shadow": true
+  },
+  "evan_hands_up": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__hands_up"
+   ],
+   "shadow": true
+  },
+  "boy_talk_worried": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__talk_worried"
+   ],
+   "shadow": true
+  },
+  "evan_recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  },
+  "evan_jolt": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__jolt"
+   ],
+   "shadow": true
+  },
+  "evan_wet": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__wet"
+   ],
+   "shadow": true
+  },
+  "boy_exhaust_slump": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__exhaust_slump"
+   ],
+   "shadow": true
+  },
+  "evan_kneel_alarm": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__kneel_alarm"
+   ],
+   "shadow": true
+  },
+  "evan_reach_evan_fpr": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__reach"
+   ],
+   "shadow": true
+  },
+  "evan_brake_turn": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__brake_turn"
+   ],
+   "shadow": true,
+   "mirror": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 690,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "boy",
+    "x": 800,
+    "y": 296,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "ga",
+    "x": 1080,
+    "y": 286,
+    "face": "left"
+   }
+  },
+  {
+   "place": {
+    "actor": "gb",
+    "x": 1120,
+    "y": 304,
+    "face": "left"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 560,
+    "y": 290,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 760,
+    "y": 280,
+    "h": 30,
+    "zoom": 2.2,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_reach"
+   }
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": "boy_run2"
+   }
+  },
+  {
+   "sfx": {
+    "id": "shadow_lash"
+   }
+  },
+  {
+   "strokes": {
+    "at": {
+     "x": 690,
+     "y": 300,
+     "h": 34
+    },
+    "lines": [
+     [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       11.5,
+       4.8
+      ],
+      [
+       19.9,
+       4.1
+      ],
+      [
+       25.3,
+       -2.1
+      ],
+      [
+       29.8,
+       -9.7
+      ],
+      [
+       36.1,
+       -14.2
+      ],
+      [
+       44.9,
+       -14.3
+      ],
+      [
+       55.0,
+       -11.9
+      ],
+      [
+       64.6,
+       -10.7
+      ],
+      [
+       72.4,
+       -12.3
+      ],
+      [
+       79.2,
+       -16.1
+      ],
+      [
+       85.9,
+       -19.7
+      ],
+      [
+       93.6,
+       -21.8
+      ],
+      [
+       101.9,
+       -22.8
+      ],
+      [
+       110.0,
+       -24.0
+      ]
+     ]
+    ],
+    "taper": true,
+    "sway": 1.2,
+    "width": 3.4,
+    "t": 0.16,
+    "hold": 0.9,
+    "fade": 0.5,
+    "depth": 301
+   }
+  },
+  {
+   "hold": 0.16
+  },
+  {
+   "shake": {
+    "amp": 3,
+    "t": 0.3
+   }
+  },
+  {
+   "sfx": {
+    "id": "hit_body"
+   }
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": "boy_hit_stumble"
+   }
+  },
+  {
+   "hold": 0.25
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": "boy_hit_crouch"
+   }
+  },
+  {
+   "hold": 0.7
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  },
+  {
+   "walk": {
+    "actor": "evan",
+    "x": 768,
+    "y": 300,
+    "speed": 130
+   }
+  },
+  {
+   "face": {
+    "actor": "boy",
+    "dir": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": "boy_hit_recoil"
+   }
+  },
+  {
+   "focus_between": {
+    "actors": [
+     "evan",
+     "boy"
+    ],
+    "h": 32,
+    "zoom": 2.8,
+    "frame_y": 0.4,
+    "move": 0.4
+   }
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_grab"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "focus": {
+     "actor": "boy",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_hit_ready"
+    }
+   },
+   {
+    "sfx": {
+     "id": "mind_grip"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "boy",
+      "x": 0,
+      "h": 48
+     },
+     "n": 10,
+     "radius": 9,
+     "t": 3,
+     "color": "#b48cff"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n05": [
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_hit_recoil"
+    }
+   }
+  ],
+  "n06": [
+   {
+    "shot": {
+     "x": 940,
+     "y": 280,
+     "h": 32,
+     "zoom": 2,
+     "frame_y": 0.4,
+     "move": 0.7
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "ga",
+        "x": 868,
+        "y": 288,
+        "t": 2.4,
+        "ease": "linear",
+        "face": "left"
+       }
+      }
+     ],
+     [
+      {
+       "move": {
+        "actor": "gb",
+        "x": 912,
+        "y": 304,
+        "t": 2.4,
+        "ease": "linear",
+        "face": "left"
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "shot": {
+     "x": 830,
+     "y": 282,
+     "h": 30,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   }
+  ],
+  "n07": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_hands_up"
+    }
+   }
+  ],
+  "n09": [
+   {
+    "focus": {
+     "actor": "ga",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n10": [
+   {
+    "focus": {
+     "actor": "boy",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_talk_worried"
+    }
+   }
+  ],
+  "n11": [
+   {
+    "shot": {
+     "x": 830,
+     "y": 282,
+     "h": 30,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "sfx": {
+     "id": "hit_body"
+    }
+   },
+   {
+    "shake": {
+     "amp": 3,
+     "t": 0.25
+    }
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_hit_stumble"
+    }
+   },
+   {
+    "hold": 0.35
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_hit_crouch"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_recoil"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n12": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "evan",
+     "x": 838,
+     "y": 302,
+     "speed": 120
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "sfx": {
+     "id": "hit_body"
+    }
+   },
+   {
+    "shake": {
+     "amp": 4,
+     "t": 0.3
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_jolt"
+    }
+   },
+   {
+    "hold": 0.2
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_wet"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n14": [
+   {
+    "focus_between": {
+     "actors": [
+      "ga",
+      "boy"
+     ],
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_exhaust_slump"
+    }
+   }
+  ],
+  "n15": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   },
+   {
+    "sfx": {
+     "id": "hit_body"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n17": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_kneel_alarm"
+    }
+   },
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.8,
+     "frame_y": 0.4,
+     "move": 2
+    }
+   },
+   {
+    "ambience": {
+     "id": "whispers"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "evan",
+      "x": 2,
+      "h": 40
+     },
+     "n": 14,
+     "radius": 12,
+     "t": 6,
+     "color": "#ff4a3a"
+    }
+   },
+   {
+    "hold": 1
+   }
+  ],
+  "n18": [
+   {
+    "sfx": {
+     "id": "dark_cast"
+    }
+   },
+   {
+    "shake": {
+     "amp": 7,
+     "t": 0.6
+    }
+   },
+   {
+    "fade": {
+     "to": 0.8,
+     "duration": 0.05,
+     "color": "#1a0510"
+    }
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.5
+    }
+   },
+   {
+    "shot": {
+     "x": 830,
+     "y": 280,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach_evan_fpr"
+    }
+   },
+   {
+    "prop": {
+     "id": "cs_fist",
+     "visible": true,
+     "anim": "go"
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "ga",
+        "x": 960,
+        "y": 280,
+        "t": 0.45,
+        "arc": 22,
+        "face": "left"
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.1
+      },
+      {
+       "face": {
+        "actor": "gb",
+        "dir": "left"
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "prop": {
+     "id": "cs_fist",
+     "visible": false
+    }
+   },
+   {
+    "ambience": {
+     "id": null
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_brake_turn"
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_cs_thief",
+    "objective": "mind"
+   }
+  },
+  {
+   "objective": "Get up."
+  },
+  {
+   "set_flag": "act2_cs_guards"
+  }
+ ],
+ "release": {
+  "x": 790,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": "The beating is heard more than seen. Art missing: city guards with halberds (NPC-006)."
+}

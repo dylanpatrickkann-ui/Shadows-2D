@@ -1,0 +1,462 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_cs_thief_passage",
+ "title": "2.11: a thousand pardons, ma'am",
+ "room": "cs_docks",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cs_thief_passage",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cs_emera"
+  },
+  "boy": {
+   "ref": "npc",
+   "npc": "cs_boy"
+  },
+  "sailor": {
+   "ref": "npc",
+   "npc": "cs_sailor"
+  }
+ },
+ "poses": {
+  "emera_stumble": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__stumble"
+   ],
+   "shadow": true
+  },
+  "boy_reach2": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__reach2"
+   ],
+   "shadow": true
+  },
+  "evan_step_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "evan_grab": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__grab"
+   ],
+   "shadow": true
+  },
+  "emera_phone_reach": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_reach"
+   ],
+   "shadow": true
+  },
+  "emera_alarm": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__alarm"
+   ],
+   "shadow": true
+  },
+  "evan_guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 760,
+    "y": 304,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 806,
+    "y": 296,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "boy",
+    "x": 960,
+    "y": 300,
+    "face": "left"
+   }
+  },
+  {
+   "shot": {
+    "x": 830,
+    "y": 280,
+    "h": 34,
+    "zoom": 2,
+    "frame_y": 0.4,
+    "move": 0.6
+   }
+  },
+  {
+   "hold": 0.4
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": null
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "cs_boy",
+      "anim": "run"
+     }
+    }
+   ]
+  },
+  {
+   "move": {
+    "actor": "boy",
+    "x": 830,
+    "y": 298,
+    "t": 0.76,
+    "ease": "linear",
+    "face": "left"
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "cs_boy",
+      "anim": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "shake": {
+    "amp": 1,
+    "t": 0.2
+   }
+  },
+  {
+   "sfx": {
+    "id": "table_thump"
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "emera_stumble"
+   }
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": "boy_reach2"
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": null
+   }
+  },
+  {
+   "face": {
+    "actor": "emera",
+    "dir": "right"
+   }
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "parallel": [
+     [
+      {
+       "pose": {
+        "actor": "boy",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cs_boy",
+          "anim": "run"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "boy",
+        "x": 700,
+        "y": 312,
+        "t": 0.77,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cs_boy",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "hold": 0.2
+      },
+      {
+       "face": {
+        "actor": "emera",
+        "dir": "left"
+       }
+      },
+      {
+       "pose": {
+        "actor": "evan",
+        "pose": "evan_step_away"
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "hide": {
+     "actor": "boy"
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n03": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_emera",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 874,
+     "y": 292,
+     "t": 0.87,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_emera",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "emera",
+      "sailor"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "hold": 0.2
+   }
+  ],
+  "n05": [
+   {
+    "focus": {
+     "actor": "sailor",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n07": [
+   {
+    "focus_between": {
+     "actors": [
+      "emera",
+      "sailor"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n08": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_grab"
+    }
+   }
+  ],
+  "n09": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_phone_reach"
+    }
+   },
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "hold": 0.9
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_alarm"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n10": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_guard"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n11": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.2
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": null
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_cs_thief",
+    "objective": "passage"
+   }
+  },
+  {
+   "objective": "Back up the ramp."
+  },
+  {
+   "set_flag": "act2_cs_robbed"
+  }
+ ],
+ "release": {
+  "x": 760,
+  "y": 304,
+  "face": "left"
+ },
+ "notes": ""
+}

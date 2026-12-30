@@ -5,7 +5,7 @@
  "order": "7.04",
  "status": "draft",
  "region": "empire",
- "summary": "Evan paints with smoke, sees trouble before it happens, finds Emera, bluffs a bomb and cuts the rope.",
+ "summary": "Evan paints with smoke, talks a plan over with Emera mind to mind, sneaks past boards that have not broken yet, bluffs a bomb and cuts the tow rope.",
  "goal": "Get to Emera.",
  "player": {
   "party": [
@@ -352,7 +352,7 @@
        {
         "objective": {
          "quest": "act2_ts_escape",
-         "id": "sight",
+         "id": "mind",
          "done": true
         }
        },
@@ -378,9 +378,17 @@
         }
        },
        {
+        "objective": "Get out of the cell."
+       },
+       {
+        "sfx": {
+         "id": "puzzle_turn"
+        }
+       },
+       {
         "bark": {
          "speaker": "narrator",
-         "text": "[Placeholder: The bolt slides without a key]"
+         "text": "*Evan gently turned aside the mechanism. The latch squeaked free.*"
         }
        }
       ]
@@ -478,12 +486,12 @@
      ]
     },
     {
-     "id": "escape_smoke",
+     "id": "smoke",
      "area": {
-      "x": 205,
+      "x": 190,
       "y": 242,
-      "w": 60,
-      "h": 46
+      "w": 80,
+      "h": 50
      },
      "on": "interact",
      "once": false,
@@ -507,29 +515,21 @@
      },
      "effects": [
       {
-       "quest": {
-        "quest": "act2_ts_escape",
-        "objective": "smoke"
-       }
-      },
-      {
-       "bark": {
-        "speaker": "narrator",
-        "text": "[Placeholder: Lines hang in the air where his fingers were]"
-       }
+       "cinematic": "cine_a2_ts_escape_smoke"
       }
      ]
     },
     {
-     "id": "escape_sight",
+     "id": "mind",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 760,
-      "h": 104
+      "x": 60,
+      "y": 242,
+      "w": 96,
+      "h": 60
      },
+     "on": "interact",
      "once": false,
-     "until_ready": true,
+     "label": "Reach out to Emera",
      "if": {
       "all": [
        {
@@ -548,7 +548,7 @@
        {
         "objective": {
          "quest": "act2_ts_escape",
-         "id": "sight",
+         "id": "mind",
          "done": false
         }
        }
@@ -556,7 +556,7 @@
      },
      "effects": [
       {
-       "cinematic": "cine_a2_ts_escape_sight"
+       "cinematic": "cine_a2_ts_escape_mind"
       }
      ]
     }
@@ -583,7 +583,7 @@
      "locked_bark": "Locked."
     }
    ],
-   "notes": "2.07, the cell: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned. The words are still placeholders.",
+   "notes": "2.07, the cell: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned.",
    "lighting": {
     "ambient": "#8d7f86",
     "influence": {
@@ -702,7 +702,7 @@
      "y": 300
     },
     "from_emcell": {
-     "x": 190,
+     "x": 950,
      "y": 272
     },
     "from_deck": {
@@ -898,7 +898,7 @@
      "id": "ts_hold_way_emcell",
      "sprite": "tsd_doorway",
      "pos": {
-      "x": 190,
+      "x": 950,
       "y": 234
      },
      "solid": false
@@ -907,7 +907,7 @@
      "id": "ts_h_door",
      "sprite": "tsd_door_open",
      "pos": {
-      "x": 172,
+      "x": 932,
       "y": 233.4
      },
      "solid": false
@@ -1262,10 +1262,10 @@
      "character": "crew_drunk",
      "name": "Drunk crewman",
      "pos": {
-      "x": 980,
-      "y": 276
+      "x": 150,
+      "y": 262
      },
-     "facing": "left",
+     "facing": "right",
      "anim": "drunk",
      "dialogue": "a2d_ts_drunk"
     }
@@ -1287,14 +1287,14 @@
      "id": "to_emcell",
      "kind": "door",
      "area": {
-      "x": 164,
+      "x": 924,
       "y": 236,
       "w": 52,
       "h": 22
      },
      "to_room": "ts_emcell",
      "to_spawn": "from_hold",
-     "label": "The nicer cell"
+     "label": "Emera's door"
     },
     {
      "id": "to_deck",
@@ -1373,30 +1373,7 @@
      "stagger_s": 0.5
     }
    ],
-   "stealth": {
-    "watchers": [
-     {
-      "ref": "npc:ts_drunk",
-      "turn_s": 4
-     }
-    ],
-    "hide": [
-     {
-      "x": 420,
-      "y": 236,
-      "w": 110,
-      "h": 40
-     },
-     {
-      "x": 700,
-      "y": 236,
-      "w": 110,
-      "h": 40
-     }
-    ],
-    "reset": true
-   },
-   "notes": "2.07, the hold: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned. The words are still placeholders.",
+   "notes": "2.07, the hold: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned.",
    "lighting": {
     "ambient": "#8d7f86",
     "influence": {
@@ -1553,18 +1530,42 @@
    ],
    "triggers": [
     {
-     "id": "below",
+     "id": "sight",
      "area": {
       "x": 0,
       "y": 236,
       "w": 1300,
       "h": 104
      },
-     "once": true,
+     "once": false,
      "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "lock",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "sight",
+         "done": false
+        }
+       }
+      ]
+     },
      "effects": [
       {
-       "checkpoint": true
+       "cinematic": "cine_a2_ts_escape_sight"
       }
      ]
     }
@@ -1622,12 +1623,11 @@
      "character": "emera",
      "name": "Emera",
      "pos": {
-      "x": 170,
-      "y": 276
+      "x": 250,
+      "y": 270
      },
      "facing": "left",
-     "anim": "idle",
-     "dialogue": "a2d_ts_emera"
+     "anim": "idle"
     }
    ],
    "exits": [
@@ -1644,7 +1644,7 @@
      "to_spawn": "from_emcell"
     }
    ],
-   "notes": "2.07, the nicer cell: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned. The words are still placeholders.",
+   "notes": "2.07, the nicer cell: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned.",
    "lighting": {
     "ambient": "#a39488",
     "influence": {
@@ -1941,6 +1941,48 @@
      "slack": 0,
      "width": 1.3,
      "depth": 212
+    }
+   ],
+   "triggers": [
+    {
+     "id": "plan",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 760,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_ts_escape",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "sight",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_ts_escape",
+         "id": "plan",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_ts_escape_plan"
+      }
+     ]
     }
    ]
   },
@@ -2540,7 +2582,9 @@
      },
      "facing": "left",
      "anim": "idle",
-     "dialogue": "a2d_ts_tulio"
+     "if": {
+      "flag": "act2_ts_halt"
+     }
     },
     {
      "id": "ts_hand0",
@@ -2700,7 +2744,7 @@
      ]
     },
     {
-     "id": "escape_bluff",
+     "id": "bluff",
      "area": {
       "x": 0,
       "y": 236,
@@ -2740,7 +2784,7 @@
      ]
     },
     {
-     "id": "escape_wheel",
+     "id": "wheel",
      "area": {
       "x": 746,
       "y": 262,
@@ -2749,7 +2793,7 @@
      },
      "on": "interact",
      "once": false,
-     "label": "Smash it",
+     "label": "The sword in the wheel",
      "if": {
       "all": [
        {
@@ -2776,12 +2820,15 @@
      },
      "effects": [
       {
+       "set_flag": "act2_ts_halt"
+      },
+      {
        "cinematic": "cine_a2_ts_escape_wheel"
       }
      ]
     },
     {
-     "id": "escape_rope",
+     "id": "rope",
      "area": {
       "x": 812,
       "y": 280,
@@ -2790,7 +2837,7 @@
      },
      "on": "interact",
      "once": false,
-     "label": "Cut it",
+     "label": "Climb onto the rope",
      "if": {
       "all": [
        {
@@ -2822,7 +2869,7 @@
      ]
     }
    ],
-   "notes": "2.07, the deck: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned. The words are still placeholders.",
+   "notes": "2.07, the deck: approved boards of 2026-12-28 (kit tulio_ship_rooms) and Imperial storage. Hand-owned.",
    "lighting": {
     "ambient": "#7484b8",
     "influence": {
@@ -3811,12 +3858,12 @@
    ],
    "triggers": [
     {
-     "id": "escape_aground",
+     "id": "aground",
      "area": {
       "x": 0,
-      "y": 270,
+      "y": 274,
       "w": 1113,
-      "h": 100
+      "h": 86
      },
      "once": false,
      "until_ready": true,
@@ -3855,5 +3902,5 @@
    "notes": "2.07, the end, from outside: his ship ashore with her steering gone, the Blue Rose ashore on her own farther along. Both are whole. A cinematic only."
   }
  ],
- "notes": "Art staged 2026-12-29; quest, flags and unlocks are those of the greybox. Words marked [Placeholder: ...] are still to be written, so the level is not in FINISHED."
+ "notes": "Hand-owned. Art staged and scenes finished 2026-12-29 (design/levels/act2/FINISHED.md). In the novel the guard outside the cell is asleep and nobody is posted at Emera's door: the danger below is the boards, not the men."
 }

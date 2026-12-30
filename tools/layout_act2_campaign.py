@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Act II greybox campaign: the prelude (units 2.01-2.17), the fifteen hubs (E1-S5, 76 quests) and the crossroads
+"""Generates the Act II greybox campaign: the fifteen hubs (E1-S5, 76 quests) and the crossroads
 where finished routes meet. Data: tools/act2/{prelude,evan,alex,sophetia,foes}.py; authoring library: tools/act2/lib.py.
 
     python tools/layout_act2_campaign.py            write content (through tools/generated_guard.py)
@@ -52,9 +52,7 @@ def crossroads(onward=()):
 
 def collect():
     lv = prelude.levels() + evan.levels() + alex.levels() + sophetia.levels()
-    last = next(x for x in lv if x.id == "act2_couronne_outskirts")
-    q = last.quests["act2_co_gate"]
-    q["on_done"] = [{"set_flag": "act2_prelude_complete"}, BEGIN, {"end_level": ENTRY["sophetia"][0]}]   # her road leads straight into S1; the others open from there
+    # the prelude is finished and hand-owned; its last quest (act2_co_gate) begins the routes with BEGIN and leads straight into S1
     return lv
 
 

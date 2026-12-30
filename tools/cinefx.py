@@ -725,6 +725,8 @@ def _params_ok(k, v, spec, where, p, out):
     for name, d in ps.items():
         if name in v and d["type"] == "number" and not isinstance(v[name], (int, float)):
             out.append(finding("error", "bad_param", where, f"{p}: {k}.{name} must be a number"))
+        if name in v and d["type"] == "points" and not isinstance(v[name], list):
+            out.append(finding("error", "bad_param", where, f"{p}: {k}.{name} must be a list of points"))
         if name in v and d["type"] == "dir" and v[name] not in ("left", "right"):
             out.append(finding("error", "bad_param", where, f"{p}: {k}.{name} must be left or right"))
         if name in v and d.get("values") and v[name] not in d["values"]:

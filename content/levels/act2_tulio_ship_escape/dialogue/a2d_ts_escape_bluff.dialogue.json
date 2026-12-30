@@ -1,20 +1,93 @@
 {
- "id": "a2d_ts_escape_bluff",
  "format": "shadows2d.dialogue/1",
- "speakers": {},
+ "id": "a2d_ts_escape_bluff",
+ "title": "Protect the rum",
+ "speakers": {
+  "emera": {
+   "name": "Emera",
+   "character": "emera"
+  },
+  "hero": {
+   "name": "Evan",
+   "portrait": false
+  },
+  "hand": {
+   "name": "Crewman",
+   "portrait": false
+  }
+ },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
-   "speaker": "narrator",
+  "n01": {
+   "speaker": "emera",
    "lines": [
-    "*[Placeholder: The crew runs to save the rum]*",
-    "*[Placeholder: Emera goes down the tow rope]*"
+    "Stay still. Or the whole ship goes up in flames."
+   ],
+   "next": "n02"
+  },
+  "n02": {
+   "speaker": "hero",
+   "lines": [
+    "You should worry less about us and more about the bomb.",
+    "You’ve only got about a minute at this point."
+   ],
+   "next": "n03"
+  },
+  "n03": {
+   "speaker": "hand",
+   "lines": [
+    "Bomb?"
+   ],
+   "next": "n04"
+  },
+  "n04": {
+   "speaker": "hero",
+   "lines": [
+    "Bomb. Kaboom. Explosion. You have those down here, don’t you?",
+    "It’s a small bomb, small enough to fit beneath a lady’s skirt, but it’s resting right next to those barrels of rum—"
+   ],
+   "next": "n05"
+  },
+  "n05": {
+   "speaker": "hand",
+   "lines": [
+    "The rum!"
+   ],
+   "next": "n06"
+  },
+  "n06": {
+   "speaker": "emera",
+   "lines": [
+    "So you can either—"
+   ],
+   "next": "n07"
+  },
+  "n07": {
+   "speaker": "hand",
+   "lines": [
+    "Protect the rum!",
+    "Save the booze!"
+   ],
+   "next": "n08"
+  },
+  "n08": {
+   "speaker": "hero",
+   "lines": [
+    "That was a little easier than I expected."
+   ],
+   "next": "n09"
+  },
+  "n09": {
+   "speaker": "emera",
+   "lines": [
+    "Don’t say that too quickly. Okay… the airship. It won’t fly but it still floats."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 7 \"The Crow\", verbatim unless noted; dialogue tags omitted, long speeches split across boxes."
 }

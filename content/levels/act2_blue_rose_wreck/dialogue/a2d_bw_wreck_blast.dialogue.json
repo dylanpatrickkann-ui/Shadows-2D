@@ -1,27 +1,53 @@
 {
- "id": "a2d_bw_wreck_blast",
  "format": "shadows2d.dialogue/1",
+ "id": "a2d_bw_wreck_blast",
+ "title": "Everyone, get back",
  "speakers": {
-  "sophetia": {
-   "name": "Sophetia"
+  "hero": {
+   "name": "Sophetia",
+   "portrait": false
+  },
+  "tulio": {
+   "name": "Tulio",
+   "character": "tulio"
   }
  },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
-   "speaker": "narrator",
+  "n01": {
+   "speaker": "hero",
    "lines": [
-    {
-     "speaker": "sophetia",
-     "text": "Everyone, get back!"
-    },
-    "*[Placeholder: The wreck goes up]*"
+    "Everyone, get back!"
+   ],
+   "next": "n02"
+  },
+  "n02": {
+   "speaker": "hero",
+   "lines": [
+    "You have to give them credit. They’re quite resourceful."
+   ],
+   "next": "n03"
+  },
+  "n03": {
+   "speaker": "tulio",
+   "lines": [
+    "Credit? I shall do no such thing. This deserves not credit but vengeance!",
+    "Where, wizard? Where would those insolent sky-landers seek refuge now?"
+   ],
+   "next": "n04"
+  },
+  "n04": {
+   "speaker": "hero",
+   "lines": [
+    "The city.",
+    "But you already assumed, didn’t you?"
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 8 \"The Kid\", verbatim unless noted; dialogue tags omitted, long speeches split across boxes."
 }

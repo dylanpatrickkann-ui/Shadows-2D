@@ -1,19 +1,76 @@
 {
- "id": "a2d_cs_thief_run",
  "format": "shadows2d.dialogue/1",
- "speakers": {},
+ "id": "a2d_cs_thief_run",
+ "title": "I know where we can hide",
+ "speakers": {
+  "emera": {
+   "name": "Emera",
+   "character": "emera"
+  },
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "boy": {
+   "name": "Veraken",
+   "portrait": false
+  }
+ },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
+  "n01": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Someone shouts the word; Veraken knows where to hide]*"
+    "*Evan staggered back, panting. He shook off the nausea as he realized what he’d done.*"
+   ],
+   "next": "n02"
+  },
+  "n02": {
+   "speaker": "emera",
+   "lines": [
+    "Okay, so much for the gate."
+   ],
+   "next": "n03"
+  },
+  "n03": {
+   "speaker": "evan",
+   "lines": [
+    "Come on."
+   ],
+   "next": "n04"
+  },
+  "n04": {
+   "speaker": "emera",
+   "lines": [
+    "Kid, we have to go—now."
+   ],
+   "next": "n05"
+  },
+  "n05": {
+   "speaker": "narrator",
+   "lines": [
+    "*Veraken. That was what the guard had called him. That was the boy’s name.*"
+   ],
+   "next": "n06"
+  },
+  "n06": {
+   "speaker": "evan",
+   "lines": [
+    "Veraken? Veraken, we have to go!"
+   ],
+   "next": "n07"
+  },
+  "n07": {
+   "speaker": "boy",
+   "lines": [
+    "I know where we can hide."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 8 \"The Kid\", verbatim unless noted; dialogue tags omitted, long speeches split across boxes."
 }

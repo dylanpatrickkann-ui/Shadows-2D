@@ -10,13 +10,6 @@ Structure only: every scene can be played through, no final art, no invented sto
 
 | Unit | Level | Lead | Rooms | Quests | Page |
 |---|---|---|---|---|---|
-| 2.07 | `act2_tulio_ship_escape` | Evan | 4 | 1 | [Off Tulio's ship](2_07_tulio_ship_escape.md) |
-| 2.08 | `act2_alainne_arrival` | Alex | 3 | 1 | [Alainne: arrival](2_08_alainne_arrival.md) |
-| 2.10 | `act2_blue_rose_wreck` | Sophetia | 2 | 1 | [The wreck](2_10_blue_rose_wreck.md) |
-| 2.11 | `act2_couronne_streets` | Evan | 4 | 1 | [Couronne](2_11_couronne_streets.md) |
-| 2.14 | `act2_alainne_inn` | Alex | 1 | 1 | [Alainne: the inn](2_14_alainne_inn.md) |
-| 2.15 | `act2_couronne_mist` | Evan | 3 | 1 | [The Mist](2_15_couronne_mist.md) |
-| 2.17 | `act2_couronne_outskirts` | Sophetia | 2 | 1 | [Out of Couronne](2_17_couronne_outskirts.md) |
 | E1 | `act2_e1_first_camp` | Evan | 10 | 6 | [First Camp](E1_first_camp.md) |
 | E2 | `act2_e2_ostet` | Evan | 12 | 5 | [Second Camp, near Ostet](E2_ostet.md) |
 | E3 | `act2_e3_hopes_crossing` | Evan | 11 | 5 | [Third Camp, near Hope's Crossing](E3_hopes_crossing.md) |
@@ -43,12 +36,12 @@ Ordered by how many levels each item unblocks.
 
 | Who | Levels | Existing request | In the repo |
 |---|---|---|---|
-| Tulio | 8 | CH-035, PT-002 | narrative sheet and six portraits (2026-12-29); combat drawings for B02 still missing |
-| Yarth | 7 | CH-037 (crow), PT-004 | nothing; keep him distinct from the ambient crow (package A09) |
-| Gretta | 6 | CH-036, PT-002, PR-002 (axe) | utility data only (`content/characters/gretta.char.json`); no sheet |
 | Rainoc | 5 | CH-039, PT-003, PR-009 (sabre, knives) | nothing; `haven_warlock_coat` is a Haven extra, not him |
 | Case | 5 | CH-041, PT-003 | nothing; `haven_officer` is a Haven extra, not him |
 | Mays | 5 | CH-040, PT-003 | nothing; `haven_red_eyed_guard` is a Haven extra, not him |
+| Yarth | 5 | CH-037 (crow), PT-004 | nothing; keep him distinct from the ambient crow (package A09) |
+| Tulio | 5 | CH-035, PT-002 | narrative sheet and six portraits (2026-12-29); combat drawings for B02 still missing |
+| Gretta | 5 | CH-036, PT-002, PR-002 (axe) | utility data only (`content/characters/gretta.char.json`); no sheet |
 | Relay sentry | 1 | package A12 | nothing; an Ostet resident stands in |
 | Sergeant | 1 | NPC-009 | nothing |
 | Captain Monte | 1 | NPC-009 | nothing |
@@ -70,15 +63,11 @@ Ordered by how many levels each item unblocks.
 | `wisp` | E1, E2, A2 | none: bestiary entry only |
 | `giant_spider` | E2, A2, A3 | none: bestiary entry only |
 | `construct_gunner` | E5, S3, S4 | none: bestiary entry only |
-| `beyond_crawler` | 2.17, S5 | A13 |
 | `whisperer` | E1, E3 | none: bestiary entry only |
 | `animator` | E4, S1 | none: bestiary entry only |
 | `construct_drone_swarm` | E5, S3 | drone_illustrated_atlas (in game) |
 | `poacher` | A1, S1 | A11 |
 | `witch_hunter` | A2, S1 | none: bestiary entry only |
-| `couronne_guard` | 2.11 | NPC-006, base from A12 |
-| `boss_tulio` | 2.15 | CH-035 |
-| `skitterer` | 2.17 | A13 |
 | `levy` | E1 | A12 |
 | `rainoc_trainer` | E1 | CH-039 |
 | `imperial_battlemage` | E2 | none: bestiary entry only |
@@ -102,6 +91,7 @@ Ordered by how many levels each item unblocks.
 | `bulwark` | S4 | none of its own: base from A12 |
 | `gareth` | S4 | none: bestiary entry only |
 | `direwolf` | S4 | A10 (its own larger art) |
+| `beyond_crawler` | S5 | A13 |
 | `hollow_choir` | S5 | none: bestiary entry only |
 
 ## Blockers and author decisions
@@ -112,8 +102,6 @@ The surrounding structure is in place for each of these. Nothing was decided her
 - **XP is a draft**: amounts in `tools/act2/xp.py`, reasoning and the plan for the later acts in `design/rules/book-one-xp.md`. The main road alone ends Act II at level 10; every region has one respawning patrol.
 - **Crowns, items, shops**: discoveries record that they were found, shops only talk. They wait for the item system.
 - **Evan's belongings** stay in the pockets he shares with Alex from Act I; Alex and Sophetia have their own from here.
-- **2.08 Slow us down is all**: Conspicuousness (eye glow in the dark, E12) has no approved mechanic: only the lantern beat is playable.
-- **2.17 Those from beyond**: B11 spider horror stays a cinematic (D10); no optional fight is approved in detail.
 - **E2.q5 Haunter of the Dark**: Which bestiary beast haunts the cave is not chosen: a giant spider stands in.
 - **E3.q1 No Way Back**: Sir Goff's fate after his defeat is open: he yields and leaves, nothing more is said.
 - **E4.q3 An Artist's Touch**: Stealth and combat ways into the guild need an approved opponent and access route; the conversation route is playable.

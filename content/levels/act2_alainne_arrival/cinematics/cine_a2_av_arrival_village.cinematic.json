@@ -1,0 +1,188 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_av_arrival_village",
+ "title": "2.08: how did people live like this",
+ "room": "av_village",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_av_arrival_village",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "av_rose"
+  }
+ },
+ "poses": {
+  "alex_stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "rose_reassure": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__reassure"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "alex_listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "rose_winded": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__winded"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 116,
+    "y": 296,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 84,
+    "y": 292,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": null
+   }
+  },
+  {
+   "shot": {
+    "x": 330,
+    "y": 240,
+    "h": 60,
+    "zoom": 1.4,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "shot": {
+    "x": 420,
+    "y": 240,
+    "h": 60,
+    "zoom": 1.4,
+    "frame_y": 0.4,
+    "move": 3
+   }
+  },
+  {
+   "hold": 1.2
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 1
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n03": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_reassure"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_listen"
+    }
+   }
+  ],
+  "n06": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_winded"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_av_arrival",
+    "objective": "village"
+   }
+  },
+  {
+   "objective": "Find the tavern."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 116,
+  "y": 296,
+  "face": "right"
+ },
+ "notes": ""
+}

@@ -1,14 +1,14 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_bw_wreck_tear",
- "title": "2.10: A thing she has felt once",
+ "title": "2.10: the word of House Lisandro",
  "room": "bw_beach",
  "skippable": true,
  "letterbox": true,
  "portraits": false,
  "dialogue": "a2d_bw_wreck_tear",
  "actors": {
-  "hero": {
+  "sophetia": {
    "ref": "hero"
   },
   "tulio": {
@@ -17,26 +17,81 @@
   }
  },
  "poses": {
-  "t_oath": {
+  "tulio_ready0": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__ready0"
+   ],
+   "shadow": true
+  },
+  "tulio_demand": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__demand"
+   ],
+   "shadow": true
+  },
+  "sophetia_talk1": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__talk1"
+   ],
+   "shadow": true
+  },
+  "tulio_talk2": {
    "atlas": "tulio",
    "frames": [
     "tulio__talk2"
    ],
    "shadow": true
   },
-  "s_turn": {
-   "atlas": "sophetia_fpr",
+  "sophetia_talk3": {
+   "atlas": "sophetia",
    "frames": [
-    "sophetia_fpr__alarm"
+    "sophetia__talk3"
    ],
-   "shadow": true,
-   "mirror": true
+   "shadow": true
+  },
+  "tulio_talk0": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk0"
+   ],
+   "shadow": true
+  },
+  "sophetia_hurt0": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__hurt0"
+   ],
+   "shadow": true
+  },
+  "sophetia_ring_ready": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_ready"
+   ],
+   "shadow": true
+  },
+  "sophetia_talk2": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__talk2"
+   ],
+   "shadow": true
+  },
+  "tulio_talk1": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk1"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
    "place": {
-    "actor": "hero",
+    "actor": "sophetia",
     "x": 690,
     "y": 296,
     "face": "right"
@@ -45,32 +100,223 @@
   {
    "place": {
     "actor": "tulio",
-    "x": 760,
-    "y": 296,
-    "face": "left"
+    "x": 800,
+    "y": 294,
+    "face": "right"
    }
   },
   {
    "focus_between": {
     "actors": [
-     "hero",
+     "sophetia",
      "tulio"
     ],
-    "h": 44,
-    "zoom": 1.9,
+    "h": 32,
+    "zoom": 2,
+    "frame_y": 0.4,
     "move": 0.8
    }
   },
   {
-   "hold": 0.5
+   "pose": {
+    "actor": "tulio",
+    "pose": "tulio_ready0"
+   }
+  },
+  {
+   "beam": {
+    "from": {
+     "x": 818,
+     "y": 294,
+     "h": 52
+    },
+    "to": {
+     "x": 836,
+     "y": 294,
+     "h": 72
+    },
+    "t": 2.2,
+    "width": 1,
+    "color": "#c8f0ff"
+   }
+  },
+  {
+   "motes": {
+    "at": {
+     "x": 838,
+     "y": 294,
+     "h": 74
+    },
+    "n": 12,
+    "radius": 9,
+    "t": 4,
+    "color": "#d8f4ff"
+   }
+  },
+  {
+   "hold": 0.7
   }
  ],
  "cues": {
-  "n0": [
+  "n02": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n03": [
+   {
+    "face": {
+     "actor": "tulio",
+     "dir": "left"
+    }
+   },
    {
     "pose": {
-     "actor": "hero",
-     "pose": "s_turn"
+     "actor": "tulio",
+     "pose": "tulio_demand"
+    }
+   },
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "sophetia",
+     "x": 752,
+     "y": 296,
+     "speed": 78
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_talk1"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "sophetia",
+      "tulio"
+     ],
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n05": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_talk2"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_demand"
+    }
+   }
+  ],
+  "n08": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_talk3"
+    }
+   },
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n09": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_talk0"
+    }
+   },
+   {
+    "hold": 1
+   }
+  ],
+  "n10": [
+   {
+    "focus_between": {
+     "actors": [
+      "sophetia",
+      "tulio"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_hurt0"
+    }
+   },
+   {
+    "shake": {
+     "amp": 1.4,
+     "t": 0.5
+    }
+   },
+   {
+    "music": {
+     "id": "mus_unease",
+     "fade": 1.5
+    }
+   },
+   {
+    "hold": 0.5
+   },
+   {
+    "face": {
+     "actor": "tulio",
+     "dir": "right"
     }
    },
    {
@@ -119,38 +365,165 @@
     }
    },
    {
-    "hold": 1.4
+    "hold": 1.6
    }
   ],
-  "n0#2": [
-   {
-    "pose": {
-     "actor": "hero",
-     "pose": null
-    }
-   },
+  "n11": [
    {
     "focus_between": {
      "actors": [
-      "hero",
+      "sophetia",
       "tulio"
      ],
-     "h": 44,
-     "zoom": 1.9,
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
      "move": 1.2
     }
    },
    {
     "pose": {
      "actor": "tulio",
-     "pose": "t_oath"
+     "pose": "tulio_talk0"
     }
+   }
+  ],
+  "n12": [
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_ready"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_talk2"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n16": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "face": {
+     "actor": "tulio",
+     "dir": "left"
+    }
+   }
+  ],
+  "n17": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n19": [
+   {
+    "focus_between": {
+     "actors": [
+      "sophetia",
+      "tulio"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_talk1"
+    }
+   }
+  ],
+  "n20": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_talk1"
+    }
+   }
+  ],
+  "n22": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_talk2"
+    }
+   }
+  ],
+  "n23": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_ready"
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "sophetia",
+     "x": 640,
+     "y": 300,
+     "speed": 170
+    }
+   },
+   {
+    "hold": 0.2
    }
   ]
  },
  "outro": [
   {
-   "hold": 0.3
+   "fade": {
+    "to": 1,
+    "duration": 1
+   }
+  },
+  {
+   "hold": 0.2
   }
  ],
  "end": [
@@ -161,10 +534,5 @@
    }
   }
  ],
- "release": {
-  "x": 690,
-  "y": 296,
-  "face": "right"
- },
- "notes": "Something opens beyond the hills, toward Couronne; not a second blast here. Words are placeholders."
+ "notes": ""
 }

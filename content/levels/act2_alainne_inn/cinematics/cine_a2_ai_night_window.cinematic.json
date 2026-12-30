@@ -1,0 +1,191 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ai_night_window",
+ "title": "2.14: something blooming beyond the horizon",
+ "room": "ai_room",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ai_night_window",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "ai_rose"
+  }
+ },
+ "poses": {
+  "alex_stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "rose_down": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__down"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "alex_listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "alex_fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "alex_clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 520,
+    "y": 276,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_stand"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 296,
+    "y": 268,
+    "h": 16,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": "rose_down"
+   }
+  },
+  {
+   "shot": {
+    "x": 510,
+    "y": 240,
+    "h": 40,
+    "zoom": 2.4,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "hold": 0.9
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "shot": {
+     "x": 440,
+     "y": 270,
+     "h": 30,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 1.6
+    }
+   },
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_listen"
+    }
+   },
+   {
+    "sfx": {
+     "id": "shelf_rattle"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n03": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_fists"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_clutch"
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ai_night",
+    "objective": "window"
+   }
+  },
+  {
+   "objective": "Wake Rose."
+  }
+ ],
+ "release": {
+  "x": 500,
+  "y": 278,
+  "face": "left"
+ },
+ "notes": ""
+}

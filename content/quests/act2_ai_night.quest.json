@@ -22,45 +22,42 @@
  "stages": [
   {
    "id": "s1",
-   "title": "Talk to Rose",
+   "title": "Look out of the window",
    "objectives": [
     {
-     "id": "seven",
-     "type": "talk",
-     "title": "Talk to Rose",
-     "by_effect": true,
+     "id": "window",
+     "type": "complete_cinematic",
+     "title": "Look out of the window",
      "target": {
-      "npc": "ai_rose"
+      "cinematic": "cine_a2_ai_night_window"
      }
     }
    ]
   },
   {
    "id": "s2",
-   "title": "Listen to the crow",
+   "title": "Wake Rose",
    "objectives": [
     {
-     "id": "destined",
-     "type": "inspect",
-     "title": "Listen to the crow",
-     "by_effect": true,
+     "id": "seven",
+     "type": "complete_cinematic",
+     "title": "Wake Rose",
      "target": {
-      "room": "ai_room"
+      "cinematic": "cine_a2_ai_night_seven"
      }
     }
    ]
   },
   {
    "id": "s3",
-   "title": "Look out of the window",
+   "title": "Lie down",
    "objectives": [
     {
      "id": "torch",
-     "type": "inspect",
-     "title": "Look out of the window",
-     "by_effect": true,
+     "type": "complete_cinematic",
+     "title": "Lie down",
      "target": {
-      "room": "ai_room"
+      "cinematic": "cine_a2_ai_night_torch"
      }
     }
    ]
@@ -78,7 +75,7 @@
  ],
  "journal": {
   "summary": "She can't sleep either.",
-  "completed": "Project Seven: done."
+  "completed": "What they did to him, and somebody who didn't live through it."
  },
  "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.14 night). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
 }

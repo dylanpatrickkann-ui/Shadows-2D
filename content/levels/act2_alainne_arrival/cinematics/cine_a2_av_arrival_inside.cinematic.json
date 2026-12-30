@@ -1,0 +1,178 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_av_arrival_inside",
+ "title": "2.08: stay close to the lanterns",
+ "room": "av_tavern",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_av_arrival_inside",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "av_rose"
+  }
+ },
+ "poses": {
+  "rose_point": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__point"
+   ],
+   "shadow": true
+  },
+  "alex_stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "alex_clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 104,
+    "y": 292,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 76,
+    "y": 290,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": null
+   }
+  },
+  {
+   "shot": {
+    "x": 400,
+    "y": 250,
+    "h": 60,
+    "zoom": 1.5,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.9
+  },
+  {
+   "shot": {
+    "x": 170,
+    "y": 280,
+    "h": 30,
+    "zoom": 2.2,
+    "frame_y": 0.4,
+    "move": 2
+   }
+  },
+  {
+   "hold": 1
+  }
+ ],
+ "cues": {
+  "n04": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0.3
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_point"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_clutch"
+   }
+  },
+  {
+   "motes": {
+    "at": {
+     "actor": "alex",
+     "x": 3,
+     "h": 50
+    },
+    "n": 4,
+    "radius": 3,
+    "t": 1.8,
+    "color": "#ff3b30"
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_av_arrival",
+    "objective": "inside"
+   }
+  },
+  {
+   "objective": "Sit where the light is."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 116,
+  "y": 292,
+  "face": "right"
+ },
+ "notes": ""
+}

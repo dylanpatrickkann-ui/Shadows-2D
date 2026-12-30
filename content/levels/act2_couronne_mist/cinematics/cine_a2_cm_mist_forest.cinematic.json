@@ -1,0 +1,395 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_cm_mist_forest",
+ "title": "2.16: the embrace of the forest",
+ "room": "cm_forest",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cm_mist_forest",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cm_emera4"
+  },
+  "veraken": {
+   "ref": "npc",
+   "npc": "cm_veraken4"
+  }
+ },
+ "poses": {
+  "evan_crouch": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__crouch"
+   ],
+   "shadow": true
+  },
+  "emera_aid_reach": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__aid_reach"
+   ],
+   "shadow": true
+  },
+  "veraken_reach2": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__reach2"
+   ],
+   "shadow": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "emera_arm_held": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__arm_held"
+   ],
+   "shadow": true
+  },
+  "evan_recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 220,
+    "y": 292,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_crouch"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 262,
+    "y": 286,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": "emera_aid_reach"
+   }
+  },
+  {
+   "place": {
+    "actor": "veraken",
+    "x": 190,
+    "y": 296,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": "veraken_reach2"
+   }
+  },
+  {
+   "music": {
+    "id": "mus_quiet"
+   }
+  },
+  {
+   "shot": {
+    "x": 240,
+    "y": 270,
+    "h": 34,
+    "zoom": 2.2,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.9
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_watch"
+   }
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": null
+   }
+  },
+  {
+   "shot": {
+    "x": 620,
+    "y": 220,
+    "h": 60,
+    "zoom": 1.3,
+    "frame_y": 0.4,
+    "move": 3
+   }
+  },
+  {
+   "hold": 2.4
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "shot": {
+     "x": 240,
+     "y": 270,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 1.4
+    }
+   },
+   {
+    "hold": 1
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_arm_held"
+    }
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "left"
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_wallfog",
+     "visible": true
+    }
+   },
+   {
+    "ambience": {
+     "id": "amb_mist"
+    }
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_recoil"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n03": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 1.2
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "evan",
+      "x": 2,
+      "h": 54
+     },
+     "n": 6,
+     "radius": 7,
+     "t": 4,
+     "color": "#ff4a3a"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n04": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n05": [
+   {
+    "shake": {
+     "amp": 6,
+     "t": 1
+    }
+   },
+   {
+    "sfx": {
+     "id": "smash"
+    }
+   },
+   {
+    "hold": 0.8
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "right"
+    }
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cm_veraken4",
+          "anim": "run"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "veraken",
+        "x": 760,
+        "y": 290,
+        "t": 3.2,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.2
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cm_emera4",
+          "anim": "run"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "emera",
+        "x": 740,
+        "y": 284,
+        "t": 3,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.5
+      },
+      {
+       "walk": {
+        "actor": "evan",
+        "x": 640,
+        "y": 294,
+        "speed": 160
+       }
+      }
+     ],
+     [
+      {
+       "shot": {
+        "x": 460,
+        "y": 270,
+        "h": 40,
+        "zoom": 1.6,
+        "frame_y": 0.4,
+        "move": 2.6
+       }
+      },
+      {
+       "hold": 2.4
+      },
+      {
+       "fade": {
+        "to": 1,
+        "duration": 1.2
+       }
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.6
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_cm_mist",
+    "objective": "forest"
+   }
+  }
+ ],
+ "notes": ""
+}

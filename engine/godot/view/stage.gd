@@ -775,6 +775,9 @@ func _rigging(list: Array) -> void:
 		if q["on"] and q["pts"].size() > 0:
 			var m: Vector2 = q["pts"][q["pts"].size() / 2]
 			_own(list, w.jz(w.nn(q["d"].get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, puppet.rope.bind(q, lighting.tint(m.x, m.y, "props")))
+	for b in w.cinema.cine["beams"] if w.cinema.cine != null else []:      # shadow is painted among the people, light over them (_beams)
+		if b["k"] == "strokes" and b["t"] < b["d"] and not b["v"].get("light"):
+			_own(list, w.jz(w.nn(b["v"].get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, _strokes.bind(b))
 	for d in w.nn(w.room.data.get("rigging"), []):
 		if d.get("kind") in ["foam", "prints"] and (d.get("if") == null or w.cond(d["if"])):
 			var A: Variant = w.tackle.spot(d["from"])
@@ -1049,9 +1052,58 @@ func _paint_light(ci: Node2D) -> void:
 	ci.draw_rect(Rect2(x0, y0, x1 - x0, y1 - y0), Color.WHITE)
 
 
+## lines drawn in the air or on the ground, one after the other (step "strokes"): shadow, chalk, a glyph, a web of light
+func _strokes(ci: Node2D, b: Dictionary) -> void:
+	var v: Dictionary = b["v"]
+	var A: Variant = w.cinema.beam_point(v.get("at"))
+	if A == null:
+		return
+	var draw: float = maxf(0.01, w.nn(v.get("t"), 1.0))
+	var gone: float = clampf((b["t"] - draw - w.nn(v.get("hold"), 1.0)) / maxf(0.01, w.nn(v.get("fade"), 0.6)), 0.0, 1.0)
+	var k: float = RB.K * w.nn(v.get("scale"), 1.0)
+	var flat: float = 0.36 if v.get("flat") else 1.0        # on the ground, seen from above and in front
+	var sway: float = w.nn(v.get("sway"), 0.0) * RB.K
+	var wd: float = w.nn(v.get("width"), 2.0) * RB.K
+	var col := Color(v.get("color", "#120a1c"))
+	var rim := Color(v.get("glow", "#7a3fb0"))
+	var L := []
+	var all := 0.0
+	for l in w.nn(v.get("lines"), []):
+		var q := PackedVector2Array()
+		for i in l.size():
+			var n: float = i + L.size() * 9.0
+			q.append(A + Vector2(l[i][0], -l[i][1] * flat) * k + Vector2(sin(b["t"] * 2.1 + n * 0.22), cos(b["t"] * 1.7 + n * 0.17)) * (sway + gone * 7.0 * RB.K) + Vector2(0, -gone * 9.0 * RB.K * flat))
+		L.append(q)
+		for i in q.size() - 1:
+			all += q[i].distance_to(q[i + 1])
+	var left: float = all * clampf(b["t"] / draw, 0.0, 1.0)
+	for q in L:
+		var seen := PackedVector2Array()
+		for i in q.size() - 1:
+			if left <= 0:
+				break
+			var d: float = q[i].distance_to(q[i + 1])
+			if seen.is_empty():
+				seen.append(q[i])
+			seen.append(q[i].lerp(q[i + 1], clampf(left / maxf(d, 0.001), 0.0, 1.0)))
+			left -= d
+		if seen.size() < 2:
+			break
+		for r in [[wd * 2.6, rim, 0.22], [wd * 1.5, rim, 0.4], [wd, col, 0.95]]:
+			if v.get("taper"):
+				for i in seen.size() - 1:
+					ci.draw_line(seen[i], seen[i + 1], Color(r[1], r[2] * (1 - gone)), r[0] * lerpf(1.6, 0.35, float(i) / seen.size()), true)
+			else:
+				ci.draw_polyline(seen, Color(r[1], r[2] * (1 - gone)), r[0], true)
+
+
 func _beams(ci: Node2D, C: Dictionary) -> void:
 	for b in C["beams"]:
 		if b["t"] >= b["d"]:
+			continue
+		if b["k"] == "strokes":
+			if b["v"].get("light"):
+				_strokes(ci, b)
 			continue
 		var v: Dictionary = b["v"]
 		var col := Color(v.get("color", "#ffd890"))

@@ -1,27 +1,40 @@
 {
- "id": "a2d_ts_escape_aground",
  "format": "shadows2d.dialogue/1",
+ "id": "a2d_ts_escape_aground",
+ "title": "Sorry for the mess",
  "speakers": {
-  "evan": {
-   "name": "Evan"
+  "hero": {
+   "name": "Evan",
+   "portrait": false
   }
  },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
+  "n01": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Tulio swears an oath on his mother's name; Sophetia watches and lets them go]*",
-    {
-     "speaker": "evan",
-     "text": "Um… sorry for the mess."
-    }
+    "*Sophetia merely glowered as the airship slid into the night.*"
+   ],
+   "next": "n02"
+  },
+  "n02": {
+   "speaker": "hero",
+   "lines": [
+    "Um… sorry for the mess."
+   ],
+   "next": "n03"
+  },
+  "n03": {
+   "speaker": "narrator",
+   "lines": [
+    "*Tulio was not amused.*"
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 7 \"The Crow\", verbatim unless noted; dialogue tags omitted, long speeches split across boxes."
 }

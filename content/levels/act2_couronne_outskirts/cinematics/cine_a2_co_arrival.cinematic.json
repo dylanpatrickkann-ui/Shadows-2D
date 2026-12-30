@@ -1,33 +1,148 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_co_arrival",
- "title": "2.17: arrival",
+ "title": "2.17: the realm of madness",
  "room": "co_streets",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_co_arrival",
  "actors": {
-  "hero": {
+  "sophetia": {
    "ref": "hero"
+  }
+ },
+ "poses": {
+  "sophetia_hurt1": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__hurt1"
+   ],
+   "shadow": true
+  },
+  "sophetia_ring_ready": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_ready"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "sophetia",
+    "x": 150,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 620,
+    "y": 220,
+    "h": 60,
+    "zoom": 1.3,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "music": {
+    "id": "mus_danger"
+   }
+  },
+  {
+   "ambience": {
+    "id": "amb_mist"
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.2
+   }
+  },
+  {
+   "hold": 1.6
+  },
+  {
+   "shot": {
+    "x": 170,
+    "y": 280,
+    "h": 34,
+    "zoom": 2.2,
+    "frame_y": 0.4,
+    "move": 2.4
+   }
+  },
+  {
+   "hold": 1.2
+  },
+  {
+   "pose": {
+    "actor": "sophetia",
+    "pose": "sophetia_hurt1"
+   }
+  },
+  {
+   "hold": 0.6
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_ready"
+    }
+   },
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 1
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ]
+ },
  "outro": [
   {
    "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "sophetia",
+    "pose": null
+   }
   }
  ],
  "end": [
   {
    "set_flag": "act2_co_arrived"
+  },
+  {
+   "objective": "Get to the outer gate."
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_co_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: Couronne under Mist."
+ "release": {
+  "x": 150,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": ""
 }

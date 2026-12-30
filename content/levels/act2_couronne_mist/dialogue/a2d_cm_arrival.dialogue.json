@@ -1,19 +1,94 @@
 {
- "id": "a2d_cm_arrival",
  "format": "shadows2d.dialogue/1",
- "speakers": {},
+ "id": "a2d_cm_arrival",
+ "title": "Already sold it",
+ "speakers": {
+  "veraken": {
+   "name": "Veraken",
+   "portrait": false
+  },
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  }
+ },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
+  "n01": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: a shack with one blanket; the part is already sold]*"
+    "*Veraken was in rough shape. Even in the dimness, that much was apparent. And yet the boy had led them unerringly through the winding passages of the city and into a derelict shack.*"
+   ],
+   "next": "n02"
+  },
+  "n02": {
+   "speaker": "veraken",
+   "lines": [
+    "You shouldn’t have done that. The guards remember these sorts of things."
+   ],
+   "next": "n03"
+  },
+  "n03": {
+   "speaker": "narrator",
+   "lines": [
+    "*Where were his parents? He couldn’t imagine any kid in Haven being forced to live like this.*"
+   ],
+   "next": "n04"
+  },
+  "n04": {
+   "speaker": "evan",
+   "lines": [
+    "They didn’t seem to like you much."
+   ],
+   "next": "n05"
+  },
+  "n05": {
+   "speaker": "veraken",
+   "lines": [
+    "Didn’t seem to like you, either."
+   ],
+   "next": "n06"
+  },
+  "n06": {
+   "speaker": "evan",
+   "lines": [
+    "Well… so much for getting out of the front gate. Guess the port’s our only hope now.",
+    "Kid, you still got the bracelet you took from us?"
+   ],
+   "next": "n07"
+  },
+  "n07": {
+   "speaker": "veraken",
+   "lines": [
+    "Already sold it."
+   ],
+   "next": "n08"
+  },
+  "n08": {
+   "speaker": "evan",
+   "lines": [
+    "How much did you get for it?"
+   ],
+   "next": "n09"
+  },
+  "n09": {
+   "speaker": "narrator",
+   "lines": [
+    "*The kid shrugged.*"
+   ],
+   "next": "n10"
+  },
+  "n10": {
+   "speaker": "narrator",
+   "lines": [
+    "*If Veraken wasn’t going to tell him, he’d just have to go digging around on his own.*"
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 10 \"Those from Beyond\", verbatim unless noted; dialogue tags omitted, long speeches split across boxes."
 }

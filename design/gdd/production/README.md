@@ -55,6 +55,9 @@ several units can share one level (the Fang's Point units 1.16–1.21 will, and 
 `content/campaigns/book_one.campaign.json` still lists three levels. Syncing it with the built chain is engine work
 (GDD §11 step 2) and is not changed here.
 
+**Act II prelude (2026-12-29):** all 17 units have their final words and staged scenes; they stay `partial` until the missing art is in and the author has
+reviewed them (`design/levels/act2/FINISHED.md`).
+
 **Act II (2026-12-26):** all 17 prelude units, 15 hubs and 76 hub quests are playable greyboxes, so they are `partial`:
 placeholder text, stand-in characters and enemies, draft numbers. They become `built` when their art and dialogue are in. Coverage,
 art needs and blockers per level: [design/levels/act2/](../../levels/act2/README.md).

@@ -9,12 +9,18 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Act II prelude, finished scenes 2.07 to 2.17 (2026-12-29)
+
+- Status: in_progress (seven levels playable to the end with the manuscript's words, tested; author review pending; no art approved here).
+- Record: `design/levels/act2/FINISHED.md`: what is played, choices the author can object to, missing art with request numbers, questions.
+- Done when: the author has played from Act I's card to the refugee camp, and the stand-ins in the record are replaced.
+
 ### Tulio's ship, the escape and the wreck (2026-12-29)
 
 - Status: in_progress (processed, staged in Godot and tested; author review pending).
 - Source: `Tulio_Ship_Approved_Art_Handoff.zip`, filed in `art/source/tulio_ship_2026_12_28/` (25 originals, checksums in `SHA256SUMS.txt`).
 - Record: `design/levels/act2/TULIO_SHIP_INTEGRATION.md`. Units 2.01, 2.02, 2.07, 2.10.
-- Open: final words for 2.07 and 2.10; archaic pistols; the author's look at the staging.
+- Open: archaic pistols; the author's look at the staging.
 - Done when: the author has played the three levels and confirmed the staging choices in the record.
 
 ### Act I vertical slice, New game to the fall of the Blue Rose (2026-12-25)

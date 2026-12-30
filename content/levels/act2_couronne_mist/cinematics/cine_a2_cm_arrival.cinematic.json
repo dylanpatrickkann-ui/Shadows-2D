@@ -1,33 +1,304 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_cm_arrival",
- "title": "2.15: arrival",
+ "title": "2.15: already sold it",
  "room": "cm_shack",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cm_arrival",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cm_emera"
+  },
+  "veraken": {
+   "ref": "npc",
+   "npc": "cm_veraken"
+  }
+ },
+ "poses": {
+  "veraken_exhaust_sit": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__exhaust_sit"
+   ],
+   "shadow": true
+  },
+  "evan_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "evan_guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "veraken_talk_defiant": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__talk_defiant"
+   ],
+   "shadow": true
+  },
+  "evan_grab": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__grab"
+   ],
+   "shadow": true
+  },
+  "veraken_hit_ready": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_ready"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "evan",
+    "x": 170,
+    "y": 296,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 220,
+    "y": 284,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "veraken",
+    "x": 420,
+    "y": 286,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": "veraken_exhaust_sit"
+   }
+  },
+  {
+   "shot": {
+    "x": 300,
+    "y": 250,
+    "h": 50,
+    "zoom": 1.7,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.2
+   }
+  },
+  {
+   "hold": 1
+  },
+  {
+   "focus": {
+    "actor": "veraken",
+    "h": 32,
+    "zoom": 2.8,
+    "frame_y": 0.4,
+    "move": 1.2
+   }
+  },
+  {
+   "hold": 0.6
   }
  ],
+ "cues": {
+  "n03": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n04": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 270,
+     "h": 34,
+     "zoom": 2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_guard"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_talk_defiant"
+    }
+   }
+  ],
+  "n06": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 270,
+     "h": 34,
+     "zoom": 2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_grab"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n08": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n09": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_hit_ready"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n10": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "hold": 0.2
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
   }
  ],
  "end": [
   {
    "set_flag": "act2_cm_arrived"
+  },
+  {
+   "objective": "Find out where it went."
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_cm_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: shack interior."
+ "release": {
+  "x": 210,
+  "y": 296,
+  "face": "right"
+ },
+ "notes": ""
 }

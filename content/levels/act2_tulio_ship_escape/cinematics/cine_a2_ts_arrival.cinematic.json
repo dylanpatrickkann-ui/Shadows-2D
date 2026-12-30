@@ -1,18 +1,26 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_ts_arrival",
- "title": "2.07: arrival",
+ "title": "2.07: a glorified storage area",
  "room": "ts_cell",
  "skippable": true,
  "letterbox": true,
  "portraits": false,
  "dialogue": "a2d_ts_arrival",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
   }
  },
- "poses": {},
+ "poses": {
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  }
+ },
  "intro": [
   {
    "fade": {
@@ -22,7 +30,7 @@
   },
   {
    "place": {
-    "actor": "hero",
+    "actor": "evan",
     "x": 150,
     "y": 262,
     "face": "right"
@@ -34,7 +42,8 @@
     "y": 214,
     "h": 70,
     "zoom": 2.6,
-    "frame_y": 0.5
+    "frame_y": 0.5,
+    "move": 0
    }
   },
   {
@@ -57,23 +66,32 @@
    }
   },
   {
-   "hold": 1.6
+   "hold": 1.4
   },
   {
    "shot": {
     "x": 190,
     "y": 240,
-    "h": 40,
-    "zoom": 1.9,
-    "frame_y": 0.5,
+    "h": 30,
+    "zoom": 2.2,
+    "frame_y": 0.4,
     "move": 1.8
    }
   },
   {
-   "hold": 1.4
+   "hold": 1.2
   }
  ],
- "cues": {},
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ]
+ },
  "outro": [
   {
    "hold": 0.3
@@ -82,6 +100,9 @@
  "end": [
   {
    "set_flag": "act2_ts_arrived"
+  },
+  {
+   "checkpoint": true
   }
  ],
  "release": {
@@ -89,5 +110,5 @@
   "y": 262,
   "face": "right"
  },
- "notes": "Lantern, smoke, hammock. A pose of Evan drawing in the air in street clothes does not exist; he stands. Words are placeholders."
+ "notes": "Lantern, smoke, hammock."
 }

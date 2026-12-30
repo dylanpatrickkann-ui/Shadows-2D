@@ -1,33 +1,514 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_av_arrival",
- "title": "2.08: arrival",
+ "title": "2.08: solid ground",
  "room": "av_edge",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_av_arrival",
  "actors": {
-  "hero": {
+  "alex": {
    "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "av_rose"
+  }
+ },
+ "poses": {
+  "rose_winded": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "alex_insist": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__insist"
+   ],
+   "shadow": true
+  },
+  "rose_reassure": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__reassure"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "alex_fists": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__fists"
+   ],
+   "shadow": true
+  },
+  "alex_accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "alex_stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "alex_clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "alex_listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "alex",
+    "x": 300,
+    "y": 286,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 356,
+    "y": 284,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": "rose_winded"
+   }
+  },
+  {
+   "shot": {
+    "x": 330,
+    "y": 230,
+    "h": 40,
+    "zoom": 1.5,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.2
+   }
+  },
+  {
+   "hold": 1.2
+  },
+  {
+   "shot": {
+    "x": 330,
+    "y": 285,
+    "h": 30,
+    "zoom": 2.4,
+    "frame_y": 0.4,
+    "move": 1.6
+   }
+  },
+  {
+   "hold": 0.8
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_insist"
+    }
+   }
+  ],
+  "n03": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_reassure"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_fists"
+    }
+   }
+  ],
+  "n06": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_accuse"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n08": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_winded"
+    }
+   }
+  ],
+  "n09": [
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_fists"
+    }
+   }
+  ],
+  "n10": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n11": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_insist"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n12": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n13": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_accuse"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n15": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_clutch"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n16": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_reassure"
+    }
+   }
+  ],
+  "n17": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n18": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n19": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_listen"
+    }
+   }
+  ],
+  "n20": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_winded"
+    }
+   }
+  ],
+  "n21": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_fists"
+    }
+   }
+  ],
+  "n22": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_reassure"
+    }
+   }
+  ],
+  "n23": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ],
+  "n24": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_accuse"
+    }
+   }
+  ],
+  "n25": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_insist"
+    }
+   }
+  ],
+  "n26": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_winded"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ]
+ },
  "outro": [
   {
    "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": null
+   }
   }
  ],
  "end": [
   {
    "set_flag": "act2_av_arrived"
+  },
+  {
+   "objective": "Look for a way out of the plains."
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_av_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: landed skiff."
+ "release": {
+  "x": 300,
+  "y": 286,
+  "face": "right"
+ },
+ "notes": "Art missing: the landed skiff; Alex with the board under his arm."
 }

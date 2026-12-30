@@ -24,6 +24,7 @@ on:
       - 'content/cinematic_templates/**'
       - 'content/staging/**'
       - 'tests/cinefx/**'
+      - 'tests/screenplay/**'
       - 'content/quests/**'
       - 'content/flags.json'
       - 'tools/narrcore.py'
@@ -62,6 +63,7 @@ on:
       - 'content/cinematic_templates/**'
       - 'content/staging/**'
       - 'tests/cinefx/**'
+      - 'tests/screenplay/**'
       - 'content/quests/**'
       - 'content/flags.json'
       - 'tools/narrcore.py'
@@ -110,6 +112,7 @@ jobs:
           CHROME_EXECUTABLE: /usr/bin/google-chrome
         run: |
           python tests/cinefx/test_cinefx.py
+          python tests/screenplay/test_screenplay.py
           python tools/room_editor/test_director_e2e.py
       - name: Narrative, quest and campaign frameworks (Phase 6; conformance runs the engine runtime in node)
         run: |

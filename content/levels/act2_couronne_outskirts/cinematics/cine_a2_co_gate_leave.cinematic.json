@@ -1,0 +1,165 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_co_gate_leave",
+ "title": "2.17: out of Couronne",
+ "room": "co_gate",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "actors": {
+  "sophetia": {
+   "ref": "hero"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "co_tulio"
+  },
+  "gretta": {
+   "ref": "npc",
+   "npc": "co_gretta"
+  },
+  "sa": {
+   "ref": "npc",
+   "npc": "co_survivor_a"
+  },
+  "sb": {
+   "ref": "npc",
+   "npc": "co_survivor_b"
+  }
+ },
+ "poses": {},
+ "intro": [
+  {
+   "place": {
+    "actor": "sophetia",
+    "x": 1040,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "tulio",
+    "x": 1000,
+    "y": 290,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "gretta",
+    "x": 960,
+    "y": 298,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "sa",
+    "x": 900,
+    "y": 288,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "sb",
+    "x": 860,
+    "y": 302,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 1040,
+    "y": 260,
+    "h": 44,
+    "zoom": 1.7,
+    "frame_y": 0.4,
+    "move": 0.6
+   }
+  },
+  {
+   "hold": 0.6
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "sophetia",
+       "x": 1230,
+       "y": 300,
+       "speed": 70
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.2
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "co_tulio",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "tulio",
+       "x": 1200,
+       "y": 290,
+       "t": 2.8,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.4
+     },
+     {
+      "move": {
+       "actor": "gretta",
+       "x": 1150,
+       "y": 298,
+       "t": 2.8,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 1.6
+     },
+     {
+      "fade": {
+       "to": 1,
+       "duration": 1.6
+      }
+     },
+     {
+      "hold": 1.8
+     }
+    ]
+   ]
+  }
+ ],
+ "cues": {},
+ "outro": [],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_co_gate",
+    "objective": "leave"
+   }
+  }
+ ],
+ "notes": ""
+}
