@@ -2,6 +2,9 @@
  "id": "a2d_a5_q1_partner",
  "format": "shadows2d.dialogue/1",
  "speakers": {
+  "alex": {
+   "name": "Alex"
+  },
   "rose": {
    "name": "Rose"
   }
@@ -15,18 +18,26 @@
   "n0": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: She has decided to trust him, and says so before he can make it a joke]*",
-    "*[Placeholder: One condition: hear Sophetia out, all of it, and don't touch her]*",
+    {
+     "speaker": "alex",
+     "text": "I know where Evan is."
+    },
     {
      "speaker": "rose",
-     "text": "I'll help you find your boyfriend."
-    }
+     "text": "That's not the way to LaCoeur."
+    },
+    "*[Placeholder: She has decided to trust him, and says so before he can make it a joke]*"
    ],
    "next": "n1"
   },
   "n1": {
    "speaker": "narrator",
    "lines": [
+    "*[Placeholder: One condition: hear Sophetia out, all of it, and don't touch her]*",
+    {
+     "speaker": "rose",
+     "text": "I'll help you find your boyfriend."
+    },
     {
      "speaker": "rose",
      "text": "Partner?"

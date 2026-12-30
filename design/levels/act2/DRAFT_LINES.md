@@ -18,9 +18,9 @@ outline were kept. To change one: Studio, tab "Dialogue", by the id in brackets;
 - **Alex:** Yeah, no, I know. But, like, how much?
 - **Rose:** More than you have. Breakfast is extra. So was the candle.
 - **Alex:** He charged us for a *candle?*
-- *It was like a hook behind his ribs, and it hadn’t stopped tugging since they came down. Evan was at the other end of it. He had to be.*
-- **Alex:** Okay. So. As your kidnapper, I say we go that way.
-- **Rose:** That’s the wardrobe.
+- *Somewhere at the back of his head, there was a light that hadn’t gone out. Evan was alive. That was all it would tell him. It never said where.*
+- **Alex:** Okay. So. LaCoeur. As your kidnapper, I say we go that way.
+- **Rose:** LaCoeur is northeast. That’s the wardrobe.
 - **Alex:** *Past* the wardrobe.
 - **Rose:** Then as your hostage, I say you’ll want food first. And shoes that aren’t white. Come here when you’re finished posing, and I’ll tell you what we need.
 
@@ -227,7 +227,7 @@ outline were kept. To change one: Studio, tab "Dialogue", by the id in brackets;
 - Cave, `q6_gear`: Three packs, one boot. They had left at a run.
 - Cave, `q6_still`: It was very large and very quiet. It leaned down to look at him. It smelled like rain. *Hi,* he thought, and it blinked.
 - Cave, `q6_near`: “You needn’t be afraid of everything that frightens them, little wolf,” said the crow.
-- The road south, `q1_supplies`: **Rose:** Bread. Blankets. Enough coin for the road. …They won’t be needing it. Come on, Alex. Don’t look back there. Look at me.
+- The road northeast, `q1_supplies`: **Rose:** Bread. Blankets. Enough coin for the road. …They won’t be needing it. Come on, Alex. Don’t look back there. Look at me.
 
 ### Journal
 

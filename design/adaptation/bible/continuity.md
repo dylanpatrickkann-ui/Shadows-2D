@@ -23,6 +23,10 @@ Season: **summer** (Ch2 "summer warmth"; Emera hopes for promotion "by the end o
 | same evening | The summoning; the Mist hits Kantsville; reunions; escape. "We have been through much in the course of this week." | 17–19 |
 | next day | Mouselles at first light (Ch21); ride about an hour to Old Elysium (Ch22); bunker; City of Shadows; the Gate; return to Haven in afternoon sunlight. | 20–26 |
 
+**In the game, Act II takes three to four weeks [A 2026-12-30],** not the novel's few days. The hubs' written lines were checked against this. Two of the
+novel's lines still have to change when their scenes are written: Rainoc's "This is only our third session" (Ch13; true only at the First Camp, E1)
+and Sophetia's "in the course of this week" (Ch20 campfire, P01).
+
 Historical: **15 years** since the Fall (Ch4, Ch6, Ch18). Ellis's journal: **June 10, 12, 13** of the Fall year (Ch25). Evac Day when Alex was about five (Ch7).
 
 ## State that persists across acts (track as flags or inventory) [P]
