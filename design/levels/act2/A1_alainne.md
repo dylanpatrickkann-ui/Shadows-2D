@@ -37,7 +37,7 @@ XP counts the quest and its fights together.
 | `a1_hunt` | Hunting grounds | 1300 | approved kits, laid out like `test_wilderness:wild_clearing` | a dressing pass of its own |
 | `a1_orepath` | Ore road | 1300 | approved kits, laid out like `test_wilderness:wild_clearing` | a dressing pass of its own |
 | `a1_cave` | Cave | 1100 | **needs a set** | none |
-| `a1_road` | The road south | 1500 | approved kits, laid out like `test_wilderness:wild_clearing` | a dressing pass of its own |
+| `a1_road` | The road northeast | 1500 | approved kits, laid out like `test_wilderness:wild_clearing` | a dressing pass of its own |
 
 ## Art still needed
 

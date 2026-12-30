@@ -16,7 +16,7 @@ def levels():
     # ================================================================ A1
     L = hub("a1", "alainne", "Alainne", "Get enough together to leave.", "7.31", "A city kid, an injured hostage who explains everything, and a village that works for a living.", "act2_a2_calais", FL)
     L.room("room", "Alainne inn: Rose's room", "home", 760, disabled=IN).room("inn", "Alainne inn: common room", "tavern", 800, disabled=IN).room("square", "Village square", "rural", 1700).room("farm", "Farm", "rural", 1400, "Workers turn away in their routine; spotted = back to the gate.", stealth={"watchers": [{"ref": "npc:a1_hand_a", "turn_s": 4}, {"ref": "npc:a1_hand_b", "turn_s": 5}], "hide": [], "reset": True}).room("smithy", "Smithy", "smithy", 800, disabled=IN)
-    L.room("outskirts", "Outskirts", "road", 1200).room("fork", "Woodland fork", "forest", 1100).room("hunt", "Hunting grounds", "forest", 1300).room("orepath", "Ore road", "forest", 1300).room("cave", "Cave", "cave", 1100).room("road", "The road south", "forest", 1500)
+    L.room("outskirts", "Outskirts", "road", 1200).room("fork", "Woodland fork", "forest", 1100).room("hunt", "Hunting grounds", "forest", 1300).room("orepath", "Ore road", "forest", 1300).room("cave", "Cave", "cave", 1100).room("road", "The road northeast", "forest", 1500)
     L.connect("room", "inn", "R").connect("inn", "square", "R").connect("square", "farm", "D").connect("square", "smithy", "D").connect("square", "outskirts", "R").connect("outskirts", "fork", "D").connect("fork", "hunt", "R").connect("fork", "orepath", "D").connect("fork", "cave", "D")
     L.connect("outskirts", "road", "R", locked={"objective": {"quest": "act2_a1_q1", "id": "ready", "done": False}}, bark_="Not without Rose.", back=False)
     L.npc("room", "rose", idle=["Rose, propped up, giving directions"], if_={"objective": {"quest": "act2_a1_q1", "id": "ready", "done": False}}).npc("inn", "keeper", civ("ostet", 7, "Innkeeper"), idle=["Room, board, and no questions before noon"]).npc("inn", "traveller", civ("calais", 5, "Traveller"), idle=["He keeps one hand in his coat"])
@@ -34,7 +34,7 @@ def levels():
               reactions=[{"on": "start", "do": [{"set_flag": "power_devour_alex"}, {"devour": "leader"}]}]),
         scene("road", "after", "What am I?", "Other people's mornings, other people's names", "Rose brings him back, a sentence at a time", needs=["aftermath staging", "stolen-memory overlay", "manuscript transcription Ch11"]),
         look("road", "supplies", "Abandoned supplies", "Rose finds what the bandits left behind: food, blankets, coin enough for the road", kit="imp_ruin_spilled_supply_cache", box="supplies"),
-    ], mandatory=True, reward="power_devour_alex; guaranteed provisions", summary="They need food, money and a way south.", on_done=fin("a1", "act2_a2_calais"))
+    ], mandatory=True, reward="power_devour_alex; guaranteed provisions", summary="They need food, money and a way onward.", on_done=fin("a1", "act2_a2_calais"))
     L.mem["act2_bandit_leader"] = {"id": "act2_bandit_leader", "format": "shadows2d.memory/1", "source": "devour", "status": "draft", "canon": False, "_notes": "Opt-in Devour flash (GDD proposal, author decision open). Placeholder text.", "fragments": [{"text": "[Placeholder: a winter morning that isn't his]"}]}
     L.quest("q2", "A Hunter's Instinct", "yarth", [
         trail("hunt", "tracks", "Follow the tracks", "Something small, in no hurry"),
@@ -247,7 +247,7 @@ def levels():
     L.rooms["gate"]["R"]["markers"]["north_west"] = {"x": 1620, "y": 290}
     L.arrive("he is funny this morning; he is hungry; he slept", fx=[])
     L.quest("q1", "A Partner, Not a Prisoner", None, [
-        scene("inn", "partner", "Partner", "She has decided to trust him, and says so before he can make it a joke", "One condition: hear Sophetia out, all of it, and don't touch her", said("rose", "I'll help you find your boyfriend.", "design/adaptation/chapters/act2_empire.md §14.1"), said("rose", "Partner?", "design/adaptation/chapters/act2_empire.md §14.1"), needs=["handshake", "Ch14 partnership transcription"], fx=[{"set_flag": "act2_rose_partner"}]),
+        scene("inn", "partner", "Partner", said("alex", "I know where Evan is.", "design/adaptation/chapters/act2_empire.md §14.1"), said("rose", "That's not the way to LaCoeur.", "design/adaptation/chapters/act2_empire.md §14.1"), "She has decided to trust him, and says so before he can make it a joke", "One condition: hear Sophetia out, all of it, and don't touch her", said("rose", "I'll help you find your boyfriend.", "design/adaptation/chapters/act2_empire.md §14.1"), said("rose", "Partner?", "design/adaptation/chapters/act2_empire.md §14.1"), needs=["handshake", "Ch14 partnership transcription"], fx=[{"set_flag": "act2_rose_partner"}]),
     ], mandatory=True, summary="Rose wants to talk before they leave.")
     L.flags["act2_rose_partner"] = "Rose and Alex are partners (Ch14); he agreed to hear Sophetia out."
     L.quest("q2", "The Long Way Home", None, [

@@ -113,6 +113,7 @@ Taken word for word from the approved documents.
 
 | Speaker | Source |
 |---|---|
+| Alex | design/adaptation/chapters/act2_empire.md §14.1 |
 | Rose | design/adaptation/chapters/act2_empire.md §14.1 |
 
 ## Waiting for the item system

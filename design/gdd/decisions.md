@@ -158,3 +158,5 @@ All **[A 2026-12-30]**, after a full reread of the manuscript against the hubs.
 - **The Kantsville apothecary:** the army has bought all the stock, so the player's money is no use there.
 - **Act II takes three to four weeks.** Lines that date it shorter are corrected as they are met (E1.q4's journal: done; P01's "this week": when its
   dialogue is written).
+- **Alex does not know the way to Evan until A4.** From A1 to A3 he senses only that Evan is alive. Rose leads them northeast towards LaCoeur. In A4
+  he gains the direction (Ch14); it is northwest, not her route, and she chooses to trust him. The changed lines in the A1 arrival are approved [A].
