@@ -3,7 +3,7 @@
 Yarth, Gretta, the debrief, Alex's chamber and the skatepark, the Huxley rescue, Alainne, Rainoc. Source: `art/source/act2_approved_2026_12_30/` (72 approved boards and the author's reference,
 bytes unchanged, `SHA256SUMS.txt`, `PROVENANCE.json`, the author's `CLAUDE_TASK.md` and `SOURCE_INDEX.md`).
 
-**Status:** source approved; processed; staged in Godot; tested. **The author has not reviewed it in the engine.** Nothing here is marked approved in the game.
+**Status:** source approved; processed; staged in Godot; tested; **staging approved by the author, 2026-12-30.** The art consistency pass after the pre-alpha is separate.
 
 Frames from the game: [debrief, chamber, skatepark, Huxley](approved_art_review_alex.webp), [Alainne](approved_art_review_alainne.webp),
 [Gretta and Rainoc](approved_art_review_empire.webp). Live: `python tools/godot/preview.py act2_alex_cell --cinematic cine_a2_ac_summon`.
@@ -56,7 +56,7 @@ Dialogue, quests, flags, order, rewards and numbers are as they were. Speakers G
 2. **The smaller rooms** look right.
 3. **Rainoc's height** is about right: 5 ft 10 without the cap, 70 px with it.
 
-These answer the questions only; the staging as a whole is still to be reviewed.
+The staging of these scenes was approved the same day.
 
 ## Prepared, not yet played
 

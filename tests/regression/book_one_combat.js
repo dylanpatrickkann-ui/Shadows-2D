@@ -68,7 +68,7 @@
     start('alex'); S.flags.awakening_alex = S.flags.power_devour_alex = 1; S.flags.power_chronokinesis_alex = 1; S.flags.power_time_stop_alex = 1; syncStoryGrants(); const A = CH(); A.pending = 19; bought = 0;
     for (let g = 0; g < 40 && A.pending > 0; g++) { const o = artOptions('alex'); if (!o.length) break; if (applyChoice('alex', 'art', o[0])) bought++; }
     ok('Alex: 18 choices buy all 18 optional nodes (one spare); Time Stop and Shadow Step are grants', bought === 18 && A.pending === 1 && ['time_stop', 'alex_shadow_step'].every(x => A.story.includes(x)), [bought, A.pending, A.story]);
-    ok('Time Stop upgrades are independent and all three attach', ['alex_time_duration', 'alex_time_economy', 'alex_time_recovery'].every(m => A.mods.includes(m)) && effAbility('time_stop').time_stop.duration_s === 1.25 && effAbility('time_stop').cost.sanity === 8 && effAbility('time_stop').cooldown_s === 16);
+    ok('Time Stop upgrades are independent and all three attach', ['alex_time_duration', 'alex_time_economy', 'alex_time_recovery'].every(m => A.mods.includes(m)) && effAbility('time_stop').time_stop.duration_s === 1.25 && effAbility('time_stop').cost.sanity === 8 && effAbility('time_stop').cooldown_s === ABILITIES.alex_time_recovery.changes.set.cooldown_s);
     start('sophetia'); const So = CH();
     ok('Sophetia: Light Bolt, both rings, Wardcraft and Arcane Lore granted on joining', ['sophetia_light_bolt', 'sophetia_sun_ring', 'sophetia_onyx_ring', 'sophetia_wardcraft', 'sophetia_arcane_lore'].every(a => So.story.includes(a)), So.story);
     ok('Sophetia: Art open without an awakening flag (wizard)', artOpen('sophetia'));
@@ -176,7 +176,7 @@
     ok('constructs are removed on room exit', !Object.values(ROOMS).some(R => R.blocks.includes(w3)) && !artWorld().barriers.length);
     start('evan'); S.flags.awakening_evan = S.flags.power_precognition_evan = 1; S.flags.power_sketch_evan = 1; syncStoryGrants(); clear(); put(400, 200); CH().sanity = 100;
     learn('evan', 'evan_quick_study', 'art'); learn('evan', 'evan_sketch_ward', 'art'); useArt(slot('evan_sketch_ward'));
-    ok('Quick Study: Sketch drawing time x0.75, cooldown and cost unchanged', near(p.cast.wind, 0.3) && near(CH().cds.evan_sketch_ward, 8), [p.cast.wind, CH().cds.evan_sketch_ward]); runCast(); clear();
+    ok('Quick Study: Sketch drawing time x0.75, cooldown and cost unchanged', near(p.cast.wind, 0.3) && near(CH().cds.evan_sketch_ward, ABILITIES.evan_sketch_ward.cooldown_s), [p.cast.wind, CH().cds.evan_sketch_ward]); runCast(); clear();
     // Sketch Snare / Locking Lines
     learn('evan', 'evan_sketch_snare', 'art'); d1 = spawn('street_thug', T(3)); CH().cds = {}; cast('evan_sketch_snare');
     ok('Sketch Snare: 2 s immobilisation on the nearest enemy in front', d1.root && near(d1.root.t, 2), d1.root);
@@ -383,16 +383,18 @@
     const tsStart = (fl = []) => { start('alex', 'aitest'); S.flags.awakening_alex = S.flags.power_devour_alex = S.flags.power_chronokinesis_alex = S.flags.power_time_stop_alex = 1; syncStoryGrants(); for (const m of fl) learn('alex', m, 'art'); clear(); put(400, 200); CH().loadout[0] = 'time_stop'; };
     const timeline = (fps, secs, fl) => { DT = 1 / fps; tsStart(fl); const out = []; let now = 0;
       for (let i = 0; i < Math.round(secs * fps); i++) { CH().sanity = 100; if (!S.freeze && !p.cast && useArt(0)) out.push(+now.toFixed(4)); tick(1); now += DT; } DT = 1 / 60; return out; };
+    // the numbers are the author's: every length below comes from the ability files
+    const cd = ABILITIES.time_stop.cooldown_s, cdR = ABILITIES.alex_time_recovery.changes.set.cooldown_s, every = 1 + cd;
     for (const fps of [30, 60, 120]) {
-      const tl = timeline(fps, 64, []);
-      ok(`base Time Stop at ${fps} FPS: casts at 0 / 21 / 42 / 63 s (within one tick)`, tl.length === 4 && [0, 21, 42, 63].every((v, i) => Math.abs(tl[i] - v) <= 1 / fps + 1e-6), tl);
+      const tl = timeline(fps, 3 * every + 1, []);
+      ok(`base Time Stop at ${fps} FPS: a cast every 1 s + its cooldown after thaw (within one tick)`, tl.length === 4 && [0, every, 2 * every, 3 * every].every((v, i) => Math.abs(tl[i] - v) <= 1 / fps + 1e-6), tl);
     }
-    const tlR = timeline(60, 36, ['alex_time_recovery']), tlD = timeline(60, 44, ['alex_time_duration']), tlJ = timeline(60, 36, ['alex_time_recovery', 'alex_time_duration', 'alex_time_economy']);
-    ok('Second Hand alone: 16 s after a 1.0 s freeze (0 / 17 / 34)', tlR.length === 3 && near(tlR[1], 17, .05) && near(tlR[2], 34, .1), tlR);
-    ok('Stolen Moment alone: 1.25 s freeze + 20 s (0 / 21.25 / 42.5)', tlD.length === 3 && near(tlD[1], 21.25, .05) && near(tlD[2], 42.5, .1), tlD);
-    ok('all three upgrades: 0 / 17.25 / 34.5', tlJ.length === 3 && near(tlJ[1], 17.25, .05) && near(tlJ[2], 34.5, .1), tlJ);
+    const tlR = timeline(60, 2 * cdR + 4, ['alex_time_recovery']), tlD = timeline(60, 2 * cd + 4, ['alex_time_duration']), tlJ = timeline(60, 2 * cdR + 4, ['alex_time_recovery', 'alex_time_duration', 'alex_time_economy']);
+    ok('Second Hand alone: its shorter cooldown after a 1.0 s freeze', cdR < cd && tlR.length === 3 && near(tlR[1], cdR + 1, .05) && near(tlR[2], 2 * (cdR + 1), .1), tlR);
+    ok('Stolen Moment alone: 1.25 s freeze + the base cooldown', tlD.length === 3 && near(tlD[1], cd + 1.25, .05) && near(tlD[2], 2 * (cd + 1.25), .1), tlD);
+    ok('all three upgrades: 1.25 s + the shorter cooldown', tlJ.length === 3 && near(tlJ[1], cdR + 1.25, .05) && near(tlJ[2], 2 * (cdR + 1.25), .1), tlJ);
     tsStart(['alex_time_economy']); const sT = CH().sanity; useArt(0);
-    ok('Economy of Motion alone: 8 base Sanity, standard Resilience self-cost scaling, nothing else changed', near(sT - CH().sanity, 8 * (1 - red('alex')), 1e-9) && effAbility('time_stop').time_stop.duration_s === 1 && effAbility('time_stop').cooldown_s === 20);
+    ok('Economy of Motion alone: 8 base Sanity, standard Resilience self-cost scaling, nothing else changed', near(sT - CH().sanity, 8 * (1 - red('alex')), 1e-9) && effAbility('time_stop').time_stop.duration_s === 1 && effAbility('time_stop').cooldown_s === cd);
     tsStart(); const sT0 = CH().sanity; useArt(0); tick(1);
     ok('base cost 10 with Resilience scaling (not the old flat 75)', near(sT0 - CH().sanity, 10 * (1 - red('alex')), 1e-9), sT0 - CH().sanity);
     const s1 = CH().sanity; p.cast = null; ok('repeated input while active is rejected, no extra cost, no extension', !useArt(0) && CH().sanity === s1 && S.freeze.T === 1);
@@ -402,12 +404,12 @@
     aiStartAttack(th, Object.keys(th.ai.attacks)[0]); const ph0 = th.ph, tt0 = th.t, thx = th.x;
     const flying = { x: p.x + 200, z: p.z, y: p.y + 40, vx: -200, vz: 0, r: 7, mult: 1, life: 3, owner: gn, col: '#f00', arc: 0, vy: 0, t: 0, cover: true }; room.aiShots = [flying];
     room.vents = [{ x: 10, z: 10, w: 20, d: 20, ph: 0 }]; const vent0 = JSON.stringify(vents());
-    useArt(0); tick(1); const fx0 = flying.x; CH().cds.shadow_strike = 0.8; const san0 = CH().sanity; const px0 = p.x; keys = { right: 1 }; tick(40); keys = {};
+    useArt(0); tick(1); const fx0 = flying.x; CH().cds.shadow_strike = ABILITIES.shadow_strike.cooldown_s; const san0 = CH().sanity; const px0 = p.x; keys = { right: 1 }; tick(40); keys = {};
     ok('frozen: hostile attack phase (tell/active) and its timer hold', th.ph === ph0 && near(th.t, tt0, 1e-9), [th.ph, ph0, th.t, tt0]);
     ok('frozen: projectile in flight holds position', flying.x === fx0 && room.aiShots.includes(flying));
     ok('frozen: moving hazards (vents) hold their phase', JSON.stringify(vents()) === vent0);
     ok('Alex moves (after normal cast recovery) during the freeze', p.x - px0 > 40, p.x - px0);
-    ok('Alex\'s own cooldowns and Sanity regen pause during the freeze', CH().cds.shadow_strike === 0.8 && CH().sanity === san0, [CH().cds.shadow_strike, CH().sanity, san0]);
+    ok('Alex\'s own cooldowns and Sanity regen pause during the freeze', CH().cds.shadow_strike === ABILITIES.shadow_strike.cooldown_s && CH().sanity === san0, [CH().cds.shadow_strike, CH().sanity, san0]);
     p.x = flying.x; p.z = flying.z; p.inv = 0; const hF = p.hp; tick(2);
     ok('no frozen-projectile collision damage until thaw', p.hp === hF);
     p.x = px0; p.z = 200; put(th.x - 30, th.z); hold(th); th.st = th.ai.engage; th.ph = null; const thh = th.hp; CH().cds = {}; CH().loadout[1] = 'shadow_strike'; useArt(1); runCast();
@@ -415,7 +417,7 @@
     th.hp = 1; CH().cds = {}; useArt(1); runCast(); const xpCredit = th.killCredited;
     ok('death during the freeze: killed and credited once; death reactions wait', th.dead && xpCredit === 1 && !th.deathFired, [th.dead, th.deathFired]);
     for (let i = 0; i < 80 && S.freeze; i++) tick(1);
-    ok('thaw: death reactions fire once, deferred reactions applied, no stale freeze', !S.freeze && th.deathFired === 1 && !th.deferred && near(CH().cds.time_stop, 20, .2), [S.freeze, th.deathFired, CH().cds.time_stop]);
+    ok('thaw: death reactions fire once, deferred reactions applied, no stale freeze', !S.freeze && th.deathFired === 1 && !th.deferred && near(CH().cds.time_stop, cd, .2), [S.freeze, th.deathFired, CH().cds.time_stop]);
     tick(3); ok('the projectile resumes after thaw', flying.x !== fx0 || !room.aiShots.includes(flying));
     // phases, story triggers, transitions, KO, load
     tsStart(); const fb = spawn('test_boss_foreman', 120); fb.boss = true; const ph = fb.phase; const nextPh = fb.ai.phases.findIndex((P, i) => i > ph && P.when);
@@ -424,7 +426,7 @@
     for (let i = 0; i < 80 && S.freeze; i++) tick(1); for (let i = 0; i < 3; i++) tick(1);
     ok('...and happen after thaw', nextPh < 0 || fb.phase !== ph || fb.dead, [fb.phase, ph, nextPh]);
     tsStart(); useArt(0); tick(2); const other = Object.keys(ROOMS).find(k => k !== rk); enter(other);
-    ok('room transition ends the freeze and starts the cooldown (no stale flag)', !S.freeze && CH().cds.time_stop > 19);
+    ok('room transition ends the freeze and starts the cooldown (no stale flag)', !S.freeze && CH().cds.time_stop > ABILITIES.time_stop.cooldown_s - 1);
     tsStart(); useArt(0); tick(2); knockedOut();
     ok('knockout ends the freeze', !S.freeze);
     tsStart(); useArt(0); tick(2); const sv = serialize();
