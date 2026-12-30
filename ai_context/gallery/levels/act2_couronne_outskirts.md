@@ -2,7 +2,7 @@
 
 `act2_couronne_outskirts` · [← all levels](../README.md) · [scene notes](../../scenes/act2_couronne_outskirts.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243951962)** (6.2 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52791164072/artifacts/18258311307)** (6.3 MB, until 29 Jan 2027)
 
 <a id="act2-couronne-outskirts-co-gate"></a>
 

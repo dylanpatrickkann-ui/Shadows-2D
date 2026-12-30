@@ -2,7 +2,7 @@
 
 Kind: art_only · master: `None`
 
-Levels: act2_couronne_streets, act2_e1_first_camp, act2_e2_ostet, act2_e3_hopes_crossing, act2_e4_fourth_camp, act2_e5_veyrac · spoken lines: 32 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
+Levels: act2_couronne_streets, act2_e1_first_camp, act2_e2_ostet, act2_e3_hopes_crossing, act2_e4_fourth_camp, act2_e5_veyrac · spoken lines: 46 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/rainoc.webp`
 
@@ -38,7 +38,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`a2d_cs_thief_ritual`, `a2d_e1_q0_camp`, `a2d_e1_q0_rainoc`, `a2d_e1_q0_talk`, `a2d_e1_q1_praise`, `a2d_e1_rainoc`
+`a2d_cs_thief_ritual`, `a2d_e1_q0_camp`, `a2d_e1_q0_rainoc`, `a2d_e1_q0_talk`, `a2d_e1_q1_praise`, `a2d_e1_rainoc`, `a2d_e2_rainoc`
 
 
 ## Retrieval

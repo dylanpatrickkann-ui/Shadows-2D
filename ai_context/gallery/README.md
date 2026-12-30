@@ -6,6 +6,11 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-village-cinematic-cine-a2-a3-q1-heal) · A3: Rose can travel**  
+Cinematic · 30 Dec 2026
+
+[![A3: Rose can travel](thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_heal--1.webp)](levels/act2_a3_geralt_manor.md#act2-a3-geralt-manor-a3-village-cinematic-cine-a2-a3-q1-heal)
+
 **[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-fork) · Woodland fork**  
 Room · 30 Dec 2026
 
@@ -61,13 +66,9 @@ Cinematic · 30 Dec 2026
 
 [![2.08: north-up](thumbs/act2_alainne_arrival/cinematic--cine_a2_av_arrival_scout--1.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival-scout)
 
-**[Alainne: the inn](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room) · Alainne: inn room, night**  
-Room · 30 Dec 2026
-
-[![Alainne: inn room, night](thumbs/act2_alainne_inn/ai_room.webp)](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room)
-
 ## Levels
 
+- **[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md)** · 30 Dec 2026<br>9 rooms, 4 cinematics, 4 encounters
 - **[The debrief](levels/act2_xeras_debrief.md)** · 30 Dec 2026<br>1 room, 3 cinematics
 - **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 30 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
 - **[Valcroix](levels/act2_s4_valcroix.md)** · 30 Dec 2026<br>12 rooms, 5 cinematics, 4 encounters
@@ -86,7 +87,6 @@ Room · 30 Dec 2026
 - **[Alainne: arrival](levels/act2_alainne_arrival.md)** · 30 Dec 2026<br>3 rooms, 8 cinematics
 - **[Mireval](levels/act2_a5_mireval.md)** · 30 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters
 - **[Bellereve](levels/act2_a4_bellereve.md)** · 30 Dec 2026<br>14 rooms, 3 cinematics, 2 encounters
-- **[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md)** · 30 Dec 2026<br>9 rooms, 4 cinematics, 4 encounters
 - **[Calais](levels/act2_a2_calais.md)** · 30 Dec 2026<br>10 rooms, 3 cinematics, 8 encounters
 - **[Alainne](levels/act2_a1_alainne.md)** · 30 Dec 2026<br>11 rooms, 3 cinematics, 4 encounters
 - **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 30 Dec 2026<br>5 rooms, 9 cinematics

@@ -102,7 +102,7 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 | `a2d_e2_q1_ready` | 2 | 4 | narrator |  |
 | `a2d_e2_q1_report` | 1 | 1 | narrator |  |
 | `a2d_e2_q4_chain` | 2 | 4 | narrator |  |
-| `a2d_e2_rainoc` | 2 | 3 | narrator |  |
+| `a2d_e2_rainoc` | 23 | 28 | evan, narrator, rainoc |  |
 | `a2d_e2_sentry_a` | 1 | 1 | narrator |  |
 | `a2d_e2_sentry_b` | 1 | 1 | narrator |  |
 | `a2d_e2_tailor` | 2 | 2 | narrator |  |

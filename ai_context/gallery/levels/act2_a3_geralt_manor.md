@@ -2,7 +2,75 @@
 
 `act2_a3_geralt_manor` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a3_geralt_manor.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243712432)** (9.0 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52791164072/artifacts/18256229958)** (9.0 MB, until 29 Jan 2027)
+
+<a id="act2-a3-geralt-manor-a3-village"></a>
+
+## Hidden community
+
+Room `a3_village` · changed 26 Dec 2026
+
+On arrival
+
+![Hidden community, On arrival](../thumbs/act2_a3_geralt_manor/a3_village.webp)
+
+<details><summary>Whole room</summary>
+
+![Hidden community, whole room](../../previews/rooms/act2_a3_geralt_manor__a3_village.webp)
+
+</details>
+
+<a id="act2-a3-geralt-manor-a3-village-encounter-a3-q1-inquisitor"></a>
+
+### a3_q1_inquisitor (chainer_inquisitor)
+
+Encounter `a3_q1_inquisitor` · changed 26 Dec 2026
+
+Encounter
+
+![a3_q1_inquisitor (chainer_inquisitor), Encounter](../thumbs/act2_a3_geralt_manor/encounter--a3_q1_inquisitor.webp)
+
+<a id="act2-a3-geralt-manor-a3-village-cinematic-cine-a2-a3-q1-found"></a>
+
+### A3: People in the woods
+
+Cinematic `cine_a2_a3_q1_found` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A3: People in the woods, Cinematic 1/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_found--1.webp)
+
+Cinematic 2/2
+
+![A3: People in the woods, Cinematic 2/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_found--2.webp)
+
+<a id="act2-a3-geralt-manor-a3-village-cinematic-cine-a2-a3-q1-heal"></a>
+
+### A3: Rose can travel
+
+Cinematic `cine_a2_a3_q1_heal` · changed 30 Dec 2026
+
+Cinematic 1/2
+
+![A3: Rose can travel, Cinematic 1/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_heal--1.webp)
+
+Cinematic 2/2
+
+![A3: Rose can travel, Cinematic 2/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_heal--2.webp)
+
+<a id="act2-a3-geralt-manor-a3-village-cinematic-cine-a2-a3-q1-spare"></a>
+
+### A3: Let him see where you go
+
+Cinematic `cine_a2_a3_q1_spare` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A3: Let him see where you go, Cinematic 1/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_spare--1.webp)
+
+Cinematic 2/2
+
+![A3: Let him see where you go, Cinematic 2/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_spare--2.webp)
 
 <a id="act2-a3-geralt-manor-a3-hall"></a>
 
@@ -179,71 +247,3 @@ Encounter `a3_trail_patrol` · changed 26 Dec 2026
 Encounter
 
 ![a3_trail_patrol (giant_spider), Encounter](../thumbs/act2_a3_geralt_manor/encounter--a3_trail_patrol.webp)
-
-<a id="act2-a3-geralt-manor-a3-village"></a>
-
-## Hidden community
-
-Room `a3_village` · changed 26 Dec 2026
-
-On arrival
-
-![Hidden community, On arrival](../thumbs/act2_a3_geralt_manor/a3_village.webp)
-
-<details><summary>Whole room</summary>
-
-![Hidden community, whole room](../../previews/rooms/act2_a3_geralt_manor__a3_village.webp)
-
-</details>
-
-<a id="act2-a3-geralt-manor-a3-village-encounter-a3-q1-inquisitor"></a>
-
-### a3_q1_inquisitor (chainer_inquisitor)
-
-Encounter `a3_q1_inquisitor` · changed 26 Dec 2026
-
-Encounter
-
-![a3_q1_inquisitor (chainer_inquisitor), Encounter](../thumbs/act2_a3_geralt_manor/encounter--a3_q1_inquisitor.webp)
-
-<a id="act2-a3-geralt-manor-a3-village-cinematic-cine-a2-a3-q1-found"></a>
-
-### A3: People in the woods
-
-Cinematic `cine_a2_a3_q1_found` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A3: People in the woods, Cinematic 1/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_found--1.webp)
-
-Cinematic 2/2
-
-![A3: People in the woods, Cinematic 2/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_found--2.webp)
-
-<a id="act2-a3-geralt-manor-a3-village-cinematic-cine-a2-a3-q1-heal"></a>
-
-### A3: Rose is healed
-
-Cinematic `cine_a2_a3_q1_heal` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A3: Rose is healed, Cinematic 1/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_heal--1.webp)
-
-Cinematic 2/2
-
-![A3: Rose is healed, Cinematic 2/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_heal--2.webp)
-
-<a id="act2-a3-geralt-manor-a3-village-cinematic-cine-a2-a3-q1-spare"></a>
-
-### A3: Let him see where you go
-
-Cinematic `cine_a2_a3_q1_spare` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A3: Let him see where you go, Cinematic 1/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_spare--1.webp)
-
-Cinematic 2/2
-
-![A3: Let him see where you go, Cinematic 2/2](../thumbs/act2_a3_geralt_manor/cinematic--cine_a2_a3_q1_spare--2.webp)

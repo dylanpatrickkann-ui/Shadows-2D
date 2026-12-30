@@ -2,7 +2,7 @@
 
 `act2_couronne_streets` · [← all levels](../README.md) · [scene notes](../../scenes/act2_couronne_streets.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244825564)** (9.0 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52791164072/artifacts/18256629151)** (9.0 MB, until 29 Jan 2027)
 
 <a id="act2-couronne-streets-cs-ruin"></a>
 
