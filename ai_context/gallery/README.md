@@ -6,73 +6,74 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
-**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road) · The road south**  
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-cave) · Cave**  
 Room · 30 Dec 2026
 
-[![The road south](thumbs/act2_a1_alainne/a1_road.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road)
+[![Cave](thumbs/act2_a1_alainne/a1_cave.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-cave)
 
-**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-after) · 11: what am I?**  
-Cinematic · 30 Dec 2026
-
-[![11: what am I?](thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--1.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-after)
-
-**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven) · 11: seven minds**  
-Cinematic · 30 Dec 2026
-
-[![11: seven minds](thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--1.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven)
-
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp) · First Camp: clearing**  
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-farm) · Farm**  
 Room · 30 Dec 2026
 
-[![First Camp: clearing](thumbs/act2_e1_first_camp/e1_camp.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp)
+[![Farm](thumbs/act2_a1_alainne/a1_farm.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-farm)
 
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp) · 11: a consolation prize**  
-Cinematic · 30 Dec 2026
-
-[![11: a consolation prize](thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--1.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp)
-
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk) · 11: then what's stopping you?**  
-Cinematic · 30 Dec 2026
-
-[![11: then what's stopping you?](thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--1.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk)
-
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-road) · Forest road**  
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-hunt) · Hunting grounds**  
 Room · 30 Dec 2026
 
-[![Forest road](thumbs/act2_e1_first_camp/e1_road.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-road)
+[![Hunting grounds](thumbs/act2_a1_alainne/a1_hunt.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-hunt)
 
-**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge) · Edge of the forest**  
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-inn) · Alainne inn: common room**  
 Room · 30 Dec 2026
 
-[![Edge of the forest](thumbs/act2_alainne_arrival/av_edge.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge)
+[![Alainne inn: common room](thumbs/act2_a1_alainne/a1_inn.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-inn)
 
-**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival) · 2.08: solid ground**  
-Cinematic · 30 Dec 2026
-
-[![2.08: solid ground](thumbs/act2_alainne_arrival/cinematic--cine_a2_av_arrival--1.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival)
-
-**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival-carry) · 2.08: slow us down is all**  
-Cinematic · 30 Dec 2026
-
-[![2.08: slow us down is all](thumbs/act2_alainne_arrival/cinematic--cine_a2_av_arrival_carry--1.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival-carry)
-
-**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival-scout) · 2.08: north-up**  
-Cinematic · 30 Dec 2026
-
-[![2.08: north-up](thumbs/act2_alainne_arrival/cinematic--cine_a2_av_arrival_scout--1.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival-scout)
-
-**[Alainne: the inn](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room) · Alainne: inn room, night**  
+**[Out of Couronne](levels/act2_couronne_outskirts.md#act2-couronne-outskirts-co-gate) · The outer gate**  
 Room · 30 Dec 2026
 
-[![Alainne: inn room, night](thumbs/act2_alainne_inn/ai_room.webp)](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room)
+[![The outer gate](thumbs/act2_couronne_outskirts/co_gate.webp)](levels/act2_couronne_outskirts.md#act2-couronne-outskirts-co-gate)
+
+**[Out of Couronne](levels/act2_couronne_outskirts.md#act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-meet) · 2.17: the living first**  
+Cinematic · 30 Dec 2026
+
+[![2.17: the living first](thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_meet--1.webp)](levels/act2_couronne_outskirts.md#act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-meet)
+
+**[Out of Couronne](levels/act2_couronne_outskirts.md#act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-spider) · 2.17: I will hold it**  
+Cinematic · 30 Dec 2026
+
+[![2.17: I will hold it](thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--1.webp)](levels/act2_couronne_outskirts.md#act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-spider)
+
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-ground) · Training ground**  
+Room · 30 Dec 2026
+
+[![Training ground](thumbs/act2_e1_first_camp/e1_ground.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-ground)
+
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-ground-cinematic-cine-a2-e1-q1-praise) · E1.q1: well done**  
+Cinematic · 30 Dec 2026
+
+[![E1.q1: well done](thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q1_praise--1.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-ground-cinematic-cine-a2-e1-q1-praise)
+
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-grove) · Elemental grove**  
+Room · 30 Dec 2026
+
+[![Elemental grove](thumbs/act2_e1_first_camp/e1_grove.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-grove)
+
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-living) · Living quarters**  
+Room · 30 Dec 2026
+
+[![Living quarters](thumbs/act2_e1_first_camp/e1_living.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-living)
+
+**[Refugee Camp](levels/act2_s1_refugee_camp.md#act2-s1-refugee-camp-s1-annex) · Witch Hunter annex**  
+Room · 30 Dec 2026
+
+[![Witch Hunter annex](thumbs/act2_s1_refugee_camp/s1_annex.webp)](levels/act2_s1_refugee_camp.md#act2-s1-refugee-camp-s1-annex)
 
 ## Levels
 
+- **[Refugee Camp](levels/act2_s1_refugee_camp.md)** · 30 Dec 2026<br>10 rooms, 2 cinematics, 7 encounters
 - **[First Camp](levels/act2_e1_first_camp.md)** · 30 Dec 2026<br>10 rooms, 5 cinematics, 10 encounters
+- **[Out of Couronne](levels/act2_couronne_outskirts.md)** · 30 Dec 2026<br>2 rooms, 5 cinematics, 2 encounters
 - **[Alainne](levels/act2_a1_alainne.md)** · 30 Dec 2026<br>11 rooms, 3 cinematics, 4 encounters
 - **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 30 Dec 2026<br>5 rooms, 9 cinematics
 - **[Couronne](levels/act2_couronne_streets.md)** · 30 Dec 2026<br>4 rooms, 9 cinematics, 1 encounter
-- **[Out of Couronne](levels/act2_couronne_outskirts.md)** · 30 Dec 2026<br>2 rooms, 4 cinematics, 2 encounters
 - **[The Mist](levels/act2_couronne_mist.md)** · 30 Dec 2026<br>4 rooms, 7 cinematics, 2 encounters
 - **[The wreck](levels/act2_blue_rose_wreck.md)** · 30 Dec 2026<br>2 rooms, 3 cinematics
 - **[Alainne: the inn](levels/act2_alainne_inn.md)** · 30 Dec 2026<br>1 room, 4 cinematics
@@ -84,7 +85,6 @@ Room · 30 Dec 2026
 - **[Valcroix](levels/act2_s4_valcroix.md)** · 29 Dec 2026<br>12 rooms, 5 cinematics, 4 encounters
 - **[Fort Grossir](levels/act2_s3_fort_grossir.md)** · 29 Dec 2026<br>11 rooms, 2 cinematics, 8 encounters
 - **[Ardenne](levels/act2_s2_ardenne.md)** · 29 Dec 2026<br>9 rooms, 1 cinematic, 4 encounters
-- **[Refugee Camp](levels/act2_s1_refugee_camp.md)** · 29 Dec 2026<br>10 rooms, 2 cinematics, 7 encounters
 - **[Level 1: The Errand](levels/level1_errand.md)** · 29 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
 - **[Haven, early morning](levels/haven_morning.md)** · 29 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Fifth Camp, near Veyrac](levels/act2_e5_veyrac.md)** · 29 Dec 2026<br>9 rooms, 8 cinematics, 4 encounters

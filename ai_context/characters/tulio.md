@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/tulio.char.json` · speaker: `tulio`
 
-Levels: act2_blue_rose_fall, act2_blue_rose_wreck, act2_couronne_mist, act2_couronne_outskirts, act2_tulio_ship_escape, test_utilities · spoken lines: 51 · tracker: type=character, written=yes, art_requested=yes, art_in=partial, integrated=yes, tested=2026-12-29: narrative sheet (36 frames, TS-05D-F09 for frame 9) and six portraits; the B02 duel borrows the narrative sheet, combat art still missing; author review pending
+Levels: act2_blue_rose_fall, act2_blue_rose_wreck, act2_couronne_mist, act2_couronne_outskirts, act2_s1_refugee_camp, act2_tulio_ship_escape, test_utilities · spoken lines: 67 · tracker: type=character, written=yes, art_requested=yes, art_in=partial, integrated=yes, tested=2026-12-29: narrative sheet (36 frames, TS-05D-F09 for frame 9) and six portraits; the B02 duel borrows the narrative sheet, combat art still missing; author review pending
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/tulio.webp`
 
@@ -36,7 +36,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`a2d_br_tulio`, `a2d_br_vow`, `a2d_bw_tulio`, `a2d_bw_wreck_blast`, `a2d_bw_wreck_tear`, `a2d_cm_mist_come`, `a2d_cm_mist_kindred`, `a2d_co_gate_line`, `a2d_co_gate_spider`, `a2d_ts_escape_wheel`
+`a2d_br_tulio`, `a2d_br_vow`, `a2d_bw_tulio`, `a2d_bw_wreck_blast`, `a2d_bw_wreck_tear`, `a2d_cm_mist_come`, `a2d_cm_mist_kindred`, `a2d_co_gate_line`, `a2d_co_gate_meet`, `a2d_co_gate_spider`, `a2d_s1_arrival`, `a2d_s1_q1_distribute`, `a2d_s1_tulio`, `a2d_ts_escape_wheel`
 
 
 ## Retrieval

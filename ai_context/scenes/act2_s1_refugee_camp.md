@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `s1_camp` | Refugee camp | 1500×360 | civ_calais_02, civ_ardenne_08, civ_ardenne_04 | s1_medical, s1_shelters, s1_cityroad | 13/5 |  |  |
+| `s1_camp` | Refugee camp | 1500×360 | tulio, civ_ardenne_08, civ_ardenne_04 | s1_medical, s1_shelters, s1_cityroad | 13/5 |  |  |
 | `s1_medical` | Medical tents and chapel | 1100×360 | civ_ardenne_11, civ_ardenne_07 | s1_camp | 8/0 |  |  |
 | `s1_shelters` | Shelters | 1200×360 | civ_ardenne_02, civ_ardenne_08 | s1_camp | 8/0 |  |  |
 | `s1_cityroad` | Road to Couronne | 1100×360 |  | s1_camp, s1_streets | 4/0 |  |  |
@@ -28,7 +28,7 @@ Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per
 | `s1_depot` | Supply depot | 1300×360 |  | s1_streets | 1/2 |  |  |
 
 
-## Runtime art loaded for this level (55.9 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (58.1 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -46,6 +46,7 @@ Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
+| `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 | `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
@@ -77,22 +78,22 @@ Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per
 
 | id | nodes | lines | speakers | sets flags |
 |---|---|---|---|---|
-| `a2d_s1_acolyte` | 3 | 3 | narrator | act2_s1_chain_returned |
-| `a2d_s1_arrival` | 2 | 4 | narrator |  |
-| `a2d_s1_gretta` | 2 | 2 | narrator |  |
-| `a2d_s1_organiser` | 2 | 2 | narrator |  |
-| `a2d_s1_patient` | 1 | 1 | narrator |  |
-| `a2d_s1_q1_distribute` | 1 | 2 | narrator |  |
+| `a2d_s1_acolyte` | 9 | 11 | acolyte, narrator, sophetia | act2_s1_chain_returned |
+| `a2d_s1_arrival` | 8 | 8 | gretta, narrator, org, sophetia, tulio |  |
+| `a2d_s1_gretta` | 6 | 7 | gretta, narrator, sophetia |  |
+| `a2d_s1_organiser` | 6 | 6 | organiser, sophetia |  |
+| `a2d_s1_patient` | 4 | 4 | refugee, sophetia |  |
+| `a2d_s1_q1_distribute` | 8 | 9 | gretta, narrator, org, sophetia, tulio |  |
 | `a2d_s1_q1_ready` | 3 | 5 | narrator |  |
 | `a2d_s1_travel` | 1 | 1 | narrator |  |
-| `a2d_s1_tulio` | 2 | 2 | narrator | act2_leyline_map |
-| `a2d_s1_volunteer` | 3 | 3 | narrator | act2_s1_volunteers_armed |
-| `a2d_s1_widow` | 3 | 3 | narrator |  |
+| `a2d_s1_tulio` | 10 | 10 | gretta, narrator, sophetia, tulio | act2_leyline_map |
+| `a2d_s1_volunteer` | 8 | 10 | gretta, sophetia, volunteer | act2_s1_volunteers_armed |
+| `a2d_s1_widow` | 7 | 9 | narrator, refugee, sophetia |  |
 
 
 ## Characters (packs in `ai_context/characters/`)
 
-`sophetia`
+`gretta`, `sophetia`, `tulio`
 
 ## Retrieval
 

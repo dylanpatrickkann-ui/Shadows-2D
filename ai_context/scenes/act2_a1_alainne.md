@@ -93,22 +93,22 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 
 | id | nodes | lines | speakers | sets flags |
 |---|---|---|---|---|
-| `a2d_a1_arrival` | 2 | 4 | narrator |  |
-| `a2d_a1_farmer` | 3 | 3 | narrator |  |
-| `a2d_a1_hand_a` | 1 | 1 | narrator |  |
+| `a2d_a1_arrival` | 13 | 14 | alex, keeper, narrator, rose |  |
+| `a2d_a1_farmer` | 10 | 11 | alex, farmer, narrator |  |
+| `a2d_a1_hand_a` | 1 | 1 | farmhand |  |
 | `a2d_a1_hand_b` | 1 | 1 | narrator |  |
-| `a2d_a1_keeper` | 2 | 2 | narrator |  |
-| `a2d_a1_merchant` | 2 | 2 | narrator |  |
+| `a2d_a1_keeper` | 5 | 6 | alex, keeper |  |
+| `a2d_a1_merchant` | 4 | 5 | alex, merchant |  |
 | `a2d_a1_q1_after` | 15 | 17 | alex, m1_mind, m2_mind, m3_mind, narrator, rose |  |
 | `a2d_a1_q1_ready` | 2 | 4 | narrator |  |
 | `a2d_a1_q1_seven` | 39 | 42 | alex, alex_mind, ba, bb, bow, lead, narrator, rose, yarth_mind |  |
-| `a2d_a1_rose` | 2 | 3 | narrator |  |
-| `a2d_a1_rose2` | 1 | 1 | narrator |  |
-| `a2d_a1_smith` | 3 | 3 | narrator |  |
+| `a2d_a1_rose` | 14 | 16 | alex, rose |  |
+| `a2d_a1_rose2` | 4 | 4 | alex, narrator, rose |  |
+| `a2d_a1_smith` | 10 | 12 | alex, narrator, smith |  |
 | `a2d_a1_travel` | 1 | 1 | narrator |  |
-| `a2d_a1_traveller` | 2 | 2 | narrator |  |
-| `a2d_a1_woman` | 3 | 3 | narrator |  |
-| `a2d_a1_yarth` | 4 | 4 | narrator |  |
+| `a2d_a1_traveller` | 7 | 8 | alex, narrator, traveller |  |
+| `a2d_a1_woman` | 8 | 10 | alex, narrator, woman |  |
+| `a2d_a1_yarth` | 9 | 10 | alex, yarth |  |
 
 
 ## Characters (packs in `ai_context/characters/`)

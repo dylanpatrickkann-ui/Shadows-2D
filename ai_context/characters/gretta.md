@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/gretta.char.json` · speaker: `gretta`
 
-Levels: act2_alex_cell, act2_couronne_outskirts, test_utilities · spoken lines: 12 · tracker: type=character, written=yes
+Levels: act2_alex_cell, act2_couronne_outskirts, act2_s1_refugee_camp, test_utilities · spoken lines: 26 · tracker: type=character, written=yes
 
 Preview: none (no runtime frames or portraits yet)
 
@@ -13,7 +13,7 @@ _none_
 
 ## Dialogue
 
-`a2d_ac_church`, `a2d_co_gate_line`, `a2d_co_gate_spider`
+`a2d_ac_church`, `a2d_co_gate_line`, `a2d_co_gate_meet`, `a2d_co_gate_spider`, `a2d_s1_arrival`, `a2d_s1_gretta`, `a2d_s1_q1_distribute`, `a2d_s1_tulio`, `a2d_s1_volunteer`
 
 
 ## Retrieval

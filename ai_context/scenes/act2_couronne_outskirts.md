@@ -17,7 +17,7 @@ Preview: `ai_context/previews/scenes/act2_couronne_outskirts.webp` (all rooms); 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
 | `co_streets` | Falling back | 1400×360 |  | co_gate | 14/2 |  |  |
-| `co_gate` | The outer gate | 1300×360 | tulio, civ_ardenne_06, crew_warren, civ_ardenne_09, civ_ardenne_07, civ_ardenne_01 |  | 16/4 |  |  |
+| `co_gate` | The outer gate | 1300×360 | tulio, civ_ardenne_06, crew_warren, civ_ardenne_09, civ_ardenne_07, civ_ardenne_01 |  | 16/5 |  |  |
 
 
 ## Runtime art loaded for this level (40.86 MB on disk, plus shared boot art)
@@ -62,6 +62,7 @@ Preview: `ai_context/previews/scenes/act2_couronne_outskirts.webp` (all rooms); 
 |---|---|---|---|---|
 | `a2d_co_arrival` | 2 | 2 | narrator |  |
 | `a2d_co_gate_line` | 7 | 8 | gretta, narrator, tulio |  |
+| `a2d_co_gate_meet` | 23 | 25 | gretta, narrator, sophetia, tulio |  |
 | `a2d_co_gate_spider` | 19 | 21 | gretta, narrator, tulio, w |  |
 
 

@@ -18,7 +18,7 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 |---|---|---|---|---|---|---|---|
 | `e1_road` | Forest road | 1300×360 | emera, veraken, civ_calais_04, civ_ardenne_02, civ_ostet_03, haven_warlock_coat | e1_camp | 11/3 |  |  |
 | `e1_camp` | First Camp: clearing | 1300×360 | haven_warlock_coat, haven_officer, haven_warlock_coat, haven_enlisted_guard, emera, veraken | e1_ground, e1_living, e1_fork | 16/3 |  |  |
-| `e1_ground` | Training ground | 1200×360 |  | e1_camp | 12/5 |  |  |
+| `e1_ground` | Training ground | 1200×360 | haven_warlock_coat | e1_camp | 12/5 |  |  |
 | `e1_living` | Living quarters | 1000×360 | emera, veraken | e1_camp | 13/3 |  |  |
 | `e1_fork` | Woodland fork | 1100×360 |  | e1_camp, e1_wreck, e1_grove, e1_outskirts | 11/0 |  |  |
 | `e1_wreck` | Downed drone | 1300×360 |  | e1_fork | 14/4 |  |  |
@@ -85,18 +85,18 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 | id | nodes | lines | speakers | sets flags |
 |---|---|---|---|---|
 | `a2d_e1_arrival` | 43 | 48 | emera, evan, father, narrator, sa, sky_mind, veraken |  |
-| `a2d_e1_case` | 3 | 3 | narrator |  |
-| `a2d_e1_emera` | 1 | 1 | narrator |  |
-| `a2d_e1_mays` | 3 | 3 | narrator |  |
+| `a2d_e1_case` | 13 | 15 | case, evan, narrator |  |
+| `a2d_e1_emera` | 7 | 10 | emera, evan |  |
+| `a2d_e1_mays` | 13 | 14 | evan, mays, narrator |  |
 | `a2d_e1_q0_camp` | 24 | 29 | case, emera, evan, mays, narrator, rainoc, veraken |  |
 | `a2d_e1_q0_rainoc` | 20 | 22 | cap, emera, evan, evan_mind, narrator, rainoc |  |
 | `a2d_e1_q0_talk` | 23 | 26 | evan, narrator, rainoc |  |
-| `a2d_e1_q1_praise` | 1 | 1 | narrator |  |
+| `a2d_e1_q1_praise` | 8 | 8 | evan, evan_mind, narrator, rainoc |  |
 | `a2d_e1_q1_ready` | 2 | 4 | narrator |  |
-| `a2d_e1_quartermaster` | 2 | 2 | narrator |  |
-| `a2d_e1_rainoc` | 3 | 3 | narrator |  |
+| `a2d_e1_quartermaster` | 2 | 3 | quartermaster |  |
+| `a2d_e1_rainoc` | 18 | 20 | evan, narrator, rainoc |  |
 | `a2d_e1_travel` | 1 | 1 | narrator |  |
-| `a2d_e1_veraken` | 3 | 5 | narrator |  |
+| `a2d_e1_veraken` | 7 | 10 | evan, narrator, veraken |  |
 
 
 ## Characters (packs in `ai_context/characters/`)
