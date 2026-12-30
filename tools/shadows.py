@@ -25,6 +25,8 @@
     studio [--port N]                  launch the room editor / studio (Animation Workbench tab included)
     characters report|check|resolve    costume / animation / portrait / action coverage and art needed (tools/charfx.py)
     cinematics check|report|compile|context|patch   cinematic / event validation, coverage, compile, AI context, patches (tools/cinefx.py)
+    scene write FILE|show ID|poses WHO|orphans LEVEL   a whole scene as text: dialogue, staging, quest steps (tools/screenplay.py)
+    dress LEVEL ROOM --look L --put ...         a room's look from approved kits (tools/roomkit.py)
     dialogue check|report|text|import|scene|new|preview|find   dialogue validation, text form, templates, headless preview (tools/dialoguefx.py)
     flags check|show|search|rename|report       global flag and reference index; safe renames (tools/flagindex.py)
     quest check|report|graph|journal|types      quest validation, graphs, journal preview, objective types (tools/questfx.py)
@@ -149,6 +151,7 @@ SUITES = [  # name, command, quick?
     ("character framework", [PY, "tests/charfx/test_charfx.py"], True),
     ("sound registry", [PY, "tests/audio/test_audiofx.py"], True),
     ("cinematic director", [PY, "tests/cinefx/test_cinefx.py"], True),
+    ("screenplays and room dressing", [PY, "tests/screenplay/test_screenplay.py"], True),
     ("narrative (dialogue, flags, conformance)", [PY, "tests/narrative/test_narrative.py"], True),
     ("quests and world authoring", [PY, "tests/questfx/test_questfx.py"], True),
     ("Act II pure modules", ["node", "tests/act2/act2_modules_node.cjs"], True),
@@ -233,6 +236,14 @@ def cmd_characters(a):
 
 def cmd_cinematics(a):
     return passthrough([PY, "tools/cinefx.py", a.action] + a.args)
+
+
+def cmd_scene(a):
+    return passthrough([PY, "tools/screenplay.py", a.action] + a.args)
+
+
+def cmd_dress(a):
+    return passthrough([PY, "tools/roomkit.py"] + a.args)
 
 
 def cmd_dialogue(a):
@@ -351,6 +362,10 @@ def main(argv=None):
     ch.add_argument("action", choices=["report", "check", "resolve"]); ch.add_argument("args", nargs="*")
     cn = sub.add_parser("cinematics", help="cinematic director: validation, coverage, compile, context package, patches")
     cn.add_argument("action", choices=["check", "report", "compile", "context", "patch", "handoff"]); cn.add_argument("args", nargs="*")
+    sc = sub.add_parser("scene", help="whole scenes as text: dialogue, staging, quest steps (tools/screenplay.py)")
+    sc.add_argument("action", choices=["write", "show", "poses", "orphans"]); sc.add_argument("args", nargs=argparse.REMAINDER)
+    dr = sub.add_parser("dress", help="dress a room from approved kits (tools/roomkit.py)")
+    dr.add_argument("args", nargs=argparse.REMAINDER)
     dl = sub.add_parser("dialogue", help="dialogue validation, text form, templates, preview (tools/dialoguefx.py)")
     dl.add_argument("action", choices=["check", "report", "text", "import", "scene", "new", "preview", "find"]); dl.add_argument("args", nargs=argparse.REMAINDER)
     fl = sub.add_parser("flags", help="global flag and reference index, safe renames (tools/flagindex.py)")
@@ -370,7 +385,7 @@ def main(argv=None):
     t0 = time.time()
     fn = {"doctor": cmd_doctor, "status": cmd_status, "build": cmd_build, "test": cmd_test, "validate": cmd_validate, "art": cmd_art,
           "room": cmd_room, "context": cmd_context, "gallery": cmd_gallery, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
-          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
+          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "scene": cmd_scene, "dress": cmd_dress, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
     try:
         code = fn(a)
     except KeyboardInterrupt:

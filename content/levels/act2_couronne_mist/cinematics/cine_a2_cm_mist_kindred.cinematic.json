@@ -1,26 +1,1069 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_cm_mist_kindred",
- "title": "2.15: Kindred",
+ "title": "2.16: kindred",
  "room": "cm_court",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cm_mist_kindred",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cm_emera3"
+  },
+  "veraken": {
+   "ref": "npc",
+   "npc": "cm_veraken2"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "cm_tulio"
+  },
+  "w": {
+   "ref": "npc",
+   "npc": "cm_warren"
+  },
+  "f": {
+   "ref": "npc",
+   "npc": "cm_francois"
+  },
+  "a": {
+   "ref": "npc",
+   "npc": "cm_crew_a"
+  },
+  "b": {
+   "ref": "npc",
+   "npc": "cm_crew_b"
+  },
+  "c": {
+   "ref": "npc",
+   "npc": "cm_crew_c"
+  },
+  "d": {
+   "ref": "npc",
+   "npc": "cm_crew_d"
+  }
+ },
+ "poses": {
+  "evan_wet": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__wet"
+   ],
+   "shadow": true
+  },
+  "veraken_scout_duck": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__scout_duck"
+   ],
+   "shadow": true
+  },
+  "tulio_recover0": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__recover0"
+   ],
+   "shadow": true
+  },
+  "tulio_talk0": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk0"
+   ],
+   "shadow": true
+  },
+  "tulio_ready1": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__ready1"
+   ],
+   "shadow": true
+  },
+  "tulio_advance": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__advance"
+   ],
+   "shadow": true
+  },
+  "tulio_recoil": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__recoil"
+   ],
+   "shadow": true
+  },
+  "evan_kneel_alarm": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__kneel_alarm"
+   ],
+   "shadow": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__reach"
+   ],
+   "shadow": true
+  },
+  "emera_fear_hold": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__fear_hold"
+   ],
+   "shadow": true
+  },
+  "veraken_sneak2": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__sneak2"
+   ],
+   "shadow": true
+  },
+  "emera_brace_rail": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__brace_rail"
+   ],
+   "shadow": true
+  },
+  "evan_guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "evan_stand_surrender": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__stand_surrender"
+   ],
+   "shadow": true
+  },
+  "tulio_topple": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__topple"
+   ],
+   "shadow": true
+  },
+  "evan_crouch": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__crouch"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "place": {
+    "actor": "evan",
+    "x": 420,
+    "y": 300,
+    "face": "right"
+   }
   },
   {
-   "hold": 0.4
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_wet"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 340,
+    "y": 290,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "veraken",
+    "x": 366,
+    "y": 298,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": "veraken_scout_duck"
+   }
+  },
+  {
+   "place": {
+    "actor": "tulio",
+    "x": 600,
+    "y": 294,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "tulio",
+    "pose": "tulio_recover0"
+   }
+  },
+  {
+   "shot": {
+    "x": 520,
+    "y": 270,
+    "h": 40,
+    "zoom": 1.8,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "music": {
+    "id": null
+   }
+  },
+  {
+   "ambience": {
+    "id": "whispers"
+   }
+  },
+  {
+   "hold": 0.7
+  },
+  {
+   "pose": {
+    "actor": "c",
+    "pose": null
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "cm_crew_c",
+      "anim": "walk"
+     }
+    }
+   ]
+  },
+  {
+   "move": {
+    "actor": "c",
+    "x": 700,
+    "y": 306,
+    "t": 6.52,
+    "ease": "linear",
+    "face": "left"
+   }
+  },
+  {
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "cm_crew_c",
+      "anim": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "pose": {
+    "actor": "tulio",
+    "pose": "tulio_talk0"
+   }
+  },
+  {
+   "face": {
+    "actor": "tulio",
+    "dir": "right"
+   }
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n03": [
+   {
+    "music": {
+     "id": "mus_danger"
+    }
+   },
+   {
+    "shot": {
+     "x": 800,
+     "y": 200,
+     "h": 60,
+     "zoom": 1.6,
+     "frame_y": 0.4,
+     "move": 1.6
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_thing",
+     "visible": true
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_thing_maw",
+     "visible": true
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing",
+     "from": {
+      "x": 820,
+      "y": 236,
+      "h": 130
+     },
+     "x": 800,
+     "y": 240,
+     "h": 76,
+     "t": 2.2
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing_maw",
+     "from": {
+      "x": 820,
+      "y": 237,
+      "h": 150
+     },
+     "x": 800,
+     "y": 241,
+     "h": 96,
+     "t": 2.2
+    }
+   },
+   {
+    "shake": {
+     "amp": 3,
+     "t": 2
+    }
+   },
+   {
+    "hold": 2
+   }
+  ],
+  "n04": [
+   {
+    "shot": {
+     "x": 640,
+     "y": 260,
+     "h": 50,
+     "zoom": 1.6,
+     "frame_y": 0.4,
+     "move": 0.4
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_ready1"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_advance"
+    }
+   },
+   {
+    "sfx": {
+     "id": "swing"
+    }
+   },
+   {
+    "beam": {
+     "from": {
+      "x": 630,
+      "y": 290,
+      "h": 46
+     },
+     "to": {
+      "x": 790,
+      "y": 240,
+      "h": 110
+     },
+     "sweep": {
+      "x": 800,
+      "y": 240,
+      "h": 70
+     },
+     "t": 0.4,
+     "width": 2,
+     "color": "#cfe6f0"
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing",
+     "x": 850,
+     "y": 262,
+     "h": 6,
+     "t": 0.6
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing_maw",
+     "x": 850,
+     "y": 263,
+     "h": 30,
+     "t": 0.6
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "sfx": {
+     "id": "smash"
+    }
+   },
+   {
+    "shake": {
+     "amp": 6,
+     "t": 0.5
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "sfx": {
+     "id": "shadow_lash"
+    }
+   },
+   {
+    "strokes": {
+     "at": {
+      "x": 846,
+      "y": 280,
+      "h": 34
+     },
+     "lines": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        -30,
+        8
+       ],
+       [
+        -62,
+        2
+       ],
+       [
+        -96,
+        -6
+       ],
+       [
+        -130,
+        -12
+       ]
+      ]
+     ],
+     "t": 0.14,
+     "hold": 0.3,
+     "fade": 0.4,
+     "taper": true,
+     "width": 3.4,
+     "color": "#5a1220",
+     "glow": "#c03048",
+     "depth": 320
+    }
+   },
+   {
+    "hold": 0.14
+   },
+   {
+    "fade": {
+     "to": 0.9,
+     "duration": 0.04,
+     "color": "#3a0208"
+    }
+   },
+   {
+    "hide": {
+     "actor": "c"
+    }
+   },
+   {
+    "shake": {
+     "amp": 8,
+     "t": 0.5
+    }
+   },
+   {
+    "hold": 0.25
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_recoil"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n06": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_kneel_alarm"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "shot": {
+     "x": 390,
+     "y": 270,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "left"
+    }
+   }
+  ],
+  "n08": [
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_fear_hold"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n09": [
+   {
+    "shot": {
+     "x": 350,
+     "y": 268,
+     "h": 36,
+     "zoom": 2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": null
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_veraken2",
+       "anim": "run"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "veraken",
+     "x": 342,
+     "y": 266,
+     "t": 0.24,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_veraken2",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_sneak2"
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "hide": {
+     "actor": "veraken"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_emera3",
+       "anim": "run"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 336,
+     "y": 268,
+     "t": 0.13,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_emera3",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_brace_rail"
+    }
+   },
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n10": [
+   {
+    "hold": 0.2
+   },
+   {
+    "hide": {
+     "actor": "emera"
+    }
+   },
+   {
+    "sfx": {
+     "id": "shelf_rattle"
+    }
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_guard"
+    }
+   },
+   {
+    "shot": {
+     "x": 600,
+     "y": 262,
+     "h": 44,
+     "zoom": 1.7,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing",
+     "x": 660,
+     "y": 286,
+     "h": 4,
+     "t": 1.4
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing_maw",
+     "x": 660,
+     "y": 287,
+     "h": 28,
+     "t": 1.4
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "tulio",
+        "x": 760,
+        "y": 300,
+        "t": 1.2,
+        "ease": "linear",
+        "face": "left"
+       }
+      }
+     ],
+     [
+      {
+       "move": {
+        "actor": "w",
+        "x": 880,
+        "y": 288,
+        "t": 1.2,
+        "ease": "linear",
+        "face": "left"
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_ready1"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_stand_surrender"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n11": [
+   {
+    "hide": {
+     "actor": "b"
+    }
+   }
+  ],
+  "n14": [
+   {
+    "prop_move": {
+     "id": "cm_thing",
+     "x": 496,
+     "y": 292,
+     "h": 2,
+     "t": 2.6
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing_maw",
+     "x": 494,
+     "y": 293,
+     "h": 26,
+     "t": 2.6
+    }
+   },
+   {
+    "shot": {
+     "x": 460,
+     "y": 270,
+     "h": 34,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 2.4
+    }
+   },
+   {
+    "hold": 2.6
+   }
+  ],
+  "n15": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "evan",
+      "x": 2,
+      "h": 54
+     },
+     "n": 8,
+     "radius": 8,
+     "t": 6,
+     "color": "#ff4a3a"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n16": [
+   {
+    "hold": 1
+   }
+  ],
+  "n17": [
+   {
+    "shot": {
+     "x": 640,
+     "y": 270,
+     "h": 44,
+     "zoom": 1.7,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_advance"
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ],
+  "n18": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   }
+  ],
+  "n19": [
+   {
+    "shot": {
+     "x": 640,
+     "y": 262,
+     "h": 46,
+     "zoom": 1.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing",
+     "x": 730,
+     "y": 292,
+     "h": 4,
+     "t": 0.5
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cm_thing_maw",
+     "x": 736,
+     "y": 293,
+     "h": 30,
+     "t": 0.5
+    }
+   },
+   {
+    "shake": {
+     "amp": 7,
+     "t": 1.4
+    }
+   },
+   {
+    "sfx": {
+     "id": "dark_hit"
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_topple"
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "a",
+        "x": 1120,
+        "y": 290,
+        "t": 1.4,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     ],
+     [
+      {
+       "move": {
+        "actor": "f",
+        "x": 1140,
+        "y": 304,
+        "t": 1.4,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     ],
+     [
+      {
+       "move": {
+        "actor": "d",
+        "x": 1100,
+        "y": 310,
+        "t": 1.4,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     ]
+    ]
+   }
+  ],
+  "n20": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "evan",
+     "x": 344,
+     "y": 270,
+     "speed": 170
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_crouch"
+    }
+   },
+   {
+    "hold": 0.4
+   },
+   {
+    "fade": {
+     "to": 1,
+     "duration": 0.5
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "hold": 0.2
   }
  ],
  "end": [
@@ -29,8 +1072,35 @@
     "quest": "act2_cm_mist",
     "objective": "kindred"
    }
+  },
+  {
+   "objective": "The forest."
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "go": {
+      "room": "cm_forest",
+      "spawn": "start"
+     }
+    },
+    {
+     "wait": 0.6
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 1.4
+     }
+    }
+   ]
   }
  ],
- "dialogue": "a2d_cm_mist_kindred",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: descending creature; crew scattering; tunnel crawl; forest at night."
+ "notes": "The deaths are off the screen or under a flash. The creature is a TEMPORARY figure made of Alex's approved shadow drawings; art missing: the Kindred creature (request it as its own sheet), a man at the hole."
 }

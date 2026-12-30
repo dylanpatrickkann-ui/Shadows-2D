@@ -1,7 +1,7 @@
 extends "res://tests/story.gd"
 ## godot --headless --path engine/godot -s tests/ships.gd -- <repo root> <out.json>
 ## Tulio's ship (approved 2026-12-28): ropes, crossings, vessels and modular figures by numbers, then units 2.07 and 2.10 from beginning to
-## end on foot, with a save and reload, against the flags and unlocks they may set. Their words are still placeholders, so story.gd leaves them out.
+## end on foot, with a save and reload, against the flags and unlocks they may set.
 
 const Rigs := preload("res://runtime/rigs.gd")
 const Pose := preload("res://view/pose.gd")
@@ -16,7 +16,7 @@ func _initialize() -> void:
 	fresh(c, "act2_tulio_ship_escape")
 	ropes()
 	vessels()
-	for who in [["cine_a2_ts_escape_bluff", "emera", ["smoke", "sight", "lock", "plan"]], ["cine_a2_ts_escape_rope", "hero", ["smoke", "sight", "lock", "plan", "bluff", "wheel"]]]:
+	for who in [["cine_a2_ts_escape_bluff", "emera", ["smoke", "mind", "lock", "sight", "plan"]], ["cine_a2_ts_escape_rope", "hero", ["smoke", "mind", "lock", "sight", "plan", "bluff", "wheel"]]]:
 		fresh(w.c, "act2_tulio_ship_escape")
 		crossing(who[0], who[1], who[2])
 	skipping()
@@ -91,7 +91,7 @@ func run(t: float) -> void:
 
 func ropes() -> void:
 	into("ts_deck")
-	been(Q, ["smoke", "sight", "lock", "plan", "bluff", "wheel"])
+	been(Q, ["smoke", "mind", "lock", "sight", "plan", "bluff", "wheel"])
 	run(2.0)
 	var q: Dictionary = w.tackle.ropes["tow"]
 	var A: Vector2 = w.tackle.spot(q["from"])
@@ -181,7 +181,7 @@ func skipping() -> void:
 	for id in ["cine_a2_ts_escape_wheel", "cine_a2_ts_escape_rope", "cine_a2_ts_escape_bluff"]:
 		fresh(w.c, "act2_tulio_ship_escape")
 		into("ts_deck")
-		been(Q, ["smoke", "sight", "lock", "plan"] + ([] if id.ends_with("bluff") else (["bluff"] if id.ends_with("wheel") else ["bluff", "wheel"])))
+		been(Q, ["smoke", "mind", "lock", "sight", "plan"] + ([] if id.ends_with("bluff") else (["bluff"] if id.ends_with("wheel") else ["bluff", "wheel"])))
 		var had: Array = w.flags.keys()
 		w.cinema.start(id)
 		for i in 20:

@@ -22,27 +22,40 @@
  "stages": [
   {
    "id": "s1",
-   "title": "Look for a way home",
+   "title": "Find a way out of the city",
    "objectives": [
     {
-     "id": "part",
-     "type": "inspect",
-     "title": "Look for a way home",
-     "by_effect": true,
+     "id": "docks",
+     "type": "complete_cinematic",
+     "title": "Find a way out of the city",
      "target": {
-      "room": "cs_docks"
+      "cinematic": "cine_a2_cs_thief_docks"
      }
     }
    ]
   },
   {
    "id": "s2",
-   "title": "It's gone",
+   "title": "Ask for passage",
+   "objectives": [
+    {
+     "id": "passage",
+     "type": "complete_cinematic",
+     "title": "Ask for passage",
+     "target": {
+      "cinematic": "cine_a2_cs_thief_passage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Back up the ramp",
    "objectives": [
     {
      "id": "missing",
      "type": "complete_cinematic",
-     "title": "It's gone",
+     "title": "Back up the ramp",
      "target": {
       "cinematic": "cine_a2_cs_thief_missing"
      }
@@ -50,67 +63,56 @@
    ]
   },
   {
-   "id": "s3",
-   "title": "The first corner",
-   "objectives": [
-    {
-     "id": "turn_a",
-     "type": "inspect",
-     "title": "The first corner",
-     "by_effect": true,
-     "target": {
-      "room": "cs_alley"
-     }
-    },
-    {
-     "id": "turn_b",
-     "type": "inspect",
-     "title": "The second corner",
-     "by_effect": true,
-     "target": {
-      "room": "cs_alley"
-     }
-    }
-   ]
-  },
-  {
    "id": "s4",
-   "title": "Trip him (U)",
+   "title": "Walk out of the landward gate",
    "objectives": [
     {
-     "id": "snag",
-     "type": "activate",
-     "title": "Trip him (U)",
-     "by_effect": true,
+     "id": "kid",
+     "type": "complete_cinematic",
+     "title": "Walk out of the landward gate",
      "target": {
-      "room": "cs_alley"
+      "cinematic": "cine_a2_cs_thief_kid"
      }
     }
    ]
   },
   {
    "id": "s5",
-   "title": "Ask him where it is",
+   "title": "Stop him (U)",
    "objectives": [
     {
-     "id": "mind",
-     "type": "talk",
-     "title": "Ask him where it is",
+     "id": "snag",
+     "type": "inspect",
+     "title": "Stop him (U)",
      "by_effect": true,
      "target": {
-      "npc": "cs_veraken"
+      "room": "cs_gate"
      }
     }
    ]
   },
   {
    "id": "s6",
-   "title": "The city guard",
+   "title": "Get the bracelet back",
+   "objectives": [
+    {
+     "id": "mind",
+     "type": "complete_cinematic",
+     "title": "Get the bracelet back",
+     "target": {
+      "cinematic": "cine_a2_cs_thief_mind"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Get up",
    "objectives": [
     {
      "id": "guards",
      "type": "clear_encounter",
-     "title": "The city guard",
+     "title": "Get up",
      "target": {
       "room": "cs_alley",
       "encounter": "cs_thief_guards"
@@ -119,13 +121,13 @@
    ]
   },
   {
-   "id": "s7",
-   "title": "Mage",
+   "id": "s8",
+   "title": "Get clear",
    "objectives": [
     {
      "id": "run",
      "type": "complete_cinematic",
-     "title": "Mage",
+     "title": "Get clear",
      "target": {
       "cinematic": "cine_a2_cs_thief_run"
      }
@@ -133,13 +135,13 @@
    ]
   },
   {
-   "id": "s8",
-   "title": "Sophetia and the swordsman",
+   "id": "s9",
+   "title": "The ruin above the city",
    "objectives": [
     {
      "id": "ritual",
      "type": "complete_cinematic",
-     "title": "Sophetia and the swordsman",
+     "title": "The ruin above the city",
      "target": {
       "cinematic": "cine_a2_cs_thief_ritual"
      }
@@ -147,13 +149,13 @@
    ]
   },
   {
-   "id": "s9",
-   "title": "And in They poured",
+   "id": "s10",
+   "title": "The circle",
    "objectives": [
     {
      "id": "summoning",
      "type": "complete_cinematic",
-     "title": "And in They poured",
+     "title": "The circle",
      "target": {
       "cinematic": "cine_a2_cs_thief_summoning"
      }
@@ -173,7 +175,7 @@
  ],
  "journal": {
   "summary": "In with the pilgrims, down to the docks, out by night.",
-  "completed": "You can't lie to me, kid: done."
+  "completed": "No bracelet, no passage, and a boy who knows where to hide."
  },
  "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.11 thief). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
 }

@@ -38,7 +38,7 @@
         else for (const e of en.mobs) if (!e.dead && !e.yielded) { e.hp = 0; killEnemy(e); }
         tick(5); continue; }
       return null; } return 'stuck: ' + (S.cine ? 'cine ' + S.cine.id : S.enc ? 'fight ' + S.enc.id : dlg.length ? 'talk ' + dlg[0].tree : S.run ? 'script' : '?'); }
-  function go(room) { const w = path(room); if (!w) return 'no way to ' + room; const lv = LEVEL; for (const x of w) { const a = x.area; for (let i = 0; i < 8 && rk !== x.to_room; i++) { place(a.x + a.w / 2, x.kind === 'door' ? a.y + a.h - 4 : 300); if (x.kind === 'door') { tick(); pressed.use = true; } tick(2); const s = settle(); if (s) return s; if (LEVEL !== lv) return 'moved'; } if (rk !== x.to_room) return 'exit ' + x.id + ' of ' + x.to_room + ' did not open (in ' + rk + ')'; used.exits.add(x.to_room); tick(); const s2 = settle(); if (s2) return s2; } return null; }
+  function go(room) { const w = path(room); if (!w) return 'no way to ' + room; const lv = LEVEL; for (const x of w) { const a = x.area, seen = new Set(); for (let i = 0; i < 8 && rk !== x.to_room; i++) { place(a.x + a.w / 2, x.kind === 'door' ? a.y + a.h - 4 : 300); if (x.kind === 'door') { tick(); pressed.use = true; } tick(2); seen.add(rk); const s = settle(); if (s) return s; if (LEVEL !== lv) return 'moved'; if (seen.has(x.to_room) && rk !== x.to_room) return 'elsewhere'; } if (rk !== x.to_room) return 'exit ' + x.id + ' of ' + x.to_room + ' did not open (in ' + rk + ')'; used.exits.add(x.to_room); tick(); const s2 = settle(); if (s2) return s2; } return null; }
   function act(w) { const lv = LEVEL, s = act1(w); return LEVEL !== lv ? 'moved' : s; }
   function act1(w) { let s = go(w.room); if (s) return s;
     if (w.t) { const a = w.t.area; if (lit(w.t)) { for (let i = 0; i < 6; i++) { place(a.x + a.w / 2, a.y + a.h / 2 + 6); tick(2); if ((s = settle())) return s; if (S.atInspect && S.atInspect.id === w.t.id) break; } if (S.atInspect !== room.triggers.find(q => q.id === w.t.id)) return 'prompt ' + w.t.id + ' is hidden behind ' + (S.atInspect && S.atInspect.id); pressed.use = true; tick(); } else { place(Math.max(20, a.x + Math.min(a.w / 2, 200)), 300); tick(2); } }
@@ -53,7 +53,7 @@
       let L = wants(P.only); L = L.filter(w => path(w.room)); if (!L.length) { tick(20); if (LEVEL !== from) return 'moved'; L = wants(P.only).filter(w => path(w.room)); if (!L.length) return 'nothing left to do (' + mids().map(q => q.id + ':' + QuestFX.state(q.id, questHost())).join(' ') + ') blocked: ' + wants(P.only).map(w => w.id + '@' + w.room).join(','); }
       L.sort((a, b) => (a.commit - b.commit) || ((a.quest && QUESTS[a.quest].mandatory ? 1 : 0) - (b.quest && QUESTS[b.quest].mandatory ? 1 : 0)) || ((a.room === rk ? 0 : 1) - (b.room === rk ? 0 : 1)));
       const w = L[0], key = w.room + '/' + w.id + JSON.stringify(Object.keys(S.flags).length); log.push(w.id); if (key === last) { if (++same > 3) return 'no progress at ' + w.room + '/' + w.id; } else same = 0; last = key;
-      s = act(w); if (s === 'moved' || s === 'card') return s; if (s) return s + ' [' + w.room + '/' + w.id + ']'; }
+      s = act(w); if (s === 'elsewhere') continue; if (s === 'moved' || s === 'card') return s; if (s) return s + ' [' + w.room + '/' + w.id + ']'; }
     return 'too many steps'; }
   const accept = t_ => !/^(Not now|Not yet|Stay|Wait)/.test(t_);
   const reset0 = id => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } keys = {}; pressed = {}; beginA2L(id); };

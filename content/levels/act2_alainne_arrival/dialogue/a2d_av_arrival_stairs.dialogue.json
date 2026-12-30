@@ -1,27 +1,65 @@
 {
- "id": "a2d_av_arrival_stairs",
  "format": "shadows2d.dialogue/1",
+ "id": "a2d_av_arrival_stairs",
+ "title": "A strong breeze",
  "speakers": {
   "alex": {
-   "name": "Alex"
+   "name": "Alex",
+   "character": "alex"
+  },
+  "rose": {
+   "name": "Rose",
+   "character": "rose"
   }
  },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
+  "n01": {
+   "speaker": "alex",
+   "lines": [
+    "Don’t try anything funny."
+   ],
+   "next": "n02"
+  },
+  "n02": {
+   "speaker": "rose",
+   "lines": [
+    "I’m in no shape to try anything."
+   ],
+   "next": "n03"
+  },
+  "n03": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Her legs go; a shadow catches her before he does]*",
-    {
-     "speaker": "alex",
-     "text": "Don't you go dying on me."
-    }
+    "*Alex reached out. His hand missed hers. His shadows didn’t.*"
+   ],
+   "next": "n04"
+  },
+  "n04": {
+   "speaker": "narrator",
+   "lines": [
+    "*Hopefully no one had seen.*"
+   ],
+   "next": "n05"
+  },
+  "n05": {
+   "speaker": "alex",
+   "lines": [
+    "Don’t you go dying on me."
+   ],
+   "next": "n06"
+  },
+  "n06": {
+   "speaker": "rose",
+   "lines": [
+    "You don’t look much better. You look like a strong breeze could end you."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 8 \"The Kid\", verbatim unless noted; dialogue tags omitted, long speeches split across boxes."
 }

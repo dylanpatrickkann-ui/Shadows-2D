@@ -1,23 +1,200 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_cs_arrival",
- "title": "2.11: arrival",
+ "title": "2.11: a labyrinth of crooked buildings",
  "room": "cs_gate",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cs_arrival",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cs_emera"
+  },
+  "p1": {
+   "ref": "npc",
+   "npc": "cs_pilgrim_a"
+  },
+  "p2": {
+   "ref": "npc",
+   "npc": "cs_pilgrim_b"
+  },
+  "p3": {
+   "ref": "npc",
+   "npc": "cs_pilgrim_c"
+  }
+ },
+ "poses": {
+  "evan_step_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true,
+   "mirror": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "evan",
+    "x": 250,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 296,
+    "y": 292,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "p1",
+    "x": 150,
+    "y": 280,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "p2",
+    "x": 190,
+    "y": 306,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "p3",
+    "x": 340,
+    "y": 276,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 420,
+    "y": 230,
+    "h": 60,
+    "zoom": 1.3,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "music": {
+    "id": "mus_couronne"
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.4
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "move": {
+       "actor": "p1",
+       "x": 420,
+       "y": 280,
+       "t": 9,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "move": {
+       "actor": "p2",
+       "x": 460,
+       "y": 306,
+       "t": 9,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "move": {
+       "actor": "p3",
+       "x": 610,
+       "y": 276,
+       "t": 9,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 2.4
+     },
+     {
+      "shot": {
+       "x": 290,
+       "y": 296,
+       "h": 30,
+       "zoom": 2.2,
+       "frame_y": 0.4,
+       "move": 2.4
+      }
+     },
+     {
+      "hold": 2.6
+     }
+    ]
+   ]
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_step_away"
+    }
+   }
+  ],
+  "n03": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ]
+ },
  "outro": [
   {
    "hold": 0.3
@@ -26,8 +203,26 @@
  "end": [
   {
    "set_flag": "act2_cs_arrived"
+  },
+  {
+   "follower": {
+    "add": "cs_emera",
+    "distance": 30,
+    "speed": 90,
+    "transitions": true
+   }
+  },
+  {
+   "objective": "Find a way out of the city."
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_cs_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: pilgrim crowd; hooded Evan and Emera."
+ "release": {
+  "x": 250,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": "Art missing: a crowd of pilgrims in brown robes (Ardenne townspeople stand in)."
 }

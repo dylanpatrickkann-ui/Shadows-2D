@@ -2,7 +2,8 @@ extends SceneTree
 ## godot --headless --path engine/godot -s tests/story.gd -- <repo root> <out.json> [--shots <dir>] [--from <level>] [--until <level>]
 ## Plays the finished Act II levels in the campaign's own order, from Act I's end card, with the player's keys only: it walks to whatever
 ## can be done now (a place, a person, a mind to sense, a way out), presses the key and reads every line. Fails when a level cannot be
-## finished on foot, when it reads placeholder text, or when a save made on the way does not come back.
+## finished on foot, when it reads placeholder text, or when a save made on the way does not come back. Locks, glyphs and fights are played
+## with their own keys; in a fight the hero is kept standing, because this is a test of the story, not of the balance.
 ## --shots draws every new line with the real stage (run it with xvfb-run, without --headless).
 
 const Content := preload("res://runtime/content.gd")
@@ -24,6 +25,8 @@ var trail := []
 var shots := ""
 var shot_n := 0
 var done := {}               ## places that answered without anything changing: read once, not again
+var fought := 0              ## steps spent fighting in this room
+var downed := {}
 var known := {}              ## every state seen so far; only a new one counts as getting on
 
 
@@ -127,9 +130,21 @@ func play(lv: String) -> void:
 		if not saved_in.has(w.rk):
 			saved_in[w.rk] = true
 			trail.append(w.rk)
-			if saved_in.size() == 2:
-				reload(lv)
-				continue
+			fought = 0
+		if saved_in.size() >= 2 and not saved_in.has("") and w.cp["room"] == w.rk:      # the game writes its save at checkpoints, so this one waits for one too
+			saved_in[""] = true
+			reload(lv)
+			continue
+		if w.popups.open != null:
+			still()
+			solve()
+			continue
+		if w.enc != null:
+			fought += 1
+			if fought < 30 * 300:
+				idle = 0.0
+			fight()
+			continue
 		var T = target()
 		if T == null:
 			still()
@@ -137,6 +152,13 @@ func play(lv: String) -> void:
 			continue
 		if T.has("hold"):
 			sneak(T["hold"])
+			continue
+		if T.has("puzzle"):
+			if walk(T, 24.0):
+				still()
+				tick()
+				tap("utility")
+				done[T["name"]] = true
 			continue
 		if T.has("sense"):
 			if walk(T, 60.0):
@@ -169,6 +191,54 @@ func reload(lv: String) -> void:
 		tick()
 
 
+## toward whoever is nearest and at him; to the way out when that is what the fight asks for
+func fight() -> void:
+	if fought == 40 and not downed.has(w.rk):        # beaten once in every room with a fight: unless it begins again the level cannot be finished
+		downed[w.rk] = true
+		w.combat.knocked_out()
+		still()
+		return
+	w.p.hp = w.stat["max_hp"]
+	var foes: Array = w.room.enemies.filter(func(e): return not e.dead and not e.gone and not e.yielded and w.allegiance.wants_hero(e))
+	if foes.is_empty():                  # they are after somebody else
+		foes = w.room.enemies.filter(func(e): return not e.dead and not e.gone and not e.yielded)
+	var way = w.objectives.of(w.enc).get("area")
+	if way != null:
+		walk(spot(way, {}, "out"))
+		return
+	if foes.is_empty():
+		still()
+		tick()
+		return
+	foes.sort_custom(func(a, b): return absf(a.x - w.p.x) < absf(b.x - w.p.x))
+	var e = foes[0]
+	var side: float = -1.0 if e.x > w.p.x else 1.0
+	if walk({"x": e.x + side * 46.0, "z": e.z}, 14.0):
+		still()
+		w.p.face = int(-side)
+		tap("attack")
+		for i in 4:
+			tick()
+
+
+## a glyph: read it, then turn each gap to its sign
+func solve() -> void:
+	var m: Dictionary = w.popups.open
+	if m["kind"] != "arcane":
+		tap("use")
+		for i in 9:
+			tick()
+		return
+	if m["stage"] == "interpret":
+		tap("use")
+		return
+	for i in m["slots"].size():
+		if m["slots"][i] != m["cfg"]["solution"][i]:
+			tap("right" if m["sel"] != i else "utility")
+			return
+	tap("use")
+
+
 ## what counts as progress
 func mark() -> String:
 	var said = w.dlg[0].get("s") if not w.dlg.is_empty() else ""
@@ -195,6 +265,10 @@ func target():
 		if str(q.get("if")).contains("objective") or q.get("once") != false:
 			if not done.has("%s/%s/%d" % [w.rk, q["id"], w.flags.size()]):
 				return spot(q["area"], q, q["id"])
+	for P in w.room.props:
+		var K = P.data.get("telekinesis") if P.data.get("telekinesis") else P.data.get("arcane")
+		if K and P.cond != null and w.cond(P.cond) and not P.hid and not done.has(P.id):
+			return {"x": P.cx, "z": clampf(P.zf + 14.0, w.room.zr[0], w.room.zr[1]), "puzzle": true, "name": P.id}
 	for n in w.npcs_here():
 		if n.data.get("restrain") and not n.restrained:
 			return {"hold": n}

@@ -22,12 +22,26 @@
  "stages": [
   {
    "id": "s1",
-   "title": "The boy's memory",
+   "title": "Find out where it went",
+   "objectives": [
+    {
+     "id": "read",
+     "type": "complete_cinematic",
+     "title": "Find out where it went",
+     "target": {
+      "cinematic": "cine_a2_cm_mist_read"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "What the boy remembers",
    "objectives": [
     {
      "id": "dive",
      "type": "inspect",
-     "title": "The boy's memory",
+     "title": "What the boy remembers",
      "by_effect": true,
      "target": {
       "room": "cm_shack"
@@ -36,28 +50,27 @@
    ]
   },
   {
-   "id": "s2",
+   "id": "s3",
    "title": "Say sorry",
    "objectives": [
     {
      "id": "deal",
-     "type": "talk",
+     "type": "complete_cinematic",
      "title": "Say sorry",
-     "by_effect": true,
      "target": {
-      "npc": "cm_veraken"
+      "cinematic": "cine_a2_cm_mist_deal"
      }
     }
    ]
   },
   {
-   "id": "s3",
-   "title": "The call",
+   "id": "s4",
+   "title": "Follow Veraken",
    "objectives": [
     {
      "id": "call",
      "type": "complete_cinematic",
-     "title": "The call",
+     "title": "Follow Veraken",
      "target": {
       "cinematic": "cine_a2_cm_mist_call"
      }
@@ -65,13 +78,13 @@
    ]
   },
   {
-   "id": "s4",
-   "title": "Run to the wall",
+   "id": "s5",
+   "title": "Run for the wall",
    "objectives": [
     {
      "id": "run",
      "type": "clear_encounter",
-     "title": "Run to the wall",
+     "title": "Run for the wall",
      "target": {
       "room": "cm_slums",
       "encounter": "cm_mist_run"
@@ -80,22 +93,21 @@
    ]
   },
   {
-   "id": "s5",
-   "title": "Speak to Veraken",
+   "id": "s6",
+   "title": "The hole under the wall",
    "objectives": [
     {
      "id": "come",
-     "type": "talk",
-     "title": "Speak to Veraken",
-     "by_effect": true,
+     "type": "complete_cinematic",
+     "title": "The hole under the wall",
      "target": {
-      "npc": "cm_veraken2"
+      "cinematic": "cine_a2_cm_mist_come"
      }
     }
    ]
   },
   {
-   "id": "s6",
+   "id": "s7",
    "title": "Outlast Tulio",
    "objectives": [
     {
@@ -110,15 +122,29 @@
    ]
   },
   {
-   "id": "s7",
-   "title": "Kindred",
+   "id": "s8",
+   "title": "Get them out",
    "objectives": [
     {
      "id": "kindred",
      "type": "complete_cinematic",
-     "title": "Kindred",
+     "title": "Get them out",
      "target": {
       "cinematic": "cine_a2_cm_mist_kindred"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "The forest",
+   "objectives": [
+    {
+     "id": "forest",
+     "type": "complete_cinematic",
+     "title": "The forest",
+     "target": {
+      "cinematic": "cine_a2_cm_mist_forest"
      }
     }
    ]
@@ -136,7 +162,7 @@
  ],
  "journal": {
   "summary": "He read the boy without asking. Now he has to ask.",
-  "completed": "Kindred: done."
+  "completed": "Out through a hole in the wall, with the boy. Something in there knew his name."
  },
  "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.15 mist). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
 }

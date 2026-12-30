@@ -285,6 +285,7 @@ func start(id: String, o := {}) -> bool:
 	w.toast["t"] = 0.0
 	for n in w.room.npcs:
 		n.bub = null
+		n.walking = false          # a follower caught in mid-stride stands still while the scene plays
 	return true
 
 
@@ -442,6 +443,10 @@ func _do(C: Dictionary, T: Dictionary, k: String, v, instant: bool) -> bool:
 					C["cam"] = _cam_now()
 				C["shake"] = {"amp": v["amp"], "d": 0.0 if instant else v["t"], "t": 0.0}
 			return not (v.get("wait") and not instant and C["shake"] != null and C["shake"]["t"] < C["shake"]["d"])
+		"strokes":                 # drawn line by line, held, then blown away; waiting for it is waiting for the last line
+			if first and not instant:
+				C["beams"].append({"v": v, "k": k, "t": 0.0, "d": w.nn(v.get("t"), 1.0) + w.nn(v.get("hold"), 1.0) + w.nn(v.get("fade"), 0.6)})
+			return instant or not v.get("wait") or T["t"] >= w.nn(v.get("t"), 1.0)
 		"beam", "motes":
 			var d: float = w.nn(v.get("t"), 0.4 if k == "beam" else 1.0)
 			if first and not instant:

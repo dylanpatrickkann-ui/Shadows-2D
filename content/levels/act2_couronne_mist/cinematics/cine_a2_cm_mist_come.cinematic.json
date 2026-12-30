@@ -1,0 +1,910 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_cm_mist_come",
+ "title": "2.16: come with us",
+ "room": "cm_court",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cm_mist_come",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cm_emera3"
+  },
+  "veraken": {
+   "ref": "npc",
+   "npc": "cm_veraken2"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "cm_tulio"
+  },
+  "w": {
+   "ref": "npc",
+   "npc": "cm_warren"
+  },
+  "f": {
+   "ref": "npc",
+   "npc": "cm_francois"
+  },
+  "a": {
+   "ref": "npc",
+   "npc": "cm_crew_a"
+  },
+  "b": {
+   "ref": "npc",
+   "npc": "cm_crew_b"
+  },
+  "c": {
+   "ref": "npc",
+   "npc": "cm_crew_c"
+  },
+  "d": {
+   "ref": "npc",
+   "npc": "cm_crew_d"
+  }
+ },
+ "poses": {
+  "veraken_pickup2": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__pickup2"
+   ],
+   "shadow": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "emera_brace_rail": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__brace_rail"
+   ],
+   "shadow": true
+  },
+  "veraken_talk_defiant": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__talk_defiant"
+   ],
+   "shadow": true
+  },
+  "veraken_hit_ready": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_ready"
+   ],
+   "shadow": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__reach"
+   ],
+   "shadow": true
+  },
+  "veraken_scout_alert": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__scout_alert"
+   ],
+   "shadow": true
+  },
+  "evan_brake_turn": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__brake_turn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "tulio_ready1": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__ready1"
+   ],
+   "shadow": true
+  },
+  "evan_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "evan_guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  },
+  "tulio_demand": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__demand"
+   ],
+   "shadow": true
+  },
+  "emera_alarm": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__alarm"
+   ],
+   "shadow": true
+  },
+  "veraken_scout_duck": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__scout_duck"
+   ],
+   "shadow": true
+  },
+  "evan_reach_evan_fpr": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__reach"
+   ],
+   "shadow": true
+  },
+  "tulio_ready0": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__ready0"
+   ],
+   "shadow": true
+  },
+  "tulio_advance": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__advance"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "hide": {
+    "actor": "tulio"
+   }
+  },
+  {
+   "hide": {
+    "actor": "w"
+   }
+  },
+  {
+   "hide": {
+    "actor": "f"
+   }
+  },
+  {
+   "hide": {
+    "actor": "a"
+   }
+  },
+  {
+   "hide": {
+    "actor": "b"
+   }
+  },
+  {
+   "hide": {
+    "actor": "c"
+   }
+  },
+  {
+   "hide": {
+    "actor": "d"
+   }
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 110,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 170,
+    "y": 292,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "veraken",
+    "x": 250,
+    "y": 280,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 260,
+    "y": 250,
+    "h": 50,
+    "zoom": 1.6,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "ambience": {
+    "id": "amb_mist"
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 238,
+       "y": 300,
+       "speed": 150
+      }
+     }
+    ],
+    [
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cm_emera3",
+         "anim": "run"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "emera",
+       "x": 286,
+       "y": 292,
+       "t": 0.9,
+       "ease": "linear",
+       "face": "right"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cm_emera3",
+         "anim": "idle"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cm_veraken2",
+         "anim": "run"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "veraken",
+       "x": 340,
+       "y": 272,
+       "t": 0.8,
+       "ease": "linear",
+       "face": "right"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cm_veraken2",
+         "anim": "idle"
+        }
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": "veraken_pickup2"
+   }
+  },
+  {
+   "sfx": {
+    "id": "shelf_rattle"
+   }
+  },
+  {
+   "prop": {
+    "id": "cm_leaves",
+    "visible": false
+   }
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 270,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ],
+  "n03": [
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": null
+    }
+   },
+   {
+    "face": {
+     "actor": "veraken",
+     "dir": "left"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_brace_rail"
+    }
+   }
+  ],
+  "n06": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   }
+  ],
+  "n07": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_talk_defiant"
+    }
+   }
+  ],
+  "n08": [
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_brace_rail"
+    }
+   }
+  ],
+  "n09": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_hit_ready"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n10": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   }
+  ],
+  "n11": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 270,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   }
+  ],
+  "n12": [
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_scout_alert"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "shake": {
+     "amp": 1,
+     "t": 1
+    }
+   }
+  ],
+  "n16": [
+   {
+    "music": {
+     "id": null
+    }
+   },
+   {
+    "hold": 0.5
+   },
+   {
+    "shot": {
+     "x": 330,
+     "y": 262,
+     "h": 40,
+     "zoom": 1.9,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_brake_turn"
+    }
+   },
+   {
+    "beam": {
+     "from": {
+      "x": 760,
+      "y": 290,
+      "h": 44
+     },
+     "to": {
+      "x": 420,
+      "y": 262,
+      "h": 60
+     },
+     "sweep": {
+      "x": 416,
+      "y": 262,
+      "h": 34
+     },
+     "t": 0.4,
+     "width": 2,
+     "color": "#cfe6f0"
+    }
+   },
+   {
+    "sfx": {
+     "id": "swing"
+    }
+   },
+   {
+    "hold": 0.2
+   },
+   {
+    "sfx": {
+     "id": "smash"
+    }
+   },
+   {
+    "shake": {
+     "amp": 5,
+     "t": 0.5
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_statue",
+     "visible": false
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_statue_cut",
+     "visible": true
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n17": [
+   {
+    "show": {
+     "actor": "tulio"
+    }
+   },
+   {
+    "show": {
+     "actor": "w"
+    }
+   },
+   {
+    "show": {
+     "actor": "f"
+    }
+   },
+   {
+    "show": {
+     "actor": "a"
+    }
+   },
+   {
+    "show": {
+     "actor": "b"
+    }
+   },
+   {
+    "show": {
+     "actor": "c"
+    }
+   },
+   {
+    "show": {
+     "actor": "d"
+    }
+   },
+   {
+    "place": {
+     "actor": "tulio",
+     "x": 760,
+     "y": 292,
+     "face": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_ready1"
+    }
+   },
+   {
+    "music": {
+     "id": "mus_couronne"
+    }
+   },
+   {
+    "shot": {
+     "x": 780,
+     "y": 270,
+     "h": 40,
+     "zoom": 1.8,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "hold": 1
+   },
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   }
+  ],
+  "n18": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   }
+  ],
+  "n19": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_guard"
+    }
+   }
+  ],
+  "n20": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_demand"
+    }
+   }
+  ],
+  "n21": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_alarm"
+    }
+   }
+  ],
+  "n22": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n23": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_veraken2",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "veraken",
+     "x": 214,
+     "y": 296,
+     "t": 0.44,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_veraken2",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "face": {
+     "actor": "veraken",
+     "dir": "right"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "veraken"
+     ],
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_scout_duck"
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ],
+  "n24": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach_evan_fpr"
+    }
+   }
+  ],
+  "n25": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_ready0"
+    }
+   }
+  ],
+  "n26": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "shot": {
+    "x": 520,
+    "y": 270,
+    "h": 44,
+    "zoom": 1.6,
+    "frame_y": 0.4,
+    "move": 0.6
+   }
+  },
+  {
+   "pose": {
+    "actor": "tulio",
+    "pose": "tulio_advance"
+   }
+  },
+  {
+   "hold": 0.4
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_cm_mist",
+    "objective": "come"
+   }
+  },
+  {
+   "objective": "Outlast Tulio."
+  },
+  {
+   "set_flag": "act2_cm_duel"
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 270,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": ""
+}

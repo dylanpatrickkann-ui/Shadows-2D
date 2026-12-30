@@ -88,6 +88,8 @@ Read `README.md` for the layout and the four rules. Short version:
   `design/godot/DIVERGENCES.md`). New gameplay goes into Godot alone, with a test in `engine/godot/tests/`; `python tests/godot/test_godot.py` must print OK.
   Change the page only when a preview would fail or mislead, and keep the data formats engine-independent.
 - Sound (Godot only): `design/rules/audio.md`, `python tools/audiofx.py check|needs`. All audio is placeholder until the author approves files; never mark it approved.
+- Write Act scenes as text: `./shadows scene write FILE` (dialogue, staging, quest steps, triggers in one page) and `./shadows dress` (a room's look from
+  approved kits); `design/rules/screenplay.md`. The files they write are ordinary masters. State of Act II: `design/levels/act2/FINISHED.md`.
 - See a change in Godot: `python tools/godot/preview.py <level> [--room r | --cinematic c]`, or the Studio's "Play in Godot" button.
 - Never hand-make a scene, level or resource in Godot: everything comes from `content/` and `art/` through `tools/godot/build_content.py`.
 

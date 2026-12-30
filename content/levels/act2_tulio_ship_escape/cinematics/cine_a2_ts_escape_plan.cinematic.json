@@ -1,0 +1,303 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ts_escape_plan",
+ "title": "2.07: so much nicer than mine",
+ "room": "ts_emcell",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ts_escape_plan",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "ts_emera"
+  }
+ },
+ "poses": {
+  "emera_alarm": {
+   "atlas": "emera_fpr",
+   "frames": [
+    "emera_fpr__alarm"
+   ],
+   "shadow": true
+  },
+  "evan_recoil": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__recoil"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 66,
+    "y": 292,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 250,
+    "y": 270,
+    "face": "left"
+   }
+  },
+  {
+   "shot": {
+    "x": 170,
+    "y": 280,
+    "h": 30,
+    "zoom": 1.9,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "sfx": {
+    "id": "puzzle_turn"
+   }
+  },
+  {
+   "hold": 0.7
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  },
+  {
+   "walk": {
+    "actor": "evan",
+    "x": 148,
+    "y": 286,
+    "speed": 78,
+    "face": "right"
+   }
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n03": [
+   {
+    "shot": {
+     "x": 170,
+     "y": 282,
+     "h": 36,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0.4
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "ts_emera",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 196,
+     "y": 280,
+     "t": 0.7,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "ts_emera",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "shake": {
+     "amp": 1.2,
+     "t": 0.25
+    }
+   },
+   {
+    "sfx": {
+     "id": "shelf_rattle"
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "pose": {
+        "actor": "emera",
+        "pose": "emera_alarm"
+       }
+      }
+     ],
+     [
+      {
+       "pose": {
+        "actor": "evan",
+        "pose": "evan_recoil"
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "hold": 1.1
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.2
+  },
+  {
+   "parallel": [
+    [
+     {
+      "pose": {
+       "actor": "emera",
+       "pose": null
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "ts_emera",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "emera",
+       "x": 96,
+       "y": 288,
+       "t": 1.29,
+       "ease": "linear",
+       "face": "left"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "ts_emera",
+         "anim": "idle"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "hold": 0.3
+     },
+     {
+      "pose": {
+       "actor": "evan",
+       "pose": null
+      }
+     },
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 100,
+       "y": 294,
+       "speed": 78,
+       "face": "left"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.6
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ts_escape",
+    "objective": "plan"
+   }
+  },
+  {
+   "objective": "Up on deck."
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "go": {
+      "room": "ts_deck",
+      "spawn": "start"
+     }
+    },
+    {
+     "wait": 0.3
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 0.8
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "He opens her door the way he opened his own. The two of them creep to the stairs in the fade."
+}

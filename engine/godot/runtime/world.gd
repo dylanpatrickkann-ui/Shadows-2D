@@ -1159,6 +1159,8 @@ func _triggers() -> void:
 				tr["inside"] = false
 			if not ok or not dlg.is_empty() or cinema.cine != null or enc != null or finish_after:
 				continue
+			if q.get("on") != "interact" and room.enemies.any(func(e): return e.dead and e.dead_t < 0.9):      # a scene waits for the last man to finish falling
+				continue
 		if q.get("on") == "interact":
 			if ins and cond(q.get("if")):
 				at_inspect = tr

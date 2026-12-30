@@ -1,0 +1,158 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ai_night_torch",
+ "title": "2.14: like a torch on the horizon",
+ "room": "ai_room",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ai_night_torch",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "ai_rose"
+  }
+ },
+ "poses": {
+  "alex_kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "rose_down": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__down"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "alex_kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 640,
+    "y": 278,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_kneel"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 296,
+    "y": 268,
+    "h": 16,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": "rose_down"
+   }
+  },
+  {
+   "focus": {
+    "actor": "alex",
+    "h": 32,
+    "zoom": 2.8,
+    "frame_y": 0.4,
+    "move": 1
+   }
+  },
+  {
+   "hold": 0.8
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_kneel_voices"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n03": [
+   {
+    "shot": {
+     "x": 520,
+     "y": 232,
+     "h": 40,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 2.4
+    }
+   },
+   {
+    "hold": 1.4
+   },
+   {
+    "motes": {
+     "at": {
+      "x": 510,
+      "y": 200,
+      "h": 62
+     },
+     "n": 7,
+     "radius": 4,
+     "t": 5,
+     "color": "#ffb050"
+    }
+   },
+   {
+    "sfx": {
+     "id": "mind_grip"
+    }
+   },
+   {
+    "hold": 1
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 1.2
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 1.6
+   }
+  },
+  {
+   "hold": 0.2
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ai_night",
+    "objective": "torch"
+   }
+  }
+ ],
+ "notes": ""
+}

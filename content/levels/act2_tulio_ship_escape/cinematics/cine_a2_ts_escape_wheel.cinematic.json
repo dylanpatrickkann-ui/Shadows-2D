@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_ts_escape_wheel",
- "title": "2.07: The wheel",
+ "title": "2.07: halt",
  "room": "ts_deck",
  "skippable": true,
  "letterbox": true,
@@ -97,6 +97,11 @@
  },
  "intro": [
   {
+   "hide": {
+    "actor": "tulio"
+   }
+  },
+  {
    "place": {
     "actor": "hero",
     "x": 800,
@@ -115,6 +120,9 @@
    }
   },
   {
+   "hold": 0.3
+  },
+  {
    "place": {
     "actor": "tulio",
     "x": 640,
@@ -123,33 +131,79 @@
    }
   },
   {
-   "pose": {
-    "actor": "tulio",
-    "pose": "t_draw"
+   "show": {
+    "actor": "tulio"
    }
   },
   {
-   "hold": 0.9
-  },
-  {
-   "move": {
-    "actor": "tulio",
-    "x": 706,
-    "y": 280,
-    "t": 1.4,
-    "ease": "linear",
-    "pose": "t_come",
-    "face": "right"
+   "face": {
+    "actor": "hero",
+    "dir": "left"
    }
-  },
-  {
-   "pose": {
-    "actor": "tulio",
-    "pose": "t_demand"
+  }
+ ],
+ "cues": {
+  "n01": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_draw"
+    }
+   },
+   {
+    "sfx": {
+     "id": "swing"
+    }
    }
-  },
+  ],
+  "n01#2": [
+   {
+    "hold": 0.9
+   },
+   {
+    "move": {
+     "actor": "tulio",
+     "x": 706,
+     "y": 280,
+     "t": 1.4,
+     "ease": "linear",
+     "pose": "t_come",
+     "face": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "t_demand"
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ],
+  "n02": [
+   {
+    "shot": {
+     "x": 760,
+     "y": 284,
+     "h": 30,
+     "zoom": 2.6,
+     "frame_y": 0.45,
+     "move": 0.6
+    }
+   }
+  ]
+ },
+ "outro": [
   {
-   "hold": 0.7
+   "shot": {
+    "x": 742,
+    "y": 284,
+    "h": 42,
+    "zoom": 2.1,
+    "frame_y": 0.5,
+    "move": 0.3
+   }
   },
   {
    "pose": {
@@ -357,10 +411,7 @@
   },
   {
    "hold": 0.6
-  }
- ],
- "cues": {},
- "outro": [
+  },
   {
    "pose": {
     "actor": "tulio",
@@ -385,10 +436,7 @@
    }
   },
   {
-   "bark": {
-    "speaker": "narrator",
-    "text": "[Placeholder: A sword through the steering column]"
-   }
+   "objective": "Down the rope."
   }
  ],
  "release": {
@@ -396,5 +444,6 @@
   "y": 300,
   "face": "right"
  },
- "notes": "He lifts the sword that jams the wheel; it spins free, the ship heels, Tulio goes into the rail, a tendril breaks the column. No fight. Tulio's stumble uses the approved replacement of frame 9."
+ "notes": "He lifts the sword that jams the wheel; it spins free, the ship heels, Tulio goes into the rail, a tendril breaks the column. No fight. Tulio's stumble uses the approved replacement of frame 9.",
+ "dialogue": "a2d_ts_escape_wheel"
 }

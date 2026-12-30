@@ -1,0 +1,178 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_av_arrival_carry",
+ "title": "2.08: slow us down is all",
+ "room": "av_edge",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_av_arrival_carry",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "av_rose"
+  }
+ },
+ "poses": {
+  "rose_winded": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "alex_listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "alex_stand": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__stand"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "rose",
+    "x": 356,
+    "y": 284,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": "rose_winded"
+   }
+  },
+  {
+   "place": {
+    "actor": "alex",
+    "x": 404,
+    "y": 288,
+    "face": "left"
+   }
+  },
+  {
+   "focus_between": {
+    "actors": [
+     "alex",
+     "rose"
+    ],
+    "h": 32,
+    "zoom": 2.6,
+    "frame_y": 0.4,
+    "move": 0.6
+   }
+  },
+  {
+   "hold": 0.7
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "alex",
+     "x": 376,
+     "y": 286,
+     "speed": 50
+    }
+   },
+   {
+    "hold": 0.2
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_listen"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n03": [
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": null
+    }
+   },
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_av_arrival",
+    "objective": "carry"
+   }
+  },
+  {
+   "objective": "Follow the lights north."
+  },
+  {
+   "follower": {
+    "add": "av_rose",
+    "distance": 26,
+    "speed": 70,
+    "transitions": true
+   }
+  }
+ ],
+ "release": {
+  "x": 384,
+  "y": 288,
+  "face": "right"
+ },
+ "notes": "Art missing: Alex with Rose's arm over his shoulder (paired walk)."
+}

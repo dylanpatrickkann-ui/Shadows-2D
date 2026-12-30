@@ -130,7 +130,7 @@ func _gain_text(o: Dictionary) -> String:
 
 ## A waiting level-up opens as a dialogue, the way the page does it: Body, Mind, or an Art when there is one to learn.
 func choice_prompt() -> bool:
-	if not w.dlg.is_empty():
+	if not w.dlg.is_empty() or w.pc_fade != null and w.pc_fade["v"] > 0.05 and w.run != null:      # never behind a black screen
 		return false
 	for id in w.party:
 		var q: Dictionary = w.chars[id]

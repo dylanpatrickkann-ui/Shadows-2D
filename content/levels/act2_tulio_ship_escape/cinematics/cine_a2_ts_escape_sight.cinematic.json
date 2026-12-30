@@ -1,19 +1,38 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_ts_escape_sight",
- "title": "2.07: Extra eyes",
- "room": "ts_cell",
+ "title": "2.07: extra eyes",
+ "room": "ts_hold",
  "skippable": true,
  "letterbox": true,
  "portraits": false,
  "dialogue": "a2d_ts_escape_sight",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "drunk": {
+   "ref": "npc",
+   "npc": "ts_drunk"
   }
  },
  "poses": {
-  "watch": {
+  "evan_hesitant_step": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__hesitant_step"
+   ],
+   "shadow": true
+  },
+  "evan_step_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "evan_watch": {
    "atlas": "evan_fps",
    "frames": [
     "evan_fps__watch"
@@ -23,40 +42,112 @@
  },
  "intro": [
   {
-   "pose": {
-    "actor": "hero",
-    "pose": "watch"
+   "place": {
+    "actor": "evan",
+    "x": 92,
+    "y": 292,
+    "face": "right"
    }
   },
   {
-   "focus": {
-    "actor": "hero",
-    "h": 44,
+   "focus_between": {
+    "actors": [
+     "evan",
+     "drunk"
+    ],
+    "h": 34,
     "zoom": 2.4,
-    "move": 0.8
+    "frame_y": 0.4,
+    "move": 0.6
    }
   },
   {
-   "motes": {
-    "at": {
-     "actor": "hero",
-     "x": 0,
-     "h": 54
-    },
-    "n": 9,
-    "radius": 9,
-    "t": 2.2,
-    "color": "#b48cff"
-   }
-  },
-  {
-   "hold": 0.8
+   "hold": 0.9
   }
  ],
- "cues": {},
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "evan",
+     "x": 214,
+     "y": 296,
+     "speed": 60
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_hesitant_step"
+    }
+   },
+   {
+    "shot": {
+     "x": 290,
+     "y": 292,
+     "h": 30,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "hold": 0.2
+   },
+   {
+    "sfx": {
+     "id": "mind_grip"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "evan",
+      "x": 0,
+      "h": 56
+     },
+     "n": 9,
+     "radius": 9,
+     "t": 2.2,
+     "color": "#b48cff"
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ],
+  "n03": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_step_away"
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
   }
  ],
  "end": [
@@ -67,8 +158,19 @@
    }
   },
   {
+   "objective": "Find Emera, toward the stern."
+  },
+  {
    "set_flag": "power_precognition_evan"
+  },
+  {
+   "checkpoint": true
   }
  ],
- "notes": "The unlock is unchanged. Hazards show their previews from here on (foresight.gd); the guard himself is not previewed. Words are placeholders."
+ "release": {
+  "x": 214,
+  "y": 296,
+  "face": "right"
+ },
+ "notes": "The unlock is unchanged (B: Precognition while sneaking). Loose boards show their break before it happens from here on."
 }

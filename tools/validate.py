@@ -450,7 +450,7 @@ def cinematic_checks(docs):
             warnings.append(f"{where}: nothing starts this cinematic (npc 'cinematic' or effect {{'cinematic': id}})")
         if J.get("attach") and not J.get("dialogue"):
             errors.append(f"{where}: attach needs the dialogue it attaches to")
-        npcs = {n.get("id") for n in room.get("npcs", [])}
+        npcs = {n.get("id") for n in room.get("npcs", [])} | travellers(ROOT / Path(where).parts[0] / Path(where).parts[1] / Path(where).parts[2])
         actors = J.get("actors", {})
         for aid, a in actors.items():
             if a.get("ref") == "npc" and a.get("npc") not in npcs:
@@ -508,6 +508,23 @@ def painting_checks(docs):
                     errors += schema_errors(clip_where, "painted_npc_clip", npc["clip_below"])
                     if painting is None:
                         errors.append(f"{clip_where} requires a painted room")
+    return errors
+
+
+def finished_scene_checks(docs):
+    """Nothing waits for a quest step that no longer exists, and no level listed as finished still says "[Placeholder"."""
+    from act2.prelude import FINISHED
+    errors, steps = [], {}
+    for _, tname, d in docs:
+        if tname == "quest":
+            steps[d["id"]] = {o["id"] for s in d.get("stages") or [{}] for o in s.get("objectives") or []} | {o["id"] for o in d.get("objectives") or []}
+    for f, _, d in docs:
+        rel = Path(f).as_posix()
+        for path, key, c in walk(d):
+            if key == "objective" and isinstance(c, dict) and c.get("quest") in steps and c.get("id") not in steps[c["quest"]]:
+                errors.append(f"{rel}:{path}: waits for {c['quest']}/{c.get('id')}, which that quest does not have")
+        if any(f"levels/{lv}/" in rel for lv in FINISHED) and "[Placeholder" in json.dumps(d, ensure_ascii=False):
+            errors.append(f"{rel}: placeholder text in a finished level (tools/act2/prelude.py FINISHED)")
     return errors
 
 
@@ -910,6 +927,33 @@ def utility_checks(docs, dialogues):
     return errors
 
 
+_TRAVEL = {}
+
+
+def travellers(level_dir):
+    """People of a level who follow the hero from room to room (effect follower add, transitions): a scene may use them in any room."""
+    if level_dir not in _TRAVEL:
+        found = set()
+
+        def look(v):
+            if isinstance(v, dict):
+                F = v.get("follower")
+                if isinstance(F, dict) and F.get("add") and F.get("transitions"):
+                    found.add(F["add"])
+                for q in v.values():
+                    look(q)
+            elif isinstance(v, list):
+                for q in v:
+                    look(q)
+        for f in level_dir.rglob("*.json"):
+            try:
+                look(json.loads(f.read_text(encoding="utf-8")))
+            except ValueError:
+                pass
+        _TRAVEL[level_dir] = found
+    return _TRAVEL[level_dir]
+
+
 def main():
     strict = "--strict" in sys.argv
     errors, warnings = [], []
@@ -963,6 +1007,7 @@ def main():
     ce += visual_scale_checks(docs)
     ce += lighting_checks(docs)
     ce += painting_checks(docs)
+    ce += finished_scene_checks(docs)
     ce += story_flow_checks(docs, by_type, flags)
     ce += scene_content_checks(docs)
     ce += hero_seating_checks(docs)

@@ -1,0 +1,184 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_cm_mist_read",
+ "title": "2.15: like a knife plunging",
+ "room": "cm_shack",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cm_mist_read",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cm_emera"
+  },
+  "veraken": {
+   "ref": "npc",
+   "npc": "cm_veraken"
+  }
+ },
+ "poses": {
+  "veraken_hit_ready": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_ready"
+   ],
+   "shadow": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__reach"
+   ],
+   "shadow": true
+  },
+  "veraken_hit_recoil": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_recoil"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 356,
+    "y": 294,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "veraken",
+    "x": 420,
+    "y": 286,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": "veraken_hit_ready"
+   }
+  },
+  {
+   "focus_between": {
+    "actors": [
+     "evan",
+     "veraken"
+    ],
+    "h": 32,
+    "zoom": 2.8,
+    "frame_y": 0.4,
+    "move": 0.6
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_reach"
+   }
+  },
+  {
+   "sfx": {
+    "id": "mind_grip"
+   }
+  },
+  {
+   "motes": {
+    "at": {
+     "actor": "veraken",
+     "x": 0,
+     "h": 46
+    },
+    "n": 10,
+    "radius": 10,
+    "t": 4,
+    "color": "#b48cff"
+   }
+  },
+  {
+   "hold": 0.8
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3.6,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_hit_recoil"
+    }
+   },
+   {
+    "sfx": {
+     "id": "dark_cast"
+    }
+   },
+   {
+    "shake": {
+     "amp": 3,
+     "t": 0.5
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ]
+ },
+ "outro": [
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.25,
+    "color": "#1a0510"
+   }
+  },
+  {
+   "hold": 0.35
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 0.25,
+    "color": "#1a0510"
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_cm_mist",
+    "objective": "read"
+   }
+  },
+  {
+   "objective": "What the boy remembers."
+  },
+  {
+   "memory": "act2_veraken_memory"
+  }
+ ],
+ "release": {
+  "x": 356,
+  "y": 294,
+  "face": "right"
+ },
+ "notes": ""
+}

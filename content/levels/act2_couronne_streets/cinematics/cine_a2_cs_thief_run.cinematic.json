@@ -1,26 +1,380 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_cs_thief_run",
- "title": "2.11: Mage",
+ "title": "2.11: I know where we can hide",
  "room": "cs_alley",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cs_thief_run",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cs_emera"
+  },
+  "boy": {
+   "ref": "npc",
+   "npc": "cs_veraken"
+  }
+ },
+ "poses": {
+  "boy_exhaust_slump": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__exhaust_slump"
+   ],
+   "shadow": true
+  },
+  "evan_wet": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__wet"
+   ],
+   "shadow": true
+  },
+  "evan_kneel_alarm": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__kneel_alarm"
+   ],
+   "shadow": true
+  },
+  "boy_exhaust_sit": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__exhaust_sit"
+   ],
+   "shadow": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "boy_hit_ready": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_ready"
+   ],
+   "shadow": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__reach"
+   ],
+   "shadow": true
+  },
+  "boy_talk_worried": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__talk_worried"
+   ],
+   "shadow": true
+  },
+  "boy_talk_defiant": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__talk_defiant"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "place": {
+    "actor": "evan",
+    "x": 850,
+    "y": 300,
+    "face": "left"
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "emera",
+    "x": 700,
+    "y": 294,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "boy",
+    "x": 800,
+    "y": 296,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "boy",
+    "pose": "boy_exhaust_slump"
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_wet"
+   }
+  },
+  {
+   "shot": {
+    "x": 800,
+    "y": 280,
+    "h": 30,
+    "zoom": 2.2,
+    "frame_y": 0.4,
+    "move": 0.5
+   }
+  },
+  {
+   "hold": 0.9
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_emera",
+       "anim": "run"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 756,
+     "y": 292,
+     "t": 0.33,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_emera",
+       "anim": "idle"
+      }
+     }
+    ]
+   }
+  ],
+  "n03": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "evan",
+     "x": 826,
+     "y": 298,
+     "speed": 60
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_kneel_alarm"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "boy"
+     ],
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_exhaust_sit"
+    }
+   },
+   {
+    "hold": 0.4
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_hit_ready"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "focus": {
+     "actor": "boy",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n06": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "boy"
+     ],
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_talk_worried"
+    }
+   },
+   {
+    "hold": 0.8
+   },
+   {
+    "pose": {
+     "actor": "boy",
+     "pose": "boy_talk_defiant"
+    }
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cs_veraken",
+         "anim": "run"
+        }
+       }
+      ]
+     },
+     {
+      "pose": {
+       "actor": "boy",
+       "pose": null
+      }
+     },
+     {
+      "move": {
+       "actor": "boy",
+       "x": 1130,
+       "y": 290,
+       "t": 2,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.3
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cs_emera",
+         "anim": "run"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "emera",
+       "x": 1100,
+       "y": 296,
+       "t": 2.1,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.4
+     },
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 1080,
+       "y": 302,
+       "speed": 165
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.9
+     },
+     {
+      "fade": {
+       "to": 1,
+       "duration": 1.2
+      }
+     },
+     {
+      "hold": 1.4
+     }
+    ]
+   ]
   }
  ],
  "end": [
@@ -31,15 +385,20 @@
    }
   },
   {
+   "objective": "The ruin above the city."
+  },
+  {
+   "follower": {
+    "dismiss": "cs_emera"
+   }
+  },
+  {
    "script": [
     {
      "fade": {
       "to": 1,
-      "duration": 0.4
+      "duration": 0
      }
-    },
-    {
-     "wait": 0.4
     },
     {
      "go": {
@@ -48,14 +407,16 @@
      }
     },
     {
+     "wait": 0.4
+    },
+    {
      "fade": {
       "to": 0,
-      "duration": 0.6
+      "duration": 1.2
      }
     }
    ]
   }
  ],
- "dialogue": "a2d_cs_thief_run",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: fist of tendrils; axe dodge preview."
+ "notes": ""
 }

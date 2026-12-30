@@ -1,26 +1,586 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_cm_mist_call",
- "title": "2.15: The call",
- "room": "cm_shack",
- "portraits": false,
+ "title": "2.15: we see you, Knight",
+ "room": "cm_slums",
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cm_mist_call",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cm_emera2"
+  },
+  "veraken": {
+   "ref": "npc",
+   "npc": "cm_veraken3"
+  }
+ },
+ "poses": {
+  "evan_brake_turn": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__brake_turn"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "evan_kneel_alarm": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__kneel_alarm"
+   ],
+   "shadow": true
+  },
+  "emera_aid_reach": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__aid_reach"
+   ],
+   "shadow": true
+  },
+  "evan_wet": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__wet"
+   ],
+   "shadow": true
+  },
+  "evan_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "veraken_scout_alert": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__scout_alert"
+   ],
+   "shadow": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__reach"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "place": {
+    "actor": "evan",
+    "x": 210,
+    "y": 298,
+    "face": "right"
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "emera",
+    "x": 262,
+    "y": 290,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "veraken",
+    "x": 320,
+    "y": 288,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 280,
+    "y": 280,
+    "h": 34,
+    "zoom": 2,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.5
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "parallel": [
+     [
+      {
+       "walk": {
+        "actor": "evan",
+        "x": 262,
+        "y": 298,
+        "speed": 60
+       }
+      }
+     ],
+     [
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cm_emera2",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "emera",
+        "x": 318,
+        "y": 290,
+        "t": 1,
+        "ease": "linear",
+        "face": "right"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cm_emera2",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cm_veraken3",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "veraken",
+        "x": 386,
+        "y": 288,
+        "t": 1.1,
+        "ease": "linear",
+        "face": "right"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cm_veraken3",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "music": {
+     "id": null
+    }
+   },
+   {
+    "ambience": {
+     "id": "whispers"
+    }
+   },
+   {
+    "shake": {
+     "amp": 9,
+     "t": 0.8
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_brake_turn"
+    }
+   },
+   {
+    "fade": {
+     "to": 0.6,
+     "duration": 0.1,
+     "color": "#4a0612"
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.7
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_kneel_alarm"
+    }
+   },
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0.3
+    }
+   },
+   {
+    "intrusion": {
+     "kind": "eyes"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n05": [
+   {
+    "shake": {
+     "amp": 3,
+     "t": 0.8
+    }
+   },
+   {
+    "intrusion": {
+     "kind": "eyes"
+    }
+   },
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.6,
+     "frame_y": 0.4,
+     "move": 2
+    }
+   }
+  ],
+  "n08": [
+   {
+    "shake": {
+     "amp": 4,
+     "t": 0.8
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n09": [
+   {
+    "ambience": {
+     "id": "amb_town"
+    }
+   },
+   {
+    "effects": [
+     {
+      "perception_clear": true
+     }
+    ]
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_emera2",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 316,
+     "y": 292,
+     "t": 0.69,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_emera2",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "left"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_aid_reach"
+    }
+   }
+  ],
+  "n10": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_wet"
+    }
+   }
+  ],
+  "n11": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   }
+  ],
+  "n12": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n14": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "face": {
+     "actor": "veraken",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_scout_alert"
+    }
+   },
+   {
+    "hold": 0.9
+   }
+  ],
+  "n15": [
+   {
+    "music": {
+     "id": "mus_danger"
+    }
+   },
+   {
+    "ambience": {
+     "id": "amb_mist"
+    }
+   },
+   {
+    "shot": {
+     "x": 90,
+     "y": 230,
+     "h": 60,
+     "zoom": 1.5,
+     "frame_y": 0.4,
+     "move": 1.2
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_fog_a",
+     "visible": true
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_fog_b",
+     "visible": true
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_fog_c",
+     "visible": true
+    }
+   },
+   {
+    "shake": {
+     "amp": 2,
+     "t": 2
+    }
+   },
+   {
+    "hold": 1.8
+   }
+  ],
+  "n16": [
+   {
+    "intrusion": {
+     "kind": "silhouette"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n17": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "right"
+    }
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": null
+   }
+  },
+  {
+   "shot": {
+    "x": 360,
+    "y": 270,
+    "h": 34,
+    "zoom": 1.8,
+    "frame_y": 0.4,
+    "move": 0.3
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cm_veraken3",
+         "anim": "run"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "veraken",
+       "x": 700,
+       "y": 288,
+       "t": 1.5,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.2
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cm_emera2",
+         "anim": "run"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "emera",
+       "x": 640,
+       "y": 292,
+       "t": 1.7,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ]
+   ]
   }
  ],
  "end": [
@@ -29,8 +589,18 @@
     "quest": "act2_cm_mist",
     "objective": "call"
    }
+  },
+  {
+   "objective": "Run for the wall."
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_cm_mist_call",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: drifting wood grain; Beyond voice presentation."
+ "release": {
+  "x": 290,
+  "y": 298,
+  "face": "right"
+ },
+ "notes": ""
 }

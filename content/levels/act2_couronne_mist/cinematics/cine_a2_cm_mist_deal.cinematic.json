@@ -1,0 +1,546 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_cm_mist_deal",
+ "title": "2.15: and then you leave me alone",
+ "room": "cm_shack",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cm_mist_deal",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cm_emera"
+  },
+  "veraken": {
+   "ref": "npc",
+   "npc": "cm_veraken"
+  }
+ },
+ "poses": {
+  "evan_jolt": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__jolt"
+   ],
+   "shadow": true
+  },
+  "evan_wet": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__wet"
+   ],
+   "shadow": true
+  },
+  "veraken_hit_recoil": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_recoil"
+   ],
+   "shadow": true
+  },
+  "evan_hands_up": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__hands_up"
+   ],
+   "shadow": true
+  },
+  "veraken_scout_stop": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__scout_stop"
+   ],
+   "shadow": true
+  },
+  "evan_kneel_surrender": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__kneel_surrender"
+   ],
+   "shadow": true
+  },
+  "veraken_hit_ready": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__hit_ready"
+   ],
+   "shadow": true
+  },
+  "evan_rise_mid": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__rise_mid"
+   ],
+   "shadow": true
+  },
+  "veraken_talk_worried": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__talk_worried"
+   ],
+   "shadow": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "veraken_talk_defiant": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__talk_defiant"
+   ],
+   "shadow": true
+  },
+  "evan_stand": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__stand"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 340,
+    "y": 296,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "veraken",
+    "x": 470,
+    "y": 284,
+    "face": "left"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 250,
+    "y": 286,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_jolt"
+   }
+  },
+  {
+   "shot": {
+    "x": 400,
+    "y": 270,
+    "h": 34,
+    "zoom": 2.3,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "shake": {
+    "amp": 2,
+    "t": 0.3
+   }
+  },
+  {
+   "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_wet"
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": "veraken_hit_recoil"
+   }
+  },
+  {
+   "hold": 1
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n03": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_hands_up"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_scout_stop"
+    }
+   },
+   {
+    "sfx": {
+     "id": "swing"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n06": [
+   {
+    "shot": {
+     "x": 400,
+     "y": 270,
+     "h": 34,
+     "zoom": 2.3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_kneel_surrender"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n07": [
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_hit_ready"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n08": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n09": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_emera",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "emera",
+     "x": 296,
+     "y": 288,
+     "t": 0.59,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cm_emera",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n10": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_rise_mid"
+    }
+   }
+  ],
+  "n11": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_talk_worried"
+    }
+   }
+  ],
+  "n12": [
+   {
+    "hold": 0.8
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_scout_stop"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "shot": {
+     "x": 380,
+     "y": 270,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ],
+  "n14": [
+   {
+    "focus": {
+     "actor": "veraken",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_talk_defiant"
+    }
+   }
+  ],
+  "n15": [
+   {
+    "shot": {
+     "x": 380,
+     "y": 270,
+     "h": 34,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n16": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_stand"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.4
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": null
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cm_veraken",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "veraken",
+       "x": 640,
+       "y": 290,
+       "t": 2,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.4
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "cm_emera",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "emera",
+       "x": 560,
+       "y": 292,
+       "t": 2.6,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "hold": 0.8
+     },
+     {
+      "walk": {
+       "actor": "evan",
+       "x": 480,
+       "y": 296,
+       "speed": 80
+      }
+     }
+    ],
+    [
+     {
+      "hold": 1.8
+     },
+     {
+      "fade": {
+       "to": 1,
+       "duration": 0.9
+      }
+     },
+     {
+      "hold": 0.4
+     }
+    ]
+   ]
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_cm_mist",
+    "objective": "deal"
+   }
+  },
+  {
+   "objective": "Follow Veraken."
+  },
+  {
+   "script": [
+    {
+     "fade": {
+      "to": 1,
+      "duration": 0
+     }
+    },
+    {
+     "go": {
+      "room": "cm_slums",
+      "spawn": "start"
+     }
+    },
+    {
+     "wait": 0.4
+    },
+    {
+     "fade": {
+      "to": 0,
+      "duration": 1.0
+     }
+    }
+   ]
+  }
+ ],
+ "notes": "Art missing: Veraken holding a boot knife."
+}

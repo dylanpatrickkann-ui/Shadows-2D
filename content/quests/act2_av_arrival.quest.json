@@ -1,7 +1,7 @@
 {
  "format": "shadows2d.quest/1",
  "id": "act2_av_arrival",
- "title": "Slow us down is all",
+ "title": "The Kid",
  "status": "implemented",
  "design": "A",
  "lead": "alex",
@@ -22,54 +22,82 @@
  "stages": [
   {
    "id": "s1",
-   "title": "Help Rose walk",
+   "title": "Look for a way out of the plains",
    "objectives": [
     {
-     "id": "carry",
-     "type": "talk",
-     "title": "Help Rose walk",
-     "by_effect": true,
+     "id": "scout",
+     "type": "complete_cinematic",
+     "title": "Look for a way out of the plains",
      "target": {
-      "npc": "av_rose"
+      "cinematic": "cine_a2_av_arrival_scout"
      }
     }
    ]
   },
   {
    "id": "s2",
-   "title": "Your eyes",
+   "title": "Go back for Rose",
    "objectives": [
     {
-     "id": "eyes",
-     "type": "complete_dialogue",
-     "title": "Your eyes",
-     "by_effect": true
+     "id": "carry",
+     "type": "complete_cinematic",
+     "title": "Go back for Rose",
+     "target": {
+      "cinematic": "cine_a2_av_arrival_carry"
+     }
     }
    ]
   },
   {
    "id": "s3",
-   "title": "Stand in the lantern light",
+   "title": "Follow the lights north",
    "objectives": [
     {
-     "id": "lantern",
-     "type": "inspect",
-     "title": "Stand in the lantern light",
-     "by_effect": true,
+     "id": "village",
+     "type": "complete_cinematic",
+     "title": "Follow the lights north",
      "target": {
-      "room": "av_village"
+      "cinematic": "cine_a2_av_arrival_village"
      }
     }
    ]
   },
   {
    "id": "s4",
-   "title": "The tavern",
+   "title": "Find the tavern",
+   "objectives": [
+    {
+     "id": "inside",
+     "type": "complete_cinematic",
+     "title": "Find the tavern",
+     "target": {
+      "cinematic": "cine_a2_av_arrival_inside"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Sit where the light is",
+   "objectives": [
+    {
+     "id": "lantern",
+     "type": "complete_cinematic",
+     "title": "Sit where the light is",
+     "target": {
+      "cinematic": "cine_a2_av_arrival_lantern"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Hear her out",
    "objectives": [
     {
      "id": "table",
      "type": "complete_cinematic",
-     "title": "The tavern",
+     "title": "Hear her out",
      "target": {
       "cinematic": "cine_a2_av_arrival_table"
      }
@@ -77,13 +105,13 @@
    ]
   },
   {
-   "id": "s5",
-   "title": "The stairs",
+   "id": "s7",
+   "title": "Get some rest",
    "objectives": [
     {
      "id": "stairs",
      "type": "complete_cinematic",
-     "title": "The stairs",
+     "title": "Get some rest",
      "target": {
       "cinematic": "cine_a2_av_arrival_stairs"
      }
@@ -107,8 +135,8 @@
   }
  ],
  "journal": {
-  "summary": "Rose needs a bed. Alex needs everyone to stop staring.",
-  "completed": "Slow us down is all: done."
+  "summary": "Rose needs a bed. Alex needs a way to Evan.",
+  "completed": "A name for the town, a direction, and a room for the night."
  },
  "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.08 arrival). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set. BLOCKED: Conspicuousness (eye glow in the dark, E12) has no approved mechanic: only the lantern beat is playable"
 }

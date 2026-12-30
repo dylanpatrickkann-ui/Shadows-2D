@@ -367,6 +367,7 @@ func knocked_out() -> void:
 		if en.get("trig"):
 			en["trig"]["fired"] = false
 			en["trig"]["inside"] = false
+			en["trig"]["cd_t"] = 0.0          # an early defeat must not leave the place that starts the fight asleep
 		w.enc = null
 		if not errand and en["d"].get("reset_effects"):
 			w.run_effects(en["d"]["reset_effects"])

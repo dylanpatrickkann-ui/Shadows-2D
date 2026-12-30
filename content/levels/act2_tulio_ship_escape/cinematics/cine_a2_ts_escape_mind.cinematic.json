@@ -1,0 +1,253 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_ts_escape_mind",
+ "title": "2.07: they don't know that",
+ "room": "ts_cell",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_ts_escape_mind",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "evan_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "evan_hands_up": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__hands_up"
+   ],
+   "shadow": true
+  },
+  "evan_step_away": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__step_away"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__reach"
+   ],
+   "shadow": true
+  },
+  "evan_guard": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__guard"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 118,
+    "y": 262,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 126,
+    "y": 250,
+    "h": 30,
+    "zoom": 2.6,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "hold": 0.5
+  },
+  {
+   "sfx": {
+    "id": "mind_grip"
+   }
+  },
+  {
+   "motes": {
+    "at": {
+     "actor": "evan",
+     "x": 0,
+     "h": 56
+    },
+    "n": 9,
+    "radius": 9,
+    "t": 3,
+    "color": "#b48cff"
+   }
+  }
+ ],
+ "cues": {
+  "n03": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_hands_up"
+    }
+   }
+  ],
+  "n06": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_step_away"
+    }
+   }
+  ],
+  "n09": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   },
+   {
+    "shot": {
+     "x": 126,
+     "y": 250,
+     "h": 30,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 1.6
+    }
+   }
+  ],
+  "n11": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   }
+  ],
+  "n15": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_guard"
+    }
+   }
+  ],
+  "n16": [
+   {
+    "shot": {
+     "x": 126,
+     "y": 250,
+     "h": 30,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 1
+    }
+   }
+  ],
+  "n19": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ],
+  "n21": [
+   {
+    "hold": 0.6
+   },
+   {
+    "fade": {
+     "to": 1,
+     "duration": 0.9
+    }
+   },
+   {
+    "hold": 1.3
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "shot": {
+     "x": 235,
+     "y": 246,
+     "h": 30,
+     "zoom": 1.9,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.9
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.2
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_ts_escape",
+    "objective": "mind"
+   }
+  },
+  {
+   "objective": "Turn the lock (U)."
+  },
+  {
+   "bark": {
+    "speaker": "narrator",
+    "text": "The lock didn't look strong."
+   }
+  }
+ ],
+ "release": {
+  "x": 150,
+  "y": 266,
+  "face": "right"
+ },
+ "notes": ""
+}

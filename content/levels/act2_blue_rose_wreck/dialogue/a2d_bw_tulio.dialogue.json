@@ -1,24 +1,37 @@
 {
- "id": "a2d_bw_tulio",
  "format": "shadows2d.dialogue/1",
+ "id": "a2d_bw_tulio",
+ "title": "Knaves",
  "speakers": {
-  "civ_calais_02": {
-   "name": "Tulio (stand-in)",
-   "portrait": false
+  "tulio": {
+   "name": "Tulio",
+   "character": "tulio"
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
   }
  },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
-   "speaker": "narrator",
+  "n01": {
+   "speaker": "tulio",
    "lines": [
-    "*[Placeholder: Knaves, says Tulio, and several other things]*"
+    "Knaves. Does their insult know no limits? Discarded, cast aside like flotsam! When I find those rapscallions, I—"
+   ],
+   "next": "n02"
+  },
+  "n02": {
+   "speaker": "sophetia",
+   "lines": [
+    "Tulio."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[C] Manuscript (Publish Cut), Ch. 8 \"The Kid\", verbatim."
 }

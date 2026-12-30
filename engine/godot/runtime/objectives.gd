@@ -123,6 +123,7 @@ func fail(en: Dictionary, text: String) -> void:       ## the fight re-arms like
 	if en.get("trig"):
 		en["trig"]["fired"] = false
 		en["trig"]["inside"] = false
+		en["trig"]["cd_t"] = 0.0          # an early defeat must not leave the place that starts the fight asleep
 	w.enc = null
 	if R.get("trainer"):
 		w.foresight.start("stop")

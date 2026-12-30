@@ -573,6 +573,64 @@
    },
    "doc": "A ray of light drawn in code from a point {x, y, h} or an actor's hand {actor, x (forward), h} to a point; sweep moves its far end there over t seconds (default 0.4). depth (room y) sorts it among the actors, so people nearer than that stand in front of it; without it the ray is drawn over everything. Presentation only."
   },
+  "strokes": {
+   "category": "environment",
+   "runner": [
+    "cinematic"
+   ],
+   "blocking": "tween",
+   "support": "godot",
+   "params": {
+    "at": {
+     "type": "any",
+     "req": true
+    },
+    "lines": {
+     "type": "points",
+     "req": true
+    },
+    "t": {
+     "type": "number"
+    },
+    "hold": {
+     "type": "number"
+    },
+    "fade": {
+     "type": "number"
+    },
+    "width": {
+     "type": "number"
+    },
+    "scale": {
+     "type": "number"
+    },
+    "color": {
+     "type": "string"
+    },
+    "glow": {
+     "type": "string"
+    },
+    "flat": {
+     "type": "bool"
+    },
+    "light": {
+     "type": "bool"
+    },
+    "taper": {
+     "type": "bool"
+    },
+    "sway": {
+     "type": "number"
+    },
+    "depth": {
+     "type": "number"
+    },
+    "wait": {
+     "type": "bool"
+    }
+   },
+   "doc": "Lines drawn one after the other in the air or, with flat, on the ground: a drawing in shadow, a chalk glyph, a tendril (taper), a web of light (light). lines: [[[x, up], ...], ...] in room px from at (an actor's hand or a point). They grow over t seconds, stay for hold and blow away over fade; sway makes them breathe. Dark ones are sorted among the people by depth (room y); light ones shine over everything. Presentation only; plays in the Godot game, skipped on the page."
+  },
   "restore_camera": {
    "category": "camera",
    "runner": [

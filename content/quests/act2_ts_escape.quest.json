@@ -22,41 +22,40 @@
  "stages": [
   {
    "id": "s1",
-   "title": "Draw in the smoke",
+   "title": "Paint with the smoke",
    "objectives": [
     {
      "id": "smoke",
-     "type": "inspect",
-     "title": "Draw in the smoke",
-     "by_effect": true,
+     "type": "complete_cinematic",
+     "title": "Paint with the smoke",
      "target": {
-      "room": "ts_cell"
+      "cinematic": "cine_a2_ts_escape_smoke"
      }
     }
    ]
   },
   {
    "id": "s2",
-   "title": "Extra eyes",
+   "title": "Reach out to Emera",
    "objectives": [
     {
-     "id": "sight",
+     "id": "mind",
      "type": "complete_cinematic",
-     "title": "Extra eyes",
+     "title": "Reach out to Emera",
      "target": {
-      "cinematic": "cine_a2_ts_escape_sight"
+      "cinematic": "cine_a2_ts_escape_mind"
      }
     }
    ]
   },
   {
    "id": "s3",
-   "title": "Work the lock (U)",
+   "title": "Turn the lock (U)",
    "objectives": [
     {
      "id": "lock",
-     "type": "activate",
-     "title": "Work the lock (U)",
+     "type": "inspect",
+     "title": "Turn the lock (U)",
      "by_effect": true,
      "target": {
       "room": "ts_cell"
@@ -66,27 +65,40 @@
   },
   {
    "id": "s4",
-   "title": "Find Emera",
+   "title": "Get out of the cell",
    "objectives": [
     {
-     "id": "plan",
-     "type": "talk",
-     "title": "Find Emera",
-     "by_effect": true,
+     "id": "sight",
+     "type": "complete_cinematic",
+     "title": "Get out of the cell",
      "target": {
-      "npc": "ts_emera"
+      "cinematic": "cine_a2_ts_escape_sight"
      }
     }
    ]
   },
   {
    "id": "s5",
-   "title": "The bluff",
+   "title": "Find Emera, toward the stern",
+   "objectives": [
+    {
+     "id": "plan",
+     "type": "complete_cinematic",
+     "title": "Find Emera, toward the stern",
+     "target": {
+      "cinematic": "cine_a2_ts_escape_plan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Up on deck",
    "objectives": [
     {
      "id": "bluff",
      "type": "complete_cinematic",
-     "title": "The bluff",
+     "title": "Up on deck",
      "target": {
       "cinematic": "cine_a2_ts_escape_bluff"
      }
@@ -94,43 +106,41 @@
    ]
   },
   {
-   "id": "s6",
-   "title": "The wheel",
+   "id": "s7",
+   "title": "Get to the tow rope",
    "objectives": [
     {
      "id": "wheel",
-     "type": "inspect",
-     "title": "The wheel",
-     "by_effect": true,
+     "type": "complete_cinematic",
+     "title": "Get to the tow rope",
      "target": {
-      "room": "ts_deck"
-     }
-    }
-   ]
-  },
-  {
-   "id": "s7",
-   "title": "The tow rope",
-   "objectives": [
-    {
-     "id": "rope",
-     "type": "inspect",
-     "title": "The tow rope",
-     "by_effect": true,
-     "target": {
-      "room": "ts_deck"
+      "cinematic": "cine_a2_ts_escape_wheel"
      }
     }
    ]
   },
   {
    "id": "s8",
-   "title": "Aground",
+   "title": "Down the rope",
+   "objectives": [
+    {
+     "id": "rope",
+     "type": "complete_cinematic",
+     "title": "Down the rope",
+     "target": {
+      "cinematic": "cine_a2_ts_escape_rope"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "Drift",
    "objectives": [
     {
      "id": "aground",
      "type": "complete_cinematic",
-     "title": "Aground",
+     "title": "Drift",
      "target": {
       "cinematic": "cine_a2_ts_escape_aground"
      }
@@ -150,7 +160,7 @@
  ],
  "journal": {
   "summary": "Find Emera and get off this ship.",
-  "completed": "They don't know that: done."
+  "completed": "Off Tulio's ship, on what was left of the Blue Rose."
  },
  "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (2.07 escape). Reward category: power_precognition_evan (with the Blade form); XP is a draft (tools/act2/xp.py); crowns and items are not set."
 }

@@ -4,7 +4,7 @@
  "family": "human",
  "eldritch": false,
  "status": "draft",
- "look": "PLACEHOLDER (code-drawn).",
+ "look": "His approved narrative drawings of 2026-12-28, borrowed for the duel: walk, sword ready, advance, recoil. TEMPORARY: thrusts, wind blade, flourish and riposte still want drawings of their own (CH-035).",
  "stats": {
   "hp": 900,
   "attack": 20,
@@ -89,7 +89,8 @@
     },
     "recover": {
      "duration": 0.5
-    }
+    },
+    "sprite": "advance"
    },
    "lunging_thrust": {
     "range": [
@@ -116,7 +117,8 @@
     },
     "recover": {
      "duration": 0.9
-    }
+    },
+    "sprite": "advance"
    },
    "wind_blade": {
     "range": [
@@ -148,7 +150,8 @@
     },
     "recover": {
      "duration": 0.7
-    }
+    },
+    "sprite": "armed"
    },
    "flourish": {
     "range": [
@@ -171,7 +174,8 @@
     },
     "recover": {
      "duration": 1.2
-    }
+    },
+    "sprite": "armed"
    },
    "stance": {
     "range": [
@@ -189,7 +193,8 @@
     "recover": {
      "duration": 0.05,
      "then": "riposte_guard"
-    }
+    },
+    "sprite": "armed"
    },
    "bash": {
     "range": [
@@ -211,7 +216,8 @@
     },
     "recover": {
      "duration": 0.6
-    }
+    },
+    "sprite": "advance"
    }
   },
   "reactions": [
@@ -251,11 +257,69 @@
   ]
  },
  "render": {
-  "kind": "figure",
+  "kind": "sprite",
+  "cast": "tulio_cast",
+  "char": "tulio",
+  "w": 26,
+  "h": 72,
   "color": "#5a3a34",
   "accent": "#c8502c",
-  "w": 26,
-  "h": 72
+  "stride": 84,
+  "flinch": 0.2,
+  "spawn_sparks": false,
+  "state_anims": {
+   "measure": "advance",
+   "riposte_guard": {
+    "anim": "armed",
+    "frames": [
+     1
+    ],
+    "fps": 1
+   },
+   "gust_away": {
+    "anim": "stagger",
+    "frames": [
+     0
+    ],
+    "fps": 1
+   },
+   "staggered": {
+    "anim": "stagger",
+    "frames": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "once": true
+   }
+  },
+  "attack_frames": {
+   "advance": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     0
+    ]
+   },
+   "armed": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     1,
+     0
+    ]
+   }
+  }
  },
  "rewards": {
   "marks": 0,
@@ -263,10 +327,16 @@
   "xp": 0
  },
  "sprites": {
-  "atlas": "code",
-  "frames": [],
+  "atlas": "tulio_cast",
+  "frames": [
+   "idle",
+   "walk",
+   "armed",
+   "advance",
+   "stagger"
+  ],
   "todo": [
-   "Tulio in-game sheet: rapier thrust, lunge, flourish, guard, riposte, retreat"
+   "combat sheet: rapier thrust, long lunge, wind blade, flourish, parry and riposte, gust retreat, hurt"
   ]
  },
  "faction": "outlaw",

@@ -1,0 +1,371 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_cs_thief_docks",
+ "title": "2.11: do you know how to sail",
+ "room": "cs_docks",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cs_thief_docks",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "cs_emera"
+  }
+ },
+ "poses": {
+  "evan_hands_up": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__hands_up"
+   ],
+   "shadow": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "emera_arm_held": {
+   "atlas": "emera_fph",
+   "frames": [
+    "emera_fph__arm_held"
+   ],
+   "shadow": true
+  },
+  "evan_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "evan_wet": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__wet"
+   ],
+   "shadow": true
+  },
+  "emera_phone_reach": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_reach"
+   ],
+   "shadow": true
+  },
+  "emera_phone_lower": {
+   "atlas": "emera_lift",
+   "frames": [
+    "emera_lift__phone_lower"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "evan",
+    "x": 130,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 166,
+    "y": 294,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 620,
+    "y": 220,
+    "h": 60,
+    "zoom": 1.25,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 1.6
+  },
+  {
+   "shot": {
+    "x": 300,
+    "y": 260,
+    "h": 40,
+    "zoom": 1.7,
+    "frame_y": 0.4,
+    "move": 2.4
+   }
+  },
+  {
+   "hold": 1.6
+  },
+  {
+   "focus_between": {
+    "actors": [
+     "evan",
+     "emera"
+    ],
+    "h": 32,
+    "zoom": 2.4,
+    "frame_y": 0.4,
+    "move": 1
+   }
+  },
+  {
+   "hold": 0.6
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "left"
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ],
+  "n03": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_hands_up"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   },
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n05": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n06": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_arm_held"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": null
+    }
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "left"
+    }
+   },
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n08": [
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_wet"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "evan",
+      "x": 2,
+      "h": 56
+     },
+     "n": 5,
+     "radius": 5,
+     "t": 2.4,
+     "color": "#ff4a3a"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n09": [
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n10": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_phone_reach"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "emera",
+      "x": 9,
+      "h": 34
+     },
+     "n": 5,
+     "radius": 3,
+     "t": 5,
+     "color": "#eef4ff"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n12": [
+   {
+    "focus": {
+     "actor": "emera",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n13": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "emera"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   }
+  ],
+  "n14": [
+   {
+    "pose": {
+     "actor": "emera",
+     "pose": "emera_phone_lower"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "emera",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_cs_thief",
+    "objective": "docks"
+   }
+  },
+  {
+   "objective": "Ask for passage."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 130,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": "The chain is the root of Veraken's Chain. Art missing: the levitator chain in Emera's hand."
+}

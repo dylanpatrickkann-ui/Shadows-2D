@@ -1,23 +1,1267 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_cs_thief_ritual",
- "title": "2.11: Sophetia and the swordsman",
+ "title": "2.12: old wounds",
  "room": "cs_ruin",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_cs_thief_ritual",
  "actors": {
-  "hero": {
-   "ref": "hero"
+  "sophetia": {
+   "ref": "npc",
+   "npc": "cs_sophetia"
+  },
+  "rainoc": {
+   "ref": "npc",
+   "npc": "cs_rainoc"
+  },
+  "mays": {
+   "ref": "npc",
+   "npc": "cs_mays"
+  },
+  "third": {
+   "ref": "npc",
+   "npc": "cs_third"
+  },
+  "m1": {
+   "ref": "npc",
+   "npc": "cs_mirror_a"
+  },
+  "m2": {
+   "ref": "npc",
+   "npc": "cs_mirror_b"
+  },
+  "m3": {
+   "ref": "npc",
+   "npc": "cs_mirror_c"
+  }
+ },
+ "poses": {
+  "sophetia_ring_ready": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_ready"
+   ],
+   "shadow": true
+  },
+  "sophetia_hurt0": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__hurt0"
+   ],
+   "shadow": true
+  },
+  "sophetia_ring_aim": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_aim"
+   ],
+   "shadow": true
+  },
+  "sophetia_run1": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__run1"
+   ],
+   "shadow": true
+  },
+  "sophetia_cast": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__cast"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "sophetia_ring_ward": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_ward"
+   ],
+   "shadow": true
+  },
+  "rainoc_rest": {
+   "atlas": "haven_warlock_coat",
+   "frames": [
+    "haven_warlock_coat__rest"
+   ],
+   "shadow": true
+  },
+  "sophetia_ring_recover": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_recover"
+   ],
+   "shadow": true
+  },
+  "sophetia_talk1": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__talk1"
+   ],
+   "shadow": true
+  },
+  "sophetia_alarm": {
+   "atlas": "sophetia_fpr",
+   "frames": [
+    "sophetia_fpr__alarm"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "sophetia_ring_floor": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_floor"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "hide": {
+    "actor": "m1"
+   }
   },
   {
-   "hold": 0.4
+   "hide": {
+    "actor": "m2"
+   }
+  },
+  {
+   "hide": {
+    "actor": "m3"
+   }
+  },
+  {
+   "place": {
+    "actor": "sophetia",
+    "x": 90,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 620,
+    "y": 250,
+    "h": 50,
+    "zoom": 1.5,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "music": {
+    "id": "mus_unease"
+   }
+  },
+  {
+   "hold": 1.6
+  },
+  {
+   "shot": {
+    "x": 300,
+    "y": 250,
+    "h": 50,
+    "zoom": 1.4,
+    "frame_y": 0.4,
+    "move": 3
+   }
+  },
+  {
+   "hold": 1
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_sophetia",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "sophetia",
+     "x": 230,
+     "y": 298,
+     "t": 2.0,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_sophetia",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_ready"
+    }
+   },
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n03": [
+   {
+    "shake": {
+     "amp": 2,
+     "t": 1.4
+    }
+   },
+   {
+    "ambience": {
+     "id": "whispers"
+    }
+   },
+   {
+    "fade": {
+     "to": 0.75,
+     "duration": 0.15,
+     "color": "#4a0612"
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.6
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_hurt0"
+    }
+   },
+   {
+    "intrusion": {
+     "kind": "eyes"
+    }
+   },
+   {
+    "hold": 0.9
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_ready"
+    }
+   },
+   {
+    "shot": {
+     "x": 640,
+     "y": 270,
+     "h": 40,
+     "zoom": 1.9,
+     "frame_y": 0.4,
+     "move": 2
+    }
+   },
+   {
+    "hold": 1.6
+   }
+  ],
+  "n05": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_rainoc",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "rainoc",
+     "x": 560,
+     "y": 296,
+     "t": 0.67,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_rainoc",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n06": [
+   {
+    "shot": {
+     "x": 420,
+     "y": 280,
+     "h": 36,
+     "zoom": 1.7,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_aim"
+    }
+   },
+   {
+    "sfx": {
+     "id": "light_cast"
+    }
+   },
+   {
+    "beam": {
+     "from": {
+      "actor": "sophetia",
+      "x": 16,
+      "h": 46
+     },
+     "to": {
+      "x": 520,
+      "y": 296,
+      "h": 40
+     },
+     "t": 0.5,
+     "width": 2.2,
+     "color": "#ffe9a8"
+    }
+   },
+   {
+    "hold": 0.1
+   },
+   {
+    "prop": {
+     "id": "cs_slab",
+     "visible": true
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cs_slab",
+     "from": {
+      "x": 520,
+      "y": 298,
+      "h": 0
+     },
+     "x": 520,
+     "y": 298,
+     "h": 22,
+     "t": 0.2
+    }
+   },
+   {
+    "shake": {
+     "amp": 3,
+     "t": 0.4
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "sfx": {
+     "id": "dark_cast"
+    }
+   },
+   {
+    "prop_move": {
+     "id": "cs_slab",
+     "x": 250,
+     "y": 300,
+     "h": 10,
+     "t": 0.45
+    }
+   },
+   {
+    "show": {
+     "actor": "m1"
+    }
+   },
+   {
+    "show": {
+     "actor": "m2"
+    }
+   },
+   {
+    "show": {
+     "actor": "m3"
+    }
+   },
+   {
+    "place": {
+     "actor": "sophetia",
+     "x": 180,
+     "y": 290
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_run1"
+    }
+   },
+   {
+    "hold": 0.4
+   },
+   {
+    "shake": {
+     "amp": 5,
+     "t": 0.4
+    }
+   },
+   {
+    "sfx": {
+     "id": "smash"
+    }
+   },
+   {
+    "prop": {
+     "id": "cs_slab",
+     "visible": false
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "x": 250,
+      "y": 300,
+      "h": 14
+     },
+     "n": 18,
+     "radius": 30,
+     "t": 0.8,
+     "color": "#ffb060"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_rainoc",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "rainoc",
+     "x": 330,
+     "y": 294,
+     "t": 0.88,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "cs_rainoc",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "hide": {
+     "actor": "m1"
+    }
+   },
+   {
+    "hide": {
+     "actor": "m2"
+    }
+   },
+   {
+    "hide": {
+     "actor": "m3"
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_cast"
+    }
+   },
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "right"
+    }
+   },
+   {
+    "ambient": "#0c0a14"
+   },
+   {
+    "sfx": {
+     "id": "light_cast"
+    }
+   },
+   {
+    "beam": {
+     "from": {
+      "x": 260,
+      "y": 280,
+      "h": 110
+     },
+     "to": {
+      "x": 330,
+      "y": 296,
+      "h": 30
+     },
+     "t": 0.35,
+     "width": 1.6,
+     "color": "#ffffff"
+    }
+   },
+   {
+    "hold": 0.12
+   },
+   {
+    "beam": {
+     "from": {
+      "x": 420,
+      "y": 280,
+      "h": 120
+     },
+     "to": {
+      "x": 336,
+      "y": 296,
+      "h": 40
+     },
+     "t": 0.35,
+     "width": 1.6,
+     "color": "#ffffff"
+    }
+   },
+   {
+    "hold": 0.12
+   },
+   {
+    "beam": {
+     "from": {
+      "x": 330,
+      "y": 280,
+      "h": 130
+     },
+     "to": {
+      "x": 326,
+      "y": 296,
+      "h": 46
+     },
+     "t": 0.35,
+     "width": 1.6,
+     "color": "#ffffff"
+    }
+   },
+   {
+    "sfx": {
+     "id": "guarded"
+    }
+   },
+   {
+    "shake": {
+     "amp": 2,
+     "t": 0.3
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ],
+  "n08": [
+   {
+    "ambient": null
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_ward"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "sophetia",
+      "rainoc"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "sfx": {
+     "id": "mind_grip"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_rest"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n09": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n10": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_recover"
+    }
+   }
+  ],
+  "n11": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n12": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_talk1"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n14": [
+   {
+    "shot": {
+     "x": 300,
+     "y": 280,
+     "h": 40,
+     "zoom": 1.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "music": {
+     "id": "mus_fight"
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_aim"
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "rainoc",
+        "x": 270,
+        "y": 286,
+        "t": 0.35,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "move": {
+        "actor": "rainoc",
+        "x": 292,
+        "y": 312,
+        "t": 0.2,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "move": {
+        "actor": "rainoc",
+        "x": 256,
+        "y": 298,
+        "t": 0.25,
+        "ease": "linear",
+        "face": "left"
+       }
+      }
+     ],
+     [
+      {
+       "sfx": {
+        "id": "light_cast"
+       }
+      },
+      {
+       "strokes": {
+        "at": {
+         "x": 300,
+         "y": 300,
+         "h": 16
+        },
+        "lines": [
+         [
+          [
+           -60,
+           4
+          ],
+          [
+           -34,
+           30
+          ],
+          [
+           -8,
+           6
+          ],
+          [
+           20,
+           34
+          ],
+          [
+           48,
+           8
+          ],
+          [
+           70,
+           28
+          ]
+         ],
+         [
+          [
+           -60,
+           4
+          ],
+          [
+           -20,
+           -4
+          ],
+          [
+           -8,
+           6
+          ],
+          [
+           30,
+           -6
+          ],
+          [
+           48,
+           8
+          ]
+         ],
+         [
+          [
+           -34,
+           30
+          ],
+          [
+           20,
+           34
+          ],
+          [
+           30,
+           -6
+          ],
+          [
+           70,
+           28
+          ]
+         ],
+         [
+          [
+           -48,
+           20
+          ],
+          [
+           8,
+           40
+          ],
+          [
+           60,
+           2
+          ]
+         ]
+        ],
+        "t": 0.3,
+        "hold": 0.9,
+        "fade": 0.4,
+        "light": true,
+        "color": "#fffaf0",
+        "glow": "#ffe08a",
+        "width": 0.9,
+        "scale": 1.2
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n15": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_alarm"
+    }
+   },
+   {
+    "sfx": {
+     "id": "swing"
+    }
+   },
+   {
+    "shake": {
+     "amp": 3,
+     "t": 0.3
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "left"
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "pose": {
+        "actor": "sophetia",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cs_sophetia",
+          "anim": "run"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "sophetia",
+        "x": 40,
+        "y": 304,
+        "t": 0.83,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "cs_sophetia",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "hold": 0.3
+      },
+      {
+       "move": {
+        "actor": "rainoc",
+        "x": 110,
+        "y": 300,
+        "t": 1.1,
+        "ease": "linear",
+        "face": "left"
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ring_floor"
+    }
+   },
+   {
+    "shot": {
+     "x": 130,
+     "y": 280,
+     "h": 40,
+     "zoom": 1.7,
+     "frame_y": 0.4,
+     "move": 0.3
+    }
+   }
+  ],
+  "n16": [
+   {
+    "sfx": {
+     "id": "light_cast"
+    }
+   },
+   {
+    "strokes": {
+     "at": {
+      "x": 130,
+      "y": 300,
+      "h": 22
+     },
+     "lines": [
+      [
+       [
+        -60,
+        4
+       ],
+       [
+        -34,
+        30
+       ],
+       [
+        -8,
+        6
+       ],
+       [
+        20,
+        34
+       ],
+       [
+        48,
+        8
+       ],
+       [
+        70,
+        28
+       ]
+      ],
+      [
+       [
+        -60,
+        4
+       ],
+       [
+        -20,
+        -4
+       ],
+       [
+        -8,
+        6
+       ],
+       [
+        30,
+        -6
+       ],
+       [
+        48,
+        8
+       ]
+      ],
+      [
+       [
+        -34,
+        30
+       ],
+       [
+        20,
+        34
+       ],
+       [
+        30,
+        -6
+       ],
+       [
+        70,
+        28
+       ]
+      ],
+      [
+       [
+        -48,
+        20
+       ],
+       [
+        8,
+        40
+       ],
+       [
+        60,
+        2
+       ]
+      ]
+     ],
+     "t": 0.5,
+     "hold": 1.4,
+     "fade": 0.6,
+     "light": true,
+     "color": "#fffaf0",
+     "glow": "#ffe08a",
+     "width": 1.3,
+     "scale": 1.7
+    }
+   },
+   {
+    "strokes": {
+     "at": {
+      "x": 120,
+      "y": 312,
+      "h": 40
+     },
+     "lines": [
+      [
+       [
+        -60,
+        4
+       ],
+       [
+        -34,
+        30
+       ],
+       [
+        -8,
+        6
+       ],
+       [
+        20,
+        34
+       ],
+       [
+        48,
+        8
+       ],
+       [
+        70,
+        28
+       ]
+      ],
+      [
+       [
+        -60,
+        4
+       ],
+       [
+        -20,
+        -4
+       ],
+       [
+        -8,
+        6
+       ],
+       [
+        30,
+        -6
+       ],
+       [
+        48,
+        8
+       ]
+      ],
+      [
+       [
+        -34,
+        30
+       ],
+       [
+        20,
+        34
+       ],
+       [
+        30,
+        -6
+       ],
+       [
+        70,
+        28
+       ]
+      ],
+      [
+       [
+        -48,
+        20
+       ],
+       [
+        8,
+        40
+       ],
+       [
+        60,
+        2
+       ]
+      ]
+     ],
+     "t": 0.7,
+     "hold": 1.2,
+     "fade": 0.6,
+     "light": true,
+     "color": "#fffaf0",
+     "glow": "#ffe08a",
+     "width": 1,
+     "scale": 2.2
+    }
+   },
+   {
+    "shake": {
+     "amp": 5,
+     "t": 1.2
+    }
+   },
+   {
+    "hold": 0.7
+   },
+   {
+    "fade": {
+     "to": 0.9,
+     "duration": 0.2,
+     "color": "#fff4dc"
+    }
+   },
+   {
+    "hide": {
+     "actor": "rainoc"
+    }
+   },
+   {
+    "hide": {
+     "actor": "sophetia"
+    }
+   },
+   {
+    "hold": 0.5
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.9
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ]
+ },
  "outro": [
   {
    "hold": 0.3
@@ -29,8 +1273,10 @@
     "quest": "act2_cs_thief",
     "objective": "ritual"
    }
+  },
+  {
+   "objective": "The circle."
   }
  ],
- "dialogue": "a2d_cs_thief_ritual",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: Rainoc sheet; ritual fissure; Sophetia full kit staging; bead web."
+ "notes": "Cinematic only (approved). Art missing: Rainoc (CH-039) with two swords, eyes closed; airships over the hills. A Haven warlock's coat stands in for all three."
 }
