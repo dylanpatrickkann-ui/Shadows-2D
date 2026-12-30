@@ -4,6 +4,60 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244945328)** (10.7 MB, until 29 Jan 2027)
 
+<a id="act2-a2-calais-a2-cottage"></a>
+
+## Hedge mage's cottage
+
+Room `a2_cottage` · changed 26 Dec 2026
+
+On arrival
+
+![Hedge mage's cottage, On arrival](../thumbs/act2_a2_calais/a2_cottage.webp)
+
+<details><summary>Whole room</summary>
+
+![Hedge mage's cottage, whole room](../../previews/rooms/act2_a2_calais__a2_cottage.webp)
+
+</details>
+
+<a id="act2-a2-calais-a2-cottage-encounter-a2-q1-hunter"></a>
+
+### a2_q1_hunter (witch_hunter)
+
+Encounter `a2_q1_hunter` · changed 30 Dec 2026
+
+Encounter
+
+![a2_q1_hunter (witch_hunter), Encounter](../thumbs/act2_a2_calais/encounter--a2_q1_hunter.webp)
+
+<a id="act2-a2-calais-a2-cottage-cinematic-cine-a2-a2-q1-caught"></a>
+
+### A2: The man with the sword
+
+Cinematic `cine_a2_a2_q1_caught` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A2: The man with the sword, Cinematic 1/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_caught--1.webp)
+
+Cinematic 2/2
+
+![A2: The man with the sword, Cinematic 2/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_caught--2.webp)
+
+<a id="act2-a2-calais-a2-cottage-cinematic-cine-a2-a2-q1-treat"></a>
+
+### A2: Bitter medicine
+
+Cinematic `cine_a2_a2_q1_treat` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A2: Bitter medicine, Cinematic 1/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_treat--1.webp)
+
+Cinematic 2/2
+
+![A2: Bitter medicine, Cinematic 2/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_treat--2.webp)
+
 <a id="act2-a2-calais-a2-junction"></a>
 
 ## Woodland junction
@@ -205,60 +259,6 @@ Encounter `a2_q4_pup` · changed 26 Dec 2026
 Encounter
 
 ![a2_q4_pup (giant_spider), Encounter](../thumbs/act2_a2_calais/encounter--a2_q4_pup.webp)
-
-<a id="act2-a2-calais-a2-cottage"></a>
-
-## Hedge mage's cottage
-
-Room `a2_cottage` · changed 26 Dec 2026
-
-On arrival
-
-![Hedge mage's cottage, On arrival](../thumbs/act2_a2_calais/a2_cottage.webp)
-
-<details><summary>Whole room</summary>
-
-![Hedge mage's cottage, whole room](../../previews/rooms/act2_a2_calais__a2_cottage.webp)
-
-</details>
-
-<a id="act2-a2-calais-a2-cottage-encounter-a2-q1-hunter"></a>
-
-### a2_q1_hunter (witch_hunter)
-
-Encounter `a2_q1_hunter` · changed 26 Dec 2026
-
-Encounter
-
-![a2_q1_hunter (witch_hunter), Encounter](../thumbs/act2_a2_calais/encounter--a2_q1_hunter.webp)
-
-<a id="act2-a2-calais-a2-cottage-cinematic-cine-a2-a2-q1-caught"></a>
-
-### A2: The man with the sword
-
-Cinematic `cine_a2_a2_q1_caught` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A2: The man with the sword, Cinematic 1/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_caught--1.webp)
-
-Cinematic 2/2
-
-![A2: The man with the sword, Cinematic 2/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_caught--2.webp)
-
-<a id="act2-a2-calais-a2-cottage-cinematic-cine-a2-a2-q1-treat"></a>
-
-### A2: Bitter medicine
-
-Cinematic `cine_a2_a2_q1_treat` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A2: Bitter medicine, Cinematic 1/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_treat--1.webp)
-
-Cinematic 2/2
-
-![A2: Bitter medicine, Cinematic 2/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_treat--2.webp)
 
 <a id="act2-a2-calais-a2-ground"></a>
 

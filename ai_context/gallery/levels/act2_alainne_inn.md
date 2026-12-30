@@ -2,7 +2,7 @@
 
 `act2_alainne_inn` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alainne_inn.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52791164072/artifacts/18256748889)** (3.0 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52801294875/artifacts/18262781248)** (3.0 MB, until 29 Jan 2027)
 
 <a id="act2-alainne-inn-ai-room"></a>
 
