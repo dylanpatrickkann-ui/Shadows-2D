@@ -139,12 +139,12 @@ def levels():
         scene("village", "found", "People in the woods", "Doors close; someone has a hand up; then they see how he holds himself", "Strange gifts, no teachers, nobody to tell: they know this one", needs=["hidden settlement", "wary villagers"]),
         talk("healer", "agree", "Ask for help", "She will come. He asks what it costs. Nothing"),
         talk("mage_a", "belong", "Stay a while", "What it was like, growing up as the odd one. He laughs more than he has in weeks"),
-        scene("village", "heal", "Rose is healed", "It takes most of a night; in the morning she stands up without thinking about it", needs=["healing scene"], fx=[{"set_flag": "act2_rose_healed"}]),
+        scene("village", "heal", "Rose can travel", "It takes most of a night; in the morning she can stand, and the healer says to go slowly", needs=["healing scene"], fx=[{"set_flag": "act2_rose_healed"}]),
         commit("village", "ready", "Get ready to leave", "Someone has seen riders. When they come, Alex and Rose will have to go."),
         fight("village", "inquisitor", "The Inquisitor", [foe("chainer_inquisitor", 800, 290, "inquisitor", boss={"name": "Chainer Inquisitor"})], boss=True, text="A Church patrol, and one man who knows exactly what he is looking at"),
         scene("village", "spare", "Let him see where you go", "Alex leaves him alive, on purpose, looking the right way", "They ride after him, not into the village", needs=["Inquisitor kneeling", "diversion staging"]),
     ], mandatory=True, reward="core progression", summary="Rose can't travel. Someone in the woods might help.", on_done=fin("a3", "act2_a4_bellereve"))
-    L.flags["act2_rose_healed"] = "The hedge healer healed Rose before Sanctuary's finale (A3). Never undone later in Act II."
+    L.flags["act2_rose_healed"] = "The hedge healer treated Rose before Sanctuary's finale (A3): well enough to travel, not fully healed. Alex's hurry undoes some of it, which is the fever of Ch16."
     L.quest("q2", "House of Memories", "yarth", [
         par(look("wing", "dinner", "A family at dinner", "They pass a dish back and forth, forever", box="apparition: dinner"), look("wing", "hall", "An argument", "The same three words, no sound", box="apparition: hallway"), look("wing", "bed", "A bedroom", "Someone is reading to someone", box="apparition: bedroom")),
         look("wing", "entity", "What feeds on it", "Small, curious, not hungry for him", box="curious entity", label="Wait"),
@@ -206,7 +206,7 @@ def levels():
         look("d4", "bench", "The bench", "Evan is drawing him and pretending not to be", box="Evan (dream)", label="Sit down"),
         look("d4", "chase", "Wait", "He never gets any closer", box="Evan, further off", label="Follow", fx=[go("d5")]),
         scene("d5", "sun", "Crimson Sun", "Not broken. Not waste", "He liked it, he says. He's a monster", said("yarth", "If monster mean protect-save friends, then monster good, yes?", "design/adaptation/chapters/act2_empire.md §14.1"), "He gives in; the star is warm; somewhere north-west, Evan, louder", needs=["dream stages 1-5 dressing", "Crimson Sun transition", "Ch14 temptation transcription"], fx=[{"set_flag": "power_pull_alex"}, go("inn")]),
-    ], mandatory=True, after=["q1"], reward="power_pull_alex (tracking pull)", blocked="How Rose's later fever (Ch14/Ch16) fits with her healing in A3 is an open continuity question; nothing here mentions it", summary="One night at the inn.", on_done=fin("a4", "act2_a5_mireval"))
+    ], mandatory=True, after=["q1"], reward="power_pull_alex (tracking pull)", summary="One night at the inn.", on_done=fin("a4", "act2_a5_mireval"))
     L.quest("q3", "The Shortest Distance", "yarth", [
         look("ruin_a", "mark", "A cracked pillar", "Remember this one", kit="imp_set_ruined_entrance", box="cracked pillar"),
         look("ruin_b", "again", "The same pillar", "Same crack. Other side", kit="imp_set_ruined_entrance", box="cracked pillar"),

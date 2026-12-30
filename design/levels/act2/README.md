@@ -107,7 +107,6 @@ The surrounding structure is in place for each of these. Nothing was decided her
 - **A3.q2 House of Memories**: The family's history and the entity's identity are not chosen.
 - **A3.q3 A Matter of Seconds**: The adapted creature is not chosen: a stoneback stands in (never a canid).
 - **A3.q4 The Witch's Apprentice**: The hostile creature and the apprentice's name and age are not chosen.
-- **A4.q2 Not Like Last Time**: How Rose's later fever (Ch14/Ch16) fits with her healing in A3 is an open continuity question; nothing here mentions it.
 - **A4.q5 One More Round**: Dice rules and any stake are not decided: the game is a conversation for now.
 - **A5.q3 Among Kindred**: Which kindred appear is not chosen; they are placeholders that never fight.
 - **A5.q4 Fast Friends**: Race rules, rivals and the prize are not decided: it is a run against the clock.

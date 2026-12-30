@@ -11,7 +11,7 @@ Lead: Alex. Rooms: 14. Quests: 5. State: playable greybox; all text marked `[Pla
 | Unit | Quest | Role | Steps | XP | Reward category | Blocked by |
 |---|---|---|---|---|---|---|
 | A4.q1 | The Road Ahead (`act2_a4_q1`) | mandatory | 5 | 255 | core progression |  |
-| A4.q2 | Not Like Last Time (`act2_a4_q2`) | mandatory | 14 | 115 | power_pull_alex (tracking pull) | How Rose's later fever (Ch14/Ch16) fits with her healing in A3 is an open continuity question; nothing here mentions it |
+| A4.q2 | Not Like Last Time (`act2_a4_q2`) | mandatory | 14 | 115 | power_pull_alex (tracking pull) |  |
 | A4.q3 | The Shortest Distance (`act2_a4_q3`) | optional | 4 | 120 | disc_037 |  |
 | A4.q4 | Spare Parts (`act2_a4_q4`) | optional | 5 | 120 | fixed payment (needs crowns) |  |
 | A4.q5 | One More Round (`act2_a4_q5`) | optional | 3 | 120 | none | Dice rules and any stake are not decided: the game is a conversation for now |
@@ -149,5 +149,4 @@ Taken word for word from the approved documents.
 
 ## Blockers and author decisions
 
-- **A4.q2 Not Like Last Time**: How Rose's later fever (Ch14/Ch16) fits with her healing in A3 is an open continuity question; nothing here mentions it.
 - **A4.q5 One More Round**: Dice rules and any stake are not decided: the game is a conversation for now.

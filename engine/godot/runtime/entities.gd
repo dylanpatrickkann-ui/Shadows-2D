@@ -171,6 +171,7 @@ class Enemy:
 	var cvz := 0.0
 	var tw := 0.0
 	var yielded := false
+	var spared := false     ## down, not dead (combat.gd spares)
 	var gone := false
 	var kill_credited := false
 	var death_fired := false

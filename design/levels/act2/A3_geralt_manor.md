@@ -71,7 +71,7 @@ Scaffolds only: letterbox and placeholder text.
 |---|---|---|
 | Arrival | `cine_a2_a3_arrival` | manor exterior |
 | People in the woods | `cine_a2_a3_q1_found` | hidden settlement; wary villagers |
-| Rose is healed | `cine_a2_a3_q1_heal` | healing scene |
+| Rose can travel | `cine_a2_a3_q1_heal` | healing scene |
 | Let him see where you go | `cine_a2_a3_q1_spare` | Inquisitor kneeling; diversion staging |
 
 ## Dialogue still to be written
@@ -82,7 +82,7 @@ Scaffolds only: letterbox and placeholder text.
 - **scene**: Strange gifts, no teachers, nobody to tell: they know this one
 - **Healer**: She will come. He asks what it costs. Nothing
 - **Hedge mage**: What it was like, growing up as the odd one. He laughs more than he has in weeks
-- **scene**: It takes most of a night; in the morning she stands up without thinking about it
+- **scene**: It takes most of a night; in the morning she can stand, and the healer says to go slowly
 - **scene**: Alex leaves him alive, on purpose, looking the right way
 - **scene**: They ride after him, not into the village
 - **Manor: sealed wing**: They pass a dish back and forth, forever

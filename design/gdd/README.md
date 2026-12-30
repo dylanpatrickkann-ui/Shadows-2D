@@ -202,7 +202,8 @@ Design rules for Book One encounters [P unless tagged]:
 4. **Bosses teach the act.** Each boss tests something the act just taught: the Guardian tests telekinesis, Tulio tests
    precog dodging, the bandits teach Devour, the serpent tests protection and pays off Sketch, Rainoc twice tests
    precognition (first unwinnable, then solved by unpredictability), Alex tests everything.
-5. **Humane enemies stay humane.** Imperial guards in Couronne are knocked out, not killed on-screen [C Ch8]; Haven
+5. **Humane enemies stay humane.** Imperial guards in Couronne are knocked out, not killed on-screen [C Ch8]; Evan
+   kills no people: whoever he beats is left alive [A 2026-12-30, see decisions.md]; Haven
    security is restraint-oriented [A bestiary]. The kills that matter (bandits, the deer, the scout, Rainoc, Mays) are
    authored and weighted.
 

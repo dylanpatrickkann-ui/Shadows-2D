@@ -4,7 +4,11 @@
  "speakers": {
   "rainoc": {
    "name": "Rainoc",
-   "portrait": false
+   "character": "rainoc"
+  },
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
   }
  },
  "entry": [
@@ -34,10 +38,168 @@
  ],
  "nodes": {
   "n0": {
+   "speaker": "evan",
+   "lines": [
+    "Can I ask you something? This thing in my head. The star. Nobody gets that overnight."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "rainoc",
+   "lines": [
+    "The relay, Brewer. When you are ready."
+   ],
+   "next": "@end"
+  },
+  "n0_1": {
+   "speaker": "rainoc",
+   "lines": [
+    "Normally, it takes years. All mages must learn to part the veil, even briefly, and draw on the power behind it.",
+    "We didn’t have time. We needed to survive. We needed warriors. We found a way to hasten the process."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "evan",
+   "lines": [
+    "The hospital. I know. Manufacturing mages. But why is it so secretive? If we can just give people magick—"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "rainoc",
+   "lines": [
+    "Most do not survive."
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: How long can he keep the boy safe if Imperial mages are tracking this camp?]*",
-    "*[Placeholder: What do I need to do?]*"
+    "*He said it the way other people gave the time.*"
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "evan",
+   "lines": [
+    "So most of the people in that hospital…?"
+   ],
+   "next": "n0_6"
+  },
+  "n0_6": {
+   "speaker": "rainoc",
+   "lines": [
+    "Our experiments led us to a shortcut. If learning to dissolve the boundary between the self and the cosmos is the hardest part, why not force it?",
+    "To have it forcibly imposed upon one all at once shatters the psyche, and those who cannot take it are lost."
+   ],
+   "next": "n0_7"
+  },
+  "n0_7": {
+   "speaker": "rainoc",
+   "lines": [
+    "The ichor is a way to… reduce the harm. It helps to stabilize the self."
+   ],
+   "next": "n0_8"
+  },
+  "n0_8": {
+   "speaker": "evan",
+   "lines": [
+    "Fuck… So that’s it, huh? Willing to throw people away for a few more mages?! Or are addicts just worth less than the rest?",
+    "Fuck, no wonder ichor was so easy to get. They’re just using us. *You’re* just using us!"
+   ],
+   "next": "n0_9"
+  },
+  "n0_9": {
+   "speaker": "evan",
+   "lines": [
+    "Then what’s this shit I’m always hearing about *protecting our people* and *preserving Haven?!*"
+   ],
+   "next": "n0_10"
+  },
+  "n0_10": {
+   "speaker": "rainoc",
+   "lines": [
+    "Your naivete is almost enviable.",
+    "Better some dead than all of us. The world is a cruel place, Evan. More often than not, it’s a choice between evils."
+   ],
+   "next": "n0_11"
+  },
+  "n0_11": {
+   "speaker": "narrator",
+   "lines": [
+    "*They had taken everything from him. He had been one more variable in the calculus of the war.*"
+   ],
+   "next": "n0_12"
+  },
+  "n0_12": {
+   "speaker": "rainoc",
+   "lines": [
+    "You have a choice now, too, Evan—how to use it."
+   ],
+   "next": "n0_13"
+  },
+  "n0_13": {
+   "speaker": "narrator",
+   "lines": [
+    "*Emera was showing Veraken something in the grass. He was wearing the new shirt.*"
+   ],
+   "next": "n0_14"
+  },
+  "n0_14": {
+   "speaker": "evan",
+   "lines": [
+    "I’m gonna get them home safe."
+   ],
+   "next": "n0_15"
+  },
+  "n0_15": {
+   "speaker": "rainoc",
+   "lines": [
+    "Home, you say? What about the boy?"
+   ],
+   "next": "n0_16"
+  },
+  "n0_16": {
+   "speaker": "evan",
+   "lines": [
+    "He’s coming with me."
+   ],
+   "next": "n0_17"
+  },
+  "n0_17": {
+   "speaker": "narrator",
+   "lines": [
+    "*So he had seen through the lie. He only nodded.*"
+   ],
+   "next": "n0_18"
+  },
+  "n0_18": {
+   "speaker": "rainoc",
+   "lines": [
+    "If you want to protect them, you will need to be strong.",
+    "There is an Imperial relay past the village. Their mages search this valley with it. How long can you keep the boy safe while it stands?"
+   ],
+   "next": "n0_19"
+  },
+  "n0_19": {
+   "speaker": "evan",
+   "lines": [
+    "I don’t… I don’t want to be a burden anymore."
+   ],
+   "next": "n0_20"
+  },
+  "n0_20": {
+   "speaker": "rainoc",
+   "lines": [
+    "Then don’t be."
+   ],
+   "next": "n0_21"
+  },
+  "n0_21": {
+   "speaker": "evan",
+   "lines": [
+    "…What do I need to do?"
    ],
    "effects": [
     {
@@ -48,13 +210,7 @@
     }
    ],
    "next": "@end"
-  },
-  "n1": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: Rainoc watches the tree line and has time for a question]*"
-   ],
-   "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author. What Rainoc says of the Project is from Chapter 13, shortened; Evan's opening question, the relay order and the joining narration are new."
 }

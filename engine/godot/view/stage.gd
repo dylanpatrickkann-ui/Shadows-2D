@@ -698,7 +698,7 @@ func _actors() -> void:
 	carried = null
 	_show(wall_list, walls)
 	for e in R.enemies:
-		if e.gone or (e.hidden and not e.dead) or (e.dead and e.dead_t > 2.2 and not w.combat.look(e).get("keep_wreck")):
+		if e.gone or (e.hidden and not e.dead) or (e.dead and e.dead_t > 2.2 and not e.spared and not w.combat.look(e).get("keep_wreck")):
 			continue
 		var y: float = FT + e.z - e.y
 		var t: Color = lighting.tint(e.x, y - 20, "characters")
@@ -939,7 +939,7 @@ func _paint_floor(ci: Node2D) -> void:
 			var u: float = 1 - e.emerge["t"] / maxf(0.01, e.emerge["T"])
 			ellipse(ci, e.emerge["x"], FT + e.emerge["z"], 10 + 26 * u, (10 + 26 * u) * 0.32, Color(Color(e.emerge["col"]), 0.35 + 0.45 * u))
 			_ring(ci, e.emerge["x"], FT + e.emerge["z"], 10 + 26 * u, (10 + 26 * u) * 0.32, Color("#b48cff", 0.6), 2.0)
-		if not e.gone and not e.hidden and not (e.dead and e.dead_t > 2.2):
+		if not e.gone and not e.hidden and not (e.dead and e.dead_t > 2.2 and not e.spared):
 			var q: Dictionary = w.combat.look(e)
 			var s: float = q.get("shadow", w.nn(q.get("w"), 40.0) * 0.6 if q.get("kind") == "sprite" else 16.0)
 			if not atmosphere.shadow(ci, e.x, e.z, 0.0, s, s / 4, e.y):

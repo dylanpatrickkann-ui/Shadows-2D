@@ -43,7 +43,9 @@ func _draw() -> void:
 	var a := 1.0
 	var M := Transform2D.IDENTITY
 	var dull := 1.0
-	if e.dead:
+	if e.spared:                       # knocked out: lies there and breathes
+		M = Transform2D(minf(1.4, e.dead_t * 3) * -e.face, Vector2(1 + 0.03 * sin(w.t * 2.2 + e.seed_), 1), 0.0, Vector2.ZERO)
+	elif e.dead:
 		var dt: float = e.dead_t
 		match w.nn(R.get("death"), "fade"):
 			"disperse":

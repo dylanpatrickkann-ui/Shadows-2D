@@ -91,7 +91,7 @@ def main():
     if not GODOT:
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json", "ships.json", "talents.json"):
+    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json", "ships.json", "talents.json", "spares.json"):
         (OUT / f).unlink(missing_ok=True)
     r = subprocess.run([sys.executable, str(ROOT / "tools/godot/build_content.py")], capture_output=True, text=True)
     check("bundle", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
@@ -150,6 +150,10 @@ def main():
     godot("talents.gd", OUT / "talents.json")
     g = result(OUT / "talents.json")
     check("talent trees", g.get("bad") == [] and g.get("checks", 0) > 300, f"{g.get('checks')} checks {g.get('bad') or ''}"[:900])
+
+    godot("spares.gd", OUT / "spares.json")
+    g = result(OUT / "spares.json")
+    check("Evan kills nobody", g.get("bad") == [] and g.get("checks", 0) > 60, f"{g.get('checks')} checks {g.get('bad') or ''}"[:900])
 
     godot("controls.gd", OUT / "controls.json")
     g = result(OUT / "controls.json")
