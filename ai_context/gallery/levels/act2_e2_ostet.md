@@ -2,7 +2,37 @@
 
 `act2_e2_ostet` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e2_ostet.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18212003711)** (10.8 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244945356)** (10.8 MB, until 29 Jan 2027)
+
+<a id="act2-e2-ostet-e2-camp"></a>
+
+## Second Camp: clearing
+
+Room `e2_camp` · changed 30 Dec 2026
+
+On arrival
+
+![Second Camp: clearing, On arrival](../thumbs/act2_e2_ostet/e2_camp.webp)
+
+<details><summary>Whole room</summary>
+
+![Second Camp: clearing, whole room](../../previews/rooms/act2_e2_ostet__e2_camp.webp)
+
+</details>
+
+<a id="act2-e2-ostet-e2-camp-cinematic-cine-a2-e2-arrival"></a>
+
+### E2: arrival
+
+Cinematic `cine_a2_e2_arrival` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![E2: arrival, Cinematic 1/2](../thumbs/act2_e2_ostet/cinematic--cine_a2_e2_arrival--1.webp)
+
+Cinematic 2/2
+
+![E2: arrival, Cinematic 2/2](../thumbs/act2_e2_ostet/cinematic--cine_a2_e2_arrival--2.webp)
 
 <a id="act2-e2-ostet-e2-relay"></a>
 
@@ -29,36 +59,6 @@ Encounter `e2_relay_guards` · changed 29 Dec 2026
 Encounter
 
 ![e2_relay_guards (archer, spearman, swordsman), Encounter](../thumbs/act2_e2_ostet/encounter--e2_relay_guards.webp)
-
-<a id="act2-e2-ostet-e2-camp"></a>
-
-## Second Camp: clearing
-
-Room `e2_camp` · changed 26 Dec 2026
-
-On arrival
-
-![Second Camp: clearing, On arrival](../thumbs/act2_e2_ostet/e2_camp.webp)
-
-<details><summary>Whole room</summary>
-
-![Second Camp: clearing, whole room](../../previews/rooms/act2_e2_ostet__e2_camp.webp)
-
-</details>
-
-<a id="act2-e2-ostet-e2-camp-cinematic-cine-a2-e2-arrival"></a>
-
-### E2: arrival
-
-Cinematic `cine_a2_e2_arrival` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![E2: arrival, Cinematic 1/2](../thumbs/act2_e2_ostet/cinematic--cine_a2_e2_arrival--1.webp)
-
-Cinematic 2/2
-
-![E2: arrival, Cinematic 2/2](../thumbs/act2_e2_ostet/cinematic--cine_a2_e2_arrival--2.webp)
 
 <a id="act2-e2-ostet-e2-living"></a>
 

@@ -2,13 +2,13 @@
 
 `act2_a2_calais` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a2_calais.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17928608740)** (10.7 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244945328)** (10.7 MB, until 29 Jan 2027)
 
 <a id="act2-a2-calais-a2-junction"></a>
 
 ## Woodland junction
 
-Room `a2_junction` · changed 26 Dec 2026
+Room `a2_junction` · changed 30 Dec 2026
 
 On arrival
 

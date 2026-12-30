@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.07 · engine key: `act2_couronne_streets` · master: `content/levels/act2_couronne_streets/act2_couronne_streets.level.json`
 
-Party: evan · start: cs_gate · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-29: finished scenes of 2.11 to 2.13, 4 rooms; missing: guards, pilgrims, Rainoc, Mays, Couronne sets; author review pending; design/levels/act2/FINISHED.md
+Party: evan · start: cs_gate · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-29: finished scenes of 2.11 to 2.13, 4 rooms; missing: guards, pilgrims, Mays, Couronne sets; author review pending; design/levels/act2/FINISHED.md
 
 **Summary:** Evan and Emera slip in with the pilgrims, lose their only way out to a pickpocket, catch him, and make enemies of the city guard. Above the city Sophetia is too late.
 
@@ -19,7 +19,7 @@ Preview: `ai_context/previews/scenes/act2_couronne_streets.webp` (all rooms); pe
 | `cs_gate` | Pilgrim gate | 1400×360 | emera, civ_ardenne_03, civ_ardenne_08, civ_ardenne_05, civ_ardenne_11, civ_ardenne_01 | cs_docks | 20/1 |  |  |
 | `cs_docks` | Couronne docks | 1400×360 | crew_old, veraken, crew_cap, civ_calais_03 | cs_gate, cs_alley | 19/3 |  |  |
 | `cs_alley` | Slum alleys | 1300×360 | veraken, civ_ardenne_09, civ_ardenne_04 | cs_docks | 20/4 |  |  |
-| `cs_ruin` | The burned temple above the city | 1000×360 | sophetia, sophetia, sophetia, sophetia, haven_warlock_coat, haven_warlock_coat, haven_warlock_coat |  | 16/2 | cinematic |  |
+| `cs_ruin` | The burned temple above the city | 1000×360 | sophetia, sophetia, sophetia, sophetia, rainoc, haven_warlock_coat, haven_warlock_coat |  | 16/2 | cinematic |  |
 
 
 ## Runtime art loaded for this level (57.37 MB on disk, plus shared boot art)
@@ -48,7 +48,7 @@ Preview: `ai_context/previews/scenes/act2_couronne_streets.webp` (all rooms); pe
 | `art/rooms/tulio_ship/couronne_harbor.webp` | 2172×724 | 2.33 | not_recorded |
 
 
-Cinematic rooms (extra, decoded only while shown): `cs_ruin` +14.46 MB
+Cinematic rooms (extra, decoded only while shown): `cs_ruin` +17.01 MB
 
 
 ## Environment kits
@@ -88,7 +88,7 @@ Cinematic rooms (extra, decoded only while shown): `cs_ruin` +14.46 MB
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_warlock_coat`, `sophetia`, `veraken`
+`emera`, `evan`, `haven_warlock_coat`, `rainoc`, `sophetia`, `veraken`
 
 ## Retrieval
 

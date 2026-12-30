@@ -2,13 +2,13 @@
 
 `act2_s5_monte` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s5_monte.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18212362546)** (9.2 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243143819)** (9.2 MB, until 29 Jan 2027)
 
 <a id="act2-s5-monte-s5-quarters"></a>
 
 ## Companions' quarters
 
-Room `s5_quarters` · changed 29 Dec 2026
+Room `s5_quarters` · changed 30 Dec 2026
 
 On arrival
 
@@ -24,7 +24,7 @@ On arrival
 
 ### S5: What she owes him
 
-Cinematic `cine_a2_s5_q1_invite` · changed 26 Dec 2026
+Cinematic `cine_a2_s5_q1_invite` · changed 30 Dec 2026
 
 Cinematic 1/2
 
@@ -33,6 +33,54 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![S5: What she owes him, Cinematic 2/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q1_invite--2.webp)
+
+<a id="act2-s5-monte-s5-command"></a>
+
+## Command tent
+
+Room `s5_command` · changed 26 Dec 2026
+
+On arrival
+
+![Command tent, On arrival](../thumbs/act2_s5_monte/s5_command.webp)
+
+<details><summary>Whole room</summary>
+
+![Command tent, whole room](../../previews/rooms/act2_s5_monte__s5_command.webp)
+
+</details>
+
+<a id="act2-s5-monte-s5-command-cinematic-cine-a2-s5-q5-map"></a>
+
+### S5: The map table
+
+Cinematic `cine_a2_s5_q5_map` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![S5: The map table, Cinematic 1/3](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_map--1.webp)
+
+Cinematic 2/3
+
+![S5: The map table, Cinematic 2/3](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_map--2.webp)
+
+Cinematic 3/3
+
+![S5: The map table, Cinematic 3/3](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_map--3.webp)
+
+<a id="act2-s5-monte-s5-command-cinematic-cine-a2-s5-q5-ride"></a>
+
+### S5: Kantsville
+
+Cinematic `cine_a2_s5_q5_ride` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![S5: Kantsville, Cinematic 1/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_ride--1.webp)
+
+Cinematic 2/2
+
+![S5: Kantsville, Cinematic 2/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_ride--2.webp)
 
 <a id="act2-s5-monte-s5-hills"></a>
 
@@ -121,54 +169,6 @@ On arrival
 ![Research tent, whole room](../../previews/rooms/act2_s5_monte__s5_research.webp)
 
 </details>
-
-<a id="act2-s5-monte-s5-command"></a>
-
-## Command tent
-
-Room `s5_command` · changed 26 Dec 2026
-
-On arrival
-
-![Command tent, On arrival](../thumbs/act2_s5_monte/s5_command.webp)
-
-<details><summary>Whole room</summary>
-
-![Command tent, whole room](../../previews/rooms/act2_s5_monte__s5_command.webp)
-
-</details>
-
-<a id="act2-s5-monte-s5-command-cinematic-cine-a2-s5-q5-map"></a>
-
-### S5: The map table
-
-Cinematic `cine_a2_s5_q5_map` · changed 26 Dec 2026
-
-Cinematic 1/3
-
-![S5: The map table, Cinematic 1/3](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_map--1.webp)
-
-Cinematic 2/3
-
-![S5: The map table, Cinematic 2/3](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_map--2.webp)
-
-Cinematic 3/3
-
-![S5: The map table, Cinematic 3/3](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_map--3.webp)
-
-<a id="act2-s5-monte-s5-command-cinematic-cine-a2-s5-q5-ride"></a>
-
-### S5: Kantsville
-
-Cinematic `cine_a2_s5_q5_ride` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![S5: Kantsville, Cinematic 1/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_ride--1.webp)
-
-Cinematic 2/2
-
-![S5: Kantsville, Cinematic 2/2](../thumbs/act2_s5_monte/cinematic--cine_a2_s5_q5_ride--2.webp)
 
 <a id="act2-s5-monte-s5-ridge"></a>
 

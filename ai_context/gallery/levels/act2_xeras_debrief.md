@@ -2,17 +2,21 @@
 
 `act2_xeras_debrief` · [← all levels](../README.md) · [scene notes](../../scenes/act2_xeras_debrief.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158032776)** (0.6 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243178648)** (2.3 MB, until 29 Jan 2027)
 
 <a id="act2-xeras-debrief-xd-chamber"></a>
 
 ## A chamber over the clouds
 
-Room `xd_chamber` · changed 29 Dec 2026
+Room `xd_chamber` · changed 30 Dec 2026
 
 On arrival
 
 ![A chamber over the clouds, On arrival](../thumbs/act2_xeras_debrief/xd_chamber.webp)
+
+Later state
+
+![A chamber over the clouds, Later state](../thumbs/act2_xeras_debrief/xd_chamber--later.webp)
 
 <details><summary>Whole room</summary>
 
@@ -24,7 +28,7 @@ On arrival
 
 ### 2.03: another drink
 
-Cinematic `cine_a2_xd_arrival` · changed 29 Dec 2026
+Cinematic `cine_a2_xd_arrival` · changed 30 Dec 2026
 
 Cinematic 1/3
 
@@ -42,7 +46,7 @@ Cinematic 3/3
 
 ### 2.03: what it was for
 
-Cinematic `cine_a2_xd_truth` · changed 29 Dec 2026
+Cinematic `cine_a2_xd_truth` · changed 30 Dec 2026
 
 Cinematic 1/3
 
@@ -55,3 +59,17 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![2.03: what it was for, Cinematic 3/3](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_truth--3.webp)
+
+<a id="act2-xeras-debrief-xd-chamber-cinematic-cine-a2-xd-window"></a>
+
+### 2.03: the window
+
+Cinematic `cine_a2_xd_window` · changed 30 Dec 2026
+
+Cinematic 1/2
+
+![2.03: the window, Cinematic 1/2](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_window--1.webp)
+
+Cinematic 2/2
+
+![2.03: the window, Cinematic 2/2](../thumbs/act2_xeras_debrief/cinematic--cine_a2_xd_window--2.webp)

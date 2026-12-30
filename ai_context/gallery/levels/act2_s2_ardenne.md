@@ -2,13 +2,13 @@
 
 `act2_s2_ardenne` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s2_ardenne.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18211583214)** (6.4 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244885428)** (6.4 MB, until 29 Jan 2027)
 
 <a id="act2-s2-ardenne-s2-market"></a>
 
 ## Ardenne market
 
-Room `s2_market` · changed 29 Dec 2026
+Room `s2_market` · changed 30 Dec 2026
 
 On arrival
 

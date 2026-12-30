@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_a3_geralt_manor.webp` (all rooms); per
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `a3_hall` | Manor: entrance hall | 1200×360 |  | a3_living, a3_wing, a3_grounds | 2/2 |  |  |
+| `a3_hall` | Manor: entrance hall | 1200×360 | yarth | a3_living, a3_wing, a3_grounds | 1/1 |  |  |
 | `a3_living` | Manor: living quarters | 900×360 | rose | a3_hall, a3_storage | 15/5 |  |  |
 | `a3_storage` | Manor: storage | 800×360 |  | a3_living | 1/1 |  |  |
 | `a3_wing` | Manor: sealed wing | 1200×360 |  | a3_hall | 5/5 |  |  |
@@ -27,7 +27,7 @@ Preview: `ai_context/previews/scenes/act2_a3_geralt_manor.webp` (all rooms); per
 | `a3_village` | Hidden community | 1400×360 | civ_ardenne_01, civ_ardenne_03, civ_ardenne_06, civ_ardenne_08 | a3_junction | 11/5 |  |  |
 
 
-## Runtime art loaded for this level (48.54 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (49.31 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -49,6 +49,7 @@ Preview: `ai_context/previews/scenes/act2_a3_geralt_manor.webp` (all rooms); per
 | `art/atlases/prototype/wld_trees_kit_atlas.webp` | 4072×1043 | 4.36 | not_recorded |
 | `art/atlases/prototype/wld_undergrowth_kit_atlas.webp` | 4092×536 | 2.39 | not_recorded |
 | `art/atlases/prototype/wld_water_kit_atlas.webp` | 3947×390 | 1.45 | not_recorded |
+| `art/atlases/prototype/yarth_cast_atlas.webp` | 3456×1632 | 0.77 | not_recorded |
 
 
 ## Environment kits
@@ -93,7 +94,7 @@ Preview: `ai_context/previews/scenes/act2_a3_geralt_manor.webp` (all rooms); per
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `rose`
+`alex`, `rose`, `yarth`
 
 ## Retrieval
 

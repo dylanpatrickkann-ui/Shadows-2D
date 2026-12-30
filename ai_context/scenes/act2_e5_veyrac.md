@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_e5_veyrac.webp` (all rooms); per room 
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `e5_camp` | Fifth Camp: clearing | 1300×360 | haven_warlock_coat, haven_officer, haven_red_eyed_guard | e5_veyrac, e5_living, e5_tent, e5_field, e5_woods | 19/3 |  |  |
+| `e5_camp` | Fifth Camp: clearing | 1300×360 | rainoc, haven_officer, haven_red_eyed_guard | e5_veyrac, e5_living, e5_tent, e5_field, e5_woods | 19/3 |  |  |
 | `e5_living` | Living quarters | 1100×360 | emera, veraken | e5_camp | 12/6 |  |  |
 | `e5_tent` | Mays's tent | 760×360 | haven_red_eyed_guard | e5_camp | 0/1 |  |  |
 | `e5_veyrac` | Veyrac | 1600×360 |  | e5_camp, e5_school, e5_empty | 6/0 |  |  |
@@ -27,7 +27,7 @@ Preview: `ai_context/previews/scenes/act2_e5_veyrac.webp` (all rooms); per room 
 | `e5_road` | The road | 1400×360 |  | e5_woods | 11/3 |  |  |
 
 
-## Runtime art loaded for this level (59.52 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (60.79 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -45,6 +45,7 @@ Preview: `ai_context/previews/scenes/act2_e5_veyrac.webp` (all rooms); per room 
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 3547×276 | 0.82 | not_recorded |
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/rainoc_cast_atlas.webp` | 3744×1280 | 1.27 | not_recorded |
 | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
@@ -103,7 +104,7 @@ Preview: `ai_context/previews/scenes/act2_e5_veyrac.webp` (all rooms); per room 
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_officer`, `haven_red_eyed_guard`, `haven_warlock_coat`, `veraken`
+`emera`, `evan`, `haven_officer`, `haven_red_eyed_guard`, `rainoc`, `veraken`
 
 ## Retrieval
 

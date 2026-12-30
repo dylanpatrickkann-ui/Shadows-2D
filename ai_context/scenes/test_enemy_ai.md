@@ -21,11 +21,12 @@ Preview: `ai_context/previews/scenes/test_enemy_ai.webp` (all rooms); per room `
 | `ai_pen` | Bestiary pen | 1700×360 |  | ai_yard | 1/5 |  |  |
 
 
-## Runtime art loaded for this level (1.57 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (2.34 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
+| `art/atlases/prototype/yarth_cast_atlas.webp` | 3456×1632 | 0.77 | not_recorded |
 
 
 ## Environment kits

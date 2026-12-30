@@ -2,13 +2,13 @@
 
 `act2_a3_geralt_manor` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a3_geralt_manor.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17927739845)** (9.1 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243712432)** (9.0 MB, until 29 Jan 2027)
 
 <a id="act2-a3-geralt-manor-a3-hall"></a>
 
 ## Manor: entrance hall
 
-Room `a3_hall` · changed 26 Dec 2026
+Room `a3_hall` · changed 30 Dec 2026
 
 On arrival
 

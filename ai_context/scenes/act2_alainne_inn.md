@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.08 · engine key: `act2_alainne_inn` · master: `content/levels/act2_alainne_inn/act2_alainne_inn.level.json`
 
-Party: alex · start: ai_room · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-29: finished scenes of 2.14, 1 room; missing: Rose asleep, Yarth; author review pending; design/levels/act2/FINISHED.md
+Party: alex · start: ai_room · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-29: finished scenes of 2.14, 1 room; missing: Rose asleep; author review pending; design/levels/act2/FINISHED.md
 
 **Summary:** A red moon, a feverish pilot, and the truth about Project Seven.
 
@@ -16,10 +16,10 @@ Preview: `ai_context/previews/scenes/act2_alainne_inn.webp` (all rooms); per roo
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `ai_room` | Alainne: inn room, night | 700×360 | rose_fpw |  | 18/4 |  |  |
+| `ai_room` | Alainne: inn room, night | 700×360 | rose_fpw, yarth |  | 17/4 |  |  |
 
 
-## Runtime art loaded for this level (20.1 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (20.87 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -29,6 +29,7 @@ Preview: `ai_context/previews/scenes/act2_alainne_inn.webp` (all rooms); per roo
 | `art/atlases/prototype/imp_set_interior_kit_atlas.webp` | 3793×809 | 2.55 | not_recorded |
 | `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 3909×1144 | 4.11 | not_recorded |
 | `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 4081×1919 | 5.3 | not_recorded |
+| `art/atlases/prototype/yarth_cast_atlas.webp` | 3456×1632 | 0.77 | not_recorded |
 
 
 ## Environment kits
@@ -53,7 +54,7 @@ Preview: `ai_context/previews/scenes/act2_alainne_inn.webp` (all rooms); per roo
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `rose`
+`alex`, `rose`, `yarth`
 
 ## Retrieval
 

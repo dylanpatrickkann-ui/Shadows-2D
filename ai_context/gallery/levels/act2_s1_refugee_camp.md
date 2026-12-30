@@ -2,7 +2,7 @@
 
 `act2_s1_refugee_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s1_refugee_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52739218333/artifacts/18235883249)** (7.3 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243158857)** (7.3 MB, until 29 Jan 2027)
 
 <a id="act2-s1-refugee-camp-s1-camp"></a>
 

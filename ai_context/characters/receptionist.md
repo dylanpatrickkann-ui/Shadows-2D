@@ -2,7 +2,7 @@
 
 Kind: npc · master: `content/npcs/receptionist.npc.json` · speaker: `receptionist`
 
-Levels: act2_xeras_debrief, level5_the_study, level6_infiltration · spoken lines: 5
+Levels: level5_the_study, level6_infiltration · spoken lines: 5
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/receptionist.webp`
 

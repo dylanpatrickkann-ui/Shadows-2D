@@ -2,7 +2,23 @@
 
 `act2_e4_fourth_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e4_fourth_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18212287944)** (8.5 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244231530)** (8.5 MB, until 29 Jan 2027)
+
+<a id="act2-e4-fourth-camp-e4-camp"></a>
+
+## Fourth Camp: clearing
+
+Room `e4_camp` · changed 30 Dec 2026
+
+On arrival
+
+![Fourth Camp: clearing, On arrival](../thumbs/act2_e4_fourth_camp/e4_camp.webp)
+
+<details><summary>Whole room</summary>
+
+![Fourth Camp: clearing, whole room](../../previews/rooms/act2_e4_fourth_camp__e4_camp.webp)
+
+</details>
 
 <a id="act2-e4-fourth-camp-e4-trail"></a>
 
@@ -47,22 +63,6 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E4: A snap in the trees, Cinematic 2/2](../thumbs/act2_e4_fourth_camp/cinematic--cine_a2_e4_q0_deer--2.webp)
-
-<a id="act2-e4-fourth-camp-e4-camp"></a>
-
-## Fourth Camp: clearing
-
-Room `e4_camp` · changed 26 Dec 2026
-
-On arrival
-
-![Fourth Camp: clearing, On arrival](../thumbs/act2_e4_fourth_camp/e4_camp.webp)
-
-<details><summary>Whole room</summary>
-
-![Fourth Camp: clearing, whole room](../../previews/rooms/act2_e4_fourth_camp__e4_camp.webp)
-
-</details>
 
 <a id="act2-e4-fourth-camp-e4-living"></a>
 

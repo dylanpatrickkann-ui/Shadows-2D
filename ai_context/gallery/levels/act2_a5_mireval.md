@@ -2,13 +2,13 @@
 
 `act2_a5_mireval` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a5_mireval.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52420876337/artifacts/18103575902)** (7.2 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18242704703)** (7.2 MB, until 29 Jan 2027)
 
 <a id="act2-a5-mireval-a5-trails"></a>
 
 ## Countryside trails
 
-Room `a5_trails` · changed 26 Dec 2026
+Room `a5_trails` · changed 30 Dec 2026
 
 On arrival
 

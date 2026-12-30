@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_s4_valcroix.webp` (all rooms); per roo
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `s4_market` | Valcroix market | 1800×360 | civ_calais_02, civ_ardenne_08, civ_calais_08 | s4_memorial, s4_records, s4_hospital, s4_streets, s4_country | 7/1 |  |  |
+| `s4_market` | Valcroix market | 1800×360 | tulio, gretta, civ_calais_08 | s4_memorial, s4_records, s4_hospital, s4_streets, s4_country | 7/1 |  |  |
 | `s4_memorial` | Victory memorial | 1100×360 | civ_ardenne_10 | s4_market | 10/2 |  |  |
 | `s4_records` | Command and records | 900×360 | civ_ardenne_03 | s4_market | 10/5 |  |  |
 | `s4_hospital` | Medical centre | 1200×360 | civ_ardenne_01, haven_enlisted_guard | s4_market | 11/2 |  |  |
@@ -30,10 +30,11 @@ Preview: `ai_context/previews/scenes/act2_s4_valcroix.webp` (all rooms); per roo
 | `s4_h_victory` | Fifteen years ago: victory | 1200×360 |  |  | 25/2 |  |  |
 
 
-## Runtime art loaded for this level (76.73 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (81.01 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/gretta_cast_atlas.webp` | 3744×1680 | 2.07 | not_recorded |
 | `art/atlases/prototype/haven_military_cast_atlas.webp` | 4032×2688 | 1.53 | not_recorded |
 | `art/atlases/prototype/haven_street_kit_atlas.webp` | 4059×1006 | 3.61 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
@@ -55,6 +56,7 @@ Preview: `ai_context/previews/scenes/act2_s4_valcroix.webp` (all rooms); per roo
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
+| `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 | `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
@@ -116,7 +118,7 @@ Preview: `ai_context/previews/scenes/act2_s4_valcroix.webp` (all rooms); per roo
 
 ## Characters (packs in `ai_context/characters/`)
 
-`haven_enlisted_guard`, `sophetia`
+`gretta`, `haven_enlisted_guard`, `sophetia`, `tulio`
 
 ## Retrieval
 

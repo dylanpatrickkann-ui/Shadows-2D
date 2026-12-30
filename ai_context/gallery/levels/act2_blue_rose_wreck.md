@@ -2,7 +2,7 @@
 
 `act2_blue_rose_wreck` · [← all levels](../README.md) · [scene notes](../../scenes/act2_blue_rose_wreck.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18210929652)** (2.4 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243742520)** (2.4 MB, until 29 Jan 2027)
 
 <a id="act2-blue-rose-wreck-bw-overlook"></a>
 

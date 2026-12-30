@@ -16,9 +16,9 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `e1_road` | Forest road | 1300×360 | emera, veraken, civ_calais_04, civ_ardenne_02, civ_ostet_03, haven_warlock_coat | e1_camp | 11/3 |  |  |
-| `e1_camp` | First Camp: clearing | 1300×360 | haven_warlock_coat, haven_officer, haven_warlock_coat, haven_enlisted_guard, emera, veraken | e1_ground, e1_living, e1_fork | 16/3 |  |  |
-| `e1_ground` | Training ground | 1200×360 | haven_warlock_coat | e1_camp | 12/5 |  |  |
+| `e1_road` | Forest road | 1300×360 | emera, veraken, civ_calais_04, civ_ardenne_02, civ_ostet_03, rainoc | e1_camp | 11/3 |  |  |
+| `e1_camp` | First Camp: clearing | 1300×360 | rainoc, haven_officer, haven_warlock_coat, haven_enlisted_guard, emera, veraken | e1_ground, e1_living, e1_fork | 16/3 |  |  |
+| `e1_ground` | Training ground | 1200×360 | rainoc | e1_camp | 12/5 |  |  |
 | `e1_living` | Living quarters | 1000×360 | emera, veraken | e1_camp | 13/3 |  |  |
 | `e1_fork` | Woodland fork | 1100×360 |  | e1_camp, e1_wreck, e1_grove, e1_outskirts | 11/0 |  |  |
 | `e1_wreck` | Downed drone | 1300×360 |  | e1_fork | 14/4 |  |  |
@@ -28,7 +28,7 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 | `e1_temple` | Abandoned temple | 1000×360 |  | e1_streets | 3/5 |  |  |
 
 
-## Runtime art loaded for this level (70.43 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (72.98 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -49,6 +49,8 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/rainoc_blades_cast_atlas.webp` | 3920×1760 | 1.28 | not_recorded |
+| `art/atlases/prototype/rainoc_cast_atlas.webp` | 3744×1280 | 1.27 | not_recorded |
 | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
@@ -101,7 +103,7 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_enlisted_guard`, `haven_officer`, `haven_warlock_coat`, `veraken`
+`emera`, `evan`, `haven_enlisted_guard`, `haven_officer`, `haven_warlock_coat`, `rainoc`, `veraken`
 
 ## Retrieval
 

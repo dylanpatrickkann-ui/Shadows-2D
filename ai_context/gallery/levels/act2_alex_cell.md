@@ -2,13 +2,13 @@
 
 `act2_alex_cell` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alex_cell.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52573281165/artifacts/18167446614)** (2.9 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243607755)** (4.5 MB, until 29 Jan 2027)
 
 <a id="act2-alex-cell-ac-church"></a>
 
 ## A church in Couronne
 
-Room `ac_church` · changed 29 Dec 2026
+Room `ac_church` · changed 30 Dec 2026
 
 <details><summary>Whole room</summary>
 
@@ -20,7 +20,7 @@ Room `ac_church` · changed 29 Dec 2026
 
 ### 2.04: Couronne
 
-Cinematic `cine_a2_ac_church` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_church` · changed 30 Dec 2026
 
 Cinematic 1/3
 
@@ -38,7 +38,7 @@ Cinematic 3/3
 
 ## A private chamber
 
-Room `ac_cell` · changed 29 Dec 2026
+Room `ac_cell` · changed 30 Dec 2026
 
 On arrival
 
@@ -58,7 +58,7 @@ Later state
 
 ### 2.05: the mirror
 
-Cinematic `cine_a2_ac_mirror` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_mirror` · changed 30 Dec 2026
 
 Cinematic 1/3
 
@@ -76,7 +76,7 @@ Cinematic 3/3
 
 ### 2.05: the pact
 
-Cinematic `cine_a2_ac_pact` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_pact` · changed 30 Dec 2026
 
 Cinematic 1/3
 
@@ -94,7 +94,7 @@ Cinematic 3/3
 
 ### 2.05: all places are one
 
-Cinematic `cine_a2_ac_step` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_step` · changed 30 Dec 2026
 
 Cinematic 1/2
 
@@ -108,7 +108,7 @@ Cinematic 2/2
 
 ### 2.05: No Tepal Yarth
 
-Cinematic `cine_a2_ac_summon` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_summon` · changed 30 Dec 2026
 
 Cinematic 1/3
 
@@ -126,7 +126,7 @@ Cinematic 3/3
 
 ### 2.05: no hero
 
-Cinematic `cine_a2_ac_wall` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_wall` · changed 30 Dec 2026
 
 Cinematic 1/3
 
@@ -144,7 +144,7 @@ Cinematic 3/3
 
 ## The skatepark
 
-Room `ac_skatepark` · changed 29 Dec 2026
+Room `ac_skatepark` · changed 30 Dec 2026
 
 On arrival
 
@@ -160,21 +160,25 @@ On arrival
 
 ### 2.05: lesson one
 
-Cinematic `cine_a2_ac_lesson` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_lesson` · changed 30 Dec 2026
 
-Cinematic 1/2
+Cinematic 1/3
 
-![2.05: lesson one, Cinematic 1/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_lesson--1.webp)
+![2.05: lesson one, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_lesson--1.webp)
 
-Cinematic 2/2
+Cinematic 2/3
 
-![2.05: lesson one, Cinematic 2/2](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_lesson--2.webp)
+![2.05: lesson one, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_lesson--2.webp)
+
+Cinematic 3/3
+
+![2.05: lesson one, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_lesson--3.webp)
 
 <a id="act2-alex-cell-ac-skatepark-cinematic-cine-a2-ac-pilot"></a>
 
 ### 2.05: a pilot
 
-Cinematic `cine_a2_ac_pilot` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_pilot` · changed 30 Dec 2026
 
 Cinematic 1/3
 
@@ -192,7 +196,7 @@ Cinematic 3/3
 
 ## Rose's room
 
-Room `ac_roserm` · changed 29 Dec 2026
+Room `ac_roserm` · changed 30 Dec 2026
 
 On arrival
 
@@ -208,7 +212,7 @@ On arrival
 
 ### 2.06: like a hawk
 
-Cinematic `cine_a2_ac_rescue` · changed 29 Dec 2026
+Cinematic `cine_a2_ac_rescue` · changed 30 Dec 2026
 
 Cinematic 1/3
 

@@ -2,7 +2,37 @@
 
 `act2_e5_veyrac` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e5_veyrac.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52555086959/artifacts/18158058605)** (14.8 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18242709721)** (14.8 MB, until 29 Jan 2027)
+
+<a id="act2-e5-veyrac-e5-camp"></a>
+
+## Fifth Camp: clearing
+
+Room `e5_camp` · changed 30 Dec 2026
+
+On arrival
+
+![Fifth Camp: clearing, On arrival](../thumbs/act2_e5_veyrac/e5_camp.webp)
+
+<details><summary>Whole room</summary>
+
+![Fifth Camp: clearing, whole room](../../previews/rooms/act2_e5_veyrac__e5_camp.webp)
+
+</details>
+
+<a id="act2-e5-veyrac-e5-camp-cinematic-cine-a2-e5-arrival"></a>
+
+### E5: arrival
+
+Cinematic `cine_a2_e5_arrival` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![E5: arrival, Cinematic 1/2](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_arrival--1.webp)
+
+Cinematic 2/2
+
+![E5: arrival, Cinematic 2/2](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_arrival--2.webp)
 
 <a id="act2-e5-veyrac-e5-field"></a>
 
@@ -65,36 +95,6 @@ Encounter `e5_q2_party` · changed 29 Dec 2026
 Encounter
 
 ![e5_q2_party (archer, spearman, swordsman), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q2_party.webp)
-
-<a id="act2-e5-veyrac-e5-camp"></a>
-
-## Fifth Camp: clearing
-
-Room `e5_camp` · changed 26 Dec 2026
-
-On arrival
-
-![Fifth Camp: clearing, On arrival](../thumbs/act2_e5_veyrac/e5_camp.webp)
-
-<details><summary>Whole room</summary>
-
-![Fifth Camp: clearing, whole room](../../previews/rooms/act2_e5_veyrac__e5_camp.webp)
-
-</details>
-
-<a id="act2-e5-veyrac-e5-camp-cinematic-cine-a2-e5-arrival"></a>
-
-### E5: arrival
-
-Cinematic `cine_a2_e5_arrival` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![E5: arrival, Cinematic 1/2](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_arrival--1.webp)
-
-Cinematic 2/2
-
-![E5: arrival, Cinematic 2/2](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_arrival--2.webp)
 
 <a id="act2-e5-veyrac-e5-living"></a>
 

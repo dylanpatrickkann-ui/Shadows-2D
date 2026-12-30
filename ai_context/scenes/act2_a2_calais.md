@@ -20,7 +20,7 @@ Preview: `ai_context/previews/scenes/act2_a2_calais.webp` (all rooms); per room 
 | `a2_inn` | Calais inn: common room | 800×360 | civ_calais_01 | a2_room, a2_market | 11/0 |  |  |
 | `a2_market` | Calais market | 1800×360 | civ_calais_07, civ_calais_08 | a2_inn, a2_fields, a2_junction, a2_cottage | 6/0 |  |  |
 | `a2_fields` | Shepherd's fields | 1500×360 | civ_calais_04 | a2_market | 11/6 |  |  |
-| `a2_junction` | Woodland junction | 1100×360 |  | a2_market, a2_cache, a2_predator, a2_smugglers | 13/4 |  |  |
+| `a2_junction` | Woodland junction | 1100×360 | yarth | a2_market, a2_cache, a2_predator, a2_smugglers | 12/3 |  |  |
 | `a2_cache` | Bandit camp | 1300×360 |  | a2_junction | 6/2 |  |  |
 | `a2_predator` | Predator woods | 1400×360 |  | a2_junction | 13/4 |  |  |
 | `a2_smugglers` | Smugglers' hideout | 1400×360 |  | a2_junction, a2_market | 3/4 |  |  |
@@ -28,7 +28,7 @@ Preview: `ai_context/previews/scenes/act2_a2_calais.webp` (all rooms); per room 
 | `a2_ground` | Elemental grounds | 1300×360 |  | a2_cottage | 13/3 |  |  |
 
 
-## Runtime art loaded for this level (55.46 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (56.23 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -53,6 +53,7 @@ Preview: `ai_context/previews/scenes/act2_a2_calais.webp` (all rooms); per room 
 | `art/atlases/prototype/wld_trees_kit_atlas.webp` | 4072×1043 | 4.36 | not_recorded |
 | `art/atlases/prototype/wld_undergrowth_kit_atlas.webp` | 4092×536 | 2.39 | not_recorded |
 | `art/atlases/prototype/wld_water_kit_atlas.webp` | 3947×390 | 1.45 | not_recorded |
+| `art/atlases/prototype/yarth_cast_atlas.webp` | 3456×1632 | 0.77 | not_recorded |
 
 
 ## Environment kits
@@ -100,7 +101,7 @@ Preview: `ai_context/previews/scenes/act2_a2_calais.webp` (all rooms); per room 
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `rose`
+`alex`, `rose`, `yarth`
 
 ## Retrieval
 

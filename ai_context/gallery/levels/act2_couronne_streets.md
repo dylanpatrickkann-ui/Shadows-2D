@@ -2,7 +2,55 @@
 
 `act2_couronne_streets` · [← all levels](../README.md) · [scene notes](../../scenes/act2_couronne_streets.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18211703023)** (9.0 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244825564)** (9.0 MB, until 29 Jan 2027)
+
+<a id="act2-couronne-streets-cs-ruin"></a>
+
+## The burned temple above the city
+
+Room `cs_ruin` · changed 30 Dec 2026
+
+<details><summary>Whole room</summary>
+
+![The burned temple above the city, whole room](../../previews/rooms/act2_couronne_streets__cs_ruin.webp)
+
+</details>
+
+<a id="act2-couronne-streets-cs-ruin-cinematic-cine-a2-cs-thief-ritual"></a>
+
+### 2.12: old wounds
+
+Cinematic `cine_a2_cs_thief_ritual` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![2.12: old wounds, Cinematic 1/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_ritual--1.webp)
+
+Cinematic 2/3
+
+![2.12: old wounds, Cinematic 2/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_ritual--2.webp)
+
+Cinematic 3/3
+
+![2.12: old wounds, Cinematic 3/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_ritual--3.webp)
+
+<a id="act2-couronne-streets-cs-ruin-cinematic-cine-a2-cs-thief-summoning"></a>
+
+### 2.13: and in They poured
+
+Cinematic `cine_a2_cs_thief_summoning` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![2.13: and in They poured, Cinematic 1/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_summoning--1.webp)
+
+Cinematic 2/3
+
+![2.13: and in They poured, Cinematic 2/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_summoning--2.webp)
+
+Cinematic 3/3
+
+![2.13: and in They poured, Cinematic 3/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_summoning--3.webp)
 
 <a id="act2-couronne-streets-cs-gate"></a>
 
@@ -187,51 +235,3 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![2.11: I know where we can hide, Cinematic 3/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_run--3.webp)
-
-<a id="act2-couronne-streets-cs-ruin"></a>
-
-## The burned temple above the city
-
-Room `cs_ruin` · changed 30 Dec 2026
-
-<details><summary>Whole room</summary>
-
-![The burned temple above the city, whole room](../../previews/rooms/act2_couronne_streets__cs_ruin.webp)
-
-</details>
-
-<a id="act2-couronne-streets-cs-ruin-cinematic-cine-a2-cs-thief-ritual"></a>
-
-### 2.12: old wounds
-
-Cinematic `cine_a2_cs_thief_ritual` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![2.12: old wounds, Cinematic 1/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_ritual--1.webp)
-
-Cinematic 2/3
-
-![2.12: old wounds, Cinematic 2/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_ritual--2.webp)
-
-Cinematic 3/3
-
-![2.12: old wounds, Cinematic 3/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_ritual--3.webp)
-
-<a id="act2-couronne-streets-cs-ruin-cinematic-cine-a2-cs-thief-summoning"></a>
-
-### 2.13: and in They poured
-
-Cinematic `cine_a2_cs_thief_summoning` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![2.13: and in They poured, Cinematic 1/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_summoning--1.webp)
-
-Cinematic 2/3
-
-![2.13: and in They poured, Cinematic 2/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_summoning--2.webp)
-
-Cinematic 3/3
-
-![2.13: and in They poured, Cinematic 3/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_summoning--3.webp)

@@ -2,13 +2,13 @@
 
 `act2_s4_valcroix` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s4_valcroix.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158886060)** (13.3 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18242854435)** (13.3 MB, until 29 Jan 2027)
 
 <a id="act2-s4-valcroix-s4-market"></a>
 
 ## Valcroix market
 
-Room `s4_market` · changed 29 Dec 2026
+Room `s4_market` · changed 30 Dec 2026
 
 On arrival
 

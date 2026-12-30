@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_s3_fort_grossir.webp` (all rooms); per
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `s3_yard` | Central courtyard | 1700×360 | civ_calais_02, civ_ardenne_08, civ_ardenne_02 | s3_command, s3_barracks, s3_towers, s3_gate, s3_siege | 16/1 |  |  |
+| `s3_yard` | Central courtyard | 1700×360 | tulio, gretta, civ_ardenne_02 | s3_command, s3_barracks, s3_towers, s3_gate, s3_siege | 16/1 |  |  |
 | `s3_command` | Command quarters | 900×360 | civ_ardenne_09 | s3_yard | 6/7 |  |  |
 | `s3_barracks` | Barracks and infirmary | 1200×360 | civ_ardenne_10, civ_ardenne_05 | s3_yard, s3_tunnels | 9/0 |  |  |
 | `s3_tunnels` | Maintenance tunnels | 1300×360 |  | s3_barracks, s3_stores | 1/3 |  |  |
@@ -29,10 +29,11 @@ Preview: `ai_context/previews/scenes/act2_s3_fort_grossir.webp` (all rooms); per
 | `s3_arena` | Siege platform | 1500×360 |  |  | 12/2 |  |  |
 
 
-## Runtime art loaded for this level (43.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (47.28 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/gretta_cast_atlas.webp` | 3744×1680 | 2.07 | not_recorded |
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 3977×1440 | 5.68 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_lighting_kit_atlas.webp` | 2540×381 | 0.69 | not_recorded |
@@ -44,6 +45,7 @@ Preview: `ai_context/previews/scenes/act2_s3_fort_grossir.webp` (all rooms); per
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
+| `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 | `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
@@ -89,7 +91,7 @@ Preview: `ai_context/previews/scenes/act2_s3_fort_grossir.webp` (all rooms); per
 
 ## Characters (packs in `ai_context/characters/`)
 
-`sophetia`
+`gretta`, `sophetia`, `tulio`
 
 ## Retrieval
 

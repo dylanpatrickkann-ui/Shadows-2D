@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.02 · engine key: `act2_xeras_debrief` · master: `content/levels/act2_xeras_debrief/act2_xeras_debrief.level.json`
 
-Party: alex · start: xd_chamber · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.03, 1 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
+Party: alex · start: xd_chamber · tracker: type=level, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=2026-12-30: 2.03 with the approved chamber, attendant and Alex; author review pending; design/levels/act2/APPROVED_ART_INTEGRATION.md
 
 **Summary:** Alex waits in an opulent room over the clouds, reaches out for Evan among minds like his own, and hears from Xeras why the two of them were chosen.
 
@@ -16,18 +16,17 @@ Preview: `ai_context/previews/scenes/act2_xeras_debrief.webp` (all rooms); per r
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `xd_chamber` | A chamber over the clouds | 760×360 | receptionist, xeras |  | 13/4 |  |  |
+| `xd_chamber` | A chamber over the clouds | 427.2×360 | attendant, xeras |  | 19/4 |  |  |
 
 
-## Runtime art loaded for this level (10.83 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (4.84 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
-| `art/atlases/prototype/alex_combat_fx_atlas.webp` | 4096×676 | 1.07 | not_recorded |
-| `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 4.78 | not_recorded |
-| `art/atlases/prototype/imp_storage_kit_atlas.webp` | 3547×276 | 0.82 | not_recorded |
-| `art/atlases/prototype/medical_staff_cast_atlas.webp` | 4032×4032 | 1.97 | not_recorded |
-| `art/source/fangs_point_recovered_2026_12_19/dawn_above_the_cloud_ocean.png` | 2172×724 | 2.19 | candidate |
+| `art/atlases/prototype/ac_cast_atlas.webp` | 3780×780 | 1.01 | not_recorded |
+| `art/atlases/prototype/hx_kit_atlas.webp` | 3809×506 | 0.94 | not_recorded |
+| `art/atlases/prototype/xd_cast_atlas.webp` | 4000×780 | 0.94 | not_recorded |
+| `art/atlases/prototype/xd_kit_atlas.webp` | 4042×931 | 1.95 | not_recorded |
 
 
 ## Environment kits
@@ -35,10 +34,8 @@ Preview: `ai_context/previews/scenes/act2_xeras_debrief.webp` (all rooms); per r
 | atlas | frames | preview |
 |---|---|---|
 | `art/atlases/prototype/alex_bedroom_hd_atlas.webp` | 22 | `ai_context/previews/environments/alex_bedroom_hd_atlas.webp` |
-| `art/atlases/prototype/alex_combat_fx_atlas.webp` | 32 | `ai_context/previews/environments/alex_combat_fx_atlas.webp` |
-| `art/atlases/prototype/haven_kit_atlas.png` | 142 | `ai_context/previews/environments/haven_kit_atlas.webp` |
-| `art/atlases/prototype/imp_storage_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_storage_kit_atlas.webp` |
-| `art/atlases/prototype/interior_kit_atlas.png` | 130 | `ai_context/previews/environments/interior_kit_atlas.webp` |
+| `art/atlases/prototype/hx_kit_atlas.webp` | 16 | `ai_context/previews/environments/hx_kit_atlas.webp` |
+| `art/atlases/prototype/xd_kit_atlas.webp` | 19 | `ai_context/previews/environments/xd_kit_atlas.webp` |
 
 ## Dialogue
 
@@ -53,7 +50,7 @@ Preview: `ai_context/previews/scenes/act2_xeras_debrief.webp` (all rooms); per r
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `receptionist`, `xeras`
+`alex`, `attendant`, `xeras`
 
 ## Retrieval
 

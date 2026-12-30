@@ -2,7 +2,121 @@
 
 `act2_e1_first_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e1_first_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52739218333/artifacts/18236103264)** (15.7 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244281547)** (15.6 MB, until 29 Jan 2027)
+
+<a id="act2-e1-first-camp-e1-road"></a>
+
+## Forest road
+
+Room `e1_road` · changed 30 Dec 2026
+
+On arrival
+
+![Forest road, On arrival](../thumbs/act2_e1_first_camp/e1_road.webp)
+
+<details><summary>Whole room</summary>
+
+![Forest road, whole room](../../previews/rooms/act2_e1_first_camp__e1_road.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-road-encounter-e1-q0-patrol"></a>
+
+### e1_q0_patrol (archer, levy)
+
+Encounter `e1_q0_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![e1_q0_patrol (archer, levy), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q0_patrol.webp)
+
+<a id="act2-e1-first-camp-e1-road-cinematic-cine-a2-e1-arrival"></a>
+
+### 11: the crow has found our heralds
+
+Cinematic `cine_a2_e1_arrival` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: the crow has found our heralds, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--1.webp)
+
+Cinematic 2/3
+
+![11: the crow has found our heralds, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--2.webp)
+
+Cinematic 3/3
+
+![11: the crow has found our heralds, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--3.webp)
+
+<a id="act2-e1-first-camp-e1-road-cinematic-cine-a2-e1-q0-rainoc"></a>
+
+### 11: another warlock
+
+Cinematic `cine_a2_e1_q0_rainoc` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: another warlock, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--1.webp)
+
+Cinematic 2/3
+
+![11: another warlock, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--2.webp)
+
+Cinematic 3/3
+
+![11: another warlock, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--3.webp)
+
+<a id="act2-e1-first-camp-e1-camp"></a>
+
+## First Camp: clearing
+
+Room `e1_camp` · changed 30 Dec 2026
+
+On arrival
+
+![First Camp: clearing, On arrival](../thumbs/act2_e1_first_camp/e1_camp.webp)
+
+<details><summary>Whole room</summary>
+
+![First Camp: clearing, whole room](../../previews/rooms/act2_e1_first_camp__e1_camp.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp"></a>
+
+### 11: a consolation prize
+
+Cinematic `cine_a2_e1_q0_camp` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: a consolation prize, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--1.webp)
+
+Cinematic 2/3
+
+![11: a consolation prize, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--2.webp)
+
+Cinematic 3/3
+
+![11: a consolation prize, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--3.webp)
+
+<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk"></a>
+
+### 11: then what's stopping you?
+
+Cinematic `cine_a2_e1_q0_talk` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: then what's stopping you?, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--1.webp)
+
+Cinematic 2/3
+
+![11: then what's stopping you?, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--2.webp)
+
+Cinematic 3/3
+
+![11: then what's stopping you?, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--3.webp)
 
 <a id="act2-e1-first-camp-e1-ground"></a>
 
@@ -24,7 +138,7 @@ On arrival
 
 ### e1_q1_blindfold (rainoc_trainer)
 
-Encounter `e1_q1_blindfold` · changed 26 Dec 2026
+Encounter `e1_q1_blindfold` · changed 30 Dec 2026
 
 Encounter
 
@@ -34,7 +148,7 @@ Encounter
 
 ### e1_q1_duel (rainoc_trainer)
 
-Encounter `e1_q1_duel` · changed 26 Dec 2026
+Encounter `e1_q1_duel` · changed 30 Dec 2026
 
 Encounter
 
@@ -44,7 +158,7 @@ Encounter
 
 ### e1_q1_pebbles (rainoc_trainer)
 
-Encounter `e1_q1_pebbles` · changed 26 Dec 2026
+Encounter `e1_q1_pebbles` · changed 30 Dec 2026
 
 Encounter
 
@@ -223,120 +337,6 @@ Encounter `e1_q5_phantoms` · changed 29 Dec 2026
 Encounter
 
 ![e1_q5_phantoms (whisperer), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q5_phantoms.webp)
-
-<a id="act2-e1-first-camp-e1-road"></a>
-
-## Forest road
-
-Room `e1_road` · changed 30 Dec 2026
-
-On arrival
-
-![Forest road, On arrival](../thumbs/act2_e1_first_camp/e1_road.webp)
-
-<details><summary>Whole room</summary>
-
-![Forest road, whole room](../../previews/rooms/act2_e1_first_camp__e1_road.webp)
-
-</details>
-
-<a id="act2-e1-first-camp-e1-road-encounter-e1-q0-patrol"></a>
-
-### e1_q0_patrol (archer, levy)
-
-Encounter `e1_q0_patrol` · changed 29 Dec 2026
-
-Encounter
-
-![e1_q0_patrol (archer, levy), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q0_patrol.webp)
-
-<a id="act2-e1-first-camp-e1-road-cinematic-cine-a2-e1-arrival"></a>
-
-### 11: the crow has found our heralds
-
-Cinematic `cine_a2_e1_arrival` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![11: the crow has found our heralds, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--1.webp)
-
-Cinematic 2/3
-
-![11: the crow has found our heralds, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--2.webp)
-
-Cinematic 3/3
-
-![11: the crow has found our heralds, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_arrival--3.webp)
-
-<a id="act2-e1-first-camp-e1-road-cinematic-cine-a2-e1-q0-rainoc"></a>
-
-### 11: another warlock
-
-Cinematic `cine_a2_e1_q0_rainoc` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![11: another warlock, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--1.webp)
-
-Cinematic 2/3
-
-![11: another warlock, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--2.webp)
-
-Cinematic 3/3
-
-![11: another warlock, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--3.webp)
-
-<a id="act2-e1-first-camp-e1-camp"></a>
-
-## First Camp: clearing
-
-Room `e1_camp` · changed 30 Dec 2026
-
-On arrival
-
-![First Camp: clearing, On arrival](../thumbs/act2_e1_first_camp/e1_camp.webp)
-
-<details><summary>Whole room</summary>
-
-![First Camp: clearing, whole room](../../previews/rooms/act2_e1_first_camp__e1_camp.webp)
-
-</details>
-
-<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp"></a>
-
-### 11: a consolation prize
-
-Cinematic `cine_a2_e1_q0_camp` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![11: a consolation prize, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--1.webp)
-
-Cinematic 2/3
-
-![11: a consolation prize, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--2.webp)
-
-Cinematic 3/3
-
-![11: a consolation prize, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--3.webp)
-
-<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk"></a>
-
-### 11: then what's stopping you?
-
-Cinematic `cine_a2_e1_q0_talk` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![11: then what's stopping you?, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--1.webp)
-
-Cinematic 2/3
-
-![11: then what's stopping you?, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--2.webp)
-
-Cinematic 3/3
-
-![11: then what's stopping you?, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--3.webp)
 
 <a id="act2-e1-first-camp-e1-fork"></a>
 

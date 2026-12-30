@@ -2,6 +2,25 @@
  "format": "shadows2d.ai_animations/1",
  "_notes": "cell/anchor are atlas px; logical_cell = cell/res (the engine draws in 960x544 logical space). anims: name -> frame count. actors: shared cast atlases, actor -> {anim: frames}.",
  "atlases": {
+  "ac_cast": {
+   "key": "ac_cast",
+   "atlas": "art/atlases/prototype/ac_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#ac_cast",
+   "pixels": [3780, 780],
+   "bytes": 1011642,
+   "sha256": "11c4b6f3f34b40b3ad28cae89819c5a572d6f4b09e35b7aeb65f80b9b66023d1",
+   "cell": [420, 390],
+   "res": 5,
+   "logical_cell": [84.0, 78.0],
+   "anchor": [210, 360],
+   "cols": 9,
+   "frames": 18,
+   "anims": {},
+   "actors": {"alex_ac": {"idle": 1, "draw": 1}, "alex_crow": {"idle": 4, "ride": 3, "skate": 4}},
+   "lazy_levels": [],
+   "registry_owners": ["alex"],
+   "shared_codes": null
+  },
   "alex": {
    "key": "alex",
    "atlas": "art/atlases/prototype/alex_atlas.png",
@@ -133,6 +152,25 @@
    "actors": {"tim": {"idle": 8, "talk": 4, "grin": 1, "moon": 2, "recover": 1, "sale": 5, "sale_hold": 1, "pockets": 1, "handoff": 2}},
    "lazy_levels": ["arkham"],
    "registry_owners": ["tim"],
+   "shared_codes": null
+  },
+  "av_cast": {
+   "key": "av_cast",
+   "atlas": "art/atlases/prototype/av_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#av_cast",
+   "pixels": [3780, 1680],
+   "bytes": 1731236,
+   "sha256": "e5cc520a6aff993349ffbbb807e568d0854a113e8a434db3956458b976067e73",
+   "cell": [540, 420],
+   "res": 5,
+   "logical_cell": [108.0, 84.0],
+   "anchor": [270, 380],
+   "cols": 7,
+   "frames": 22,
+   "anims": {},
+   "actors": {"alex_av": {"idle": 1}, "alex_rose_av": {"idle": 1, "walk": 4, "stairs": 4}, "rose_av": {"idle": 1, "walk": 6, "run": 6, "sit": 1}},
+   "lazy_levels": [],
+   "registry_owners": ["rose"],
    "shared_codes": null
   },
   "chuck": {
@@ -510,7 +548,7 @@
    "cols": 7,
    "frames": 54,
    "anims": {},
-   "actors": {"alex_fpw": {"idle": 1}, "evan_fpk": {}, "rose_fpw": {"idle": 1}, "sophetia_fpk": {}},
+   "actors": {"alex_fpw": {"idle": 1}, "evan_fpk": {}, "rose_fpw": {"rest": 1, "idle": 1}, "sophetia_fpk": {}},
    "lazy_levels": [],
    "registry_owners": ["alex", "evan", "rose", "sophetia"],
    "shared_codes": null
@@ -532,6 +570,48 @@
    "actors": {"evan_fpw": {"idle": 1}, "sophetia_fpw": {"idle": 1}},
    "lazy_levels": [],
    "registry_owners": ["sophetia,evan"],
+   "shared_codes": null
+  },
+  "gretta_axe_cast": {
+   "key": "gretta_axe_cast",
+   "atlas": "art/atlases/prototype/gretta_axe_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#gretta_axe_cast",
+   "pixels": [3808, 2208],
+   "bytes": 2043564,
+   "sha256": "ca79c5b5d0d3673c1b3017ce9b51ec9569dc2a538b9e12b5228e74269a0b99e0",
+   "cell": [544, 368],
+   "res": 4,
+   "logical_cell": [136.0, 92.0],
+   "anchor": [272, 344],
+   "cols": 7,
+   "frames": 38,
+   "anims": {},
+   "actors": {"gretta_axe": {"idle": 2, "draw": 4, "cleave": 6, "chop": 6, "parry": 4, "counter": 3, "slide": 6, "invoke": 6, "wipe": 1}},
+   "lazy_levels": [],
+   "registry_owners": ["gretta"],
+   "shared_codes": null
+  },
+  "gretta_cast": {
+   "key": "gretta_cast",
+   "atlas": "art/atlases/prototype/gretta_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#gretta_cast",
+   "pixels": [3744, 1680],
+   "bytes": 2073398,
+   "sha256": "55131ce2981cd20389d49a9ffb2f86a3a0192502959be28fb832ab0f2edfd5b5",
+   "cell": [416, 336],
+   "res": 4,
+   "logical_cell": [104.0, 84.0],
+   "anchor": [208, 312],
+   "cols": 9,
+   "frames": 43,
+   "anims": {},
+   "actors": {
+    "gretta": {"idle": 6, "walk": 4, "run": 6, "talk": 4, "hurt": 3, "collapse": 4, "push": 4, "lift": 2},
+    "gretta_boy": {"catch": 3, "give_back": 2},
+    "pickpocket": {"run": 1, "idle": 1}
+   },
+   "lazy_levels": [],
+   "registry_owners": ["gretta"],
    "shared_codes": null
   },
   "guardian_hd": {
@@ -818,6 +898,30 @@
    "registry_owners": [],
    "shared_codes": null
   },
+  "hx_cast": {
+   "key": "hx_cast",
+   "atlas": "art/atlases/prototype/hx_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#hx_cast",
+   "pixels": [3680, 1950],
+   "bytes": 1999022,
+   "sha256": "5124010eac4c440a576d04e8712f1980adc6dc5f493824ce8c7f77c2f6984edd",
+   "cell": [460, 390],
+   "res": 5,
+   "logical_cell": [92.0, 78.0],
+   "anchor": [230, 360],
+   "cols": 8,
+   "frames": 36,
+   "anims": {},
+   "actors": {
+    "alex_hx": {"idle": 1, "cast": 2},
+    "alex_rose_hx": {"walk": 2, "idle": 1},
+    "guard_hx": {"idle": 1, "seized": 3},
+    "rose_hx": {"idle": 1, "walk": 6, "run": 6}
+   },
+   "lazy_levels": [],
+   "registry_owners": ["rose"],
+   "shared_codes": null
+  },
   "imperial_civilians": {
    "key": "imperial_civilians",
    "atlas": "art/atlases/prototype/imperial_civilians_atlas.webp",
@@ -1051,6 +1155,46 @@
    },
    "lazy_levels": ["party"],
    "registry_owners": [],
+   "shared_codes": null
+  },
+  "rainoc_blades_cast": {
+   "key": "rainoc_blades_cast",
+   "atlas": "art/atlases/prototype/rainoc_blades_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#rainoc_blades_cast",
+   "pixels": [3920, 1760],
+   "bytes": 1279558,
+   "sha256": "02e62a359ee3c7572a2bec5d9cd454ca4d336f2301ac535240a3d853bf43303e",
+   "cell": [560, 352],
+   "res": 4,
+   "logical_cell": [140.0, 88.0],
+   "anchor": [280, 328],
+   "cols": 7,
+   "frames": 30,
+   "anims": {},
+   "actors": {
+    "rainoc_blades": {"idle": 2, "draw": 5, "walk": 4, "slash": 4, "thrust": 3, "delayed": 3, "pebble": 6, "light_counter": 2, "hurt": 1, "staggered": 2, "strike": 6, "parry": 4, "throw": 6, "stagger": 3, "fall": 2, "recover": 2}
+   },
+   "lazy_levels": [],
+   "registry_owners": ["rainoc"],
+   "shared_codes": null
+  },
+  "rainoc_cast": {
+   "key": "rainoc_cast",
+   "atlas": "art/atlases/prototype/rainoc_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#rainoc_cast",
+   "pixels": [3744, 1280],
+   "bytes": 1271304,
+   "sha256": "1f4e884d3298d1de87b4921e1d203739f30e4736a28a197656a05a69d838759e",
+   "cell": [416, 320],
+   "res": 4,
+   "logical_cell": [104.0, 80.0],
+   "anchor": [208, 296],
+   "cols": 9,
+   "frames": 34,
+   "anims": {},
+   "actors": {"rainoc": {"idle": 4, "walk": 6, "run": 4, "dash": 4, "talk": 3, "ritual": 4, "pass_out": 5}},
+   "lazy_levels": [],
+   "registry_owners": ["rainoc"],
    "shared_codes": null
   },
   "rooftop_cine": {
@@ -1516,6 +1660,25 @@
    "registry_owners": ["pair_alex_veraken", "pair_evan_veraken", "pair_evan_veraken_drawing"],
    "shared_codes": null
   },
+  "xd_cast": {
+   "key": "xd_cast",
+   "atlas": "art/atlases/prototype/xd_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#xd_cast",
+   "pixels": [4000, 780],
+   "bytes": 941060,
+   "sha256": "1514d4bb557c8ef681e28e6528caf9d514d0b90970f4eafcaf1e733d7a399556",
+   "cell": [400, 390],
+   "res": 5,
+   "logical_cell": [80.0, 78.0],
+   "anchor": [200, 360],
+   "cols": 10,
+   "frames": 20,
+   "anims": {},
+   "actors": {"alex_xd": {"idle": 1, "sit": 1}, "attendant": {"idle": 1, "walk": 4}},
+   "lazy_levels": [],
+   "registry_owners": ["attendant"],
+   "shared_codes": null
+  },
   "xeras_illustrated": {
    "key": "xeras_illustrated",
    "atlas": "art/atlases/prototype/xeras_illustrated_atlas.png",
@@ -1552,6 +1715,28 @@
    "actors": {"xeras_sweep": {"sweep_far": 6, "sweep_near": 6}},
    "lazy_levels": [],
    "registry_owners": ["xeras"],
+   "shared_codes": null
+  },
+  "yarth_cast": {
+   "key": "yarth_cast",
+   "atlas": "art/atlases/prototype/yarth_cast_atlas.webp",
+   "meta": "art/atlases/prototype/atlas_meta.json#yarth_cast",
+   "pixels": [3456, 1632],
+   "bytes": 769292,
+   "sha256": "3f057dee8fdbcb99adca270a85dc870a7e666b024af02a55d52501b4287a0169",
+   "cell": [288, 272],
+   "res": 8,
+   "logical_cell": [36.0, 34.0],
+   "anchor": [144, 224],
+   "cols": 12,
+   "frames": 62,
+   "anims": {},
+   "actors": {
+    "crow": {"idle": 8, "look": 5, "caw": 5, "hop": 4, "walk": 4, "peck": 5, "takeoff": 6, "fly": 6, "land": 6, "fall": 4},
+    "yarth": {"idle": 8, "look": 5, "caw": 5, "hop": 4, "walk": 4, "peck": 5, "takeoff": 6, "fly": 6, "land": 6, "fall": 4, "form": 5, "dissolve": 5, "speak": 4, "stare": 4, "perch": 10}
+   },
+   "lazy_levels": [],
+   "registry_owners": ["yarth"],
    "shared_codes": null
   }
  }

@@ -2,7 +2,23 @@
 
 `act2_a4_bellereve` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a4_bellereve.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51990153592/artifacts/17929156278)** (4.8 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18242969006)** (4.8 MB, until 29 Jan 2027)
+
+<a id="act2-a4-bellereve-a4-market"></a>
+
+## Bellereve market
+
+Room `a4_market` · changed 30 Dec 2026
+
+On arrival
+
+![Bellereve market, On arrival](../thumbs/act2_a4_bellereve/a4_market.webp)
+
+<details><summary>Whole room</summary>
+
+![Bellereve market, whole room](../../previews/rooms/act2_a4_bellereve__a4_market.webp)
+
+</details>
 
 <a id="act2-a4-bellereve-a4-hideout"></a>
 
@@ -99,22 +115,6 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![A4: Sleep, Cinematic 2/2](../thumbs/act2_a4_bellereve/cinematic--cine_a2_a4_q2_sleep--2.webp)
-
-<a id="act2-a4-bellereve-a4-market"></a>
-
-## Bellereve market
-
-Room `a4_market` · changed 26 Dec 2026
-
-On arrival
-
-![Bellereve market, On arrival](../thumbs/act2_a4_bellereve/a4_market.webp)
-
-<details><summary>Whole room</summary>
-
-![Bellereve market, whole room](../../previews/rooms/act2_a4_bellereve__a4_market.webp)
-
-</details>
 
 <a id="act2-a4-bellereve-a4-mill"></a>
 

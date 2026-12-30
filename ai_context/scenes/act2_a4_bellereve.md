@@ -17,7 +17,7 @@ Preview: `ai_context/previews/scenes/act2_a4_bellereve.webp` (all rooms); per ro
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
 | `a4_inn` | Bellereve inn | 820×360 | rose, civ_calais_06 | a4_market | 14/6 |  |  |
-| `a4_market` | Bellereve market | 1700×360 | civ_calais_08 | a4_inn, a4_mill, a4_yard, a4_ruin_a | 6/1 |  |  |
+| `a4_market` | Bellereve market | 1700×360 | yarth, civ_calais_08 | a4_inn, a4_mill, a4_yard, a4_ruin_a | 5/0 |  |  |
 | `a4_mill` | Mill and workshop | 900×360 | civ_calais_07 | a4_market | 10/2 |  |  |
 | `a4_yard` | Carriage yard | 1300×360 | civ_calais_04 | a4_market, a4_trail | 5/1 |  |  |
 | `a4_trail` | Mercenary trail | 1300×360 |  | a4_yard, a4_hideout | 11/0 |  |  |
@@ -32,7 +32,7 @@ Preview: `ai_context/previews/scenes/act2_a4_bellereve.webp` (all rooms); per ro
 | `a4_d5` | Crimson Sun | 1200×360 |  |  | 0/1 |  |  |
 
 
-## Runtime art loaded for this level (57.72 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (58.49 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -58,6 +58,7 @@ Preview: `ai_context/previews/scenes/act2_a4_bellereve.webp` (all rooms); per ro
 | `art/atlases/prototype/wld_trees_kit_atlas.webp` | 4072×1043 | 4.36 | not_recorded |
 | `art/atlases/prototype/wld_undergrowth_kit_atlas.webp` | 4092×536 | 2.39 | not_recorded |
 | `art/atlases/prototype/wld_water_kit_atlas.webp` | 3947×390 | 1.45 | not_recorded |
+| `art/atlases/prototype/yarth_cast_atlas.webp` | 3456×1632 | 0.77 | not_recorded |
 
 
 ## Environment kits
@@ -109,7 +110,7 @@ Preview: `ai_context/previews/scenes/act2_a4_bellereve.webp` (all rooms); per ro
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `rose`
+`alex`, `rose`, `yarth`
 
 ## Retrieval
 

@@ -16,23 +16,24 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `a1_room` | Alainne inn: Rose's room | 760×360 | rose | a1_inn | 13/5 |  |  |
+| `a1_room` | Alainne inn: Rose's room | 760×360 | rose_av | a1_inn | 13/5 |  |  |
 | `a1_inn` | Alainne inn: common room | 800×360 | civ_ostet_07, civ_calais_05 | a1_room, a1_square | 12/1 |  |  |
 | `a1_square` | Village square | 1700×360 | civ_ostet_02, civ_ostet_06 | a1_inn, a1_farm, a1_smithy, a1_outskirts | 8/1 |  |  |
 | `a1_farm` | Farm | 1400×360 | civ_ostet_05, civ_ostet_01, civ_ostet_04 | a1_square | 8/3 |  |  |
 | `a1_smithy` | Smithy | 800×360 | civ_calais_07 | a1_square | 8/0 |  |  |
 | `a1_outskirts` | Outskirts | 1200×360 |  | a1_square, a1_fork, a1_road | 10/1 |  |  |
-| `a1_fork` | Woodland fork | 1100×360 |  | a1_outskirts, a1_hunt, a1_orepath, a1_cave | 12/1 |  |  |
+| `a1_fork` | Woodland fork | 1100×360 | yarth | a1_outskirts, a1_hunt, a1_orepath, a1_cave | 11/1 |  |  |
 | `a1_hunt` | Hunting grounds | 1300×360 |  | a1_fork | 12/2 |  |  |
 | `a1_orepath` | Ore road | 1300×360 |  | a1_fork | 14/5 |  |  |
 | `a1_cave` | Cave | 1100×360 |  | a1_fork | 4/4 |  |  |
-| `a1_road` | The road south | 1500×360 | rose, civ_calais_08, civ_ostet_02, civ_calais_02, civ_ardenne_05, civ_ostet_04, civ_ardenne_02, civ_ostet_01 |  | 12/4 |  |  |
+| `a1_road` | The road south | 1500×360 | rose_av, civ_calais_08, civ_ostet_02, civ_calais_02, civ_ardenne_05, civ_ostet_04, civ_ardenne_02, civ_ostet_01 |  | 12/4 |  |  |
 
 
-## Runtime art loaded for this level (69.23 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (71.73 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/av_cast_atlas.webp` | 3780×1680 | 1.73 | not_recorded |
 | `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 3.28 | not_recorded |
 | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 4.78 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
@@ -59,6 +60,7 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `art/atlases/prototype/wld_trees_kit_atlas.webp` | 4072×1043 | 4.36 | not_recorded |
 | `art/atlases/prototype/wld_undergrowth_kit_atlas.webp` | 4092×536 | 2.39 | not_recorded |
 | `art/atlases/prototype/wld_water_kit_atlas.webp` | 3947×390 | 1.45 | not_recorded |
+| `art/atlases/prototype/yarth_cast_atlas.webp` | 3456×1632 | 0.77 | not_recorded |
 
 
 ## Environment kits
@@ -113,7 +115,7 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `rose`
+`alex`, `rose`, `yarth`
 
 ## Retrieval
 

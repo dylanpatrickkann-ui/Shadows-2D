@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `s1_camp` | Refugee camp | 1500×360 | tulio, civ_ardenne_08, civ_ardenne_04 | s1_medical, s1_shelters, s1_cityroad | 13/5 |  |  |
+| `s1_camp` | Refugee camp | 1500×360 | tulio, gretta, civ_ardenne_04 | s1_medical, s1_shelters, s1_cityroad | 13/5 |  |  |
 | `s1_medical` | Medical tents and chapel | 1100×360 | civ_ardenne_11, civ_ardenne_07 | s1_camp | 8/0 |  |  |
 | `s1_shelters` | Shelters | 1200×360 | civ_ardenne_02, civ_ardenne_08 | s1_camp | 8/0 |  |  |
 | `s1_cityroad` | Road to Couronne | 1100×360 |  | s1_camp, s1_streets | 4/0 |  |  |
@@ -28,10 +28,11 @@ Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per
 | `s1_depot` | Supply depot | 1300×360 |  | s1_streets | 1/2 |  |  |
 
 
-## Runtime art loaded for this level (58.1 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (60.18 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/gretta_cast_atlas.webp` | 3744×1680 | 2.07 | not_recorded |
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 3977×1440 | 5.68 | not_recorded |
 | `art/atlases/prototype/imp_fx_kit_atlas.webp` | 4060×770 | 2.13 | not_recorded |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 4034×694 | 2.42 | not_recorded |

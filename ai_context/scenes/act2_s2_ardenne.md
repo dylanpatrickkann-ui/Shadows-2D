@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_s2_ardenne.webp` (all rooms); per room
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `s2_market` | Ardenne market | 1800×360 | civ_calais_02, civ_ardenne_08, civ_ardenne_10 | s2_guild, s2_quarter, s2_outskirts, s2_trail | 13/1 |  |  |
+| `s2_market` | Ardenne market | 1800×360 | tulio, gretta, civ_ardenne_10 | s2_guild, s2_quarter, s2_outskirts, s2_trail | 13/1 |  |  |
 | `s2_guild` | Mage guild | 1000×360 | civ_ardenne_01, civ_ardenne_03, civ_ardenne_02 | s2_market | 11/6 |  |  |
 | `s2_quarter` | Refugee quarter | 1300×360 | civ_ardenne_07, civ_ardenne_05 | s2_market | 10/1 |  |  |
 | `s2_outskirts` | Outskirts | 1500×360 | civ_ardenne_06, civ_ardenne_09 | s2_market, s2_water, s2_catacombs | 7/1 |  |  |
@@ -27,10 +27,11 @@ Preview: `ai_context/previews/scenes/act2_s2_ardenne.webp` (all rooms); per room
 | `s2_site` | Experiment site | 1000×360 |  | s2_trail | 7/2 |  |  |
 
 
-## Runtime art loaded for this level (63.51 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (67.79 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/gretta_cast_atlas.webp` | 3744×1680 | 2.07 | not_recorded |
 | `art/atlases/prototype/imp_fx_kit_atlas.webp` | 4060×770 | 2.13 | not_recorded |
 | `art/atlases/prototype/imp_medical_kit_atlas.webp` | 4057×725 | 2.28 | not_recorded |
 | `art/atlases/prototype/imp_military_kit_atlas.webp` | 4072×888 | 2.66 | not_recorded |
@@ -47,6 +48,7 @@ Preview: `ai_context/previews/scenes/act2_s2_ardenne.webp` (all rooms); per room
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
+| `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
 | `art/atlases/prototype/wld_cliffs_kit_atlas.webp` | 3837×388 | 1.57 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
@@ -105,7 +107,7 @@ Preview: `ai_context/previews/scenes/act2_s2_ardenne.webp` (all rooms); per room
 
 ## Characters (packs in `ai_context/characters/`)
 
-`sophetia`
+`gretta`, `sophetia`, `tulio`
 
 ## Retrieval
 

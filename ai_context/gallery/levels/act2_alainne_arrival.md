@@ -2,7 +2,7 @@
 
 `act2_alainne_arrival` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alainne_arrival.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18213130052)** (7.4 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244845460)** (7.5 MB, until 29 Jan 2027)
 
 <a id="act2-alainne-arrival-av-edge"></a>
 

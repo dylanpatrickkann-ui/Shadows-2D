@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/tulio.char.json` · speaker: `tulio`
 
-Levels: act2_blue_rose_fall, act2_blue_rose_wreck, act2_couronne_mist, act2_couronne_outskirts, act2_s1_refugee_camp, act2_tulio_ship_escape, test_utilities · spoken lines: 67 · tracker: type=character, written=yes, art_requested=yes, art_in=partial, integrated=yes, tested=2026-12-29: narrative sheet (36 frames, TS-05D-F09 for frame 9) and six portraits; the B02 duel borrows the narrative sheet, combat art still missing; author review pending
+Levels: act2_blue_rose_fall, act2_blue_rose_wreck, act2_couronne_mist, act2_couronne_outskirts, act2_s1_refugee_camp, act2_s2_ardenne, act2_s3_fort_grossir, act2_s4_valcroix, act2_s5_monte, act2_tulio_ship_escape, test_utilities · spoken lines: 67 · tracker: type=character, written=yes, art_requested=yes, art_in=partial, integrated=yes, tested=2026-12-29: narrative sheet (36 frames, TS-05D-F09 for frame 9) and six portraits; the B02 duel borrows the narrative sheet, combat art still missing; author review pending
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/tulio.webp`
 

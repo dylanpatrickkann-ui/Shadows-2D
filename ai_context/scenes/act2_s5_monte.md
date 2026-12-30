@@ -18,7 +18,7 @@ Preview: `ai_context/previews/scenes/act2_s5_monte.webp` (all rooms); per room `
 |---|---|---|---|---|---|---|---|
 | `s5_ride` | On the road | 1300×360 | civ_ostet_05 | s5_camp | 5/1 |  |  |
 | `s5_camp` | Monte's encampment | 1700×360 | civ_ardenne_10, civ_ardenne_02, civ_ardenne_09 | s5_quarters, s5_research, s5_command, s5_hills, s5_settlement | 17/0 |  |  |
-| `s5_quarters` | Companions' quarters | 1000×360 | civ_calais_02, civ_ardenne_08 | s5_camp | 10/4 |  |  |
+| `s5_quarters` | Companions' quarters | 1000×360 | tulio, gretta | s5_camp | 10/4 |  |  |
 | `s5_research` | Research tent | 1000×360 | civ_ardenne_03 | s5_camp | 10/2 |  |  |
 | `s5_command` | Command tent | 900×360 | civ_ardenne_10, civ_ardenne_09 | s5_camp | 9/4 |  |  |
 | `s5_hills` | Leyline viewpoint, west | 1200×360 |  | s5_camp, s5_ridge, s5_lab | 6/1 |  |  |
@@ -27,10 +27,11 @@ Preview: `ai_context/previews/scenes/act2_s5_monte.webp` (all rooms); per room `
 | `s5_settlement` | Affected settlement | 1500×360 |  | s5_camp | 4/5 |  |  |
 
 
-## Runtime art loaded for this level (58.19 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (62.47 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/gretta_cast_atlas.webp` | 3744×1680 | 2.07 | not_recorded |
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 3977×1440 | 5.68 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 4034×694 | 2.42 | not_recorded |
@@ -45,6 +46,7 @@ Preview: `ai_context/previews/scenes/act2_s5_monte.webp` (all rooms); per room `
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
+| `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
 | `art/atlases/prototype/wld_cliffs_kit_atlas.webp` | 3837×388 | 1.57 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
@@ -99,7 +101,7 @@ Preview: `ai_context/previews/scenes/act2_s5_monte.webp` (all rooms); per room `
 
 ## Characters (packs in `ai_context/characters/`)
 
-`sophetia`
+`gretta`, `sophetia`, `tulio`
 
 ## Retrieval
 

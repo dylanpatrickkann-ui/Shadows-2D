@@ -2,7 +2,81 @@
 
 `act2_e3_hopes_crossing` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e3_hopes_crossing.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52555086959/artifacts/18159671289)** (14.6 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243193703)** (14.6 MB, until 29 Jan 2027)
+
+<a id="act2-e3-hopes-crossing-e3-camp"></a>
+
+## Third Camp: clearing
+
+Room `e3_camp` · changed 30 Dec 2026
+
+On arrival
+
+![Third Camp: clearing, On arrival](../thumbs/act2_e3_hopes_crossing/e3_camp.webp)
+
+<details><summary>Whole room</summary>
+
+![Third Camp: clearing, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_camp.webp)
+
+</details>
+
+<a id="act2-e3-hopes-crossing-e3-camp-cinematic-cine-a2-e3-arrival"></a>
+
+### E3: arrival
+
+Cinematic `cine_a2_e3_arrival` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![E3: arrival, Cinematic 1/2](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_arrival--1.webp)
+
+Cinematic 2/2
+
+![E3: arrival, Cinematic 2/2](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_arrival--2.webp)
+
+<a id="act2-e3-hopes-crossing-e3-pass"></a>
+
+## The pass
+
+Room `e3_pass` · changed 26 Dec 2026
+
+On arrival
+
+![The pass, On arrival](../thumbs/act2_e3_hopes_crossing/e3_pass.webp)
+
+<details><summary>Whole room</summary>
+
+![The pass, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_pass.webp)
+
+</details>
+
+<a id="act2-e3-hopes-crossing-e3-pass-encounter-e3-q1-goff"></a>
+
+### e3_q1_goff (sir_goff)
+
+Encounter `e3_q1_goff` · changed 26 Dec 2026
+
+Encounter
+
+![e3_q1_goff (sir_goff), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_goff.webp)
+
+<a id="act2-e3-hopes-crossing-e3-pass-cinematic-cine-a2-e3-q1-wagons"></a>
+
+### E3: What the pass was for
+
+Cinematic `cine_a2_e3_q1_wagons` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![E3: What the pass was for, Cinematic 1/3](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_q1_wagons--1.webp)
+
+Cinematic 2/3
+
+![E3: What the pass was for, Cinematic 2/3](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_q1_wagons--2.webp)
+
+Cinematic 3/3
+
+![E3: What the pass was for, Cinematic 3/3](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_q1_wagons--3.webp)
 
 <a id="act2-e3-hopes-crossing-e3-shelter"></a>
 
@@ -65,36 +139,6 @@ Encounter `e3_q1_second` · changed 29 Dec 2026
 Encounter
 
 ![e3_q1_second (archer, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_second.webp)
-
-<a id="act2-e3-hopes-crossing-e3-camp"></a>
-
-## Third Camp: clearing
-
-Room `e3_camp` · changed 26 Dec 2026
-
-On arrival
-
-![Third Camp: clearing, On arrival](../thumbs/act2_e3_hopes_crossing/e3_camp.webp)
-
-<details><summary>Whole room</summary>
-
-![Third Camp: clearing, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_camp.webp)
-
-</details>
-
-<a id="act2-e3-hopes-crossing-e3-camp-cinematic-cine-a2-e3-arrival"></a>
-
-### E3: arrival
-
-Cinematic `cine_a2_e3_arrival` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![E3: arrival, Cinematic 1/2](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_arrival--1.webp)
-
-Cinematic 2/2
-
-![E3: arrival, Cinematic 2/2](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_arrival--2.webp)
 
 <a id="act2-e3-hopes-crossing-e3-living"></a>
 
@@ -261,47 +305,3 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E3: The glen, Cinematic 2/2](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_q4_night--2.webp)
-
-<a id="act2-e3-hopes-crossing-e3-pass"></a>
-
-## The pass
-
-Room `e3_pass` · changed 26 Dec 2026
-
-On arrival
-
-![The pass, On arrival](../thumbs/act2_e3_hopes_crossing/e3_pass.webp)
-
-<details><summary>Whole room</summary>
-
-![The pass, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_pass.webp)
-
-</details>
-
-<a id="act2-e3-hopes-crossing-e3-pass-encounter-e3-q1-goff"></a>
-
-### e3_q1_goff (sir_goff)
-
-Encounter `e3_q1_goff` · changed 26 Dec 2026
-
-Encounter
-
-![e3_q1_goff (sir_goff), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_goff.webp)
-
-<a id="act2-e3-hopes-crossing-e3-pass-cinematic-cine-a2-e3-q1-wagons"></a>
-
-### E3: What the pass was for
-
-Cinematic `cine_a2_e3_q1_wagons` · changed 26 Dec 2026
-
-Cinematic 1/3
-
-![E3: What the pass was for, Cinematic 1/3](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_q1_wagons--1.webp)
-
-Cinematic 2/3
-
-![E3: What the pass was for, Cinematic 2/3](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_q1_wagons--2.webp)
-
-Cinematic 3/3
-
-![E3: What the pass was for, Cinematic 3/3](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_q1_wagons--3.webp)

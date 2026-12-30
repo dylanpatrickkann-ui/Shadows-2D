@@ -18,14 +18,14 @@ Preview: `ai_context/previews/scenes/act2_a5_mireval.webp` (all rooms); per room
 |---|---|---|---|---|---|---|---|
 | `a5_inn` | Mireval inn | 820×360 | rose | a5_market | 13/5 |  |  |
 | `a5_market` | Mireval market | 1800×360 | civ_calais_09, civ_calais_08 | a5_inn, a5_trails, a5_road | 8/3 |  |  |
-| `a5_trails` | Countryside trails | 1500×360 | civ_ostet_08 | a5_market, a5_race, a5_temple | 7/2 |  |  |
+| `a5_trails` | Countryside trails | 1500×360 | civ_ostet_08, yarth | a5_market, a5_race, a5_temple | 6/1 |  |  |
 | `a5_race` | Race course | 2000×360 |  | a5_trails | 7/2 |  |  |
 | `a5_temple` | Ruined temple | 1300×360 |  | a5_trails | 4/4 |  |  |
 | `a5_road` | North-west road | 1400×360 |  | a5_market, a5_gate | 13/3 |  |  |
 | `a5_gate` | Imperial checkpoint | 1700×360 | rose |  | 16/5 |  |  |
 
 
-## Runtime art loaded for this level (51.67 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (52.44 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -49,6 +49,7 @@ Preview: `ai_context/previews/scenes/act2_a5_mireval.webp` (all rooms); per room
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 | `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
+| `art/atlases/prototype/yarth_cast_atlas.webp` | 3456×1632 | 0.77 | not_recorded |
 
 
 ## Environment kits
@@ -96,7 +97,7 @@ Preview: `ai_context/previews/scenes/act2_a5_mireval.webp` (all rooms); per room
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `rose`
+`alex`, `rose`, `yarth`
 
 ## Retrieval
 
