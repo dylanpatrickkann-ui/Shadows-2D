@@ -185,6 +185,7 @@ func strike(e: E.Enemy, mult: float, target = null) -> void:
 	if o.hp <= 0:
 		o.kill_credited = true
 		o.dead = true
+		o.spared = w.combat.spares(o)
 		o.dead_t = 0.0
 		w.combat.on_death(o)
 	else:

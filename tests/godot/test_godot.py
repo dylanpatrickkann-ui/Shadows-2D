@@ -153,7 +153,7 @@ def main():
 
     godot("spares.gd", OUT / "spares.json")
     g = result(OUT / "spares.json")
-    check("Evan kills nobody", g.get("bad") == [] and g.get("checks", 0) > 60, f"{g.get('checks')} checks {g.get('bad') or ''}"[:900])
+    check("Evan kills nobody, Alex only when pushed", g.get("bad") == [] and g.get("checks", 0) > 60, f"{g.get('checks')} checks {g.get('bad') or ''}"[:900])
 
     godot("controls.gd", OUT / "controls.json")
     g = result(OUT / "controls.json")
