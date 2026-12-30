@@ -2925,31 +2925,60 @@
    },
    "hero_outfit": "rose_hospital",
    "lighting": {
-    "ambient": "#c7cdd9",
+    "ambient": "#929eaf",
     "sources": [
      {
-      "id": "pool_70",
+      "id": "stair_approach_pool_1",
+      "prop": "stair_approach_lamp_1",
       "at": {
-       "x": 47.73,
-       "y": 211.82,
-       "h": 53.86
+       "h": 3.41
       },
-      "radius": 92.05,
-      "color": "#e3ebff",
-      "intensity": 0.38,
-      "falloff": "smooth"
+      "radius": 67.5,
+      "aspect": 1.28,
+      "color": "#ffd299",
+      "intensity": 0.39,
+      "falloff": "smooth",
+      "glow": 0.06
      },
      {
-      "id": "pool_220",
+      "id": "stair_approach_pool_2",
+      "prop": "stair_approach_lamp_2",
       "at": {
-       "x": 150.0,
-       "y": 211.82,
-       "h": 53.86
+       "h": 3.41
       },
-      "radius": 92.05,
-      "color": "#e3ebff",
-      "intensity": 0.38,
-      "falloff": "smooth"
+      "radius": 67.5,
+      "aspect": 1.28,
+      "color": "#ffd299",
+      "intensity": 0.39,
+      "falloff": "smooth",
+      "glow": 0.06
+     },
+     {
+      "id": "stair_approach_pool_3",
+      "prop": "stair_approach_lamp_3",
+      "at": {
+       "h": 3.41
+      },
+      "radius": 67.5,
+      "aspect": 1.28,
+      "color": "#ffd299",
+      "intensity": 0.39,
+      "falloff": "smooth",
+      "glow": 0.06
+     },
+     {
+      "id": "stair_terminal_glow",
+      "prop": "workstation",
+      "at": {
+       "x": 10.23,
+       "h": 19.09
+      },
+      "radius": 38.18,
+      "aspect": 0.88,
+      "color": "#87def7",
+      "intensity": 0.45,
+      "falloff": "smooth",
+      "glow": 0.11
      }
     ]
    },
@@ -3009,6 +3038,39 @@
      "pos": {
       "x": 78.41,
       "y": 160.0
+     },
+     "solid": false
+    },
+    {
+     "id": "stair_approach_lamp_1",
+     "sprite": "clinic_pendant_light",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 36.82,
+      "y": 144.32
+     },
+     "solid": false
+    },
+    {
+     "id": "stair_approach_lamp_2",
+     "sprite": "clinic_pendant_light",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 124.09,
+      "y": 144.32
+     },
+     "solid": false
+    },
+    {
+     "id": "stair_approach_lamp_3",
+     "sprite": "clinic_pendant_light",
+     "atlas": "level5_kit_atlas",
+     "layer": "wall",
+     "pos": {
+      "x": 179.32,
+      "y": 144.32
      },
      "solid": false
     },
