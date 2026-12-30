@@ -151,7 +151,7 @@ All **[A 2026-12-30]**, after a full reread of the manuscript against the hubs.
 - **Evan does not kill people.** He hates killing. Human enemies on his route visibly survive: they yield, run, or lie unconscious. Creatures, the
   dead and machines fall as before. In the game: `spares` in `content/characters/evan.char.json`. The only people who die by his hand are the scout
   (E4) and Rainoc (G07). He spares the necromancer of E4.q4, which replaces the older "kill the necromancer".
-- **Alex at least tries not to kill people, though he does when pushed.** In the game he leaves people alive by default. *How "pushed" works [P]:* they
+- **Alex at least tries not to kill people, though he does when pushed.** In the game he leaves people alive by default. How "pushed" works [A]: they
   die while Devour is on (`spares_unless` in his character file), and in fights the story makes deadly (`"to_the_death": true` on the encounter):
   the seven bandits of A1 and the Witch Hunter of A2. Sophetia is unchanged; she has not been discussed.
 - **Rose's healing in A3 is partial.** She can travel. Alex's hurry undoes some of it, and that is the fever of Ch16.
