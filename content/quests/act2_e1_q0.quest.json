@@ -22,12 +22,12 @@
  "stages": [
   {
    "id": "s1",
-   "title": "The patrol",
+   "title": "Keep them off Emera and Veraken",
    "objectives": [
     {
      "id": "patrol",
      "type": "survive",
-     "title": "The patrol",
+     "title": "Keep them off Emera and Veraken",
      "target": {
       "room": "e1_road",
       "encounter": "e1_q0_patrol"
@@ -51,6 +51,34 @@
   },
   {
    "id": "s3",
+   "title": "Follow Captain Rainoc",
+   "objectives": [
+    {
+     "id": "camp",
+     "type": "complete_cinematic",
+     "title": "Follow Captain Rainoc",
+     "target": {
+      "cinematic": "cine_a2_e1_q0_camp"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "In private",
+   "objectives": [
+    {
+     "id": "talk",
+     "type": "complete_cinematic",
+     "title": "In private",
+     "target": {
+      "cinematic": "cine_a2_e1_q0_talk"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
    "title": "Ask Rainoc about the Mist",
    "objectives": [
     {
@@ -65,7 +93,7 @@
    ]
   },
   {
-   "id": "s4",
+   "id": "s6",
    "title": "Veraken hasn't eaten",
    "objectives": [
     {
@@ -87,7 +115,7 @@
  ],
  "journal": {
   "summary": "Someone found them before the Empire did.",
-  "completed": "Warlock: done."
+  "completed": "A captain who never opens his eyes, a vial, and a question to think about."
  },
  "notes": "GREYBOX from design/gdd/hub_and_side_quest_design.md (E1 q0). Reward category: none; XP is a draft (tools/act2/xp.py); crowns and items are not set."
 }

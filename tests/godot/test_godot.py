@@ -37,6 +37,11 @@ def check(name, good, text):
         failed.append(name)
 
 
+# finished parts of regions that are otherwise greyboxes: name, level, room, quest, objectives behind it, last objective
+CHAPTERS = [("Chapter Eleven, Alex: seven minds", "act2_a1_alainne", "a1_road", "act2_a1_q1", "list,bottle,ready", "after"),
+            ("Chapter Eleven, Evan: Warlock", "act2_e1_first_camp", "e1_road", "act2_e1_q0", "-", "talk")]
+
+
 def godot(script, *args, window=False, timeout=900, flags=()):
     cmd = [GODOT, *(["--audio-driver", "Dummy"] if window else ["--headless"]), *flags, "--path", str(GD), "-s", f"tests/{script}", "--", str(ROOT), *map(str, args)]
     if window and not os.environ.get("DISPLAY") and shutil.which("xvfb-run"):
@@ -134,6 +139,11 @@ def main():
     godot("story.gd", OUT / "story.json")
     g = result(OUT / "story.json")
     check("Act II on foot, from Act I's card", g.get("bad") == [] and g.get("checks", 0) >= 11 and not g.get("missing"), f"{len(g.get('trail') or [])} rooms, {g.get('lines')} lines, ends in {g.get('ended')} {g.get('bad') or ''}"[:600])
+
+    for name, *chapter in CHAPTERS:
+        godot("story.gd", OUT / "chapter.json", "--chapter", *chapter)
+        g = result(OUT / "chapter.json")
+        check(name, g.get("bad") == [] and g.get("lines", 0) > 20 and not g.get("missing"), f"{len(g.get('trail') or [])} rooms, {g.get('lines')} lines {g.get('bad') or ''}"[:600])
 
     godot("ships.gd", OUT / "ships.json")
     g = result(OUT / "ships.json")

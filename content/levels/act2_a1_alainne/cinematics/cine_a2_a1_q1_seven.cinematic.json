@@ -1,26 +1,1402 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_a1_q1_seven",
- "title": "A1: Seven minds",
+ "title": "11: seven minds",
  "room": "a1_road",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_a1_q1_seven",
  "actors": {
-  "hero": {
+  "alex": {
    "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "a1_rose2"
+  },
+  "lead": {
+   "ref": "npc",
+   "npc": "a1_lead"
+  },
+  "ba": {
+   "ref": "npc",
+   "npc": "a1_ban_a"
+  },
+  "bb": {
+   "ref": "npc",
+   "npc": "a1_ban_b"
+  },
+  "bc": {
+   "ref": "npc",
+   "npc": "a1_ban_c"
+  },
+  "bd": {
+   "ref": "npc",
+   "npc": "a1_ban_d"
+  },
+  "be": {
+   "ref": "npc",
+   "npc": "a1_ban_e"
+  },
+  "bow": {
+   "ref": "npc",
+   "npc": "a1_bow"
+  }
+ },
+ "poses": {
+  "rose_winded": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__winded"
+   ],
+   "shadow": true
+  },
+  "alex_listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "alex_clutch": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__clutch"
+   ],
+   "shadow": true
+  },
+  "alex_back_off": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__back_off"
+   ],
+   "shadow": true
+  },
+  "alex_alarm": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__alarm"
+   ],
+   "shadow": true
+  },
+  "alex_wary": {
+   "atlas": "alex_fps",
+   "frames": [
+    "alex_fps__wary"
+   ],
+   "shadow": true
+  },
+  "alex_shaken": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__shaken"
+   ],
+   "shadow": true
+  },
+  "alex_recoil": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__recoil"
+   ],
+   "shadow": true
+  },
+  "alex_knee": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__knee"
+   ],
+   "shadow": true
+  },
+  "alex_kneel_voices": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel_voices"
+   ],
+   "shadow": true
+  },
+  "alex_kneel": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__kneel"
+   ],
+   "shadow": true
+  },
+  "alex_strain": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__strain"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
+   "hide": {
+    "actor": "lead"
+   }
+  },
+  {
+   "hide": {
+    "actor": "ba"
+   }
+  },
+  {
+   "hide": {
+    "actor": "bb"
+   }
+  },
+  {
+   "hide": {
+    "actor": "bc"
+   }
+  },
+  {
+   "hide": {
+    "actor": "bd"
+   }
+  },
+  {
+   "hide": {
+    "actor": "be"
+   }
+  },
+  {
+   "hide": {
+    "actor": "bow"
+   }
+  },
+  {
+   "place": {
+    "actor": "alex",
+    "x": 150,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 178,
+    "y": 292,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
+    "pose": "rose_winded"
+   }
+  },
+  {
+   "shot": {
+    "x": 260,
+    "y": 250,
+    "h": 60,
+    "zoom": 1.5,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.2
+   }
+  },
+  {
+   "hold": 0.6
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": null
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "alex",
+        "x": 330,
+        "y": 300,
+        "t": 3.4,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     ],
+     [
+      {
+       "move": {
+        "actor": "rose",
+        "x": 360,
+        "y": 292,
+        "t": 3.4,
+        "ease": "linear",
+        "face": "right"
+       }
+      }
+     ],
+     [
+      {
+       "shot": {
+        "x": 350,
+        "y": 290,
+        "h": 34,
+        "zoom": 2.3,
+        "move": 3.2
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_winded"
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_listen"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n05": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": null
+    }
+   }
+  ],
+  "n07": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n10": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n11": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n12": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_clutch"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n14": [
+   {
+    "hold": 0.9
+   },
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "face": {
+     "actor": "rose",
+     "dir": "left"
+    }
+   }
+  ],
+  "n15": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   }
+  ],
+  "n18": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n19": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n20": [
+   {
+    "hold": 0.8
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_back_off"
+    }
+   }
+  ],
+  "n21": [
+   {
+    "sfx": {
+     "id": "mind_grip"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_alarm"
+    }
+   },
+   {
+    "shake": {
+     "amp": 2,
+     "t": 0.3
+    }
+   },
+   {
+    "hold": 0.2
+   }
+  ],
+  "n22": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0.3
+    }
+   },
+   {
+    "face": {
+     "actor": "alex",
+     "dir": "right"
+    }
+   }
+  ],
+  "n23": [
+   {
+    "place": {
+     "actor": "lead",
+     "x": 700,
+     "y": 294,
+     "face": "left"
+    }
+   },
+   {
+    "place": {
+     "actor": "ba",
+     "x": 730,
+     "y": 276,
+     "face": "left"
+    }
+   },
+   {
+    "place": {
+     "actor": "bb",
+     "x": 742,
+     "y": 308,
+     "face": "left"
+    }
+   },
+   {
+    "place": {
+     "actor": "bc",
+     "x": 770,
+     "y": 284,
+     "face": "left"
+    }
+   },
+   {
+    "place": {
+     "actor": "bd",
+     "x": 784,
+     "y": 304,
+     "face": "left"
+    }
+   },
+   {
+    "place": {
+     "actor": "be",
+     "x": 806,
+     "y": 292,
+     "face": "left"
+    }
+   },
+   {
+    "place": {
+     "actor": "bow",
+     "x": 850,
+     "y": 278,
+     "face": "left"
+    }
+   },
+   {
+    "show": {
+     "actor": "lead"
+    }
+   },
+   {
+    "show": {
+     "actor": "ba"
+    }
+   },
+   {
+    "show": {
+     "actor": "bb"
+    }
+   },
+   {
+    "show": {
+     "actor": "bc"
+    }
+   },
+   {
+    "show": {
+     "actor": "bd"
+    }
+   },
+   {
+    "show": {
+     "actor": "be"
+    }
+   },
+   {
+    "show": {
+     "actor": "bow"
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "pose": {
+        "actor": "lead",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_lead",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "lead",
+        "x": 480,
+        "y": 296,
+        "t": 2.82,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_lead",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "pose": {
+        "actor": "ba",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_a",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "ba",
+        "x": 512,
+        "y": 276,
+        "t": 2.79,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_a",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "pose": {
+        "actor": "bb",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_b",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "bb",
+        "x": 520,
+        "y": 310,
+        "t": 2.85,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_b",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "pose": {
+        "actor": "bc",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_c",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "bc",
+        "x": 548,
+        "y": 284,
+        "t": 2.85,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_c",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "pose": {
+        "actor": "bd",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_d",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "bd",
+        "x": 560,
+        "y": 304,
+        "t": 2.87,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_d",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "pose": {
+        "actor": "be",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_e",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "be",
+        "x": 584,
+        "y": 292,
+        "t": 2.85,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_ban_e",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "pose": {
+        "actor": "bow",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_bow",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
+       "move": {
+        "actor": "bow",
+        "x": 640,
+        "y": 278,
+        "t": 2.69,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "a1_bow",
+          "anim": "idle"
+         }
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "shot": {
+        "x": 470,
+        "y": 270,
+        "h": 44,
+        "zoom": 1.7,
+        "frame_y": 0.4,
+        "move": 1.4
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n24": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "alex",
+     "x": 384,
+     "y": 300,
+     "speed": 78
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_wary"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_rose2",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "rose",
+     "x": 340,
+     "y": 290,
+     "t": 2.08,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_rose2",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "face": {
+     "actor": "rose",
+     "dir": "right"
+    }
+   }
+  ],
+  "n25": [
+   {
+    "focus_between": {
+     "actors": [
+      "lead",
+      "ba"
+     ],
+     "h": 32,
+     "zoom": 2.5,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n27": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "sfx": {
+     "id": "mind_grip"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "alex",
+      "x": 6,
+      "h": 52
+     },
+     "n": 10,
+     "radius": 12,
+     "t": 2,
+     "color": "#ff5a4a"
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_alarm"
+    }
+   }
+  ],
+  "n29": [
+   {
+    "focus": {
+     "actor": "bow",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n30": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_shaken"
+    }
+   }
+  ],
+  "n31": [
+   {
+    "shot": {
+     "x": 430,
+     "y": 280,
+     "h": 34,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "lead",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_lead",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "lead",
+     "x": 412,
+     "y": 298,
+     "t": 1.13,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_lead",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "hold": 0.4
+   },
+   {
+    "sfx": {
+     "id": "smash"
+    }
+   },
+   {
+    "shake": {
+     "amp": 6,
+     "t": 0.35
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_recoil"
+    }
+   },
+   {
+    "move": {
+     "actor": "alex",
+     "x": 372,
+     "y": 304,
+     "t": 0.2,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_knee"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n33": [
+   {
+    "pose": {
+     "actor": "lead",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_lead",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "lead",
+     "x": 398,
+     "y": 300,
+     "t": 0.18,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_lead",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "sfx": {
+     "id": "table_thump"
+    }
+   },
+   {
+    "shake": {
+     "amp": 4,
+     "t": 0.3
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_kneel_voices"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n36": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_kneel"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n38": [
+   {
+    "music": {
+     "id": "mus_danger"
+    }
+   },
+   {
+    "intrusion": {
+     "kind": "eyes"
+    }
+   },
+   {
+    "motes": {
+     "at": {
+      "actor": "alex",
+      "x": 4,
+      "h": 40
+     },
+     "n": 24,
+     "radius": 20,
+     "t": 1.4,
+     "color": "#ff2a2a"
+    }
+   },
+   {
+    "hold": 0.5
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_strain"
+    }
+   },
+   {
+    "sfx": {
+     "id": "dark_cast"
+    }
+   },
+   {
+    "strokes": {
+     "at": {
+      "x": 372,
+      "y": 304,
+      "h": 34
+     },
+     "lines": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        5.8,
+        8.5
+       ],
+       [
+        8.5,
+        11.5
+       ],
+       [
+        8.1,
+        9.0
+       ],
+       [
+        7.0,
+        5.2
+       ],
+       [
+        7.6,
+        4.3
+       ],
+       [
+        10.6,
+        8.0
+       ],
+       [
+        15.0,
+        14.1
+       ],
+       [
+        18.8,
+        19.1
+       ],
+       [
+        21.0,
+        21.1
+       ],
+       [
+        22.0,
+        21.1
+       ],
+       [
+        23.1,
+        21.1
+       ],
+       [
+        25.0,
+        22.7
+       ],
+       [
+        27.6,
+        25.5
+       ],
+       [
+        30.0,
+        28.0
+       ]
+      ]
+     ],
+     "taper": true,
+     "sway": 1.2,
+     "width": 3.4,
+     "t": 0.12,
+     "hold": 0.5,
+     "fade": 0.5,
+     "depth": 305
+    }
+   },
+   {
+    "shake": {
+     "amp": 8,
+     "t": 0.4
+    }
+   },
+   {
+    "fade": {
+     "to": 0.85,
+     "duration": 0.08,
+     "color": "#4a0612"
+    }
+   },
+   {
+    "hide": {
+     "actor": "lead"
+    }
+   },
+   {
+    "hold": 0.5
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.6
+    }
+   }
+  ],
+  "n39": [
+   {
+    "shot": {
+     "x": 470,
+     "y": 270,
+     "h": 44,
+     "zoom": 1.7,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "ba",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_ban_a",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "ba",
+     "x": 530,
+     "y": 276,
+     "t": 0.23,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_ban_a",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "pose": {
+     "actor": "bb",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_ban_b",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "bb",
+     "x": 540,
+     "y": 310,
+     "t": 0.26,
+     "ease": "linear",
+     "face": "right"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "a1_ban_b",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "hold": 0.3
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "hold": 0.2
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
   }
  ],
  "end": [
@@ -29,8 +1405,15 @@
     "quest": "act2_a1_q1",
     "objective": "seven"
    }
+  },
+  {
+   "checkpoint": true
   }
  ],
- "dialogue": "a2d_a1_q1_seven",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: bandit leader blow; manuscript transcription Ch11; red star."
+ "release": {
+  "x": 372,
+  "y": 304,
+  "face": "right"
+ },
+ "notes": "The threats the men make towards the two are shortened on purpose. The seven are fought afterwards by the encounter. Art missing: bandits (A11), Alex with Rose's arm over his shoulder, Alex on the ground."
 }

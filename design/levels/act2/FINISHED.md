@@ -31,6 +31,20 @@ Look at one: `python tools/godot/preview.py act2_couronne_mist`. New scenes are 
 | 2.16 | same level, courtyard and forest | "Veraken, come with us"; outlasting Tulio (B02, 240 s or half his health); Kindred; the forest |
 | 2.17 | `act2_couronne_outskirts` | The street (fight); the barricade; holding the gate (fight); the spider and Warren; Gretta and Tulio; out |
 
+## Chapter Eleven: finished parts of two regions
+The regions themselves are still greyboxes. Tested on foot by the chapters in `tests/godot/test_godot.py`.
+
+| Region | What is played |
+|---|---|
+| A1, `a1_road` | Five star service; Rose's brother; seven minds; the red star (fight); "What am I?" and the memories that are not his |
+| E1, `e1_road`, `e1_camp` | The dream of the crow and the wolf; Emera and the radio; arrows; the man with the chain (hold out 35 s); Captain Rainoc; "He's my son"; the vial; the maze of mirrors; the Hall of Heroes |
+
+- The bandits' threats against the two are cut short on purpose; Alex reads their minds and the line "he paled at what they planned" says enough.
+- No gore: the red star flares, the screen goes dark, the leader is gone. The other six and he are fought as the approved encounter has it.
+- Couronne after the Mist is told over black until there is a picture of it.
+- **Not from the novel, so still to be written by the author:** the rest of both regions, among them the steps the outline asks for right after ("Ask Rainoc about the Mist", "Veraken hasn't eaten"), and all of S1.
+- Missing art besides the list below: Case (CH-041); Imperial soldiers and an acolyte with two chains (A12); bandits (A11); Rose kneeling by Alex; Evan sitting and drawing in the dirt.
+
 ## What was decided on the way, and why
 Reversible, and listed so the author can object.
 - **The playable fall is gone** (author, 2026-12-29): Act II starts after the splash. **2.02 plays in one piece.** The novel cuts to Alex between its halves.
@@ -78,6 +92,7 @@ Filled 2026-12-29: Tulio, his crew, his ship and the port from the sea ([record]
 3. **The torch** (2.14): should sensing Evan become a compass on screen from here on (E6, E8)? Now it is a line.
 4. **Sophetia, Tulio and Gretta** (2.17): is a silent meeting right, or do you want to write the lines?
 5. **The spider** (2.17, B11): cinematic only, or also an optional fight later?
-6. Tulio is "Captain Lisandro" in the box in 2.02 and "Tulio" from 2.07 on. Right?
+6. **The regions' own words** (E1, A1, S1 and on): the novel covers only part of them. Will you write the camp talk and side quests, or should I propose lines marked as proposals?
+7. Tulio is "Captain Lisandro" in the box in 2.02 and "Tulio" from 2.07 on. Right?
 
 Decided 2026-12-29: no title cards for now; Yarth is "A voice" until his name is given over the sigil, "Yarth" from then on.
