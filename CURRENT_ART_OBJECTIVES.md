@@ -37,7 +37,7 @@ Source approved and staged in Godot; **author review in the engine is pending**,
 
 ## Act II approved art, seven batches (2026-12-30)
 
-Source approved and staged in Godot; **author review in the engine is pending**, so nothing here is DONE. [record](design/levels/act2/APPROVED_ART_INTEGRATION.md); per board: [inventory](art/sheets/act2_approved/INVENTORY.csv).
+**DONE: source and staging approved by the author, 2026-12-30.** [record](design/levels/act2/APPROVED_ART_INTEGRATION.md); per board: [inventory](art/sheets/act2_approved/INVENTORY.csv).
 **Do not generate again:** YARTH-01 to 11, GRETTA-01 to 16, XD-01 to 07, AC-01 to 09, HX-01 to 08, AV-01 to 07, RN-01 to 13 with RN-09-F03.
 
 - [ ] **LATER (author, 2026-12-30):** art consistency, Alex's Act II clothes among it, is a pass the author makes after the whole pre-alpha is done. Do not repaint or commission for it now.
@@ -50,15 +50,15 @@ All of the prelude (2.01 to 2.17) plays with final words; these are the pictures
 the scene that waits for it; the scene's `poses` and `actors` are where the finished sheet is plugged in. Side view, facing right unless said, transparent, the
 character's own approved palette; heights as in the [scale rules](design/rules/render-scale.md). Units and stand-ins: [FINISHED.md](design/levels/act2/FINISHED.md).
 
-1. - [ ] **STAGED: Yarth (CH-037).** 62 crow drawings, smoke, feathers, the seal in three states; in the chamber, the park, Alainne, the inn and A1; author review in the engine pending ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Do not generate again.
-2. - [ ] **STAGED: Gretta (CH-036, PT-002, PR-002).** 43 drawings, 38 with the axe, six portraits; author review pending ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Later: a fuller walk (4 now).
-3. - [ ] **STAGED: Rainoc (CH-039, PT-003, PR-009).** 64 drawings, six portraits, sabres and knives; 2.12, E1 to E5 and the lessons; author review pending ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Later: a walk with drawn sabres, a salute.
+1. - [x] **DONE: Yarth (CH-037).** 62 crow drawings, smoke, feathers, the seal in three states; in the chamber, the park, Alainne, the inn and A1; staging approved 2026-12-30 ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Do not generate again.
+2. - [x] **DONE: Gretta (CH-036, PT-002, PR-002).** 43 drawings, 38 with the axe, six portraits; staging approved 2026-12-30 ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Later: a fuller walk (4 now).
+3. - [x] **DONE: Rainoc (CH-039, PT-003, PR-009).** 64 drawings, six portraits, sabres and knives; 2.12, E1 to E5 and the lessons; staging approved 2026-12-30 ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Later: a walk with drawn sabres, a salute.
 4. - [ ] **DRAW: Mays (CH-040, PT-003).** Kneeling and drawing 2, looking up, cutting a finger, standing over the circle. Units 2.09 and 2.13.
 5. - [ ] **DRAW: Tulio's combat sheet (CH-035).** Rapier thrust 3, long lunge 4, wind blade 3, flourish 3, parry and riposte 4, gust retreat 3, hurt 2. The duel (`boss_tulio`, 2.16) now borrows his approved narrative sheet.
 6. - [ ] **DRAW: the Kindred creature.** Descending from above, long tongue out, facing a standing person of 6 ft at arm's length, charging past. No request number yet. Now assembled from Alex's shadow drawings (`cine_a2_cm_mist_kindred`).
 7. - [ ] **DRAW: the spider horror (B11).** Infant's face, arms for fangs; standing over a barricade, rearing, spitting acid, struck. Seen in one scene only (`cine_a2_co_gate_spider`).
 8. - [ ] **DRAW: Couronne city guards (NPC-006).** Halberd walk 6, thrust 3, swing 3, hurt, kneeling and yielding. Fought in 2.11, seen in 2.17.
-9. - [ ] **STAGED: Alex and Rose as a pair** (2.06, 2.08), seated, on the stairs, walking; author review pending ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)).
+9. - [x] **DONE: Alex and Rose as a pair** (2.06, 2.08), seated, on the stairs, walking; staging approved 2026-12-30 ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)).
 10. - [ ] **DRAW: at the inn.** Rose asleep and sitting up in bed; Alex sitting on the bed with the board (2.14).
 11. - [ ] **DRAW: rooms.** Alainne inn room, the church of 2.04, Veraken's shack (timber interiors); Couronne streets, docks, slums and courtyard by night (BG-050 to BG-052, KIT-004); the ritual ruin (BG-051); the city from the hill above (2.09); the furrow under the wall, with someone crawling in.
 12. - [ ] **DRAW: small things.** The levitator chain and Emera holding it; pilgrims in brown robes (3 people, walk 6); Veraken with his boot knife; Evan with tendrils at his back; airships far over the hills.

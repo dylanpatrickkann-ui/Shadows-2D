@@ -109,4 +109,4 @@ award. HP regenerates outside combat only; healing effects still work in combat.
 ## Open questions
 See `design/rules/open-questions.md`. Settled by v4: Sanity carries between fights (yes); Breakdown is temporary
 instability (yes; numbers draft); guns scale on Dexterity (yes). Time Stop cost settled by the Book One reviewed
-combat handoff (10 Sanity, 1.0 s, 20 s after thaw). Still open: Haven unlock schedule (grant beats), Spell Attack.
+combat handoff (10 Sanity, 1.0 s; cooldown after thaw 13.5 s since 2026-12-30, 20 s before). Still open: Haven unlock schedule (grant beats), Spell Attack.

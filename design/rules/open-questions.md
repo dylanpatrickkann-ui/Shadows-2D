@@ -15,7 +15,7 @@ OPEN items to run at all; those numbers are **placeholders**, listed in `open_va
 | Banked choices | not banked: the choice prompt opens as soon as combat ends | `progression.bank_choices` |
 | Respec cost | 0 marks; safe locations not defined (no level field yet) | `respec` |
 | Loadout edits | toggles separate from slots; edits out of combat | `loadout` |
-| Shadow Strike | cost 1 Sanity, 0.8 s cooldown, ×1.4, reach 76 px, 0.5 s stagger | `abilities/shadow_strike.ability.json` |
+| Shadow Strike | cost 1 Sanity, 0.6 s cooldown (0.8 until 2026-12-30), ×1.4, reach 76 px, 0.5 s stagger | `abilities/shadow_strike.ability.json` |
 | Claw / Blade | ×1.35 speed −8 reach −0.2 stagger / ×0.9 speed +26 reach +0.3 stagger | `shadow_claw`, `shadow_blade` |
 | Supernatural scaling | Shadow Strike uses melee Attack × Sanity-band eldritch bonus | engine `updCast` |
 
