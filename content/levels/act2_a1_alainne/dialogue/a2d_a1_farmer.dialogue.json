@@ -2,9 +2,13 @@
  "id": "a2d_a1_farmer",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ostet_05": {
+  "farmer": {
    "name": "Farmer",
    "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -50,28 +54,42 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "farmer",
    "lines": [
-    "*[Placeholder: He was sweating the whole time, honest]*"
+    "That’s all of it? By yourself?"
    ],
-   "effects": [
-    {
-     "quest": {
-      "quest": "act2_a1_q5",
-      "objective": "back"
-     }
-    }
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "farmer",
+   "lines": [
+    "You after a day’s pay? Everything on this side of the yard wants to be on that side of the yard.",
+    "Plough, harrow, hay cart. Those two will do the big stuff. You can… You can lift, can you?"
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
+   "speaker": "farmer",
+   "lines": [
+    "Work’s done when it’s done."
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n1_1": {
+   "speaker": "alex",
    "lines": [
-    "*[Placeholder: Everything on this side of the yard needs to be on that side of the yard]*"
+    "I’m stronger than I look."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "farmer",
+   "lines": [
+    "You’d have to be."
    ],
    "choices": [
     {
-     "text": "*Take it on: A “Hard Day's Work”*",
+     "text": "*Easy money.*",
      "next": "@end",
      "effects": [
       {
@@ -82,17 +100,54 @@
      ]
     },
     {
-     "text": "*Not now*",
+     "text": "*I got a thing. With my back.*",
      "next": "@end"
     }
    ]
   },
-  "n2": {
+  "n0_1": {
+   "speaker": "alex",
+   "lines": [
+    "Yep. *Whoo.* Feeling that one tomorrow."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "farmer",
+   "lines": [
+    "You’re not even sweating."
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "alex",
+   "lines": [
+    "I’m, like, a dry guy."
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Work's done when it's done]*"
+    "*The farmer looked at the plough. He looked at the ground between here and the plough, where there wasn’t a single footprint. Then he counted out the coins rather quickly.*"
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "farmer",
+   "lines": [
+    "Best you don’t come back tomorrow, lad. No offense meant."
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a1_q5",
+      "objective": "back"
+     }
+    }
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

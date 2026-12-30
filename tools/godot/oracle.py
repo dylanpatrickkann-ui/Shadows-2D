@@ -270,7 +270,7 @@ def arena_sets():
                 if not (mobs or en.get("resolution")):
                     continue
                 segs.append({"room": r["id"], "enc": en["id"], "hp": 0 if (en.get("resolution") or {}).get("type") else 1e6})
-            if lv != "test_act2_systems" and any(r.get(q) for q in ("wards", "mist", "hazards", "stealth")):       # what the room itself does
+            if lv != "test_act2_systems" and any(r.get(q) for q in ("wards", "mist", "hazards", "stealth")) and not (r.get("stealth") or {}).get("only"):       # what the room itself does; "only" is the game's alone (DIVERGENCES.md)
                 segs.append({"room": r["id"], "walk": True, "n": 600, "hp": 1e6, "ops": [[2, [{"quest": {"start": "act2_cm_mist"}}, {"quest": {"quest": "act2_cm_mist", "objective": "call"}}]]] if lv == "act2_couronne_mist" else []})
         if segs:
             hero = (L[lv].get("player") or {}).get("character") or "evan"

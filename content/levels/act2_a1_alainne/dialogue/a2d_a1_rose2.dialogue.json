@@ -4,7 +4,11 @@
  "speakers": {
   "rose": {
    "name": "Rose",
-   "portrait": false
+   "character": "rose"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -16,9 +20,31 @@
   "n0": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Rose, behind him, breathing carefully]*"
+    "*She was breathing carefully, counting it. In for three, out for three. He could feel the numbers.*"
+   ],
+   "next": "n0_1"
+  },
+  "n0_1": {
+   "speaker": "rose",
+   "lines": [
+    "I’m fine. Eyes on the road."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "alex",
+   "lines": [
+    "You say that a lot."
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "rose",
+   "lines": [
+    "So do you."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

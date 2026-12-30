@@ -1,44 +1,119 @@
 {
- "id": "a2d_a1_arrival",
  "format": "shadows2d.dialogue/1",
+ "id": "a2d_a1_arrival",
+ "title": "That is real money",
  "speakers": {
+  "keeper": {
+   "name": "Innkeeper",
+   "portrait": false
+  },
   "alex": {
-   "name": "Alex"
+   "name": "Alex",
+   "character": "alex"
   },
   "rose": {
-   "name": "Rose"
+   "name": "Rose",
+   "character": "rose"
   }
  },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
-   "speaker": "narrator",
+  "n01": {
+   "speaker": "keeper",
    "lines": [
-    "*[Placeholder: morning at the inn; the bill, the food, the looks]*",
-    {
-     "speaker": "alex",
-     "text": "Yo, how much is that in real money?"
-    },
-    {
-     "speaker": "rose",
-     "text": "That is real money."
-    }
+    "It’s morning! You paid for a night!"
    ],
-   "next": "n1"
+   "next": "n02"
   },
-  "n1": {
+  "n02": {
+   "speaker": "alex",
+   "lines": [
+    "Yeah, yeah! We’re up! We’re so up!",
+    "…What time is it?"
+   ],
+   "next": "n03"
+  },
+  "n03": {
+   "speaker": "rose",
+   "lines": [
+    "Dawn. He’s left the bill under the door."
+   ],
+   "next": "n04"
+  },
+  "n04": {
+   "speaker": "alex",
+   "lines": [
+    "Yo, how much is that in real money?"
+   ],
+   "next": "n05"
+  },
+  "n05": {
+   "speaker": "rose",
+   "lines": [
+    "That is real money."
+   ],
+   "next": "n06"
+  },
+  "n06": {
+   "speaker": "alex",
+   "lines": [
+    "Yeah, no, I know. But, like, how much?"
+   ],
+   "next": "n07"
+  },
+  "n07": {
+   "speaker": "rose",
+   "lines": [
+    "More than you have. Breakfast is extra. So was the candle."
+   ],
+   "next": "n08"
+  },
+  "n08": {
+   "speaker": "alex",
+   "lines": [
+    "He charged us for a *candle?*"
+   ],
+   "next": "n09"
+  },
+  "n09": {
    "speaker": "narrator",
    "lines": [
-    {
-     "speaker": "alex",
-     "text": "Yeah, no, I know. But, like, how much?"
-    }
+    "*It was like a hook behind his ribs, and it hadn’t stopped tugging since they came down. Evan was at the other end of it. He had to be.*"
+   ],
+   "next": "n10"
+  },
+  "n10": {
+   "speaker": "alex",
+   "lines": [
+    "Okay. So. As your kidnapper, I say we go that way."
+   ],
+   "next": "n11"
+  },
+  "n11": {
+   "speaker": "rose",
+   "lines": [
+    "That’s the wardrobe."
+   ],
+   "next": "n12"
+  },
+  "n12": {
+   "speaker": "alex",
+   "lines": [
+    "*Past* the wardrobe."
+   ],
+   "next": "n13"
+  },
+  "n13": {
+   "speaker": "rose",
+   "lines": [
+    "Then as your hostage, I say you’ll want food first. And shoes that aren’t white. Come here when you’re finished posing, and I’ll tell you what we need."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

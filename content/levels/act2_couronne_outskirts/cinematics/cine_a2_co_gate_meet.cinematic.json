@@ -1,0 +1,469 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_co_gate_meet",
+ "title": "2.17: the living first",
+ "room": "co_gate",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_co_gate_meet",
+ "actors": {
+  "sophetia": {
+   "ref": "hero"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "co_tulio"
+  },
+  "gretta": {
+   "ref": "npc",
+   "npc": "co_gretta"
+  }
+ },
+ "poses": {
+  "tulio_talk0": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk0"
+   ],
+   "shadow": true
+  },
+  "sophetia_hurt1": {
+   "atlas": "sophetia",
+   "frames": [
+    "sophetia__hurt1"
+   ],
+   "shadow": true
+  },
+  "tulio_recover2": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__recover2"
+   ],
+   "shadow": true
+  },
+  "tulio_demand": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__demand"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "sophetia",
+    "x": 420,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "tulio",
+    "x": 868,
+    "y": 294,
+    "face": "left"
+   }
+  },
+  {
+   "place": {
+    "actor": "gretta",
+    "x": 800,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "tulio",
+    "pose": "tulio_talk0"
+   }
+  },
+  {
+   "music": {
+    "id": "mus_quiet"
+   }
+  },
+  {
+   "shot": {
+    "x": 620,
+    "y": 260,
+    "h": 44,
+    "zoom": 1.7,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "pose": {
+    "actor": "sophetia",
+    "pose": null
+   }
+  },
+  {
+   "walk": {
+    "actor": "sophetia",
+    "x": 700,
+    "y": 300,
+    "speed": 70
+   }
+  },
+  {
+   "pose": {
+    "actor": "sophetia",
+    "pose": "sophetia_hurt1"
+   }
+  },
+  {
+   "focus_between": {
+    "actors": [
+     "sophetia",
+     "tulio"
+    ],
+    "h": 32,
+    "zoom": 2.4,
+    "frame_y": 0.4,
+    "move": 0.8
+   }
+  },
+  {
+   "hold": 0.5
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": null
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n03": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_recover2"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n04": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n05": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n06": [
+   {
+    "focus_between": {
+     "actors": [
+      "sophetia",
+      "gretta"
+     ],
+     "h": 32,
+     "zoom": 2.5,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "co_gretta",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "gretta",
+     "x": 770,
+     "y": 300,
+     "t": 0.5,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "co_gretta",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "hold": 0.2
+   }
+  ],
+  "n08": [
+   {
+    "focus": {
+     "actor": "gretta",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.9
+   }
+  ],
+  "n09": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n10": [
+   {
+    "focus": {
+     "actor": "gretta",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n12": [
+   {
+    "focus": {
+     "actor": "gretta",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n13": [
+   {
+    "focus_between": {
+     "actors": [
+      "sophetia",
+      "tulio"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "right"
+    }
+   }
+  ],
+  "n14": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "hold": 1
+   }
+  ],
+  "n15": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_talk0"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n16": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n17": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_demand"
+    }
+   }
+  ],
+  "n19": [
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_recover2"
+    }
+   },
+   {
+    "hold": 0.7
+   }
+  ],
+  "n20": [
+   {
+    "shot": {
+     "x": 780,
+     "y": 262,
+     "h": 44,
+     "zoom": 1.9,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "face": {
+     "actor": "gretta",
+     "dir": "right"
+    }
+   }
+  ],
+  "n21": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n23": [
+   {
+    "focus": {
+     "actor": "gretta",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.4
+  },
+  {
+   "pose": {
+    "actor": "tulio",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "sophetia",
+    "pose": null
+   }
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_co_gate",
+    "objective": "meet"
+   }
+  },
+  {
+   "objective": "Go with them."
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 700,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": "Drafted at the author's request (2026-12-30): the novel skips this meeting. Art missing: Gretta (CH-036), Sophetia wounded and leaning."
+}

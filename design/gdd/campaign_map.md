@@ -182,4 +182,4 @@ Changes from `design/book_one_boss_tracker.md` are marked **changed**.
 | B04 | Rainoc (the city) | Evan | 5.5 | Defeat via unpredictable sources; scripted finisher | Ricochet, ally actions | — |
 | B05 | Alex | Evan | 5.10 | Mercy beat, no kill | Precog through time stop | — |
 | B06 | Yarth | Evan | 5.11 | Resolve (heart skewer, not a kill) | Interrupt, protect | — |
-| Optional | Spider baby (B11), Remereux (B13), Sir Goff (B14), Case (5.6) | | | | | |
+| Optional | Spider baby (B11; cutscene only, author 2026-12-30), Remereux (B13), Sir Goff (B14), Case (5.6) | | | | | |

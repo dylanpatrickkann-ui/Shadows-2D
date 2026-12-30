@@ -2,8 +2,16 @@
  "id": "a2d_s1_volunteer",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ardenne_02": {
+  "volunteer": {
    "name": "Volunteer",
+   "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
+  },
+  "gretta": {
+   "name": "Gretta",
    "portrait": false
   }
  },
@@ -50,9 +58,76 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "volunteer",
    "lines": [
-    "*[Placeholder: It won't be enough. It is something to hold]*"
+    "Imperial steel. I’ve made barrels for men who carried these."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "volunteer",
+   "lines": [
+    "There’s eleven of us who’d take a watch. We’ve got two hayforks and a rolling pin."
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
+   "speaker": "volunteer",
+   "lines": [
+    "I was a cooper. Barrels. You’d be surprised how little call there is."
+   ],
+   "next": "@end"
+  },
+  "n1_1": {
+   "speaker": "sophetia",
+   "lines": [
+    "What is it that you want, exactly?"
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "volunteer",
+   "lines": [
+    "I’ve a girl who’s six. When it came down our street, I stood behind her. *Behind* her. I don’t know why. My legs did it.",
+    "The barracks had an armory. I’d like to be able to stand in front."
+   ],
+   "choices": [
+    {
+     "text": "*I will see what is left there.*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s1_q4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not yet.*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n0_1": {
+   "speaker": "gretta",
+   "lines": [
+    "Hold it lower, man. Ye’re no’ stirrin’ soup."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "sophetia",
+   "lines": [
+    "These will not stop the Mist. If you see it—"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "volunteer",
+   "lines": [
+    "Run. She’s told us. She’s told us *several* times.",
+    "It’s not enough, I know that. It’s something to hold."
    ],
    "effects": [
     {
@@ -66,36 +141,7 @@
     }
    ],
    "next": "@end"
-  },
-  "n1": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: They would like to be able to stand in front of their children]*"
-   ],
-   "choices": [
-    {
-     "text": "*Take it on: Forearmed*",
-     "next": "@end",
-     "effects": [
-      {
-       "quest": {
-        "start": "act2_s1_q4"
-       }
-      }
-     ]
-    },
-    {
-     "text": "*Not now*",
-     "next": "@end"
-    }
-   ]
-  },
-  "n2": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: He used to be a cooper]*"
-   ],
-   "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

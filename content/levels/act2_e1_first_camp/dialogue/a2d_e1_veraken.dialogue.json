@@ -3,10 +3,12 @@
  "format": "shadows2d.dialogue/1",
  "speakers": {
   "evan": {
-   "name": "Evan"
+   "name": "Evan",
+   "character": "evan"
   },
   "veraken": {
-   "name": "Veraken"
+   "name": "Veraken",
+   "portrait": false
   }
  },
  "entry": [
@@ -74,16 +76,49 @@
       "quest": "act2_e1_q0",
       "objective": "food"
      }
+    },
+    {
+     "objective": ""
     }
    ],
    "next": "@end"
   },
   "n1": {
+   "speaker": "veraken",
+   "lines": [
+    "In your city, who do you pay to sleep inside?"
+   ],
+   "next": "n1_1"
+  },
+  "n1_1": {
+   "speaker": "evan",
+   "lines": [
+    "Nobody. I mean, there’s rent, but you don’t… My dad pays it. You’d just have a room."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "veraken",
+   "lines": [
+    "And when he’s angry?"
+   ],
+   "next": "n1_3"
+  },
+  "n1_3": {
+   "speaker": "evan",
+   "lines": [
+    "Then he buys you pancakes and lectures you. It’s brutal.",
+    "Nobody’s gonna throw you out, bud. That’s not a thing we do."
+   ],
+   "next": "n1_4"
+  },
+  "n1_4": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Veraken has questions about how things in Haven work]*"
+    "*Veraken thought about it the way other kids thought about a card trick, looking for where the coin went.*"
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

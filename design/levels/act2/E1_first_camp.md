@@ -4,7 +4,7 @@
 
 Rainoc, Case and Mays take in Evan, Emera and Veraken near the ruins of Couronne.
 
-Lead: Evan. Rooms: 10. Quests: 6. State: playable greybox; all text marked `[Placeholder: ...]` is still to be written.
+Lead: Evan. Rooms: 10. Quests: 6. State: playable greybox; its words are written: the novel's, and [drafts for the author](DRAFT_LINES.md).
 
 ## Quests
 
@@ -90,35 +90,6 @@ Scaffolds only: letterbox and placeholder text.
 | Arrival | `cine_a2_e1_arrival` | forest camp without a camp |
 | The man in the black coat | `cine_a2_e1_q0_rainoc` | Rainoc sheet; Chain light on Evan |
 | Well done | `cine_a2_e1_q1_praise` | Rainoc salute |
-
-## Dialogue still to be written
-
-- **Quartermaster**: Quartermaster shows what is for sale. Trading opens with crowns and the item system
-- **scene**: morning after; no breakfast; Emera with a radio, Veraken limping, Evan asleep for twelve hours
-- **scene**: A Chainer's light puts Evan on his knees
-- **scene**: A stranger ends the patrol, knows Emera's full name, and hears that Veraken is Evan's son
-- **Rainoc**: Operational security, he says, and says it kindly
-- **Rainoc**: Read, wait, move: what he already does, on purpose this time
-- **Living quarters**: Wherever he is, Evan hopes he is warm
-- **scene**: He means it, and Evan can tell
-- **Downed drone**: Shot, not fallen
-- **Downed drone**: Dented, dark, light enough to carry
-- **Case**: A machine with a boring, useful job. Case is delighted, the way Alex would be
-- **Case**: Case lost a drone over the woods and would like it back
-- **Elemental grove**: They dance here, or did
-- **Elemental grove**: Still warm. They never quite stop moving
-- **Mays**: She is a little too interested in how they died
-- **Mays**: Mays needs the ashes of elemental spirits and would rather not get them herself
-- **Couronne outskirts**: He knows this corner. He knew this corner
-- **Ruined streets**: Laundry still up. No one to take it in
-- **Abandoned temple**: The floor has been somewhere else and come back wrong
-- **Abandoned temple**: Voices that know his name, and what he draws
-- **Rainoc**: Rainoc watches the tree line and has time for a question
-- **Case**: Case has something open on the bench and wants to talk about it
-- **Mays**: Mays keeps her notes face down
-- **Emera**: Emera on camp life, unimpressed
-- **Veraken**: Veraken has questions about how things in Haven work
-- **Quartermaster**: Quartermaster: an everyday line
 
 ## Approved lines already in place
 

@@ -2,8 +2,12 @@
  "id": "a2d_s1_gretta",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ardenne_08": {
-   "name": "Gretta (stand-in)",
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
+  },
+  "gretta": {
+   "name": "Gretta",
    "portrait": false
   }
  },
@@ -34,9 +38,38 @@
  ],
  "nodes": {
   "n0": {
+   "speaker": "sophetia",
+   "lines": [
+    "The ruin where he called the Mist stood on a leyline. He chose it for that. I should like to know where the others are."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: The ritual sat on a leyline, and the Church keeps lists of those]*"
+    "*She was splitting kindling with a hatchet that looked like a toy in her hand. The great axe leaned against a tent pole, and two small children leaned against the axe.*"
+   ],
+   "next": "n1_1"
+  },
+  "n0_1": {
+   "speaker": "gretta",
+   "lines": [
+    "Ye’d want the Witch Hunters, then. They’ve an annex in the city, an’ maps o’ every line in Mardenne. They watch ’em."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "sophetia",
+   "lines": [
+    "Watch them for what?"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "gretta",
+   "lines": [
+    "Fer the likes o’ you, mostly.",
+    "Dunnae look at me so. I didnae write the lists. But I ken which door they keep ’em behind."
    ],
    "effects": [
     {
@@ -48,12 +81,13 @@
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n1_1": {
+   "speaker": "gretta",
    "lines": [
-    "*[Placeholder: Gretta sees to whatever is nearest and needs seeing to]*"
+    "It’ll no’ hurt ’em. It’s only particular about some folk."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

@@ -2,9 +2,13 @@
  "id": "a2d_a1_traveller",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_calais_05": {
+  "traveller": {
    "name": "Traveller",
    "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -48,13 +52,56 @@
  ],
  "nodes": {
   "n0": {
+   "speaker": "alex",
+   "lines": [
+    "You dropped some links by the well, my dude."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: He gives it back, if he can walk away]*"
+    "*He kept one hand inside his coat. He smiled with the rest of him.*"
+   ],
+   "next": "n1_1"
+  },
+  "n1_1": {
+   "speaker": "traveller",
+   "lines": [
+    "Fine morning. Is there something on my face?"
+   ],
+   "next": "@end"
+  },
+  "n0_1": {
+   "speaker": "traveller",
+   "lines": [
+    "I don’t know what you mean."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "narrator",
+   "lines": [
+    "*His mind was loud. Coach at noon. Silver in the left pocket. Not the stocks again, please, not again.*"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "alex",
+   "lines": [
+    "Left pocket.",
+    "Look, I don’t care, okay? I’ve done dumber. Just give it back, and I never saw you."
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "traveller",
+   "lines": [
+    "…And I walk out of here?"
    ],
    "choices": [
     {
-     "text": "*Let him go*",
+     "text": "*Get out of here, man.*",
      "next": "@end",
      "effects": [
       {
@@ -69,13 +116,7 @@
      ]
     }
    ]
-  },
-  "n1": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: He keeps one hand in his coat]*"
-   ],
-   "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

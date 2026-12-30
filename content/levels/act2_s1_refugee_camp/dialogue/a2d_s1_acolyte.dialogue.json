@@ -2,9 +2,13 @@
  "id": "a2d_s1_acolyte",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ardenne_11": {
+  "acolyte": {
    "name": "Chainer acolyte",
    "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
   }
  },
  "entry": [
@@ -52,7 +56,74 @@
   "n0": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: He holds it. Some of the shouting stops. Not all of it]*"
+    "*He took it in both hands. It was too heavy for him. He held it anyway, and said something very quietly, and the light that came was thin as thread.*"
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "acolyte",
+   "lines": [
+    "Forgive me, Lady. If you’re hurt, there is a bench. If it’s the other thing, there’s… there is me, I’m afraid."
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
+   "speaker": "narrator",
+   "lines": [
+    "*He had not slept, and he was polite about it.*"
+   ],
+   "next": "n2_1"
+  },
+  "n1_1": {
+   "speaker": "sophetia",
+   "lines": [
+    "The other thing?"
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "acolyte",
+   "lines": [
+    "Some of them looked into it. They’re still looking. Brother Anselm could quiet them. He’d hold the Chain, and they would sleep.",
+    "He went back for a woman and her baby. They came out. I saw where he fell, or near it. The Chain will be there."
+   ],
+   "choices": [
+    {
+     "text": "*I’ll look for it.*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_s1_q2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*I cannot go now.*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n0_1": {
+   "speaker": "acolyte",
+   "lines": [
+    "There. There, now. You’re here. You are here with us."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "narrator",
+   "lines": [
+    "*Some of the shouting stopped. Not all of it.*"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "acolyte",
+   "lines": [
+    "He made it look easy.",
+    "Thank you. I’ll sit with the rest of them. Sitting helps, too. He always said so."
    ],
    "effects": [
     {
@@ -67,35 +138,13 @@
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n2_1": {
+   "speaker": "acolyte",
    "lines": [
-    "*[Placeholder: His master's Chain is still in the city]*"
-   ],
-   "choices": [
-    {
-     "text": "*Take it on: Illness of the Mind and Soul*",
-     "next": "@end",
-     "effects": [
-      {
-       "quest": {
-        "start": "act2_s1_q2"
-       }
-      }
-     ]
-    },
-    {
-     "text": "*Not now*",
-     "next": "@end"
-    }
-   ]
-  },
-  "n2": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: He has not slept, and is polite about it]*"
+    "Mind the third bed, please. He doesn’t like footsteps. We’ve all taken our shoes off."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

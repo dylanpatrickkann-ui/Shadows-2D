@@ -363,7 +363,7 @@ def main(argv=None):
     cn = sub.add_parser("cinematics", help="cinematic director: validation, coverage, compile, context package, patches")
     cn.add_argument("action", choices=["check", "report", "compile", "context", "patch", "handoff"]); cn.add_argument("args", nargs="*")
     sc = sub.add_parser("scene", help="whole scenes as text: dialogue, staging, quest steps (tools/screenplay.py)")
-    sc.add_argument("action", choices=["write", "show", "poses", "orphans"]); sc.add_argument("args", nargs=argparse.REMAINDER)
+    sc.add_argument("action", choices=["write", "show", "poses", "orphans", "drafts"]); sc.add_argument("args", nargs=argparse.REMAINDER)
     dr = sub.add_parser("dress", help="dress a room from approved kits (tools/roomkit.py)")
     dr.add_argument("args", nargs=argparse.REMAINDER)
     dl = sub.add_parser("dialogue", help="dialogue validation, text form, templates, preview (tools/dialoguefx.py)")

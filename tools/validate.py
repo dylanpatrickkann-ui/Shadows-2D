@@ -513,7 +513,7 @@ def painting_checks(docs):
 
 def finished_scene_checks(docs):
     """Nothing waits for a quest step that no longer exists, and no level listed as finished still says "[Placeholder"."""
-    from act2.prelude import FINISHED
+    from act2.prelude import DRAFTED, FINISHED
     errors, steps = [], {}
     for _, tname, d in docs:
         if tname == "quest":
@@ -523,8 +523,8 @@ def finished_scene_checks(docs):
         for path, key, c in walk(d):
             if key == "objective" and isinstance(c, dict) and c.get("quest") in steps and c.get("id") not in steps[c["quest"]]:
                 errors.append(f"{rel}:{path}: waits for {c['quest']}/{c.get('id')}, which that quest does not have")
-        if any(f"levels/{lv}/" in rel for lv in FINISHED) and "[Placeholder" in json.dumps(d, ensure_ascii=False):
-            errors.append(f"{rel}: placeholder text in a finished level (tools/act2/prelude.py FINISHED)")
+        if any(f"levels/{lv}/" in rel for lv in FINISHED + DRAFTED) and "[Placeholder" in json.dumps(d, ensure_ascii=False):
+            errors.append(f"{rel}: placeholder text in a level whose words are written (tools/act2/prelude.py FINISHED, DRAFTED)")
     return errors
 
 

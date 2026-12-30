@@ -2,9 +2,13 @@
  "id": "a2d_s1_organiser",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ardenne_04": {
+  "organiser": {
    "name": "Supply organiser",
    "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
   }
  },
  "entry": [
@@ -23,13 +27,48 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "organiser",
    "lines": [
-    "*[Placeholder: The camp needs what the city left behind]*"
+    "Flour. Lamp oil. Bandages. It’s all sitting in the city, in storerooms, going to the rats and worse."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "organiser",
+   "lines": [
+    "Flour, lamp oil, bandages. In that order. If you can only carry two, bring flour and flour."
+   ],
+   "next": "@end"
+  },
+  "n0_1": {
+   "speaker": "sophetia",
+   "lines": [
+    "Whose is it?"
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "organiser",
+   "lines": [
+    "The city’s. *Ours.* We’re the city now, what’s left of it."
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "sophetia",
+   "lines": [
+    "And who else is in there?"
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "organiser",
+   "lines": [
+    "Men with sacks. And something in the last depot that made the men with sacks come back without them."
    ],
    "choices": [
     {
-     "text": "*Take it on: Scavengers*",
+     "text": "*Then I will see to it.*",
      "next": "@end",
      "effects": [
       {
@@ -40,17 +79,11 @@
      ]
     },
     {
-     "text": "*Not now*",
+     "text": "*I must prepare first.*",
      "next": "@end"
     }
    ]
-  },
-  "n1": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: Flour, lamp oil, bandages, in that order]*"
-   ],
-   "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

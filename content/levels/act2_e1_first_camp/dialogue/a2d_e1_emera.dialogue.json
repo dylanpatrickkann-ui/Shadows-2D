@@ -4,7 +4,11 @@
  "speakers": {
   "emera": {
    "name": "Emera",
-   "portrait": false
+   "character": "emera"
+  },
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
   }
  },
  "entry": [
@@ -14,11 +18,57 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "emera",
    "lines": [
-    "*[Placeholder: Emera on camp life, unimpressed]*"
+    "I have slept on a rock two nights in a row. The *same* rock. I carried it here in my back."
+   ],
+   "next": "n0_1"
+  },
+  "n0_1": {
+   "speaker": "evan",
+   "lines": [
+    "Case said he’d trade blankets."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "emera",
+   "lines": [
+    "Case said he’d trade blankets for my multitool, so Case can freeze.",
+    "He’s not bad, though. He actually knows what a phase coupler is. Do you know how long it’s been since somebody let me finish a sentence?"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "evan",
+   "lines": [
+    "I let you finish sentences."
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "emera",
+   "lines": [
+    "You nod, Brewer. It’s different.",
+    "You were talking in your sleep again."
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "evan",
+   "lines": [
+    "What’d I say?"
+   ],
+   "next": "n0_6"
+  },
+  "n0_6": {
+   "speaker": "emera",
+   "lines": [
+    "Same thing as last night. Same *name* as last night.",
+    "He’s okay, you know. He’s too annoying not to be."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

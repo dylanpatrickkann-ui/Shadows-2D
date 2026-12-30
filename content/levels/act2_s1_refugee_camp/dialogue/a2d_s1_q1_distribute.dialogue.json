@@ -1,20 +1,88 @@
 {
- "id": "a2d_s1_q1_distribute",
  "format": "shadows2d.dialogue/1",
- "speakers": {},
+ "id": "a2d_s1_q1_distribute",
+ "title": "Enough for everyone",
+ "speakers": {
+  "org": {
+   "name": "Supply organiser",
+   "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
+  },
+  "tulio": {
+   "name": "Tulio",
+   "character": "tulio"
+  },
+  "gretta": {
+   "name": "Gretta",
+   "portrait": false
+  }
+ },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
+  "n01": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Nobody pushes. Somebody starts to sing and is told to stop]*",
-    "*[Placeholder: They leave for Ardenne in the morning]*"
+    "*Nobody pushed. They came up one at a time and held out bowls, hats, a helmet. Somebody started to sing and was told to stop. After a while, somebody told them to go on.*"
+   ],
+   "next": "n02"
+  },
+  "n02": {
+   "speaker": "org",
+   "lines": [
+    "That’s everyone fed. I counted twice, because I didn’t believe it."
+   ],
+   "next": "n03"
+  },
+  "n03": {
+   "speaker": "sophetia",
+   "lines": [
+    "Can they travel?"
+   ],
+   "next": "n04"
+  },
+  "n04": {
+   "speaker": "org",
+   "lines": [
+    "On a full stomach? They’ll complain all the way to Ardenne. That’s how you’ll know they’re well."
+   ],
+   "next": "n05"
+  },
+  "n05": {
+   "speaker": "tulio",
+   "lines": [
+    "Warren could make a stew of boot leather, and you would ask for more.",
+    "He would have liked this. He would have complained of the salt."
+   ],
+   "next": "n06"
+  },
+  "n06": {
+   "speaker": "narrator",
+   "lines": [
+    "*It did not balance the scales. She had long ago stopped believing in scales. But a child was asleep with bread in its fist, and that was not nothing.*"
+   ],
+   "next": "n07"
+  },
+  "n07": {
+   "speaker": "sophetia",
+   "lines": [
+    "We leave for Ardenne in the morning."
+   ],
+   "next": "n08"
+  },
+  "n08": {
+   "speaker": "gretta",
+   "lines": [
+    "Aye. An’ then we go huntin’."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

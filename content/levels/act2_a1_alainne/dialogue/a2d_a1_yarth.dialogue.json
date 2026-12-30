@@ -5,6 +5,10 @@
   "yarth": {
    "name": "Yarth",
    "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -59,12 +63,68 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "alex",
    "lines": [
+    "That was… I knew where it was gonna be. Before it moved. How’d I know that?"
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "yarth",
+   "lines": [
+    "Belly-stomach loud. Food walks-runs in the woods."
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
+   "speaker": "yarth",
+   "lines": [
+    "Cave there. Dark-deep. Villagers say monster-beast. Villagers say many things."
+   ],
+   "next": "n2_1"
+  },
+  "n3": {
+   "speaker": "yarth",
+   "lines": [
+    "Money-coins for sleeping. Money-coins for *candles.* Funny-strange people. I like them."
+   ],
+   "next": "@end"
+  },
+  "n1_1": {
+   "speaker": "alex",
+   "lines": [
+    "I don’t, like, *hunt,* dude. Food comes from the store."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "yarth",
+   "lines": [
+    "Store! Ha-ha! Little wolf thinks the deer lives in a box-shelf.",
+    "Come. Learn-remember. You know how already."
+   ],
+   "choices": [
     {
-     "speaker": "yarth",
-     "text": "Just trust-feel, little wolf."
+     "text": "*Fine. Show me.*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_a1_q2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*I’m good, thanks.*",
+     "next": "@end"
     }
+   ]
+  },
+  "n0_1": {
+   "speaker": "yarth",
+   "lines": [
+    "Just trust-feel, little wolf."
    ],
    "effects": [
     {
@@ -76,37 +136,21 @@
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n2_1": {
+   "speaker": "alex",
    "lines": [
-    "*[Placeholder: The crow thinks it is time he learned where food comes from]*"
+    "And what do *you* say?"
    ],
-   "choices": [
-    {
-     "text": "*Take it on: A Hunter's Instinct*",
-     "next": "@end",
-     "effects": [
-      {
-       "quest": {
-        "start": "act2_a1_q2"
-       }
-      }
-     ]
-    },
-    {
-     "text": "*Not now*",
-     "next": "@end"
-    }
-   ]
+   "next": "n2_2"
   },
-  "n2": {
-   "speaker": "narrator",
+  "n2_2": {
+   "speaker": "yarth",
    "lines": [
-    "*[Placeholder: Something in the cave is not what the villagers think it is]*"
+    "Say: lonely. Say: shiny things on the floor."
    ],
    "choices": [
     {
-     "text": "*Take it on: Something in the Dark*",
+     "text": "*…How shiny?*",
      "next": "@end",
      "effects": [
       {
@@ -117,17 +161,11 @@
      ]
     },
     {
-     "text": "*Not now*",
+     "text": "*Nope. Horror movie. Nope.*",
      "next": "@end"
     }
    ]
-  },
-  "n3": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: The crow finds all of this very funny]*"
-   ],
-   "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

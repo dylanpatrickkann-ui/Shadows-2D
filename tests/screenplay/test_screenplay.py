@@ -101,6 +101,34 @@ def main():
         ok("shows an existing scene as text", "yarth~: Few." in text and "hold 0.4" in text, text)
         ok("finds what nothing starts any more", "cine_a2_av_arrival_carry.cinematic.json" in {q.name for q in sp.orphans(LEVEL)} and "cine_a2_zz_one.cinematic.json" not in {q.name for q in sp.orphans(LEVEL)})
         head = f"=== {LEVEL} / cine_a2_zz_x | t | av_edge\ncast alex=hero\n"
+        said = base / "dialogue/a2d_zz_one.dialogue.json"
+        D = json.loads(said.read_text(encoding="utf-8"))
+        D["nodes"]["n02"] |= {"choices": [{"text": "Yes", "next": "@end", "effects": [{"checkpoint": True}]}, {"text": "No", "next": "@end"}]}
+        said.write_text(json.dumps(D, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        play.write_text(f'''=== {LEVEL} / talk a2d_zz_one
+draft
+[n02]
+rose: One. | Two.
+alex: Three.
+? *Sure.*
+? *No way.*
+=== {LEVEL} / words act2_av_arrival | New title
+completed It's done.
+''', encoding="utf-8")
+        for _ in range(2):                 # twice: nothing piles up
+            sp.write(play)
+        D = json.loads(said.read_text(encoding="utf-8"))
+        ok("a talk block changes words, not what they do", D["nodes"]["n02"] == {"speaker": "rose", "lines": ["One.", "Two."], "next": "n02_1"} and [c["text"] for c in D["nodes"]["n02_1"]["choices"]] == ["*Sure.*", "*No way.*"]
+           and D["nodes"]["n02_1"]["choices"][0]["effects"] == [{"checkpoint": True}] and "n02_2" not in D["nodes"] and D["notes"] == sp.DRAFT, D)
+        Q2 = json.loads((tmp / "content/quests/act2_av_arrival.quest.json").read_text(encoding="utf-8"))
+        ok("a words block changes the title and the journal only", Q2["title"] == "New title" and Q2["journal"]["completed"] == "It’s done." and Q2["stages"] == Q["stages"], Q2)
+        play.write_text(f"=== {LEVEL} / barks\nnobody_here: Hello.\n", encoding="utf-8")
+        try:
+            sp.write(play)
+            e = ""
+        except sp.Bad as x:
+            e = str(x)
+        ok("a bark for nothing is an error", "nobody_here" in e, e)
         for name, t, want in [("an unknown drawing", head + "- pose alex @nope\n", "no drawing"), ("somebody not on stage", head + "- hide bob\n", "not in the cast"), ("a stranger's line", head + "bob: Hi.\n", "neither in the cast"),
                               ("a direction it does not know", head + "- dance alex\n", "cannot read"), ("a missing level", "=== nowhere / cine_x | t | r\n- hold 1\n", "no level")]:
             e = bad(t)

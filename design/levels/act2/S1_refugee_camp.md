@@ -4,7 +4,7 @@
 
 The people who got out of Couronne, what they need, and what is still in there.
 
-Lead: Sophetia. Rooms: 10. Quests: 5. State: playable greybox; all text marked `[Placeholder: ...]` is still to be written.
+Lead: Sophetia. Rooms: 10. Quests: 5. State: playable greybox; its words are written: the novel's, and [drafts for the author](DRAFT_LINES.md).
 
 ## Quests
 
@@ -84,38 +84,6 @@ Scaffolds only: letterbox and placeholder text.
 |---|---|---|
 | Arrival | `cine_a2_s1_arrival` | refugee camp dressing |
 | Enough for everyone | `cine_a2_s1_q1_distribute` | distribution tableau; wagons leaving |
-
-## Dialogue still to be written
-
-- **scene**: a few hundred people and forty tents
-- **Gretta**: The ritual sat on a leyline, and the Church keeps lists of those
-- **Witch Hunter annex**: Someone broke this from the inside
-- **Witch Hunter annex**: Lines, and a city on one of them
-- **Tulio**: It says where. It does not say where next
-- **Ruined streets**: Untouched. Whoever stored it isn't coming back
-- **Ruined streets**: Enough for the worst of them
-- **Supply depot**: Enough
-- **scene**: Nobody pushes. Somebody starts to sing and is told to stop
-- **scene**: They leave for Ardenne in the morning
-- **Supply organiser**: The camp needs what the city left behind
-- **Ruined streets**: A sandal, a prayer book, a smear
-- **Ruined streets**: Heavier than it looks
-- **Chainer acolyte**: He holds it. Some of the shouting stops. Not all of it
-- **Chainer acolyte**: His master's Chain is still in the city
-- **Ruined barracks**: Imperial issue, never opened
-- **Ruined barracks**: Shorter this way
-- **Volunteer**: It won't be enough. It is something to hold
-- **Volunteer**: They would like to be able to stand in front of their children
-- **Cathedral crypt**: It is all she can do for them
-- **Refugee**: Now they can mourn
-- **Refugee**: Her husband died in the city. Someone has seen him walking
-- **Tulio**: Tulio is thinking about Rose and says he is thinking about supplies
-- **Gretta**: Gretta sees to whatever is nearest and needs seeing to
-- **Supply organiser**: Flour, lamp oil, bandages, in that order
-- **Chainer acolyte**: He has not slept, and is polite about it
-- **Wounded refugee**: She asks if it followed them
-- **Volunteer**: He used to be a cooper
-- **Refugee**: Half a ration, and she gives half of that away
 
 ## Approved lines already in place
 

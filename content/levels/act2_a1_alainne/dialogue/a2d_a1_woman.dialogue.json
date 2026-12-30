@@ -2,9 +2,13 @@
  "id": "a2d_a1_woman",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ostet_02": {
-   "name": "Woman in the square",
+  "woman": {
+   "name": "Woman",
    "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -50,28 +54,42 @@
  ],
  "nodes": {
   "n0": {
+   "speaker": "woman",
+   "lines": [
+    "Oh."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "woman",
+   "lines": [
+    "You there. You have been out and about. Have you seen a locket? Silver, so big. The hinge sticks."
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: She closes her hand on it before he can say anything]*"
-   ],
-   "effects": [
-    {
-     "quest": {
-      "quest": "act2_a1_q3",
-      "objective": "back"
-     }
-    }
+    "*She was still looking at the ground as she walked.*"
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n1_1": {
+   "speaker": "alex",
    "lines": [
-    "*[Placeholder: Someone took her locket and she can describe the coat he wore]*"
+    "Uh, no. Sorry. Somebody take it?"
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "woman",
+   "lines": [
+    "A man in a long brown coat bumped into me by the well. He begged my pardon so nicely.",
+    "It isn’t worth much. I’d pay more than it’s worth."
    ],
    "choices": [
     {
-     "text": "*Take it on: Missing locket*",
+     "text": "*I’ll take a look around.*",
      "next": "@end",
      "effects": [
       {
@@ -82,17 +100,41 @@
      ]
     },
     {
-     "text": "*Not now*",
+     "text": "*Sorry, gotta run.*",
      "next": "@end"
     }
    ]
   },
-  "n2": {
+  "n0_1": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: She is still looking at the ground as she walks]*"
+    "*She closed her hand on it before he could say a word. She didn’t open it. Her thumb went straight to the hinge.*"
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "woman",
+   "lines": [
+    "He had a beard then. My son. He’d grown it to look older.",
+    "Here, this is what I promised. Your mother raised you well."
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "alex",
+   "lines": [
+    "She, uh… Yeah. She tried."
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a1_q3",
+      "objective": "back"
+     }
+    }
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

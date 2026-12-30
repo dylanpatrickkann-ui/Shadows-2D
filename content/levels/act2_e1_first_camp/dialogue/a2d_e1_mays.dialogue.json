@@ -2,9 +2,13 @@
  "id": "a2d_e1_mays",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "haven_red_eyed_guard": {
-   "name": "Mays (stand-in)",
+  "mays": {
+   "name": "Mays",
    "portrait": false
+  },
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
   }
  },
  "entry": [
@@ -50,9 +54,103 @@
  ],
  "nodes": {
   "n0": {
+   "speaker": "mays",
+   "lines": [
+    "Still warm. Good. Did they go out all at once, or from the edges in?"
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "mays",
+   "lines": [
+    "Brewer. Rainoc says you’re trainable. I’d like to see some evidence."
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: She is a little too interested in how they died]*"
+    "*She laid her notebook face down before he was close enough to read it. The dirt around her boots had been rubbed smooth.*"
+   ],
+   "next": "n2_1"
+  },
+  "n1_1": {
+   "speaker": "evan",
+   "lines": [
+    "Nice to talk to you, too."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "mays",
+   "lines": [
+    "There’s a grove north of here. Imperial woods breed elemental spirits the way damp breeds mold. Break a few. Bring me the ash.",
+    "Before it cools. It isn’t any use to me once it stops moving."
+   ],
+   "next": "n1_3"
+  },
+  "n1_3": {
+   "speaker": "evan",
+   "lines": [
+    "What’s it for?"
+   ],
+   "next": "n1_4"
+  },
+  "n1_4": {
+   "speaker": "mays",
+   "lines": [
+    "Work."
+   ],
+   "choices": [
+    {
+     "text": "*Fine. Ashes.*",
+     "next": "@end",
+     "effects": [
+      {
+       "quest": {
+        "start": "act2_e1_q3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "*Not right now.*",
+     "next": "@end"
+    }
+   ]
+  },
+  "n0_1": {
+   "speaker": "evan",
+   "lines": [
+    "What?"
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "mays",
+   "lines": [
+    "When they died. All at once, or from the edges?"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "evan",
+   "lines": [
+    "…The edges, I guess."
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "narrator",
+   "lines": [
+    "*She wrote it down. She almost looked happy, and Evan wished he had said he didn’t remember.*"
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "mays",
+   "lines": [
+    "You notice things. That’s something."
    ],
    "effects": [
     {
@@ -64,35 +162,13 @@
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n2_1": {
+   "speaker": "mays",
    "lines": [
-    "*[Placeholder: Mays needs the ashes of elemental spirits and would rather not get them herself]*"
-   ],
-   "choices": [
-    {
-     "text": "*Take it on: Mays quest*",
-     "next": "@end",
-     "effects": [
-      {
-       "quest": {
-        "start": "act2_e1_q3"
-       }
-      }
-     ]
-    },
-    {
-     "text": "*Not now*",
-     "next": "@end"
-    }
-   ]
-  },
-  "n2": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: Mays keeps her notes face down]*"
+    "Do you need something? Then don’t hover."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

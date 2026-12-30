@@ -37,9 +37,7 @@ def check(name, good, text):
         failed.append(name)
 
 
-# finished parts of regions that are otherwise greyboxes: name, level, room, quest, objectives behind it, last objective
-CHAPTERS = [("Chapter Eleven, Alex: seven minds", "act2_a1_alainne", "a1_road", "act2_a1_q1", "list,bottle,ready", "after"),
-            ("Chapter Eleven, Evan: Warlock", "act2_e1_first_camp", "e1_road", "act2_e1_q0", "-", "talk")]
+REGIONS = ["act2_a1_alainne", "act2_e1_first_camp", "act2_s1_refugee_camp"]      # regions whose words are written, at least as drafts
 
 
 def godot(script, *args, window=False, timeout=900, flags=()):
@@ -140,10 +138,10 @@ def main():
     g = result(OUT / "story.json")
     check("Act II on foot, from Act I's card", g.get("bad") == [] and g.get("checks", 0) >= 11 and not g.get("missing"), f"{len(g.get('trail') or [])} rooms, {g.get('lines')} lines, ends in {g.get('ended')} {g.get('bad') or ''}"[:600])
 
-    for name, *chapter in CHAPTERS:
-        godot("story.gd", OUT / "chapter.json", "--chapter", *chapter)
-        g = result(OUT / "chapter.json")
-        check(name, g.get("bad") == [] and g.get("lines", 0) > 20 and not g.get("missing"), f"{len(g.get('trail') or [])} rooms, {g.get('lines')} lines {g.get('bad') or ''}"[:600])
+    for lv in REGIONS:
+        godot("story.gd", OUT / "region.json", "--region", lv)
+        g = result(OUT / "region.json")
+        check(f"{lv}, every quest on foot", g.get("bad") == [] and g.get("lines", 0) > 60 and not g.get("missing"), f"{len(g.get('trail') or [])} rooms, {g.get('lines')} lines {g.get('bad') or ''}"[:600])
 
     godot("ships.gd", OUT / "ships.json")
     g = result(OUT / "ships.json")

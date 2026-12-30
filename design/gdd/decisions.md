@@ -132,3 +132,13 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 - Emissary: rare Star Spawn-inspired Lovecraftian miniboss; detailed appearance and attacks pending approval.
 - Alex's wolves: summoning consumes Sanity; wolf death deals Sanity damage. Numeric costs and dismissal/resummoning semantics TBD. Existing mapping D04 confirms Book Two debut, Elite wolves post-LaCoeur.
 - All environmental hazard behavior reviewed and approved. No new placement or engine changes implied.
+
+## Act II, author's answers (2026-12-30)
+
+- **Conspicuousness (E12):** the eye glow stays in the dialogue for now; no mechanic.
+- **B02 Tulio:** 240 seconds or half his health confirmed.
+- **Sensing Evan (2.14; E6, E8):** no compass on screen for the moment.
+- **2.17:** Sophetia, Tulio and Gretta speak when they meet; the scene is a draft [P] for the author to adjust.
+- **B11, the spider:** cutscene only. The optional fight in `campaign_map.md` is withdrawn.
+- **Words of the hubs:** to be drafted from context and marked [P]; the author adjusts them. Reading copy: `design/levels/act2/DRAFT_LINES.md`.
+- **Tulio's name in the dialogue box:** "Captain Lisandro" in 2.02, "Tulio" from 2.07 on.
