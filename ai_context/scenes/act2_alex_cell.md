@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.03 · engine key: `act2_alex_cell` · master: `content/levels/act2_alex_cell/act2_alex_cell.level.json`
 
-Party: alex · start: ac_church · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.04 to 2.06 with approved chamber, skatepark, Yarth, Gretta, Rose and guard; missing: the church and its pastor; author review pending; design/levels/act2/APPROVED_ART_INTEGRATION.md
+Party: alex · start: ac_church · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.04 to 2.06 with approved chamber, skatepark, Yarth, Gretta, Rose and guard; missing: the church and its pastor; staging of the new art approved by the author 2026-12-30; design/levels/act2/APPROVED_ART_INTEGRATION.md
 
 **Summary:** In Couronne a pastor sends a report on. In a locked chamber Alex, coming apart, makes a deal with a voice, steps through the dark into the skatepark, and goes to Huxley for the only pilot he knows.
 

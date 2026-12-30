@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.05 · engine key: `act2_alainne_arrival` · master: `content/levels/act2_alainne_arrival/act2_alainne_arrival.level.json`
 
-Party: alex · start: av_edge · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.08 with its approved rooms, craft, Yarth, pairs and seated drawings; author review pending; design/levels/act2/APPROVED_ART_INTEGRATION.md
+Party: alex · start: av_edge · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.08 with its approved rooms, craft, Yarth, pairs and seated drawings; staging of the new art approved by the author 2026-12-30; design/levels/act2/APPROVED_ART_INTEGRATION.md
 
 **Summary:** Alex lands in the Empire with a hostage who can barely walk, finds a village, a tavern and a direction, and lets Rose talk him out of a fight.
 

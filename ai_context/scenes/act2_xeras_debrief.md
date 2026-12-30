@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.02 · engine key: `act2_xeras_debrief` · master: `content/levels/act2_xeras_debrief/act2_xeras_debrief.level.json`
 
-Party: alex · start: xd_chamber · tracker: type=level, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=2026-12-30: 2.03 with the approved chamber, attendant and Alex; author review pending; design/levels/act2/APPROVED_ART_INTEGRATION.md
+Party: alex · start: xd_chamber · tracker: type=level, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=2026-12-30: 2.03 with the approved chamber, attendant and Alex; staging of the new art approved by the author 2026-12-30; design/levels/act2/APPROVED_ART_INTEGRATION.md
 
 **Summary:** Alex waits in an opulent room over the clouds, reaches out for Evan among minds like his own, and hears from Xeras why the two of them were chosen.
 
