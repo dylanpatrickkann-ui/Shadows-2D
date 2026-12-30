@@ -17,95 +17,45 @@
   }
  },
  "poses": {
-  "stand": {
-   "atlas": "alex_fpw",
+  "alex_stand": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__stand"
+    "alex_xd__stand"
    ],
    "shadow": true
   },
-  "fists": {
-   "atlas": "alex_fpw",
+  "alex_confront": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__fists"
+    "alex_xd__confront"
    ],
    "shadow": true
   },
-  "accuse": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__accuse"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
-  "insist": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__insist"
-   ],
-   "shadow": true
-  },
-  "clutch": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__clutch"
-   ],
-   "shadow": true
-  },
-  "shaken": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__shaken"
-   ],
-   "shadow": true
-  },
-  "strain": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__strain"
-   ],
-   "shadow": true
-  },
-  "recoil": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__recoil"
-   ],
-   "shadow": true
-  },
-  "kneel": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__kneel"
-   ],
-   "shadow": true
-  },
-  "back_off": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__back_off"
-   ],
-   "shadow": true
-  },
-  "x_order": {
+  "xeras_orders3": {
    "atlas": "xeras_illustrated",
    "frames": [
     "orders3"
    ],
    "shadow": true
   },
-  "x_talk": {
-   "atlas": "xeras_illustrated",
+  "alex_flinch": {
+   "atlas": "alex_xd",
    "frames": [
-    "talk2"
+    "alex_xd__flinch"
    ],
    "shadow": true
   },
-  "x_away": {
-   "atlas": "xeras_illustrated",
+  "alex_hands_on_knees": {
+   "atlas": "alex_ac",
    "frames": [
-    "view_rear_3q_right"
+    "alex_ac__hands_on_knees"
+   ],
+   "shadow": true
+  },
+  "alex_kneel_head": {
+   "atlas": "alex_ac",
+   "frames": [
+    "alex_ac__kneel_head"
    ],
    "shadow": true
   }
@@ -119,26 +69,31 @@
   {
    "place": {
     "actor": "alex",
-    "x": 240,
-    "y": 248,
-    "face": "right",
-    "pose": "stand"
+    "x": 136,
+    "y": 232,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_stand"
    }
   },
   {
    "place": {
     "actor": "xeras",
-    "x": 672,
-    "y": 226,
+    "x": 384,
+    "y": 214,
     "face": "left"
    }
   },
   {
    "shot": {
-    "x": 600,
-    "y": 230,
-    "h": 36,
-    "zoom": 2.0,
+    "x": 340,
+    "y": 214,
+    "h": 42,
+    "zoom": 2.1,
     "frame_y": 0.4,
     "move": 0
    }
@@ -150,17 +105,38 @@
  "cues": {
   "right": [
    {
-    "shot": {
-     "x": 256,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 2.4,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_confront"
     }
    }
   ],
   "true": [
+   {
+    "shot": {
+     "x": 216,
+     "y": 226,
+     "h": 42,
+     "zoom": 1.9,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "xeras",
+     "pose": null
+    }
+   },
    {
     "effects": [
      {
@@ -172,21 +148,11 @@
     ]
    },
    {
-    "shot": {
-     "x": 360,
-     "y": 246,
-     "h": 36,
-     "zoom": 1.7,
-     "frame_y": 0.4,
-     "move": 0
-    }
-   },
-   {
     "move": {
      "actor": "xeras",
-     "x": 430,
-     "y": 250,
-     "t": 3.2,
+     "x": 236,
+     "y": 230,
+     "t": 2.71,
      "ease": "linear",
      "face": "left"
     }
@@ -204,9 +170,32 @@
   ],
   "rose": [
    {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "xeras"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
     "pose": {
      "actor": "alex",
-     "pose": "accuse"
+     "pose": "alex_confront"
+    }
+   }
+  ],
+  "huxley": [
+   {
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
     }
    }
   ],
@@ -214,7 +203,7 @@
    {
     "pose": {
      "actor": "xeras",
-     "pose": "x_order"
+     "pose": "xeras_orders3"
     }
    }
   ],
@@ -228,15 +217,14 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "stand"
+     "pose": "alex_stand"
     }
    },
    {
-    "shot": {
-     "x": 256,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 2.6,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
     }
@@ -246,17 +234,25 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "insist"
+     "pose": "alex_confront"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
     }
    }
   ],
   "country": [
    {
-    "shot": {
-     "x": 420,
-     "y": 250,
-     "h": 36,
-     "zoom": 2.6,
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
     }
@@ -266,15 +262,14 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "clutch"
+     "pose": "alex_flinch"
     }
    },
    {
-    "shot": {
-     "x": 256,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 2.8,
+     "zoom": 3.2,
      "frame_y": 0.4,
      "move": 0
     }
@@ -282,23 +277,30 @@
   ],
   "heroes": [
    {
-    "shot": {
-     "x": 340,
-     "y": 248,
-     "h": 36,
-     "zoom": 1.9,
+    "focus_between": {
+     "actors": [
+      "alex",
+      "xeras"
+     ],
+     "h": 32,
+     "zoom": 2.4,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
     }
    }
   ],
   "coming": [
    {
-    "shot": {
-     "x": 420,
-     "y": 250,
-     "h": 36,
-     "zoom": 2.6,
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 1.2
     }
@@ -308,15 +310,25 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "accuse"
+     "pose": "alex_confront"
     }
    },
    {
-    "shot": {
-     "x": 270,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 2.6,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "complicated": [
+   {
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
     }
@@ -326,7 +338,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "fists"
+     "pose": "alex_confront"
     }
    },
    {
@@ -346,15 +358,26 @@
      "amp": 1.4,
      "t": 0.4
     }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "xeras"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
    }
   ],
   "control": [
    {
-    "shot": {
-     "x": 340,
-     "y": 248,
-     "h": 36,
-     "zoom": 1.9,
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
     }
@@ -370,19 +393,58 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "insist"
+     "pose": "alex_confront"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
     }
    }
   ],
   "junkie": [
    {
-    "shot": {
-     "x": 420,
-     "y": 250,
-     "h": 36,
-     "zoom": 2.8,
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3.1,
      "frame_y": 0.4,
      "move": 0
+    }
+   }
+  ],
+  "junkie#2": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "xeras"
+     ],
+     "h": 32,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 2
+    }
+   }
+  ],
+  "press#3": [
+   {
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 1.6
     }
    }
   ],
@@ -390,15 +452,14 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "accuse"
+     "pose": "alex_confront"
     }
    },
    {
-    "shot": {
-     "x": 262,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 2.8,
+     "zoom": 3.2,
      "frame_y": 0.4,
      "move": 0
     }
@@ -406,11 +467,13 @@
   ],
   "scream": [
    {
-    "shot": {
-     "x": 340,
-     "y": 248,
-     "h": 36,
-     "zoom": 1.9,
+    "focus_between": {
+     "actors": [
+      "alex",
+      "xeras"
+     ],
+     "h": 32,
+     "zoom": 2.4,
      "frame_y": 0.4,
      "move": 0
     }
@@ -420,15 +483,14 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "shaken"
+     "pose": "alex_flinch"
     }
    },
    {
-    "shot": {
-     "x": 262,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 2.8,
+     "zoom": 3.2,
      "frame_y": 0.4,
      "move": 0
     }
@@ -436,11 +498,10 @@
   ],
   "dead": [
    {
-    "shot": {
-     "x": 420,
-     "y": 250,
-     "h": 36,
-     "zoom": 2.6,
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
     }
@@ -450,17 +511,50 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "fists"
+     "pose": "alex_confront"
     }
    },
    {
-    "shot": {
-     "x": 300,
-     "y": 248,
-     "h": 34,
-     "zoom": 2.2,
+    "focus_between": {
+     "actors": [
+      "alex",
+      "xeras"
+     ],
+     "h": 32,
+     "zoom": 2.4,
      "frame_y": 0.4,
      "move": 0
+    }
+   }
+  ],
+  "resched": [
+   {
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   }
+  ],
+  "resched#3": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "xeras"
+     ],
+     "h": 32,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 1.4
     }
    }
   ],
@@ -468,15 +562,14 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "shaken"
+     "pose": "alex_flinch"
     }
    },
    {
-    "shot": {
-     "x": 262,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 3,
+     "zoom": 3.4,
      "frame_y": 0.4,
      "move": 0
     }
@@ -484,11 +577,10 @@
   ],
   "win": [
    {
-    "shot": {
-     "x": 420,
-     "y": 250,
-     "h": 36,
-     "zoom": 2.6,
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
     }
@@ -498,15 +590,14 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "insist"
+     "pose": "alex_confront"
     }
    },
    {
-    "shot": {
-     "x": 262,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 3,
+     "zoom": 3.4,
      "frame_y": 0.4,
      "move": 0
     }
@@ -514,11 +605,10 @@
   ],
   "chose": [
    {
-    "shot": {
-     "x": 420,
-     "y": 250,
-     "h": 38,
-     "zoom": 2.8,
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3.2,
      "frame_y": 0.4,
      "move": 0
     }
@@ -529,11 +619,10 @@
   ],
   "special": [
    {
-    "shot": {
-     "x": 420,
-     "y": 250,
-     "h": 42,
-     "zoom": 3.2,
+    "focus": {
+     "actor": "xeras",
+     "h": 32,
+     "zoom": 3.6,
      "frame_y": 0.4,
      "move": 1.4
     }
@@ -541,11 +630,10 @@
   ],
   "junkies": [
    {
-    "shot": {
-     "x": 424,
-     "y": 250,
-     "h": 46,
-     "zoom": 3.8,
+    "focus": {
+     "actor": "xeras",
+     "h": 40,
+     "zoom": 4.2,
      "frame_y": 0.4,
      "move": 1.8
     }
@@ -555,15 +643,14 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "back_off"
+     "pose": "alex_flinch"
     }
    },
    {
-    "shot": {
-     "x": 262,
-     "y": 248,
+    "focus": {
+     "actor": "alex",
      "h": 32,
-     "zoom": 3,
+     "zoom": 3.4,
      "frame_y": 0.4,
      "move": 0
     }
@@ -571,69 +658,77 @@
   ],
   "lucky": [
    {
-    "shot": {
-     "x": 420,
-     "y": 248,
-     "h": 36,
-     "zoom": 2,
+    "focus_between": {
+     "actors": [
+      "alex",
+      "xeras"
+     ],
+     "h": 32,
+     "zoom": 2.2,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
     }
    }
   ],
   "somebody": [
    {
-    "face": {
-     "actor": "xeras",
-     "dir": "right"
-    }
-   },
-   {
-    "effects": [
-     {
-      "npc_anim": {
-       "id": "xd_xeras",
-       "anim": "walk"
-      }
-     }
-    ]
-   },
-   {
     "parallel": [
      [
       {
+       "pose": {
+        "actor": "xeras",
+        "pose": null
+       }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "xd_xeras",
+          "anim": "walk"
+         }
+        }
+       ]
+      },
+      {
        "move": {
         "actor": "xeras",
-        "x": 650,
-        "y": 228,
-        "t": 2.8,
+        "x": 366,
+        "y": 216,
+        "t": 2.72,
         "ease": "linear",
         "face": "right"
        }
+      },
+      {
+       "effects": [
+        {
+         "npc_anim": {
+          "id": "xd_xeras",
+          "anim": "idle"
+         }
+        }
+       ]
       }
      ],
      [
       {
        "shot": {
-        "x": 560,
-        "y": 240,
-        "h": 36,
-        "zoom": 1.8,
+        "x": 320,
+        "y": 222,
+        "h": 38,
+        "zoom": 2,
         "frame_y": 0.4,
-        "move": 2.6
+        "move": 2.4
        }
       }
      ]
-    ]
-   },
-   {
-    "effects": [
-     {
-      "npc_anim": {
-       "id": "xd_xeras",
-       "anim": "idle"
-      }
-     }
     ]
    }
   ]
@@ -642,15 +737,14 @@
   {
    "pose": {
     "actor": "alex",
-    "pose": "strain"
+    "pose": "alex_hands_on_knees"
    }
   },
   {
-   "shot": {
-    "x": 262,
-    "y": 248,
-    "h": 30,
-    "zoom": 2.6,
+   "focus": {
+    "actor": "alex",
+    "h": 32,
+    "zoom": 3,
     "frame_y": 0.4,
     "move": 0
    }
@@ -661,7 +755,7 @@
   {
    "pose": {
     "actor": "alex",
-    "pose": "kneel"
+    "pose": "alex_kneel_head"
    }
   },
   {
@@ -681,10 +775,15 @@
   {
    "fade": {
     "to": 1,
-    "duration": 1.0
+    "duration": 1
    }
   }
  ],
  "end": [],
- "notes": "Art missing: the board under his arm."
+ "notes": "Art missing: the board under his arm.",
+ "release": {
+  "x": 136,
+  "y": 236,
+  "face": "right"
+ }
 }

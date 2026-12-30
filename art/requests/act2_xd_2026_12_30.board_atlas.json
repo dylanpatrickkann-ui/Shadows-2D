@@ -1,0 +1,582 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "xd",
+ "density": 4,
+ "library": "art/sheets/act2_approved/xd",
+ "_notes": "Batch XD: 7 boards.",
+ "sources": {
+  "XD-05": {
+   "path": "art/sheets/act2_approved/derived/xd05_attendant.png",
+   "sha256": "9e486caf8f7fe42a8bd741d4f6dc59a77d84c06b061f811af4d3e1c4c16bb97c",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  },
+  "XD-06": {
+   "path": "art/sheets/act2_approved/derived/xd06_alex.png",
+   "sha256": "2053726b4f624d7c67cc8adbd612eed41b6a1c1d8a28df66b91a7e85f4335b24",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  },
+  "XD-07": {
+   "path": "art/source/act2_approved_2026_12_30/originals/xd/XD-07.png",
+   "sha256": "4ecf6d18d34d27d4515ae1bfef4980bb4b585696009c6e0aa44e128fc96cb77d",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "XD-01": {
+   "path": "art/source/act2_approved_2026_12_30/originals/xd/XD-01.png",
+   "sha256": "762e0c2bd45f87ddedf7644fd41593341b60ed46fd1e28ec2f5ebcc6b707c185",
+   "matte": "none"
+  },
+  "XD-02": {
+   "path": "art/source/act2_approved_2026_12_30/originals/xd/XD-02.png",
+   "sha256": "513b59c576f0916d2ddb4ea247afcbae771feb00c4a7485674fe257fff83d2ad",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "XD-03": {
+   "path": "art/sheets/act2_approved/derived/xd03_whisky.png",
+   "sha256": "715ba8c892cfa704fa2279a9a31b01a80e35f00cce7a4988342ef38245d24d90",
+   "matte": "alpha",
+   "ramp": [
+    0,
+    255
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "xd_cast",
+   "atlas": "art/atlases/prototype/xd_cast_atlas.webp",
+   "meta_id": "xd_cast",
+   "cell": [
+    80,
+    78
+   ],
+   "anchor": [
+    40,
+    72
+   ],
+   "density": 5,
+   "cols": 10,
+   "lazy_levels": [],
+   "notes": "",
+   "characters": {
+    "attendant": {
+     "source_scales": {
+      "XD-05": 0.1395
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk1"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 6
+     },
+     "notes": "The red-eyed attendant. The last four are drawn looking left and stored mirrored.",
+     "frames": [
+      {
+       "name": "idle",
+       "source": "XD-05",
+       "rect": [
+        157,
+        21,
+        120,
+        463
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "XD-05",
+       "rect": [
+        456,
+        21,
+        244,
+        461
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "XD-05",
+       "rect": [
+        865,
+        22,
+        166,
+        463
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "XD-05",
+       "rect": [
+        1190,
+        21,
+        250,
+        463
+       ]
+      },
+      {
+       "name": "gesture",
+       "source": "XD-05",
+       "rect": [
+        62,
+        522,
+        236,
+        481
+       ],
+       "mirror": true
+      },
+      {
+       "name": "tray",
+       "source": "XD-05",
+       "rect": [
+        462,
+        524,
+        189,
+        479
+       ],
+       "mirror": true
+      },
+      {
+       "name": "serve",
+       "source": "XD-05",
+       "rect": [
+        791,
+        535,
+        257,
+        470
+       ],
+       "mirror": true
+      },
+      {
+       "name": "recoil",
+       "source": "XD-05",
+       "rect": [
+        1210,
+        526,
+        211,
+        480
+       ],
+       "mirror": true
+      }
+     ]
+    },
+    "alex_xd": {
+     "source_scales": {
+      "XD-06": 0.11065,
+      "XD-07": 0.1372
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "stand"
+      ],
+      "sit": [
+       "sit"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "sit": 1
+     },
+     "notes": "Alex with his board: six seated, six standing.",
+     "frames": [
+      {
+       "name": "sit",
+       "source": "XD-06",
+       "rect": [
+        117,
+        15,
+        325,
+        481
+       ]
+      },
+      {
+       "name": "sit_clutch",
+       "source": "XD-06",
+       "rect": [
+        612,
+        18,
+        310,
+        478
+       ]
+      },
+      {
+       "name": "sit_take",
+       "source": "XD-06",
+       "rect": [
+        1082,
+        11,
+        327,
+        485
+       ]
+      },
+      {
+       "name": "sit_drink",
+       "source": "XD-06",
+       "rect": [
+        114,
+        517,
+        325,
+        492
+       ]
+      },
+      {
+       "name": "sit_glass",
+       "source": "XD-06",
+       "rect": [
+        595,
+        527,
+        325,
+        482
+       ]
+      },
+      {
+       "name": "sit_angry",
+       "source": "XD-06",
+       "rect": [
+        1077,
+        532,
+        326,
+        478
+       ]
+      },
+      {
+       "name": "rise",
+       "source": "XD-07",
+       "rect": [
+        155,
+        47,
+        228,
+        442
+       ]
+      },
+      {
+       "name": "stand",
+       "source": "XD-07",
+       "rect": [
+        632,
+        2,
+        190,
+        494
+       ]
+      },
+      {
+       "name": "walk",
+       "source": "XD-07",
+       "rect": [
+        1091,
+        10,
+        284,
+        482
+       ]
+      },
+      {
+       "name": "window",
+       "source": "XD-07",
+       "rect": [
+        165,
+        500,
+        251,
+        517
+       ]
+      },
+      {
+       "name": "flinch",
+       "source": "XD-07",
+       "rect": [
+        632,
+        503,
+        200,
+        515
+       ]
+      },
+      {
+       "name": "confront",
+       "source": "XD-07",
+       "rect": [
+        1088,
+        507,
+        297,
+        509
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "xd_kit",
+   "atlas": "art/atlases/prototype/xd_kit_atlas.webp",
+   "json": "art/atlases/prototype/xd_kit.json",
+   "im": 77,
+   "density": 4,
+   "native_max": 6,
+   "notes": "The chamber over the clouds: room picture, furniture, whisky.",
+   "pieces": [
+    {
+     "id": "xd_plate",
+     "source": "XD-01",
+     "rect": [
+      0,
+      0,
+      1817,
+      866
+     ],
+     "scale": 0.34483,
+     "role": "plate",
+     "keep": "canvas"
+    },
+    {
+     "id": "xd_armchair",
+     "source": "XD-02",
+     "rect": [
+      71,
+      33,
+      387,
+      425
+     ],
+     "scale": 0.1,
+     "role": "furniture"
+    },
+    {
+     "id": "xd_armchair_side",
+     "source": "XD-02",
+     "rect": [
+      575,
+      29,
+      349,
+      421
+     ],
+     "scale": 0.1,
+     "role": "furniture"
+    },
+    {
+     "id": "xd_low_table",
+     "source": "XD-02",
+     "rect": [
+      1055,
+      172,
+      414,
+      263
+     ],
+     "scale": 0.1,
+     "role": "furniture"
+    },
+    {
+     "id": "xd_bar_cart",
+     "source": "XD-02",
+     "rect": [
+      37,
+      569,
+      432,
+      402
+     ],
+     "scale": 0.1,
+     "role": "furniture"
+    },
+    {
+     "id": "xd_palm",
+     "source": "XD-02",
+     "rect": [
+      627,
+      505,
+      272,
+      492
+     ],
+     "scale": 0.1,
+     "role": "furniture"
+    },
+    {
+     "id": "xd_cabinet",
+     "source": "XD-02",
+     "rect": [
+      1033,
+      619,
+      455,
+      349
+     ],
+     "scale": 0.1,
+     "role": "furniture"
+    },
+    {
+     "id": "xd_bottle",
+     "source": "XD-03",
+     "rect": [
+      143,
+      24,
+      136,
+      296
+     ],
+     "scale": 0.042,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_bottle_open",
+     "source": "XD-03",
+     "rect": [
+      512,
+      69,
+      136,
+      251
+     ],
+     "scale": 0.042,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_glass_full",
+     "source": "XD-03",
+     "rect": [
+      868,
+      118,
+      178,
+      192
+     ],
+     "scale": 0.028,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_glass_empty",
+     "source": "XD-03",
+     "rect": [
+      1252,
+      118,
+      178,
+      192
+     ],
+     "scale": 0.028,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_bottle_burst",
+     "source": "XD-03",
+     "rect": [
+      20,
+      340,
+      330,
+      345
+     ],
+     "scale": 0.055,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_burst_spray",
+     "source": "XD-03",
+     "rect": [
+      400,
+      370,
+      360,
+      320
+     ],
+     "scale": 0.075,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_bottle_broken",
+     "source": "XD-03",
+     "rect": [
+      779,
+      444,
+      334,
+      200
+     ],
+     "scale": 0.045,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_spill",
+     "source": "XD-03",
+     "rect": [
+      1165,
+      515,
+      360,
+      130
+     ],
+     "scale": 0.07,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_shard",
+     "source": "XD-03",
+     "rect": [
+      128,
+      763,
+      128,
+      164
+     ],
+     "scale": 0.02,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_shards",
+     "source": "XD-03",
+     "rect": [
+      435,
+      750,
+      260,
+      210
+     ],
+     "scale": 0.045,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_splash",
+     "source": "XD-03",
+     "rect": [
+      790,
+      740,
+      320,
+      240
+     ],
+     "scale": 0.06,
+     "role": "prop",
+     "keep": "none"
+    },
+    {
+     "id": "xd_drops",
+     "source": "XD-03",
+     "rect": [
+      1230,
+      755,
+      200,
+      200
+     ],
+     "scale": 0.045,
+     "role": "prop",
+     "keep": "none"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "av",
+ "density": 4,
+ "library": "art/sheets/act2_approved/av",
+ "_notes": "Batch AV: 7 boards.",
+ "sources": {
+  "AV-04": {
+   "path": "art/source/act2_approved_2026_12_30/originals/av/AV-04.png",
+   "sha256": "14f7339c0e358dadf625e6870ee55b97a196d76d5cbcaf6bb42109bda9839210",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AV-06": {
+   "path": "art/source/act2_approved_2026_12_30/originals/av/AV-06.png",
+   "sha256": "5e90242ce89f2f36b1351bc3439a9d775f8df5265d27b08525eb73e3ef18b718",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AV-05": {
+   "path": "art/source/act2_approved_2026_12_30/originals/av/AV-05.png",
+   "sha256": "abf5e36ba3bec9bdce9226ce75041f1116c68e08f1863831d7a712803fb5ae48",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AV-07": {
+   "path": "art/source/act2_approved_2026_12_30/originals/av/AV-07.png",
+   "sha256": "fcb9377fc1ae27a88c0d439c73900d3bff1f4d91257af750394f611ae2a3f68b",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "AV-01": {
+   "path": "art/source/act2_approved_2026_12_30/originals/av/AV-01.png",
+   "sha256": "8198304e85d950db2a8a9daff7f2a30248525924920187ee8fc7e7144c8b1853",
+   "matte": "none"
+  },
+  "AV-02": {
+   "path": "art/source/act2_approved_2026_12_30/originals/av/AV-02.png",
+   "sha256": "e3da8bc4b3411cb74d37b34b1fd7ff2bd62eac1b0f06c365c2f3981f73c5634b",
+   "matte": "none"
+  },
+  "AV-03": {
+   "path": "art/source/act2_approved_2026_12_30/originals/av/AV-03.png",
+   "sha256": "a8a59f8e7b723e4d1e99f36dd0449d020f7e9127ad79dad658b596a73fa2e94e",
+   "matte": "none"
+  }
+ },
+ "casts": [
+  {
+   "id": "av_cast",
+   "atlas": "art/atlases/prototype/av_cast_atlas.webp",
+   "meta_id": "av_cast",
+   "cell": [
+    108,
+    84
+   ],
+   "anchor": [
+    54,
+    76
+   ],
+   "density": 5,
+   "cols": 7,
+   "lazy_levels": [],
+   "notes": "",
+   "characters": {
+    "alex_av": {
+     "source_scales": {
+      "AV-04": 0.10636
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "sit_board"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "frames": [
+      {
+       "name": "sit_board",
+       "source": "AV-04",
+       "rect": [
+        123,
+        15,
+        279,
+        488
+       ]
+      },
+      {
+       "name": "sit_talk",
+       "source": "AV-04",
+       "rect": [
+        603,
+        15,
+        327,
+        488
+       ]
+      },
+      {
+       "name": "sit_drink",
+       "source": "AV-04",
+       "rect": [
+        1102,
+        14,
+        286,
+        489
+       ]
+      }
+     ]
+    },
+    "rose_av": {
+     "source_scales": {
+      "AV-04": 0.10636,
+      "AV-06": 0.1426
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "sit": [
+       "sit"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 7,
+      "run": 10,
+      "sit": 1
+     },
+     "notes": "Rose in the captain's coat, hurt. The seated three are drawn looking left and stored mirrored.",
+     "frames": [
+      {
+       "name": "sit",
+       "source": "AV-04",
+       "rect": [
+        100,
+        523,
+        325,
+        490
+       ],
+       "mirror": true
+      },
+      {
+       "name": "sit_coin",
+       "source": "AV-04",
+       "rect": [
+        534,
+        523,
+        399,
+        490
+       ],
+       "mirror": true
+      },
+      {
+       "name": "sit_mug",
+       "source": "AV-04",
+       "rect": [
+        1102,
+        522,
+        334,
+        491
+       ],
+       "mirror": true
+      },
+      {
+       "name": "walk0",
+       "source": "AV-06",
+       "rect": [
+        56,
+        23,
+        277,
+        444
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "AV-06",
+       "rect": [
+        409,
+        21,
+        212,
+        443
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "AV-06",
+       "rect": [
+        778,
+        21,
+        223,
+        442
+       ]
+      },
+      {
+       "name": "walk3",
+       "source": "AV-06",
+       "rect": [
+        1157,
+        21,
+        296,
+        442
+       ]
+      },
+      {
+       "name": "walk4",
+       "source": "AV-06",
+       "rect": [
+        36,
+        524,
+        230,
+        460
+       ]
+      },
+      {
+       "name": "walk5",
+       "source": "AV-06",
+       "rect": [
+        401,
+        523,
+        223,
+        461
+       ]
+      },
+      {
+       "name": "idle",
+       "source": "AV-06",
+       "rect": [
+        797,
+        518,
+        184,
+        470
+       ]
+      },
+      {
+       "name": "stumble",
+       "source": "AV-06",
+       "rect": [
+        1124,
+        523,
+        331,
+        461
+       ]
+      }
+     ]
+    },
+    "alex_rose_av": {
+     "source_scales": {
+      "AV-05": 0.1386,
+      "AV-07": 0.143
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "support_idle"
+      ],
+      "walk": [
+       "support0",
+       "support1",
+       "support2",
+       "support1"
+      ],
+      "stairs": [
+       "stairs0",
+       "stairs1",
+       "stairs2",
+       "stairs3"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 5,
+      "stairs": 1.2
+     },
+     "hold_last": [
+      "stairs"
+     ],
+     "notes": "Alex and Rose drawn together.",
+     "frames": [
+      {
+       "name": "stairs0",
+       "source": "AV-05",
+       "rect": [
+        56,
+        16,
+        620,
+        497
+       ],
+       "anchor": "bottom_center",
+       "dx": 18,
+       "erase": [
+        [
+         345,
+         490,
+         330,
+         40
+        ]
+       ]
+      },
+      {
+       "name": "stairs1",
+       "source": "AV-05",
+       "rect": [
+        769,
+        28,
+        681,
+        480
+       ],
+       "anchor": "bottom_center",
+       "dx": 18,
+       "erase": [
+        [
+         1125,
+         485,
+         360,
+         40
+        ]
+       ]
+      },
+      {
+       "name": "stairs2",
+       "source": "AV-05",
+       "rect": [
+        45,
+        509,
+        621,
+        506
+       ],
+       "anchor": "bottom_center",
+       "dx": 18,
+       "erase": [
+        [
+         40,
+         480,
+         300,
+         40
+        ]
+       ]
+      },
+      {
+       "name": "stairs3",
+       "source": "AV-05",
+       "rect": [
+        798,
+        494,
+        668,
+        521
+       ],
+       "anchor": "bottom_center",
+       "dx": 18,
+       "erase": [
+        [
+         760,
+         480,
+         365,
+         45
+        ]
+       ]
+      },
+      {
+       "name": "support_idle",
+       "source": "AV-07",
+       "rect": [
+        219,
+        17,
+        351,
+        464
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "support0",
+       "source": "AV-07",
+       "rect": [
+        876,
+        19,
+        417,
+        464
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "support1",
+       "source": "AV-07",
+       "rect": [
+        160,
+        532,
+        410,
+        460
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "support2",
+       "source": "AV-07",
+       "rect": [
+        899,
+        532,
+        418,
+        461
+       ],
+       "anchor": "bottom_center"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "av_kit",
+   "atlas": "art/atlases/prototype/av_kit_atlas.webp",
+   "json": "art/atlases/prototype/av_kit.json",
+   "im": 80,
+   "density": 4,
+   "native_max": 6,
+   "notes": "Alainne at night: forest edge, village street, tavern.",
+   "pieces": [
+    {
+     "id": "av_edge_plate",
+     "source": "AV-01",
+     "rect": [
+      0,
+      0,
+      2172,
+      724
+     ],
+     "scale": 0.625,
+     "role": "plate",
+     "keep": "canvas"
+    },
+    {
+     "id": "av_village_plate",
+     "source": "AV-02",
+     "rect": [
+      0,
+      0,
+      2172,
+      724
+     ],
+     "scale": 0.625,
+     "role": "plate",
+     "keep": "canvas"
+    },
+    {
+     "id": "av_tavern_plate",
+     "source": "AV-03",
+     "rect": [
+      0,
+      0,
+      1860,
+      846
+     ],
+     "scale": 0.33333,
+     "role": "plate",
+     "keep": "canvas"
+    }
+   ]
+  }
+ ]
+}

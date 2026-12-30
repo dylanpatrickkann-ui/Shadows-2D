@@ -38,17 +38,23 @@
    "id": "xd_chamber",
    "name": "A chamber over the clouds",
    "size": {
-    "w": 760,
+    "w": 427.2,
     "h": 360
    },
    "floor": {
     "top": 196,
-    "bottom": 300,
-    "walk_top": 212
+    "bottom": 256,
+    "walk_top": 206
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1.8,
+    "zoom": 1.83,
+    "bounds": {
+     "x": 0,
+     "y": 55.8,
+     "w": 427.2,
+     "h": 203.4
+    },
     "outside_fill": "#0d0c10"
    },
    "style": {
@@ -60,220 +66,232 @@
    },
    "spawns": {
     "start": {
-     "x": 300,
-     "y": 262
+     "x": 168,
+     "y": 238
     }
    },
    "background": [
     {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#2e2430",
-      "stripe": "#3c2f3e"
-     },
+     "sprite": "xd_plate",
      "pos": {
       "x": 0,
-      "y": 196
+      "y": 259.2
      },
-     "size": {
-      "w": 760,
-      "h": 196
-     },
-     "notes": "greybox wall: the chamber has no approved art"
-    },
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#4a3a34"
-     },
-     "notes": "greybox floor"
+     "notes": "XD-01, approved 2026-12-30: 627 x 299 engine px; the wall stands at y 196"
     }
    ],
    "props": [
     {
-     "id": "xd_pane_a",
+     "id": "xd_cabinet",
+     "sprite": "xd_cabinet",
      "pos": {
-      "x": 150,
-      "y": 195
-     },
-     "elev": 10,
-     "solid": false,
-     "depth_offset": 0,
-     "sort_offset": -30,
-     "composite": {
-      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_above_the_cloud_ocean.png",
-      "columns": 1,
-      "rows": 1,
-      "width": 150,
-      "height": 128,
-      "smooth": true,
-      "crop": [
-       0,
-       20,
-       800,
-       683
-      ]
-     },
-     "notes": "the approved cloud plate, seen through the chamber's windows"
-    },
-    {
-     "id": "xd_pane_b",
-     "pos": {
-      "x": 325,
-      "y": 195
-     },
-     "elev": 10,
-     "solid": false,
-     "depth_offset": 0,
-     "sort_offset": -30,
-     "composite": {
-      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_above_the_cloud_ocean.png",
-      "columns": 1,
-      "rows": 1,
-      "width": 150,
-      "height": 128,
-      "smooth": true,
-      "crop": [
-       680,
-       20,
-       800,
-       683
-      ]
-     },
-     "notes": "the approved cloud plate, seen through the chamber's windows"
-    },
-    {
-     "id": "xd_pane_c",
-     "pos": {
-      "x": 500,
-      "y": 195
-     },
-     "elev": 10,
-     "solid": false,
-     "depth_offset": 0,
-     "sort_offset": -30,
-     "composite": {
-      "image": "art/source/fangs_point_recovered_2026_12_19/dawn_above_the_cloud_ocean.png",
-      "columns": 1,
-      "rows": 1,
-      "width": 150,
-      "height": 128,
-      "smooth": true,
-      "crop": [
-       1360,
-       20,
-       800,
-       683
-      ]
-     },
-     "notes": "the approved cloud plate, seen through the chamber's windows"
-    },
-    {
-     "id": "xd_door",
-     "sprite": "haven_ark_door_01",
-     "pos": {
-      "x": 690,
-      "y": 196
-     },
-     "solid": false
-    },
-    {
-     "id": "xd_sconce_a",
-     "sprite": "haven_ark_sconce_01",
-     "pos": {
-      "x": 238,
-      "y": 196
-     },
-     "elev": 62,
-     "solid": false
-    },
-    {
-     "id": "xd_sconce_b",
-     "sprite": "haven_ark_sconce_01",
-     "pos": {
-      "x": 412,
-      "y": 196
-     },
-     "elev": 62,
-     "solid": false
-    },
-    {
-     "id": "xd_plant",
-     "sprite": "haven_ark_plant_01",
-     "pos": {
-      "x": 610,
+      "x": 46,
       "y": 206
      },
      "solid": false
     },
     {
-     "id": "xd_chair",
-     "sprite": "haven_ark_armchair_01",
+     "id": "xd_palm_a",
+     "sprite": "xd_palm",
      "pos": {
-      "x": 330,
-      "y": 248
+      "x": 138,
+      "y": 204
      },
      "solid": false
     },
     {
-     "id": "xd_table",
-     "sprite": "haven_ark_sidetable_01",
+     "id": "xd_palm_b",
+     "sprite": "xd_palm",
      "pos": {
-      "x": 386,
-      "y": 246
+      "x": 346,
+      "y": 204
+     },
+     "solid": false
+    },
+    {
+     "id": "xd_cart",
+     "sprite": "xd_bar_cart",
+     "pos": {
+      "x": 236,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "xd_cart_bottle",
+     "sprite": "xd_bottle_open",
+     "pos": {
+      "x": 232,
+      "y": 213
+     },
+     "elev": 20.5,
+     "solid": false
+    },
+    {
+     "id": "xd_cart_glass",
+     "sprite": "xd_glass_empty",
+     "pos": {
+      "x": 243,
+      "y": 213
+     },
+     "elev": 20.5,
+     "solid": false
+    },
+    {
+     "id": "xd_chair",
+     "sprite": "xd_armchair",
+     "pos": {
+      "x": 182,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "xd_chair_b",
+     "sprite": "xd_armchair",
+     "pos": {
+      "x": 276,
+      "y": 234
+     },
+     "flip_x": true,
+     "solid": false
+    },
+    {
+     "id": "xd_table",
+     "sprite": "xd_low_table",
+     "pos": {
+      "x": 229,
+      "y": 240
      },
      "solid": false
     },
     {
      "id": "xd_bottle_a",
-     "sprite": "imp_drink_fine_spirits_decanter",
+     "sprite": "xd_bottle",
      "pos": {
-      "x": 380,
-      "y": 247
+      "x": 217,
+      "y": 241
      },
-     "elev": 24,
+     "elev": 15.0,
+     "solid": false
+    },
+    {
+     "id": "xd_glass",
+     "sprite": "xd_glass_full",
+     "pos": {
+      "x": 238,
+      "y": 242
+     },
+     "elev": 15.0,
      "solid": false
     },
     {
      "id": "xd_bottle_b",
-     "sprite": "liquor_bottle",
+     "sprite": "xd_bottle_open",
      "pos": {
-      "x": 393,
-      "y": 247
+      "x": 227,
+      "y": 241
      },
-     "elev": 24,
-     "solid": false,
+     "elev": 15.0,
      "if": {
       "not_flag": "act2_xd_arrived"
-     }
+     },
+     "solid": false
+    },
+    {
+     "id": "xd_burst",
+     "sprite": "xd_bottle_burst",
+     "pos": {
+      "x": 227,
+      "y": 242
+     },
+     "elev": 13.6,
+     "hidden": true,
+     "sort_offset": 3,
+     "anims": {
+      "burst": {
+       "frames": [
+        "xd_bottle_burst",
+        "xd_burst_spray",
+        "xd_splash",
+        "xd_drops"
+       ],
+       "fps": 12,
+       "mode": "once"
+      }
+     },
+     "solid": false
+    },
+    {
+     "id": "xd_broken",
+     "sprite": "xd_bottle_broken",
+     "pos": {
+      "x": 227,
+      "y": 241
+     },
+     "elev": 15.0,
+     "if": {
+      "flag": "act2_xd_arrived"
+     },
+     "solid": false
+    },
+    {
+     "id": "xd_broken_now",
+     "sprite": "xd_bottle_broken",
+     "pos": {
+      "x": 227,
+      "y": 241
+     },
+     "elev": 15.0,
+     "hidden": true,
+     "solid": false
+    },
+    {
+     "id": "xd_spill",
+     "sprite": "xd_spill",
+     "pos": {
+      "x": 236,
+      "y": 250
+     },
+     "depth_offset": 0,
+     "sort_offset": -20,
+     "if": {
+      "flag": "act2_xd_arrived"
+     },
+     "solid": false
+    },
+    {
+     "id": "xd_spill_now",
+     "sprite": "xd_spill",
+     "pos": {
+      "x": 236,
+      "y": 250
+     },
+     "depth_offset": 0,
+     "sort_offset": -20,
+     "hidden": true,
+     "solid": false
     },
     {
      "id": "xd_coil",
-     "sprite": "fx_mod_curling_shadows",
-     "atlas": "alex_combat_fx_atlas",
+     "sprite": "hx_tendrils",
      "pos": {
-      "x": 240,
-      "y": 249
+      "x": 140,
+      "y": 230
      },
-     "elev": 0,
+     "elev": 14,
      "solid": false,
      "hidden": true,
      "depth_offset": 0,
      "sort_offset": 2,
-     "scale": 1.1,
+     "scale": 0.9,
      "anims": {
       "coil": {
        "frames": [
-        "fx_mod_curling_shadows"
+        "hx_tendril",
+        "hx_tendrils"
        ],
-       "fps": 1,
-       "mode": "once"
-      },
-      "wisps": {
-       "frames": [
-        "fx_mod_dissipating_wisps"
-       ],
-       "fps": 1,
+       "fps": 8,
        "mode": "once"
       }
      },
@@ -283,8 +301,8 @@
      "id": "xd_board",
      "sprite": "skateboard_floor",
      "pos": {
-      "x": 322,
-      "y": 282
+      "x": 184,
+      "y": 252
      },
      "solid": false,
      "hidden": true
@@ -293,11 +311,11 @@
    "npcs": [
     {
      "id": "xd_aide",
-     "character": "receptionist",
-     "name": "Attendant (stand-in)",
+     "character": "attendant",
+     "name": "Attendant",
      "pos": {
-      "x": 436,
-      "y": 250
+      "x": 262,
+      "y": 236
      },
      "facing": "left",
      "anim": "idle",
@@ -311,15 +329,15 @@
        }
       }
      },
-     "notes": "STAND-IN: in the novel the attendant is a woman with glowing red eyes; no approved sheet, so a Huxley receptionist stands in."
+     "notes": "XD-05, approved 2026-12-30."
     },
     {
      "id": "xd_xeras",
      "character": "xeras",
      "name": "Xeras",
      "pos": {
-      "x": 672,
-      "y": 226
+      "x": 384,
+      "y": 214
      },
      "facing": "left",
      "anim": "idle",
@@ -337,9 +355,9 @@
      "id": "arrival",
      "area": {
       "x": 0,
-      "y": 200,
-      "w": 760,
-      "h": 130
+      "y": 196,
+      "w": 427,
+      "h": 64
      },
      "once": false,
      "until_ready": true,
@@ -357,10 +375,10 @@
      "on": "interact",
      "once": false,
      "area": {
-      "x": 90,
-      "y": 206,
-      "w": 130,
-      "h": 40
+      "x": 58,
+      "y": 200,
+      "w": 60,
+      "h": 30
      },
      "label": "Put a hand to the glass",
      "if": {
@@ -382,7 +400,7 @@
      },
      "effects": [
       {
-       "start_dialogue": "a2d_xd_window"
+       "cinematic": "cine_a2_xd_window"
       }
      ]
     },
@@ -391,10 +409,10 @@
      "on": "interact",
      "once": false,
      "area": {
-      "x": 660,
-      "y": 206,
-      "w": 60,
-      "h": 36
+      "x": 366,
+      "y": 200,
+      "w": 42,
+      "h": 24
      },
      "label": "Try the door",
      "if": {
@@ -410,9 +428,9 @@
      "id": "truth",
      "area": {
       "x": 0,
-      "y": 200,
-      "w": 760,
-      "h": 130
+      "y": 196,
+      "w": 427,
+      "h": 64
      },
      "once": false,
      "until_ready": true,
@@ -459,8 +477,8 @@
      "id": "sweep",
      "kind": "repel",
      "pos": {
-      "x": 560,
-      "y": 240
+      "x": 312,
+      "y": 224
      },
      "if": {
       "all": [
@@ -497,7 +515,79 @@
     }
    ],
    "exits": [],
-   "notes": "2.03. Greybox walls and floor; furniture from the approved Arkham interior kit, the view from the approved cloud plate. No approved art of this chamber exists."
+   "notes": "2.03. The approved chamber (XD-01) with its own furniture, drink and attendant. The room is as wide as its picture: 427 px, not the 760 of the grey box.",
+   "lighting": {
+    "ambient": "#f2ece6",
+    "influence": {
+     "background": 0,
+     "characters": 0.6,
+     "props": 0.4,
+     "foreground": 0
+    },
+    "sources": [
+     {
+      "id": "dawn_a",
+      "at": {
+       "x": 87,
+       "y": 214,
+       "h": 50
+      },
+      "radius": 80,
+      "color": "#cfe2ff",
+      "intensity": 0.35,
+      "falloff": "smooth"
+     },
+     {
+      "id": "dawn_b",
+      "at": {
+       "x": 186,
+       "y": 214,
+       "h": 50
+      },
+      "radius": 80,
+      "color": "#cfe2ff",
+      "intensity": 0.35,
+      "falloff": "smooth"
+     },
+     {
+      "id": "dawn_c",
+      "at": {
+       "x": 281,
+       "y": 214,
+       "h": 50
+      },
+      "radius": 80,
+      "color": "#cfe2ff",
+      "intensity": 0.35,
+      "falloff": "smooth"
+     },
+     {
+      "id": "sconce_a",
+      "at": {
+       "x": 138,
+       "y": 200,
+       "h": 60
+      },
+      "radius": 60,
+      "color": "#ffc070",
+      "intensity": 0.3,
+      "falloff": "smooth"
+     },
+     {
+      "id": "sconce_b",
+      "at": {
+       "x": 235,
+       "y": 200,
+       "h": 60
+      },
+      "radius": 60,
+      "color": "#ffc070",
+      "intensity": 0.3,
+      "falloff": "smooth"
+     }
+    ],
+    "notes": "DRAFT. The approved picture has its own light; this only seats the people in it."
+   }
   }
  ],
  "notes": "Hand-owned since 2026-12-29 (tools/act2/prelude.py names it in FINISHED; every unit is `manual` in the generator's ledger)."

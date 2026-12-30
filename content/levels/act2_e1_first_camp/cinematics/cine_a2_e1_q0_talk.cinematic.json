@@ -72,10 +72,24 @@
    ],
    "shadow": true
   },
+  "rainoc_hands_in_pockets": {
+   "atlas": "rainoc",
+   "frames": [
+    "rainoc__hands_in_pockets"
+   ],
+   "shadow": true
+  },
   "evan_comply": {
    "atlas": "evan_fpk",
    "frames": [
     "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "rainoc_explain": {
+   "atlas": "rainoc",
+   "frames": [
+    "rainoc__explain"
    ],
    "shadow": true
   },
@@ -86,10 +100,31 @@
    ],
    "shadow": true
   },
+  "rainoc_finger_up": {
+   "atlas": "rainoc",
+   "frames": [
+    "rainoc__finger_up"
+   ],
+   "shadow": true
+  },
   "evan_watch": {
    "atlas": "evan_fps",
    "frames": [
     "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "rainoc_arms_crossed": {
+   "atlas": "rainoc",
+   "frames": [
+    "rainoc__arms_crossed"
+   ],
+   "shadow": true
+  },
+  "rainoc_invite": {
+   "atlas": "rainoc",
+   "frames": [
+    "rainoc__invite"
    ],
    "shadow": true
   },
@@ -391,6 +426,12 @@
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_hands_in_pockets"
+    }
    }
   ],
   "n12": [
@@ -418,6 +459,12 @@
      "zoom": 3,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_explain"
     }
    }
   ],
@@ -481,6 +528,12 @@
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_finger_up"
+    }
    }
   ],
   "n18": [
@@ -508,6 +561,12 @@
      "zoom": 3.4,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_arms_crossed"
     }
    },
    {
@@ -545,6 +604,12 @@
      "zoom": 2.6,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_invite"
     }
    }
   ],
@@ -712,15 +777,6 @@
   }
  ],
  "end": [
-  {
-   "quest": {
-    "quest": "act2_e1_q0",
-    "objective": "talk"
-   }
-  },
-  {
-   "objective": "Ask Rainoc about the Mist."
-  },
   {
    "set_flag": "act2_e1_slept"
   },

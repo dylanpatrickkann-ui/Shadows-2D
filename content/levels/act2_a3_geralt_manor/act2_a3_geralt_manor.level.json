@@ -113,17 +113,20 @@
       "y": 240
      },
      "solid": false
-    },
+    }
+   ],
+   "npcs": [
     {
      "id": "a3_yarth",
+     "character": "yarth",
+     "name": "Yarth",
      "pos": {
       "x": 170,
-      "y": 262
+      "y": 276
      },
-     "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Yarth (no art yet)"
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_a3_yarth"
     }
    ],
    "triggers": [
@@ -143,23 +146,6 @@
      "effects": [
       {
        "cinematic": "cine_a2_a3_arrival"
-      }
-     ]
-    },
-    {
-     "id": "talk_yarth",
-     "area": {
-      "x": 144,
-      "y": 262,
-      "w": 52,
-      "h": 34
-     },
-     "on": "interact",
-     "once": false,
-     "label": "Talk to Yarth",
-     "effects": [
-      {
-       "start_dialogue": "a2d_a3_yarth"
       }
      ]
     }

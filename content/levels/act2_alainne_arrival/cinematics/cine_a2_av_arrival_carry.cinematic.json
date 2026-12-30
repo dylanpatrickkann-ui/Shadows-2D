@@ -17,48 +17,59 @@
   }
  },
  "poses": {
-  "rose_winded": {
-   "atlas": "rose_fpw",
+  "rose_stumble": {
+   "atlas": "rose_av",
    "frames": [
-    "rose_fpw__winded"
-   ],
-   "shadow": true
-  },
-  "alex_listen": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__listen"
+    "rose_av__stumble"
    ],
    "shadow": true
   },
   "alex_stand": {
-   "atlas": "alex_fpw",
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__stand"
+    "alex_xd__stand"
    ],
    "shadow": true
+  },
+  "alex_support_idle": {
+   "atlas": "alex_rose_av",
+   "frames": [
+    "alex_rose_av__support_idle"
+   ],
+   "shadow": true
+  },
+  "alex_support0_3": {
+   "atlas": "alex_rose_av",
+   "frames": [
+    "alex_rose_av__support0",
+    "alex_rose_av__support1",
+    "alex_rose_av__support2"
+   ],
+   "shadow": true,
+   "fps": 5,
+   "once": false
   }
  },
  "intro": [
   {
    "place": {
     "actor": "rose",
-    "x": 356,
-    "y": 284,
+    "x": 256,
+    "y": 237,
     "face": "right"
    }
   },
   {
    "pose": {
     "actor": "rose",
-    "pose": "rose_winded"
+    "pose": "rose_stumble"
    }
   },
   {
    "place": {
     "actor": "alex",
-    "x": 404,
-    "y": 288,
+    "x": 290,
+    "y": 240,
     "face": "left"
    }
   },
@@ -89,8 +100,8 @@
    {
     "walk": {
      "actor": "alex",
-     "x": 376,
-     "y": 286,
+     "x": 272,
+     "y": 238,
      "speed": 50
     }
    },
@@ -100,7 +111,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_listen"
+     "pose": "alex_stand"
     }
    },
    {
@@ -109,44 +120,104 @@
   ],
   "n03": [
    {
-    "face": {
+    "hide": {
+     "actor": "rose"
+    }
+   },
+   {
+    "place": {
      "actor": "alex",
-     "dir": "right"
+     "x": 264,
+     "y": 238,
+     "face": "right"
     }
    },
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_stand"
-    }
-   }
-  ],
-  "n04": [
-   {
-    "pose": {
-     "actor": "rose",
-     "pose": null
+     "pose": "alex_support_idle"
     }
    },
    {
     "focus": {
-     "actor": "rose",
+     "actor": "alex",
      "h": 32,
-     "zoom": 3,
+     "zoom": 2.8,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n04": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 1
     }
    }
   ]
  },
  "outro": [
   {
-   "hold": 0.3
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_support0_3"
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "move": {
+       "actor": "alex",
+       "x": 330,
+       "y": 240,
+       "t": 2.4,
+       "ease": "linear",
+       "face": "right"
+      }
+     }
+    ],
+    [
+     {
+      "shot": {
+       "x": 340,
+       "y": 226,
+       "h": 44,
+       "zoom": 2,
+       "frame_y": 0.4,
+       "move": 2.4
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "hold": 0.2
   },
   {
    "pose": {
     "actor": "alex",
     "pose": null
+   }
+  },
+  {
+   "place": {
+    "actor": "rose",
+    "x": 308,
+    "y": 238,
+    "face": "right"
+   }
+  },
+  {
+   "show": {
+    "actor": "rose"
    }
   }
  ],
@@ -170,8 +241,8 @@
   }
  ],
  "release": {
-  "x": 384,
-  "y": 288,
+  "x": 334,
+  "y": 241,
   "face": "right"
  },
  "notes": "Art missing: Alex with Rose's arm over his shoulder (paired walk)."

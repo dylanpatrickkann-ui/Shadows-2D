@@ -39,27 +39,33 @@
    "id": "av_edge",
    "name": "Edge of the forest",
    "size": {
-    "w": 1300,
+    "w": 925.6,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
-    "walk_top": 242
+    "bottom": 284,
+    "walk_top": 202
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1.4,
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 28,
+     "w": 925.6,
+     "h": 260
+    },
     "outside_fill": "#070a14"
    },
    "spawns": {
     "start": {
-     "x": 300,
-     "y": 286
+     "x": 214,
+     "y": 238
     },
     "from_village": {
-     "x": 1240,
-     "y": 300
+     "x": 880,
+     "y": 250
     }
    },
    "style": {
@@ -71,169 +77,14 @@
    },
    "background": [
     {
-     "sprite": "wld_sky_a",
+     "sprite": "av_edge_plate",
      "pos": {
       "x": 0,
-      "y": 190
+      "y": 288.4
      },
-     "repeat_x": true,
-     "notes": "separate sky layer (derived gradient, set A)"
-    },
-    {
-     "sprite": "wld_px_a_snow_peaks",
-     "pos": {
-      "x": 0,
-      "y": 122
-     },
-     "motion": {
-      "id": "px_a_0",
-      "travel_factor": 0,
-      "camera_factor": 0.92,
-      "repeat_x": true
-     },
-     "notes": "parallax 0.08 (handoff C); camera_factor = 1 - parallax"
-    },
-    {
-     "sprite": "wld_px_a_rocky_mountains",
-     "pos": {
-      "x": 0,
-      "y": 138
-     },
-     "motion": {
-      "id": "px_a_1",
-      "travel_factor": 0,
-      "camera_factor": 0.82,
-      "repeat_x": true
-     },
-     "notes": "parallax 0.18 (handoff C); camera_factor = 1 - parallax"
-    },
-    {
-     "sprite": "wld_px_a_rolling_hills",
-     "pos": {
-      "x": 0,
-      "y": 150
-     },
-     "motion": {
-      "id": "px_a_2",
-      "travel_factor": 0,
-      "camera_factor": 0.68,
-      "repeat_x": true
-     },
-     "notes": "parallax 0.32 (handoff C); camera_factor = 1 - parallax"
-    },
-    {
-     "sprite": "wld_px_a_deciduous_treeline",
-     "pos": {
-      "x": 0,
-      "y": 168
-     },
-     "motion": {
-      "id": "px_a_3",
-      "travel_factor": 0,
-      "camera_factor": 0.5,
-      "repeat_x": true
-     },
-     "notes": "parallax 0.5 (handoff C); camera_factor = 1 - parallax"
-    },
-    {
-     "sprite": "wld_px_a_conifer_treeline",
-     "pos": {
-      "x": 0,
-      "y": 192
-     },
-     "motion": {
-      "id": "px_a_4",
-      "travel_factor": 0,
-      "camera_factor": 0.35,
-      "repeat_x": true
-     },
-     "notes": "parallax 0.65 (handoff C); camera_factor = 1 - parallax"
-    },
-    {
-     "sprite": "wld_ground_grass",
-     "floor": true
-    },
-    {
-     "sprite": "wld_decal_patch_grass",
-     "pos": {
-      "x": 40,
-      "y": 236
-     }
-    },
-    {
-     "sprite": "wld_decal_patch_litter",
-     "pos": {
-      "x": 150,
-      "y": 222
-     }
-    },
-    {
-     "sprite": "wld_decal_patch_dirt",
-     "pos": {
-      "x": 560,
-      "y": 318
-     },
-     "notes": "clearing floor"
-    },
-    {
-     "sprite": "wld_decal_trail_dirt",
-     "pos": {
-      "x": 0,
-      "y": 296
-     },
-     "repeat_x": true,
-     "notes": "trail band through the clearing"
-    },
-    {
-     "sprite": "wld_path_straight_path",
-     "pos": {
-      "x": 820,
-      "y": 272
-     },
-     "notes": "side path toward the back (decal; perspective art)"
-    },
-    {
-     "sprite": "wld_decal_patch_moss",
-     "pos": {
-      "x": 980,
-      "y": 238
-     }
-    },
-    {
-     "sprite": "wld_decal_patch_mud",
-     "pos": {
-      "x": 1120,
-      "y": 246
-     }
-    },
-    {
-     "sprite": "wld_decal_patch_gravel",
-     "pos": {
-      "x": 360,
-      "y": 340
-     }
-    },
-    {
-     "sprite": "wld_water_pond_edge",
-     "pos": {
-      "x": 1150,
-      "y": 232
-     },
-     "notes": "static bank art; water collision is the collider \"pond_water\""
-    },
-    {
-     "sprite": "wld_water_lily_pads",
-     "pos": {
-      "x": 1240,
-      "y": 226
-     }
+     "notes": "AV-01, approved 2026-12-30: 1357 x 452 engine px"
     }
    ],
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "parallax only (camera_factor); no scenery travel"
-   },
    "ambient": {
     "wind": {
      "x": 10,
@@ -260,125 +111,11 @@
    },
    "props": [
     {
-     "id": "av_edge_bg_tree_oak_back",
-     "sprite": "wld_tree_decid_old_oak",
-     "pos": {
-      "x": 120,
-      "y": 200
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_tree_pine_back",
-     "sprite": "wld_tree_mixed_scots_pine",
-     "pos": {
-      "x": 300,
-      "y": 196
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_tree_birch_back",
-     "sprite": "wld_tree_decid_birch_cluster",
-     "pos": {
-      "x": 470,
-      "y": 202
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_tree_spruce_back",
-     "sprite": "wld_tree_mixed_dark_spruce",
-     "pos": {
-      "x": 700,
-      "y": 197
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_tree_maple_back",
-     "sprite": "wld_tree_mixed_red_maple",
-     "pos": {
-      "x": 960,
-      "y": 199
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_tree_fir_back",
-     "sprite": "wld_tree_mixed_golden_fir",
-     "pos": {
-      "x": 1080,
-      "y": 196
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_tree_broad_back",
-     "sprite": "wld_tree_decid_broadleaf_tree",
-     "pos": {
-      "x": 1360,
-      "y": 201
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_sapling_mid",
-     "sprite": "wld_sapling_mixed_sapling_b",
-     "pos": {
-      "x": 640,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_shrub_b",
-     "sprite": "wld_shrub_red_berries",
-     "pos": {
-      "x": 600,
-      "y": 214
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_fern_b",
-     "sprite": "wld_grass_lady_fern",
-     "pos": {
-      "x": 940,
-      "y": 214
-     },
-     "solid": false
-    },
-    {
-     "id": "av_edge_bg_grass_b",
-     "sprite": "wld_grass_cattails",
-     "pos": {
-      "x": 1300,
-      "y": 236
-     },
-     "solid": false
-    },
-    {
      "id": "av_skiff",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "the stolen skiff, landed (no art yet)",
+     "sprite": "hx_craft_open",
      "pos": {
-      "x": 170,
-      "y": 252
-     },
-     "w": 150,
-     "h": 54,
-     "solid": false
-    },
-    {
-     "id": "av_yarth",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Yarth (no art yet: CH-037)",
-     "pos": {
-      "x": 650,
-      "y": 272
+      "x": 118,
+      "y": 224
      },
      "solid": false
     }
@@ -386,14 +123,45 @@
    "npcs": [
     {
      "id": "av_rose",
-     "character": "rose",
+     "character": "rose_av",
      "name": "Rose",
      "pos": {
-      "x": 356,
-      "y": 284
+      "x": 256,
+      "y": 237
      },
      "facing": "left",
      "anim": "idle"
+    },
+    {
+     "id": "av_yarth",
+     "character": "yarth",
+     "name": "Yarth",
+     "pos": {
+      "x": 470,
+      "y": 232
+     },
+     "facing": "right",
+     "anim": "idle",
+     "if": {
+      "any": [
+       {
+        "not": {
+         "objective": {
+          "quest": "act2_av_arrival",
+          "id": "scout",
+          "done": true
+         }
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_av_arrival",
+         "id": "carry",
+         "done": false
+        }
+       }
+      ]
+     }
     }
    ],
    "triggers": [
@@ -401,9 +169,9 @@
      "id": "arrival",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 1300,
-      "h": 104
+      "y": 198,
+      "w": 925,
+      "h": 90
      },
      "once": false,
      "until_ready": true,
@@ -419,10 +187,10 @@
     {
      "id": "scout",
      "area": {
-      "x": 560,
-      "y": 262,
-      "w": 90,
-      "h": 60
+      "x": 408,
+      "y": 216,
+      "w": 66,
+      "h": 54
      },
      "on": "interact",
      "once": false,
@@ -453,10 +221,10 @@
     {
      "id": "carry",
      "area": {
-      "x": 330,
-      "y": 262,
-      "w": 70,
-      "h": 60
+      "x": 232,
+      "y": 216,
+      "w": 56,
+      "h": 54
      },
      "on": "interact",
      "once": false,
@@ -497,10 +265,10 @@
      "id": "to_village",
      "kind": "edge",
      "area": {
-      "x": 1288,
-      "y": 236,
+      "x": 913,
+      "y": 198,
       "w": 12,
-      "h": 104
+      "h": 90
      },
      "to_room": "av_village",
      "to_spawn": "from_edge",
@@ -514,62 +282,54 @@
      "locked_bark": "Rose first."
     }
    ],
-   "notes": "2.08. Approved wilderness kit at night. The skiff and the crow have no art.",
+   "notes": "2.08. The forest edge as approved (AV-01); the craft is HX-08, landed with its door open.",
    "lighting": {
-    "ambient": "#7681b4",
+    "ambient": "#a3acd2",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
-     "props": 1,
-     "foreground": 1
+     "background": 0,
+     "characters": 0.75,
+     "props": 0.75,
+     "foreground": 0
     },
-    "sources": [
-     {
-      "id": "far",
-      "at": {
-       "x": 1240,
-       "y": 214,
-       "h": 20
-      },
-      "radius": 120,
-      "color": "#ffc27a",
-      "intensity": 0.55,
-      "falloff": "smooth",
-      "glow": 0.5
-     }
-    ],
-    "notes": "DRAFT. Moonlight over the daytime wilderness kit."
+    "sources": [],
+    "notes": "DRAFT. The approved picture has its own light; this only seats the people in it."
    }
   },
   {
    "id": "av_village",
    "name": "Alainne: village street",
    "size": {
-    "w": 1500,
+    "w": 925.6,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
-    "walk_top": 242
+    "bottom": 292,
+    "walk_top": 204
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1.4,
+    "zoom": 1.5,
+    "bounds": {
+     "x": 0,
+     "y": 37,
+     "w": 925.6,
+     "h": 260
+    },
     "outside_fill": "#0d0c10"
    },
    "spawns": {
     "start": {
-     "x": 70,
-     "y": 300
+     "x": 50,
+     "y": 252
     },
     "from_edge": {
-     "x": 60,
-     "y": 300
+     "x": 44,
+     "y": 252
     },
     "from_tavern": {
-     "x": 1262,
-     "y": 276
+     "x": 533,
+     "y": 222
     }
    },
    "style": {
@@ -581,209 +341,39 @@
    },
    "background": [
     {
-     "sprite": "wld_sky_a",
+     "sprite": "av_village_plate",
      "pos": {
       "x": 0,
-      "y": 190
+      "y": 297.4
      },
-     "repeat_x": true
-    },
-    {
-     "sprite": "wld_px_a_rocky_mountains",
-     "pos": {
-      "x": 0,
-      "y": 138
-     },
-     "motion": {
-      "id": "px_a_1",
-      "travel_factor": 0,
-      "camera_factor": 0.82,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_a_rolling_hills",
-     "pos": {
-      "x": 0,
-      "y": 150
-     },
-     "motion": {
-      "id": "px_a_2",
-      "travel_factor": 0,
-      "camera_factor": 0.68,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_a_deciduous_treeline",
-     "pos": {
-      "x": 0,
-      "y": 168
-     },
-     "motion": {
-      "id": "px_a_3",
-      "travel_factor": 0,
-      "camera_factor": 0.5,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_a_conifer_treeline",
-     "pos": {
-      "x": 0,
-      "y": 192
-     },
-     "motion": {
-      "id": "px_a_4",
-      "travel_factor": 0,
-      "camera_factor": 0.35,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_ground_grass",
-     "floor": true
-    },
-    {
-     "sprite": "wld_decal_trail_dirt",
-     "pos": {
-      "x": 0,
-      "y": 306
-     },
-     "repeat_x": true
+     "notes": "AV-02, approved 2026-12-30: 1357 x 452 engine px"
     }
    ],
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "parallax only (camera_factor)"
-   },
    "props": [
     {
-     "id": "av_village_set_0",
-     "sprite": "imp_set_thatched_cottage",
-     "pos": {
-      "x": 250,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_1",
-     "sprite": "imp_set_stone_farmhouse",
-     "pos": {
-      "x": 560,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_2",
-     "sprite": "imp_set_cottage_woodshed",
-     "pos": {
-      "x": 860,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_3",
-     "sprite": "imp_set_inn",
-     "pos": {
-      "x": 1200,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_4",
-     "sprite": "imp_set_tavern_sign",
-     "pos": {
-      "x": 1080,
-      "y": 238
-     },
-     "solid": false,
-     "elev": 70.0
-    },
-    {
-     "id": "av_village_set_5",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 420,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_6",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 1050,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_7",
-     "sprite": "imp_set_wall_lantern",
-     "pos": {
-      "x": 1322,
-      "y": 238
-     },
-     "solid": false,
-     "elev": 48.0
-    },
-    {
-     "id": "av_village_set_8",
+     "id": "av_well",
      "sprite": "imp_set_roofed_well",
      "pos": {
-      "x": 720,
-      "y": 262
+      "x": 330,
+      "y": 226
      },
      "solid": false
     },
     {
-     "id": "av_village_set_9",
-     "sprite": "imp_set_split_rail_fence",
-     "pos": {
-      "x": 60,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_10",
-     "sprite": "imp_set_split_rail_fence",
-     "pos": {
-      "x": 1440,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_11",
+     "id": "av_hay",
      "sprite": "imp_set_hay_cart",
      "pos": {
-      "x": 980,
-      "y": 252
+      "x": 690,
+      "y": 222
      },
      "solid": false
     },
     {
-     "id": "av_village_set_12",
+     "id": "av_yard_bench",
      "sprite": "imp_set_wood_bench",
      "pos": {
-      "x": 1130,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "av_village_set_13",
-     "sprite": "imp_set_doorstep_clutter",
-     "pos": {
-      "x": 330,
-      "y": 246
+      "x": 606,
+      "y": 206
      },
      "solid": false
     }
@@ -794,8 +384,8 @@
      "character": "civ_ostet_02",
      "name": "Villager",
      "pos": {
-      "x": 780,
-      "y": 272
+      "x": 372,
+      "y": 236
      },
      "facing": "left",
      "anim": "idle"
@@ -805,8 +395,8 @@
      "character": "civ_ostet_05",
      "name": "Villager",
      "pos": {
-      "x": 1104,
-      "y": 272
+      "x": 628,
+      "y": 230
      },
      "facing": "left",
      "anim": "idle"
@@ -817,9 +407,9 @@
      "id": "village",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 1500,
-      "h": 104
+      "y": 198,
+      "w": 925,
+      "h": 94
      },
      "once": false,
      "until_ready": true,
@@ -860,9 +450,9 @@
      "kind": "edge",
      "area": {
       "x": 0,
-      "y": 236,
+      "y": 198,
       "w": 12,
-      "h": 104
+      "h": 94
      },
      "to_room": "av_edge",
      "to_spawn": "from_village"
@@ -871,10 +461,10 @@
      "id": "to_tavern",
      "kind": "door",
      "area": {
-      "x": 1236,
-      "y": 236,
-      "w": 56,
-      "h": 24
+      "x": 512,
+      "y": 198,
+      "w": 44,
+      "h": 22
      },
      "to_room": "av_tavern",
      "to_spawn": "from_village",
@@ -889,28 +479,27 @@
      "locked_bark": "Not yet."
     }
    ],
-   "notes": "2.08. Alainne at night, from the approved settlement kit.",
+   "notes": "2.08. Alainne at night as approved (AV-02).",
    "lighting": {
-    "ambient": "#7681b4",
+    "ambient": "#a3acd2",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
-     "props": 1,
-     "foreground": 1
+     "background": 0,
+     "characters": 0.75,
+     "props": 0.8,
+     "foreground": 0
     },
     "sources": [
      {
-      "id": "lamp_0",
+      "id": "door_a",
       "at": {
-       "x": 426.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 107,
+       "y": 206,
+       "h": 60
       },
-      "radius": 190.0,
+      "radius": 80,
       "color": "#ffbf73",
-      "intensity": 0.85,
+      "intensity": 0.7,
       "falloff": "smooth",
-      "glow": 0.5,
       "flicker": {
        "amount": 0.1,
        "speed": 5,
@@ -918,17 +507,16 @@
       }
      },
      {
-      "id": "lamp_1",
+      "id": "door_b",
       "at": {
-       "x": 1056.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 503,
+       "y": 206,
+       "h": 60
       },
-      "radius": 190.0,
+      "radius": 90,
       "color": "#ffbf73",
-      "intensity": 0.85,
+      "intensity": 0.8,
       "falloff": "smooth",
-      "glow": 0.5,
       "flicker": {
        "amount": 0.1,
        "speed": 5,
@@ -936,112 +524,57 @@
       }
      },
      {
-      "id": "lamp_2",
+      "id": "door_c",
       "at": {
-       "x": 1262.0,
-       "y": 242.0,
-       "h": 34.0
+       "x": 802,
+       "y": 206,
+       "h": 60
       },
-      "radius": 170.0,
+      "radius": 80,
       "color": "#ffbf73",
-      "intensity": 1.0,
+      "intensity": 0.7,
       "falloff": "smooth",
-      "glow": 0.5,
       "flicker": {
        "amount": 0.1,
        "speed": 5,
        "seed": 3
       }
-     },
-     {
-      "id": "lamp_3",
-      "at": {
-       "x": 1322.0,
-       "y": 242.0,
-       "h": 50.0
-      },
-      "radius": 130.0,
-      "color": "#ffbf73",
-      "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 4
-      }
-     },
-     {
-      "id": "lamp_4",
-      "at": {
-       "x": 236.0,
-       "y": 240.0,
-       "h": 40.0
-      },
-      "radius": 70.0,
-      "color": "#ffbf73",
-      "intensity": 0.6,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 5
-      }
-     },
-     {
-      "id": "lamp_5",
-      "at": {
-       "x": 556.0,
-       "y": 240.0,
-       "h": 40.0
-      },
-      "radius": 70.0,
-      "color": "#ffbf73",
-      "intensity": 0.5,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 6
-      }
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The approved picture has its own light; this only seats the people in it."
    }
   },
   {
    "id": "av_tavern",
    "name": "Alainne: tavern",
    "size": {
-    "w": 800,
+    "w": 422.7,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
-    "walk_top": 242
+    "bottom": 254,
+    "walk_top": 202
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1.5,
-    "outside_fill": "#0a0709",
+    "zoom": 1.94,
     "bounds": {
      "x": 0,
-     "y": 96,
-     "w": 800,
-     "h": 264
-    }
+     "y": 65.6,
+     "w": 422.7,
+     "h": 191.6
+    },
+    "outside_fill": "#0a0709"
    },
    "spawns": {
     "start": {
-     "x": 70,
-     "y": 300
+     "x": 40,
+     "y": 232
     },
     "from_village": {
-     "x": 60,
-     "y": 300
+     "x": 34,
+     "y": 232
     }
    },
    "style": {
@@ -1053,267 +586,69 @@
    },
    "background": [
     {
-     "sprite": "tsd_floor",
-     "floor": true
+     "sprite": "av_tavern_plate",
+     "pos": {
+      "x": 0,
+      "y": 257.3
+     },
+     "notes": "AV-03, approved 2026-12-30: 620 x 282 engine px"
     }
    ],
    "props": [
     {
-     "id": "av_tavern_set_wall0",
-     "sprite": "tsd_wall",
+     "id": "av_counter_a",
+     "sprite": "imp_set_serving_counter",
      "pos": {
-      "x": 161.3,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "av_tavern_set_wall1",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 477.9,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "av_tavern_set_wall2",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 794.5,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "av_tavern_set_wall3",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 1111.1,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "av_tavern_set_beam0",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 149,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "av_tavern_set_beam1",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 441,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "av_tavern_set_beam2",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 733,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "av_tavern_set_beam3",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 1025,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "av_tavern_set_0",
-     "sprite": "imp_set_tavern_hearth",
-     "pos": {
-      "x": 120,
-      "y": 214
-     },
-     "solid": false
-    },
-    {
-     "id": "av_tavern_set_1",
-     "sprite": "imp_set_shutters_closed",
-     "pos": {
-      "x": 215,
-      "y": 196
-     },
-     "solid": false,
-     "elev": 34.0
-    },
-    {
-     "id": "av_tavern_set_2",
-     "sprite": "imp_set_shutters_closed",
-     "pos": {
-      "x": 400,
-      "y": 196
-     },
-     "solid": false,
-     "elev": 34.0
-    },
-    {
-     "id": "av_tavern_set_3",
-     "sprite": "imp_furn_tavern_table_dressed",
-     "pos": {
-      "x": 300,
-      "y": 262
-     },
-     "solid": false
-    },
-    {
-     "id": "av_tavern_set_4",
-     "sprite": "imp_furn_wooden_chair",
-     "pos": {
-      "x": 272,
-      "y": 258
-     },
-     "solid": false
-    },
-    {
-     "id": "av_tavern_set_5",
-     "sprite": "imp_furn_wooden_chair",
-     "pos": {
-      "x": 330,
-      "y": 258
-     },
-     "solid": false,
-     "flip_x": true
-    },
-    {
-     "id": "av_tavern_set_6",
-     "sprite": "imp_light_hanging_oil_lamp",
-     "pos": {
-      "x": 300,
+      "x": 92,
       "y": 222
      },
-     "solid": false,
-     "elev": 62.0
-    },
-    {
-     "id": "av_tavern_set_7",
-     "sprite": "imp_set_dining_table",
-     "pos": {
-      "x": 420,
-      "y": 232
-     },
      "solid": false
     },
     {
-     "id": "av_tavern_set_8",
-     "sprite": "imp_furn_long_bench",
-     "pos": {
-      "x": 420,
-      "y": 250
-     },
-     "solid": false
-    },
-    {
-     "id": "av_tavern_set_9",
-     "sprite": "imp_set_bottle_shelf",
-     "pos": {
-      "x": 540,
-      "y": 200
-     },
-     "solid": false,
-     "elev": 40.0
-    },
-    {
-     "id": "av_tavern_set_10",
-     "sprite": "imp_set_tap_barrel_rack",
-     "pos": {
-      "x": 600,
-      "y": 216
-     },
-     "solid": false
-    },
-    {
-     "id": "av_tavern_set_11",
+     "id": "av_counter_b",
      "sprite": "imp_set_serving_counter",
      "pos": {
-      "x": 540,
-      "y": 252
+      "x": 134,
+      "y": 222
      },
      "solid": false
     },
     {
-     "id": "av_tavern_set_12",
-     "sprite": "imp_set_serving_counter",
+     "id": "av_table",
+     "sprite": "imp_furn_tavern_table_dressed",
      "pos": {
-      "x": 588,
-      "y": 252
+      "x": 238,
+      "y": 218
      },
      "solid": false
     },
     {
-     "id": "av_tavern_set_13",
-     "sprite": "imp_set_timber_stairs",
+     "id": "av_seat_a",
+     "sprite": "imp_furn_wooden_chair",
      "pos": {
-      "x": 720,
-      "y": 240
+      "x": 212,
+      "y": 215
      },
      "solid": false
     },
     {
-     "id": "av_tavern_set_14",
+     "id": "av_seat_b",
+     "sprite": "imp_furn_wooden_chair",
+     "pos": {
+      "x": 265,
+      "y": 215
+     },
+     "flip_x": true,
+     "solid": false
+    },
+    {
+     "id": "av_barrel",
      "sprite": "imp_store_barrel_closed",
      "pos": {
-      "x": 480,
-      "y": 220
+      "x": 404,
+      "y": 226
      },
      "solid": false
-    },
-    {
-     "id": "av_tavern_set_15",
-     "sprite": "tsd_post",
-     "pos": {
-      "x": 460,
-      "y": 208
-     },
-     "solid": false
-    },
-    {
-     "id": "av_tavern_set_16",
-     "sprite": "imp_light_wall_lantern",
-     "pos": {
-      "x": 660,
-      "y": 200
-     },
-     "solid": false,
-     "elev": 52.0
-    },
-    {
-     "id": "av_tavern_set_17",
-     "sprite": "imp_banner_heraldic_shield_plaque",
-     "pos": {
-      "x": 505,
-      "y": 196
-     },
-     "solid": false,
-     "elev": 62.0
     }
    ],
    "npcs": [
@@ -1322,8 +657,8 @@
      "character": "civ_ostet_07",
      "name": "Bartender",
      "pos": {
-      "x": 560,
-      "y": 244
+      "x": 112,
+      "y": 214
      },
      "facing": "left",
      "anim": "idle"
@@ -1333,8 +668,8 @@
      "character": "civ_ostet_03",
      "name": "Local",
      "pos": {
-      "x": 400,
-      "y": 262
+      "x": 122,
+      "y": 238
      },
      "facing": "left",
      "anim": "idle"
@@ -1344,8 +679,8 @@
      "character": "civ_ostet_01",
      "name": "Local",
      "pos": {
-      "x": 446,
-      "y": 266
+      "x": 148,
+      "y": 236
      },
      "facing": "left",
      "anim": "idle"
@@ -1355,8 +690,8 @@
      "character": "civ_ostet_06",
      "name": "Local",
      "pos": {
-      "x": 170,
-      "y": 250
+      "x": 158,
+      "y": 207
      },
      "facing": "right",
      "anim": "idle"
@@ -1367,9 +702,9 @@
      "id": "inside",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 800,
-      "h": 104
+      "y": 198,
+      "w": 422,
+      "h": 60
      },
      "once": false,
      "until_ready": true,
@@ -1406,10 +741,10 @@
     {
      "id": "lantern",
      "area": {
-      "x": 252,
-      "y": 262,
-      "w": 90,
-      "h": 56
+      "x": 208,
+      "y": 206,
+      "w": 62,
+      "h": 38
      },
      "on": "interact",
      "once": false,
@@ -1447,10 +782,10 @@
     {
      "id": "table",
      "area": {
-      "x": 252,
-      "y": 262,
-      "w": 90,
-      "h": 56
+      "x": 208,
+      "y": 206,
+      "w": 62,
+      "h": 38
      },
      "on": "interact",
      "once": false,
@@ -1488,10 +823,10 @@
     {
      "id": "stairs",
      "area": {
-      "x": 660,
-      "y": 248,
-      "w": 80,
-      "h": 50
+      "x": 332,
+      "y": 200,
+      "w": 50,
+      "h": 36
      },
      "on": "interact",
      "once": false,
@@ -1533,36 +868,35 @@
      "kind": "edge",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 12,
-      "h": 104
+      "y": 198,
+      "w": 10,
+      "h": 60
      },
      "to_room": "av_village",
      "to_spawn": "from_tavern"
     }
    ],
-   "notes": "2.08. Timber walls and floor borrowed from the ship's kit; furniture from the Imperial and settlement kits.",
+   "notes": "2.08. The tavern as approved (AV-03); tables, counter and chairs from the Imperial and settlement kits.",
    "lighting": {
-    "ambient": "#83706c",
+    "ambient": "#c2ada0",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
-     "props": 1,
-     "foreground": 1
+     "background": 0,
+     "characters": 0.7,
+     "props": 0.7,
+     "foreground": 0
     },
     "sources": [
      {
-      "id": "lamp_0",
+      "id": "hearth",
       "at": {
-       "x": 300.0,
-       "y": 250.0,
-       "h": 70.0
+       "x": 223,
+       "y": 200,
+       "h": 14
       },
-      "radius": 190.0,
-      "color": "#ffbf73",
-      "intensity": 1.0,
+      "radius": 110,
+      "color": "#ff9b55",
+      "intensity": 0.7,
       "falloff": "smooth",
-      "glow": 0.5,
       "flicker": {
        "amount": 0.1,
        "speed": 5,
@@ -1570,17 +904,16 @@
       }
      },
      {
-      "id": "lamp_1",
+      "id": "candle_a",
       "at": {
-       "x": 120.0,
-       "y": 226.0,
-       "h": 18.0
+       "x": 178,
+       "y": 200,
+       "h": 64
       },
-      "radius": 190.0,
-      "color": "#ff9b55",
-      "intensity": 0.8,
+      "radius": 70,
+      "color": "#ffbf73",
+      "intensity": 0.5,
       "falloff": "smooth",
-      "glow": 0.5,
       "flicker": {
        "amount": 0.1,
        "speed": 5,
@@ -1588,25 +921,41 @@
       }
      },
      {
-      "id": "lamp_2",
+      "id": "candle_b",
       "at": {
-       "x": 660.0,
-       "y": 210.0,
-       "h": 58.0
+       "x": 263,
+       "y": 200,
+       "h": 64
       },
-      "radius": 150.0,
+      "radius": 70,
       "color": "#ffbf73",
-      "intensity": 0.7,
+      "intensity": 0.5,
       "falloff": "smooth",
-      "glow": 0.5,
       "flicker": {
        "amount": 0.1,
        "speed": 5,
        "seed": 3
       }
+     },
+     {
+      "id": "lantern",
+      "at": {
+       "x": 56,
+       "y": 206,
+       "h": 60
+      },
+      "radius": 80,
+      "color": "#ffbf73",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "flicker": {
+       "amount": 0.1,
+       "speed": 5,
+       "seed": 4
+      }
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The approved picture has its own light; this only seats the people in it."
    }
   }
  ],

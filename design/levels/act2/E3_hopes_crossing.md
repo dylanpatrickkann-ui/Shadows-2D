@@ -46,7 +46,6 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Who | Stand-in | In the repo | Existing request |
 |---|---|---|---|
-| Rainoc | `haven_warlock_coat` | nothing; `haven_warlock_coat` is a Haven extra, not him | CH-039, PT-003, PR-009 (sabre, knives) |
 | Case | `haven_officer` | nothing; `haven_officer` is a Haven extra, not him | CH-041, PT-003 |
 | Mays | `haven_red_eyed_guard` | nothing; `haven_red_eyed_guard` is a Haven extra, not him | CH-040, PT-003 |
 

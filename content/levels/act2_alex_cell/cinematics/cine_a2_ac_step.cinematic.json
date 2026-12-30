@@ -22,121 +22,51 @@
   "g2": {
    "ref": "npc",
    "npc": "ac_breach_2"
+  },
+  "yarth": {
+   "ref": "npc",
+   "npc": "ac_yarth"
   }
  },
  "poses": {
-  "stand": {
-   "atlas": "alex_fpw",
+  "alex_wary": {
+   "atlas": "alex_hx",
    "frames": [
-    "alex_fpw__stand"
+    "alex_hx__wary"
    ],
    "shadow": true
   },
-  "fists": {
-   "atlas": "alex_fpw",
+  "yarth_bow": {
+   "atlas": "yarth",
    "frames": [
-    "alex_fpw__fists"
+    "yarth__bow"
    ],
    "shadow": true
   },
-  "accuse": {
-   "atlas": "alex_fpw",
+  "yarth_maw": {
+   "atlas": "yarth",
    "frames": [
-    "alex_fpw__accuse"
+    "yarth__maw"
+   ],
+   "shadow": true
+  },
+  "alex_reach": {
+   "atlas": "alex_ac",
+   "frames": [
+    "alex_ac__reach"
+   ],
+   "shadow": true
+  },
+  "yarth_take2_3": {
+   "atlas": "crow",
+   "frames": [
+    "crow__take2",
+    "crow__take3",
+    "crow__take4"
    ],
    "shadow": true,
-   "mirror": true
-  },
-  "insist": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__insist"
-   ],
-   "shadow": true
-  },
-  "clutch": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__clutch"
-   ],
-   "shadow": true
-  },
-  "shaken": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__shaken"
-   ],
-   "shadow": true
-  },
-  "strain": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__strain"
-   ],
-   "shadow": true
-  },
-  "recoil": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__recoil"
-   ],
-   "shadow": true
-  },
-  "kneel": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__kneel"
-   ],
-   "shadow": true
-  },
-  "kneel_voices": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__kneel_voices"
-   ],
-   "shadow": true
-  },
-  "knee": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__knee"
-   ],
-   "shadow": true
-  },
-  "startled": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__startled"
-   ],
-   "shadow": true
-  },
-  "alarm": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__alarm"
-   ],
-   "shadow": true
-  },
-  "winded": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__winded"
-   ],
-   "shadow": true
-  },
-  "listen": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__listen"
-   ],
-   "shadow": true
-  },
-  "back_off": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__back_off"
-   ],
-   "shadow": true
+   "fps": 12,
+   "once": false
   }
  },
  "intro": [
@@ -158,16 +88,30 @@
   {
    "place": {
     "actor": "alex",
-    "x": 256,
-    "y": 218,
-    "face": "right",
-    "pose": "stand"
+    "x": 244,
+    "y": 220,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_wary"
+   }
+  },
+  {
+   "place": {
+    "actor": "yarth",
+    "x": 200,
+    "y": 205,
+    "h": 19,
+    "face": "right"
    }
   },
   {
    "shot": {
-    "x": 230,
-    "y": 216,
+    "x": 234,
+    "y": 214,
     "h": 30,
     "zoom": 2.8,
     "frame_y": 0.4,
@@ -179,6 +123,33 @@
   }
  ],
  "cues": {
+  "good#2": [
+   {
+    "pose": {
+     "actor": "yarth",
+     "pose": "yarth_bow"
+    }
+   }
+  ],
+  "good#3": [
+   {
+    "prop": {
+     "id": "ac_rift",
+     "visible": true
+    }
+   },
+   {
+    "sfx": {
+     "id": "mind_grip"
+    }
+   },
+   {
+    "pose": {
+     "actor": "yarth",
+     "pose": "yarth_maw"
+    }
+   }
+  ],
   "alex": [
    {
     "sfx": {
@@ -208,7 +179,7 @@
    },
    {
     "shot": {
-     "x": 190,
+     "x": 196,
      "y": 214,
      "h": 32,
      "zoom": 2.4,
@@ -228,6 +199,41 @@
    }
   },
   {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_reach"
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "move": {
+       "actor": "yarth",
+       "x": 262,
+       "y": 214,
+       "h": 14,
+       "t": 0.4,
+       "ease": "linear"
+      }
+     }
+    ],
+    [
+     {
+      "pose": {
+       "actor": "yarth",
+       "pose": "yarth_take2_3"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "hide": {
+    "actor": "yarth"
+   }
+  },
+  {
    "hide": {
     "actor": "alex"
    }
@@ -236,6 +242,12 @@
    "fade": {
     "to": 1,
     "duration": 0.35
+   }
+  },
+  {
+   "prop": {
+    "id": "ac_rift",
+    "visible": false
    }
   },
   {

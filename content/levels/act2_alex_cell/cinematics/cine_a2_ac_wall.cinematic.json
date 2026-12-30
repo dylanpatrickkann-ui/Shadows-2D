@@ -13,116 +13,38 @@
   }
  },
  "poses": {
-  "stand": {
-   "atlas": "alex_fpw",
+  "alex_lie": {
+   "atlas": "alex_ac",
    "frames": [
-    "alex_fpw__stand"
+    "alex_ac__lie"
    ],
    "shadow": true
   },
-  "fists": {
-   "atlas": "alex_fpw",
+  "alex_head_in_hands": {
+   "atlas": "alex_ac",
    "frames": [
-    "alex_fpw__fists"
+    "alex_ac__head_in_hands"
    ],
    "shadow": true
   },
-  "accuse": {
-   "atlas": "alex_fpw",
+  "alex_vial_low": {
+   "atlas": "alex_ac",
    "frames": [
-    "alex_fpw__accuse"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
-  "insist": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__insist"
+    "alex_ac__vial_low"
    ],
    "shadow": true
   },
-  "clutch": {
-   "atlas": "alex_fpw",
+  "alex_recoil": {
+   "atlas": "alex_ac",
    "frames": [
-    "alex_fpw__clutch"
+    "alex_ac__recoil"
    ],
    "shadow": true
   },
-  "shaken": {
-   "atlas": "alex_fpw",
+  "alex_hands_on_knees": {
+   "atlas": "alex_ac",
    "frames": [
-    "alex_fpw__shaken"
-   ],
-   "shadow": true
-  },
-  "strain": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__strain"
-   ],
-   "shadow": true
-  },
-  "recoil": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__recoil"
-   ],
-   "shadow": true
-  },
-  "kneel": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__kneel"
-   ],
-   "shadow": true
-  },
-  "kneel_voices": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__kneel_voices"
-   ],
-   "shadow": true
-  },
-  "knee": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__knee"
-   ],
-   "shadow": true
-  },
-  "startled": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__startled"
-   ],
-   "shadow": true
-  },
-  "alarm": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__alarm"
-   ],
-   "shadow": true
-  },
-  "winded": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__winded"
-   ],
-   "shadow": true
-  },
-  "listen": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__listen"
-   ],
-   "shadow": true
-  },
-  "back_off": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__back_off"
+    "alex_ac__hands_on_knees"
    ],
    "shadow": true
   }
@@ -131,32 +53,66 @@
   {
    "place": {
     "actor": "alex",
-    "x": 206,
-    "y": 214,
-    "face": "left",
-    "pose": "clutch"
+    "x": 224,
+    "y": 209,
+    "h": 19,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_lie"
    }
   },
   {
    "shot": {
-    "x": 206,
-    "y": 214,
-    "h": 30,
-    "zoom": 3,
+    "x": 216,
+    "y": 208,
+    "h": 34,
+    "zoom": 2.8,
     "frame_y": 0.4,
     "move": 0.8
    }
   },
   {
-   "hold": 0.4
+   "hold": 0.9
   }
  ],
  "cues": {
+  "hero#2": [
+   {
+    "place": {
+     "actor": "alex",
+     "x": 214,
+     "y": 213,
+     "face": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_head_in_hands"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
   "skiff": [
    {
     "pose": {
      "actor": "alex",
-     "pose": "stand"
+     "pose": "alex_vial_low"
     }
    }
   ],
@@ -164,7 +120,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "fists"
+     "pose": "alex_head_in_hands"
     }
    }
   ],
@@ -182,6 +138,19 @@
     }
    },
    {
+    "prop": {
+     "id": "ac_marks_now",
+     "visible": true
+    }
+   },
+   {
+    "prop": {
+     "id": "ac_grit",
+     "visible": true,
+     "anim": "fall"
+    }
+   },
+   {
     "shake": {
      "amp": 3,
      "t": 0.4
@@ -190,11 +159,21 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "startled"
+     "pose": "alex_recoil"
     }
    },
    {
-    "hold": 0.7
+    "shot": {
+     "x": 212,
+     "y": 208,
+     "h": 40,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.55
    },
    {
     "prop": {
@@ -203,9 +182,18 @@
     }
    },
    {
+    "hold": 0.3
+   },
+   {
+    "prop": {
+     "id": "ac_grit",
+     "visible": false
+    }
+   },
+   {
     "pose": {
      "actor": "alex",
-     "pose": "clutch"
+     "pose": "alex_hands_on_knees"
     }
    },
    {
@@ -216,6 +204,12 @@
  "outro": [
   {
    "hold": 0.3
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
   }
  ],
  "end": [

@@ -21,74 +21,52 @@
   }
  },
  "poses": {
-  "alex_clutch": {
-   "atlas": "alex_fpw",
+  "alex_sit_board": {
+   "atlas": "alex_av",
    "frames": [
-    "alex_fpw__clutch"
+    "alex_av__sit_board"
    ],
    "shadow": true
   },
-  "alex_kneel_voices": {
-   "atlas": "alex_fpw",
+  "alex_sit_clutch": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__kneel_voices"
+    "alex_xd__sit_clutch"
    ],
    "shadow": true
   },
-  "alex_stand": {
-   "atlas": "alex_fpw",
+  "alex_sit_talk": {
+   "atlas": "alex_av",
    "frames": [
-    "alex_fpw__stand"
+    "alex_av__sit_talk"
    ],
    "shadow": true
   },
-  "alex_insist": {
-   "atlas": "alex_fpw",
+  "alex_sit_angry": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__insist"
+    "alex_xd__sit_angry"
    ],
    "shadow": true
   },
-  "alex_alarm": {
-   "atlas": "alex_fpw",
+  "rose_stumble": {
+   "atlas": "rose_av",
    "frames": [
-    "alex_fpw__alarm"
+    "rose_av__stumble"
    ],
    "shadow": true
   },
-  "alex_fists": {
-   "atlas": "alex_fpw",
+  "rose_sit": {
+   "atlas": "rose_av",
    "frames": [
-    "alex_fpw__fists"
+    "rose_av__sit"
    ],
    "shadow": true
   },
-  "rose_reach_holster": {
-   "atlas": "rose_fpw",
+  "rose_sit_coin": {
+   "atlas": "rose_av",
    "frames": [
-    "rose_fpw__reach_holster"
-   ],
-   "shadow": true
-  },
-  "alex_back_off": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__back_off"
-   ],
-   "shadow": true
-  },
-  "rose_reassure": {
-   "atlas": "rose_fpw",
-   "frames": [
-    "rose_fpw__reassure"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
-  "alex_listen": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__listen"
+    "rose_av__sit_coin"
    ],
    "shadow": true
   }
@@ -97,16 +75,22 @@
   {
    "place": {
     "actor": "alex",
-    "x": 280,
-    "y": 286,
+    "x": 213,
+    "y": 220,
     "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_sit_board"
    }
   },
   {
    "place": {
     "actor": "rose",
-    "x": 250,
-    "y": 284,
+    "x": 184,
+    "y": 218,
     "face": "right"
    }
   },
@@ -126,13 +110,7 @@
    }
   },
   {
-   "pose": {
-    "actor": "alex",
-    "pose": "alex_clutch"
-   }
-  },
-  {
-   "hold": 0.7
+   "hold": 0.9
   }
  ],
  "cues": {
@@ -140,7 +118,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_kneel_voices"
+     "pose": "alex_sit_clutch"
     }
    },
    {
@@ -151,15 +129,15 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_stand"
+     "pose": "alex_sit_board"
     }
    },
    {
     "shot": {
-     "x": 330,
-     "y": 284,
-     "h": 30,
-     "zoom": 2.2,
+     "x": 226,
+     "y": 212,
+     "h": 34,
+     "zoom": 2.4,
      "frame_y": 0.4,
      "move": 0.5
     }
@@ -167,9 +145,9 @@
    {
     "place": {
      "actor": "keeper",
-     "x": 560,
-     "y": 262,
-     "face": "left"
+     "x": 150,
+     "y": 226,
+     "face": "right"
     }
    },
    {
@@ -191,11 +169,11 @@
    {
     "move": {
      "actor": "keeper",
-     "x": 334,
-     "y": 284,
-     "t": 2.91,
+     "x": 240,
+     "y": 230,
+     "t": 1.5,
      "ease": "linear",
-     "face": "left"
+     "face": "right"
     }
    },
    {
@@ -209,7 +187,21 @@
     ]
    },
    {
+    "face": {
+     "actor": "keeper",
+     "dir": "left"
+    }
+   },
+   {
     "hold": 0.2
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_talk"
+    }
    }
   ],
   "n05": [
@@ -225,18 +217,18 @@
   ],
   "n06": [
    {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_talk"
+    }
+   },
+   {
     "focus": {
      "actor": "alex",
      "h": 32,
      "zoom": 3,
      "frame_y": 0.4,
      "move": 0
-    }
-   },
-   {
-    "pose": {
-     "actor": "alex",
-     "pose": "alex_insist"
     }
    }
   ],
@@ -251,6 +243,20 @@
      "zoom": 2.6,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_board"
+    }
+   }
+  ],
+  "n08": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_talk"
     }
    }
   ],
@@ -281,11 +287,17 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_alarm"
+     "pose": "alex_sit_talk"
     }
    }
   ],
   "n11": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_board"
+    }
+   },
    {
     "pose": {
      "actor": "keeper",
@@ -305,9 +317,9 @@
    {
     "move": {
      "actor": "keeper",
-     "x": 318,
-     "y": 284,
-     "t": 0.53,
+     "x": 234,
+     "y": 230,
+     "t": 0.2,
      "ease": "linear",
      "face": "left"
     }
@@ -336,7 +348,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_fists"
+     "pose": "alex_sit_angry"
     }
    },
    {
@@ -347,9 +359,9 @@
    {
     "strokes": {
      "at": {
-      "x": 290,
-      "y": 288,
-      "h": 22
+      "x": 222,
+      "y": 222,
+      "h": 20
      },
      "lines": [
       [
@@ -912,6 +924,11 @@
     "hold": 0.8
    }
   ],
+  "n13": [
+   {
+    "hold": 0.2
+   }
+  ],
   "n14": [
    {
     "ambience": {
@@ -937,9 +954,9 @@
    {
     "move": {
      "actor": "rose",
-     "x": 300,
-     "y": 290,
-     "t": 0.65,
+     "x": 196,
+     "y": 226,
+     "t": 0.18,
      "ease": "linear",
      "face": "right"
     }
@@ -955,22 +972,18 @@
     ]
    },
    {
-    "pose": {
-     "actor": "rose",
-     "pose": null
-    }
-   },
-   {
     "face": {
      "actor": "rose",
      "dir": "right"
     }
    },
    {
-    "shot": {
-     "x": 306,
-     "y": 284,
-     "h": 30,
+    "focus_between": {
+     "actors": [
+      "rose",
+      "keeper"
+     ],
+     "h": 32,
      "zoom": 2.8,
      "frame_y": 0.4,
      "move": 0
@@ -979,7 +992,7 @@
    {
     "pose": {
      "actor": "rose",
-     "pose": "rose_reach_holster"
+     "pose": "rose_stumble"
     }
    }
   ],
@@ -987,7 +1000,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_back_off"
+     "pose": "alex_sit_board"
     }
    },
    {
@@ -997,12 +1010,6 @@
    },
    {
     "hold": 0.8
-   },
-   {
-    "pose": {
-     "actor": "rose",
-     "pose": "rose_reassure"
-    }
    }
   ],
   "n16": [
@@ -1034,11 +1041,11 @@
       {
        "move": {
         "actor": "keeper",
-        "x": 560,
-        "y": 262,
-        "t": 3.12,
+        "x": 112,
+        "y": 214,
+        "t": 1.58,
         "ease": "linear",
-        "face": "right"
+        "face": "left"
        }
       },
       {
@@ -1059,7 +1066,33 @@
       {
        "pose": {
         "actor": "alex",
-        "pose": "alex_stand"
+        "pose": "alex_sit_talk"
+       }
+      },
+      {
+       "place": {
+        "actor": "rose",
+        "x": 263,
+        "y": 220,
+        "face": "left"
+       }
+      },
+      {
+       "pose": {
+        "actor": "rose",
+        "pose": "rose_sit"
+       }
+      },
+      {
+       "focus_between": {
+        "actors": [
+         "alex",
+         "rose"
+        ],
+        "h": 32,
+        "zoom": 2.6,
+        "frame_y": 0.4,
+        "move": 0.6
        }
       }
      ]
@@ -1078,6 +1111,12 @@
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_sit_coin"
+    }
    }
   ],
   "n18": [
@@ -1093,7 +1132,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_listen"
+     "pose": "alex_sit_board"
     }
    }
   ]
@@ -1105,6 +1144,12 @@
   {
    "pose": {
     "actor": "alex",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
     "pose": null
    }
   }
@@ -1124,8 +1169,8 @@
   }
  ],
  "release": {
-  "x": 280,
-  "y": 286,
+  "x": 206,
+  "y": 243,
   "face": "right"
  },
  "notes": ""

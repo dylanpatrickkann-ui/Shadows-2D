@@ -28,6 +28,8 @@ Words only, for what exists already (who may start it, what it does and where it
     === level / talk dialogue_id     [n0] heads a node, then `who: text` lines and `? text` for its choices, in order
     === level / barks                `trigger_or_prop_id: text` or `id (who): text`
     === level / words quest_id | title      summary ..., completed ...
+Directions only, for a scene whose words stand (new art, a new room): every direction is written anew, not one word, name or end is touched.
+    === level / restage cine_id      cast and `- directions` as above; `> first words` stands where the spoken line that starts so stands; release optional
 A line `draft` marks a scene or conversation as a proposal; `./shadows scene drafts` lists them all in one page. `end KEEP` keeps the end a scene has.
 Without a room (=== level / a2d_id | title | | source) it is a conversation only; its end effects run on the last line.
 
@@ -519,6 +521,51 @@ def typeset(t):
     return re.sub(r'(^|[\s(*—])"', r"\1“", t).replace('"', "”")
 
 
+class Restage(Scene):
+    """=== level / restage cine_id: the same dialogue, staged again."""
+
+    def __init__(self, head, where):
+        super().__init__(re.sub(r"/\s*restage\s+", "/ ", head.split("|")[0]), where)
+        f = ROOT / f"content/levels/{self.level}/cinematics/{self.id}.cinematic.json"
+        if not f.exists():
+            raise Bad(f"{where}: there is no {self.id} to stage again")
+        self.old = json.loads(f.read_text(encoding="utf-8"))
+        self.cast = dict(self.old["actors"])
+        self.spoken, self.staged = [], False
+        if self.old.get("dialogue"):
+            D = json.loads((f.parent.parent / "dialogue" / f"{self.old['dialogue']}.dialogue.json").read_text(encoding="utf-8"))
+            i, seen = D["entry"][0].get("node"), set()
+            while i and i != "@end" and i not in seen:
+                seen.add(i)
+                self.spoken += [(i if j == 1 else f"{i}#{j}", q) for j, q in enumerate(D["nodes"][i].get("lines", []), 1)]
+                i = D["nodes"][i].get("next")
+
+    def mark(self, words):
+        """the directions so far belong before this line; lines come in their order, those without directions are left out"""
+        want = typeset(words).strip("*… ")
+        while self.spoken:
+            key, text = self.spoken.pop(0)
+            if text.strip("*… ").startswith(want):
+                break
+        else:
+            raise Bad(f"{self.where} {self.id}: no line (left) that starts with '{words}'")
+        if self.staged:
+            self.cues[key] = self.pending
+        else:
+            self.intro, self.staged = self.pending, True
+        self.pending = []
+
+    def files(self):
+        if not self.staged:
+            self.intro, self.pending = self.pending, []
+        C = dict(self.old) | {"actors": self.cast, "poses": self.poses, "intro": self.intro, "cues": self.cues, "outro": self.pending}
+        if self.release:
+            C["release"] = self.release
+        if self.notes:
+            C["notes"] = self.notes
+        return {ROOT / f"content/levels/{self.level}/cinematics/{self.id}.cinematic.json": C}
+
+
 def whole(r):
     top = r["floor"].get("walk_top", r["floor"]["top"]) - 6
     return {"x": 0, "y": top, "w": r["size"]["w"], "h": r["floor"]["bottom"] - top}
@@ -546,8 +593,8 @@ def parse(text, name="scene"):
         if not t or t.startswith("#"):
             continue
         if t.startswith("==="):
-            kind = re.match(r"=+\s*\S+\s*/\s*(quest|talk|barks|words)\b", t)
-            S, at = {"quest": Quest, "talk": Talk, "barks": Barks, "words": Words}.get(kind and kind[1], Scene)(t.strip("= "), where), None
+            kind = re.match(r"=+\s*\S+\s*/\s*(quest|talk|barks|words|restage)\b", t)
+            S, at = {"quest": Quest, "talk": Talk, "barks": Barks, "words": Words, "restage": Restage}.get(kind and kind[1], Scene)(t.strip("= "), where), None
             scenes.append(S)
             continue
         if S is None:
@@ -586,6 +633,8 @@ def parse(text, name="scene"):
                 at[0].append((m[1], [typeset(q.strip()) for q in m[2].split("|")]))
             else:
                 raise Bad(f"{where}: neither a line, a choice (?) nor a node: {t[:60]}")
+        elif t.startswith("> ") and isinstance(S, Restage):
+            S.mark(t[2:])
         elif t.startswith("- "):
             S.pending += S.directions(t[2:])
         elif word == "cast":
@@ -627,7 +676,7 @@ def write(path, force=False, dry=False):
             text = json.dumps(doc, indent=2 if wide else 1, ensure_ascii=False) + "\n"
             if f.exists() and f.read_text(encoding="utf-8") == text:
                 continue
-            if f.exists() and not force and isinstance(S, Scene):
+            if f.exists() and not force and isinstance(S, Scene) and not isinstance(S, Restage):
                 kept.append(f)
                 continue
             if not dry:

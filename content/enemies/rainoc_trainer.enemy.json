@@ -4,7 +4,7 @@
  "family": "human",
  "eldritch": false,
  "status": "draft",
- "look": "PLACEHOLDER (code-drawn).",
+ "look": "Approved sheet rainoc_blades_cast (rainoc_blades).",
  "stats": {
   "hp": 600,
   "attack": 12,
@@ -24,11 +24,79 @@
   ]
  },
  "render": {
-  "kind": "figure",
+  "kind": "sprite",
+  "cast": "rainoc_blades_cast",
+  "char": "rainoc_blades",
+  "w": 26,
+  "h": 72,
   "color": "#23232c",
   "accent": "#c8b8a0",
-  "w": 26,
-  "h": 72
+  "stride": 60,
+  "flinch": 0.24,
+  "state_anims": {
+   "staggered": "staggered"
+  },
+  "attack_frames": {
+   "slash": {
+    "tell": [
+     0,
+     1
+    ],
+    "active": [
+     2
+    ],
+    "recover": [
+     3
+    ]
+   },
+   "thrust": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     2
+    ]
+   },
+   "delayed": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     2
+    ]
+   },
+   "pebble": {
+    "tell": [
+     0,
+     1,
+     2
+    ],
+    "active": [
+     3
+    ],
+    "recover": [
+     4,
+     5
+    ]
+   },
+   "light_counter": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     1
+    ]
+   }
+  }
  },
  "rewards": {
   "marks": 0,
@@ -36,10 +104,10 @@
   "xp": 0
  },
  "sprites": {
-  "atlas": "code",
+  "atlas": "rainoc_blades_cast",
   "frames": [],
   "todo": [
-   "Rainoc in-game sheet: physical sword slash, thrust, delayed strike, pebble throw, sidestep, salute"
+   "a walk with the sabres drawn, a sidestep, a salute (guard drawings stand in)"
   ]
  },
  "_notes": "Act II greybox (tools/act2/foes.py). Moves: design/book_one_boss_planning.md §3. Stats, timings and look are DRAFT placeholders."

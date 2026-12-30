@@ -40,13 +40,16 @@
 
   // 2. every room of every level: same camera framing, same picture at twice the resolution
   const worst = [], worstPainted = [], framing = [], errors = [];let rooms = 0, painted = 0, maxShare = 0, maxLayout = 0;
+  // a room of Act II whose whole backdrop is one approved picture (XD-01 and its like) is a painted backdrop too, registered as a kit frame
+  const onePicture = (lv, k) => { const L = typeof A2LV !== 'undefined' && A2LV[lv], r = L && [].concat(L.rooms || []).find(q => q.id === k), b = r && r.background || [];
+    return b.length === 1 && /_plate$/.test(b[0].sprite || ''); };
   for (const lv of Object.keys(LEVELS)) {
     try { HERO = LEVELS[lv].hero || (LEVELS[lv].party && LEVELS[lv].party[0]) || 'evan'; begin(lv); } catch (e) { errors.push(lv + ': ' + e.message); continue; }
     for (const k of Object.keys(ROOMS)) {
       try { setRenderScale(1); enter(k); if (S.cine) endCine('abort'); snapCam(); } catch (e) { errors.push(lv + ':' + k + ' ' + e.message); continue; }
       const r = pair(); rooms++;
       if (r.v1 !== r.v2) framing.push(lv + ':' + k);
-      if (room.painting) { painted++; const m = layout(r.a, r.b); maxLayout = Math.max(maxLayout, m); if (m > .01) worstPainted.push([lv + ':' + k, +m.toFixed(4)]); }
+      if (room.painting || onePicture(lv, k)) { painted++; const m = layout(r.a, r.b); maxLayout = Math.max(maxLayout, m); if (m > .01) worstPainted.push([lv + ':' + k, +m.toFixed(4)]); }
       else { const m = mismatch(r.a, r.b); maxShare = Math.max(maxShare, m);
         // up to 3% is accepted only when the 4x4 layout is all but identical (<= 0.1%): finer detail from high-density parts, nothing moved
         // (skyrail_day sits on the 2% line: 1.98% or 2.02% depending on the machine, layout 0.006%)

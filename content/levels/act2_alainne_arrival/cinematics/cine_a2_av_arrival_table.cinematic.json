@@ -17,75 +17,52 @@
   }
  },
  "poses": {
-  "alex_accuse": {
-   "atlas": "alex_fpw",
+  "alex_sit_board": {
+   "atlas": "alex_av",
    "frames": [
-    "alex_fpw__accuse"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
-  "alex_fists": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__fists"
+    "alex_av__sit_board"
    ],
    "shadow": true
   },
-  "rose_reassure": {
-   "atlas": "rose_fpw",
+  "rose_sit_mug": {
+   "atlas": "rose_av",
    "frames": [
-    "rose_fpw__reassure"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
-  "alex_stand": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__stand"
+    "rose_av__sit_mug"
    ],
    "shadow": true
   },
-  "alex_back_off": {
-   "atlas": "alex_fpw",
+  "alex_sit_talk": {
+   "atlas": "alex_av",
    "frames": [
-    "alex_fpw__back_off"
+    "alex_av__sit_talk"
    ],
    "shadow": true
   },
-  "alex_insist": {
-   "atlas": "alex_fpw",
+  "rose_sit": {
+   "atlas": "rose_av",
    "frames": [
-    "alex_fpw__insist"
+    "rose_av__sit"
    ],
    "shadow": true
   },
-  "rose_winded": {
-   "atlas": "rose_fpw",
+  "rose_sit_coin": {
+   "atlas": "rose_av",
    "frames": [
-    "rose_fpw__winded"
+    "rose_av__sit_coin"
    ],
    "shadow": true
   },
-  "alex_clutch": {
-   "atlas": "alex_fpw",
+  "alex_sit_drink": {
+   "atlas": "alex_av",
    "frames": [
-    "alex_fpw__clutch"
+    "alex_av__sit_drink"
    ],
    "shadow": true
   },
-  "alex_listen": {
-   "atlas": "alex_fpw",
+  "alex_sit_clutch": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__listen"
-   ],
-   "shadow": true
-  },
-  "alex_shaken": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__shaken"
+    "alex_xd__sit_clutch"
    ],
    "shadow": true
   }
@@ -94,23 +71,29 @@
   {
    "place": {
     "actor": "alex",
-    "x": 272,
-    "y": 288,
+    "x": 213,
+    "y": 220,
     "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_sit_board"
    }
   },
   {
    "place": {
     "actor": "rose",
-    "x": 330,
-    "y": 286,
+    "x": 263,
+    "y": 220,
     "face": "left"
    }
   },
   {
    "pose": {
     "actor": "rose",
-    "pose": null
+    "pose": "rose_sit_mug"
    }
   },
   {
@@ -134,7 +117,21 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_accuse"
+     "pose": "alex_sit_talk"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_sit"
+    }
+   }
+  ],
+  "n03": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_sit_mug"
     }
    }
   ],
@@ -151,7 +148,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_fists"
+     "pose": "alex_sit_board"
     }
    }
   ],
@@ -168,15 +165,21 @@
    {
     "pose": {
      "actor": "rose",
-     "pose": "rose_reassure"
+     "pose": "rose_sit_coin"
     }
    }
   ],
   "n06": [
    {
     "pose": {
+     "actor": "rose",
+     "pose": "rose_sit"
+    }
+   },
+   {
+    "pose": {
      "actor": "alex",
-     "pose": "alex_stand"
+     "pose": "alex_sit_drink"
     }
    },
    {
@@ -192,11 +195,19 @@
     }
    }
   ],
+  "n07": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_board"
+    }
+   }
+  ],
   "n08": [
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_accuse"
+     "pose": "alex_sit_talk"
     }
    },
    {
@@ -213,7 +224,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_fists"
+     "pose": "alex_sit_board"
     }
    }
   ],
@@ -225,6 +236,12 @@
      "zoom": 3,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_sit_coin"
     }
    }
   ],
@@ -241,7 +258,15 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_back_off"
+     "pose": "alex_sit_talk"
+    }
+   }
+  ],
+  "n12": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_board"
     }
    }
   ],
@@ -257,13 +282,19 @@
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_sit"
+    }
    }
   ],
   "n14": [
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_insist"
+     "pose": "alex_sit_talk"
     }
    }
   ],
@@ -280,7 +311,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_stand"
+     "pose": "alex_sit_board"
     }
    }
   ],
@@ -297,7 +328,7 @@
    {
     "pose": {
      "actor": "rose",
-     "pose": "rose_winded"
+     "pose": "rose_sit_mug"
     }
    }
   ],
@@ -314,7 +345,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_clutch"
+     "pose": "alex_sit_clutch"
     }
    }
   ],
@@ -334,7 +365,21 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_stand"
+     "pose": "alex_sit_board"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_sit"
+    }
+   }
+  ],
+  "n19": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_talk"
     }
    }
   ],
@@ -351,7 +396,7 @@
    {
     "pose": {
      "actor": "rose",
-     "pose": "rose_reassure"
+     "pose": "rose_sit_coin"
     }
    }
   ],
@@ -368,24 +413,24 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_listen"
+     "pose": "alex_sit_drink"
     }
    },
    {
     "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_board"
+    }
    }
   ],
   "n22": [
    {
     "pose": {
-     "actor": "alex",
-     "pose": "alex_stand"
-    }
-   },
-   {
-    "pose": {
      "actor": "rose",
-     "pose": null
+     "pose": "rose_sit_mug"
     }
    },
    {
@@ -399,10 +444,10 @@
    },
    {
     "shot": {
-     "x": 460,
-     "y": 270,
-     "h": 40,
-     "zoom": 1.8,
+     "x": 220,
+     "y": 210,
+     "h": 44,
+     "zoom": 2,
      "frame_y": 0.4,
      "move": 0
     }
@@ -427,7 +472,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_shaken"
+     "pose": "alex_sit_clutch"
     }
    }
   ]
@@ -439,6 +484,12 @@
   {
    "pose": {
     "actor": "alex",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "rose",
     "pose": null
    }
   }
@@ -458,9 +509,9 @@
   }
  ],
  "release": {
-  "x": 280,
-  "y": 288,
+  "x": 206,
+  "y": 243,
   "face": "right"
  },
- "notes": "The village is Alainne (author's register), Avinci in the manuscript. Art missing: Alex and Rose seated, with ale."
+ "notes": "Seated drawings: AV-04, approved 2026-12-30."
 }

@@ -44,10 +44,24 @@
    ],
    "shadow": true
   },
+  "gretta_guard_high": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__guard_high"
+   ],
+   "shadow": true
+  },
   "tulio_demand": {
    "atlas": "tulio",
    "frames": [
     "tulio__demand"
+   ],
+   "shadow": true
+  },
+  "gretta_ready1": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__ready1"
    ],
    "shadow": true
   },
@@ -64,6 +78,20 @@
     "tulio__recover2"
    ],
    "shadow": true
+  },
+  "gretta_cleave0_6": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__cleave0",
+    "gretta_axe__cleave1",
+    "gretta_axe__cleave2",
+    "gretta_axe__cleave3",
+    "gretta_axe__cleave4",
+    "gretta_axe__cleave5"
+   ],
+   "shadow": true,
+   "fps": 9,
+   "once": true
   },
   "sophetia_run0": {
    "atlas": "sophetia",
@@ -109,6 +137,12 @@
     "x": 470,
     "y": 296,
     "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "gretta",
+    "pose": "gretta_guard_high"
    }
   },
   {
@@ -195,6 +229,12 @@
     ]
    },
    {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_ready1"
+    }
+   },
+   {
     "face": {
      "actor": "tulio",
      "dir": "right"
@@ -255,10 +295,16 @@
       "gretta",
       "tulio"
      ],
-     "h": 32,
+     "h": 36,
      "zoom": 2.6,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_guard_high"
     }
    }
   ],
@@ -279,12 +325,23 @@
   "n06": [
    {
     "shot": {
-     "x": 760,
-     "y": 250,
-     "h": 50,
-     "zoom": 1.6,
+     "x": 700,
+     "y": 262,
+     "h": 46,
+     "zoom": 1.8,
      "frame_y": 0.4,
      "move": 0.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_cleave0_6"
+    }
+   },
+   {
+    "sfx": {
+     "id": "swing"
     }
    },
    {

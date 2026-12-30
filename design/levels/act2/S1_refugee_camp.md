@@ -41,13 +41,6 @@ XP counts the quest and its fights together.
 
 Everything here is missing from the asset registry today. Use the ids given before opening a new request.
 
-### People
-
-| Who | Stand-in | In the repo | Existing request |
-|---|---|---|---|
-| Tulio | `civ_calais_02` | narrative sheet and six portraits (2026-12-29); combat drawings for B02 still missing | CH-035, PT-002 |
-| Gretta | `civ_ardenne_08` | utility data only (`content/characters/gretta.char.json`); no sheet | CH-036, PT-002, PR-002 (axe) |
-
 ### Enemies
 
 | Enemy | Now | Package or request | What the approved fight needs |

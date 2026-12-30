@@ -40,7 +40,7 @@ step three | Third | at av_village | cine_a2_zz_three
 === {LEVEL} / cine_a2_zz_one | 2.99: a test | av_edge | Ch. 0
 cast alex=hero rose=npc:av_rose
 voice yarth="Yarth"
-- place alex 100 280 right; pose alex @accuse; on alex,rose 2.4; (hold 0.1; hold 0.2) & go rose 256 284 v=50
+- place alex 100 280 right; pose alex @accuse; on alex,rose 2.4; (hold 0.1; hold 0.2) & go rose 156 237 v=50
 alex: "Don't" -- wait... | Second box.
 - {{"parallel": [[{{"strokes": {{"at": {{"x": 1, "y": 250}}, "lines": "star"}}}}]]}}; lash alex 140 280
 yarth~: Few.
@@ -100,6 +100,12 @@ def main():
         text = sp.show("cine_a2_zz_one")
         ok("shows an existing scene as text", "yarth~: Few." in text and "hold 0.4" in text, text)
         ok("finds what nothing starts any more", "cine_a2_av_arrival_carry.cinematic.json" in {q.name for q in sp.orphans(LEVEL)} and "cine_a2_zz_one.cinematic.json" not in {q.name for q in sp.orphans(LEVEL)})
+        words, was = (base / "dialogue/a2d_zz_one.dialogue.json").read_text(encoding="utf-8"), json.loads((base / "cinematics/cine_a2_zz_one.cinematic.json").read_text(encoding="utf-8"))
+        play.write_text(f"=== {LEVEL} / restage cine_a2_zz_one\n- place alex 100 250 right; hold 1\n> {next(iter(json.loads(words)['nodes'].values()))['lines'][0][:6]}\n- hold 2\n", encoding="utf-8")
+        sp.write(play)
+        now = json.loads((base / "cinematics/cine_a2_zz_one.cinematic.json").read_text(encoding="utf-8"))
+        ok("a restage block changes the staging, never a word or the end", now["intro"][-1] == {"hold": 1} and now["outro"] == [{"hold": 2}] and now["cues"] == {} and now["end"] == was["end"]
+           and (base / "dialogue/a2d_zz_one.dialogue.json").read_text(encoding="utf-8") == words, now)
         head = f"=== {LEVEL} / cine_a2_zz_x | t | av_edge\ncast alex=hero\n"
         said = base / "dialogue/a2d_zz_one.dialogue.json"
         D = json.loads(said.read_text(encoding="utf-8"))

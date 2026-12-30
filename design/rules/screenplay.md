@@ -36,6 +36,8 @@ What the tool takes care of, because it was done by hand for every scene before:
 - **Magick:** `draw` (smoke, glyph, web of light) and `lash` (a tendril) write the step `strokes`, drawn in code by the game (`design/rules/cinematics.md`).
 - **Sound:** `sfx`, `music`, `ambience` by the ids in `content/sounds`. Whispers are ambience.
 
+- **Directions only:** a `restage` block stages an existing scene again, for new drawings or a new room: `> first words` stands where a spoken line stands. Lines, names and the end are read from the
+  masters and never written.
 - **Words only:** `talk`, `barks` and `words` blocks give an existing conversation, place or quest its lines and leave conditions, choices' effects and rewards alone.
   `draft` marks a proposal; `./shadows scene drafts` writes them all to `design/levels/act2/DRAFT_LINES.md` for the author to read.
 

@@ -52,6 +52,19 @@
    ],
    "shadow": true
   },
+  "rainoc_stand_5": {
+   "atlas": "rainoc_blades",
+   "frames": [
+    "rainoc_blades__stand",
+    "rainoc_blades__hilts",
+    "rainoc_blades__draw",
+    "rainoc_blades__drawn",
+    "rainoc_blades__guard0"
+   ],
+   "shadow": true,
+   "fps": 5,
+   "once": true
+  },
   "sophetia_ring_aim": {
    "atlas": "sophetia_fps",
    "frames": [
@@ -65,6 +78,27 @@
     "sophetia__run1"
    ],
    "shadow": true
+  },
+  "rainoc_dash1": {
+   "atlas": "rainoc",
+   "frames": [
+    "rainoc__dash1"
+   ],
+   "shadow": true
+  },
+  "rainoc_parry0_6": {
+   "atlas": "rainoc_blades",
+   "frames": [
+    "rainoc_blades__parry0",
+    "rainoc_blades__parry1",
+    "rainoc_blades__parry2",
+    "rainoc_blades__parry3",
+    "rainoc_blades__parry4",
+    "rainoc_blades__parry5"
+   ],
+   "shadow": true,
+   "fps": 9,
+   "once": true
   },
   "sophetia_cast": {
    "atlas": "sophetia_fpr",
@@ -81,10 +115,10 @@
    ],
    "shadow": true
   },
-  "rainoc_rest": {
-   "atlas": "haven_warlock_coat",
+  "rainoc_drawn": {
+   "atlas": "rainoc_blades",
    "frames": [
-    "haven_warlock_coat__rest"
+    "rainoc_blades__drawn"
    ],
    "shadow": true
   },
@@ -101,6 +135,26 @@
     "sophetia__talk1"
    ],
    "shadow": true
+  },
+  "rainoc_guard1": {
+   "atlas": "rainoc_blades",
+   "frames": [
+    "rainoc_blades__guard1"
+   ],
+   "shadow": true
+  },
+  "rainoc_guard0_5": {
+   "atlas": "rainoc_blades",
+   "frames": [
+    "rainoc_blades__guard0",
+    "rainoc_blades__strike1",
+    "rainoc_blades__strike2",
+    "rainoc_blades__strike3",
+    "rainoc_blades__strike4"
+   ],
+   "shadow": true,
+   "fps": 7,
+   "once": true
   },
   "sophetia_alarm": {
    "atlas": "sophetia_fpr",
@@ -342,7 +396,13 @@
     ]
    },
    {
-    "hold": 0.4
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_stand_5"
+    }
+   },
+   {
+    "hold": 1
    }
   ],
   "n06": [
@@ -496,38 +556,24 @@
    {
     "pose": {
      "actor": "rainoc",
-     "pose": null
+     "pose": "rainoc_dash1"
     }
-   },
-   {
-    "effects": [
-     {
-      "npc_anim": {
-       "id": "cs_rainoc",
-       "anim": "walk"
-      }
-     }
-    ]
    },
    {
     "move": {
      "actor": "rainoc",
      "x": 330,
      "y": 294,
-     "t": 0.88,
+     "t": 0.9,
      "ease": "linear",
      "face": "left"
     }
    },
    {
-    "effects": [
-     {
-      "npc_anim": {
-       "id": "cs_rainoc",
-       "anim": "idle"
-      }
-     }
-    ]
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_parry0_6"
+    }
    },
    {
     "hide": {
@@ -666,7 +712,7 @@
    {
     "pose": {
      "actor": "rainoc",
-     "pose": "rainoc_rest"
+     "pose": "rainoc_drawn"
     }
    },
    {
@@ -741,6 +787,12 @@
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_guard1"
+    }
    }
   ],
   "n14": [
@@ -763,6 +815,12 @@
     "pose": {
      "actor": "sophetia",
      "pose": "sophetia_ring_aim"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": "rainoc_guard0_5"
     }
    },
    {
@@ -1267,16 +1325,6 @@
    "hold": 0.3
   }
  ],
- "end": [
-  {
-   "quest": {
-    "quest": "act2_cs_thief",
-    "objective": "ritual"
-   }
-  },
-  {
-   "objective": "The circle."
-  }
- ],
+ "end": [],
  "notes": "Cinematic only (approved). Art missing: Rainoc (CH-039) with two swords, eyes closed; airships over the hills. A Haven warlock's coat stands in for all three."
 }

@@ -45,12 +45,6 @@ XP counts the quest and its fights together.
 
 Everything here is missing from the asset registry today. Use the ids given before opening a new request.
 
-### People
-
-| Who | Stand-in | In the repo | Existing request |
-|---|---|---|---|
-| Yarth | labelled box | nothing; keep him distinct from the ambient crow (package A09) | CH-037 (crow), PT-004 |
-
 ### Enemies
 
 | Enemy | Now | Package or request | What the approved fight needs |

@@ -14,73 +14,203 @@
   "rose": {
    "ref": "npc",
    "npc": "av_rose"
+  },
+  "yarth": {
+   "ref": "npc",
+   "npc": "av_yarth"
   }
  },
  "poses": {
-  "alex_listen": {
-   "atlas": "alex_fpw",
+  "yarth_fly0_6": {
+   "atlas": "crow",
    "frames": [
-    "alex_fpw__listen"
+    "crow__fly0",
+    "crow__fly1",
+    "crow__fly2",
+    "crow__fly3",
+    "crow__fly4",
+    "crow__fly5"
    ],
-   "shadow": true
+   "shadow": true,
+   "fps": 12,
+   "once": false
   },
-  "alex_insist": {
-   "atlas": "alex_fpw",
+  "yarth_land2_4": {
+   "atlas": "crow",
    "frames": [
-    "alex_fpw__insist"
+    "crow__land2",
+    "crow__land3",
+    "crow__land4",
+    "crow__land5"
+   ],
+   "shadow": true,
+   "fps": 9,
+   "once": true
+  },
+  "yarth_stare": {
+   "atlas": "yarth",
+   "frames": [
+    "yarth__stare"
    ],
    "shadow": true
   },
   "alex_stand": {
-   "atlas": "alex_fpw",
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__stand"
+    "alex_xd__stand"
    ],
    "shadow": true
   },
-  "alex_fists": {
-   "atlas": "alex_fpw",
+  "yarth_tilt": {
+   "atlas": "yarth",
    "frames": [
-    "alex_fpw__fists"
+    "yarth__tilt"
    ],
    "shadow": true
+  },
+  "alex_confront": {
+   "atlas": "alex_xd",
+   "frames": [
+    "alex_xd__confront"
+   ],
+   "shadow": true
+  },
+  "rose_stumble": {
+   "atlas": "rose_av",
+   "frames": [
+    "rose_av__stumble"
+   ],
+   "shadow": true
+  },
+  "yarth_grin_2": {
+   "atlas": "yarth",
+   "frames": [
+    "yarth__grin",
+    "yarth__stare"
+   ],
+   "shadow": true,
+   "fps": 5,
+   "once": false
+  },
+  "yarth_take0_4": {
+   "atlas": "crow",
+   "frames": [
+    "crow__take0",
+    "crow__take1",
+    "crow__take2",
+    "crow__take3"
+   ],
+   "shadow": true,
+   "fps": 9,
+   "once": true
   }
  },
  "intro": [
   {
    "place": {
     "actor": "alex",
-    "x": 600,
-    "y": 288,
+    "x": 438,
+    "y": 239,
     "face": "right"
    }
   },
   {
+   "place": {
+    "actor": "yarth",
+    "x": 520,
+    "y": 226,
+    "h": 60,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "yarth",
+    "pose": "yarth_fly0_6"
+   }
+  },
+  {
    "shot": {
-    "x": 640,
-    "y": 280,
-    "h": 40,
+    "x": 460,
+    "y": 226,
+    "h": 34,
     "zoom": 2,
     "frame_y": 0.4,
     "move": 0.8
    }
   },
   {
-   "prop": {
-    "id": "av_yarth",
-    "visible": true
+   "move": {
+    "actor": "yarth",
+    "x": 474,
+    "y": 234,
+    "h": 4,
+    "t": 1.3,
+    "ease": "smooth",
+    "face": "left"
    }
   },
   {
-   "hold": 0.6
+   "pose": {
+    "actor": "yarth",
+    "pose": "yarth_land2_4"
+   }
+  },
+  {
+   "move": {
+    "actor": "yarth",
+    "x": 470,
+    "y": 234,
+    "h": 0,
+    "t": 0.25,
+    "ease": "linear",
+    "face": "left"
+   }
+  },
+  {
+   "hold": 0.4
+  },
+  {
+   "pose": {
+    "actor": "yarth",
+    "pose": null
+   }
   }
  ],
  "cues": {
+  "n02": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "yarth"
+     ],
+     "h": 24,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "yarth",
+     "pose": "yarth_stare"
+    }
+   }
+  ],
   "n03": [
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_listen"
+     "pose": "alex_stand"
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "yarth",
+     "pose": "yarth_tilt"
     }
    }
   ],
@@ -94,11 +224,43 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_insist"
+     "pose": "alex_confront"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n06": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_stumble"
     }
    }
   ],
   "n07": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": null
+    }
+   },
    {
     "face": {
      "actor": "alex",
@@ -110,6 +272,26 @@
      "actor": "alex",
      "pose": "alex_stand"
     }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "yarth"
+     ],
+     "h": 24,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n08": [
+   {
+    "pose": {
+     "actor": "yarth",
+     "pose": "yarth_grin_2"
+    }
    }
   ],
   "n09": [
@@ -120,14 +302,48 @@
     }
    },
    {
-    "shot": {
-     "x": 900,
-     "y": 250,
-     "h": 60,
-     "zoom": 1.5,
-     "frame_y": 0.4,
-     "move": 2
+    "pose": {
+     "actor": "yarth",
+     "pose": "yarth_take0_4"
     }
+   },
+   {
+    "hold": 0.45
+   },
+   {
+    "pose": {
+     "actor": "yarth",
+     "pose": "yarth_fly0_6"
+    }
+   },
+   {
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "yarth",
+        "x": 640,
+        "y": 220,
+        "h": 90,
+        "t": 2,
+        "ease": "smooth",
+        "face": "right"
+       }
+      }
+     ],
+     [
+      {
+       "shot": {
+        "x": 640,
+        "y": 210,
+        "h": 60,
+        "zoom": 1.5,
+        "frame_y": 0.4,
+        "move": 2
+       }
+      }
+     ]
+    ]
    },
    {
     "hold": 1
@@ -135,10 +351,14 @@
   ],
   "n10": [
    {
-    "shot": {
-     "x": 600,
-     "y": 286,
-     "h": 30,
+    "hide": {
+     "actor": "yarth"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
      "zoom": 3,
      "frame_y": 0.4,
      "move": 1.2
@@ -147,7 +367,7 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "alex_fists"
+     "pose": "alex_confront"
     }
    }
   ]
@@ -175,8 +395,8 @@
   }
  ],
  "release": {
-  "x": 600,
-  "y": 288,
+  "x": 438,
+  "y": 239,
   "face": "left"
  },
  "notes": ""
