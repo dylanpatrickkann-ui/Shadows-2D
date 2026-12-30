@@ -91,7 +91,8 @@ Read `README.md` for the layout and the four rules. Short version:
 - People and rooms of Act II (Yarth, Gretta, Rainoc, the debrief, the chamber, Alainne): sheets and kits by name in `design/levels/act2/APPROVED_ART_INTEGRATION.md`. New art for a finished scene: a
   `restage` block of `./shadows scene write` rewrites its directions and cannot touch its words.
 - Write Act scenes as text: `./shadows scene write FILE` (dialogue, staging, quest steps, triggers in one page) and `./shadows dress` (a room's look from
-  approved kits); `design/rules/screenplay.md`. The files they write are ordinary masters. State of Act II: `design/levels/act2/FINISHED.md`.
+  approved kits); `design/rules/screenplay.md`. Whole places (interiors, settlements, camps, wilderness, linked levels, new scenery for greybox
+  rooms): `./shadows generate`, `design/rules/world-generation.md`, agent `.claude/agents/world-builder.md`. The files they write are ordinary masters. State of Act II: `design/levels/act2/FINISHED.md`.
 - See a change in Godot: `python tools/godot/preview.py <level> [--room r | --cinematic c]`, or the Studio's "Play in Godot" button.
 - Never hand-make a scene, level or resource in Godot: everything comes from `content/` and `art/` through `tools/godot/build_content.py`.
 

@@ -27,6 +27,7 @@
     cinematics check|report|compile|context|patch   cinematic / event validation, coverage, compile, AI context, patches (tools/cinefx.py)
     scene write FILE|show ID|poses WHO|orphans LEVEL   a whole scene as text: dialogue, staging, quest steps (tools/screenplay.py)
     dress LEVEL ROOM --look L --put ...         a room's look from approved kits (tools/roomkit.py)
+    generate place|level|redress|check|kinds    whole rooms, settlements and levels from approved kits (tools/worldgen.py)
     dialogue check|report|text|import|scene|new|preview|find   dialogue validation, text form, templates, headless preview (tools/dialoguefx.py)
     flags check|show|search|rename|report       global flag and reference index; safe renames (tools/flagindex.py)
     quest check|report|graph|journal|types      quest validation, graphs, journal preview, objective types (tools/questfx.py)
@@ -152,6 +153,7 @@ SUITES = [  # name, command, quick?
     ("sound registry", [PY, "tests/audio/test_audiofx.py"], True),
     ("cinematic director", [PY, "tests/cinefx/test_cinefx.py"], True),
     ("screenplays and room dressing", [PY, "tests/screenplay/test_screenplay.py"], True),
+    ("world generator", [PY, "tests/worldgen/test_worldgen.py"], True),
     ("narrative (dialogue, flags, conformance)", [PY, "tests/narrative/test_narrative.py"], True),
     ("quests and world authoring", [PY, "tests/questfx/test_questfx.py"], True),
     ("Act II pure modules", ["node", "tests/act2/act2_modules_node.cjs"], True),
@@ -244,6 +246,10 @@ def cmd_scene(a):
 
 def cmd_dress(a):
     return passthrough([PY, "tools/roomkit.py"] + a.args)
+
+
+def cmd_generate(a):
+    return passthrough([PY, "tools/worldgen.py"] + a.args)
 
 
 def cmd_dialogue(a):
@@ -366,6 +372,8 @@ def main(argv=None):
     sc.add_argument("action", choices=["write", "show", "poses", "orphans", "drafts"]); sc.add_argument("args", nargs=argparse.REMAINDER)
     dr = sub.add_parser("dress", help="dress a room from approved kits (tools/roomkit.py)")
     dr.add_argument("args", nargs=argparse.REMAINDER)
+    ge = sub.add_parser("generate", help="generate rooms, settlements and levels (tools/worldgen.py)")
+    ge.add_argument("args", nargs=argparse.REMAINDER)
     dl = sub.add_parser("dialogue", help="dialogue validation, text form, templates, preview (tools/dialoguefx.py)")
     dl.add_argument("action", choices=["check", "report", "text", "import", "scene", "new", "preview", "find"]); dl.add_argument("args", nargs=argparse.REMAINDER)
     fl = sub.add_parser("flags", help="global flag and reference index, safe renames (tools/flagindex.py)")
@@ -385,7 +393,7 @@ def main(argv=None):
     t0 = time.time()
     fn = {"doctor": cmd_doctor, "status": cmd_status, "build": cmd_build, "test": cmd_test, "validate": cmd_validate, "art": cmd_art,
           "room": cmd_room, "context": cmd_context, "gallery": cmd_gallery, "handoff": cmd_handoff, "review": cmd_review, "audit": cmd_audit, "clean": cmd_clean,
-          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "scene": cmd_scene, "dress": cmd_dress, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
+          "studio": cmd_studio, "characters": cmd_characters, "cinematics": cmd_cinematics, "dialogue": cmd_dialogue, "scene": cmd_scene, "dress": cmd_dress, "generate": cmd_generate, "flags": cmd_flags, "quest": cmd_quest, "world": cmd_world, "campaign": cmd_campaign, "task": cmd_task, "narrative": cmd_narrative}[a.cmd]
     try:
         code = fn(a)
     except KeyboardInterrupt:
