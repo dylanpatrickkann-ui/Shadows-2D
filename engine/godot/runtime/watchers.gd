@@ -214,6 +214,7 @@ func _let_go(ok: bool) -> void:
 	if o is E.Enemy:
 		o.dead = true
 		o.dead_t = 0.0
+		o.spared = w.combat.spares(o)
 		o.kill_credited = true
 	else:
 		o.restrained = true

@@ -608,6 +608,7 @@ func init_enemy(e: E.Enemy, s = null) -> void:
 	e.z = e.sz
 	e.tw = 0.0
 	e.yielded = false
+	e.spared = false
 	e.gone = false
 	e.kill_credited = false
 	e.death_fired = false
@@ -1449,6 +1450,18 @@ func give_up(e: E.Enemy) -> void:
 	w.say_toast(d["defeat"]["text"] if d["defeat"].get("text") else d["name"] + " gives up.", 2.0)
 
 
+## who the character at the controls never kills: kinds of enemy in his own file ("spares": ["human"], Evan). They are left lying,
+## alive; everything else about winning stays the same. An enemy file may say "spare": false for a death the story needs.
+var spares_on := true             ## the recordings of the page, which has no such rule, turn it off (tests/replay.gd)
+
+
+func spares(e: E.Enemy) -> bool:
+	var d = w.c.enemy(e.k)
+	if not spares_on or d == null or (d.get("spare") is bool and not d["spare"]):
+		return false
+	return w.nn(w.c.data["CHARS"].get(w.hero, {}).get("spares"), []).has(d.get("family"))
+
+
 func kill(e: E.Enemy, by_hero := true) -> void:        ## by_hero false: what the hero gains from a kill of their own stays out
 	if w.objectives.touch(e):
 		return
@@ -1461,13 +1474,14 @@ func kill(e: E.Enemy, by_hero := true) -> void:        ## by_hero false: what th
 		return
 	e.kill_credited = true
 	e.dead = true
+	e.spared = spares(e)
 	e.dead_t = 0.0
 	e.root = null
 	e.pull = null
 	sparks(e.x, e.z, e.y, 24, "#ffb040")
 	w.audio.emit("enemy_down", e, _voice(e), d.get("sounds") if d else null)
 	var es := enemy_stats(e)
-	w.say_toast("The drone sputters, and drops." if e.k == "" or e.k == "construct_drone" else es["name"] + " goes down.", 2.0)
+	w.say_toast("The drone sputters, and drops." if e.k == "" or e.k == "construct_drone" else es["name"] + (" is out cold." if e.spared else " goes down."), 2.0)
 	if e.ai != null:
 		if e.ai.get("quiet_death"):
 			w.toast["t"] = 0.0
@@ -1491,6 +1505,7 @@ func on_death(e: E.Enemy) -> void:
 	if e.ai == null or e.death_fired:
 		return
 	e.death_fired = true
+	e.spared = spares(e)            # also when a companion or an ailment took the last of it
 	var dm = look(e).get("death")
 	if dm == "disperse":
 		sparks(e.x, e.z, e.y + 20, 22, "#2a1030")

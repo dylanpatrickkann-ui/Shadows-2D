@@ -142,3 +142,17 @@ Remaining bestiary decisions (B-D01, B-D03–05, B-D07, B-D09) on the bestiary d
 - **B11, the spider:** cutscene only. The optional fight in `campaign_map.md` is withdrawn.
 - **Words of the hubs:** to be drafted from context and marked [P]; the author adjusts them. Reading copy: `design/levels/act2/DRAFT_LINES.md`.
 - **Tulio's name in the dialogue box:** "Captain Lisandro" in 2.02, "Tulio" from 2.07 on.
+
+## Adaptation review, author's answers (2026-12-30)
+
+All **[A 2026-12-30]**, after a full reread of the manuscript against the hubs.
+
+- **The Project (Ch13):** Rainoc tells Evan the truth about it in E2, in a mandatory scene, at the start of "Orders are Orders". The words in the game are a draft [P].
+- **Evan does not kill people.** He hates killing. Human enemies on his route visibly survive: they yield, run, or lie unconscious. Creatures, the
+  dead and machines fall as before; Alex and Sophetia are unchanged. In the game: `spares` in `content/characters/evan.char.json`; an enemy file may
+  say `"spare": false` for a death the story needs. *Reading to confirm:* the only people who die by his hand are the scout (E4) and Rainoc (G07).
+  This overrides the older "kill the necromancer" in E4.q4, who now survives too unless the author makes him an exception.
+- **Rose's healing in A3 is partial.** She can travel. Alex's hurry undoes some of it, and that is the fever of Ch16.
+- **The Kantsville apothecary:** the army has bought all the stock, so the player's money is no use there.
+- **Act II takes three to four weeks.** Lines that date it shorter are corrected as they are met (E1.q4's journal: done; P01's "this week": when its
+  dialogue is written).

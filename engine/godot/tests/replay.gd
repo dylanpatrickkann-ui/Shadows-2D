@@ -49,6 +49,7 @@ static func begin(c, T: Dictionary):
 	var w := World.new(c)
 	w.hero = T["start"]["hero"]
 	w.seeded = true
+	w.combat.spares_on = false       # the page kills; Evan sparing people is Godot's own (tests/spares.gd)
 	w.rng = float(T["seed"])
 	w.start_level(T["level"])
 	if T.has("arts"):

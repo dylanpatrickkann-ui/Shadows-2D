@@ -434,8 +434,46 @@ outline were kept. To change one: Studio, tab "Dialogue", by the id in brackets;
 - **Eyes Closed** (`act2_e1_q1`): Rainoc wants to see what he can do. / He lost, probably. Nobody has ever been so pleased with him for losing.
 - **Finders Keepers** (`act2_e1_q2`): Case’s drone went down in the woods. / The drone takes pictures of trees again. Case hums while he works. So does Alex.
 - **From the Edges In** (`act2_e1_q3`): Mays wants elemental ashes from the grove. / Mays has her ashes, and a note about how they went out.
-- **Ruins of Couronne** (`act2_e1_q4`): Evan wants to see what is left of Couronne. / There were people here a week ago. There was laundry.
+- **Ruins of Couronne** (`act2_e1_q4`): Evan wants to see what is left of Couronne. / There were people here a few days ago. There was laundry.
 - **The Conjuration Site** (`act2_e1_q5`): The ruined streets end at a temple nobody loots. / Something was let in here. It knew his name. He hasn’t told Rainoc.
+
+## Second Camp, near Ostet
+
+### Rainoc (`a2d_e2_rainoc`)
+
+*About Orders are Orders*
+
+- **Evan:** Can I ask you something? This thing in my head. The star. Nobody gets that overnight.
+- **Rainoc:** Normally, it takes years. All mages must learn to part the veil, even briefly, and draw on the power behind it.
+- **Rainoc:** We didn’t have time. We needed to survive. We needed warriors. We found a way to hasten the process.
+- **Evan:** The hospital. I know. Manufacturing mages. But why is it so secretive? If we can just give people magick—
+- **Rainoc:** Most do not survive.
+- *He said it the way other people gave the time.*
+- **Evan:** So most of the people in that hospital…?
+- **Rainoc:** Our experiments led us to a shortcut. If learning to dissolve the boundary between the self and the cosmos is the hardest part, why not force it?
+- **Rainoc:** To have it forcibly imposed upon one all at once shatters the psyche, and those who cannot take it are lost.
+- **Rainoc:** The ichor is a way to… reduce the harm. It helps to stabilize the self.
+- **Evan:** Fuck… So that’s it, huh? Willing to throw people away for a few more mages?! Or are addicts just worth less than the rest?
+- **Evan:** Fuck, no wonder ichor was so easy to get. They’re just using us. *You’re* just using us!
+- **Evan:** Then what’s this shit I’m always hearing about *protecting our people* and *preserving Haven?!*
+- **Rainoc:** Your naivete is almost enviable.
+- **Rainoc:** Better some dead than all of us. The world is a cruel place, Evan. More often than not, it’s a choice between evils.
+- *They had taken everything from him. He had been one more variable in the calculus of the war.*
+- **Rainoc:** You have a choice now, too, Evan—how to use it.
+- *Emera was showing Veraken something in the grass. He was wearing the new shirt.*
+- **Evan:** I’m gonna get them home safe.
+- **Rainoc:** Home, you say? What about the boy?
+- **Evan:** He’s coming with me.
+- *So he had seen through the lie. He only nodded.*
+- **Rainoc:** If you want to protect them, you will need to be strong.
+- **Rainoc:** There is an Imperial relay past the village. Their mages search this valley with it. How long can you keep the boy safe while it stands?
+- **Evan:** I don’t… I don’t want to be a burden anymore.
+- **Rainoc:** Then don’t be.
+- **Evan:** …What do I need to do?
+
+*Otherwise*
+
+- **Rainoc:** The relay, Brewer. When you are ready.
 
 ## Refugee Camp
 
