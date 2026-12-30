@@ -2,9 +2,13 @@
  "id": "a2d_a1_merchant",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ostet_06": {
+  "merchant": {
    "name": "Merchant",
    "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -17,18 +21,34 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "merchant",
    "lines": [
-    "*[Placeholder: Merchant shows what is for sale. Trading opens with crowns and the item system]*"
+    "Rope, soap, lamp oil, last year’s apples. Coin first, then touching.",
+    "You haven’t any coin, have you? I can always tell. Come back when it jingles."
    ],
    "next": "@end"
   },
   "n1": {
-   "speaker": "narrator",
+   "speaker": "merchant",
    "lines": [
-    "*[Placeholder: Merchant: an everyday line]*"
+    "That’s a fine little cart you’re carrying. Where’s the other half?"
+   ],
+   "next": "n1_1"
+  },
+  "n1_1": {
+   "speaker": "alex",
+   "lines": [
+    "It’s a skateboard."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "merchant",
+   "lines": [
+    "I’m sure it is, dear."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

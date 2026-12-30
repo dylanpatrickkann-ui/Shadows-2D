@@ -24,6 +24,11 @@ A scene:
     release 300 280 right
     note Anything worth keeping.
 Plain ' \" -- ... are typeset as ’ “ ” — … in lines.
+Words only, for what exists already (who may start it, what it does and where it goes on stay as they are):
+    === level / talk dialogue_id     [n0] heads a node, then `who: text` lines and `? text` for its choices, in order
+    === level / barks                `trigger_or_prop_id: text` or `id (who): text`
+    === level / words quest_id | title      summary ..., completed ...
+A line `draft` marks a scene or conversation as a proposal; `./shadows scene drafts` lists them all in one page. `end KEEP` keeps the end a scene has.
 Without a room (=== level / a2d_id | title | | source) it is a conversation only; its end effects run on the last line.
 
 The quest that strings the scenes together, and the places that start them (rewrites the quest's stages and those triggers, nothing else):
@@ -93,7 +98,7 @@ class Scene:
         self.title, self.room, self.source = p[1], p[2], p[3]
         self.cast, self.voices, self.poses, self.at = {}, {}, {}, {}
         self.intro, self.cues, self.outro, self.pending = [], {}, [], []
-        self.nodes, self.end, self.release, self.notes, self.extra = [], [], None, "", {}
+        self.nodes, self.end, self.release, self.notes, self.extra, self.draft = [], [], None, "", {}, False
 
     # ------------------------------------------------------------ people
     def add_cast(self, text):
@@ -287,7 +292,9 @@ class Scene:
                 if not self.room and k == len(self.nodes) - 1 and self.end:
                     D["nodes"][i]["effects"] = self.end
                 D["nodes"][i]["next"] = self.nodes[k + 1][0] if k + 1 < len(self.nodes) else "@end"
-            if self.source:
+            if self.draft:
+                D["notes"] = DRAFT
+            elif self.source:
                 D["notes"] = f"[C] Manuscript (Publish Cut), {self.source}, verbatim unless noted; dialogue tags omitted, long speeches split across boxes." + (" " + self.notes if self.notes and not self.room else "")
             out[base / "dialogue" / f"{did}.dialogue.json"] = D
         if self.room:
@@ -400,6 +407,95 @@ class Quest:
         return {q[3]: [{"quest": {"quest": self.id, "objective": q[0]}}, *([{"objective": t + "."}] if t else [])] for q, t in zip(self.steps, nxt) if q[3]}
 
 
+DRAFT = "[P] Draft for the author, not from the manuscript."
+
+
+class Talk:
+    """=== level / talk dialogue_id: new words for the nodes of a conversation. Who may start it, what it does and where it goes on stay."""
+
+    def __init__(self, head, where):
+        p = [q.strip() for q in head.split("|")]
+        self.where, self.level = where, p[0].split("/")[0].strip()
+        self.id, self.nodes, self.voices, self.cast, self.draft = p[0].split("talk", 1)[1].strip(), {}, {}, {}, False
+
+    speaker = Scene.speaker
+
+    def files(self):
+        f = ROOT / f"content/levels/{self.level}/dialogue/{self.id}.dialogue.json"
+        if not f.exists():
+            raise Bad(f"{self.where}: no conversation {self.id}")
+        D = json.loads(f.read_text(encoding="utf-8"))
+        for i, (lines, choices) in self.nodes.items():
+            if i not in D["nodes"]:
+                raise Bad(f"{self.where}: {self.id} has no node {i}")
+            k, old = 1, D["nodes"][i]
+            while f"{i}_{k}" in D["nodes"]:          # a node split across speakers before
+                old = D["nodes"].pop(f"{i}_{k}")
+                k += 1
+            keep = {q: v for q, v in old.items() if q not in ("speaker", "lines")}
+            if choices and len(choices) != len(keep.get("choices", [])):
+                raise Bad(f"{self.where}: {self.id} {i} has {len(keep.get('choices', []))} choices, not {len(choices)}")
+            for c, t in zip(keep.get("choices", []), choices):
+                c["text"] = t
+            for k, (who, boxes) in enumerate(lines):
+                if who != "narrator":
+                    D["speakers"][who] = self.speaker(who)
+                D["nodes"][i if k == 0 else f"{i}_{k}"] = {"speaker": who, "lines": boxes, **(keep if k == len(lines) - 1 else {"next": f"{i}_{k + 1}"})}
+        used = {q for N in D["nodes"].values() for q in [N["speaker"], *(x["speaker"] for x in N["lines"] if isinstance(x, dict))]}
+        D["speakers"] = {q: v for q, v in D["speakers"].items() if q in used}
+        if self.draft:
+            D["notes"] = DRAFT
+        return {f: D}
+
+
+class Barks:
+    """=== level / barks: `id: text` or `id (who): text`, for places, props, trails and minds that say one line when they are used."""
+
+    def __init__(self, head, where):
+        self.where, self.level, self.says = where, head.split("/")[0].strip(), {}
+
+    def files(self):
+        f = ROOT / f"content/levels/{self.level}/{self.level}.level.json"
+        L, found = json.loads(f.read_text(encoding="utf-8")), set()
+
+        def barks(o):
+            if isinstance(o, dict):
+                if isinstance(o.get("bark"), dict):
+                    yield o["bark"]
+                for v in o.values():
+                    yield from barks(v)
+            elif isinstance(o, list):
+                for v in o:
+                    yield from barks(v)
+        for r in L["rooms"]:
+            for v in r.values():
+                for o in v if isinstance(v, list) else []:
+                    if isinstance(o, dict) and o.get("id") in self.says:
+                        for b in barks(o):
+                            found.add(o["id"])
+                            b["speaker"], b["text"] = self.says[o["id"]]
+        if set(self.says) - found:
+            raise Bad(f"{self.where}: nothing in {self.level} says a line called {', '.join(sorted(set(self.says) - found))}")
+        return {f: L}
+
+
+class Words:
+    """=== level / words quest_id | title: a quest's title and journal, nothing else."""
+
+    def __init__(self, head, where):
+        p = [q.strip() for q in head.split("|")] + [""]
+        self.where, self.id, self.title, self.journal = where, p[0].split("words", 1)[1].strip(), p[1], {}
+
+    def files(self):
+        f = ROOT / f"content/quests/{self.id}.quest.json"
+        if not f.exists():
+            raise Bad(f"{self.where}: no quest {self.id}")
+        Q = json.loads(f.read_text(encoding="utf-8"))
+        Q["title"] = typeset(self.title) or Q["title"]
+        Q["journal"] = {**Q.get("journal", {}), **{k: typeset(v) for k, v in self.journal.items()}}
+        return {f: Q}
+
+
 def step_open(quest, prev, oid):
     return {"all": [{"quest": {"id": quest, "state": "active"}}, *([{"objective": {"quest": quest, "id": prev, "done": True}}] if prev else []), {"objective": {"quest": quest, "id": oid, "done": False}}]}
 
@@ -450,7 +546,8 @@ def parse(text, name="scene"):
         if not t or t.startswith("#"):
             continue
         if t.startswith("==="):
-            S = (Quest if re.match(r"=+\s*\S+\s*/\s*quest ", t) else Scene)(t.strip("= "), where)
+            kind = re.match(r"=+\s*\S+\s*/\s*(quest|talk|barks|words)\b", t)
+            S, at = {"quest": Quest, "talk": Talk, "barks": Barks, "words": Words}.get(kind and kind[1], Scene)(t.strip("= "), where), None
             scenes.append(S)
             continue
         if S is None:
@@ -466,6 +563,29 @@ def parse(text, name="scene"):
                 S.journal[word] = rest
             else:
                 raise Bad(f"{where}: a quest has steps, a summary and a completed line")
+        elif isinstance(S, Words):
+            if word not in ("summary", "completed"):
+                raise Bad(f"{where}: a quest's words are a summary and a completed line")
+            S.journal[word] = rest
+        elif isinstance(S, Barks):
+            m = re.match(r"^([a-z_0-9]+)(?: \((\w+)\))?:\s*(.+)$", t)
+            if not m:
+                raise Bad(f"{where}: `id: text` or `id (who): text`")
+            S.says[m[1]] = (m[2] or "narrator", typeset(m[3]))
+        elif t == "draft":
+            S.draft = True
+        elif isinstance(S, Talk) and word != "voice":
+            m = re.match(r"^([a-z_0-9]+):\s*(.+)$", t)
+            if re.match(r"^\[\w+\]$", t):
+                at = S.nodes[t[1:-1]] = ([], [])
+            elif at is None:
+                raise Bad(f"{where}: a conversation's lines stand under a node: [n0]")
+            elif word == "?":
+                at[1].append(typeset(rest))
+            elif m:
+                at[0].append((m[1], [typeset(q.strip()) for q in m[2].split("|")]))
+            else:
+                raise Bad(f"{where}: neither a line, a choice (?) nor a node: {t[:60]}")
         elif t.startswith("- "):
             S.pending += S.directions(t[2:])
         elif word == "cast":
@@ -473,7 +593,10 @@ def parse(text, name="scene"):
         elif word == "voice":
             S.voices |= dict(q.split("=", 1) for q in shlex.split(rest))
         elif word == "end":
-            S.end = json.loads(rest)
+            f = ROOT / f"content/levels/{S.level}/cinematics/{S.id}.cinematic.json"
+            if rest == "KEEP" and not f.exists():
+                raise Bad(f"{where}: there is no {S.id} whose end could be kept")
+            S.end = json.loads(f.read_text(encoding="utf-8"))["end"] if rest == "KEEP" else json.loads(rest)
         elif word == "release":
             q = rest.split()
             S.release = {"x": n(q[0]), "y": n(q[1]), "face": q[2] if len(q) > 2 else "right"}
@@ -504,7 +627,7 @@ def write(path, force=False, dry=False):
             text = json.dumps(doc, indent=2 if wide else 1, ensure_ascii=False) + "\n"
             if f.exists() and f.read_text(encoding="utf-8") == text:
                 continue
-            if f.exists() and not force and not isinstance(S, Quest):
+            if f.exists() and not force and isinstance(S, Scene):
                 kept.append(f)
                 continue
             if not dry:
@@ -570,6 +693,59 @@ def show(cid):
     return "\n".join(q for q in L if q != "- ")
 
 
+def drafts():
+    """Every line marked as a draft, to read in one go. The masters stay the masters: change a line in the Studio (tab "Dialogue") or with `write`."""
+    from act2.prelude import DRAFTED
+    o = ["<!-- Generated by `./shadows scene drafts`. Change the lines in the Studio or with `./shadows scene write`, not here. -->", "", "# Draft lines for the author", "",
+         "Written on 2026-12-30 at the author's request, from the hub outline, the character bible and the novel. **[P]: none of it is canon.** Lines already approved in the",
+         "outline were kept. To change one: Studio, tab \"Dialogue\", by the id in brackets; or edit it in this page and send it back.", ""]
+    for d in sorted((ROOT / "content/levels").glob("act2_*")):
+        docs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(d.glob("dialogue/*.json"))]
+        docs = [q for q in docs if str(q.get("notes", "")).startswith("[P] Draft")]
+        if not docs and d.name not in DRAFTED:
+            continue
+        L = json.loads((d / f"{d.name}.level.json").read_text(encoding="utf-8"))
+        who = {n["dialogue"]: n["name"].removesuffix(" (stand-in)") for r in L["rooms"] for n in r.get("npcs", []) if n.get("dialogue")}
+        o += [f"## {L.get('title') or L.get('name') or d.name}", ""]
+        for D in docs:
+            o += [f"### {who.get(D['id']) or D.get('title') or D['id']} (`{D['id']}`)", ""]
+            seen = set()
+            for e in sorted(D["entry"], key=lambda e: ((e.get("if") or {}).get("quest") or {}).get("state") != "available"):
+                i = e["node"]
+                if i in seen:
+                    continue
+                if len(D["entry"]) > 1:
+                    c = (e.get("if") or {})
+                    quests = [q["quest"]["id"] for q in [c, *c.get("all", [])] if "quest" in q]
+                    o += [f"*{'About ' + json.loads((ROOT / f'content/quests/{quests[0]}.quest.json').read_text(encoding='utf-8'))['title'] if quests else 'Otherwise'}{': the offer' if (c.get('quest') or {}).get('state') == 'available' else ''}*", ""]
+                while i and i != "@end" and i not in seen:
+                    seen.add(i)
+                    N = D["nodes"][i]
+                    for x in N["lines"]:
+                        s, t = (N["speaker"], x) if isinstance(x, str) else (x["speaker"], x["text"])
+                        o.append(f"- {t}" if s == "narrator" else f"- **{D['speakers'][s].get('name', s)}:** {t}")
+                    o += [f"  - > {c['text']}" for c in N.get("choices", [])]
+                    i = N.get("next")
+                o.append("")
+        if d.name in DRAFTED:
+            says = []
+            for r in L["rooms"]:
+                for v in r.values():
+                    for q in v if isinstance(v, list) else []:
+                        if isinstance(q, dict) and q.get("id") and q["id"] not in [s[0] for s in says]:
+                            t = re.findall(r'"bark": \{"speaker": "(\w+)", "text": "((?:[^"\\]|\\.)*)"', json.dumps(q, ensure_ascii=False))
+                            says += [(q["id"], r.get("name", r["id"]), a, b) for a, b in t]
+            o += ["### Found and noticed", ""] + [f"- {n}, `{i}`: {'' if a == 'narrator' else '**' + a.title() + ':** '}{t}" for i, n, a, t in says] + ["", "### Journal", ""]
+            for f in sorted((ROOT / "content/quests").glob("*.quest.json")):
+                Q = json.loads(f.read_text(encoding="utf-8"))
+                if (Q.get("scope") or {}).get("level") == d.name:
+                    o.append(f"- **{Q['title']}** (`{Q['id']}`): {Q['journal'].get('summary', '')} / {Q['journal'].get('completed', '')}")
+            o.append("")
+    f = ROOT / "design/levels/act2/DRAFT_LINES.md"
+    f.write_text("\n".join(o).rstrip() + "\n", encoding="utf-8")
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = ap.add_subparsers(dest="cmd", required=True)
@@ -581,9 +757,13 @@ def main():
     o.add_argument("level")
     o.add_argument("--delete", action="store_true")
     s.add_parser("show").add_argument("id")
+    s.add_parser("drafts")
     s.add_parser("poses").add_argument("who")
     a = ap.parse_args()
     try:
+        if a.cmd == "drafts":
+            print("wrote", drafts().relative_to(ROOT))
+            return 0
         if a.cmd == "write":
             done, kept = write(a.file, a.force, a.dry_run)
             for f in done:

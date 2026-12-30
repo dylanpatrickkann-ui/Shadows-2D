@@ -2,8 +2,16 @@
  "id": "a2d_s1_tulio",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_calais_02": {
-   "name": "Tulio (stand-in)",
+  "tulio": {
+   "name": "Tulio",
+   "character": "tulio"
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
+  },
+  "gretta": {
+   "name": "Gretta",
    "portrait": false
   }
  },
@@ -41,9 +49,51 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "tulio",
    "lines": [
-    "*[Placeholder: It says where. It does not say where next]*"
+    "So here lies Couronne, and here this line that runs beneath it like a river. And… ah. It does not stop at Couronne."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "tulio",
+   "lines": [
+    "I am considering our supplies. Rope. Lamp oil. That sort of thing."
+   ],
+   "next": "n1_1"
+  },
+  "n0_1": {
+   "speaker": "sophetia",
+   "lines": [
+    "No. They run the length of the province."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "tulio",
+   "lines": [
+    "It says where, milady, a dozen times over. It does not say where next."
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "sophetia",
+   "lines": [
+    "He’ll want a place where the line runs strong and no one is left to guard it. That is fewer than a dozen."
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "gretta",
+   "lines": [
+    "An’ he’s headin’ west. So are we."
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "tulio",
+   "lines": [
+    "Then I shall be the first to thank the Church for its suspicious nature."
    ],
    "effects": [
     {
@@ -58,12 +108,27 @@
    ],
    "next": "@end"
   },
-  "n1": {
+  "n1_1": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Tulio is thinking about Rose and says he is thinking about supplies]*"
+    "*He was turning a silver coin over and over in his fingers. It was not Imperial.*"
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "sophetia",
+   "lines": [
+    "She is the most capable woman I have ever met, Tulio."
+   ],
+   "next": "n1_3"
+  },
+  "n1_3": {
+   "speaker": "tulio",
+   "lines": [
+    "…We are short of rope."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

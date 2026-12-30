@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import foes
 from .lib import CAST
+from .prelude import DRAFTED
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "design/levels/act2"
@@ -95,7 +96,7 @@ STAGED = {i: "**Approved art staged in Godot 2026-12-29** ([record](TULIO_SHIP_I
 
 
 def level_doc(L, fr):
-    o = [GEN, f"# {L.unit} {L.title}: `{L.id}`", "", f"{L.summary}", "", f"Lead: {L.lead.title()}. Rooms: {len(L.rooms)}. Quests: {len(L.quests)}. State: playable greybox; all text marked `[Placeholder: ...]` is still to be written.", ""]
+    o = [GEN, f"# {L.unit} {L.title}: `{L.id}`", "", f"{L.summary}", "", f"Lead: {L.lead.title()}. Rooms: {len(L.rooms)}. Quests: {len(L.quests)}. State: playable greybox; " + ("its words are written: the novel's, and [drafts for the author](DRAFT_LINES.md)." if L.id in DRAFTED else "all text marked `[Placeholder: ...]` is still to be written."), ""]
     if L.id in STAGED:
         o += [STAGED[L.id], ""]
     o += ["## Quests", ""] + table(["Unit", "Quest", "Role", "Steps", "XP", "Reward category", "Blocked by"], [
@@ -127,7 +128,8 @@ def level_doc(L, fr):
     ci = [(t, i, needs) for k, t, i, needs in L.art if k == "cinematic"]
     if ci:
         o += ["### Scenes", "", "Scaffolds only: letterbox and placeholder text.", ""] + table(["Scene", "File", "Staging, poses and text it needs"], [(t, f"`{i}`", "; ".join(n) or "staging and final lines") for t, i, n in ci])
-    o += ["## Dialogue still to be written", ""] + [f"- **{w}**: {t}" for w, t in uniq(L.needs)] + [""]
+    if L.id not in DRAFTED:
+        o += ["## Dialogue still to be written", ""] + [f"- **{w}**: {t}" for w, t in uniq(L.needs)] + [""]
     if L.approved:
         o += ["## Approved lines already in place", "", "Taken word for word from the approved documents.", ""] + table(["Speaker", "Source"], uniq((CAST.get(s, (s,))[0], src or "design/gdd/hub_and_side_quest_design.md") for s, _, src in L.approved))
     if L.discoveries or L.shops:
@@ -142,7 +144,7 @@ def write(levels):
     fr, raw = frames(), {r["ID"] for r in csv.DictReader(open(ROOT / "art/requests/book_one_raw_asset_list.csv", encoding="utf-8"))}
     cited = set(re.findall(r"\b(?:BG|CH|PT|PR|NPC|MV|KIT|CR)-\d{3}\b", json.dumps([PEOPLE, BEASTS, SETS])))
     assert cited <= raw, f"request ids that do not exist: {sorted(cited - raw)}"
-    keep = {"README.md", "FINISHED.md", "TULIO_SHIP_ART_PLAN.md", "TULIO_SHIP_INTEGRATION.md"}   # written by hand
+    keep = {"README.md", "FINISHED.md", "DRAFT_LINES.md", "TULIO_SHIP_ART_PLAN.md", "TULIO_SHIP_INTEGRATION.md"}   # written by hand
     for L in levels:
         name = page(L)
         keep.add(name)

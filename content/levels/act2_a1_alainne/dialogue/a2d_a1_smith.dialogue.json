@@ -2,9 +2,13 @@
  "id": "a2d_a1_smith",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_calais_07": {
+  "smith": {
    "name": "Blacksmith",
    "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -50,28 +54,42 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "smith",
    "lines": [
-    "*[Placeholder: He asks about the driver first]*"
+    "Where’s Joss?"
    ],
-   "effects": [
-    {
-     "quest": {
-      "quest": "act2_a1_q4",
-      "objective": "back"
-     }
-    }
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "smith",
+   "lines": [
+    "If it’s nails you want, there’s none. If it’s hinges, there’s none. There was a cart of ore due three days ago."
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
+   "speaker": "smith",
+   "lines": [
+    "Can’t hammer what I haven’t got."
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n1_1": {
+   "speaker": "alex",
    "lines": [
-    "*[Placeholder: A cart of ore was due three days ago]*"
+    "So it’s late?"
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "smith",
+   "lines": [
+    "Joss is never late. He’s *early,* and he talks.",
+    "The path goes up through the trees. I’d go myself, but if the fire dies, I’m a day lighting it. I’d pay for the ore."
    ],
    "choices": [
     {
-     "text": "*Take it on: More Ore*",
+     "text": "*I’ll go look for him.*",
      "next": "@end",
      "effects": [
       {
@@ -82,17 +100,55 @@
      ]
     },
     {
-     "text": "*Not now*",
+     "text": "*Not today, man.*",
      "next": "@end"
     }
    ]
   },
-  "n2": {
+  "n0_1": {
+   "speaker": "alex",
+   "lines": [
+    "I’m… I’m sorry, yo. Something got him. On the path. It was quick."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Nothing to hammer until the ore comes]*"
+    "*It hadn’t been quick.*"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "smith",
+   "lines": [
+    "…Aye.",
+    "Set it down there. You got the thing that did it?"
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "alex",
+   "lines": [
+    "Yeah."
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "smith",
+   "lines": [
+    "Then take what I’d have paid him as well. I’ll go up for him tonight. He’ll want somebody to talk at."
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_a1_q4",
+      "objective": "back"
+     }
+    }
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

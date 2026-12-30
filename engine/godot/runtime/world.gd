@@ -1597,8 +1597,9 @@ func _effect(k: String, v, src) -> void:
 				P.anim_name = v["anim"]
 				P.anim_t = t
 		"objective":
-			goal = v
-			say_toast("Goal: " + str(v), 3.2)
+			goal = v if v else null                  # "": nothing in particular any more
+			if v:
+				say_toast("Goal: " + str(v), 3.2)
 			events.hook("objective")
 		"board":
 			var on: bool = v is bool and v or v is String and v == "on"

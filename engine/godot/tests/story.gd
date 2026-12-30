@@ -6,6 +6,7 @@ extends SceneTree
 ## with their own keys; in a fight the hero is kept standing, because this is a test of the story, not of the balance.
 ## --chapter <level> <room> <quest> <done,done> <last>: only the finished part of a region that is otherwise still a greybox, from the objectives
 ## behind it to the last one named.
+## --region <level>: a whole region: every quest, optional ones first, every person's every conversation, there and back through its rooms.
 ## --shots draws every new line with the real stage (run it with xvfb-run, without --headless).
 
 const Content := preload("res://runtime/content.gd")
@@ -18,6 +19,9 @@ const Overlay := preload("res://view/overlay.gd")
 const DT := 1.0 / 30
 const PATIENCE := 45.0       ## seconds without anything new before the walk counts as stuck
 
+const BEFORE := {"awakening_evan": 1, "awakening_alex": 1, "power_telepathy_send_alex": 1, "act1_complete": 1, "power_telepathy_evan": 1, "power_precognition_evan": 1, "power_chronokinesis_alex": 1}
+
+var hub := false
 var w
 var assets
 var checks := 0
@@ -28,6 +32,11 @@ var shots := ""
 var shot_n := 0
 var done := {}               ## places that answered without anything changing: read once, not again
 var fought := 0              ## steps spent fighting in this room
+var stall := 0
+var turns := 0
+var detour := 0
+var was := Vector2.ZERO
+var tried := {}
 var downed := {}
 var goal := ""               ## --chapter: the flag that ends it
 var known := {}              ## every state seen so far; only a new one counts as getting on
@@ -59,6 +68,12 @@ func _initialize() -> void:
 	var from = arg("--from")
 	if arg("--chapter"):
 		chapter(OS.get_cmdline_user_args())
+		act2 = [w.level]
+	elif arg("--region"):
+		hub = true
+		w.hero = w.nn(c.level_table(arg("--region")).get("party"), ["evan"])[0]
+		w.start_level(arg("--region"))
+		w.flags.merge(BEFORE, true)
 		act2 = [w.level]
 	elif from:
 		w.hero = w.nn(c.level_table(from).get("party"), ["evan"])[0]
@@ -93,7 +108,7 @@ func chapter(a: PackedStringArray) -> void:
 	var i := a.find("--chapter")
 	w.hero = w.nn(w.c.level_table(a[i + 1]).get("party"), ["evan"])[0]
 	w.start_level(a[i + 1])
-	w.flags.merge({"awakening_evan": 1, "awakening_alex": 1, "power_telepathy_send_alex": 1, "act1_complete": 1, "power_telepathy_evan": 1, "power_precognition_evan": 1, "power_chronokinesis_alex": 1}, true)
+	w.flags.merge(BEFORE, true)
 	if a[i + 4] != "-":
 		w.flags["quest:%s:active" % a[i + 3]] = 1
 		for o in a[i + 4].split(","):
@@ -141,7 +156,7 @@ func play(lv: String) -> void:
 				await draw(lv)
 		idle += DT
 		if idle > PATIENCE:
-			ok("%s can be finished" % lv, false, "stuck in %s at %s, goal %s, quests %s" % [w.rk, now, w.goal, w.flags.keys().filter(func(k): return str(k).begins_with("quest:"))])
+			ok("%s can be finished" % lv, false, "stuck in %s at %s, at %d,%d on the way to %s, goal %s, quests %s" % [w.rk, now, w.p.x, w.p.z, str(target()).left(160), w.goal, w.flags.keys().filter(func(k): return str(k).begins_with("quest:"))])
 			return
 		if not w.dlg.is_empty():
 			still()
@@ -185,7 +200,11 @@ func play(lv: String) -> void:
 				still()
 				tick()
 				tap("utility")
-				done[T["name"]] = true
+				for i in 20:
+					tick()
+				tried[T["name"]] = tried.get(T["name"], 0) + 1
+				if w.utilities.has("activated", T["name"]) or tried[T["name"]] > 30:
+					done[T["name"]] = true
 			continue
 		if T.has("sense"):
 			if walk(T, 60.0):
@@ -200,8 +219,16 @@ func play(lv: String) -> void:
 			if T.get("auto"):
 				continue
 			tap("use")
+			if hub:
+				done[T["name"]] = true
 			done["%s/%s/%d" % [w.rk, T["name"], w.flags.size()]] = true
 	still()
+	if hub:
+		var open := []
+		for id in w.c.data["QUESTS"]:
+			if w.nn(w.c.data["QUESTS"][id].get("scope"), {}).get("level") == lv and not w.flags.get("quest:%s:done" % id):
+				open.append(id)
+		ok("every quest of %s was offered and done" % lv, open.is_empty(), open)
 	ok("%s can be finished" % lv, w.level != lv or not w.running, w.level)
 
 
@@ -226,6 +253,8 @@ func fight() -> void:
 		still()
 		return
 	w.p.hp = w.stat["max_hp"]
+	if w.foresight.drill != null and fought % 30 == 0:        # lessons in timing have their own recordings; here they are passed
+		w.foresight.count()
 	var foes: Array = w.room.enemies.filter(func(e): return not e.dead and not e.gone and not e.yielded and w.allegiance.wants_hero(e))
 	if foes.is_empty():                  # they are after somebody else
 		foes = w.room.enemies.filter(func(e): return not e.dead and not e.gone and not e.yielded)
@@ -281,6 +310,8 @@ func read() -> void:
 
 ## where to go now: story places first, then minds, then ways on
 func target():
+	if hub:
+		return errand()
 	var auto = null
 	for tr in w.room.triggers:
 		var q: Dictionary = tr["d"]
@@ -312,6 +343,68 @@ func target():
 	return null
 
 
+## what there is to do in a room: [how late it should come, what]. The region's own mission closes the region, so it comes last
+func jobs(room) -> Array:
+	var out := []
+	for tr in room.triggers:
+		var q: Dictionary = tr["d"]
+		if (tr["fired"] and q.get("once") != false) or not w.cond(q.get("if")):
+			continue
+		var late := 1 if str(q).contains("_q1") or str(q).contains("end_level") else 0
+		if q.get("on") != "interact":
+			if room == w.room or late or str(q).contains("objective"):
+				var s := spot(q["area"], q, q["id"])
+				s["auto"] = true
+				out.append([late, s])
+		elif str(q["effects"]).contains("start_dialogue") and not str(q.get("if")).contains("objective"):
+			said(out, q["effects"].filter(func(e): return e.has("start_dialogue"))[0]["start_dialogue"], spot(q["area"], q, q["id"]))
+		elif not done.has("%s/%s/%d" % [room.id, q["id"], w.flags.size()]) and (str(q.get("if")).contains("objective") or not done.has(q["id"])):
+			out.append([late, spot(q["area"], q, q["id"])])
+	for P in room.props:
+		var K = P.data.get("telekinesis") if P.data.get("telekinesis") else P.data.get("arcane")
+		if K and P.cond != null and w.cond(P.cond) and not P.hid and not done.has(P.id):
+			out.append([0, {"x": P.cx, "z": clampf(P.zf + 14.0, room.zr[0], room.zr[1]), "puzzle": true, "name": P.id}])
+	for n in room.npcs:
+		if n.cond == null or w.cond(n.cond):
+			said(out, n.data.get("dialogue"), {"x": n.x, "z": clampf(n.z + 8.0, room.zr[0], room.zr[1])})
+	return out
+
+
+## a conversation counts once for each way it can begin
+func said(out: Array, id, at: Dictionary) -> void:
+	var J = w.c.data["dialogue"].get(id)
+	for e in J["entry"] if J != null else []:
+		if w.cond(e.get("if")):
+			var key := "%s:%s" % [id, e["node"]]
+			if not done.has(key):
+				at["name"] = key
+				out.append([1 if str(J["nodes"][e["node"]]).contains("_q1") else 0, at])
+			return
+
+
+## the nearest thing to do in the region, or the way out that leads to it
+func errand():
+	for late in [0, 1]:
+		var seen := {w.rk: null}
+		var queue := [w.rk]
+		while not queue.is_empty():
+			var r: String = queue.pop_front()
+			for j in jobs(w.rooms[r]):
+				if j[0] == late:
+					return j[1] if r == w.rk else way(seen, r)
+			for ex in w.rooms[r].exits:
+				if ex.get("to_room") and not seen.has(ex["to_room"]) and not w.exit_locked(ex):
+					seen[ex["to_room"]] = [r, ex]
+					queue.append(ex["to_room"])
+	return null
+
+
+func way(seen: Dictionary, to: String) -> Dictionary:
+	while seen[to][0] != w.rk:
+		to = seen[to][0]
+	return spot(seen[to][1]["area"], seen[to][1], "to " + to)
+
+
 ## up behind somebody who is looking the other way, hold him, and let go in time
 func sneak(n) -> void:
 	if w.watchers.hold != null:
@@ -339,7 +432,21 @@ func walk(T: Dictionary, near := 6.0) -> bool:
 	var dx: float = T["x"] - w.p.x
 	var dz: float = T["z"] - w.p.z
 	var there: bool = absf(dx) < near and absf(dz) < maxf(near, 5.0)
-	for k in [["left", dx < -near], ["right", dx > near], ["up", dz < -4.0], ["down", dz > 4.0]]:
+	var go := [["left", dx < -near], ["right", dx > near], ["up", dz < -4.0], ["down", dz > 4.0]]
+	stall = stall + 1 if absf(w.p.x - was.x) + absf(w.p.z - was.y) < 0.2 and not there else 0
+	was = Vector2(w.p.x, w.p.z)
+	if stall > 12:                       # something stands in the way: around it, on one side and then the other
+		stall = 0
+		turns += 1
+		detour = 26
+	if detour > 0:
+		detour -= 1
+		go[2][1] = turns % 2 == 0
+		go[3][1] = turns % 2 == 1
+		if detour > 13:
+			go[0][1] = false
+			go[1][1] = false
+	for k in go:
 		var want: bool = k[1] and not there
 		if bool(w.keys.get(k[0], false)) != want:
 			w.last_tap["k"] = ""         # no accidental double tap (dash)

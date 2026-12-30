@@ -1,45 +1,87 @@
 {
- "id": "a2d_s1_arrival",
  "format": "shadows2d.dialogue/1",
+ "id": "a2d_s1_arrival",
+ "title": "Somewhere safe",
  "speakers": {
+  "org": {
+   "name": "Supply organiser",
+   "portrait": false
+  },
   "sophetia": {
-   "name": "Sophetia"
+   "name": "Sophetia",
+   "character": "sophetia"
   },
   "tulio": {
    "name": "Tulio",
+   "character": "tulio"
+  },
+  "gretta": {
+   "name": "Gretta",
    "portrait": false
   }
  },
  "entry": [
   {
-   "node": "n0"
+   "node": "n01"
   }
  ],
  "nodes": {
-  "n0": {
+  "n01": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: a few hundred people and forty tents]*",
-    {
-     "speaker": "sophetia",
-     "text": "We need to get these people somewhere safe. Then we can follow him."
-    },
-    {
-     "speaker": "tulio",
-     "text": "And if he reaches another town first?"
-    }
+    "*A few hundred people and forty tents. By dawn, they had stopped looking back toward the smoke. There was no smoke. There was only a gray place in the sky where a city should have been.*"
    ],
-   "next": "n1"
+   "next": "n02"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n02": {
+   "speaker": "org",
    "lines": [
-    {
-     "speaker": "sophetia",
-     "text": "I know. Believe me, I know."
-    }
+    "Are you the wizard? They said there was a wizard. We’ve flour for tonight. After tonight, we have opinions."
+   ],
+   "next": "n03"
+  },
+  "n03": {
+   "speaker": "sophetia",
+   "lines": [
+    "How many of them can walk?"
+   ],
+   "next": "n04"
+  },
+  "n04": {
+   "speaker": "org",
+   "lines": [
+    "Most. Not far. Ardenne’s the nearest walls."
+   ],
+   "next": "n05"
+  },
+  "n05": {
+   "speaker": "sophetia",
+   "lines": [
+    "We need to get these people somewhere safe. Then we can follow him."
+   ],
+   "next": "n06"
+  },
+  "n06": {
+   "speaker": "tulio",
+   "lines": [
+    "And if he reaches another town first?"
+   ],
+   "next": "n07"
+  },
+  "n07": {
+   "speaker": "sophetia",
+   "lines": [
+    "I know. Believe me, I know."
+   ],
+   "next": "n08"
+  },
+  "n08": {
+   "speaker": "gretta",
+   "lines": [
+    "Then we’d best no’ stand about knowin’ it."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

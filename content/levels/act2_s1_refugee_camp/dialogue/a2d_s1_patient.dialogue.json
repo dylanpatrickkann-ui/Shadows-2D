@@ -2,9 +2,13 @@
  "id": "a2d_s1_patient",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ardenne_07": {
-   "name": "Wounded refugee",
+  "refugee": {
+   "name": "Refugee",
    "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
   }
  },
  "entry": [
@@ -14,11 +18,33 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "refugee",
    "lines": [
-    "*[Placeholder: She asks if it followed them]*"
+    "Did it follow us? Nobody will say. They just tell me to lie down."
+   ],
+   "next": "n0_1"
+  },
+  "n0_1": {
+   "speaker": "sophetia",
+   "lines": [
+    "No. It did not follow you."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "refugee",
+   "lines": [
+    "You’d tell me?"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "sophetia",
+   "lines": [
+    "I would. And I’d be standing up."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

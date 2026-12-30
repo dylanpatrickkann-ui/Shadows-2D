@@ -1,7 +1,7 @@
 extends RefCounted
 ## People who watch a room (room "stealth"), and taking one of them out without killing (design/rules/act2-systems.md "Stealth", "Restraint").
 ## room.stealth: {watchers: [{ref: "npc:<id>" | "enemy:<id>", range, slope, suspicion_s, recovery_s, turn_s, patrol: [x0, x1, speed]}],
-## hide: [areas], on_spotted: [effects], reset}. The Level 6 guard and lockpicking are older and live in stealth.gd.
+## hide: [areas], on_spotted: [effects], reset, only: "magick"}. With `only` they do not mind him being there, just things that move by themselves. The Level 6 guard and lockpicking are older and live in stealth.gd.
 
 const E := preload("res://runtime/entities.gd")
 const RB := preload("res://runtime/room_builder.gd")
@@ -66,6 +66,18 @@ func _state(ref: String) -> Dictionary:
 	return watch[ref]
 
 
+## magick is about to be worked in front of somebody who must not see it. true: it was seen, and nothing comes of it
+func notice() -> bool:
+	if data().get("only") != "magick":
+		return false
+	for q in w.nn(data().get("watchers"), []):
+		var o = who(q)
+		if o != null and _sees(o, q):
+			_spotted(q, o)
+			return true
+	return false
+
+
 func tick(dt: float) -> void:
 	var D := data()
 	var C := _tune("stealth")
@@ -78,7 +90,8 @@ func tick(dt: float) -> void:
 		st["t"] += dt
 		if st["cool"] > 0:
 			st["cool"] -= dt
-		if q.get("turn_s") and st["t"] >= q["turn_s"] and st["v"] <= 0:
+		var calm: bool = D.get("only") == "magick"
+		if q.get("turn_s") and st["t"] >= q["turn_s"] and (st["v"] <= 0 or calm):
 			st["t"] = 0.0
 			o.face = -o.face
 		if q.get("patrol"):
@@ -96,28 +109,37 @@ func tick(dt: float) -> void:
 					o.x = a
 					o.face = 1
 		st["sees"] = _sees(o, q)
+		if calm:
+			st["v"] = 0.6 if st["sees"] else 0.0        # the sign over his head: he would see it
+			continue
 		st["v"] = clampf(st["v"] + (dt / w.nn(q.get("suspicion_s"), C["suspicion_s"]) if st["sees"] else -dt / w.nn(q.get("recovery_s"), C["recovery_s"])), 0.0, 1.0)
 		if st["v"] < 1 or st["cool"] > 0:
 			continue
-		st["cool"] = C["alert_hold_s"]
-		hold = null
-		w.events.hook("stealth", {"event": "spotted", "watcher": q["ref"]})
-		if o is E.Enemy and o.ai != null:
-			o.disp_force = "hostile"
-			w.allegiance.update(o)
-			w.combat._aggro(o)
-		w.run_effects(D.get("on_spotted"))
+		_spotted(q, o)
 		if D.get("reset"):
-			for k in watch:
-				watch[k]["v"] = 0.0
-			w.p.x = w.p.spawn["x"]
-			w.p.z = w.p.spawn["z"]
-			w.p.vx = 0.0
-			w.p.vz = 0.0
-			w.snap_cam()
-			w.audio.emit("spotted")
-			w.say_toast("Spotted. Back to the way in.", 2.2)
 			return
+
+
+func _spotted(q: Dictionary, o) -> void:
+	var D := data()
+	_state(q["ref"])["cool"] = _tune("stealth")["alert_hold_s"]
+	hold = null
+	w.events.hook("stealth", {"event": "spotted", "watcher": q["ref"]})
+	if o is E.Enemy and o.ai != null:
+		o.disp_force = "hostile"
+		w.allegiance.update(o)
+		w.combat._aggro(o)
+	w.run_effects(D.get("on_spotted"))
+	if D.get("reset"):
+		for k in watch:
+			watch[k]["v"] = 0.0
+		w.p.x = w.p.spawn["x"]
+		w.p.z = w.p.spawn["z"]
+		w.p.vx = 0.0
+		w.p.vz = 0.0
+		w.snap_cam()
+		w.audio.emit("spotted")
+		w.say_toast("Spotted. Back to the way in.", 2.2)
 
 
 # ------------------------------------------------------------------ restraint: from behind, unseen, hold utility; let go between hold_s and limit_s. It never kills.

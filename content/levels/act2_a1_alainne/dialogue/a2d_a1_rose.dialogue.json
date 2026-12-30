@@ -4,7 +4,11 @@
  "speakers": {
   "rose": {
    "name": "Rose",
-   "portrait": false
+   "character": "rose"
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -34,10 +38,88 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "rose",
    "lines": [
-    "*[Placeholder: Food, a carriage if they can, and somewhere to sleep that isn't this]*",
-    "*[Placeholder: He says Evan's name twice without noticing]*"
+    "Food that keeps. A blanket each. A carriage, if anyone will rent to us, which they won’t."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "rose",
+   "lines": [
+    "Try the square, or the farm past it. Say “good day” first. Don’t say “yo.”",
+    "And I can smell the bottle from here, so you needn’t stand by the window."
+   ],
+   "next": "n1_1"
+  },
+  "n0_1": {
+   "speaker": "alex",
+   "lines": [
+    "Cool, cool. And how do people around here, like, get money?"
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "rose",
+   "lines": [
+    "They work, Alex."
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "alex",
+   "lines": [
+    "Gross.",
+    "Evan’s gonna laugh his ass off when I tell him. He’s, like, the talented one. He draws this stuff, and you look at it, and it’s just… Evan’s just…"
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "rose",
+   "lines": [
+    "That’s twice."
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "alex",
+   "lines": [
+    "Twice what?"
+   ],
+   "next": "n0_6"
+  },
+  "n0_6": {
+   "speaker": "rose",
+   "lines": [
+    "Twice you’ve said his name since you woke up. Before that, it was in your sleep."
+   ],
+   "next": "n0_7"
+  },
+  "n0_7": {
+   "speaker": "alex",
+   "lines": [
+    "He’s my best friend."
+   ],
+   "next": "n0_8"
+  },
+  "n0_8": {
+   "speaker": "rose",
+   "lines": [
+    "Mm."
+   ],
+   "next": "n0_9"
+  },
+  "n0_9": {
+   "speaker": "alex",
+   "lines": [
+    "What’s “mm”? Don’t “mm” me."
+   ],
+   "next": "n0_10"
+  },
+  "n0_10": {
+   "speaker": "rose",
+   "lines": [
+    "Go and find some work, Mr. Conant."
    ],
    "effects": [
     {
@@ -49,12 +131,20 @@
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n1_1": {
+   "speaker": "alex",
    "lines": [
-    "*[Placeholder: Rose, propped up, giving directions]*"
+    "It’s, like, medicinal."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "rose",
+   "lines": [
+    "It’s breakfast time."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

@@ -1,26 +1,157 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_e1_q1_praise",
- "title": "E1: Well done",
+ "title": "E1.q1: well done",
  "room": "e1_ground",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_e1_q1_praise",
  "actors": {
-  "hero": {
+  "evan": {
    "ref": "hero"
+  },
+  "rainoc": {
+   "ref": "npc",
+   "npc": "e1g_rainoc"
+  }
+ },
+ "poses": {
+  "evan_kneel_raise": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__kneel_raise"
+   ],
+   "shadow": true
+  },
+  "evan_rise_mid": {
+   "atlas": "evan_fph",
+   "frames": [
+    "evan_fph__rise_mid"
+   ],
+   "shadow": true
+  },
+  "evan_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "place": {
+    "actor": "rainoc",
+    "x": 592,
+    "y": 292,
+    "face": "left"
+   }
   },
   {
-   "hold": 0.4
+   "place": {
+    "actor": "evan",
+    "x": 560,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_kneel_raise"
+   }
+  },
+  {
+   "focus_between": {
+    "actors": [
+     "evan",
+     "rainoc"
+    ],
+    "h": 32,
+    "zoom": 2.6,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "hold": 0.8
   }
  ],
+ "cues": {
+  "n04": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n05": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "rainoc"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_rise_mid"
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n07": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 1
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ]
+ },
  "outro": [
   {
-   "hold": 0.3
+   "hold": 0.8
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
   }
  ],
  "end": [
@@ -31,6 +162,5 @@
    }
   }
  ],
- "dialogue": "a2d_e1_q1_praise",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: Rainoc salute."
+ "notes": ""
 }

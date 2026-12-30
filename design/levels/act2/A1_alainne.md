@@ -4,7 +4,7 @@
 
 A city kid, an injured hostage who explains everything, and a village that works for a living.
 
-Lead: Alex. Rooms: 11. Quests: 6. State: playable greybox; all text marked `[Placeholder: ...]` is still to be written.
+Lead: Alex. Rooms: 11. Quests: 6. State: playable greybox; its words are written: the novel's, and [drafts for the author](DRAFT_LINES.md).
 
 ## Quests
 
@@ -83,47 +83,6 @@ Scaffolds only: letterbox and placeholder text.
 | Arrival | `cine_a2_a1_arrival` | staging and final lines |
 | Seven minds | `cine_a2_a1_q1_seven` | bandit leader blow; manuscript transcription Ch11; red star |
 | What am I? | `cine_a2_a1_q1_after` | aftermath staging; stolen-memory overlay; manuscript transcription Ch11 |
-
-## Dialogue still to be written
-
-- **Merchant**: Merchant shows what is for sale. Trading opens with crowns and the item system
-- **scene**: morning at the inn; the bill, the food, the looks
-- **Rose**: Food, a carriage if they can, and somewhere to sleep that isn't this
-- **Rose**: He says Evan's name twice without noticing
-- **Alainne inn: common room**: He looks for a bottle before he looks for breakfast
-- **scene**: The crow warns him; seven people in the trees; Rose behind him
-- **scene**: He tries talking
-- **scene**: They talk about selling them. The leader hits him, and they laugh
-- **scene**: Other people's mornings, other people's names
-- **scene**: Rose brings him back, a sentence at a time
-- **The road south**: Rose finds what the bandits left behind: food, blankets, coin enough for the road
-- **Yarth**: The crow thinks it is time he learned where food comes from
-- **Innkeeper**: A traveller paid for his room with someone else's silver
-- **Village square**: Three links, near the well
-- **Traveller**: He gives it back, if he can walk away
-- **Woman in the square**: She closes her hand on it before he can say anything
-- **Woman in the square**: Someone took her locket and she can describe the coat he wore
-- **Ore road**: The cart is over. So is the driver
-- **Ore road**: Heavier than it looks, and it looks heavy
-- **Blacksmith**: He asks about the driver first
-- **Blacksmith**: A cart of ore was due three days ago
-- **Farmer**: He was sweating the whole time, honest
-- **Farmer**: Everything on this side of the yard needs to be on that side of the yard
-- **Cave**: Whoever they were, they left at a run
-- **Cave**: It is very large and very quiet, and it leans down to look at him
-- **Cave**: You needn't be afraid of everything that frightens them, little wolf.
-- **Yarth**: Something in the cave is not what the villagers think it is
-- **Rose**: Rose, propped up, giving directions
-- **Innkeeper**: Room, board, and no questions before noon
-- **Traveller**: He keeps one hand in his coat
-- **Woman in the square**: She is still looking at the ground as she walks
-- **Farmer**: Work's done when it's done
-- **Farmhand**: Lifts with his back
-- **Farmhand**: Hums
-- **Blacksmith**: Nothing to hammer until the ore comes
-- **Yarth**: The crow finds all of this very funny
-- **Rose**: Rose, behind him, breathing carefully
-- **Merchant**: Merchant: an everyday line
 
 ## Approved lines already in place
 

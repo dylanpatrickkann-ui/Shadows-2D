@@ -38,6 +38,25 @@ func text(s: String, x: float, y: float, f: String, size: int, col, align := 0) 
 	draw_string(fonts[f], Vector2(x - (q / 2 if align == 1 else (q if align == 2 else 0.0)), y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col if col is Color else Color(col))
 
 
+## text in which *words between asterisks* stand out: italic in upright text, upright in italic text. `on` carries over from the line before
+func rich(s: String, x: float, y: float, f: String, size: int, col, on: bool, align := 0) -> bool:
+	var other := f.trim_suffix("i") if f.ends_with("i") else f + "i"
+	var parts := s.split("*")
+	var fs := []
+	var total := 0.0
+	for i in parts.size():
+		if i > 0:
+			on = not on
+		fs.append(other if on else f)
+		total += width(parts[i], fs[i], size)
+	x -= total / 2 if align == 1 else 0.0
+	for i in parts.size():
+		if parts[i]:
+			text(parts[i], x, y, fs[i], size, col)
+			x += width(parts[i], fs[i], size)
+	return on
+
+
 func fold(s: String, f: String, size: int, max_w: float) -> Array:
 	var out := []
 	var l := ""
@@ -403,7 +422,8 @@ func _hero_bark() -> bool:
 func _narrator() -> void:
 	if w.bcur == null or _hero_bark():
 		return
-	var ls := fold(w.bcur["s"], "b4i", 17, 560)
+	var says: String = "" if w.nn(w.bcur["who"], "narrator") == "narrator" else str(w.bcur["who"]).capitalize() + ": "
+	var ls := fold(says + w.bcur["s"], "b4i", 17, 560)
 	var q := 0.0
 	for l in ls:
 		q = maxf(q, width(l, "b4i", 17))
@@ -411,8 +431,9 @@ func _narrator() -> void:
 	var h: float = ls.size() * 22 + 16.0
 	rect(W / 2 - q / 2, H - 24 - h, q, h, Color(0.063, 0.043, 0.086, 0.86))
 	frame(W / 2 - q / 2, H - 24 - h, q, h, "#b89560")
+	var em := false
 	for i in ls.size():
-		text(ls[i], W / 2, H + 3 - h + i * 22, "b4i", 17, "#e8dccb", 1)
+		em = rich(ls[i], W / 2, H + 3 - h + i * 22, "b4i", 17, "#e8dccb", em, 1)
 
 
 ## the portrait of a line: the costume the speaker wears (wardrobe.gd), and the face the line or the scene asks for
@@ -456,8 +477,9 @@ func _dialogue(d: Dictionary, C) -> void:
 	if d["who"]:
 		text(d["who"], tx, y, "o7", 20, "#d0703c")
 		y += name_h
+	var em := false
 	for l in lines:
-		text(l, tx, y, body, 20, "#c9b4f2" if mind else ("#efe6dc" if d["who"] else "#cbbfcf"))
+		em = rich(l, tx, y, body, 20, "#c9b4f2" if mind else ("#efe6dc" if d["who"] else "#cbbfcf"), em)
 		y += 26
 	if ch:
 		y += 6

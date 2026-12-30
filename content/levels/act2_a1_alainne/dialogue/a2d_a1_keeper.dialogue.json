@@ -2,9 +2,13 @@
  "id": "a2d_a1_keeper",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ostet_07": {
+  "keeper": {
    "name": "Innkeeper",
    "portrait": false
+  },
+  "alex": {
+   "name": "Alex",
+   "character": "alex"
   }
  },
  "entry": [
@@ -34,9 +38,38 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "alex",
    "lines": [
-    "*[Placeholder: A traveller paid for his room with someone else's silver]*"
+    "Yo— good day. You see a guy with a locket? Silver? Probably looks shady?"
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "keeper",
+   "lines": [
+    "Room, board, and no questions before noon. You’ve had the first two."
+   ],
+   "next": "@end"
+  },
+  "n0_1": {
+   "speaker": "keeper",
+   "lines": [
+    "That’s a question."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "alex",
+   "lines": [
+    "It’s, like, *nearly* noon."
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "keeper",
+   "lines": [
+    "…Man by the stairs settled up in silver last night. Broken bits of chain. I weighed them, I didn’t ask.",
+    "He leaves when the coach does. And you owe me for a candle."
    ],
    "effects": [
     {
@@ -47,13 +80,7 @@
     }
    ],
    "next": "@end"
-  },
-  "n1": {
-   "speaker": "narrator",
-   "lines": [
-    "*[Placeholder: Room, board, and no questions before noon]*"
-   ],
-   "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

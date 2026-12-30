@@ -29,10 +29,10 @@ Look at one: `python tools/godot/preview.py act2_couronne_mist`. New scenes are 
 | 2.14 | `act2_alainne_inn` | The red moon; Project Seven; a torch on the horizon |
 | 2.15 | `act2_couronne_mist`, shack and slums | Looking into the boy's head; four memories; the knife and the deal; "We see you, Knight"; the run from the Mist |
 | 2.16 | same level, courtyard and forest | "Veraken, come with us"; outlasting Tulio (B02, 240 s or half his health); Kindred; the forest |
-| 2.17 | `act2_couronne_outskirts` | The street (fight); the barricade; holding the gate (fight); the spider and Warren; Gretta and Tulio; out |
+| 2.17 | `act2_couronne_outskirts` | The street (fight); the barricade; holding the gate (fight); the spider and Warren; Gretta and Tulio; the three meet (draft); out |
 
 ## Chapter Eleven: finished parts of two regions
-The regions themselves are still greyboxes. Tested on foot by the chapters in `tests/godot/test_godot.py`.
+The rooms are still the first dressing from approved kits; the words are complete, at least as drafts. Tested on foot, every quest, by `tests/godot/test_godot.py`.
 
 | Region | What is played |
 |---|---|
@@ -42,7 +42,7 @@ The regions themselves are still greyboxes. Tested on foot by the chapters in `t
 - The bandits' threats against the two are cut short on purpose; Alex reads their minds and the line "he paled at what they planned" says enough.
 - No gore: the red star flares, the screen goes dark, the leader is gone. The other six and he are fought as the approved encounter has it.
 - Couronne after the Mist is told over black until there is a picture of it.
-- **Not from the novel, so still to be written by the author:** the rest of both regions, among them the steps the outline asks for right after ("Ask Rainoc about the Mist", "Veraken hasn't eaten"), and all of S1.
+- **Not from the novel: drafts** ([DRAFT_LINES.md](DRAFT_LINES.md)): everything else in both regions, and all of S1. Every quest and conversation of the three regions is played on foot by the test.
 - Missing art besides the list below: Case (CH-041); Imperial soldiers and an acolyte with two chains (A12); bandits (A11); Rose kneeling by Alex; Evan sitting and drawing in the dirt.
 
 ## What was decided on the way, and why
@@ -55,7 +55,7 @@ Reversible, and listed so the author can object.
 - **2.12 stays a cinematic** (approved). Rainoc is "Warlock" in the box until he gives his name; the summoner is never named.
 - **2.15: the call comes in the street,** where the novel has it, not in the shack. The memory cannot be stopped once it starts, as planned; skipping it gives the same result.
 - **2.16: Tulio's six men stand round the duel and do not fight.** The approved encounter is a duel. Deaths happen under a flash or off the picture.
-- **2.17: Sophetia is the witness** (D10). The novel tells it from Gretta's side and does not show how the three meet, so she arrives without a word. A child's death on Gretta's way is left out.
+- **2.17: Sophetia is the witness** (D10). The novel tells it from Gretta's side and does not show how the three meet; that talk is a draft. A child's death on Gretta's way is left out.
 
 ## Missing art (a labelled box or stand-in is on screen until it exists)
 | What | Units | Request | Stand-in now |
@@ -86,13 +86,16 @@ Reversible, and listed so the author can object.
 
 Filled 2026-12-29: Tulio, his crew, his ship and the port from the sea ([record](TULIO_SHIP_INTEGRATION.md)).
 
-## For the author to decide
-1. **Conspicuousness** (2.08, E12): is the eye glow a mechanic anywhere, or does it stay in the dialogue?
-2. **B02's numbers** (2.16): 900 health, ended at half, or 240 seconds. The test shows it can be won, not that it feels right. Studio tab "Tuning".
-3. **The torch** (2.14): should sensing Evan become a compass on screen from here on (E6, E8)? Now it is a line.
-4. **Sophetia, Tulio and Gretta** (2.17): is a silent meeting right, or do you want to write the lines?
-5. **The spider** (2.17, B11): cinematic only, or also an optional fight later?
-6. **The regions' own words** (E1, A1, S1 and on): the novel covers only part of them. Will you write the camp talk and side quests, or should I propose lines marked as proposals?
-7. Tulio is "Captain Lisandro" in the box in 2.02 and "Tulio" from 2.07 on. Right?
+## The author's answers, 2026-12-30
+1. **The eye glow** (2.08, E12) is dialogue only for now. No conspicuousness mechanic.
+2. **Tulio's duel** (B02): 240 seconds or half his health is right.
+3. **The torch** (2.14): no compass for the moment.
+4. **2.17:** the three do speak when they meet. Drafted (`cine_a2_co_gate_meet`); the author adjusts it later.
+5. **The spider** (B11): a cutscene only, no optional fight.
+6. **The regions' own words:** drafted from context, marked as proposals. All of them in one page: [DRAFT_LINES.md](DRAFT_LINES.md).
+7. **Names:** "Captain Lisandro" in 2.02, "Tulio" from 2.07 on.
 
 Decided 2026-12-29: no title cards for now; Yarth is "A voice" until his name is given over the sigil, "Yarth" from then on.
+
+## Still open
+- The drafts themselves, among them the new titles "Eyes Closed", "Finders Keepers" and "From the Edges In" for the Rainoc, Case and Mays quests of E1.

@@ -36,6 +36,9 @@ What the tool takes care of, because it was done by hand for every scene before:
 - **Magick:** `draw` (smoke, glyph, web of light) and `lash` (a tendril) write the step `strokes`, drawn in code by the game (`design/rules/cinematics.md`).
 - **Sound:** `sfx`, `music`, `ambience` by the ids in `content/sounds`. Whispers are ambience.
 
+- **Words only:** `talk`, `barks` and `words` blocks give an existing conversation, place or quest its lines and leave conditions, choices' effects and rewards alone.
+  `draft` marks a proposal; `./shadows scene drafts` writes them all to `design/levels/act2/DRAFT_LINES.md` for the author to read.
+
 Things that went wrong once and are worth knowing:
 - After a scene that ends in black and changes the room, fade back in the same script: `[{"fade": {"to": 1, "duration": 0}}, {"go": ...}, {"wait": 0.3}, {"fade": {"to": 0, "duration": 0.8}}]`.
 - A memory stops the world while it plays, fades included: fade back before starting one.

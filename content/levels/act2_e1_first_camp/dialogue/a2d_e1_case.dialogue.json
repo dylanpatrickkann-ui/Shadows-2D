@@ -2,9 +2,13 @@
  "id": "a2d_e1_case",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "haven_officer": {
-   "name": "Case (stand-in)",
+  "case": {
+   "name": "Case",
    "portrait": false
+  },
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
   }
  },
  "entry": [
@@ -50,28 +54,49 @@
  ],
  "nodes": {
   "n0": {
-   "speaker": "narrator",
+   "speaker": "case",
    "lines": [
-    "*[Placeholder: A machine with a boring, useful job. Case is delighted, the way Alex would be]*"
+    "There she is! Aw, look at you. Who did this to you, huh?"
    ],
-   "effects": [
-    {
-     "quest": {
-      "quest": "act2_e1_q2",
-      "objective": "back"
-     }
-    }
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "case",
+   "lines": [
+    "Hey, Brewer. You like walks? Woods, birds, possible death?"
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
+   "speaker": "case",
+   "lines": [
+    "See something broken, put it back together and move on. That’s my whole philosophy. It’s also my whole job, so that worked out."
    ],
    "next": "@end"
   },
-  "n1": {
+  "n1_1": {
+   "speaker": "evan",
+   "lines": [
+    "You’re really selling it."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "case",
+   "lines": [
+    "I’m one drone short. She went dark about a mile out, and the captain says I can’t go stomping after her myself.",
+    "Something about being “essential.” I’ve never been so insulted."
+   ],
+   "next": "n1_3"
+  },
+  "n1_3": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Case lost a drone over the woods and would like it back]*"
+    "*He had a screwdriver behind one ear and another in his teeth. Evan knew a guy who did that.*"
    ],
    "choices": [
     {
-     "text": "*Take it on: Case quest*",
+     "text": "*I’ll find her.*",
      "next": "@end",
      "effects": [
       {
@@ -82,17 +107,69 @@
      ]
     },
     {
-     "text": "*Not now*",
+     "text": "*Maybe later.*",
      "next": "@end"
     }
    ]
   },
-  "n2": {
+  "n0_1": {
+   "speaker": "evan",
+   "lines": [
+    "Guys with crossbows. They thought it was a demon."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "case",
+   "lines": [
+    "She takes pictures of trees. That’s it. That’s her whole job.",
+    "See, the rotor’s fine. It’s just the coupler. Hold this. No, by the edge. By the *edge*."
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Case has something open on the bench and wants to talk about it]*"
+    "*He clicked his tongue when a part went home. Alex did that, too. Evan held it by the edge and looked at the ground for a while.*"
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "case",
+   "lines": [
+    "You okay?"
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "evan",
+   "lines": [
+    "Yeah. You just remind me of somebody."
+   ],
+   "next": "n0_6"
+  },
+  "n0_6": {
+   "speaker": "case",
+   "lines": [
+    "Handsome guy?"
+   ],
+   "next": "n0_7"
+  },
+  "n0_7": {
+   "speaker": "evan",
+   "lines": [
+    "Shut up."
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_e1_q2",
+      "objective": "back"
+     }
+    }
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

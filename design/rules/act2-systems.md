@@ -69,7 +69,7 @@ Sanctuary keeps it out. Mist creatures are kin to warlocks (above). Condition `{
   `devour_memory`: a short flash on Devour (proposal in the GDD, opt-in).
 - **Mind sweep**: hold V / left stick click. `minds: [{id, kind: human|warlock|repel, pos, effects}]`; `trails: [{id, points, effects}]`.
   Off in combat; a repelling mind pushes back.
-- **Stealth**: `stealth: {watchers: [{ref: "npc:id", turn_s | patrol}], hide: [areas], reset}`. Seen long enough: `on_spotted` runs and, with `reset`,
+- **Stealth**: `stealth: {watchers: [{ref: "npc:id", turn_s | patrol}], hide: [areas], reset, only}`. `only: "magick"` (Godot): they mind telekinesis in sight, not him. Seen long enough: `on_spotted` runs and, with `reset`,
   the hero is put back at the way in. Spotted by an enemy = a fight.
 - **Restraint**: from behind an unaware watcher, hold U. It lets go by itself at `limit_s`; it can never kill. Who was restrained stays down, also after a save is loaded.
 

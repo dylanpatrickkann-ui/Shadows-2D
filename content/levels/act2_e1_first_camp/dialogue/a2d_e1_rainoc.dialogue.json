@@ -2,8 +2,12 @@
  "id": "a2d_e1_rainoc",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "haven_warlock_coat": {
-   "name": "Rainoc (stand-in)",
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "rainoc": {
+   "name": "Rainoc",
    "portrait": false
   }
  },
@@ -61,9 +65,80 @@
  ],
  "nodes": {
   "n0": {
+   "speaker": "evan",
+   "lines": [
+    "Captain? That fog. The one that took Couronne."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "rainoc",
+   "lines": [
+    "You knew where the arrows would fall. How?"
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Operational security, he says, and says it kindly]*"
+    "*Rainoc stood with his face to the tree line. His eyes were closed. A bird landed on the branch he was facing, and he nodded as if it had reported in.*"
+   ],
+   "next": "n2_1"
+  },
+  "n0_1": {
+   "speaker": "rainoc",
+   "lines": [
+    "You want to know if it was ours."
+   ],
+   "next": "n0_2"
+  },
+  "n0_2": {
+   "speaker": "evan",
+   "lines": [
+    "I mean… was it?"
+   ],
+   "next": "n0_3"
+  },
+  "n0_3": {
+   "speaker": "rainoc",
+   "lines": [
+    "There are things I cannot discuss with you. Not yet. Operational security.",
+    "I know how that sounds. I would not insult you with a better excuse."
+   ],
+   "next": "n0_4"
+  },
+  "n0_4": {
+   "speaker": "narrator",
+   "lines": [
+    "*He said it kindly. It sounded a lot like a yes. It sounded a lot like a no.*"
+   ],
+   "next": "n0_5"
+  },
+  "n0_5": {
+   "speaker": "evan",
+   "lines": [
+    "Alex would’ve bugged you about it all night."
+   ],
+   "next": "n0_6"
+  },
+  "n0_6": {
+   "speaker": "rainoc",
+   "lines": [
+    "And you?"
+   ],
+   "next": "n0_7"
+  },
+  "n0_7": {
+   "speaker": "evan",
+   "lines": [
+    "I’m just glad somebody showed up."
+   ],
+   "next": "n0_8"
+  },
+  "n0_8": {
+   "speaker": "rainoc",
+   "lines": [
+    "Then see to the boy. He watched the pot for an hour and asked no one for a bowl."
    ],
    "effects": [
     {
@@ -71,14 +146,53 @@
       "quest": "act2_e1_q0",
       "objective": "ask"
      }
+    },
+    {
+     "objective": "Veraken hasn’t eaten."
     }
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n1_1": {
+   "speaker": "evan",
    "lines": [
-    "*[Placeholder: Read, wait, move: what he already does, on purpose this time]*"
+    "I don’t know. I saw it. Then I moved."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "rainoc",
+   "lines": [
+    "You saw, you were frightened, and then you moved. We will take out the middle part.",
+    "Case will throw pebbles at you. Do not be brave about it. Read, wait, move."
+   ],
+   "next": "n1_3"
+  },
+  "n1_3": {
+   "speaker": "evan",
+   "lines": [
+    "And after the pebbles?"
+   ],
+   "next": "n1_4"
+  },
+  "n1_4": {
+   "speaker": "rainoc",
+   "lines": [
+    "After the pebbles, you will do it blindfolded."
+   ],
+   "next": "n1_5"
+  },
+  "n1_5": {
+   "speaker": "evan",
+   "lines": [
+    "…You’re kidding."
+   ],
+   "next": "n1_6"
+  },
+  "n1_6": {
+   "speaker": "rainoc",
+   "lines": [
+    "Do I look like a man who thinks eyes are necessary?"
    ],
    "effects": [
     {
@@ -90,12 +204,13 @@
    ],
    "next": "@end"
   },
-  "n2": {
-   "speaker": "narrator",
+  "n2_1": {
+   "speaker": "rainoc",
    "lines": [
-    "*[Placeholder: Rainoc watches the tree line and has time for a question]*"
+    "You walk heavily on your left foot, Brewer. Something to work on. Something else, I mean."
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

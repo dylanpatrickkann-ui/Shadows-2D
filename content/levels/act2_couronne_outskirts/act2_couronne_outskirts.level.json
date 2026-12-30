@@ -982,6 +982,46 @@
      ]
     },
     {
+     "id": "meet",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1300,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "quest": {
+         "id": "act2_co_gate",
+         "state": "active"
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_co_gate",
+         "id": "spider",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_co_gate",
+         "id": "meet",
+         "done": false
+        }
+       }
+      ]
+     },
+     "effects": [
+      {
+       "cinematic": "cine_a2_co_gate_meet"
+      }
+     ]
+    },
+    {
      "id": "leave",
      "area": {
       "x": 1060,
@@ -1003,7 +1043,7 @@
        {
         "objective": {
          "quest": "act2_co_gate",
-         "id": "spider",
+         "id": "meet",
          "done": true
         }
        },

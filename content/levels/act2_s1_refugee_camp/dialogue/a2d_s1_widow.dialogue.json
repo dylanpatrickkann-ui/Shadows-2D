@@ -2,9 +2,13 @@
  "id": "a2d_s1_widow",
  "format": "shadows2d.dialogue/1",
  "speakers": {
-  "civ_ardenne_08": {
+  "refugee": {
    "name": "Refugee",
    "portrait": false
+  },
+  "sophetia": {
+   "name": "Sophetia",
+   "character": "sophetia"
   }
  },
  "entry": [
@@ -50,28 +54,49 @@
  ],
  "nodes": {
   "n0": {
+   "speaker": "sophetia",
+   "lines": [
+    "It’s done. He is lying down. They all are. I straightened his collar."
+   ],
+   "next": "n0_1"
+  },
+  "n1": {
+   "speaker": "refugee",
+   "lines": [
+    "You’re going back in there? Then I want to ask you something, and I want you not to be kind about it.",
+    "My husband died on Tanner’s Row. I closed his eyes. And a man told me this morning that he saw him by the cathedral. Walking."
+   ],
+   "next": "n1_1"
+  },
+  "n2": {
    "speaker": "narrator",
    "lines": [
-    "*[Placeholder: Now they can mourn]*"
-   ],
-   "effects": [
-    {
-     "quest": {
-      "quest": "act2_s1_q5",
-      "objective": "back"
-     }
-    }
+    "*She had half a ration. She broke it and gave half of that away without looking to see who took it.*"
    ],
    "next": "@end"
   },
-  "n1": {
-   "speaker": "narrator",
+  "n1_1": {
+   "speaker": "sophetia",
    "lines": [
-    "*[Placeholder: Her husband died in the city. Someone has seen him walking]*"
+    "…I’m sorry. Yes. It is possible."
+   ],
+   "next": "n1_2"
+  },
+  "n1_2": {
+   "speaker": "refugee",
+   "lines": [
+    "Is it him?"
+   ],
+   "next": "n1_3"
+  },
+  "n1_3": {
+   "speaker": "sophetia",
+   "lines": [
+    "No. It is only someone using what he left behind."
    ],
    "choices": [
     {
-     "text": "*Take it on: The Corpse Taker*",
+     "text": "*I will put an end to it.*",
      "next": "@end",
      "effects": [
       {
@@ -82,17 +107,27 @@
      ]
     },
     {
-     "text": "*Not now*",
+     "text": "*Give me a little time.*",
      "next": "@end"
     }
    ]
   },
-  "n2": {
-   "speaker": "narrator",
+  "n0_1": {
+   "speaker": "refugee",
    "lines": [
-    "*[Placeholder: Half a ration, and she gives half of that away]*"
+    "He never could keep it straight.",
+    "Thank you. I can cry now, I think. I couldn’t while he was walking about."
+   ],
+   "effects": [
+    {
+     "quest": {
+      "quest": "act2_s1_q5",
+      "objective": "back"
+     }
+    }
    ],
    "next": "@end"
   }
- }
+ },
+ "notes": "[P] Draft for the author, not from the manuscript."
 }

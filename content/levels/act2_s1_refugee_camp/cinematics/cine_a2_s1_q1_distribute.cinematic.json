@@ -1,28 +1,171 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_s1_q1_distribute",
- "title": "S1: Enough for everyone",
+ "title": "S1.q1: enough for everyone",
  "room": "s1_camp",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_s1_q1_distribute",
  "actors": {
-  "hero": {
+  "sophetia": {
    "ref": "hero"
+  },
+  "tulio": {
+   "ref": "npc",
+   "npc": "s1_tulio"
+  },
+  "gretta": {
+   "ref": "npc",
+   "npc": "s1_gretta"
+  },
+  "org": {
+   "ref": "npc",
+   "npc": "s1_organiser"
+  }
+ },
+ "poses": {
+  "tulio_talk0": {
+   "atlas": "tulio",
+   "frames": [
+    "tulio__talk0"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
-  }
- ],
- "outro": [
+   "place": {
+    "actor": "sophetia",
+    "x": 520,
+    "y": 300,
+    "face": "left"
+   }
+  },
   {
-   "hold": 0.3
+   "place": {
+    "actor": "org",
+    "x": 440,
+    "y": 290,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "gretta",
+    "x": 360,
+    "y": 296,
+    "face": "left"
+   }
+  },
+  {
+   "place": {
+    "actor": "tulio",
+    "x": 600,
+    "y": 290,
+    "face": "left"
+   }
+  },
+  {
+   "shot": {
+    "x": 460,
+    "y": 240,
+    "h": 60,
+    "zoom": 1.5,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.2
+   }
+  },
+  {
+   "hold": 0.8
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "focus_between": {
+     "actors": [
+      "sophetia",
+      "org"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n05": [
+   {
+    "focus": {
+     "actor": "tulio",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "face": {
+     "actor": "tulio",
+     "dir": "right"
+    }
+   },
+   {
+    "pose": {
+     "actor": "tulio",
+     "pose": "tulio_talk0"
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n06": [
+   {
+    "focus": {
+     "actor": "sophetia",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "face": {
+     "actor": "sophetia",
+     "dir": "right"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n08": [
+   {
+    "focus": {
+     "actor": "gretta",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ]
+ },
+ "outro": [],
  "end": [
   {
    "quest": {
@@ -31,6 +174,5 @@
    }
   }
  ],
- "dialogue": "a2d_s1_q1_distribute",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing. Needs: distribution tableau; wagons leaving."
+ "notes": ""
 }

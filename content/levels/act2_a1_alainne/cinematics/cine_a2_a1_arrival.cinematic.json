@@ -1,28 +1,197 @@
 {
  "format": "shadows2d.cinematic/1",
  "id": "cine_a2_a1_arrival",
- "title": "A1: arrival",
+ "title": "A1: that is real money",
  "room": "a1_room",
- "portraits": false,
  "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_a1_arrival",
  "actors": {
-  "hero": {
+  "alex": {
    "ref": "hero"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "a1_rose"
+  }
+ },
+ "poses": {
+  "alex_startled": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__startled"
+   ],
+   "shadow": true
+  },
+  "alex_listen": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__listen"
+   ],
+   "shadow": true
+  },
+  "alex_accuse": {
+   "atlas": "alex_fpw",
+   "frames": [
+    "alex_fpw__accuse"
+   ],
+   "shadow": true,
+   "mirror": true
   }
  },
  "intro": [
   {
-   "letterbox": true
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
   },
   {
-   "hold": 0.4
-  }
- ],
- "outro": [
+   "place": {
+    "actor": "alex",
+    "x": 320,
+    "y": 300,
+    "face": "left"
+   }
+  },
   {
-   "hold": 0.3
+   "place": {
+    "actor": "rose",
+    "x": 230,
+    "y": 288,
+    "face": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 270,
+    "y": 250,
+    "h": 50,
+    "zoom": 1.8,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.2
+   }
+  },
+  {
+   "sfx": {
+    "id": "table_thump"
+   }
+  },
+  {
+   "hold": 0.5
   }
  ],
+ "cues": {
+  "n02": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_startled"
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n03": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   }
+  ],
+  "n04": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_listen"
+    }
+   }
+  ],
+  "n07": [
+   {
+    "focus": {
+     "actor": "rose",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n08": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_accuse"
+    }
+   }
+  ],
+  "n09": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": null
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n10": [
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "rose"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ]
+ },
+ "outro": [],
  "end": [
   {
    "set_flag": "act2_a1_arrived"
@@ -34,6 +203,10 @@
    }
   }
  ],
- "dialogue": "a2d_a1_arrival",
- "_notes": "SCAFFOLD: letterbox and placeholder text only. Staging, poses and final lines are missing."
+ "release": {
+  "x": 300,
+  "y": 300,
+  "face": "left"
+ },
+ "notes": ""
 }
