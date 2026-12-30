@@ -2,13 +2,13 @@
 
 Region: unassigned · order: 7.08 · engine key: `act2_alainne_inn` · master: `content/levels/act2_alainne_inn/act2_alainne_inn.level.json`
 
-Party: alex · start: ai_room · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of 2.14, 1 rooms, 1 quests; placeholder text and stand-ins; needs in design/levels/act2/
+Party: alex · start: ai_room · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-29: finished scenes of 2.14, 1 room; missing: Rose asleep, Yarth; author review pending; design/levels/act2/FINISHED.md
 
 **Summary:** A red moon, a feverish pilot, and the truth about Project Seven.
 
 **Goal:** Sit with her.
 
-Design docs: `design/levels/act2/2_14_alainne_inn.md`
+Design docs: —
 
 Preview: `ai_context/previews/scenes/act2_alainne_inn.webp` (all rooms); per room `ai_context/previews/rooms/act2_alainne_inn__<room>.webp`
 
@@ -16,35 +16,39 @@ Preview: `ai_context/previews/scenes/act2_alainne_inn.webp` (all rooms); per roo
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `ai_room` | Alainne: inn room, night | 700×360 | rose |  | 12/3 |  |  |
+| `ai_room` | Alainne: inn room, night | 700×360 | rose_fpw |  | 18/4 |  |  |
 
 
-## Runtime art loaded for this level (12.75 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (20.1 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
-| `art/atlases/prototype/imp_set_civic_kit_atlas.webp` | 3887×984 | 4.0 | not_recorded |
+| `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 4.78 | not_recorded |
+| `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
+| `art/atlases/prototype/imp_lighting_kit_atlas.webp` | 2540×381 | 0.69 | not_recorded |
 | `art/atlases/prototype/imp_set_interior_kit_atlas.webp` | 3793×809 | 2.55 | not_recorded |
 | `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 3909×1144 | 4.11 | not_recorded |
-| `art/atlases/prototype/imp_set_trades_kit_atlas.webp` | 3838×803 | 2.1 | not_recorded |
+| `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 4081×1919 | 5.3 | not_recorded |
 
 
 ## Environment kits
 
 | atlas | frames | preview |
 |---|---|---|
-| `art/atlases/prototype/imp_set_civic_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_set_civic_kit_atlas.webp` |
+| `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
+| `art/atlases/prototype/imp_lighting_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_lighting_kit_atlas.webp` |
 | `art/atlases/prototype/imp_set_interior_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_interior_kit_atlas.webp` |
 | `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_set_structure_kit_atlas.webp` |
-| `art/atlases/prototype/imp_set_trades_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_trades_kit_atlas.webp` |
+| `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 42 | `ai_context/previews/environments/tulio_ship_rooms_atlas.webp` |
 
 ## Dialogue
 
 | id | nodes | lines | speakers | sets flags |
 |---|---|---|---|---|
 | `a2d_ai_arrival` | 1 | 1 | narrator |  |
-| `a2d_ai_rose` | 2 | 3 | narrator |  |
-| `a2d_ai_yarth` | 2 | 2 | narrator |  |
+| `a2d_ai_night_seven` | 33 | 39 | alex, narrator, rose, yarth_mind |  |
+| `a2d_ai_night_torch` | 4 | 4 | alex_mind, narrator |  |
+| `a2d_ai_night_window` | 4 | 5 | alex, narrator |  |
 
 
 ## Characters (packs in `ai_context/characters/`)

@@ -2,53 +2,13 @@
 
 `act2_couronne_outskirts` · [← all levels](../README.md) · [scene notes](../../scenes/act2_couronne_outskirts.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158187351)** (4.5 MB, until 28 Jan 2027)
-
-<a id="act2-couronne-outskirts-co-gate"></a>
-
-## The outer gate
-
-Room `co_gate` · changed 29 Dec 2026
-
-On arrival
-
-![The outer gate, On arrival](../thumbs/act2_couronne_outskirts/co_gate.webp)
-
-<details><summary>Whole room</summary>
-
-![The outer gate, whole room](../../previews/rooms/act2_couronne_outskirts__co_gate.webp)
-
-</details>
-
-<a id="act2-couronne-outskirts-co-gate-encounter-co-gate-hold"></a>
-
-### co_gate_hold (beyond_crawler)
-
-Encounter `co_gate_hold` · changed 29 Dec 2026
-
-Encounter
-
-![co_gate_hold (beyond_crawler), Encounter](../thumbs/act2_couronne_outskirts/encounter--co_gate_hold.webp)
-
-<a id="act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-spider"></a>
-
-### 2.17: The child-faced thing
-
-Cinematic `cine_a2_co_gate_spider` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![2.17: The child-faced thing, Cinematic 1/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--1.webp)
-
-Cinematic 2/2
-
-![2.17: The child-faced thing, Cinematic 2/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--2.webp)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18212317830)** (5.4 MB, until 29 Jan 2027)
 
 <a id="act2-couronne-outskirts-co-streets"></a>
 
 ## Falling back
 
-Room `co_streets` · changed 26 Dec 2026
+Room `co_streets` · changed 30 Dec 2026
 
 On arrival
 
@@ -72,14 +32,94 @@ Encounter
 
 <a id="act2-couronne-outskirts-co-streets-cinematic-cine-a2-co-arrival"></a>
 
-### 2.17: arrival
+### 2.17: the realm of madness
 
-Cinematic `cine_a2_co_arrival` · changed 26 Dec 2026
+Cinematic `cine_a2_co_arrival` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![2.17: the realm of madness, Cinematic 1/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_arrival--1.webp)
+
+Cinematic 2/3
+
+![2.17: the realm of madness, Cinematic 2/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_arrival--2.webp)
+
+Cinematic 3/3
+
+![2.17: the realm of madness, Cinematic 3/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_arrival--3.webp)
+
+<a id="act2-couronne-outskirts-co-gate"></a>
+
+## The outer gate
+
+Room `co_gate` · changed 30 Dec 2026
+
+On arrival
+
+![The outer gate, On arrival](../thumbs/act2_couronne_outskirts/co_gate.webp)
+
+<details><summary>Whole room</summary>
+
+![The outer gate, whole room](../../previews/rooms/act2_couronne_outskirts__co_gate.webp)
+
+</details>
+
+<a id="act2-couronne-outskirts-co-gate-encounter-co-gate-hold"></a>
+
+### co_gate_hold (beyond_crawler)
+
+Encounter `co_gate_hold` · changed 29 Dec 2026
+
+Encounter
+
+![co_gate_hold (beyond_crawler), Encounter](../thumbs/act2_couronne_outskirts/encounter--co_gate_hold.webp)
+
+<a id="act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-leave"></a>
+
+### 2.17: out of Couronne
+
+Cinematic `cine_a2_co_gate_leave` · changed 30 Dec 2026
 
 Cinematic 1/2
 
-![2.17: arrival, Cinematic 1/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_arrival--1.webp)
+![2.17: out of Couronne, Cinematic 1/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_leave--1.webp)
 
 Cinematic 2/2
 
-![2.17: arrival, Cinematic 2/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_arrival--2.webp)
+![2.17: out of Couronne, Cinematic 2/2](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_leave--2.webp)
+
+<a id="act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-line"></a>
+
+### 2.17: make haste
+
+Cinematic `cine_a2_co_gate_line` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![2.17: make haste, Cinematic 1/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_line--1.webp)
+
+Cinematic 2/3
+
+![2.17: make haste, Cinematic 2/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_line--2.webp)
+
+Cinematic 3/3
+
+![2.17: make haste, Cinematic 3/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_line--3.webp)
+
+<a id="act2-couronne-outskirts-co-gate-cinematic-cine-a2-co-gate-spider"></a>
+
+### 2.17: I will hold it
+
+Cinematic `cine_a2_co_gate_spider` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![2.17: I will hold it, Cinematic 1/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--1.webp)
+
+Cinematic 2/3
+
+![2.17: I will hold it, Cinematic 2/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--2.webp)
+
+Cinematic 3/3
+
+![2.17: I will hold it, Cinematic 3/3](../thumbs/act2_couronne_outskirts/cinematic--cine_a2_co_gate_spider--3.webp)

@@ -2,13 +2,13 @@
 
 Region: unassigned · order: 7.04 · engine key: `act2_tulio_ship_escape` · master: `content/levels/act2_tulio_ship_escape/act2_tulio_ship_escape.level.json`
 
-Party: evan · start: ts_cell · tracker: type=level, written=yes, art_requested=yes, art_in=yes, integrated=yes, tested=2026-12-29: approved ship art staged in Godot, 5 rooms; placeholder text; author review pending; design/levels/act2/TULIO_SHIP_INTEGRATION.md
+Party: evan · start: ts_cell · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-29: finished scenes of 2.07, 5 rooms: approved ship art, manuscript dialogue; author review pending; design/levels/act2/FINISHED.md
 
-**Summary:** Evan paints with smoke, sees trouble before it happens, finds Emera, bluffs a bomb and cuts the rope.
+**Summary:** Evan paints with smoke, talks a plan over with Emera mind to mind, sneaks past boards that have not broken yet, bluffs a bomb and cuts the tow rope.
 
 **Goal:** Get to Emera.
 
-Design docs: `design/levels/act2/2_07_tulio_ship_escape.md`
+Design docs: —
 
 Preview: `ai_context/previews/scenes/act2_tulio_ship_escape.webp` (all rooms); per room `ai_context/previews/rooms/act2_tulio_ship_escape__<room>.webp`
 
@@ -18,17 +18,20 @@ Preview: `ai_context/previews/scenes/act2_tulio_ship_escape.webp` (all rooms); p
 |---|---|---|---|---|---|---|---|
 | `ts_cell` | Below decks: the cell | 760×360 |  | ts_hold | 25/3 |  |  |
 | `ts_hold` | Below decks: the hold | 1300×360 | crew_drunk | ts_cell, ts_emcell, ts_deck | 49/1 |  |  |
-| `ts_emcell` | The nicer cell | 760×360 | emera | ts_hold | 19/0 |  |  |
+| `ts_emcell` | The nicer cell | 760×360 | emera | ts_hold | 19/1 |  |  |
 | `ts_deck` | On deck | 1300×360 | tulio, crew_bosun, crew_ginger, crew_grey, crew_shaved, crew_dark, emera, emera |  | 42/4 |  |  |
 | `ts_shore` | The shore | 1113×371 | tulio, sophetia, crew_old |  | 42/1 | cinematic | `art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png` |
 
 
-## Runtime art loaded for this level (26.54 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (35.97 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
 | `art/atlases/prototype/blue_rose_hd_atlas.webp` | 3862×1147 | 2.85 | not_recorded |
+| `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 3.02 | not_recorded |
+| `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 1.62 | not_recorded |
 | `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 3.28 | not_recorded |
+| `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 4.78 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_fx_kit_atlas.webp` | 4060×770 | 2.13 | not_recorded |
 | `art/atlases/prototype/imp_lighting_kit_atlas.webp` | 2540×381 | 0.69 | not_recorded |
@@ -60,13 +63,15 @@ Cinematic rooms (extra, decoded only while shown): `ts_shore` +4.48 MB
 
 | id | nodes | lines | speakers | sets flags |
 |---|---|---|---|---|
-| `a2d_ts_arrival` | 1 | 1 | narrator |  |
+| `a2d_ts_arrival` | 2 | 2 | narrator |  |
 | `a2d_ts_drunk` | 1 | 1 | narrator |  |
-| `a2d_ts_emera` | 2 | 3 | narrator |  |
-| `a2d_ts_escape_aground` | 1 | 2 | narrator |  |
-| `a2d_ts_escape_bluff` | 1 | 2 | narrator |  |
-| `a2d_ts_escape_sight` | 1 | 1 | narrator |  |
-| `a2d_ts_tulio` | 1 | 1 | narrator |  |
+| `a2d_ts_escape_aground` | 3 | 3 | hero, narrator |  |
+| `a2d_ts_escape_bluff` | 9 | 12 | emera, hand, hero |  |
+| `a2d_ts_escape_mind` | 21 | 24 | emera_mind, evan_mind, narrator |  |
+| `a2d_ts_escape_plan` | 3 | 3 | emera_mind, evan_mind |  |
+| `a2d_ts_escape_sight` | 4 | 4 | narrator |  |
+| `a2d_ts_escape_smoke` | 4 | 4 | guard, narrator |  |
+| `a2d_ts_escape_wheel` | 2 | 3 | narrator, tulio |  |
 
 
 ## Characters (packs in `ai_context/characters/`)

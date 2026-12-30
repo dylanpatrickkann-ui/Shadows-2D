@@ -2,7 +2,7 @@
 
 `act2_s5_monte` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s5_monte.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52550951039/artifacts/18158941024)** (9.2 MB, until 28 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52680988671/artifacts/18212362546)** (9.2 MB, until 29 Jan 2027)
 
 <a id="act2-s5-monte-s5-quarters"></a>
 
