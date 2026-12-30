@@ -17,62 +17,45 @@
   }
  },
  "poses": {
-  "rose_winded": {
-   "atlas": "rose_fpw",
+  "rose_idle": {
+   "atlas": "rose_av",
    "frames": [
-    "rose_fpw__winded"
+    "rose_av__idle"
    ],
    "shadow": true
   },
-  "rose_fall": {
-   "atlas": "rose_fpw",
+  "rose_stumble": {
+   "atlas": "rose_av",
    "frames": [
-    "rose_fpw__fall"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
-  "alex_reach_back": {
-   "atlas": "alex_fps",
-   "frames": [
-    "alex_fps__reach_back"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
-  "alex_alarm": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__alarm"
+    "rose_av__stumble"
    ],
    "shadow": true
   },
-  "alex_startled": {
-   "atlas": "alex_fpw",
+  "alex_stairs0": {
+   "atlas": "alex_rose_av",
    "frames": [
-    "alex_fpw__startled"
+    "alex_rose_av__stairs0"
    ],
    "shadow": true
   },
-  "alex_stand": {
-   "atlas": "alex_fpw",
+  "alex_stairs1": {
+   "atlas": "alex_rose_av",
    "frames": [
-    "alex_fpw__stand"
+    "alex_rose_av__stairs1"
    ],
    "shadow": true
   },
-  "rose_reassure": {
-   "atlas": "rose_fpw",
+  "alex_stairs2": {
+   "atlas": "alex_rose_av",
    "frames": [
-    "rose_fpw__reassure"
+    "alex_rose_av__stairs2"
    ],
-   "shadow": true,
-   "mirror": true
+   "shadow": true
   },
-  "alex_listen": {
-   "atlas": "alex_fpw",
+  "alex_stairs3": {
+   "atlas": "alex_rose_av",
    "frames": [
-    "alex_fpw__listen"
+    "alex_rose_av__stairs3"
    ],
    "shadow": true
   }
@@ -81,23 +64,23 @@
   {
    "place": {
     "actor": "alex",
-    "x": 660,
-    "y": 282,
+    "x": 322,
+    "y": 220,
     "face": "right"
    }
   },
   {
    "place": {
     "actor": "rose",
-    "x": 690,
-    "y": 276,
+    "x": 344,
+    "y": 214,
     "face": "right"
    }
   },
   {
    "pose": {
     "actor": "rose",
-    "pose": null
+    "pose": "rose_idle"
    }
   },
   {
@@ -127,7 +110,7 @@
    {
     "pose": {
      "actor": "rose",
-     "pose": "rose_winded"
+     "pose": "rose_stumble"
     }
    }
   ],
@@ -139,40 +122,49 @@
     }
    },
    {
-    "pose": {
-     "actor": "rose",
-     "pose": null
+    "fade": {
+     "to": 1,
+     "duration": 0.3
     }
    },
    {
-    "effects": [
-     {
-      "npc_anim": {
-       "id": "av_rose",
-       "anim": "walk"
-      }
-     }
-    ]
+    "hide": {
+     "actor": "rose"
+    }
    },
    {
-    "move": {
-     "actor": "rose",
-     "x": 712,
-     "y": 262,
-     "t": 0.65,
-     "ease": "linear",
+    "place": {
+     "actor": "alex",
+     "x": 346,
+     "y": 207,
+     "h": 12,
      "face": "right"
     }
    },
    {
-    "effects": [
-     {
-      "npc_anim": {
-       "id": "av_rose",
-       "anim": "idle"
-      }
-     }
-    ]
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stairs0"
+    }
+   },
+   {
+    "shot": {
+     "x": 350,
+     "y": 200,
+     "h": 46,
+     "zoom": 2.7,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.3
+    }
+   },
+   {
+    "hold": 0.7
    },
    {
     "sfx": {
@@ -181,8 +173,8 @@
    },
    {
     "pose": {
-     "actor": "rose",
-     "pose": "rose_fall"
+     "actor": "alex",
+     "pose": "alex_stairs1"
     }
    },
    {
@@ -192,13 +184,7 @@
     }
    },
    {
-    "pose": {
-     "actor": "alex",
-     "pose": "alex_reach_back"
-    }
-   },
-   {
-    "hold": 0.15
+    "hold": 0.25
    },
    {
     "sfx": {
@@ -206,89 +192,47 @@
     }
    },
    {
-    "pose": {
-     "actor": "alex",
-     "pose": "alex_alarm"
-    }
-   },
-   {
     "strokes": {
      "at": {
-      "x": 660,
-      "y": 282,
-      "h": 34
+      "x": 346,
+      "y": 207,
+      "h": 52
      },
      "lines": [
       [
        [
-        0.0,
-        0.0
+        -7,
+        0
        ],
        [
-        6.8,
-        8.1
+        -4,
+        2
        ],
        [
-        10.5,
-        10.7
+        -1,
+        1
        ],
        [
-        11.1,
-        7.7
+        2,
+        -1
        ],
        [
-        11.0,
-        3.4
+        5,
+        1
        ],
        [
-        12.6,
-        2.2
-       ],
-       [
-        16.6,
-        5.5
-       ],
-       [
-        22.0,
-        11.1
-       ],
-       [
-        26.8,
-        15.6
-       ],
-       [
-        30.0,
-        17.3
-       ],
-       [
-        32.0,
-        16.8
-       ],
-       [
-        34.1,
-        16.4
-       ],
-       [
-        37.0,
-        17.6
-       ],
-       [
-        40.6,
-        19.9
-       ],
-       [
-        44.0,
-        22.0
+        8,
+        0
        ]
       ]
      ],
+     "t": 0.15,
+     "hold": 1.5,
+     "fade": 0.4,
      "taper": true,
      "sway": 1.2,
-     "width": 3.4,
-     "t": 0.18,
-     "hold": 1.1,
-     "fade": 0.5,
-     "depth": 283
+     "width": 3,
+     "depth": 240
     }
    },
    {
@@ -296,51 +240,30 @@
    },
    {
     "pose": {
-     "actor": "rose",
-     "pose": "rose_winded"
+     "actor": "alex",
+     "pose": "alex_stairs2"
     }
    },
    {
-    "hold": 0.8
+    "hold": 0.9
    }
   ],
   "n04": [
    {
-    "face": {
-     "actor": "alex",
-     "dir": "left"
-    }
-   },
-   {
-    "pose": {
-     "actor": "alex",
-     "pose": "alex_startled"
-    }
-   },
-   {
-    "hold": 0.4
+    "hold": 0.5
    }
   ],
   "n05": [
    {
-    "face": {
-     "actor": "alex",
-     "dir": "right"
-    }
-   },
-   {
     "pose": {
      "actor": "alex",
-     "pose": "alex_stand"
+     "pose": "alex_stairs3"
     }
    },
    {
-    "focus_between": {
-     "actors": [
-      "alex",
-      "rose"
-     ],
-     "h": 32,
+    "focus": {
+     "actor": "alex",
+     "h": 44,
      "zoom": 3,
      "frame_y": 0.4,
      "move": 0
@@ -349,16 +272,7 @@
   ],
   "n06": [
    {
-    "pose": {
-     "actor": "rose",
-     "pose": "rose_reassure"
-    }
-   },
-   {
-    "face": {
-     "actor": "rose",
-     "dir": "left"
-    }
+    "hold": 0.2
    }
   ]
  },
@@ -366,7 +280,7 @@
   {
    "pose": {
     "actor": "alex",
-    "pose": "alex_listen"
+    "pose": "alex_stairs2"
    }
   },
   {

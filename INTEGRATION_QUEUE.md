@@ -9,6 +9,14 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Act II, seven approved batches: Yarth, Gretta, debrief, chamber, rescue, Alainne, Rainoc (2026-12-30)
+
+- Status: in_progress (processed, staged in Godot and tested; author review pending).
+- Source: `Act_II_Approved_Art_Claude_Handoff.zip`, filed in `art/source/act2_approved_2026_12_30/` (72 boards, checksums in `SHA256SUMS.txt`).
+- Record: `design/levels/act2/APPROVED_ART_INTEGRATION.md`; per board `art/sheets/act2_approved/INVENTORY.csv`.
+- Open: which clothes Alex wears in Act II; scenes for the pickpocket, the strength drawings and Rainoc's ritual.
+- Done when: the author has played 2.03 to 2.08, 2.12 and 2.17 and answered the three questions in the record.
+
 ### Act II prelude, finished scenes 2.07 to 2.17 (2026-12-29)
 
 - Status: in_progress (seven levels playable to the end with the manuscript's words, tested; author review pending; no art approved here).

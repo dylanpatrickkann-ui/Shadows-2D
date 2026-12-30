@@ -36,12 +36,8 @@ Ordered by how many levels each item unblocks.
 
 | Who | Levels | Existing request | In the repo |
 |---|---|---|---|
-| Rainoc | 5 | CH-039, PT-003, PR-009 (sabre, knives) | nothing; `haven_warlock_coat` is a Haven extra, not him |
 | Case | 5 | CH-041, PT-003 | nothing; `haven_officer` is a Haven extra, not him |
 | Mays | 5 | CH-040, PT-003 | nothing; `haven_red_eyed_guard` is a Haven extra, not him |
-| Yarth | 5 | CH-037 (crow), PT-004 | nothing; keep him distinct from the ambient crow (package A09) |
-| Tulio | 5 | CH-035, PT-002 | narrative sheet and six portraits (2026-12-29); combat drawings for B02 still missing |
-| Gretta | 5 | CH-036, PT-002, PR-002 (axe) | utility data only (`content/characters/gretta.char.json`); no sheet |
 | Relay sentry | 1 | package A12 | nothing; an Ostet resident stands in |
 | Sergeant | 1 | NPC-009 | nothing |
 | Captain Monte | 1 | NPC-009 | nothing |

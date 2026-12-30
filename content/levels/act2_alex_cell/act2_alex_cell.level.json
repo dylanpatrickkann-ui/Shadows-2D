@@ -155,15 +155,14 @@
    "npcs": [
     {
      "id": "ac_gretta",
-     "character": "civ_ardenne_08",
-     "name": "Gretta (stand-in)",
+     "character": "gretta",
+     "name": "Gretta",
      "pos": {
       "x": 280,
       "y": 256
      },
      "facing": "right",
-     "anim": "idle",
-     "notes": "STAND-IN: Gretta has no approved sheet (CH-036, PT-002, PR-002 her axe)."
+     "anim": "idle"
     },
     {
      "id": "ac_pastor",
@@ -255,13 +254,12 @@
    },
    "background": [
     {
-     "sprite": "he_subject_room_plate",
-     "atlas": "hospital_escape_kit_atlas",
+     "sprite": "ac_plate",
      "pos": {
       "x": 0,
       "y": 242.5
      },
-     "notes": "painted plate 426x240 engine px; wall 163 px, floor depth 77 px"
+     "notes": "AC-01, approved 2026-12-30: 426x240 engine px; wall 163 px, floor depth 77 px"
     }
    ],
    "colliders": [
@@ -289,7 +287,13 @@
     }
    },
    "lighting": {
-    "ambient": "#767b8e",
+    "ambient": "#a9afc0",
+    "influence": {
+     "background": 0,
+     "characters": 0.8,
+     "props": 0.7,
+     "foreground": 0
+    },
     "sources": [
      {
       "id": "ceiling_a",
@@ -298,7 +302,7 @@
        "y": 210.45,
        "h": 95.45
       },
-      "radius": 115.91,
+      "radius": 130,
       "color": "#e8f0ff",
       "intensity": 0.5,
       "falloff": "smooth"
@@ -306,41 +310,156 @@
      {
       "id": "door_gap",
       "at": {
-       "x": 160.91,
-       "y": 192.73,
-       "h": 1.36
+       "x": 165,
+       "y": 194,
+       "h": 1.4
       },
-      "radius": 27.27,
-      "color": "#9fd8ff",
+      "radius": 27,
+      "color": "#ffd7a0",
       "intensity": 0.25,
       "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT. The approved plate is already dim; the right corner stays dark: it is the way out."
+    "notes": "DRAFT. The approved picture has its own light; this only seats the people in it."
    },
    "props": [
     {
+     "id": "ac_sink",
+     "sprite": "ac_sink",
+     "pos": {
+      "x": 68,
+      "y": 193
+     },
+     "elev": 6.8,
+     "scale": 0.9,
+     "solid": false
+    },
+    {
+     "id": "ac_glass",
+     "sprite": "ac_mirror",
+     "pos": {
+      "x": 68,
+      "y": 192
+     },
+     "elev": 34.1,
+     "scale": 0.82,
+     "depth_offset": 0,
+     "sort_offset": -4,
+     "solid": false
+    },
+    {
+     "id": "ac_glass_alex",
+     "sprite": "ac_mirror_alex",
+     "pos": {
+      "x": 68,
+      "y": 192
+     },
+     "elev": 34.1,
+     "scale": 0.82,
+     "depth_offset": 0,
+     "sort_offset": -3,
+     "hidden": true,
+     "solid": false
+    },
+    {
+     "id": "ac_glass_antlers",
+     "sprite": "ac_mirror_antlers",
+     "pos": {
+      "x": 68,
+      "y": 192
+     },
+     "elev": 34.1,
+     "scale": 0.82,
+     "depth_offset": 0,
+     "sort_offset": -3,
+     "hidden": true,
+     "solid": false
+    },
+    {
+     "id": "ac_glass_wolf",
+     "sprite": "ac_mirror_wolf",
+     "pos": {
+      "x": 68,
+      "y": 192
+     },
+     "elev": 34.1,
+     "scale": 0.82,
+     "depth_offset": 0,
+     "sort_offset": -3,
+     "hidden": true,
+     "solid": false
+    },
+    {
+     "id": "ac_glass_fading",
+     "sprite": "ac_mirror_fading",
+     "pos": {
+      "x": 68,
+      "y": 192
+     },
+     "elev": 34.1,
+     "scale": 0.82,
+     "depth_offset": 0,
+     "sort_offset": -3,
+     "hidden": true,
+     "solid": false
+    },
+    {
+     "id": "ac_soap_bar",
+     "sprite": "ac_soap",
+     "pos": {
+      "x": 76,
+      "y": 197
+     },
+     "elev": 25.9,
+     "if": {
+      "objective": {
+       "quest": "act2_ac_crow",
+       "id": "soap",
+       "done": false
+      }
+     },
+     "solid": false
+    },
+    {
      "id": "ac_bed",
-     "sprite": "he_bed",
-     "atlas": "hospital_escape_kit_atlas",
+     "sprite": "ac_bed",
      "pos": {
       "x": 222,
-      "y": 203
+      "y": 204
      },
      "solid": true,
      "footprint": {
-      "x": 192,
+      "x": 194,
       "y": 197,
-      "w": 60,
+      "w": 56,
       "h": 8
      },
      "height": 12.27
     },
     {
+     "id": "ac_chair",
+     "sprite": "ac_chair",
+     "pos": {
+      "x": 112,
+      "y": 199
+     },
+     "solid": false
+    },
+    {
+     "id": "ac_table",
+     "sprite": "ac_table",
+     "pos": {
+      "x": 183,
+      "y": 197
+     },
+     "scale": 0.9,
+     "solid": false
+    },
+    {
      "id": "ac_board",
      "sprite": "skateboard_leaning",
      "pos": {
-      "x": 252,
+      "x": 254,
       "y": 208
      },
      "solid": false,
@@ -352,10 +471,10 @@
      "id": "ac_vial",
      "sprite": "hvi_ichor_vial_cork_full",
      "pos": {
-      "x": 222,
-      "y": 204
+      "x": 183,
+      "y": 198
      },
-     "elev": 12,
+     "elev": 25,
      "solid": false,
      "scale": 0.2,
      "if": {
@@ -367,100 +486,219 @@
      }
     },
     {
+     "id": "ac_marks",
+     "sprite": "ac_gouges",
+     "pos": {
+      "x": 212,
+      "y": 191
+     },
+     "elev": 35.5,
+     "scale": 0.8,
+     "depth_offset": 0,
+     "sort_offset": -6,
+     "if": {
+      "objective": {
+       "quest": "act2_ac_crow",
+       "id": "wall",
+       "done": true
+      }
+     },
+     "solid": false
+    },
+    {
+     "id": "ac_marks_now",
+     "sprite": "ac_gouges",
+     "pos": {
+      "x": 212,
+      "y": 191
+     },
+     "elev": 35.5,
+     "scale": 0.8,
+     "depth_offset": 0,
+     "sort_offset": -6,
+     "hidden": true,
+     "solid": false
+    },
+    {
+     "id": "ac_grit",
+     "sprite": "ac_chunks",
+     "pos": {
+      "x": 212,
+      "y": 206
+     },
+     "elev": 27.3,
+     "hidden": true,
+     "sort_offset": 4,
+     "scale": 0.8,
+     "anims": {
+      "fall": {
+       "frames": [
+        "ac_chunks",
+        "ac_dust",
+        "ac_pebbles"
+       ],
+       "fps": 7,
+       "mode": "once"
+      }
+     },
+     "solid": false
+    },
+    {
      "id": "ac_sigil",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Yarth's sigil (key art needed)",
+     "sprite": "yfx_seal_soap",
      "pos": {
       "x": 146,
       "y": 218
      },
-     "solid": false,
-     "if": {
-      "all": [
-       {
-        "objective": {
-         "quest": "act2_ac_crow",
-         "id": "soap",
-         "done": true
-        }
-       },
-       {
-        "not_flag": "act2_ac_yarth"
-       }
-      ]
-     }
+     "depth_offset": 0,
+     "sort_offset": -40,
+     "hidden": true,
+     "solid": false
     },
     {
-     "id": "ac_crow",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Yarth, a crow (no art yet: CH-037)",
+     "id": "ac_sigil_blood",
+     "sprite": "yfx_seal_blood",
      "pos": {
       "x": 146,
-      "y": 216
+      "y": 218
      },
-     "solid": false,
+     "depth_offset": 0,
+     "sort_offset": -39,
+     "hidden": true,
+     "solid": false
+    },
+    {
+     "id": "ac_sigil_dark",
+     "sprite": "yfx_seal_dark",
+     "pos": {
+      "x": 146,
+      "y": 218
+     },
+     "depth_offset": 0,
+     "sort_offset": -38,
      "if": {
       "flag": "act2_ac_yarth"
-     }
+     },
+     "solid": false
     },
     {
      "id": "ac_claw",
-     "sprite": "shx_erupt_1",
-     "atlas": "fp_finale_fx_atlas",
+     "sprite": "hx_tendrils",
      "pos": {
-      "x": 206,
-      "y": 200
+      "x": 214,
+      "y": 201
      },
-     "elev": 8,
-     "solid": false,
+     "elev": 17.7,
      "hidden": true,
      "depth_offset": 0,
      "sort_offset": -3,
-     "scale": 0.6,
+     "scale": 0.9,
      "anims": {
       "lash": {
        "frames": [
-        "shx_erupt_0",
-        "shx_erupt_1",
-        "shx_erupt_2"
+        "hx_tendril",
+        "hx_tendrils",
+        "hx_coil_break"
        ],
        "fps": 9,
        "mode": "once"
       }
      },
-     "notes": "the black claw that cracks the wall"
+     "notes": "the black claw that marks the wall",
+     "solid": false
     },
     {
      "id": "ac_rite",
-     "sprite": "shx_recoil_3",
-     "atlas": "fp_finale_fx_atlas",
+     "sprite": "yfx_pool",
      "pos": {
       "x": 146,
-      "y": 220
+      "y": 215
      },
-     "elev": 0,
-     "solid": false,
      "hidden": true,
      "depth_offset": 0,
      "sort_offset": -2,
-     "scale": 0.8,
      "anims": {
       "churn": {
        "frames": [
-        "shx_recoil_3",
-        "shx_recoil_0",
-        "shx_recoil_2",
-        "shx_recoil_4"
+        "yfx_pool",
+        "yfx_erupt",
+        "yfx_column",
+        "yfx_erupt",
+        "yfx_column",
+        "yfx_erupt",
+        "yfx_pool"
        ],
        "fps": 5,
-       "mode": "pingpong"
+       "mode": "once"
       }
-     }
+     },
+     "solid": false
+    },
+    {
+     "id": "ac_intrude",
+     "sprite": "yfx_crack",
+     "pos": {
+      "x": 78,
+      "y": 214
+     },
+     "elev": 6.8,
+     "hidden": true,
+     "sort_offset": 60,
+     "scale": 0.8,
+     "anims": {
+      "break": {
+       "frames": [
+        "yfx_crack",
+        "yfx_burst",
+        "yfx_shards",
+        "yfx_splinters"
+       ],
+       "fps": 11,
+       "mode": "once"
+      },
+      "look": {
+       "frames": [
+        "yfx_crack",
+        "yfx_outline",
+        "yfx_outline",
+        "yfx_splinters"
+       ],
+       "fps": 5,
+       "mode": "once"
+      }
+     },
+     "notes": "what it is like when something looks in: he alone sees it",
+     "solid": false
+    },
+    {
+     "id": "ac_rift",
+     "sprite": "yfx_rift",
+     "pos": {
+      "x": 262,
+      "y": 212
+     },
+     "elev": 1.4,
+     "hidden": true,
+     "sort_offset": 30,
+     "scale": 0.7,
+     "solid": false
     }
    ],
    "npcs": [
+    {
+     "id": "ac_yarth",
+     "character": "yarth",
+     "name": "Yarth",
+     "pos": {
+      "x": 146,
+      "y": 214
+     },
+     "facing": "left",
+     "anim": "idle",
+     "if": {
+      "flag": "act2_ac_yarth"
+     }
+    },
     {
      "id": "ac_breach_0",
      "character": "haven_enlisted_guard",
@@ -544,10 +782,10 @@
      "on": "interact",
      "once": false,
      "area": {
-      "x": 50,
-      "y": 206,
+      "x": 46,
+      "y": 200,
       "w": 46,
-      "h": 24
+      "h": 30
      },
      "label": "The mirror",
      "if": {
@@ -626,10 +864,10 @@
      "on": "interact",
      "once": false,
      "area": {
-      "x": 50,
-      "y": 206,
+      "x": 46,
+      "y": 200,
       "w": 46,
-      "h": 24
+      "h": 30
      },
      "label": "Take the soap",
      "if": {
@@ -761,39 +999,30 @@
     }
    ],
    "exits": [],
-   "notes": "2.05. The approved hospital plate of Act I stands in for the chamber (bed, mirror, sink, one door). In the novel the bathroom is a separate tiny room."
+   "notes": "2.05. The private chamber as approved (AC-01 is background BG-034): sink and mirror in the alcove, bed in the dark half. In the novel the bathroom is a separate tiny room."
   },
   {
    "size": {
-    "w": 1200,
+    "w": 740.4,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
-    "walk_top": 242,
-    "tile": "haven_floor_01"
+    "bottom": 274,
+    "walk_top": 202
    },
    "background": [
     {
-     "sprite": "haven_sky_01",
-     "atlas": "haven_env_atlas",
-     "layer": -6,
-     "parallax": 0.25,
-     "repeat_x": false,
-     "notes": "Day sky-city panorama: one opaque far layer."
-    },
-    {
-     "sprite": "haven_facade_01",
-     "atlas": "haven_env_atlas",
-     "layer": -2,
-     "parallax": 1,
-     "repeat_x": false,
-     "notes": "Street facade composed at runtime from recipe haven_facade_01 (haven_facades.json)."
+     "sprite": "ac_park_plate",
+     "pos": {
+      "x": 0,
+      "y": 278.3
+     },
+     "notes": "AC-08, approved 2026-12-30: 1086 x 362 engine px; the wall stands at y 190"
     }
    ],
    "style": {
-    "d": "res",
+    "d": "kit",
     "grid": [
      2,
      0
@@ -803,32 +1032,38 @@
    "name": "The skatepark",
    "camera": {
     "mode": "follow",
-    "zoom": 1.4,
+    "zoom": 1.51,
+    "bounds": {
+     "x": 0,
+     "y": 31.6,
+     "w": 740.4,
+     "h": 246.6
+    },
     "outside_fill": "#0d0c10"
    },
    "spawns": {
     "start": {
-     "x": 240,
-     "y": 256
+     "x": 148,
+     "y": 232
     }
    },
    "lighting": {
-    "ambient": "#4a4f7c",
+    "ambient": "#8f8fb4",
     "influence": {
-     "background": 1,
-     "characters": 0.8,
-     "props": 1,
-     "foreground": 1
+     "background": 0,
+     "characters": 0.75,
+     "props": 0.7,
+     "foreground": 0
     },
     "sources": [
      {
       "id": "lamp_0",
       "at": {
-       "x": 335,
-       "y": 215,
+       "x": 66,
+       "y": 212,
        "h": 70
       },
-      "radius": 150,
+      "radius": 120,
       "color": "#ffb469",
       "intensity": 0.8,
       "falloff": "smooth"
@@ -836,11 +1071,11 @@
      {
       "id": "lamp_1",
       "at": {
-       "x": 844,
-       "y": 215,
+       "x": 371,
+       "y": 212,
        "h": 70
       },
-      "radius": 150,
+      "radius": 120,
       "color": "#ffb469",
       "intensity": 0.8,
       "falloff": "smooth"
@@ -848,330 +1083,117 @@
      {
       "id": "lamp_2",
       "at": {
-       "x": 1060,
-       "y": 215,
+       "x": 674,
+       "y": 212,
        "h": 70
       },
-      "radius": 150,
+      "radius": 120,
       "color": "#ffb469",
       "intensity": 0.8,
       "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT. Night over the daytime street kit; soft orange lamps, as in the text."
+    "notes": "DRAFT. The approved picture has its own light; this only seats the people in it."
    },
    "props": [
     {
-     "sprite": "haven_entry_01",
+     "id": "ac_bench_a",
+     "sprite": "ac_bench",
      "pos": {
-      "x": 180,
-      "y": 195
-     },
-     "w": 96,
-     "h": 140,
-     "label": "apartment entrance",
-     "atlas": "haven_env_atlas",
-     "id": "ac_skatepark_bg_0",
-     "solid": false
-    },
-    {
-     "sprite": "haven_tech_01",
-     "pos": {
-      "x": 400,
-      "y": 210
-     },
-     "w": 80,
-     "h": 75,
-     "label": "recycling kiosk",
-     "atlas": "haven_env_atlas",
-     "id": "ac_skatepark_bg_1",
-     "solid": false
-    },
-    {
-     "sprite": "haven_tech_02",
-     "pos": {
-      "x": 700,
-      "y": 207
-     },
-     "w": 45,
-     "h": 90,
-     "label": "transit display",
-     "atlas": "haven_env_atlas",
-     "id": "ac_skatepark_bg_2",
-     "solid": false
-    },
-    {
-     "sprite": "haven_plant_01",
-     "pos": {
-      "x": 1030,
-      "y": 212
-     },
-     "w": 100,
-     "h": 48,
-     "label": "planter",
-     "atlas": "haven_env_atlas",
-     "id": "ac_skatepark_bg_3",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_entry_planter",
-     "sprite": "haven_plant_02",
-     "pos": {
-      "x": 65,
-      "y": 205
-     },
-     "w": 34,
-     "h": 34,
-     "label": "entrance planter",
-     "atlas": "haven_env_atlas",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_mailboxes",
-     "sprite": "haven_tech_05",
-     "pos": {
-      "x": 115,
-      "y": 205
-     },
-     "w": 64,
-     "h": 55,
-     "label": "apartment mailboxes",
-     "atlas": "haven_env_atlas",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_bench_west",
-     "sprite": "hv_deco_bench",
-     "pos": {
-      "x": 250,
-      "y": 217
-     },
-     "label": "public bench",
-     "atlas": "haven_street_kit_atlas",
-     "scale": 1.6,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_bin_west",
-     "sprite": "hv_trash_bin",
-     "pos": {
-      "x": 304,
-      "y": 210
-     },
-     "label": "street litter bin",
-     "atlas": "haven_street_kit_atlas",
-     "scale": 1.25,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_potted_plant_west",
-     "sprite": "hv_potted_monstera",
-     "pos": {
-      "x": 468,
+      "x": 96,
       "y": 204
      },
-     "label": "potted plant",
-     "atlas": "haven_street_kit_atlas",
-     "scale": 1.4,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_notice_board",
-     "sprite": "hv_public_notice_board",
-     "pos": {
-      "x": 550,
-      "y": 205
-     },
-     "label": "neighborhood notice board",
-     "atlas": "haven_street_kit_atlas",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_planter_middle",
-     "sprite": "hv_flower_rectangular_planter",
-     "pos": {
-      "x": 597,
-      "y": 215
-     },
-     "label": "raised planter",
-     "atlas": "haven_street_kit_atlas",
-     "scale": 1.6,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_bench_east",
-     "sprite": "hv_deco_bench",
-     "pos": {
-      "x": 758,
-      "y": 220
-     },
-     "label": "public bench",
-     "atlas": "haven_street_kit_atlas",
-     "scale": 1.6,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_bin_east",
-     "sprite": "hv_trash_bin",
-     "pos": {
-      "x": 805,
-      "y": 211
-     },
-     "label": "street litter bin",
-     "atlas": "haven_street_kit_atlas",
-     "scale": 1.25,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_lamp_east",
-     "sprite": "hv_tall_cyan_lamppost",
-     "pos": {
-      "x": 844,
-      "y": 201
-     },
-     "label": "street lamp",
-     "atlas": "haven_street_kit_atlas",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_service_terminal",
-     "sprite": "hv_civic_net_terminal",
-     "pos": {
-      "x": 948,
-      "y": 205
-     },
-     "label": "public service terminal",
-     "atlas": "haven_street_kit_atlas",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_planter_small",
-     "sprite": "haven_plant_02",
-     "pos": {
-      "x": 1094,
-      "y": 205
-     },
-     "w": 34,
-     "h": 34,
-     "label": "entrance planter",
-     "atlas": "haven_env_atlas",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_bench_far",
-     "sprite": "hv_deco_bench",
-     "pos": {
-      "x": 1170,
-      "y": 219
-     },
-     "label": "public bench",
-     "atlas": "haven_street_kit_atlas",
-     "scale": 1.6,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_lamp_west",
-     "sprite": "hv_tall_cyan_lamppost",
-     "atlas": "haven_street_kit_atlas",
-     "pos": {
-      "x": 335,
-      "y": 203
-     },
-     "label": "street lamp",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_lantern_east",
-     "sprite": "hv_tall_double_lantern_post",
-     "atlas": "haven_street_kit_atlas",
-     "pos": {
-      "x": 1060,
-      "y": 203
-     },
-     "label": "street lamp",
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_bike_rack",
-     "sprite": "hv_bike_rack",
-     "atlas": "haven_street_kit_atlas",
-     "pos": {
-      "x": 650,
-      "y": 208
-     },
-     "label": "bike rack",
-     "scale": 1.4,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_bicycle",
-     "sprite": "hv_bicycle",
-     "atlas": "haven_street_kit_atlas",
-     "pos": {
-      "x": 657,
-      "y": 210
-     },
-     "label": "parked bicycle",
-     "scale": 1.5,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_postal_box",
-     "sprite": "hv_postal_box",
-     "atlas": "haven_street_kit_atlas",
-     "pos": {
-      "x": 150,
-      "y": 230
-     },
-     "label": "postal box",
-     "scale": 1.25,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_recycling",
-     "sprite": "hv_recycling_bin",
-     "atlas": "haven_street_kit_atlas",
-     "pos": {
-      "x": 831,
-      "y": 230
-     },
-     "label": "recycling bin",
-     "scale": 1.25,
-     "solid": false
-    },
-    {
-     "id": "ac_skatepark_bg_res_hydrangea",
-     "sprite": "hv_hydrangea_bush",
-     "atlas": "haven_street_kit_atlas",
-     "pos": {
-      "x": 1105,
-      "y": 240
-     },
-     "label": "hydrangea",
-     "scale": 1.5,
      "solid": false
     },
     {
      "id": "ac_rail",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "skatepark (no night plate yet)",
+     "sprite": "ac_rail",
      "pos": {
-      "x": 430,
-      "y": 250
+      "x": 262,
+      "y": 216
      },
      "solid": false
     },
     {
-     "id": "ac_crow_park",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Yarth (no art yet)",
+     "id": "ac_funbox",
+     "sprite": "ac_funbox",
      "pos": {
-      "x": 272,
-      "y": 256
+      "x": 352,
+      "y": 232
      },
-     "solid": false,
+     "solid": false
+    },
+    {
+     "id": "ac_ledge",
+     "sprite": "ac_ledge",
+     "pos": {
+      "x": 440,
+      "y": 206
+     },
+     "solid": false
+    },
+    {
+     "id": "ac_rail_down",
+     "sprite": "ac_rail_down",
+     "pos": {
+      "x": 560,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "ac_steps",
+     "sprite": "ac_steps",
+     "pos": {
+      "x": 612,
+      "y": 210
+     },
+     "solid": false
+    },
+    {
+     "id": "ac_quarter",
+     "sprite": "ac_quarter_pipe",
+     "pos": {
+      "x": 694,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "ac_ramp",
+     "sprite": "ac_ramp",
+     "pos": {
+      "x": 30,
+      "y": 226
+     },
+     "flip_x": true,
+     "solid": false
+    },
+    {
+     "id": "ac_park_rift",
+     "sprite": "yfx_rift",
+     "pos": {
+      "x": 138,
+      "y": 230
+     },
+     "elev": 1.4,
+     "hidden": true,
+     "sort_offset": -8,
+     "scale": 0.7,
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "ac_yarth_park",
+     "character": "yarth",
+     "name": "Yarth",
+     "pos": {
+      "x": 166,
+      "y": 234
+     },
+     "facing": "left",
+     "anim": "idle",
      "if": {
       "objective": {
        "quest": "act2_ac_crow",
@@ -1179,16 +1201,14 @@
        "done": false
       }
      }
-    }
-   ],
-   "npcs": [
+    },
     {
      "id": "ac_skater_a",
      "character": "resident_hoodie_bun",
      "name": "Skater",
      "pos": {
-      "x": 470,
-      "y": 268
+      "x": 300,
+      "y": 250
      },
      "facing": "right",
      "anim": "idle"
@@ -1198,8 +1218,8 @@
      "character": "resident_bomber_glasses",
      "name": "Skater",
      "pos": {
-      "x": 520,
-      "y": 272
+      "x": 330,
+      "y": 256
      },
      "facing": "left",
      "anim": "idle"
@@ -1210,9 +1230,9 @@
      "id": "lesson",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 1200,
-      "h": 104
+      "y": 198,
+      "w": 740,
+      "h": 80
      },
      "once": false,
      "until_ready": true,
@@ -1249,10 +1269,10 @@
     {
      "id": "pilot",
      "area": {
-      "x": 760,
-      "y": 236,
-      "w": 80,
-      "h": 104
+      "x": 469,
+      "y": 198,
+      "w": 60,
+      "h": 80
      },
      "once": false,
      "until_ready": true,
@@ -1288,7 +1308,7 @@
     }
    ],
    "exits": [],
-   "notes": "2.05. The approved residential street at night stands in for the skatepark: the only approved skatepark picture has Evan and Alex painted into it by day."
+   "notes": "2.05. The skatepark at night as approved (AC-08, AC-09). Only the picture's width: 740 px."
   },
   {
    "id": "ac_ward",
@@ -1604,17 +1624,16 @@
    "props": [
     {
      "id": "ac_rose_bed",
-     "sprite": "he_bed",
-     "atlas": "hospital_escape_kit_atlas",
+     "sprite": "ac_bed",
      "pos": {
-      "x": 226,
-      "y": 206
+      "x": 224,
+      "y": 207
      },
      "solid": true,
      "footprint": {
       "x": 196,
       "y": 200,
-      "w": 60,
+      "w": 56,
       "h": 8
      },
      "height": 12.27
@@ -1631,71 +1650,115 @@
     },
     {
      "id": "ac_guard_chair",
-     "sprite": "clinic_chair",
+     "sprite": "ac_chair",
      "pos": {
-      "x": 112,
-      "y": 206
+      "x": 116,
+      "y": 209
      },
      "solid": false
     },
     {
-     "id": "ac_coils",
-     "sprite": "fx_mod_curling_shadows",
-     "atlas": "alex_combat_fx_atlas",
+     "id": "ac_coil_rear",
+     "sprite": "hx_arc_rear",
      "pos": {
-      "x": 128,
-      "y": 217
+      "x": 122,
+      "y": 212
      },
-     "elev": 0,
-     "solid": false,
+     "elev": 4.1,
      "hidden": true,
      "depth_offset": 0,
-     "sort_offset": 3,
-     "scale": 1.1,
+     "sort_offset": -2,
      "anims": {
-      "coil": {
+      "seize": {
        "frames": [
-        "fx_mod_curling_shadows"
+        "hx_tendril",
+        "hx_arc_rear"
        ],
-       "fps": 1,
+       "fps": 8,
        "mode": "once"
       }
-     }
+     },
+     "solid": false
     },
     {
-     "id": "ac_crow_ward",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Yarth (no art yet)",
+     "id": "ac_coil_front",
+     "sprite": "hx_coil_b",
      "pos": {
-      "x": 196,
+      "x": 122,
+      "y": 216
+     },
+     "elev": 9.5,
+     "hidden": true,
+     "depth_offset": 0,
+     "sort_offset": 6,
+     "anims": {
+      "seize": {
+       "frames": [
+        "hx_coil_b",
+        "hx_coil_a",
+        "hx_coil_c"
+       ],
+       "fps": 7,
+       "mode": "once"
+      },
+      "let_go": {
+       "frames": [
+        "hx_coil_a",
+        "hx_coil_break",
+        "hx_wisp_a"
+       ],
+       "fps": 8,
+       "mode": "once"
+      }
+     },
+     "solid": false
+    },
+    {
+     "id": "ac_rift_ward",
+     "sprite": "yfx_rift",
+     "pos": {
+      "x": 166,
       "y": 214
      },
-     "solid": false,
-     "hidden": true
+     "elev": 1.4,
+     "hidden": true,
+     "sort_offset": -8,
+     "scale": 0.7,
+     "solid": false
     }
    ],
    "npcs": [
     {
      "id": "ac_guard",
-     "character": "haven_enlisted_guard",
+     "character": "guard_hx",
      "name": "Guard",
      "pos": {
       "x": 122,
-      "y": 214
+      "y": 213
      },
      "facing": "right",
      "anim": "idle"
     },
     {
      "id": "ac_rose",
-     "character": "rose_fpw",
+     "character": "rose_hx",
      "name": "Rose",
      "pos": {
-      "x": 226,
-      "y": 207
+      "x": 222,
+      "y": 209
      },
-     "elevation": 12,
+     "elevation": 19,
+     "facing": "right",
+     "anim": "idle"
+    },
+    {
+     "id": "ac_yarth_ward",
+     "character": "yarth",
+     "name": "Yarth",
+     "pos": {
+      "x": 190,
+      "y": 222
+     },
      "facing": "left",
      "anim": "idle"
     }
@@ -1743,7 +1806,7 @@
     }
    ],
    "exits": [],
-   "notes": "2.06. Same approved plate. Rose cuffed to a bed in a hospital gown has no art; her Fang's Point collapse frame is borrowed."
+   "notes": "2.06. The approved hospital plate of Act I; Rose, the guard and the coils from the approved batch HX."
   }
  ],
  "notes": "Hand-owned since 2026-12-29 (tools/act2/prelude.py names it in FINISHED; every unit is `manual` in the generator's ledger). The greybox's skiff dock is gone: the novel cuts from \"you owe me\" to Evan and shows the airship only when it lands (Ch. 8)."

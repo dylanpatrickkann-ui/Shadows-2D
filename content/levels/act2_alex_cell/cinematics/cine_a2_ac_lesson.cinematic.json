@@ -10,153 +10,208 @@
  "actors": {
   "alex": {
    "ref": "hero"
+  },
+  "yarth": {
+   "ref": "npc",
+   "npc": "ac_yarth_park"
   }
  },
  "poses": {
-  "stand": {
-   "atlas": "alex_fpw",
+  "alex_crouch_offer": {
+   "atlas": "alex_ac",
    "frames": [
-    "alex_fpw__stand"
+    "alex_ac__crouch_offer"
    ],
    "shadow": true
   },
-  "fists": {
-   "atlas": "alex_fpw",
+  "yarth_fly0_6": {
+   "atlas": "crow",
    "frames": [
-    "alex_fpw__fists"
-   ],
-   "shadow": true
-  },
-  "accuse": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__accuse"
+    "crow__fly0",
+    "crow__fly1",
+    "crow__fly2",
+    "crow__fly3",
+    "crow__fly4",
+    "crow__fly5"
    ],
    "shadow": true,
-   "mirror": true
+   "fps": 12,
+   "once": false
   },
-  "insist": {
-   "atlas": "alex_fpw",
+  "yarth_land3_3": {
+   "atlas": "crow",
    "frames": [
-    "alex_fpw__insist"
+    "crow__land3",
+    "crow__land4",
+    "crow__land5"
+   ],
+   "shadow": true,
+   "fps": 9,
+   "once": true
+  },
+  "alex_hands_on_knees": {
+   "atlas": "alex_ac",
+   "frames": [
+    "alex_ac__hands_on_knees"
    ],
    "shadow": true
   },
-  "clutch": {
-   "atlas": "alex_fpw",
+  "alex_recoil": {
+   "atlas": "alex_ac",
    "frames": [
-    "alex_fpw__clutch"
+    "alex_ac__recoil"
    ],
    "shadow": true
   },
-  "shaken": {
-   "atlas": "alex_fpw",
+  "alex_wary": {
+   "atlas": "alex_hx",
    "frames": [
-    "alex_fpw__shaken"
+    "alex_hx__wary"
    ],
    "shadow": true
   },
-  "strain": {
-   "atlas": "alex_fpw",
+  "yarth_grin": {
+   "atlas": "yarth",
    "frames": [
-    "alex_fpw__strain"
-   ],
-   "shadow": true
-  },
-  "recoil": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__recoil"
-   ],
-   "shadow": true
-  },
-  "kneel": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__kneel"
-   ],
-   "shadow": true
-  },
-  "kneel_voices": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__kneel_voices"
-   ],
-   "shadow": true
-  },
-  "knee": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__knee"
-   ],
-   "shadow": true
-  },
-  "startled": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__startled"
-   ],
-   "shadow": true
-  },
-  "alarm": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__alarm"
-   ],
-   "shadow": true
-  },
-  "winded": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__winded"
-   ],
-   "shadow": true
-  },
-  "listen": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__listen"
-   ],
-   "shadow": true
-  },
-  "back_off": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__back_off"
+    "yarth__grin"
    ],
    "shadow": true
   }
  },
  "intro": [
   {
-   "place": {
-    "actor": "alex",
-    "x": 240,
-    "y": 256,
-    "face": "right",
-    "pose": "winded"
+   "prop": {
+    "id": "ac_park_rift",
+    "visible": true
+   }
+  },
+  {
+   "hide": {
+    "actor": "alex"
+   }
+  },
+  {
+   "hide": {
+    "actor": "yarth"
    }
   },
   {
    "shot": {
-    "x": 256,
-    "y": 250,
+    "x": 156,
+    "y": 226,
     "h": 50,
-    "zoom": 1.9,
+    "zoom": 1.8,
     "frame_y": 0.4,
     "move": 0
    }
   },
   {
-   "hold": 1.0
+   "hold": 0.5
+  },
+  {
+   "shake": {
+    "amp": 1.5,
+    "t": 0.3
+   }
+  },
+  {
+   "place": {
+    "actor": "alex",
+    "x": 148,
+    "y": 232,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_crouch_offer"
+   }
+  },
+  {
+   "show": {
+    "actor": "alex"
+   }
+  },
+  {
+   "hold": 0.4
+  },
+  {
+   "show": {
+    "actor": "yarth"
+   }
+  },
+  {
+   "place": {
+    "actor": "yarth",
+    "x": 142,
+    "y": 230,
+    "h": 34,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "yarth",
+    "pose": "yarth_fly0_6"
+   }
+  },
+  {
+   "move": {
+    "actor": "yarth",
+    "x": 176,
+    "y": 234,
+    "h": 0,
+    "t": 0.9,
+    "ease": "smooth"
+   }
+  },
+  {
+   "prop": {
+    "id": "ac_park_rift",
+    "visible": false
+   }
+  },
+  {
+   "pose": {
+    "actor": "yarth",
+    "pose": "yarth_land3_3"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_hands_on_knees"
+   }
+  },
+  {
+   "hold": 0.7
   }
  ],
  "cues": {
   "what": [
    {
     "pose": {
+     "actor": "yarth",
+     "pose": null
+    }
+   },
+   {
+    "pose": {
      "actor": "alex",
-     "pose": "startled"
+     "pose": "alex_recoil"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "yarth"
+     ],
+     "h": 26,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
     }
    }
   ],
@@ -164,7 +219,19 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "stand"
+     "pose": "alex_wary"
+    }
+   },
+   {
+    "face": {
+     "actor": "yarth",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "yarth",
+     "pose": "yarth_grin"
     }
    }
   ]
@@ -172,6 +239,18 @@
  "outro": [
   {
    "hold": 0.4
+  },
+  {
+   "pose": {
+    "actor": "yarth",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
   }
  ],
  "end": [

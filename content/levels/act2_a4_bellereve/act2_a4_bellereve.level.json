@@ -649,20 +649,21 @@
       "y": 240
      },
      "solid": false
-    },
-    {
-     "id": "a4_yarth",
-     "pos": {
-      "x": 170,
-      "y": 262
-     },
-     "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "Yarth (no art yet)"
     }
    ],
    "npcs": [
+    {
+     "id": "a4_yarth",
+     "character": "yarth",
+     "name": "Yarth",
+     "pos": {
+      "x": 170,
+      "y": 276
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_a4_yarth"
+    },
     {
      "id": "a4_merchant",
      "character": "civ_calais_08",
@@ -674,25 +675,6 @@
      "facing": "left",
      "anim": "idle",
      "dialogue": "a2d_a4_merchant"
-    }
-   ],
-   "triggers": [
-    {
-     "id": "talk_yarth",
-     "area": {
-      "x": 144,
-      "y": 262,
-      "w": 52,
-      "h": 34
-     },
-     "on": "interact",
-     "once": false,
-     "label": "Talk to Yarth",
-     "effects": [
-      {
-       "start_dialogue": "a2d_a4_yarth"
-      }
-     ]
     }
    ],
    "exits": [

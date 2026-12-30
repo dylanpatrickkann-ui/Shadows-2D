@@ -60,9 +60,6 @@ Reversible, and listed so the author can object.
 ## Missing art (a labelled box or stand-in is on screen until it exists)
 | What | Units | Request | Stand-in now |
 |---|---|---|---|
-| **Yarth**, the crow; his sigil | 2.05, 2.06, 2.08, 2.14 | CH-037 | Labelled box |
-| **Gretta**: sheet and portrait; her axe, swung | 2.04, 2.17 | CH-036, PT-002, PR-002 | An Ardenne townswoman |
-| **Rainoc**: closed eyes, two swords; stance, advance, parry, slash | 2.12 | CH-039, PT-003, PR-009 | A Haven warlock's coat |
 | **Mays**: kneeling and drawing; a cut finger | 2.09, 2.13 | CH-040, PT-003 | A Haven warlock's coat |
 | **The Kindred creature**: descending, tongue, facing Evan, charging | 2.16 | none yet | Alex's approved shadow drawings, assembled (marked TEMPORARY) |
 | **Tulio's combat sheet**: rapier thrust, long lunge, wind blade, flourish, parry and riposte, gust retreat, hurt | 2.16 | CH-035 | His approved narrative drawings |
@@ -70,21 +67,19 @@ Reversible, and listed so the author can object.
 | City guards with halberds: walk, strike, swing, kneel | 2.11, 2.17 | NPC-006 | Townsmen in scenes, code-drawn figures in the fight |
 | The Mist's creatures: crawler, skitterer | 2.17 | A13 | Code-drawn |
 | Pilgrims in brown robes, walking | 2.11 | none yet | Ardenne townspeople |
-| Alex with Rose's arm over his shoulder (paired walk and stand); both seated at a table with ale; Rose caught on the stairs | 2.08 | none yet | Single poses side by side |
-| Rose asleep and sitting up in bed; Alex in bed with the board; Rose cuffed to the hospital bed | 2.06, 2.14 | none yet | Her collapse from Fang's Point |
-| Alex seated, and with the board under his arm | 2.03, 2.08 | none yet | Standing poses |
+| Rose asleep and sitting up in bed; Alex in bed with the board | 2.14 | none yet | Her collapse from Fang's Point |
 | Evan drawing in smoke, in street clothes; Evan with black tendrils at his back; crawling | 2.01, 2.07, 2.16 | none yet | A reaching pose; lines drawn in code |
 | Emera holding deck wood; Emera with the levitator chain (and the chain itself) | 2.01, 2.11 | none yet | Ordinary poses, a glint |
 | Veraken holding his boot knife | 2.15 | none yet | His "stop" pose |
-| The landed skiff | 2.08 | none yet | Labelled box |
 | The furrow under the city wall | 2.16 | none yet | Labelled box |
-| Alainne's tavern and inn room; Veraken's shack | 2.08, 2.14, 2.15 | BG for each | Plank walls and floor of the ship's kit, approved furniture |
+| Alainne's inn room; Veraken's shack | 2.14, 2.15 | BG for each | Plank walls and floor of the ship's kit, approved furniture |
 | Couronne: crooked streets, docks, slums, courtyard, gate, all by night | 2.11, 2.15 to 2.17 | BG-050, BG-051, BG-052, KIT-004 | Settlement kit under night light; the approved harbour plate behind the docks |
 | Couronne from above by night; the ritual ruin; airships over the hills | 2.09, 2.12 | BG-051 for the ruin | The harbour plate; settlement ruins, the wilderness kit's fissure |
 | Archaic pistols | 2.07 | none yet | Drawn by code |
-| The chamber over the clouds; the attendant with red eyes; the reflection with antlers; the skatepark at night; Alex's chamber; Huxley; the pastor and the church; guards aiming | 2.03 to 2.06 | BG-034 for the cell | Plain walls and approved hospital plates; see the levels' notes |
+| The pastor and the church; guards aiming | 2.04, 2.05 | none yet | Plain walls, townspeople |
 
 Filled 2026-12-29: Tulio, his crew, his ship and the port from the sea ([record](TULIO_SHIP_INTEGRATION.md)).
+Filled 2026-12-30: Yarth and his seal, Gretta and her axe, Rainoc, the debrief, Alex's chamber and the skatepark, the rescue, Alainne ([record](APPROVED_ART_INTEGRATION.md)).
 
 ## The author's answers, 2026-12-30
 1. **The eye glow** (2.08, E12) is dialogue only for now. No conspicuousness mechanic.

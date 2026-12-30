@@ -17,12 +17,61 @@
    "npc": "ac_pastor"
   }
  },
- "poses": {},
+ "poses": {
+  "gretta_kneel": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__kneel"
+   ],
+   "shadow": true
+  },
+  "gretta_neutral": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__neutral"
+   ],
+   "shadow": true
+  },
+  "gretta_offer": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__offer"
+   ],
+   "shadow": true
+  },
+  "gretta_hand_on_hip": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__hand_on_hip"
+   ],
+   "shadow": true
+  },
+  "gretta_arms_crossed": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__arms_crossed"
+   ],
+   "shadow": true
+  },
+  "gretta_hand_on_heart": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__hand_on_heart"
+   ],
+   "shadow": true
+  }
+ },
  "intro": [
   {
    "fade": {
     "to": 1,
     "duration": 0
+   }
+  },
+  {
+   "pose": {
+    "actor": "gretta",
+    "pose": "gretta_kneel"
    }
   },
   {
@@ -56,51 +105,127 @@
   }
  ],
  "cues": {
+  "aye": [
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_neutral"
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "read": [
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": null
+    }
+   }
+  ],
   "penned": [
    {
-    "shot": {
-     "x": 300,
-     "y": 254,
-     "h": 34,
+    "focus": {
+     "actor": "gretta",
+     "h": 40,
      "zoom": 2.8,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_offer"
     }
    }
   ],
   "copy": [
    {
-    "shot": {
-     "x": 330,
-     "y": 254,
-     "h": 34,
-     "zoom": 2.6,
+    "focus": {
+     "actor": "pastor",
+     "h": 32,
+     "zoom": 2.8,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_neutral"
+    }
+   }
+  ],
+  "far": [
+   {
+    "focus": {
+     "actor": "gretta",
+     "h": 40,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_hand_on_hip"
+    }
+   }
+  ],
+  "senior": [
+   {
+    "focus_between": {
+     "actors": [
+      "gretta",
+      "pastor"
+     ],
+     "h": 38,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_arms_crossed"
     }
    }
   ],
   "rest": [
    {
-    "shot": {
-     "x": 290,
-     "y": 254,
-     "h": 34,
+    "focus": {
+     "actor": "gretta",
+     "h": 40,
      "zoom": 2.8,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_hand_on_heart"
     }
    }
   ],
   "crow": [
    {
-    "shot": {
-     "x": 284,
-     "y": 254,
-     "h": 40,
+    "focus": {
+     "actor": "gretta",
+     "h": 44,
      "zoom": 3.4,
      "frame_y": 0.4,
      "move": 1.2
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_neutral"
     }
    }
   ]
@@ -109,7 +234,7 @@
   {
    "fade": {
     "to": 1,
-    "duration": 1.0
+    "duration": 1
    }
   }
  ],

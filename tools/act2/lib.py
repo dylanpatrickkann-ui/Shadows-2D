@@ -23,11 +23,16 @@ BP = "design/book_one_boss_planning.md"
 CAST = {
     "evan": ("Evan", "evan_companion", True), "alex": ("Alex", "alex_companion", True), "emera": ("Emera", "emera", True),
     "rose": ("Rose", "rose", True), "veraken": ("Veraken", "veraken", True), "sophetia": ("Sophetia", "sophetia", True), "xeras": ("Xeras", "xeras", True), "sadem": ("Dr. Sadem", "sadem", True),
-    "rainoc": ("Rainoc", "haven_warlock_coat", False), "case": ("Case", "haven_officer", False), "mays": ("Mays", "haven_red_eyed_guard", False),
-    "tulio": ("Tulio", "civ_calais_02", False), "gretta": ("Gretta", "civ_ardenne_08", False), "yarth": ("Yarth", None, False),
+    "rainoc": ("Rainoc", "rainoc", True), "case": ("Case", "haven_officer", False), "mays": ("Mays", "haven_red_eyed_guard", False),
+    "tulio": ("Tulio", "tulio", True), "gretta": ("Gretta", "gretta", True), "yarth": ("Yarth", "yarth", True),
     "monte": ("Captain Monte", "civ_ardenne_09", False), "sergeant": ("Sergeant", "civ_ardenne_10", False),
     "beyond": ("...", None, False), "narrator_voice": ("...", None, False), "knight": ("Knight", None, False), "scholar": ("Guild scholar", None, False), "officer": ("Imperial officer", None, False), "gareth": ("Gareth", None, False),
 }
+
+
+def face(who):
+    """Has a portrait: everybody with approved art but the crow."""
+    return CAST.get(who, (0, 0, False))[2] and who != "yarth"
 
 
 def civ(town, n, role):
@@ -520,7 +525,7 @@ class Level:
                 if k["choices"]:
                     last.pop("next")
                     last["choices"] = [{"text": t, "next": "@end", "effects": f} for t, f in k["choices"]]
-                self.dlg[did] = {"id": did, "format": "shadows2d.dialogue/1", "speakers": {p: {"name": CAST.get(p, (p.replace("_", " ").title(),))[0], **({} if CAST.get(p, (0, 0, False))[2] else {"portrait": False})} for p in sp}, "entry": [{"node": "n0"}], "nodes": nodes}
+                self.dlg[did] = {"id": did, "format": "shadows2d.dialogue/1", "speakers": {p: {"name": CAST.get(p, (p.replace("_", " ").title(),))[0], **({} if face(p) else {"portrait": False})} for p in sp}, "entry": [{"node": "n0"}], "nodes": nodes}
                 if k["staged"]:
                     cid = f"cine_a2_{self.code}_{sid}"
                     mid = int(self.rooms[room]["w"] / 2)
@@ -589,7 +594,7 @@ class Level:
         L_ = [self._line(None, ln) for ln in lines]
         sp = sorted({ln["speaker"] for ln in L_ if isinstance(ln, dict)})
         ch = [L_[i:i + 3] for i in range(0, len(L_), 3)]
-        self.dlg[did] = {"id": did, "format": "shadows2d.dialogue/1", "speakers": {p: {"name": CAST[p][0], **({} if CAST[p][2] else {"portrait": False})} for p in sp}, "entry": [{"node": "n0"}],
+        self.dlg[did] = {"id": did, "format": "shadows2d.dialogue/1", "speakers": {p: {"name": CAST[p][0], **({} if face(p) else {"portrait": False})} for p in sp}, "entry": [{"node": "n0"}],
                          "nodes": {f"n{i}": {"speaker": "narrator", "lines": c, "next": f"n{i + 1}" if i + 1 < len(ch) else "@end"} for i, c in enumerate(ch)}}
         self.cine[cid] = {"format": "shadows2d.cinematic/1", "id": cid, "title": f"{self.unit}: arrival", "room": self.rid(self.start), "portraits": False, "skippable": True, "actors": {"hero": {"ref": "hero"}},
                           "intro": [{"letterbox": True}, {"hold": .4}], "outro": [{"hold": .3}], "end": [{"set_flag": flag}, *fx], "dialogue": did,
@@ -605,7 +610,7 @@ class Level:
                 self.say(key, None, [ln])
                 break
             sp = sorted({ln["speaker"] for n in P["nodes"].values() for ln in n["lines"] if isinstance(ln, dict)})
-            speakers = {p: {"name": CAST[p][0] if p in CAST else P["name"], **({} if CAST.get(p, (0, 0, False))[2] else {"portrait": False})} for p in sp}
+            speakers = {p: {"name": CAST[p][0] if p in CAST else P["name"], **({} if face(p) else {"portrait": False})} for p in sp}
             speakers.setdefault(P["sheet"] or key, {"name": P["shown"], "portrait": False})
             nodes = {}
             for nid, n in P["nodes"].items():   # at most three lines a node

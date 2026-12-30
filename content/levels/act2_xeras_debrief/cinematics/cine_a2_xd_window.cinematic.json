@@ -1,0 +1,84 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_xd_window",
+ "title": "2.03: the window",
+ "room": "xd_chamber",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_xd_window",
+ "actors": {
+  "alex": {
+   "ref": "hero"
+  }
+ },
+ "poses": {
+  "alex_window": {
+   "atlas": "alex_xd",
+   "frames": [
+    "alex_xd__window"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "place": {
+    "actor": "alex",
+    "x": 84,
+    "y": 208,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_window"
+   }
+  },
+  {
+   "shot": {
+    "x": 92,
+    "y": 206,
+    "h": 44,
+    "zoom": 2.3,
+    "frame_y": 0.4,
+    "move": 0.9
+   }
+  },
+  {
+   "hold": 0.9
+  }
+ ],
+ "cues": {
+  "plunge#2": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 1.2
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.5
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  }
+ ],
+ "end": [],
+ "release": {
+  "x": 84,
+  "y": 214,
+  "face": "right"
+ },
+ "notes": "XD-07: a hand to the glass."
+}

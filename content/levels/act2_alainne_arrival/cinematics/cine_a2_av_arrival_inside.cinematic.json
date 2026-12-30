@@ -17,24 +17,31 @@
   }
  },
  "poses": {
-  "rose_point": {
-   "atlas": "rose_fpw",
+  "rose_stumble": {
+   "atlas": "rose_av",
    "frames": [
-    "rose_fpw__point"
+    "rose_av__stumble"
    ],
    "shadow": true
   },
   "alex_stand": {
-   "atlas": "alex_fpw",
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__stand"
+    "alex_xd__stand"
    ],
    "shadow": true
   },
-  "alex_clutch": {
-   "atlas": "alex_fpw",
+  "rose_idle": {
+   "atlas": "rose_av",
    "frames": [
-    "alex_fpw__clutch"
+    "rose_av__idle"
+   ],
+   "shadow": true
+  },
+  "alex_flinch": {
+   "atlas": "alex_xd",
+   "frames": [
+    "alex_xd__flinch"
    ],
    "shadow": true
   }
@@ -43,16 +50,16 @@
   {
    "place": {
     "actor": "alex",
-    "x": 104,
-    "y": 292,
+    "x": 62,
+    "y": 236,
     "face": "right"
    }
   },
   {
    "place": {
     "actor": "rose",
-    "x": 76,
-    "y": 290,
+    "x": 40,
+    "y": 234,
     "face": "right"
    }
   },
@@ -64,32 +71,50 @@
   },
   {
    "shot": {
-    "x": 400,
-    "y": 250,
+    "x": 211,
+    "y": 214,
     "h": 60,
-    "zoom": 1.5,
+    "zoom": 1.95,
     "frame_y": 0.4,
     "move": 0
    }
   },
   {
-   "hold": 0.9
+   "hold": 1.1
   },
   {
-   "shot": {
-    "x": 170,
-    "y": 280,
-    "h": 30,
-    "zoom": 2.2,
+   "focus_between": {
+    "actors": [
+     "alex",
+     "rose"
+    ],
+    "h": 32,
+    "zoom": 2.4,
     "frame_y": 0.4,
     "move": 2
    }
   },
   {
-   "hold": 1
+   "hold": 0.6
   }
  ],
  "cues": {
+  "n02": [
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   }
+  ],
+  "n03": [
+   {
+    "hold": 0.2
+   }
+  ],
   "n04": [
    {
     "focus_between": {
@@ -106,11 +131,25 @@
    {
     "pose": {
      "actor": "rose",
-     "pose": "rose_point"
+     "pose": "rose_stumble"
     }
    }
   ],
   "n05": [
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_stand"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_idle"
+    }
+   }
+  ],
+  "n06": [
    {
     "pose": {
      "actor": "alex",
@@ -123,7 +162,7 @@
   {
    "pose": {
     "actor": "alex",
-    "pose": "alex_clutch"
+    "pose": "alex_flinch"
    }
   },
   {
@@ -170,8 +209,8 @@
   }
  ],
  "release": {
-  "x": 116,
-  "y": 292,
+  "x": 70,
+  "y": 236,
   "face": "right"
  },
  "notes": ""

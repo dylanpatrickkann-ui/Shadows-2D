@@ -11937,6 +11937,9 @@
       },
       "rose_fpw": {
         "anims": {
+          "rest": [
+            "rose_fpw__down"
+          ],
           "idle": [
             "rose_fpw__ready"
           ]
@@ -13021,6 +13024,18 @@
             "yarth__front",
             "yarth__tilt",
             "yarth__front"
+          ],
+          "perch": [
+            "crow__idle0",
+            "crow__idle0",
+            "crow__idle0",
+            "crow__idle0",
+            "crow__idle0",
+            "crow__idle0",
+            "crow__idle1",
+            "crow__look1",
+            "crow__look2",
+            "crow__look1"
           ]
         },
         "fps": {
@@ -13037,7 +13052,8 @@
           "form": 7,
           "dissolve": 8,
           "speak": 5,
-          "stare": 1.5
+          "stare": 1.5,
+          "perch": 2
         },
         "hold_last": [
           "takeoff",
@@ -13046,8 +13062,11 @@
           "form",
           "dissolve"
         ],
+        "no_shadow": [
+          "perch"
+        ],
         "status": "approved_source",
-        "notes": "Yarth: every crow drawing, and his own. The human teeth are approved and stay.",
+        "notes": "Yarth: every crow drawing, and his own. \"perch\" throws no shadow (a sill, a table). The human teeth are approved and stay.",
         "scale_per_source": {
           "YARTH-07": 0.2876,
           "YARTH-08": 0.2876
@@ -13601,11 +13620,20 @@
             "rose_hx__walk3",
             "rose_hx__walk4",
             "rose_hx__walk5"
+          ],
+          "run": [
+            "rose_hx__walk0",
+            "rose_hx__walk1",
+            "rose_hx__walk2",
+            "rose_hx__walk3",
+            "rose_hx__walk4",
+            "rose_hx__walk5"
           ]
         },
         "fps": {
           "idle": 1,
-          "walk": 7
+          "walk": 7,
+          "run": 10
         },
         "status": "approved_source",
         "notes": "Rose in the hospital gown. The cuff is on one wrist throughout (tools/derive_act2_approved.py).",
@@ -13749,6 +13777,14 @@
             "rose_av__walk4",
             "rose_av__walk5"
           ],
+          "run": [
+            "rose_av__walk0",
+            "rose_av__walk1",
+            "rose_av__walk2",
+            "rose_av__walk3",
+            "rose_av__walk4",
+            "rose_av__walk5"
+          ],
           "sit": [
             "rose_av__sit"
           ]
@@ -13756,6 +13792,7 @@
         "fps": {
           "idle": 1,
           "walk": 7,
+          "run": 10,
           "sit": 1
         },
         "status": "approved_source",
@@ -13915,7 +13952,7 @@
           "RN-04": 0.58868,
           "RN-10": 0.59392,
           "RN-12": 0.58868,
-          "RN-13": 0.59928
+          "RN-13": 0.571
         }
       }
     },
@@ -13976,6 +14013,47 @@
             "rainoc_blades__drawn",
             "rainoc_blades__guard0"
           ],
+          "walk": [
+            "rainoc_blades__guard0",
+            "rainoc_blades__parry0",
+            "rainoc_blades__guard1",
+            "rainoc_blades__parry5"
+          ],
+          "slash": [
+            "rainoc_blades__strike0",
+            "rainoc_blades__strike3",
+            "rainoc_blades__strike4",
+            "rainoc_blades__strike5"
+          ],
+          "thrust": [
+            "rainoc_blades__parry0",
+            "rainoc_blades__parry4",
+            "rainoc_blades__strike5"
+          ],
+          "delayed": [
+            "rainoc_blades__parry3",
+            "rainoc_blades__strike1",
+            "rainoc_blades__parry5"
+          ],
+          "pebble": [
+            "rainoc_blades__throw0",
+            "rainoc_blades__throw1",
+            "rainoc_blades__throw2",
+            "rainoc_blades__throw3",
+            "rainoc_blades__throw4",
+            "rainoc_blades__throw5"
+          ],
+          "light_counter": [
+            "rainoc_blades__parry2",
+            "rainoc_blades__strike2"
+          ],
+          "hurt": [
+            "rainoc_blades__recoil"
+          ],
+          "staggered": [
+            "rainoc_blades__stagger",
+            "rainoc_blades__kneel"
+          ],
           "strike": [
             "rainoc_blades__strike0",
             "rainoc_blades__strike1",
@@ -14014,6 +14092,14 @@
         },
         "fps": {
           "idle": 2,
+          "walk": 5,
+          "slash": 8,
+          "thrust": 8,
+          "delayed": 8,
+          "pebble": 8,
+          "light_counter": 8,
+          "hurt": 6,
+          "staggered": 3,
           "draw": 7,
           "strike": 11,
           "parry": 8,

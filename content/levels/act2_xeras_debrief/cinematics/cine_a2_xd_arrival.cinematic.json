@@ -17,74 +17,87 @@
   }
  },
  "poses": {
-  "stand": {
-   "atlas": "alex_fpw",
+  "alex_sit": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__stand"
+    "alex_xd__sit"
    ],
    "shadow": true
   },
-  "fists": {
-   "atlas": "alex_fpw",
+  "aide_tray": {
+   "atlas": "attendant",
    "frames": [
-    "alex_fpw__fists"
+    "attendant__tray"
    ],
    "shadow": true
   },
-  "accuse": {
-   "atlas": "alex_fpw",
+  "alex_sit_clutch": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__accuse"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
-  "insist": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__insist"
+    "alex_xd__sit_clutch"
    ],
    "shadow": true
   },
-  "clutch": {
-   "atlas": "alex_fpw",
+  "aide_serve": {
+   "atlas": "attendant",
    "frames": [
-    "alex_fpw__clutch"
+    "attendant__serve"
    ],
    "shadow": true
   },
-  "shaken": {
-   "atlas": "alex_fpw",
+  "alex_sit_take": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__shaken"
+    "alex_xd__sit_take"
    ],
    "shadow": true
   },
-  "strain": {
-   "atlas": "alex_fpw",
+  "aide_gesture": {
+   "atlas": "attendant",
    "frames": [
-    "alex_fpw__strain"
+    "attendant__gesture"
    ],
    "shadow": true
   },
-  "recoil": {
-   "atlas": "alex_fpw",
+  "alex_sit_drink": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__recoil"
+    "alex_xd__sit_drink"
    ],
    "shadow": true
   },
-  "kneel": {
-   "atlas": "alex_fpw",
+  "alex_sit_angry": {
+   "atlas": "alex_xd",
    "frames": [
-    "alex_fpw__kneel"
+    "alex_xd__sit_angry"
    ],
    "shadow": true
   },
-  "back_off": {
-   "atlas": "alex_fpw",
+  "aide_recoil": {
+   "atlas": "attendant",
    "frames": [
-    "alex_fpw__back_off"
+    "attendant__recoil"
+   ],
+   "shadow": true
+  },
+  "alex_sit_glass": {
+   "atlas": "alex_xd",
+   "frames": [
+    "alex_xd__sit_glass"
+   ],
+   "shadow": true
+  },
+  "alex_rise": {
+   "atlas": "alex_xd",
+   "frames": [
+    "alex_xd__rise"
+   ],
+   "shadow": true
+  },
+  "alex_stand": {
+   "atlas": "alex_xd",
+   "frames": [
+    "alex_xd__stand"
    ],
    "shadow": true
   }
@@ -99,26 +112,43 @@
   {
    "place": {
     "actor": "alex",
-    "x": 318,
-    "y": 262,
-    "face": "right",
-    "pose": "clutch"
+    "x": 189,
+    "y": 235,
+    "face": "right"
+   }
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_sit"
    }
   },
   {
    "place": {
     "actor": "aide",
-    "x": 440,
-    "y": 254,
+    "x": 262,
+    "y": 236,
     "face": "left"
    }
   },
   {
+   "pose": {
+    "actor": "aide",
+    "pose": "aide_tray"
+   }
+  },
+  {
+   "prop": {
+    "id": "xd_glass",
+    "visible": false
+   }
+  },
+  {
    "shot": {
-    "x": 360,
-    "y": 250,
-    "h": 36,
-    "zoom": 1.6,
+    "x": 226,
+    "y": 226,
+    "h": 50,
+    "zoom": 1.9,
     "frame_y": 0.4,
     "move": 0
    }
@@ -130,39 +160,99 @@
    }
   },
   {
-   "hold": 0.8
+   "hold": 1.2
+  },
+  {
+   "shot": {
+    "x": 224,
+    "y": 232,
+    "h": 32,
+    "zoom": 2.6,
+    "frame_y": 0.4,
+    "move": 1.2
+   }
   }
  ],
  "cues": {
-  "drink": [
-   {
-    "shot": {
-     "x": 372,
-     "y": 250,
-     "h": 32,
-     "zoom": 2.4,
-     "frame_y": 0.4,
-     "move": 0
-    }
-   }
-  ],
   "yeah": [
    {
-    "shot": {
-     "x": 330,
-     "y": 254,
-     "h": 30,
-     "zoom": 2.8,
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_clutch"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.4,
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "hold": 0.3
    }
   ],
   "happens": [
    {
     "pose": {
+     "actor": "aide",
+     "pose": "aide_serve"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "alex",
+      "aide"
+     ],
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.5
+   },
+   {
+    "pose": {
      "actor": "alex",
-     "pose": "fists"
+     "pose": "alex_sit_take"
+    }
+   },
+   {
+    "pose": {
+     "actor": "aide",
+     "pose": "aide_gesture"
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_drink"
+    }
+   },
+   {
+    "hold": 0.9
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_angry"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0.3
     }
    },
    {
@@ -172,6 +262,13 @@
     "prop": {
      "id": "xd_bottle_b",
      "visible": false
+    }
+   },
+   {
+    "prop": {
+     "id": "xd_burst",
+     "visible": true,
+     "anim": "burst"
     }
    },
    {
@@ -189,9 +286,9 @@
     "effects": [
      {
       "sparks": {
-       "x": 393,
-       "y": 247,
-       "h": 34,
+       "x": 227,
+       "y": 242,
+       "h": 30,
        "n": 16,
        "spread": 1,
        "color": "#c98a3a"
@@ -201,21 +298,56 @@
    },
    {
     "pose": {
-     "actor": "alex",
-     "pose": "recoil"
+     "actor": "aide",
+     "pose": "aide_recoil"
     }
    },
    {
-    "hold": 0.7
+    "focus_between": {
+     "actors": [
+      "alex",
+      "aide"
+     ],
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0
+    }
    },
    {
-    "shot": {
-     "x": 372,
-     "y": 250,
-     "h": 32,
-     "zoom": 2.2,
-     "frame_y": 0.4,
-     "move": 0.5
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_clutch"
+    }
+   },
+   {
+    "hold": 0.35
+   },
+   {
+    "prop": {
+     "id": "xd_burst",
+     "visible": false
+    }
+   },
+   {
+    "prop": {
+     "id": "xd_broken_now",
+     "visible": true
+    }
+   },
+   {
+    "prop": {
+     "id": "xd_spill_now",
+     "visible": true
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "aide",
+     "pose": "aide_gesture"
     }
    }
   ],
@@ -223,49 +355,90 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "stand"
+     "pose": "alex_sit"
+    }
+   },
+   {
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "soon": [
+   {
+    "pose": {
+     "actor": "aide",
+     "pose": null
+    }
+   },
+   {
+    "focus": {
+     "actor": "aide",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
     }
    }
   ],
   "doctor": [
    {
-    "shot": {
-     "x": 330,
-     "y": 254,
-     "h": 30,
-     "zoom": 2.6,
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.2,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_glass"
     }
    }
   ],
   "sadem": [
    {
-    "shot": {
-     "x": 410,
-     "y": 250,
+    "focus": {
+     "actor": "aide",
      "h": 32,
-     "zoom": 2.4,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "aide",
+     "pose": "aide_gesture"
     }
    }
   ],
   "myself": [
    {
     "pose": {
-     "actor": "alex",
-     "pose": "fists"
+     "actor": "aide",
+     "pose": null
     }
    },
    {
-    "shot": {
-     "x": 330,
-     "y": 254,
-     "h": 30,
-     "zoom": 2.6,
+    "focus": {
+     "actor": "alex",
+     "h": 32,
+     "zoom": 3.4,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "alex",
+     "pose": "alex_sit_angry"
     }
    }
   ],
@@ -273,15 +446,17 @@
    {
     "pose": {
      "actor": "alex",
-     "pose": "stand"
+     "pose": "alex_sit"
     }
    },
    {
-    "shot": {
-     "x": 372,
-     "y": 250,
+    "focus_between": {
+     "actors": [
+      "alex",
+      "aide"
+     ],
      "h": 32,
-     "zoom": 2.2,
+     "zoom": 2.6,
      "frame_y": 0.4,
      "move": 0
     }
@@ -291,6 +466,36 @@
  "outro": [
   {
    "hold": 0.4
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_rise"
+   }
+  },
+  {
+   "hold": 0.45
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_stand"
+   }
+  },
+  {
+   "hold": 0.4
+  },
+  {
+   "pose": {
+    "actor": "alex",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "aide",
+    "pose": null
+   }
   }
  ],
  "end": [
@@ -308,9 +513,9 @@
   }
  ],
  "release": {
-  "x": 300,
-  "y": 262,
-  "face": "left"
+  "x": 196,
+  "y": 238,
+  "face": "right"
  },
- "notes": "Alex should be seated with his board under one arm; no such pose exists in these clothes, so he stands. Art missing: the attendant, the chamber, seated Alex with the skateboard."
+ "notes": "Seated Alex, the attendant, the whisky and the chamber are the approved batch XD (2026-12-30)."
 }

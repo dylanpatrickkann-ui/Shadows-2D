@@ -43,10 +43,50 @@
    ],
    "shadow": true
   },
+  "gretta_ready1": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__ready1"
+   ],
+   "shadow": true
+  },
   "tulio_advance": {
    "atlas": "tulio",
    "frames": [
     "tulio__advance"
+   ],
+   "shadow": true
+  },
+  "gretta_ready0": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__ready0"
+   ],
+   "shadow": true
+  },
+  "gretta_slide1_4": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__slide1",
+    "gretta_axe__slide2",
+    "gretta_axe__slide3",
+    "gretta_axe__slide4"
+   ],
+   "shadow": true,
+   "fps": 8,
+   "once": true
+  },
+  "gretta_slide5": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__slide5"
+   ],
+   "shadow": true
+  },
+  "gretta_guard_high": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__guard_high"
    ],
    "shadow": true
   },
@@ -64,10 +104,46 @@
    ],
    "shadow": true
   },
+  "gretta_parry0_2": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__parry0",
+    "gretta_axe__parry1"
+   ],
+   "shadow": true,
+   "fps": 6,
+   "once": true
+  },
+  "gretta_chop1_4": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__chop1",
+    "gretta_axe__chop2",
+    "gretta_axe__chop3",
+    "gretta_axe__chop4"
+   ],
+   "shadow": true,
+   "fps": 9,
+   "once": true
+  },
+  "gretta_rest": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__rest"
+   ],
+   "shadow": true
+  },
   "tulio_talk0": {
    "atlas": "tulio",
    "frames": [
     "tulio__talk0"
+   ],
+   "shadow": true
+  },
+  "gretta_offer": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__offer"
    ],
    "shadow": true
   },
@@ -78,10 +154,24 @@
    ],
    "shadow": true
   },
+  "gretta_hand_on_heart": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__hand_on_heart"
+   ],
+   "shadow": true
+  },
   "tulio_talk1": {
    "atlas": "tulio",
    "frames": [
     "tulio__talk1"
+   ],
+   "shadow": true
+  },
+  "gretta_neutral": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__neutral"
    ],
    "shadow": true
   },
@@ -128,6 +218,12 @@
     "x": 840,
     "y": 298,
     "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "gretta",
+    "pose": "gretta_ready1"
    }
   },
   {
@@ -305,6 +401,12 @@
     }
    },
    {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_ready0"
+    }
+   },
+   {
     "hold": 0.3
    }
   ],
@@ -312,10 +414,16 @@
    {
     "focus": {
      "actor": "gretta",
-     "h": 32,
+     "h": 36,
      "zoom": 3,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_ready1"
     }
    }
   ],
@@ -349,9 +457,9 @@
    {
     "move": {
      "actor": "gretta",
-     "x": 760,
+     "x": 770,
      "y": 296,
-     "t": 0.71,
+     "t": 0.65,
      "ease": "linear",
      "face": "left"
     }
@@ -365,6 +473,22 @@
       }
      }
     ]
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_slide1_4"
+    }
+   },
+   {
+    "move": {
+     "actor": "gretta",
+     "x": 706,
+     "y": 298,
+     "t": 0.5,
+     "ease": "linear",
+     "face": "left"
+    }
    },
    {
     "sfx": {
@@ -419,6 +543,15 @@
    {
     "pose": {
      "actor": "gretta",
+     "pose": "gretta_slide5"
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "pose": {
+     "actor": "gretta",
      "pose": null
     }
    },
@@ -437,7 +570,7 @@
      "actor": "gretta",
      "x": 800,
      "y": 302,
-     "t": 0.51,
+     "t": 0.25,
      "ease": "linear",
      "face": "right"
     }
@@ -451,6 +584,18 @@
       }
      }
     ]
+   },
+   {
+    "face": {
+     "actor": "gretta",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_guard_high"
+    }
    },
    {
     "hold": 0.4
@@ -652,6 +797,12 @@
     }
    },
    {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_parry0_2"
+    }
+   },
+   {
     "sfx": {
      "id": "guarded"
     }
@@ -700,6 +851,15 @@
       }
      }
     ]
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_chop1_4"
+    }
+   },
+   {
+    "hold": 0.3
    },
    {
     "sfx": {
@@ -797,6 +957,12 @@
    },
    {
     "pose": {
+     "actor": "gretta",
+     "pose": "gretta_rest"
+    }
+   },
+   {
+    "pose": {
      "actor": "tulio",
      "pose": null
     }
@@ -876,6 +1042,12 @@
      "frame_y": 0.4,
      "move": 0
     }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_offer"
+    }
    }
   ],
   "n15": [
@@ -886,11 +1058,27 @@
     }
    }
   ],
+  "n16": [
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_hand_on_heart"
+    }
+   }
+  ],
   "n17": [
    {
     "pose": {
      "actor": "tulio",
      "pose": "tulio_talk1"
+    }
+   }
+  ],
+  "n18": [
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_neutral"
     }
    }
   ],

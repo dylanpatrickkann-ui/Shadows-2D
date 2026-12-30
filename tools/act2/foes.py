@@ -31,15 +31,20 @@ FOES = {}
 
 def foe(fid, name, family, stats, ai, look, src, summary, eldritch=False, faction=None, **k):
     hp, atk, arm = stats
-    FOES[fid] = {"id": fid, "name": name, "family": family, "eldritch": eldritch, "status": "draft", "look": "PLACEHOLDER (code-drawn).", "stats": {"hp": hp, "attack": atk, "armor": arm, "pierce": 0, "move_speed": 1.0},
+    FOES[fid] = {"id": fid, "name": name, "family": family, "eldritch": eldritch, "status": "draft", "look": f"Approved sheet {look['cast']} ({look['char']})." if look["kind"] == "sprite" else "PLACEHOLDER (code-drawn).", "stats": {"hp": hp, "attack": atk, "armor": arm, "pierce": 0, "move_speed": 1.0},
                  "flies": k.pop("flies", False), "behaviour": {"summary": summary, "weak_to": [], "resists": []}, "ai": ai, "render": look, "rewards": {"marks": 0, "items": [], "xp": 0},
-                 "sprites": {"atlas": "code", "frames": [], "todo": [k.pop("todo", "sheet when an art package is approved")]}, **({"faction": faction} if faction else {}), **k,
+                 "sprites": {"atlas": look.get("cast", "code"), "frames": [], "todo": [k.pop("todo", "sheet when an art package is approved")]}, **({"faction": faction} if faction else {}), **k,
                  "_notes": f"Act II greybox (tools/act2/foes.py). Moves: {src}. Stats, timings and look are DRAFT placeholders."}
 
 
 fig = lambda c, a, w=26, h=68, **k: {"kind": "figure", "color": c, "accent": a, "w": w, "h": h, **k}
 brute = lambda c, a, w=32, h=74, **k: {"kind": "brute", "color": c, "accent": a, "w": w, "h": h, **k}
 beast = lambda c, a, w=48, h=40, **k: {"kind": "beast", "color": c, "accent": a, "w": w, "h": h, "death": "collapse", **k}
+
+two = lambda n: {"tell": [0, 1] if n == 4 else [0], "active": [n - 2], "recover": [n - 1]}      # noqa: E731   a blow of n drawings
+RAINOC = {"kind": "sprite", "cast": "rainoc_blades_cast", "char": "rainoc_blades", "w": 26, "h": 72, "color": "#23232c", "accent": "#c8b8a0", "stride": 60, "flinch": 0.24,
+          "state_anims": {"staggered": "staggered"},
+          "attack_frames": {"slash": two(4), "thrust": two(3), "delayed": two(3), "pebble": {"tell": [0, 1, 2], "active": [3], "recover": [4, 5]}, "light_counter": {"tell": [0], "active": [1], "recover": [1]}}}
 
 # ---------------------------------------------------------------- prelude
 foe("boss_tulio", "Tulio", "human", (900, 20, 8), {"use": ["boss_rules", "melee_brawler"], "engage": "measure", "fallback": "measure",
@@ -55,7 +60,7 @@ foe("couronne_guard", "City guard", "human", (90, 12, 6), {"use": ["melee_brawle
     defeat={"state": "kneel", "text": "He stays down."}, faction="imperial")
 
 # ---------------------------------------------------------------- Evan
-foe("rainoc_trainer", "Rainoc", "human", (600, 12, 4), {"use": ["sparring_tutor"]}, fig("#23232c", "#c8b8a0", 26, 72), f"{BP} §3", "Training duel: slow honest cuts, a held blow, a pebble that only staggers. Nobody is hurt.", todo="Rainoc in-game sheet: physical sword slash, thrust, delayed strike, pebble throw, sidestep, salute")
+foe("rainoc_trainer", "Rainoc", "human", (600, 12, 4), {"use": ["sparring_tutor"]}, RAINOC, f"{BP} §3", "Training duel: slow honest cuts, a held blow, a pebble that only staggers. Nobody is hurt.", todo="a walk with the sabres drawn, a sidestep, a salute (guard drawings stand in)")
 foe("imperial_battlemage", "Imperial Battlemage", "human", (560, 18, 5), {"use": ["boss_rules", "elementalist", "faction_imperial"]}, fig("#4a4a78", "#ff9a40"), f"{BP} §6", "Firebolt, lightning strike, wall of flame, elemental barrier, gust.", uses_mana=True, faction="imperial")
 foe("sir_goff", "Sir Goff", "human", (950, 22, 16), {"use": ["boss_rules", "guard_fighter", "faction_imperial"], "states": {"staggered": {"move": {"type": "hold"}, "on_enter": [{"expose": 1.4}], "on_exit": [{"expose": 1}], "anim": "stagger"}, **KNEEL},
     "attacks": {"strike": None, "heavy_slash": hit(1.2, 86, .75, w=3, cd=1.6, rec=.9, kb=260), "advance_1": hit(.8, 62, .5, [30, 130], cd=4, rec=.25, move={"type": "dash", "speed": 200}, chain={"to": "advance_2", "chance": 1}), "advance_2": hit(1.0, 66, .35, w=0, cd=0, rec=1.1, move={"type": "dash", "speed": 220}),

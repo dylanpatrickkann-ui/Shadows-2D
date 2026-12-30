@@ -14,7 +14,12 @@
  "category": "side",
  "mandatory": false,
  "notify": true,
- "givers": [],
+ "givers": [
+  {
+   "npc": "a2_yarth",
+   "dialogue": "a2d_a2_yarth"
+  }
+ ],
  "stages": [
   {
    "id": "s1",
@@ -82,11 +87,11 @@
    "objectives": [
     {
      "id": "back",
-     "type": "inspect",
+     "type": "talk",
      "title": "Talk to the crow",
      "by_effect": true,
      "target": {
-      "room": "a2_junction"
+      "npc": "a2_yarth"
      }
     }
    ]

@@ -46,7 +46,6 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Who | Stand-in | In the repo | Existing request |
 |---|---|---|---|
-| Rainoc | `haven_warlock_coat` | nothing; `haven_warlock_coat` is a Haven extra, not him | CH-039, PT-003, PR-009 (sabre, knives) |
 | Case | `haven_officer` | nothing; `haven_officer` is a Haven extra, not him | CH-041, PT-003 |
 | Mays | `haven_red_eyed_guard` | nothing; `haven_red_eyed_guard` is a Haven extra, not him | CH-040, PT-003 |
 
@@ -58,7 +57,7 @@ Everything here is missing from the asset registry today. Use the ids given befo
 | `highwayman` | code-drawn placeholder | A11 |  |
 | `archer` | code-drawn placeholder | A12 |  |
 | `levy` | code-drawn placeholder | A12 |  |
-| `rainoc_trainer` | code-drawn placeholder | CH-039 | Rainoc in-game sheet: physical sword slash, thrust, delayed strike, pebble throw, sidestep, salute |
+| `rainoc_trainer` | code-drawn placeholder | CH-039 | a walk with the sabres drawn, a sidestep, a salute (guard drawings stand in) |
 | `brigand` | code-drawn placeholder | A11 |  |
 | `salamander` | code-drawn placeholder | none: bestiary entry only |  |
 | `wisp` | code-drawn placeholder | none: bestiary entry only |  |

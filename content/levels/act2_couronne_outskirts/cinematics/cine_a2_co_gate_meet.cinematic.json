@@ -42,10 +42,45 @@
    ],
    "shadow": true
   },
+  "gretta_arms_crossed": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__arms_crossed"
+   ],
+   "shadow": true
+  },
+  "gretta_neutral": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__neutral"
+   ],
+   "shadow": true
+  },
+  "gretta_hand_on_heart": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__hand_on_heart"
+   ],
+   "shadow": true
+  },
+  "gretta_rest": {
+   "atlas": "gretta_axe",
+   "frames": [
+    "gretta_axe__rest"
+   ],
+   "shadow": true
+  },
   "tulio_demand": {
    "atlas": "tulio",
    "frames": [
     "tulio__demand"
+   ],
+   "shadow": true
+  },
+  "gretta_point": {
+   "atlas": "gretta",
+   "frames": [
+    "gretta__point"
    ],
    "shadow": true
   }
@@ -239,6 +274,12 @@
     ]
    },
    {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_arms_crossed"
+    }
+   },
+   {
     "hold": 0.2
    }
   ],
@@ -246,10 +287,16 @@
    {
     "focus": {
      "actor": "gretta",
-     "h": 32,
-     "zoom": 3.2,
+     "h": 38,
+     "zoom": 3,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_neutral"
     }
    },
    {
@@ -271,10 +318,16 @@
    {
     "focus": {
      "actor": "gretta",
-     "h": 32,
+     "h": 38,
      "zoom": 3,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_hand_on_heart"
     }
    }
   ],
@@ -282,10 +335,16 @@
    {
     "focus": {
      "actor": "gretta",
-     "h": 32,
-     "zoom": 3.4,
+     "h": 38,
+     "zoom": 3.2,
      "frame_y": 0.4,
      "move": 0.6
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_rest"
     }
    },
    {
@@ -401,6 +460,12 @@
      "actor": "gretta",
      "dir": "right"
     }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_point"
+    }
    }
   ],
   "n21": [
@@ -421,10 +486,16 @@
    {
     "focus": {
      "actor": "gretta",
-     "h": 32,
+     "h": 38,
      "zoom": 2.8,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "gretta",
+     "pose": "gretta_neutral"
     }
    }
   ]
@@ -436,6 +507,12 @@
   {
    "pose": {
     "actor": "tulio",
+    "pose": null
+   }
+  },
+  {
+   "pose": {
+    "actor": "gretta",
     "pose": null
    }
   },
