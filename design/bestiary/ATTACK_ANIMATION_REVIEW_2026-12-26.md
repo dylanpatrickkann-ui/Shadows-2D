@@ -1,10 +1,10 @@
 # Enemy attack, behavior and animation review — December 26, 2026
 
-**Status: author-approved design checkpoint; documentation only.** The author reviewed and approved 55 existing catalog archetypes through Skeleton, 29 more through Coven Elder, and 55 more through Chainer Acolyte, explicitly authorizing Git updates at each checkpoint. Eighteen families are complete and Imperial mages/Church of the Chain is partially reviewed (7/10); 139 archetypes have undergone this detailed pass. This is not a new roster, runtime implementation, art completion status, final-cut approval, placement order or numeric combat balance pass. Earlier baseline [BESTIARY.md](BESTIARY.md), [BEHAVIOR_REVIEW_2026-12-08.md](BEHAVIOR_REVIEW_2026-12-08.md) and [Book One approved boss plans](../book_one_boss_planning.md) retain lore/roster/encounter authority. This dated pass supersedes their conflicting *ordinary enemy* attack/animation proposals for reviewed entries. Preserve authored boss/story grants and resolutions; specific boss-kit reconciliation before implementation.
+**Status: author-approved complete design review; documentation only.** The author approved 55 existing catalog archetypes through Skeleton, 29 more through Coven Elder, 55 more through Chainer Acolyte, and the final 40 detailed reviews through Living Architecture. The Guardian was explicitly retained as implemented rather than redesigned. All 180 catalog entries across 25 families have an approved disposition: 179 detailed reviews and one retained encounter. This is not a new roster, runtime implementation, art completion status, final-cut approval, placement order or numeric combat balance pass. Earlier baseline [BESTIARY.md](BESTIARY.md), [BEHAVIOR_REVIEW_2026-12-08.md](BEHAVIOR_REVIEW_2026-12-08.md) and [Book One approved boss plans](../book_one_boss_planning.md) retain lore/roster/encounter authority. This dated pass supersedes conflicting *ordinary enemy* attack/animation proposals for reviewed entries. Preserve authored boss/story grants and resolutions; reconcile specific boss kits before implementation.
 
 ## Progress
 
-| Family | Approved in this pass | Total family entries |
+| Family | Detailed reviews | Total family entries |
 |---|---:|---:|
 | Imperial irregular combatants | 5 | 5 |
 | Imperial infantry and knights | 11 | 11 |
@@ -24,10 +24,16 @@
 | Greater magickal beasts and draconic family | 12 | 12 |
 | Aquatic magickal beasts | 4 | 4 |
 | Ancient and unusual creatures | 4 | 4 |
-| Imperial mages and Church of the Chain (partial) | 7 | 10 |
-| **Total reviewed** | **139** | **142 across 19 families** |
+| Imperial mages and Church of the Chain | 10 | 10 |
+| Haven civilian and domestic security | 10 | 11 (Guardian retained) |
+| Haven human combatants | 11 | 11 |
+| Manufactured warlocks | 4 | 4 |
+| Alex's eldritch wolves | 5 | 5 |
+| Humans touched by the Beyond | 3 | 3 |
+| Beyond environmental hazards | 4 | 4 |
+| **Total** | **179** | **180 across 25 families** |
 
-The larger approved series catalog has 180 entries; 41 retain the previous baseline rather than this second detailed attack/animation review (including 26 Haven entries for which prior design and runtime work exists). Next: Chain Knight. This count represents review coverage, not percentage of required Book One art or implementation.
+All 180 entries are accounted for; the Guardian is the sole retained-as-implemented exception. Coverage is design review, not an art/implementation completion percentage. No new archetypes, encounters or roster IDs were added.
 
 ## Shared decisions and production rules
 
@@ -45,12 +51,19 @@ The larger approved series catalog has 180 entries; 41 retain the previous basel
 - **Wildlife and magickal beasts:** naturally coherent anatomy; neutrality/territory/training/hunger; many are avoidant, friendly or intelligent. Lightweight ambient AI with health/combat UI suppressed unless appropriate; no indiscriminate new encounters, ecology sim or universal hostile behavior. Honor AUTHOR-approved crow reuse for Yarth: ordinary crow sprites with authored deviations and gated whispers; ordinary crows are not all Yarth. Alex's canine affinity remains in force for natural and supernatural canids, with no mechanical or unrelated species extension. Preserve existing wolf-pack story gates; reuse pet/play interactions and packs when appropriate. Rider and mount are independent anchored components; proposed mounts/configurations do not add new roster entries or campaign placements. Shared animal foundation families (canine, feline, cervine, equine, livestock, small mammals, avian, reptilian) and compatible rigs before requesting sprite art.
 - **Creature articulation:** independent jaw/head/neck/tail/body and modular arthropod limbs, pincers, wings (feathered and membrane), scales, armor and multiheaded attachment points. Procedural serpentine curves, gait, rolls, wing motion/flight altitude and water submersion masks; one logical enemy with simplified collision and scheduled attack origins, not AI per segment. Coherent biological movement vs mechanical precision vs impossible Beyond motion. Bounded restraint with interruption/escape or ally aid, readable attacks, directional armor where approved. Grounded windows for flying enemies, no full 3D aerial or underwater combat or fluid/naval/destruction simulation; water zones and attack sections explicitly designated. Bounded optional regeneration/rebirth, no farming. Shared assets cross-project, not new Total War roster approval.
 - **Conventional mages and Chain:** reuse ordinary mage/caster body atlases, procedural seals, cones, beams, elemental arcs, wind, barriers, projectile/terrain effects, ward links and enchantment overlays. Pyr/Cryo/Storm/Geo/Ward and caster-first Battle Mage differ by config, not six bespoke full sheets. Conductive water uses defined regions; Chain Lightning is a conventional electrical effect and does not imply metaphysical Chain. Petrification builds through exposure (slow → advanced slow → temporary immobilization), LOS/exposure break stops buildup; procedural stone overlay on existing sprites, duration/recovery reconcile with existing statuses. Protective, reinforcing and suppressing Chain effects are distinct from ritual/spectral restraint; luminous interlocking geometry, temporary bounded area/Art restrictions, collective links. Preserve Veraken's authored progression and the absence of the removed Witch Hunter plot; exact interaction with existing Silenced/status systems remains open.
-- **Compatibility:** do not modify existing IDs or generated outputs by hand without respecting generator ownership (e.g. tools/act2/foes.py). Update shared modules only via scoped opt-in or per-enemy override; test existing Haven vertical slice and Act II builds. Add new catalog IDs to runtime only when needed for authored encounters, not wholesale now. Preserve named boss plans, known routes, unlocks and mandatory/optional rules. No blanket authorization to ship 139 new enemies or regenerate any approved art.
+- **Compatibility:** do not modify existing IDs or generated outputs by hand without respecting generator ownership (e.g. tools/act2/foes.py). Update shared modules only via scoped opt-in or per-enemy override; test existing Haven vertical slice and Act II builds. Add new catalog IDs to runtime only when needed for authored encounters, not wholesale now. Preserve named boss plans, known routes, unlocks and mandatory/optional rules. No blanket authorization to implement all 180 catalog entries or regenerate any approved art.
+
+
+- **Final Church pass:** Chain Knight martial specialist, Inquisitor control/containment, High Chainer collective field specialist. Reuse `veraken_chain_fx` (six presentation-only components: links, projectile, lash, binding loop, shield ring, fragments), ordinary knight and caster pose foundations. Bound and Chain Ward remain distinct from conventional Silenced. Preserve physical momentum of objects telekinetically launched outside wards, and the existing authored Inquisitor sparing/other boss outcomes. No early Veraken grants.
+- **Articulated mechanical rigs:** AUTHOR explicitly favors reusable modular rigging for nonhuman enemies, especially rigid machines. Standardize chassis, torso/waist, head/optic, limb segments, joints, grippers, pistons linked to joints, armor and independent tools/weapons with anchors. Extract compatible existing art first; civilian service, Sentinel/Marshal/Bulwark/Gunner and military chassis share compatible components but remain visually/tactically distinct. Procedural scan, glow, propulsion, charge, heat, smoke, sparks, repair, shield and recoil effects. Use full illustrated sprites for humans where quality demands it; don't force attachments into incompatible baked hand poses.
+- **Haven humans and rogue machines:** Existing Ruffian A/B 34-frame casts and civilian/military libraries before additional boards; only supplemental attacks/armed poses when scheduled. Preserve nonlethal `haven_tough` tutorial vs `street_thug` fixture. Rogue machines are configurable base chassis/allegiance/overlays (remote, autonomous, malfunctioning), not new species. Defeating operator stops sustained enhancements, not automatically autonomous machines. Repairs/deployment/summons finite, no farming. Domestic security is contextual and apprehension-oriented, not military; retain stealth NPCs and later-book military combat gates. AUTHOR retained Guardian as implemented; no redesign or new artwork requested.
+- **Warlocks:** Generic manufactured warlock specializations are illustrative individualized Arts, not a replacement for named Rainoc/Case/Mays or early unlocks. Direct access to Beyond vs conventional structured channeling (all conventional magick ultimately draws on Beyond through symbols); Ichor coping, soft red irises in darkness, innate Silenced resistance. Capped summons, valid teleport destinations, readable materialization/recovery, psychic pressure and illusions with no forced controls/rewards, modular shadow enhancement. Chain suppression separate.
+- **Alex's personal pack:** Shared antlered lupine rig with individualized play, affection, curiosity, protective and mischievous traits; common quadrupedal/semi-upright, lighter winged, heavy brute, upright elite, pup proportions. Share articulated jaws/antlers/ears/tails/limbs, membrane wings, procedural secondary motion, optional coat/rifle, paired pet/hold/carry. Shared lightweight tactical coordinator, no mandatory new UI or psychological simulation. AUTHOR-approved summoning costs Alex Sanity and wolf death deals Sanity damage; numerical values, dismissal, recovery, resummon and pup-relative penalties remain open. No ordinary half-health retreat rule; other Heralds ordinarily cannot override Alex's command. Pack begins Book Two, Elites after LaCoeur; AUTHOR approves adorable/horrifying pup mascots even Book One (optional non-diegetic loading/menu/checkpoint/tutorial/bestiary/achievement presentation only, not early narrative pack or summons). No copying another franchise's mascot design.
+- **Touched humans / environmental hazards:** Lost/perception, Distorted/anatomy, Unbound/unstable Arts can overlap and are not inevitable stages or intrinsic hostility. Living humans remain people; default Lost nonlethal/no reward; no blanket dispersal, universal Sanity or mutation. Use existing civilian poses, individualized overlays and authored assistance where appropriate. Watching Walls, Hungry Shadows, Spatial Fractures and Living Architecture are environmental controllers, not one enemy/AI per component. Harmless variants no combat UI. Capped observation, independent surface anchors, local collision, validated destinations, readable hazard tells, safe traversal/exits. Reuse procedural masks, eyes/teeth/limbs/geometry and existing scenery; no global arbitrary physics. Herald-specific architecture and stable-to-liberated presets are authoring tools, not required player meters. Actual traversal/redirection and stabilization systems remain open.
 
 ## Runtime/art gap snapshot
 
-Checked `main` at `2bb611a` (Act II structural greybox landed). The original checkpoint was audited against main at that commit and later batches against the unmerged review branch (same runtime tree). Across the 139 reviewed IDs, 45 have exact-ID enemy JSONs; 94 do not. Animator has a verified existing runtime alias `animator`; `imperial_battlemage` is an existing Act II draft boss/variant related to Battle Mage, not proof of a fully implemented generic archetype. Exact-ID gaps are not necessarily absent implementations. Presence does not imply every approved attack, art, movement, phase, balance or placement exists. A generic or named variant may exist separately. No live implementation or art was changed by this review.
-
+Checked `main` at `5175c7a` (after PR #48 and context rebuild); verified the 180 catalog IDs against the directory of runtime enemy JSONs. **55 have exact-ID files (including retained Guardian), 125 do not.** Earlier checkpoint audited 45 / 139 exact IDs. Aliases, variant-only entries, environmental controllers, noncombat NPC foundations and named bosses are not exact-ID matches and do not imply missing implementation. Presence is not confirmation of every approved move or asset. No runtime or art was changed. 
 | Family | Existing exact-ID enemy JSONs | No exact-ID runtime file |
 |---|---|---|
 | Imperial irregular combatants | `bandit`, `brigand`, `highwayman`, `poacher`, `hedge_mage` | — |
@@ -71,9 +84,15 @@ Checked `main` at `2bb611a` (Act II structural greybox landed). The original che
 | Greater magickal beasts and draconic family | — | `griffon`, `hippogryph`, `manticore`, `basilisk`, `cockatrice`, `chimera`, `troll`, `hydra`, `lesser_drake`, `greater_drake`, `wyvern`, `dragon` |
 | Aquatic magickal beasts | — | `kelpie`, `marsh_lurker`, `electric_eel`, `sea_serpent` |
 | Ancient and unusual creatures | — | `treant`, `myconid`, `crystal_crawler`, `phoenix` |
-| Imperial mages and Church of the Chain (partial) | `chainer_acolyte` | `pyromancer`, `cryomancer`, `storm_mage`, `geomancer`, `ward_mage`, `battle_mage` (related draft `imperial_battlemage` boss/variant) |
+| Imperial mages and Church of the Chain | `chainer_acolyte` | `pyromancer`, `cryomancer`, `storm_mage`, `geomancer`, `ward_mage`, `battle_mage` (related draft `imperial_battlemage`), `chain_knight`, `inquisitor` (related draft `chainer_inquisitor`), `high_chainer` |
+| Haven civilian and domestic security | `maintenance_construct`, `loader`, `welder`, `sentinel`, `marshal`, `security_watcher`, `bulwark`, `construct_gunner`, `guardian` | `inspection_drone`, `inspection_drone_swarm` |
+| Haven human combatants | — | `street_brawler`, `blade_fighter`, `enforcer`, `gunman`, `tech_runner`, `street_mage`, `rogue_construct`, `security_officer`, `military_operative`, `military_engineer`, `haven_combat_mage` |
+| Manufactured warlocks | — | `warlock_summoner`, `warlock_skipper`, `warlock_telepath`, `warlock_brawler` |
+| Alex's eldritch wolves | — | `beyond_wolf_common`, `beyond_wolf_flying`, `beyond_wolf_brute`, `beyond_wolf_elite`, `beyond_wolf_pup` |
+| Humans touched by the Beyond | `beyond_lost` | `beyond_distorted`, `beyond_unbound` |
+| Beyond environmental hazards | — | `watching_walls`, `hungry_shadows`, `spatial_fractures`, `living_architecture` |
 
-Haven civilian construct audit from the opening of this review: Inspection Drone and Guardian have functioning combat and animation coverage; polish/balance remain. Sentinel, Marshal, Security Watcher, Bulwark, Construct Gunner have draft attack logic and missing dedicated combat sheets. Maintenance and Loader have ambient art but incomplete combat art; Welder incomplete. Mechanical soldier has cinematic art only, with combat deferred to Book Two. This is a status observation, not approval to commission all civilian constructs now.
+Haven civilian construct audit (retained and verified against final review): Inspection Drone and Guardian have functioning combat and animation coverage; polish/balance remain. Sentinel, Marshal, Security Watcher, Bulwark, Construct Gunner have draft attack logic and missing dedicated combat sheets. Maintenance and Loader have ambient art but incomplete combat art; Welder incomplete. Mechanical soldier has cinematic art only, with combat deferred to Book Two. This is a status observation, not approval to commission all civilian constructs now.
 
 ### Implementation and asset sequencing (recommendations, not new approvals)
 
@@ -1191,7 +1210,7 @@ Each animation row is a **planning estimate** (number after each colon). Totals 
 - **Art, modular rendering and reuse:** Razorwing feather components, independent wings/long tail feathers, procedural independent flames/light, reused feather/fire FX, procedural healing beams, ash dispersal/reassembly; no baked flame on every frame.
 
 
-### Imperial mages and Church of the Chain (partial)
+### Imperial mages and Church of the Chain
 
 #### Pyromancer (`pyromancer`)
 
@@ -1249,6 +1268,346 @@ Each animation row is a **planning estimate** (number after each colon). Totals 
 - **Animation estimates:** Prayer stance (4), Chain invocation (6), Sustained prayer (6), Protective gesture (4), Collective invocation (6), Interrupted invocation (4). **Row sum: 30.**
 - **Art, modular rendering and reuse:** Procedural luminous interlocking chains, reinforced-area boundaries, protective fields, links between participants, distortion suppression in defined area. Ordered reality reinforcement distinct from ordinary spectral chains; support Veraken without revealing later abilities prematurely.
 
-## Remaining review
+#### Chain Knight (`chain_knight`)
 
-Resume with Chain Knight, Inquisitor, High Chainer (3). Earlier baseline designs remain in force for the remaining 41 entries: Haven civilian and domestic security (11), Haven human combatants (11), manufactured warlocks (4), these remaining Imperial Church archetypes (3), Alex's eldritch wolves (5), humans touched by the Beyond (3), Beyond environmental hazards (4). No unreviewed design is implicitly approved in this second pass; preserve Book Two pack/mechanical-soldier restrictions and encounter-specific story gates.
+- **Identity / role:** Elite anti-Beyond martial specialist in consecrated armor, proposed sword/shield. Church affiliation not inherently hostile.
+- **Attacks / abilities:** Sword Slash; Knight's Combination; Shield Bash; Riposte; Consecrated Strike — heavy Chain-infused hit particularly effective against warlocks/manifestations; Binding Strike — eligible target briefly Bound (weaker Arts); Chain Reinforcement — temporary eldritch defense.
+- **Behavior / counterplay:** Guarded advance, alternate martial/Chain strikes, protect acolytes, prioritize hostile warlocks/horrors, coordinate infantry; flank, guard break, displacement, physical attacks/objects, conventional elemental options. No large suppression field (Inquisitor's role).
+- **Animation estimates:** Weapon consecration (6), Consecrated Strike (6), Binding Strike (6), Chain Reinforcement (5), Interrupted invocation (4). **Row sum: 27.**
+- **Art, modular rendering and reuse:** Knight foundation; separate gold luminous links on armor/weapons and target binding. Reuse registered veraken_chain_fx links/projectile/lash/binding_loop/shield_ring/fragments as appropriate; existing Bound status. Ordinary knight art remains code placeholder; no exact-ID Chain Knight. Later-book library; no new Book One placement.
+
+#### Inquisitor (`inquisitor`)
+
+- **Identity / role:** Anti-Art controller/containment specialist; ordinary physical combat remains viable.
+- **Attacks / abilities:** Mace Strike; Chain Lash — ranged stagger; Chain Binding — brief immobilization; Chain Ward — temporary local suppression; Consecrated Strike; Disrupt Manifestation — targeted weakening (generic addition).
+- **Behavior / counterplay:** Establish wards, fight inside, lash near boundaries, bind for allies, coordinate Chain Knights, retreat/recast on expiry; interrupt, lure out, evade binding; physical projectiles launched telekinetically from outside cross ward normally. No total arena suppression.
+- **Animation estimates:** Armed caster idle (4), Mace Strike (6), Chain Lash (6), Binding invocation (6), Ward invocation (8), Sustained invocation (6), Consecrated Strike (8), Interrupted invocation (4), Disruption gesture (6), Kneel/surrender (4). **Row sum: 58.**
+- **Art, modular rendering and reuse:** Reuse Veraken Chain FX, acolyte gestures, mace/heavy humanoid, procedural boundaries/links/target wrap. Existing related chainer_inquisitor uses ward_keeper and has mandatory authored sparing; generic variant cannot override Geralt Manor outcomes. No dedicated exact-ID art.
+
+#### High Chainer (`high_chainer`)
+
+- **Identity / role:** Elite collective Chain practitioner; substantial defensive/containment area, individually authored; not a conventional elemental mage.
+- **Attacks / abilities:** Greater Chain Lash; Greater Binding; Sanctuary — reinforced area weakens Arts, protects from Beyond; Chain Barrier; Sever Manifestation — destabilizes manifested body, not underlying entity; Reinforcing Prayer; Collective Invocation — participatory larger/stronger area.
+- **Behavior / counterplay:** Behind defenders, establish zones, prioritize dangerous manifestations, strengthen allies, coordinate acolytes, withdraw under physical pressure. Interrupt sustained invocation or participants, separate group, leave area, use physical/elemental attacks, recovery; no permanent arena-wide denial.
+- **Animation estimates:** Composed idle (4), Greater Chain Lash (8), Greater Binding (8), Sanctuary (10), Sustained invocation (6), Chain Barrier (6), Sever Manifestation (8), Reinforcing Prayer (6), Collective Invocation (8), Interrupted invocation (4). **Row sum: 68.**
+- **Art, modular rendering and reuse:** Caster poses, repeated articulated gold links, interlocking rings, visible participant links, pulses, procedural stabilization of distortion (reality stitched back together). Potential Veraken infrastructure, not early grants. No exact-ID runtime; later-book only.
+
+### Haven civilian and domestic security
+
+#### Inspection Drone (`inspection_drone`)
+
+- **Identity / role:** Basic hovering civilian inspection machine; tutorial combatant; often harmless.
+- **Attacks / abilities:** Collision Charge — eye flare/shake then straight committed charge; Mechanical Stall — altitude loss and punish window.
+- **Behavior / counterplay:** Normal patrol/scan equipment, avoid pedestrians; hostile hover/tell/charge/stall loop, reposition; dodge perpendicular, stagger outside protected charge, obstacles where supported. Preserve Level 1 legacy implementation.
+- **Animation estimates:** Existing atlas: Hover (6), Windup (3), Attack (3), Hurt (3), Fall/destruction (3). **Row sum: 18.**
+- **Art, modular rendering and reuse:** 18 registered density-4 frames in drone_illustrated; ambient haven_constructs scan/idle; procedural altitude/optic flicker/sparks, scan beams, warning lights, damage overlays. Runtime alias construct_drone. No new board.
+
+#### Inspection Drone Swarm (`inspection_drone_swarm`)
+
+- **Identity / role:** Group encounter preset, not separate species or chassis.
+- **Attacks / abilities:** Collision Charge inherited; Sequential Charges and Converging Charges are group coordination patterns, not new individual attacks.
+- **Behavior / counterplay:** Distribute/space around target, schedule windups, avoid routine all-at-once charges, reposition during recovery, independent survivors; dodge gaps, isolate, area attacks, cover where supported.
+- **Animation estimates:** No additional frames; inherit 18-frame drone atlas.
+- **Art, modular rendering and reuse:** construct_drone_swarm uses drone_charger and ordinary art at 75% scale; current size/draft values not universal. Optional group scheduler polish. No new board.
+
+#### Maintenance Construct (`maintenance_construct`)
+
+- **Identity / role:** Civilian industrial worker; reinforced interchangeable tool arms; contextual hostility.
+- **Attacks / abilities:** Tool Swing; Overhead Slam; Mechanical Shove. No dedicated offensive weaponry.
+- **Behavior / counterplay:** Work/inspect/repair, carry tools, ignore pedestrians; hostile direct approach, exaggerated rigid tell, commit, long recalibration; flank, range/disruption, disable or restore where authored.
+- **Animation estimates:** Walk (6), Tool Swing (6), Overhead Slam (6), Mechanical Shove (4), Hurt/malfunction (3), Shutdown (5). **Row sum: 30.**
+- **Art, modular rendering and reuse:** Existing haven_constructs idle/hold_wrench/repair/recover; runtime heavy_striker, disabled sweep currently; swing/shove extensions. Attach wrench/drill/cutter/gripper where compatible; shared mechanical FX. Combat poses only when encounter requires.
+
+#### Loader (`loader`)
+
+- **Identity / role:** Heavy civilian cargo hauler with hydraulic arms/reinforced chassis.
+- **Attacks / abilities:** Hydraulic Punch; Overhead Slam; Sweeping Arm; Hydraulic Grab — finite restraint; Cargo Toss — optional designated movable prop only.
+- **Behavior / counterplay:** Lift/carry/stack, station work; hostile slow direct advance, brace/heavy hits/grab, hydraulic recovery; flank/dodge/escape, disruption, mobility. No universal prop physics.
+- **Animation estimates:** Walk (6), Lift/carry (6), Hydraulic Punch (6), Overhead Slam (8), Sweeping Arm (6), Grab/release (8), Cargo Toss (6), Stagger (3), Shutdown (5). **Row sum: 54.**
+- **Art, modular rendering and reuse:** Existing Steamworks crate hauler and cargo_porter_construct ambient art, draft loader heavy_striker, slam placeholder for S08 grab. Articulated chassis/optic, limbs, pistons tied to joints, grippers and attached cargo; extract existing art if suitable. Prioritize rig keyposes over whole-body drawings.
+
+#### Welder (`welder`)
+
+- **Identity / role:** Civilian industrial thermal/magitech tool user; not purpose-built flamethrower.
+- **Attacks / abilities:** Welding Torch — short sustained heat cone, Burning where appropriate; Heat Burst — brief nearby sparks/heat; Tool Strike; Cooldown — withdraw/vent.
+- **Behavior / counterplay:** Normal welding/repair; hostile approach, glow tell, commit direction at fire, withdraw during cooldown; range/flank/interrupt/cooldown, appropriate disruption/cooling.
+- **Animation estimates:** Work loop (6), Locomotion (6), Torch activation (4), Sustained welding (4), Heat Burst (6), Tool Strike (5), Cooldown (4), Stagger (3), Shutdown (5). **Row sum: 43.**
+- **Art, modular rendering and reuse:** Existing welder draft heat_burst/cooldown, Steamworks foundry/tracked repair and spark effects. Torch/tool additions. Rig chassis/visor/tool arm/nozzle/vents/cables; procedural arc/heat distortion/sparks/smoke, beam infrastructure (not Sophetia Light visuals), shared flame effects. Inspect extraction compatibility.
+
+#### Sentinel (`sentinel`)
+
+- **Identity / role:** Standard humanoid domestic security machine, streamlined Art Deco protective armor; apprehension rather than lethal default.
+- **Attacks / abilities:** Mechanical Punch; Baton Strike; Baton Combination; Suppression Thrust — stagger; Defensive Guard; Counterstrike; Apprehension — where authored and restraint supported.
+- **Behavior / counterplay:** Patrol/observe/warn, support officers; guarded advance, coordinated pressure, incapacitate, protect civilians, limited pursuit/directives; flank, break guard, recovery, disruption/displacement, finite escape. No new mandatory Sophetia fight.
+- **Animation estimates:** Friendly idle (4), Patrol (6), Run (6), Raise baton (4), Punch (5), Baton Strike (6), Follow-up (5), Suppression Thrust (6), Guard (4), Block impact (3), Counterstrike (5), Apprehension (6), Guard break (4), Stagger (3), Shutdown (5). **Row sum: 72.**
+- **Art, modular rendering and reuse:** Existing draft guard_fighter, art request, code-drawn body. Shared articulated human-shaped security chassis: visor, torso/waist, limb segments/grips/feet, armor and baton attachment with procedural electricity. Military soldiers remain distinct and gated.
+
+#### Marshal (`marshal`)
+
+- **Identity / role:** Heavier Sentinel relative specialized in apprehension and knockdown.
+- **Attacks / abilities:** Heavy Punch; Grappling Lunge; Restraining Hold; Takedown; Arm Sweep; Reinforced Guard; Interception.
+- **Behavior / counterplay:** Methodical advance, capture isolated targets, coordinate Sentinels, intercept/protect, release/recover, stagger resistance not immunity; dodge lunge, finite escape/ally interruption, flank, punish missed grab. Optional placement only.
+- **Animation estimates:** Heavy Punch (6), Grappling Lunge (6), Restraining Hold (4), Takedown (8), Release (5), Arm Sweep (6), Reinforced Guard (4), Interception (5), Heavy stagger (4). **Row sum: 48.**
+- **Art, modular rendering and reuse:** Reuse Sentinel rig with larger armored torso/shoulders/hydraulic arms/grippers/legs; Loader motion reuse. Draft marshal heavy_striker contact + knockback stands in for true grapple (S08). No dedicated combat atlas.
+
+#### Security Watcher (`security_watcher`)
+
+- **Identity / role:** Light aerial surveillance/security support, not the eldritch Watcher.
+- **Attacks / abilities:** Surveillance Scan; Target Tracking; Electrical Pulse — warned ground zone; Security Alert — existing/authored assistance only; Evasive Hover.
+- **Behavior / counterplay:** Monitor routes/suspicion, investigate, track/report, keep distance, evade, return to surveillance; LOS/scan cone, dodge marked pulse, ranged interception, interrupt alert where supported. Noncombat stealth observer possible.
+- **Animation estimates:** Hover (4), Survey/optic rotation (4), Pulse preparation (4), Discharge (3), Evasion (4), Damaged hover (3), Shutdown (4). **Row sum: 26.**
+- **Art, modular rendering and reuse:** Existing level5 drone_security_orb single-frame; draft swooper with pulse only. Procedural rigid chassis/optic/shutters, hovering/banking, scanning cone/LEDs, electricity and sparks; no separate sheet if existing orb works. Reports/alerts extensions.
+
+#### Bulwark (`bulwark`)
+
+- **Identity / role:** Directional defense and protective lines vs area-control military Warden; heavy domestic security.
+- **Attacks / abilities:** Shield Guard; Shield Bash; Shield Advance; Shield Charge; Mechanical Strike; Protective Interception; Braced Defense.
+- **Behavior / counterplay:** Hold positions, protect allies/civilians, coordinate defensive lines, slow advances/bash, recover position; flank, guard break, recovery, displacement/Arts; bracing resistance not immovability.
+- **Animation estimates:** Shield raise (4), Shield stance (3), Shield advance (6), Shield Bash (5), Shield Charge (6), Interception (5), Bracing (4), Block impact (3), Guard break (4). **Row sum: 40.**
+- **Art, modular rendering and reuse:** Existing draft guard_fighter/guard break/bash; no dedicated artwork. Heavy Sentinel/Marshal rig, proposed physical shield with elemental reinforcement, shield-arm/plates/optional stabilizers/emitter, procedural impact ripples. Interception/bracing extensions.
+
+#### Construct Gunner (`construct_gunner`)
+
+- **Identity / role:** Ranged domestic suppression machine; lighter Sentinel-derived chassis and proposed integrated elemental suppression weapon, distinct from military soldier.
+- **Attacks / abilities:** Suppression Bolt; Burst Fire; Charged Discharge — stagger; Defensive Strike; Vent/Recharge.
+- **Behavior / counterplay:** Maintain distance, clear lane, aim, retreat/reposition around cover, support Sentinels/Marshals behind Bulwarks; depth-plane respect, close during recovery, cover, interrupt, isolate.
+- **Animation estimates:** Ranged stance (4), Aim (4), Fire/recoil (4), Burst Fire (6), Charged Discharge (6), Defensive Strike (4), Vent/recharge (5). **Row sum: 33.**
+- **Art, modular rendering and reuse:** Existing ranged_shooter test/placeholder; final appearance/weapon previously unsettled, author-approved domestic elemental direction. Modular weapon arm/emitter/charge/aiming/recoil/vents and procedural projectile/muzzle/heat FX, compatible with platforms. No separate sheet until needed.
+
+#### Guardian (`guardian`)
+
+- **Identity / role:** Fang's Point implemented boss retained as-is at author direction; review exception.
+- **Attacks / abilities:** No new kit approved; preserve existing one-phase encounter, core/counterplay and authored resolution.
+- **Behavior / counterplay:** Existing implementation; no new phase, no Foreman conflation.
+- **Animation estimates:** Existing registered HD 51 frames; no new estimate.
+- **Art, modular rendering and reuse:** AUTHOR explicitly said no need to review Guardian as it is already in game. Count as retained, not a detailed attack/animation redesign or proof every polish item is complete.
+
+### Haven human combatants
+
+#### Street Brawler (`street_brawler`)
+
+- **Identity / role:** Ordinary untrained Haven criminal/bully; human morale and hesitation.
+- **Attacks / abilities:** Jab; Lunging Punch; Punch Combination; Kick; Heavy Haymaker; Defensive Step.
+- **Behavior / counterplay:** Aggressive when confident, circle/retreat, overextend, intimidate, flinch/flee/surrender; fear of warlocks conditional. Existing tutorial toughs always nonlethal.
+- **Animation estimates:** Optional Kick (5), Heavy Haymaker (6), Knockdown/recovery (6), Fearful recoil (3). **Row sum: 20.**
+- **Art, modular rendering and reuse:** haven_street_tough_cast A (broader bomber) and B (lean olive hoodie), 34 frames each: locomotion/jab/lunge/hurt/stagger/surrender/talk. Core art complete. street_thug generic test alias differs from implemented haven_tough tutorial; retain both, no obligatory new encounter.
+
+#### Blade Fighter (`blade_fighter`)
+
+- **Identity / role:** Agile casual knife/short-blade skirmisher, fragile when caught.
+- **Attacks / abilities:** Quick Slash; Double Slash; Lunging Thrust; Retreating Slash; Sidestep; Backstep; eligible Bleeding under status rules.
+- **Behavior / counterplay:** Circle/opportunistic attack, disengage, avoid heavy melee, exploit visible recovery without input reading; morale/flee/surrender; bait lunge, wide attacks, stagger.
+- **Animation estimates:** Armed idle (4), Armed walk (6), Quick Slash (4), Second Slash (4), Blade Lunge (5), Backstep/dodge (3), Drop blade (2). **Row sum: 28.**
+- **Art, modular rendering and reuse:** Ruffian B, existing skirmisher foundation; shared dagger trails/bleed Reuse slash with backward motion for retreat. Only attach weapon where baked hand pose supports it. No exact-ID file, no Book One placement.
+
+#### Enforcer (`enforcer`)
+
+- **Identity / role:** Heavy human gang bruiser, experienced not soldier.
+- **Attacks / abilities:** Heavy Punch; Overhead Smash; Wide Sweep; Driving Kick; Grapple; Throw; Intimidate — morale. Optional improvised weapon variants.
+- **Behavior / counterplay:** Confident direct pressure, protect weaker gang, finite grabs, frustrated after misses, reassess against overwhelming supernatural power; tells, recovery, range, escape/ally interruption, stagger resistance not immunity.
+- **Animation estimates:** Overhead Smash (5), Wide Sweep (5), Grapple/hold/throw (6), Intimidate (2), Optional improvised swing (5), Driving Kick (5). **Row sum: 28.**
+- **Art, modular rendering and reuse:** Ruffian A charge/reactions/locomotion; heavy_striker, existing heavy human animation/impact/dust/weapon-drop foundations. True restraint needs shared system. No exact-ID file; later art only.
+
+#### Gunman (`gunman`)
+
+- **Identity / role:** Criminal with conventional firearm; less disciplined than trained military.
+- **Attacks / abilities:** Aimed Shot; Rapid Fire; Panic Shot; Defensive Strike; Reload.
+- **Behavior / counterplay:** Maintain range, aim tell, cover/reposition/retreat, hasty when frightened, visible low ammunition, morale/weapon drop; dodge firing line, close during reload, stagger, physical projectile rules.
+- **Animation estimates:** Armed idle (2), Armed walk (6), Draw/aim (3), Fire/recoil (3), Reload (4), Aimed retreat (4), Drop weapon (2). **Row sum: 24.**
+- **Art, modular rendering and reuse:** Ruffian A/B, ranged_shooter, existing armed character poses/FX (Rose, etc. inspect fit); independent weapon if compatible, procedural muzzle/smoke/casings/impact/trails. Panic Shot extension; no exact-ID file.
+
+#### Tech Runner (`tech_runner`)
+
+- **Identity / role:** Criminal technical operator of civilian/security machines; ordinary engineering, not Case's technopathy.
+- **Attacks / abilities:** Construct Control; Overcharge; Emergency Repair — limited; System Reset — eligible malfunction; Electrical Discharge; Deploy Drone — designated capped reserve.
+- **Behavior / counterplay:** Behind machines, support important units, retreat/flee/surrender if exposed; interrupt/disrupt/isolate, defeat removes sustained buffs but autonomous units may persist. Potential Emera engineering interaction subject to progression.
+- **Animation estimates:** Device idle (2), Control gesture (4), Overcharge (4), Interrupted operation (2), Repair (6), Electrical Discharge (4), Drone activation (4). **Row sum: 26.**
+- **Art, modular rendering and reuse:** Ruffian base, technical gestures/devices, green LEDs/spark overlays; reuse existing drones/maintenance/loader/watcher/sentinel and other approved chassis. No unique criminal body; control/support systems needed (S03/S13).
+
+#### Rogue Construct (`rogue_construct`)
+
+- **Identity / role:** Configuration/allegiance variant of existing civilian/security machine; not new species/chassis.
+- **Attacks / abilities:** Inherit base attacks (Inspection Drone/swarm, Maintenance, Loader, Welder, Sentinel, Marshal, Watcher, Bulwark, Gunner as hardware permits); optional aggression/safety/overcharge overrides.
+- **Behavior / counterplay:** Remote operator, autonomous altered programming or malfunctioning; base weaknesses, interrupt maintained control; no automatic shutdown on operator defeat if autonomous. Restoration/engineering contextual.
+- **Animation estimates:** Zero additional body animation frames.
+- **Art, modular rendering and reuse:** Reuse all original chassis/rigs, configurable green optics, graffiti, replacement panels/cables/receivers and sparks, irregular timing. Per-spawn variant may avoid separate enemy JSON.
+
+#### Street Mage (`street_mage`)
+
+- **Identity / role:** Inexperienced conventional ranged caster, modern magitech implements/structured runes; not warlock.
+- **Attacks / abilities:** Elemental Bolt; Elemental Burst; Personal Ward; Charged Cast; Improvised Strike. Individual specializations fire/frost/electricity/air.
+- **Behavior / counterplay:** Behind gang, cast at range, ward/retreat, panic/surrender; interrupt, close, flank/counter element; conventional Silenced vulnerability, no Ichor/Sanity meter.
+- **Animation estimates:** Implement idle (2), Cast windup (3), Release (2), Channel (2), Interrupted (2). **Row sum: 11.**
+- **Art, modular rendering and reuse:** Ruffian A/B, conventional_caster, modern implement, procedural structured seals and existing elemental/ward FX. No unique cast sheet per spell; no exact-ID enemy.
+
+#### Security Officer (`security_officer`)
+
+- **Identity / role:** Trained human domestic security, apprehension/public safety not military.
+- **Attacks / abilities:** Baton Strike; Suppression Thrust; Defensive Guard; Counterstrike; Apprehension; Security Call — existing/authored assistance; Stun Discharge.
+- **Behavior / counterplay:** Patrol/observe/investigate/warn, coordinate Sentinels, defensive positions/apprehend, withdraw/escalate against overwhelming threats; detection/cover, flank, interrupt and finite restraint. Preserve authored observer/stealth and nonlethal outcomes.
+- **Animation estimates:** Armed idle (4), Baton Strike (5), Suppression Thrust (5), Guard (4), Counterstrike (5), Apprehension/release (8), Radio call (4), Stun Discharge (4). **Row sum: 39.**
+- **Art, modular rendering and reuse:** Existing records_guard/stair_guard/admission_guard NPCs, haven_military_cast visual foundation, observer/suspicion; shared human poses, baton/electrical attachments/uniform/radio/equipment. No dedicated enemy file, combat only where authored.
+
+#### Military Operative (`military_operative`)
+
+- **Identity / role:** Advanced human soldier with lightweight armor/integrated magitech, not warlock. Preserve Haven's disruption/attrition philosophy and valuable personnel.
+- **Attacks / abilities:** Controlled Fire; Burst Fire; Suppression Fire — marked area; Close-Quarters Strike; Defensive Ward; Evasive Movement; Tactical Coordination; configurable equipment.
+- **Behavior / counterplay:** Professional mixed-range movement, coordinate with machines, prioritize mission, avoid unfavorable fights, preserve personnel; interrupt aim/ward, separate support, reload/cover, break coordination; no input-reading evasion/immunity.
+- **Animation estimates:** Combat idle (4), Armed walk (6), Tactical run (6), Aim (4), Fire/recoil (4), Burst (6), Reload (5), Close-quarters (6), Evasion (6), Ward (4), Communication (3), Cover/guard (4). **Row sum: 58.**
+- **Art, modular rendering and reuse:** haven_military_cast officer/coat design base; gunman/security officer poses, independent weapons, helmet/comms/armor/emitters/projectiles/wards. Strong strategy infantry reuse, no new Book One generic encounters.
+
+#### Military Engineer (`military_engineer`)
+
+- **Identity / role:** Professional technical support, repairs and preserves constructs.
+- **Attacks / abilities:** Field Repair; Emergency Reinforcement; Portable Shield; System Recovery — eligible disruption; Support Drone Deployment — finite designated; Overcharge; Sidearm.
+- **Behavior / counterplay:** Behind combat units, prioritize valuable damaged machines, establish defense/withdraw, finite repair/deployment, no resurrected XP/loot farming; interrupt, isolate, destroy support, downtime.
+- **Animation estimates:** Tool idle (4), Field Repair (6), Drone Deployment (6), Shield (4), Interface (4), Overcharge (4), Interrupted (3), Sidearm (5). **Row sum: 36.**
+- **Art, modular rendering and reuse:** Emera emera_illustrated repair(6)/deploy(6)/crouch_work(5)/fire poses as reference not clone; Tech Runner, military uniform, maintenance tools, drone chassis, procedural repair beam/sparks/technical indicator and shields. No dedicated enemy; later availability.
+
+#### Haven Combat Mage (`haven_combat_mage`)
+
+- **Identity / role:** Elite conventional caster, formal scientific magitech training rather than warlock.
+- **Attacks / abilities:** Elemental Volley; Focused Beam; Area Saturation — warned local area; Combat Ward; Defensive Screen; Repulsion Pulse; Equipment Amplification; individualized specialization.
+- **Behavior / counterplay:** Range/coordinate with military/constructs, ward before channel, interrupt/withdraw if threatened or exhausted, conventional Silenced, elemental counterplay; disrupt equipment/escorts, flank directional effects.
+- **Animation estimates:** Equipped stance (4), Projectile cast (6), Beam channel (6), Area Saturation (6), Ward (4), Screen (6), Repulsion (5), Amplification (4), Interrupted (4). **Row sum: 45.**
+- **Art, modular rendering and reuse:** Military/caster foundation; reuse Imperial elemental FX with distinct precise targeting geometry, illuminated implements, emitters and Sophetia procedural beam infrastructure not white Light assets. No dedicated enemy; later-series.
+
+### Manufactured warlocks
+
+#### Manufactured Warlock — Summoner (`warlock_summoner`)
+
+- **Identity / role:** Direct Beyond manifestation (not ritual contracts/necromancy); Haven deep-strike conjurer.
+- **Attacks / abilities:** Lesser Conjuration — capped crawlers/skitterers; Greater Conjuration — longer channel; Tendril Manifestation; Shadow Bolt; Shadow Barrier; Eldritch Surge; Conjured Coordination. Individual pools, not Alex's wolves.
+- **Behavior / counterplay:** Behind summons, escalating capped pressure, replenish losses only within caps, retreat/defend when isolated; interrupt, disperse, Chain restrict, recovery; independently manifested entities may persist vs sustained ones. Ichor coping not source.
+- **Animation estimates:** Lesser gesture (6), Greater Conjuration (10), Communion (6), Tendril gesture (4), Bolt (5), Barrier (5), Surge (6), Interrupted (4). **Row sum: 46.**
+- **Art, modular rendering and reuse:** Haven warlock coat, low-light red irises, modular eyes/teeth/limbs/flesh/shadows/geometric apertures and approved whole entities. No exact-ID file; named Rainoc/Mays/Case kits and later-book availability unchanged.
+
+#### Manufactured Warlock — Skipper (`warlock_skipper`)
+
+- **Identity / role:** Spatial teleport skirmisher; disregard distance, not just speed; individualized.
+- **Attacks / abilities:** Spatial Skip; Ambush Strike — materialize before attack; Shadow Slash; Fracture Bolt; Flicker Combination; Spatial Disengagement; Displacement Pulse.
+- **Behavior / counterplay:** Alternate movement/teleport, bypass defense where valid, recover after demands, ordinary movement when blocked; visible destination tell, avoid guaranteed hits/automatic evasion, valid collision/traversal, Chain restrict.
+- **Animation estimates:** Disappear (4), Materialize (4), Ambush Strike (6), Slash (5), Bolt (5), Pulse (6), Spatial recovery (4), Interrupted (3). **Row sum: 37.**
+- **Art, modular rendering and reuse:** Warlock coat, Alex Shadow Step compatible effects, Living Fracture/Folded Thing, procedural opacity/geometric fragmentation/afterimages/cracks. No dedicated file, no early Alex grants.
+
+#### Manufactured Warlock — Telepath (`warlock_telepath`)
+
+- **Identity / role:** Psychic/perceptual specialist, fragile in direct combat.
+- **Attacks / abilities:** Psychic Pulse — warlock Sanity; Psychic Intrusion — interruptible; False Image; Hallucinated Horror; Mental Disruption — eligible concentration/perception debuff; Psychic Repulsion; Shadow Bolt.
+- **Behavior / counterplay:** Behind allies, target dangerous casters, false threats/during allies' pressure, retreat, break LOS/interrupt, read genuine tell, Chain; no input reversal/forced ally attacks, non-warlock fear/distress not Sanity, illusions no rewards/Devour.
+- **Animation estimates:** Psychic focus (4), Pulse (5), Intrusion (6), Illusion gesture (6), Disruption (4), Repulsion (6), Interrupted (4). **Row sum: 35.**
+- **Art, modular rendering and reuse:** Existing sprites duplicated (Ghost/Doppelganger), eyes/manifestations, afterimages/shadows/desaturation/distortions, gated whispers; Dread/Hexed status mapping open. No dedicated file.
+
+#### Manufactured Warlock — Brawler (`warlock_brawler`)
+
+- **Identity / role:** Shadow melee and defense, anatomy temporarily exceeds constraints.
+- **Attacks / abilities:** Shadow Punch; Extended Strike; Shadow Combination; Eldritch Slam; Shadow Claws; Shadow Shield; Shadow Armor — temporary; Repulsion Burst.
+- **Behavior / counterplay:** Aggressive, alternate physical/extended attacks, defense then combinations, recovery, physical fallback under Chain; flank, interrupt, punishes misses, indicated reach, no permanent invulnerability.
+- **Animation estimates:** Shadow Punch (5), Extended Strike (6), Follow-up (5), Slam (8), Claws (6), Shield (4), Armor (6), Burst (6), Shield break (4). **Row sum: 50.**
+- **Art, modular rendering and reuse:** Warlock coat/heavy humanoid foundation, attached shadow arms/hands/claws/tendrils/armor/shields/eyes/teeth and procedural extension. Potential Alex/Evan infrastructure without changing progression; no dedicated enemy.
+
+### Alex's eldritch wolves
+
+#### Common Eldritch Wolf (`beyond_wolf_common`)
+
+- **Identity / role:** Wolf-sized antlered semi-humanoid lycanthrope, elongated forelimbs, quadrupedal/semi-upright; most numerous personal companions.
+- **Attacks / abilities:** Claw Swipe; Double Claw; Lunging Bite; Pounce; Shadow Prowl; Pack Interception; Guard.
+- **Behavior / counterplay:** Circle/flank/scheduled attacks, protect Alex/injured wolves, recover behind pack, panic/protect if Alex incapacitated. Playful/affectionate/protective/mischievous preferences, optional persistence; sit/head tilt/nuzzle/play/carry objects/sleep; other Heralds only with permission or exceptional incapacitation. No ordinary wildlife half-health rule; preserve Sanity rules.
+- **Animation estimates:** Combat: Idle (6), Walk (8), Run (8), Stalk (6), Upright transition (5), Claw (5), Double Claw (6), Bite (6), Pounce (8), Shadow movement (4), Interception (6), Hurt/stagger (4), Dispersal (6). Social: Sit (4), Head tilt (3), Play bow (5), Nuzzle (5), Lie down (5), Rest (4), Object pickup/carry (4), Bounce (6). Tail/ear motion procedural. **Row sum: 114.**
+- **Art, modular rendering and reuse:** Shared wolf rig: torso/haunches, head/jaw/antlers/ears, forelimbs/hands, hind legs/tail, attached shadows/eyes/teeth; secondary head/ear/tail tracking. Herald Alex mockup reference only, no production rig. Book Two.
+
+#### Flying Wolf (`beyond_wolf_flying`)
+
+- **Identity / role:** Smaller lankier winged antlered wolf, scouts/intercepts/harasses; lands to socialize.
+- **Attacks / abilities:** Diving Assault; Aerial Claw; Swooping Bite; Aerial Interception; Wing Buffet; Shadow Flight; Grounded Claw.
+- **Behavior / counterplay:** Circle/scout/mark threats, intercept flyers, pursue on command, recover, land/perch/rest folded wings; chase packmates, land near Alex, wing-wrapped sleep; readable dives and ground windows, no airborne invulnerability, Chain on eldritch movement.
+- **Animation estimates:** Wing unfolding (4), Takeoff (6), Flight (6), Glide (3), Dive (8), Aerial Claw (6), Swooping Bite (6), Wing Buffet (5), Landing (6), Perch (4), Wing folding (4), Wing-wrapped rest (4). **Row sum: 62.**
+- **Art, modular rendering and reuse:** Common body/social rig, narrow torso/light limbs/smaller head and antlers, modular articulated batlike membrane wings, procedural flight path/fold. Existing Gargoyle/Wyvern wing principles, reference only. Sanity rules and Book Two gate.
+
+#### Brute Wolf (`beyond_wolf_brute`)
+
+- **Identity / role:** Much larger front-heavy antlered wolf, strong but less clever; oversized clumsy lapdog.
+- **Attacks / abilities:** Crushing Swipe; Double Slam; Brute Charge; Wide Sweep; Crushing Bite; Ground Pound; Body Block; Defensive Brace.
+- **Behavior / counterplay:** Frontline breaks defense, protects Alex and pups/injured wolves, simple commands, heavy recovery; play/roll over/nuzzle/bring oversized objects, no routine friendly damage or scenery destruction. Dodge charge, flank/recovery/Chain, stagger resistance not immunity.
+- **Animation estimates:** Heavy walk (8), Run (8), Swipe (6), Double Slam (8), Charge (8), Sweep (6), Bite (6), Brace (4), Body Block (5), Ground Pound (8), Roll onto back (8), Nuzzle (5), Bounce (6). **Row sum: 86.**
+- **Art, modular rendering and reuse:** Heavy variant of common rig, enlarged torso/shoulders/forelimbs/claws/head/antlers/haunches, heavy timing and procedural impacts/dust. Reuse idle/social/hurt/disperse. Reference only; Sanity costs relative size undecided; Book Two.
+
+#### Elite Wolf (`beyond_wolf_elite`)
+
+- **Identity / role:** More upright disciplined personal honor guard, imitation Haven military coat, some rifles; still affectionate dogs. After LaCoeur captivity only.
+- **Attacks / abilities:** Precision Claw; Guard Combination; Intercepting Strike; Shadow Reposition; Defensive Guard; Rifle Shot and Controlled Burst (equipped variants only); Coordinated Advance.
+- **Behavior / counterplay:** Protective formation near Alex, close gaps, complex orders, protect weaker wolves, react if incapacitated; attention/salute/patrol, off-duty canine postures, affection/tail wag/play with pups. Loyalty same as pack.
+- **Animation estimates:** Upright idle (4), Walk (8), March (6), Salute (4), Claw (6), Combination (6), Protective stance (4), Interception (6), Rifle carry (4), Aim (4), Fire/recoil (4), Reload (5), Relaxed canine transition (6). **Row sum: 67.**
+- **Art, modular rendering and reuse:** Common rig adapted upright, imitation coat panels/secondary motion/insignia, gripping hands, optional rifle, individualized antlers. Shared military equipment poses where compatible. No dedicated art/JSON. Preserve post-LaCoeur gate and Sanity rules.
+
+#### Wolf Pup (`beyond_wolf_pup`)
+
+- **Identity / role:** Small antlered scout and noncombat companion, not routine enemy or disposable scout. Oversized paws, curious adorable/horrifying mascot.
+- **Attacks / abilities:** Scout; Alert; Distress Call — nearby adult help; Scurry; Hide; Playful Nibble — harmless social.
+- **Behavior / counterplay:** Follow Alex/adults, investigate/play, flee/hide/call pack if threatened; adult interception/retrieval where supported; chase tails, climb resting Brute, imitate/pester Elites, bring objects, seek affection, sleep. Paired pickup/hold/pet/carry; pup loss particularly emotionally meaningful (relative Sanity penalty not finalized).
+- **Animation estimates:** Curious idle (4), Scurry (6), Run (6), Investigate (5), Head tilt (3), Play bow (5), Pounce (6), Sit (4), Nuzzle (4), Object carry (4), Distress call (5), Retreat (4), Sleep (5), Held/carry (3). **Row sum: 64.**
+- **Art, modular rendering and reuse:** Adjusted common rig, smaller antlers/short limbs/big head/paws, expressiveness via procedural head/ears/tail; paired Alex poses additional. Reference only. AUTHOR approves adorable/horrifying mascot potential even Book One: optional non-diegetic loading/save/checkpoint/bestiary/tutorial/menu/achievement art, playful UI interaction; no actual pre-Book Two pack summoning or change to narrative gate. Not ordinary strategy combat unit (camp/scout/character interactions).
+
+### Humans touched by the Beyond
+
+#### The Lost (`beyond_lost`)
+
+- **Identity / role:** Recognizable human overwhelmed by perception of Beyond, often noncombatant; perceptions not necessarily false.
+- **Attacks / abilities:** Wander/stare/react to unseen stimuli, fragmented dialogue, hide/plead/flee; defensive improvised shove only where authored; warn of Watchers/Stalkers.
+- **Behavior / counterplay:** Frightened, confused, overwhelmed, entranced, lucid or defensive. Conversation, reassurance, guide to safety, avoid/leave; no rewards or incentive to attack. Default nonlethal.
+- **Animation estimates:** Distracted idle (4), Unsteady wander (6), Stare (3), Frightened recoil (3), Cover ears/head (4), Plead (4), Defensive shove (4), Slump/retreat (4). **Row sum: 32.**
+- **Art, modular rendering and reuse:** Existing civilian sprites, irregular timing/head tracking, optional shadow/perception overlays, gated whispers; no universal mutations/red eyes. Existing beyond_lost frightened_civilian, no HP bar/rewards, nonlethal leave. Preserve default; defensive/lucid spawn overrides only. Kantsville etc. where authored.
+
+#### The Distorted (`beyond_distorted`)
+
+- **Identity / role:** Living human with temporarily unstable bodily constraints, not corpse/demon/necessarily hostile.
+- **Attacks / abilities:** Extended Limb; Manifested Claw; Distorted Lunge; Involuntary Manifestation — eyes/teeth/tendrils/limbs; Defensive Sweep; Reversion. Individually configured.
+- **Behavior / counterplay:** Hide/fear/fascination, ordinary movement then shifts, recovery/reversion, retreat/seek help or hostile disposition. Read changes/tells, evade reach, Chain appropriate effects, nonlethal where authored. Living body does not automatically disperse.
+- **Animation estimates:** Disturbed idle (4), Anticipation (5), Limb manifestation (6), Extended Strike (6), Claw (5), Lunge (6), Sweep (6), Reversion (6), Distressed reaction (4). **Row sum: 48.**
+- **Art, modular rendering and reuse:** Human civilian base with attached articulated elongated limbs/joints/claws/tendrils/eyes/mouths/growths, procedural stretching/masking/interpolation retaining recognizable face/clothing. No unique complete transformed sprites. No dedicated file; later mass Awakening.
+
+#### The Unbound (`beyond_unbound`)
+
+- **Identity / role:** Unstable Awakened whose individualized, sometimes involuntary Arts are uncontrolled; not necessarily hostile or untrained forever.
+- **Attacks / abilities:** Uncontrolled Shadow Burst; Shadow Manifestation; Spatial Slip — valid displacement; Psychic Outburst — warlock Sanity; Reality Distortion; Unstable Conjuration — limited component/entity.
+- **Behavior / counterplay:** Fear/confusion/fascination or lucidity; sporadic manifestation, attempt control, recovery, retreat/seek help/converse/hostile by disposition. Visible warnings, evade, exploit recovery, Chain stabilization/containment or aid where supported; no unavoidable bursts.
+- **Animation estimates:** Unstable idle (4), Distressed casting (6), Burst (6), Manifestation (6), Spatial Slip (4), Psychic Outburst (5), Exhausted recovery (6), Calming (4). **Row sum: 41.**
+- **Art, modular rendering and reuse:** Civilian/warlock pose library plus shadow, fracture, emerging eyes/tendrils/limbs, psychic overlays and scenery distortions. No dedicated file; post-mass-Awakening, stabilization mechanics open. Lost/perception, Distorted/anatomy, Unbound/Arts can overlap, not inevitable stages.
+
+### Beyond environmental hazards
+
+#### Watching Walls (`watching_walls`)
+
+- **Identity / role:** Anchored environmental eye manifestations, not independent Watcher; mostly harmless.
+- **Attacks / abilities:** Atmospheric, observing, evasive, oppressive — capped/diminishing warlock Sanity, reactive to authored events. No separate attack per eye.
+- **Behavior / counterplay:** Independent pupil tracking/blink/open/close, sometimes synchronized, some close on approach, optional gated whispers. Oppressive variant counter by leaving/LOS/Chain or designated source disruption; no health/reward for harmless.
+- **Animation estimates:** Eye open/close (6), Organic emergence (6), Retraction (4); pupil tracking procedural. **Row sum: 16.**
+- **Art, modular rendering and reuse:** Reuse Watcher eyes and existing level5_fx/PERC cues; surface anchor/mask, scalable/rotatable eye components, organic surroundings/shadow. Group environmental controller, no enemy per eye; minimal extra art.
+
+#### Hungry Shadows (`hungry_shadows`)
+
+- **Identity / role:** Anchored environmental darkness, unlike mobile Maw.
+- **Attacks / abilities:** Shadow Extension; Manifested Bite; Claw Strike; Tendril Grab — finite; Shadow Retraction.
+- **Behavior / counterplay:** Atmospheric harmless/reactive/predatory configurations; dormant→tell→attack→recover; avoid reach, interrupt exposed appendage, Chain/appropriate Light, ordinary lighting not blanket immunity.
+- **Animation estimates:** Shadow gathering (4), Mouth emergence (6), Bite (6), Claw emergence (5), Retraction (4). **Row sum: 25.**
+- **Art, modular rendering and reuse:** Level5_fx partial, Maw/Tendril eyes/teeth/jaws/claws, procedural mask/extension, surface anchor, animated particles; zone action, no dedicated body. Reusable as shadow Arts.
+
+#### Spatial Fractures (`spatial_fractures`)
+
+- **Identity / role:** Anchored spatial/geometric breakdown, not Living Fracture entity.
+- **Attacks / abilities:** Dormant visual distortion; Spatial Displacement; Spatial Shear — marked localized damage; Manifestation Opening; Traversable Fracture — authored; Projectile Distortion — optional explicit relationship.
+- **Behavior / counterplay:** Dormant→distorting tell→open→closing/recovery; evade visible rupture, Chain designated source, safe intervals. Validated collision/destinations/traversal, no out-of-bounds/solid geometry/unavoidable damage; intentional traversal/redirection only if supported.
+- **Animation estimates:** Zero dedicated sprite-sheet frames.
+- **Art, modular rendering and reuse:** Procedural outlines/polygon masks/layered scenery/geometry repetition/perspective/particles, optional texture/glimpses and existing eyes/limbs/shadows. Partial level5_fx/zone/background motion; full traversal/redirection unverified. Share Living Fracture/Skipper/Alex/Gates.
+
+#### Living Architecture (`living_architecture`)
+
+- **Identity / role:** Environmental reality cancer: familiar architecture freed from constraints, not necessarily conscious/hostile.
+- **Attacks / abilities:** Breathing Walls; Contracting Corridor; Living Doorway; Unstable Floor; Impossible Passage; Emerging Appendages; authored Architectural Reconfiguration.
+- **Behavior / counterplay:** Atmosphere, timed obstacle/local hazard, puzzle, objective or authored transformation; clear tells/active/recovery, safe exits/local collision and transitions; no universal HP or global physics. Stable→Observed→Unnatural→Unstable→Liberated authoring presets, not visible meter.
+- **Animation estimates:** Zero dedicated creature sprite sheets; bespoke architectural transformation art only where necessary.
+- **Art, modular rendering and reuse:** Reuse plates/background layers, procedural surface deformation/masks/independent architecture/fractures, articulated eyes/mouths/teeth/limbs, organic textures. Wolf shadow/eyes/teeth/antlers; Knight sketch/perspective; Executioner flesh; Scholar biology; Bard infectious symbols/narrative; Seer coordination; Prince monumental/regal; Priestess devotional. Partial Level5 FX/zone/layer infrastructure: no complete system claimed. Cross-project settlements/campaign, not a new unit.
+
+## Review complete — handoff
+
+All 180 unique catalog IDs have one disposition (179 detailed reviews + Guardian retained), no remaining unreviewed entries. Frame sums are arithmetic from the approved rows, including Brute Wolf's 86 rather than the conversational 84, not production quotas. No new artwork, implementation, numeric balance, placements or cross-repository writes authorized. For strategy-project reuse export engine-independent components, source art, anchors and motion/FX definitions where practical; do not copy RPG-specific timing, collision, balance, AI or assume roster changes. Prioritize actual Act II needs, inspect registered/in-engine assets before requesting new sources, then implement scoped modules with narrative and combat regression tests. Existing authored story and boss decisions take precedence.
