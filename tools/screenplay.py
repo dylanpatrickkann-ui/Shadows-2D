@@ -359,6 +359,8 @@ class Quest:
                     O["type"] = "clear_encounter"
             elif scene.startswith("cine_"):
                 O["target"] = {"cinematic": scene}
+            elif where == "other" and oid in had:        # talk, a puzzle, something to find: stays as it was
+                O = {**had[oid], "title": title}
             else:
                 O |= {"by_effect": True, "target": {"room": w[1] if len(w) > 1 else L["player"]["start_room"]}}
             Q["stages"].append({"id": f"s{k}", "title": title, "objectives": [O]})

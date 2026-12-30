@@ -1,0 +1,737 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_a2_e1_q0_talk",
+ "title": "11: then what's stopping you?",
+ "room": "e1_camp",
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "dialogue": "a2d_e1_q0_talk",
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "emera": {
+   "ref": "npc",
+   "npc": "e1c_emera"
+  },
+  "veraken": {
+   "ref": "npc",
+   "npc": "e1c_veraken"
+  },
+  "rainoc": {
+   "ref": "npc",
+   "npc": "e1_rainoc"
+  },
+  "case": {
+   "ref": "npc",
+   "npc": "e1_case"
+  },
+  "mays": {
+   "ref": "npc",
+   "npc": "e1_mays"
+  },
+  "qm": {
+   "ref": "npc",
+   "npc": "e1_quartermaster"
+  }
+ },
+ "poses": {
+  "veraken_camp_eat": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__camp_eat"
+   ],
+   "shadow": true
+  },
+  "mays_rest": {
+   "atlas": "haven_warlock_coat",
+   "frames": [
+    "haven_warlock_coat__rest"
+   ],
+   "shadow": true
+  },
+  "case_gesture": {
+   "atlas": "haven_officer",
+   "frames": [
+    "haven_officer__gesture"
+   ],
+   "shadow": true
+  },
+  "veraken_camp_laugh": {
+   "atlas": "veraken",
+   "frames": [
+    "veraken__camp_laugh"
+   ],
+   "shadow": true
+  },
+  "evan_jolt": {
+   "atlas": "evan_fpr",
+   "frames": [
+    "evan_fpr__jolt"
+   ],
+   "shadow": true
+  },
+  "evan_comply": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__comply"
+   ],
+   "shadow": true
+  },
+  "evan_hands_up": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__hands_up"
+   ],
+   "shadow": true
+  },
+  "evan_watch": {
+   "atlas": "evan_fps",
+   "frames": [
+    "evan_fps__watch"
+   ],
+   "shadow": true
+  },
+  "evan_reach": {
+   "atlas": "evan_fpk",
+   "frames": [
+    "evan_fpk__reach"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0
+   }
+  },
+  {
+   "ambient": "#6a74ae"
+  },
+  {
+   "ambience": {
+    "id": "amb_forest"
+   }
+  },
+  {
+   "hide": {
+    "actor": "qm"
+   }
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 520,
+    "y": 262,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "veraken",
+    "x": 620,
+    "y": 300,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "veraken",
+    "pose": "veraken_camp_eat"
+   }
+  },
+  {
+   "place": {
+    "actor": "emera",
+    "x": 560,
+    "y": 288,
+    "face": "right"
+   }
+  },
+  {
+   "place": {
+    "actor": "case",
+    "x": 590,
+    "y": 280,
+    "face": "left"
+   }
+  },
+  {
+   "place": {
+    "actor": "mays",
+    "x": 700,
+    "y": 290,
+    "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "mays",
+    "pose": "mays_rest"
+   }
+  },
+  {
+   "hide": {
+    "actor": "rainoc"
+   }
+  },
+  {
+   "shot": {
+    "x": 600,
+    "y": 250,
+    "h": 54,
+    "zoom": 1.6,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.6
+   }
+  },
+  {
+   "hold": 0.8
+  }
+ ],
+ "cues": {
+  "n02": [
+   {
+    "focus_between": {
+     "actors": [
+      "emera",
+      "case"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "pose": {
+     "actor": "case",
+     "pose": "case_gesture"
+    }
+   },
+   {
+    "hold": 0.8
+   }
+  ],
+  "n03": [
+   {
+    "face": {
+     "actor": "emera",
+     "dir": "left"
+    }
+   },
+   {
+    "hold": 0.7
+   },
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0.5
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   },
+   {
+    "walk": {
+     "actor": "evan",
+     "x": 596,
+     "y": 304,
+     "speed": 78
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "veraken"
+     ],
+     "h": 32,
+     "zoom": 2.8,
+     "frame_y": 0.4,
+     "move": 0.6
+    }
+   },
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "veraken_camp_laugh"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n04": [
+   {
+    "place": {
+     "actor": "rainoc",
+     "x": 540,
+     "y": 300,
+     "face": "right"
+    }
+   },
+   {
+    "show": {
+     "actor": "rainoc"
+    }
+   },
+   {
+    "hold": 0.2
+   }
+  ],
+  "n05": [
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "left"
+    }
+   },
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "rainoc"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_jolt"
+    }
+   },
+   {
+    "shake": {
+     "amp": 1,
+     "t": 0.15
+    }
+   },
+   {
+    "hold": 0.3
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   }
+  ],
+  "n09": [
+   {
+    "fade": {
+     "to": 1,
+     "duration": 0.6
+    }
+   },
+   {
+    "place": {
+     "actor": "rainoc",
+     "x": 1010,
+     "y": 292,
+     "face": "left"
+    }
+   },
+   {
+    "place": {
+     "actor": "evan",
+     "x": 960,
+     "y": 300,
+     "face": "right"
+    }
+   },
+   {
+    "shot": {
+     "x": 985,
+     "y": 270,
+     "h": 40,
+     "zoom": 2.2,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.4
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.9
+    }
+   },
+   {
+    "hold": 0.4
+   }
+  ],
+  "n11": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n12": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   }
+  ],
+  "n13": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n14": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": null
+    }
+   }
+  ],
+  "n15": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "rainoc"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n16": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_hands_up"
+    }
+   },
+   {
+    "hold": 0.3
+   }
+  ],
+  "n17": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n18": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_watch"
+    }
+   }
+  ],
+  "n19": [
+   {
+    "focus": {
+     "actor": "rainoc",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   },
+   {
+    "hold": 0.5
+   }
+  ],
+  "n20": [
+   {
+    "focus": {
+     "actor": "evan",
+     "h": 32,
+     "zoom": 3.4,
+     "frame_y": 0.4,
+     "move": 0.8
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_comply"
+    }
+   },
+   {
+    "hold": 0.6
+   }
+  ],
+  "n21": [
+   {
+    "focus_between": {
+     "actors": [
+      "evan",
+      "rainoc"
+     ],
+     "h": 32,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0
+    }
+   }
+  ],
+  "n22": [
+   {
+    "face": {
+     "actor": "rainoc",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "rainoc",
+     "pose": null
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "e1_rainoc",
+       "anim": "walk"
+      }
+     }
+    ]
+   },
+   {
+    "move": {
+     "actor": "rainoc",
+     "x": 900,
+     "y": 288,
+     "t": 1.83,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "effects": [
+     {
+      "npc_anim": {
+       "id": "e1_rainoc",
+       "anim": "idle"
+      }
+     }
+    ]
+   },
+   {
+    "hold": 0.1
+   },
+   {
+    "face": {
+     "actor": "evan",
+     "dir": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_reach"
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": null
+   }
+  },
+  {
+   "parallel": [
+    [
+     {
+      "pose": {
+       "actor": "rainoc",
+       "pose": null
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "e1_rainoc",
+         "anim": "walk"
+        }
+       }
+      ]
+     },
+     {
+      "move": {
+       "actor": "rainoc",
+       "x": 800,
+       "y": 288,
+       "t": 1.43,
+       "ease": "linear",
+       "face": "left"
+      }
+     },
+     {
+      "effects": [
+       {
+        "npc_anim": {
+         "id": "e1_rainoc",
+         "anim": "idle"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "focus": {
+       "actor": "evan",
+       "h": 32,
+       "zoom": 2.8,
+       "frame_y": 0.4,
+       "move": 1.4
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "fade": {
+    "to": 1,
+    "duration": 0.9
+   }
+  },
+  {
+   "place": {
+    "actor": "evan",
+    "x": 640,
+    "y": 300,
+    "face": "right"
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
+   "shot": {
+    "x": 640,
+    "y": 250,
+    "h": 60,
+    "zoom": 1.2,
+    "frame_y": 0.4,
+    "move": 0
+   }
+  },
+  {
+   "ambient": null
+  },
+  {
+   "fade": {
+    "to": 0,
+    "duration": 1.2
+   }
+  },
+  {
+   "hold": 0.3
+  }
+ ],
+ "end": [
+  {
+   "quest": {
+    "quest": "act2_e1_q0",
+    "objective": "talk"
+   }
+  },
+  {
+   "objective": "Ask Rainoc about the Mist."
+  },
+  {
+   "set_flag": "act2_e1_slept"
+  },
+  {
+   "checkpoint": true
+  }
+ ],
+ "release": {
+  "x": 640,
+  "y": 300,
+  "face": "right"
+ },
+ "notes": "Night is made with light only. Rainoc keeps his eyes closed in every shot once CH-039 exists."
+}

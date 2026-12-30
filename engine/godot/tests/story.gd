@@ -4,6 +4,8 @@ extends SceneTree
 ## can be done now (a place, a person, a mind to sense, a way out), presses the key and reads every line. Fails when a level cannot be
 ## finished on foot, when it reads placeholder text, or when a save made on the way does not come back. Locks, glyphs and fights are played
 ## with their own keys; in a fight the hero is kept standing, because this is a test of the story, not of the balance.
+## --chapter <level> <room> <quest> <done,done> <last>: only the finished part of a region that is otherwise still a greybox, from the objectives
+## behind it to the last one named.
 ## --shots draws every new line with the real stage (run it with xvfb-run, without --headless).
 
 const Content := preload("res://runtime/content.gd")
@@ -27,6 +29,7 @@ var shot_n := 0
 var done := {}               ## places that answered without anything changing: read once, not again
 var fought := 0              ## steps spent fighting in this room
 var downed := {}
+var goal := ""               ## --chapter: the flag that ends it
 var known := {}              ## every state seen so far; only a new one counts as getting on
 
 
@@ -54,7 +57,10 @@ func _initialize() -> void:
 	var all: Array = c.data["CAMPAIGN"]["levels"]
 	var act2: Array = all.slice(all.find("fangs_point") + 1)
 	var from = arg("--from")
-	if from:
+	if arg("--chapter"):
+		chapter(OS.get_cmdline_user_args())
+		act2 = [w.level]
+	elif from:
 		w.hero = w.nn(c.level_table(from).get("party"), ["evan"])[0]
 		w.start_level(from)
 		w.flags.merge({"awakening_evan": 1, "awakening_alex": 1, "power_telepathy_send_alex": 1, "act1_complete": 1, "power_telepathy_evan": 1}, true)
@@ -83,6 +89,24 @@ func _initialize() -> void:
 	quit(0)
 
 
+func chapter(a: PackedStringArray) -> void:
+	var i := a.find("--chapter")
+	w.hero = w.nn(w.c.level_table(a[i + 1]).get("party"), ["evan"])[0]
+	w.start_level(a[i + 1])
+	w.flags.merge({"awakening_evan": 1, "awakening_alex": 1, "power_telepathy_send_alex": 1, "act1_complete": 1, "power_telepathy_evan": 1, "power_precognition_evan": 1, "power_chronokinesis_alex": 1}, true)
+	if a[i + 4] != "-":
+		w.flags["quest:%s:active" % a[i + 3]] = 1
+		for o in a[i + 4].split(","):
+			w.flags["quest:%s:obj:%s" % [a[i + 3], o]] = 1
+	goal = "quest:%s:obj:%s" % [a[i + 3], a[i + 5]]
+	if w.rk != a[i + 2]:
+		w.run = null
+		w.cinema.reset()
+		w.dlg = []
+		w.pc_fade = null
+		w.enter_at(a[i + 2], w.rooms[a[i + 2]].spawns.values()[0])
+
+
 func tick() -> void:
 	w.step(DT)
 	w.after_step()
@@ -104,6 +128,9 @@ func play(lv: String) -> void:
 	var idle := 0.0
 	var saved_in := {}
 	while w.level == lv and w.running:
+		if goal and w.flags.get(goal) and w.cinema.cine == null and w.run == null and w.dlg.is_empty():
+			still()
+			return
 		var now := mark()
 		if not known.has(lv + now):
 			known[lv + now] = true
