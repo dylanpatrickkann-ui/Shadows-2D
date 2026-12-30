@@ -26,7 +26,7 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `a1_hunt` | Hunting grounds | 1300×360 |  | a1_fork | 12/2 |  |  |
 | `a1_orepath` | Ore road | 1300×360 |  | a1_fork | 14/5 |  |  |
 | `a1_cave` | Cave | 1100×360 |  | a1_fork | 4/4 |  |  |
-| `a1_road` | The road south | 1500×360 | rose_av, civ_calais_08, civ_ostet_02, civ_calais_02, civ_ardenne_05, civ_ostet_04, civ_ardenne_02, civ_ostet_01 |  | 12/4 |  |  |
+| `a1_road` | The road northeast | 1500×360 | rose_av, civ_calais_08, civ_ostet_02, civ_calais_02, civ_ardenne_05, civ_ostet_04, civ_ardenne_02, civ_ostet_01 |  | 12/4 |  |  |
 
 
 ## Runtime art loaded for this level (71.73 MB on disk, plus shared boot art)

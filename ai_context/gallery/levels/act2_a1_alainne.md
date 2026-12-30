@@ -4,19 +4,53 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244725672)** (10.1 MB, until 29 Jan 2027)
 
+<a id="act2-a1-alainne-a1-room"></a>
+
+## Alainne inn: Rose's room
+
+Room `a1_room` · changed 30 Dec 2026
+
+On arrival
+
+![Alainne inn: Rose's room, On arrival](../thumbs/act2_a1_alainne/a1_room.webp)
+
+<details><summary>Whole room</summary>
+
+![Alainne inn: Rose's room, whole room](../../previews/rooms/act2_a1_alainne__a1_room.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-room-cinematic-cine-a2-a1-arrival"></a>
+
+### A1: that is real money
+
+Cinematic `cine_a2_a1_arrival` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![A1: that is real money, Cinematic 1/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--1.webp)
+
+Cinematic 2/3
+
+![A1: that is real money, Cinematic 2/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--2.webp)
+
+Cinematic 3/3
+
+![A1: that is real money, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--3.webp)
+
 <a id="act2-a1-alainne-a1-road"></a>
 
-## The road south
+## The road northeast
 
 Room `a1_road` · changed 30 Dec 2026
 
 On arrival
 
-![The road south, On arrival](../thumbs/act2_a1_alainne/a1_road.webp)
+![The road northeast, On arrival](../thumbs/act2_a1_alainne/a1_road.webp)
 
 <details><summary>Whole room</summary>
 
-![The road south, whole room](../../previews/rooms/act2_a1_alainne__a1_road.webp)
+![The road northeast, whole room](../../previews/rooms/act2_a1_alainne__a1_road.webp)
 
 </details>
 
@@ -65,40 +99,6 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![11: seven minds, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--3.webp)
-
-<a id="act2-a1-alainne-a1-room"></a>
-
-## Alainne inn: Rose's room
-
-Room `a1_room` · changed 30 Dec 2026
-
-On arrival
-
-![Alainne inn: Rose's room, On arrival](../thumbs/act2_a1_alainne/a1_room.webp)
-
-<details><summary>Whole room</summary>
-
-![Alainne inn: Rose's room, whole room](../../previews/rooms/act2_a1_alainne__a1_room.webp)
-
-</details>
-
-<a id="act2-a1-alainne-a1-room-cinematic-cine-a2-a1-arrival"></a>
-
-### A1: that is real money
-
-Cinematic `cine_a2_a1_arrival` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![A1: that is real money, Cinematic 1/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--1.webp)
-
-Cinematic 2/3
-
-![A1: that is real money, Cinematic 2/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--2.webp)
-
-Cinematic 3/3
-
-![A1: that is real money, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--3.webp)
 
 <a id="act2-a1-alainne-a1-fork"></a>
 

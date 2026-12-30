@@ -6,6 +6,21 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road) · The road northeast**  
+Room · 30 Dec 2026
+
+[![The road northeast](thumbs/act2_a1_alainne/a1_road.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road)
+
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-room-cinematic-cine-a2-a1-arrival) · A1: that is real money**  
+Cinematic · 30 Dec 2026
+
+[![A1: that is real money](thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--1.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-room-cinematic-cine-a2-a1-arrival)
+
+**[Mireval](levels/act2_a5_mireval.md#act2-a5-mireval-a5-inn-cinematic-cine-a2-a5-q1-partner) · A5: Partner**  
+Cinematic · 30 Dec 2026
+
+[![A5: Partner](thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q1_partner--1.webp)](levels/act2_a5_mireval.md#act2-a5-mireval-a5-inn-cinematic-cine-a2-a5-q1-partner)
+
 **[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-encounter-a1-q1-bandits) · a1_q1_bandits (bandit, brigand, highwayman, poacher)**  
 Encounter · 30 Dec 2026
 
@@ -25,11 +40,6 @@ Cinematic · 30 Dec 2026
 Room · 30 Dec 2026
 
 [![Woodland fork](thumbs/act2_a1_alainne/a1_fork.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-fork)
-
-**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road) · The road south**  
-Room · 30 Dec 2026
-
-[![The road south](thumbs/act2_a1_alainne/a1_road.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road)
 
 **[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-room) · Alainne inn: Rose's room**  
 Room · 30 Dec 2026
@@ -56,20 +66,11 @@ Room · 30 Dec 2026
 
 [![Countryside trails](thumbs/act2_a5_mireval/a5_trails.webp)](levels/act2_a5_mireval.md#act2-a5-mireval-a5-trails)
 
-**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge) · Edge of the forest**  
-Room · 30 Dec 2026
-
-[![Edge of the forest](thumbs/act2_alainne_arrival/av_edge.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge)
-
-**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival) · 2.08: solid ground**  
-Cinematic · 30 Dec 2026
-
-[![2.08: solid ground](thumbs/act2_alainne_arrival/cinematic--cine_a2_av_arrival--1.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge-cinematic-cine-a2-av-arrival)
-
 ## Levels
 
-- **[Calais](levels/act2_a2_calais.md)** · 30 Dec 2026<br>10 rooms, 3 cinematics, 8 encounters
+- **[Mireval](levels/act2_a5_mireval.md)** · 30 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters
 - **[Alainne](levels/act2_a1_alainne.md)** · 30 Dec 2026<br>11 rooms, 3 cinematics, 4 encounters
+- **[Calais](levels/act2_a2_calais.md)** · 30 Dec 2026<br>10 rooms, 3 cinematics, 8 encounters
 - **[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md)** · 30 Dec 2026<br>9 rooms, 4 cinematics, 4 encounters
 - **[The debrief](levels/act2_xeras_debrief.md)** · 30 Dec 2026<br>1 room, 3 cinematics
 - **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 30 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
@@ -87,7 +88,6 @@ Cinematic · 30 Dec 2026
 - **[The Crow](levels/act2_alex_cell.md)** · 30 Dec 2026<br>5 rooms, 9 cinematics
 - **[Alainne: the inn](levels/act2_alainne_inn.md)** · 30 Dec 2026<br>1 room, 4 cinematics
 - **[Alainne: arrival](levels/act2_alainne_arrival.md)** · 30 Dec 2026<br>3 rooms, 8 cinematics
-- **[Mireval](levels/act2_a5_mireval.md)** · 30 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters
 - **[Bellereve](levels/act2_a4_bellereve.md)** · 30 Dec 2026<br>14 rooms, 3 cinematics, 2 encounters
 - **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 30 Dec 2026<br>5 rooms, 9 cinematics
 - **[The Mist](levels/act2_couronne_mist.md)** · 30 Dec 2026<br>4 rooms, 7 cinematics, 2 encounters

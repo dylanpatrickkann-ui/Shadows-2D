@@ -2,7 +2,55 @@
 
 `act2_a5_mireval` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a5_mireval.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18242704703)** (7.2 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52806852645/artifacts/18264667281)** (7.2 MB, until 29 Jan 2027)
+
+<a id="act2-a5-mireval-a5-inn"></a>
+
+## Mireval inn
+
+Room `a5_inn` · changed 26 Dec 2026
+
+On arrival
+
+![Mireval inn, On arrival](../thumbs/act2_a5_mireval/a5_inn.webp)
+
+<details><summary>Whole room</summary>
+
+![Mireval inn, whole room](../../previews/rooms/act2_a5_mireval__a5_inn.webp)
+
+</details>
+
+<a id="act2-a5-mireval-a5-inn-cinematic-cine-a2-a5-arrival"></a>
+
+### A5: arrival
+
+Cinematic `cine_a2_a5_arrival` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![A5: arrival, Cinematic 1/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_arrival--1.webp)
+
+Cinematic 2/2
+
+![A5: arrival, Cinematic 2/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_arrival--2.webp)
+
+<a id="act2-a5-mireval-a5-inn-cinematic-cine-a2-a5-q1-partner"></a>
+
+### A5: Partner
+
+Cinematic `cine_a2_a5_q1_partner` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![A5: Partner, Cinematic 1/3](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q1_partner--1.webp)
+
+Cinematic 2/3
+
+![A5: Partner, Cinematic 2/3](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q1_partner--2.webp)
+
+Cinematic 3/3
+
+![A5: Partner, Cinematic 3/3](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q1_partner--3.webp)
 
 <a id="act2-a5-mireval-a5-trails"></a>
 
@@ -83,50 +131,6 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![A5: Little wolf, Cinematic 2/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q2_wolf--2.webp)
-
-<a id="act2-a5-mireval-a5-inn"></a>
-
-## Mireval inn
-
-Room `a5_inn` · changed 26 Dec 2026
-
-On arrival
-
-![Mireval inn, On arrival](../thumbs/act2_a5_mireval/a5_inn.webp)
-
-<details><summary>Whole room</summary>
-
-![Mireval inn, whole room](../../previews/rooms/act2_a5_mireval__a5_inn.webp)
-
-</details>
-
-<a id="act2-a5-mireval-a5-inn-cinematic-cine-a2-a5-arrival"></a>
-
-### A5: arrival
-
-Cinematic `cine_a2_a5_arrival` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A5: arrival, Cinematic 1/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_arrival--1.webp)
-
-Cinematic 2/2
-
-![A5: arrival, Cinematic 2/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_arrival--2.webp)
-
-<a id="act2-a5-mireval-a5-inn-cinematic-cine-a2-a5-q1-partner"></a>
-
-### A5: Partner
-
-Cinematic `cine_a2_a5_q1_partner` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![A5: Partner, Cinematic 1/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q1_partner--1.webp)
-
-Cinematic 2/2
-
-![A5: Partner, Cinematic 2/2](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q1_partner--2.webp)
 
 <a id="act2-a5-mireval-a5-market"></a>
 

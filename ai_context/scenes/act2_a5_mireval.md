@@ -83,7 +83,7 @@ Preview: `ai_context/previews/scenes/act2_a5_mireval.webp` (all rooms); per room
 | `a2d_a5_arrival` | 1 | 1 | narrator |  |
 | `a2d_a5_entertainer` | 2 | 2 | narrator |  |
 | `a2d_a5_merchant` | 2 | 2 | narrator |  |
-| `a2d_a5_q1_partner` | 2 | 4 | narrator |  |
+| `a2d_a5_q1_partner` | 2 | 6 | narrator |  |
 | `a2d_a5_q2_choice` | 1 | 1 | narrator | act2_a5_warden_devoured, act2_a5_warden_spared |
 | `a2d_a5_q2_ready` | 2 | 4 | narrator |  |
 | `a2d_a5_q2_stop` | 1 | 2 | narrator |  |
