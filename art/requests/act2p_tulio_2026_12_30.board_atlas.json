@@ -1,0 +1,372 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "tulio",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/tulio",
+ "_notes": "Five combat boards.",
+ "sources": {
+  "TULIO-C1": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/tulio/tulio-c1.png",
+   "sha256": "05ae4fec73996ce3065e899eadc027e28ef8a509871440261707ca0e06e7fb6a",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "TULIO-C2": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/tulio/tulio-c2.png",
+   "sha256": "c2dacf96f9a429ba5f0c2aabeef8223ba5711fe61c73c836ce20d200da1c8d7f",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "TULIO-C3": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/tulio/tulio-c3.png",
+   "sha256": "2c4857809b09e7952e972e5c59e6db0bc12c628fe6b8646be53bfc5e0f2356c1",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "TULIO-C4": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/tulio/tulio-c4.png",
+   "sha256": "0e5495ed1682b9a15262c2da5366add76f9c46cff45482d9adaa1511d1ca8c84",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "TULIO-C5": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/tulio/tulio-c5.png",
+   "sha256": "377f8197c22da8355570dfec895ff574af78ca1c277e530cce2346fbe355854d",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "tulio_duel_cast",
+   "atlas": "art/atlases/prototype/tulio_duel_cast_atlas.webp",
+   "meta_id": "tulio_duel_cast",
+   "cell": [
+    208,
+    92
+   ],
+   "anchor": [
+    104.0,
+    86
+   ],
+   "density": 4,
+   "cols": 4,
+   "lazy_levels": [],
+   "notes": "Captain Tulio with the rapier.",
+   "characters": {
+    "tulio_duel": {
+     "source_scales": {
+      "TULIO-C1": 0.1782,
+      "TULIO-C2": 0.169,
+      "TULIO-C3": 0.179,
+      "TULIO-C4": 0.15,
+      "TULIO-C5": 0.0835
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "thrust2",
+       "thrust2",
+       "parry0",
+       "parry0"
+      ],
+      "walk": [
+       "thrust0",
+       "thrust2"
+      ],
+      "thrust": [
+       "thrust0",
+       "thrust1",
+       "thrust2"
+      ],
+      "lunge": [
+       "lunge0",
+       "lunge1",
+       "lunge2",
+       "lunge3"
+      ],
+      "wind": [
+       "wind_gather",
+       "wind_release",
+       "wind_beckon"
+      ],
+      "flourish": [
+       "flourish0",
+       "flourish1",
+       "flourish2"
+      ],
+      "guard": [
+       "parry0",
+       "parry1",
+       "parry2"
+      ],
+      "riposte": [
+       "parry2",
+       "riposte"
+      ],
+      "gust": [
+       "gust_brace",
+       "gust_leap",
+       "gust_land"
+      ],
+      "hurt": [
+       "struck"
+      ],
+      "staggered": [
+       "struck",
+       "regain"
+      ]
+     },
+     "fps": {
+      "idle": 1.5,
+      "walk": 4,
+      "thrust": 9,
+      "lunge": 8,
+      "wind": 6,
+      "flourish": 6,
+      "guard": 6,
+      "riposte": 8,
+      "gust": 8,
+      "hurt": 4,
+      "staggered": 4
+     },
+     "hold_last": [
+      "thrust",
+      "lunge",
+      "wind",
+      "flourish",
+      "riposte",
+      "gust",
+      "staggered"
+     ],
+     "notes": "Only the corrected lunge sheet is cut. Wind is drawn by the game. The sheathed dagger hangs at his belt on some boards and not on others, as drawn.",
+     "frames": [
+      {
+       "name": "thrust0",
+       "source": "TULIO-C1",
+       "rect": [
+        101,
+        10,
+        427,
+        392
+       ]
+      },
+      {
+       "name": "thrust1",
+       "source": "TULIO-C1",
+       "rect": [
+        631,
+        12,
+        586,
+        390
+       ]
+      },
+      {
+       "name": "thrust2",
+       "source": "TULIO-C1",
+       "rect": [
+        1288,
+        9,
+        345,
+        397
+       ]
+      },
+      {
+       "name": "flourish0",
+       "source": "TULIO-C1",
+       "rect": [
+        135,
+        444,
+        272,
+        428
+       ]
+      },
+      {
+       "name": "flourish1",
+       "source": "TULIO-C1",
+       "rect": [
+        653,
+        420,
+        379,
+        452
+       ]
+      },
+      {
+       "name": "flourish2",
+       "source": "TULIO-C1",
+       "rect": [
+        1280,
+        446,
+        372,
+        426
+       ]
+      },
+      {
+       "name": "lunge0",
+       "source": "TULIO-C2",
+       "rect": [
+        223,
+        11,
+        352,
+        418
+       ]
+      },
+      {
+       "name": "lunge1",
+       "source": "TULIO-C2",
+       "rect": [
+        1015,
+        23,
+        689,
+        407
+       ]
+      },
+      {
+       "name": "lunge2",
+       "source": "TULIO-C2",
+       "rect": [
+        99,
+        489,
+        800,
+        380
+       ]
+      },
+      {
+       "name": "lunge3",
+       "source": "TULIO-C2",
+       "rect": [
+        1104,
+        446,
+        382,
+        427
+       ]
+      },
+      {
+       "name": "wind_gather",
+       "source": "TULIO-C3",
+       "rect": [
+        31,
+        13,
+        463,
+        420
+       ]
+      },
+      {
+       "name": "wind_release",
+       "source": "TULIO-C3",
+       "rect": [
+        690,
+        9,
+        484,
+        423
+       ]
+      },
+      {
+       "name": "wind_beckon",
+       "source": "TULIO-C3",
+       "rect": [
+        1327,
+        10,
+        292,
+        423
+       ]
+      },
+      {
+       "name": "gust_brace",
+       "source": "TULIO-C3",
+       "rect": [
+        115,
+        463,
+        356,
+        412
+       ]
+      },
+      {
+       "name": "gust_leap",
+       "source": "TULIO-C3",
+       "rect": [
+        706,
+        447,
+        420,
+        416
+       ]
+      },
+      {
+       "name": "gust_land",
+       "source": "TULIO-C3",
+       "rect": [
+        1322,
+        451,
+        386,
+        426
+       ]
+      },
+      {
+       "name": "parry0",
+       "source": "TULIO-C4",
+       "rect": [
+        140,
+        19,
+        503,
+        493
+       ]
+      },
+      {
+       "name": "parry1",
+       "source": "TULIO-C4",
+       "rect": [
+        876,
+        8,
+        425,
+        504
+       ]
+      },
+      {
+       "name": "parry2",
+       "source": "TULIO-C4",
+       "rect": [
+        143,
+        529,
+        492,
+        474
+       ]
+      },
+      {
+       "name": "riposte",
+       "source": "TULIO-C4",
+       "rect": [
+        819,
+        525,
+        691,
+        480
+       ]
+      },
+      {
+       "name": "struck",
+       "source": "TULIO-C5",
+       "rect": [
+        62,
+        38,
+        572,
+        920
+       ]
+      },
+      {
+       "name": "regain",
+       "source": "TULIO-C5",
+       "rect": [
+        731,
+        54,
+        770,
+        904
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": []
+}

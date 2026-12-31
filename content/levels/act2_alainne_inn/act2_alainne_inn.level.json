@@ -41,139 +41,46 @@
    "id": "ai_room",
    "name": "Alainne: inn room, night",
    "size": {
-    "w": 700,
+    "w": 420,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
-    "walk_top": 242
+    "bottom": 272,
+    "walk_top": 198
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1.5,
+    "zoom": 2,
     "outside_fill": "#0a0709",
     "bounds": {
      "x": 0,
-     "y": 96,
-     "w": 700,
-     "h": 264
+     "y": 60,
+     "w": 420,
+     "h": 216
     }
    },
    "spawns": {
     "start": {
-     "x": 610,
-     "y": 282
+     "x": 346,
+     "y": 240
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      0,
      0
     ]
    },
-   "background": [
-    {
-     "sprite": "tsd_floor",
-     "floor": true
-    }
-   ],
+   "background": [],
    "props": [
-    {
-     "id": "ai_room_set_wall0",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 161.3,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "ai_room_set_wall1",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 477.9,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "ai_room_set_wall2",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 794.5,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "ai_room_set_wall3",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 1111.1,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "ai_room_set_beam0",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 149,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "ai_room_set_beam1",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 441,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "ai_room_set_beam2",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 733,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "ai_room_set_beam3",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 1025,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
     {
      "id": "ai_room_set_0",
      "sprite": "imp_set_bed",
      "pos": {
-      "x": 290,
-      "y": 262
+      "x": 165,
+      "y": 220
      },
      "solid": false,
      "scale": 1.3,
@@ -183,8 +90,8 @@
      "id": "ai_room_set_1",
      "sprite": "imp_set_bed",
      "pos": {
-      "x": 640,
-      "y": 262
+      "x": 371,
+      "y": 220
      },
      "solid": false,
      "scale": 1.3,
@@ -192,22 +99,11 @@
      "depth_offset": 0
     },
     {
-     "id": "ai_room_set_2",
-     "sprite": "imp_set_shutters_open",
-     "pos": {
-      "x": 510,
-      "y": 196
-     },
-     "solid": false,
-     "elev": 34.0,
-     "scale": 1.2
-    },
-    {
      "id": "ai_room_set_3",
      "sprite": "imp_set_washstand",
      "pos": {
-      "x": 400,
-      "y": 216
+      "x": 240,
+      "y": 196
      },
      "solid": false
     },
@@ -215,8 +111,8 @@
      "id": "ai_room_set_4",
      "sprite": "imp_set_wardrobe",
      "pos": {
-      "x": 170,
-      "y": 216
+      "x": 80,
+      "y": 196
      },
      "solid": false
     },
@@ -224,8 +120,8 @@
      "id": "ai_room_set_5",
      "sprite": "imp_furn_nightstand",
      "pos": {
-      "x": 370,
-      "y": 238
+      "x": 218,
+      "y": 203
      },
      "solid": false
     },
@@ -233,8 +129,8 @@
      "id": "ai_room_set_6",
      "sprite": "imp_light_chamberstick",
      "pos": {
-      "x": 370,
-      "y": 238.5
+      "x": 218,
+      "y": 203.5
      },
      "solid": false,
      "elev": 18.0
@@ -243,17 +139,8 @@
      "id": "ai_room_set_7",
      "sprite": "imp_furn_wooden_chair",
      "pos": {
-      "x": 560,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "ai_room_set_8",
-     "sprite": "tsd_post",
-     "pos": {
-      "x": 450,
-      "y": 208
+      "x": 330,
+      "y": 203
      },
      "solid": false
     }
@@ -261,25 +148,25 @@
    "npcs": [
     {
      "id": "ai_rose",
-     "character": "rose_fpw",
+     "character": "rose_ai",
      "name": "Rose",
      "pos": {
-      "x": 296,
-      "y": 268
+      "x": 165,
+      "y": 224
      },
-     "facing": "left",
-     "anim": "rest",
-     "elevation": 16
+     "facing": "right",
+     "anim": "idle",
+     "elevation": 23
     },
     {
      "id": "ai_yarth",
      "character": "yarth",
      "name": "Yarth",
      "pos": {
-      "x": 508,
-      "y": 199
+      "x": 308,
+      "y": 191
      },
-     "elevation": 41,
+     "elevation": 25,
      "facing": "left",
      "anim": "perch"
     }
@@ -289,9 +176,9 @@
      "id": "arrival",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 700,
-      "h": 104
+      "y": 196,
+      "w": 420,
+      "h": 76
      },
      "once": false,
      "until_ready": true,
@@ -307,10 +194,10 @@
     {
      "id": "window",
      "area": {
-      "x": 470,
-      "y": 244,
-      "w": 80,
-      "h": 44
+      "x": 278,
+      "y": 198,
+      "w": 60,
+      "h": 40
      },
      "on": "interact",
      "once": false,
@@ -341,8 +228,8 @@
     {
      "id": "seven",
      "area": {
-      "x": 250,
-      "y": 250,
+      "x": 138,
+      "y": 204,
       "w": 80,
       "h": 50
      },
@@ -382,9 +269,9 @@
     {
      "id": "torch",
      "area": {
-      "x": 610,
-      "y": 250,
-      "w": 80,
+      "x": 336,
+      "y": 204,
+      "w": 74,
       "h": 50
      },
      "on": "interact",
@@ -421,54 +308,48 @@
      ]
     }
    ],
-   "notes": "2.14. Timber walls from the ship's kit, furniture from the settlement kit, a red moon in the window.",
+   "notes": "2.14. INN-01, approved 2026-12-30: 0.352 engine px a board px; the wall stands at y 190, the red moon is painted in the window. Furniture from the settlement kit.",
    "lighting": {
-    "ambient": "#5c5878",
+    "ambient": "#5f5672",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
+     "background": 0,
+     "characters": 0.65,
      "props": 1,
-     "foreground": 1
+     "foreground": 0
     },
     "sources": [
      {
       "id": "lamp_0",
       "at": {
-       "x": 510.0,
-       "y": 206.0,
-       "h": 56.0
+       "x": 219,
+       "y": 206,
+       "h": 26
       },
-      "radius": 210.0,
-      "color": "#ff7a60",
-      "intensity": 0.9,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 1
-      }
+      "radius": 80,
+      "color": "#ffb469",
+      "intensity": 0.12,
+      "falloff": "smooth"
      },
      {
-      "id": "lamp_1",
+      "id": "moon",
       "at": {
-       "x": 372.0,
-       "y": 240.0,
-       "h": 26.0
+       "x": 308,
+       "y": 204,
+       "h": 40
       },
-      "radius": 120.0,
-      "color": "#ffbf73",
-      "intensity": 0.7,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 2
-      }
+      "radius": 150,
+      "color": "#ff6a50",
+      "intensity": 0.4,
+      "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The plate keeps its painted light (influence 0); lamps stand where they are painted and light people and loose things only."
+   },
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/inn/inn-01.png",
+    "top": 60,
+    "height": 216,
+    "smooth": true
    }
   }
  ],

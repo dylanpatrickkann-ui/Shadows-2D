@@ -1,0 +1,472 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "party",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/party",
+ "_notes": "",
+ "sources": {
+  "EVAN-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/party/evan-01.png",
+   "sha256": "f66be52023128cd684c3bb0cc7a6de948a68cc987faf12ffd6055aa186525c84",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "EVAN-02": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/party/evan-02.png",
+   "sha256": "027ab6712922a39067e4d409e475cf2e48e42372c116f39cf7a0693755182170",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "EMERA-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/party/emera-01.png",
+   "sha256": "e2f4ae9decc3b0ee5b0b94b5fff249159581ef34b98111c9d1033f72fe4d7e1f",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "VER-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/party/ver-01.png",
+   "sha256": "b2538d2f5057e9c6b9f61be88d2e29bed3bdbef4ce81ce1de313acabed28201e",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "CHAIN-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/party/chain-01.png",
+   "sha256": "a65d8c65b91f28c68b1f36265c2ff0a6bfcb2c868f640879c0c9c08fe8fcc4ae",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "act2p_party_cast",
+   "atlas": "art/atlases/prototype/act2p_party_cast_atlas.webp",
+   "meta_id": "act2p_party_cast",
+   "cell": [
+    96,
+    78
+   ],
+   "anchor": [
+    48.0,
+    72
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Evan, Emera and Veraken in and around Couronne.",
+   "characters": {
+    "evan_cou": {
+     "source_scales": {
+      "EVAN-01": 0.1155,
+      "EVAN-02": 0.139
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "smoke_shape"
+      ],
+      "crawl": [
+       "crawl0",
+       "crawl1",
+       "crawl2",
+       "crawl1"
+      ],
+      "draw_smoke": [
+       "smoke_point",
+       "smoke_draw",
+       "smoke_shape"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "crawl": 5,
+      "draw_smoke": 1.5
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "crouch_in",
+       "source": "EVAN-01",
+       "rect": [
+        86,
+        95,
+        312,
+        358
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "crawl0",
+       "source": "EVAN-01",
+       "rect": [
+        482,
+        155,
+        517,
+        292
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "crawl1",
+       "source": "EVAN-01",
+       "rect": [
+        1040,
+        144,
+        491,
+        303
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "squeeze",
+       "source": "EVAN-01",
+       "rect": [
+        7,
+        678,
+        513,
+        174
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "crawl2",
+       "source": "EVAN-01",
+       "rect": [
+        576,
+        610,
+        447,
+        255
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "crawl_out",
+       "source": "EVAN-01",
+       "rect": [
+        1107,
+        537,
+        331,
+        367
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "smoke_point",
+       "source": "EVAN-02",
+       "rect": [
+        216,
+        19,
+        158,
+        483
+       ]
+      },
+      {
+       "name": "smoke_draw",
+       "source": "EVAN-02",
+       "rect": [
+        675,
+        19,
+        174,
+        482
+       ]
+      },
+      {
+       "name": "smoke_shape",
+       "source": "EVAN-02",
+       "rect": [
+        1143,
+        19,
+        212,
+        483
+       ]
+      },
+      {
+       "name": "shield",
+       "source": "EVAN-02",
+       "rect": [
+        148,
+        555,
+        337,
+        434
+       ]
+      },
+      {
+       "name": "tendrils",
+       "source": "EVAN-02",
+       "rect": [
+        622,
+        524,
+        268,
+        465
+       ]
+      },
+      {
+       "name": "headache",
+       "source": "EVAN-02",
+       "rect": [
+        1138,
+        525,
+        184,
+        467
+       ]
+      }
+     ]
+    },
+    "emera_cou": {
+     "source_scales": {
+      "EMERA-01": 0.1325
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "look_down"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "pickup_wood",
+       "source": "EMERA-01",
+       "rect": [
+        159,
+        131,
+        292,
+        334
+       ]
+      },
+      {
+       "name": "guard_wood",
+       "source": "EMERA-01",
+       "rect": [
+        602,
+        20,
+        295,
+        445
+       ]
+      },
+      {
+       "name": "show_wood",
+       "source": "EMERA-01",
+       "rect": [
+        1155,
+        16,
+        250,
+        450
+       ]
+      },
+      {
+       "name": "look_down",
+       "source": "EMERA-01",
+       "rect": [
+        173,
+        504,
+        186,
+        485
+       ]
+      },
+      {
+       "name": "hold_chain",
+       "source": "EMERA-01",
+       "rect": [
+        642,
+        503,
+        270,
+        486
+       ]
+      },
+      {
+       "name": "pocket_chain",
+       "source": "EMERA-01",
+       "rect": [
+        1163,
+        505,
+        188,
+        483
+       ]
+      }
+     ]
+    },
+    "veraken_cou": {
+     "source_scales": {
+      "VER-01": 0.108
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "knife_low"
+      ],
+      "draw_knife": [
+       "knife_alarm",
+       "knife_reach",
+       "knife_draw",
+       "knife_warn"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "draw_knife": 5
+     },
+     "hold_last": [
+      "draw_knife"
+     ],
+     "notes": "",
+     "frames": [
+      {
+       "name": "knife_alarm",
+       "source": "VER-01",
+       "rect": [
+        128,
+        10,
+        243,
+        458
+       ]
+      },
+      {
+       "name": "knife_reach",
+       "source": "VER-01",
+       "rect": [
+        617,
+        42,
+        264,
+        427
+       ]
+      },
+      {
+       "name": "knife_draw",
+       "source": "VER-01",
+       "rect": [
+        1091,
+        89,
+        285,
+        378
+       ]
+      },
+      {
+       "name": "knife_warn",
+       "source": "VER-01",
+       "rect": [
+        132,
+        493,
+        268,
+        515
+       ]
+      },
+      {
+       "name": "knife_plead",
+       "source": "VER-01",
+       "rect": [
+        632,
+        493,
+        258,
+        515
+       ]
+      },
+      {
+       "name": "knife_low",
+       "source": "VER-01",
+       "rect": [
+        1118,
+        492,
+        220,
+        516
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "levitator_chain",
+   "atlas": "art/atlases/prototype/levitator_chain_atlas.webp",
+   "json": "art/atlases/prototype/levitator_chain.json",
+   "im": 86,
+   "density": 4,
+   "native_max": 10,
+   "notes": "The silver levitator chain; it becomes Veraken's Chain.",
+   "pieces": [
+    {
+     "id": "lc_open",
+     "source": "CHAIN-01",
+     "rect": [
+      65,
+      184,
+      426,
+      253
+     ],
+     "scale": 0.03,
+     "role": "prop"
+    },
+    {
+     "id": "lc_hanging",
+     "source": "CHAIN-01",
+     "rect": [
+      657,
+      56,
+      223,
+      471
+     ],
+     "scale": 0.03,
+     "role": "prop"
+    },
+    {
+     "id": "lc_coiled",
+     "source": "CHAIN-01",
+     "rect": [
+      1093,
+      202,
+      368,
+      243
+     ],
+     "scale": 0.03,
+     "role": "prop"
+    },
+    {
+     "id": "lc_dropped",
+     "source": "CHAIN-01",
+     "rect": [
+      49,
+      649,
+      430,
+      267
+     ],
+     "scale": 0.03,
+     "role": "prop"
+    },
+    {
+     "id": "lc_flat",
+     "source": "CHAIN-01",
+     "rect": [
+      570,
+      725,
+      421,
+      109
+     ],
+     "scale": 0.03,
+     "role": "prop"
+    },
+    {
+     "id": "lc_ring",
+     "source": "CHAIN-01",
+     "rect": [
+      1128,
+      649,
+      305,
+      252
+     ],
+     "scale": 0.03,
+     "role": "prop"
+    }
+   ]
+  }
+ ]
+}

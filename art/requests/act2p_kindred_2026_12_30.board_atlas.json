@@ -1,0 +1,541 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "kindred",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/kindred",
+ "_notes": "",
+ "sources": {
+  "KIN-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/kindred/kin-01.png",
+   "sha256": "6a1042c4de46654fdaacfef74cb4901b5fcea6617dd3fcc5ca7d645ed8e8a828",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "KIN-02": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/kindred/kin-02.png",
+   "sha256": "ac6a17c40bb86a1875dc73318553c874ada1f4a81ec39c0f004984e6bee7fa4b",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "KIN-03": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/kindred/kin-03.png",
+   "sha256": "1fb95edea74604da9589b5f6c12a90ed429c86ca5aa8686ba16c44b431e3a9b5",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "KIN-04": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/kindred/kin-04.png",
+   "sha256": "5d5ee80367d841af22e63b5848c27ce68194df55288b22677e898cdcdd8d9bc2",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "KIN-05": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/kindred/kin-05.png",
+   "sha256": "e5e27f5e7d97dc602daa79ac3028d63042c03d573d1c2af343814c42510435b9",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "KIN-06": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/kindred/kin-06.png",
+   "sha256": "acabe3cd10a300d308aa620b09eddf9fc17bff9485e800dfdaa1abd2181c3d9a",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "kindred_cast",
+   "atlas": "art/atlases/prototype/kindred_cast_atlas.webp",
+   "meta_id": "kindred_cast",
+   "cell": [
+    196,
+    112
+   ],
+   "anchor": [
+    98.0,
+    106
+   ],
+   "density": 4,
+   "cols": 5,
+   "lazy_levels": [],
+   "notes": "The Kindred creature of 2.16.",
+   "characters": {
+    "kindred_maw": {
+     "source_scales": {
+      "KIN-01": 0.2,
+      "KIN-02": 0.2,
+      "KIN-03": 0.178,
+      "KIN-04": 0.2
+     },
+     "height": 0,
+     "anchor": "bottom_center",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "prowl",
+       "prowl",
+       "crouch",
+       "crouch"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk1"
+      ],
+      "run": [
+       "crouch",
+       "lope",
+       "leap",
+       "lope"
+      ],
+      "climb": [
+       "climb_down0",
+       "climb_down1"
+      ],
+      "attack": [
+       "coil",
+       "leap",
+       "stalk"
+      ],
+      "rear": [
+       "rear"
+      ],
+      "stagger": [
+       "hurt0",
+       "hurt1",
+       "hurt2"
+      ],
+      "defeat": [
+       "hurt2",
+       "slump",
+       "down",
+       "curled"
+      ]
+     },
+     "fps": {
+      "idle": 1.5,
+      "walk": 6,
+      "run": 9,
+      "climb": 4,
+      "attack": 8,
+      "rear": 1,
+      "stagger": 6,
+      "defeat": 5
+     },
+     "hold_last": [
+      "attack",
+      "stagger",
+      "defeat"
+     ],
+     "notes": "A maw-headed creature of the Mist: 4 ft 9 at the shoulder, 8 ft 8 reared up. The long tongue is a separate piece (kindred_parts).",
+     "frames": [
+      {
+       "name": "stalk",
+       "source": "KIN-01",
+       "rect": [
+        28,
+        62,
+        538,
+        275
+       ]
+      },
+      {
+       "name": "lope",
+       "source": "KIN-01",
+       "rect": [
+        613,
+        61,
+        616,
+        273
+       ]
+      },
+      {
+       "name": "crouch",
+       "source": "KIN-01",
+       "rect": [
+        1291,
+        71,
+        417,
+        296
+       ]
+      },
+      {
+       "name": "rear",
+       "source": "KIN-01",
+       "rect": [
+        133,
+        362,
+        391,
+        499
+       ]
+      },
+      {
+       "name": "leap",
+       "source": "KIN-01",
+       "rect": [
+        556,
+        458,
+        662,
+        304
+       ]
+      },
+      {
+       "name": "prowl",
+       "source": "KIN-01",
+       "rect": [
+        1237,
+        557,
+        514,
+        281
+       ]
+      },
+      {
+       "name": "climb_down0",
+       "source": "KIN-02",
+       "rect": [
+        146,
+        12,
+        312,
+        516
+       ]
+      },
+      {
+       "name": "climb_down1",
+       "source": "KIN-02",
+       "rect": [
+        629,
+        22,
+        455,
+        485
+       ]
+      },
+      {
+       "name": "coil",
+       "source": "KIN-02",
+       "rect": [
+        1256,
+        106,
+        400,
+        290
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "KIN-02",
+       "rect": [
+        33,
+        590,
+        476,
+        257
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "KIN-02",
+       "rect": [
+        569,
+        588,
+        594,
+        259
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "KIN-02",
+       "rect": [
+        1193,
+        581,
+        543,
+        266
+       ]
+      },
+      {
+       "name": "study_side",
+       "source": "KIN-03",
+       "rect": [
+        27,
+        9,
+        713,
+        326
+       ]
+      },
+      {
+       "name": "study_stretch",
+       "source": "KIN-03",
+       "rect": [
+        821,
+        21,
+        917,
+        314
+       ]
+      },
+      {
+       "name": "study_upright",
+       "source": "KIN-03",
+       "rect": [
+        207,
+        347,
+        429,
+        530
+       ]
+      },
+      {
+       "name": "hurt0",
+       "source": "KIN-04",
+       "rect": [
+        218,
+        5,
+        487,
+        341
+       ]
+      },
+      {
+       "name": "hurt1",
+       "source": "KIN-04",
+       "rect": [
+        965,
+        40,
+        614,
+        300
+       ]
+      },
+      {
+       "name": "hurt2",
+       "source": "KIN-04",
+       "rect": [
+        193,
+        389,
+        533,
+        221
+       ]
+      },
+      {
+       "name": "slump",
+       "source": "KIN-04",
+       "rect": [
+        959,
+        395,
+        734,
+        219
+       ]
+      },
+      {
+       "name": "down",
+       "source": "KIN-04",
+       "rect": [
+        56,
+        679,
+        781,
+        187
+       ]
+      },
+      {
+       "name": "curled",
+       "source": "KIN-04",
+       "rect": [
+        1054,
+        659,
+        573,
+        207
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "kindred_parts",
+   "atlas": "art/atlases/prototype/kindred_parts_atlas.webp",
+   "json": "art/atlases/prototype/kindred_parts.json",
+   "im": 84,
+   "density": 4,
+   "native_max": 8,
+   "notes": "Mouths and whip tongue of the Kindred creature, root at the left end.",
+   "pieces": [
+    {
+     "id": "km_mouth_wide",
+     "source": "KIN-05",
+     "rect": [
+      93,
+      61,
+      401,
+      393
+     ],
+     "scale": 0.05,
+     "role": "prop"
+    },
+    {
+     "id": "km_mouth_closed",
+     "source": "KIN-05",
+     "rect": [
+      665,
+      106,
+      442,
+      314
+     ],
+     "scale": 0.05,
+     "role": "prop"
+    },
+    {
+     "id": "km_mouth_open",
+     "source": "KIN-05",
+     "rect": [
+      1256,
+      90,
+      426,
+      356
+     ],
+     "scale": 0.05,
+     "role": "prop"
+    },
+    {
+     "id": "km_mouth_small",
+     "source": "KIN-05",
+     "rect": [
+      138,
+      540,
+      264,
+      264
+     ],
+     "scale": 0.05,
+     "role": "prop"
+    },
+    {
+     "id": "km_tongue_wave",
+     "source": "KIN-05",
+     "rect": [
+      569,
+      585,
+      622,
+      188
+     ],
+     "scale": 0.05,
+     "role": "prop"
+    },
+    {
+     "id": "km_tongue_curl",
+     "source": "KIN-05",
+     "rect": [
+      1337,
+      592,
+      336,
+      175
+     ],
+     "scale": 0.05,
+     "role": "prop"
+    },
+    {
+     "id": "kt_short",
+     "source": "KIN-06",
+     "rect": [
+      107,
+      37,
+      445,
+      164
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "kt_long",
+     "source": "KIN-06",
+     "rect": [
+      946,
+      38,
+      728,
+      139
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "kt_straight",
+     "source": "KIN-06",
+     "rect": [
+      82,
+      254,
+      817,
+      141
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "kt_rise",
+     "source": "KIN-06",
+     "rect": [
+      955,
+      225,
+      727,
+      184
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "kt_dip",
+     "source": "KIN-06",
+     "rect": [
+      89,
+      461,
+      708,
+      186
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "kt_wave",
+     "source": "KIN-06",
+     "rect": [
+      951,
+      460,
+      761,
+      156
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "kt_hook",
+     "source": "KIN-06",
+     "rect": [
+      95,
+      679,
+      501,
+      172
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "kt_curl",
+     "source": "KIN-06",
+     "rect": [
+      955,
+      683,
+      284,
+      157
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "km_head",
+     "source": "KIN-03",
+     "rect": [
+      728,
+      365,
+      899,
+      512
+     ],
+     "scale": 0.06,
+     "role": "prop"
+    }
+   ]
+  }
+ ]
+}

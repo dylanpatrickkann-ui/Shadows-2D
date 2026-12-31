@@ -49,24 +49,10 @@
    ],
    "shadow": true
   },
-  "veraken_scout_stop": {
-   "atlas": "veraken",
-   "frames": [
-    "veraken__scout_stop"
-   ],
-   "shadow": true
-  },
   "evan_kneel_surrender": {
    "atlas": "evan_fph",
    "frames": [
     "evan_fph__kneel_surrender"
-   ],
-   "shadow": true
-  },
-  "veraken_hit_ready": {
-   "atlas": "veraken",
-   "frames": [
-    "veraken__hit_ready"
    ],
    "shadow": true
   },
@@ -77,24 +63,10 @@
    ],
    "shadow": true
   },
-  "veraken_talk_worried": {
-   "atlas": "veraken",
-   "frames": [
-    "veraken__talk_worried"
-   ],
-   "shadow": true
-  },
   "evan_watch": {
    "atlas": "evan_fps",
    "frames": [
     "evan_fps__watch"
-   ],
-   "shadow": true
-  },
-  "veraken_talk_defiant": {
-   "atlas": "veraken",
-   "frames": [
-    "veraken__talk_defiant"
    ],
    "shadow": true
   },
@@ -104,30 +76,63 @@
     "evan_fpk__stand"
    ],
    "shadow": true
+  },
+  "ver_draw": {
+   "atlas": "veraken_cou",
+   "frames": [
+    "veraken_cou__knife_alarm",
+    "veraken_cou__knife_reach",
+    "veraken_cou__knife_draw",
+    "veraken_cou__knife_warn"
+   ],
+   "shadow": true,
+   "fps": 4,
+   "once": true
+  },
+  "ver_warn": {
+   "atlas": "veraken_cou",
+   "frames": [
+    "veraken_cou__knife_warn"
+   ],
+   "shadow": true
+  },
+  "ver_plead": {
+   "atlas": "veraken_cou",
+   "frames": [
+    "veraken_cou__knife_plead"
+   ],
+   "shadow": true
+  },
+  "ver_low": {
+   "atlas": "veraken_cou",
+   "frames": [
+    "veraken_cou__knife_low"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
    "place": {
     "actor": "evan",
-    "x": 340,
-    "y": 296,
+    "x": 178.8,
+    "y": 219.4,
     "face": "right"
    }
   },
   {
    "place": {
     "actor": "veraken",
-    "x": 470,
-    "y": 284,
+    "x": 247.2,
+    "y": 215.1,
     "face": "left"
    }
   },
   {
    "place": {
     "actor": "emera",
-    "x": 250,
-    "y": 286,
+    "x": 131.5,
+    "y": 215.8,
     "face": "right"
    }
   },
@@ -139,8 +144,8 @@
   },
   {
    "shot": {
-    "x": 400,
-    "y": 270,
+    "x": 210.4,
+    "y": 210.1,
     "h": 34,
     "zoom": 2.3,
     "frame_y": 0.4,
@@ -214,7 +219,7 @@
    {
     "pose": {
      "actor": "veraken",
-     "pose": "veraken_scout_stop"
+     "pose": "ver_draw"
     }
    },
    {
@@ -223,14 +228,17 @@
     }
    },
    {
+    "hold": 0.8
+   },
+   {
     "hold": 0.6
    }
   ],
   "n06": [
    {
     "shot": {
-     "x": 400,
-     "y": 270,
+     "x": 210.4,
+     "y": 210.1,
      "h": 34,
      "zoom": 2.3,
      "frame_y": 0.4,
@@ -251,7 +259,7 @@
    {
     "pose": {
      "actor": "veraken",
-     "pose": "veraken_hit_ready"
+     "pose": "ver_low"
     }
    },
    {
@@ -289,8 +297,8 @@
    {
     "move": {
      "actor": "emera",
-     "x": 296,
-     "y": 288,
+     "x": 155.7,
+     "y": 216.6,
      "t": 0.59,
      "ease": "linear",
      "face": "right"
@@ -340,7 +348,7 @@
    {
     "pose": {
      "actor": "veraken",
-     "pose": "veraken_talk_worried"
+     "pose": "ver_plead"
     }
    }
   ],
@@ -351,15 +359,15 @@
    {
     "pose": {
      "actor": "veraken",
-     "pose": "veraken_scout_stop"
+     "pose": "ver_warn"
     }
    }
   ],
   "n13": [
    {
     "shot": {
-     "x": 380,
-     "y": 270,
+     "x": 199.9,
+     "y": 210.1,
      "h": 34,
      "zoom": 2.2,
      "frame_y": 0.4,
@@ -386,15 +394,15 @@
    {
     "pose": {
      "actor": "veraken",
-     "pose": "veraken_talk_defiant"
+     "pose": "ver_low"
     }
    }
   ],
   "n15": [
    {
     "shot": {
-     "x": 380,
-     "y": 270,
+     "x": 199.9,
+     "y": 210.1,
      "h": 34,
      "zoom": 2.2,
      "frame_y": 0.4,
@@ -407,6 +415,14 @@
     "pose": {
      "actor": "evan",
      "pose": "evan_stand"
+    }
+   }
+  ],
+  "n05": [
+   {
+    "pose": {
+     "actor": "veraken",
+     "pose": "ver_warn"
     }
    }
   ]
@@ -443,8 +459,8 @@
      {
       "move": {
        "actor": "veraken",
-       "x": 640,
-       "y": 290,
+       "x": 336.6,
+       "y": 217.3,
        "t": 2,
        "ease": "linear",
        "face": "right"
@@ -468,8 +484,8 @@
      {
       "move": {
        "actor": "emera",
-       "x": 560,
-       "y": 292,
+       "x": 294.6,
+       "y": 218.0,
        "t": 2.6,
        "ease": "linear",
        "face": "right"
@@ -483,8 +499,8 @@
      {
       "walk": {
        "actor": "evan",
-       "x": 480,
-       "y": 296,
+       "x": 252.5,
+       "y": 219.4,
        "speed": 80
       }
      }

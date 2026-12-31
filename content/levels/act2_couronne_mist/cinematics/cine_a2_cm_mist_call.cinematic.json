@@ -43,13 +43,6 @@
    ],
    "shadow": true
   },
-  "evan_wet": {
-   "atlas": "evan_fpr",
-   "frames": [
-    "evan_fpr__wet"
-   ],
-   "shadow": true
-  },
   "evan_comply": {
    "atlas": "evan_fpk",
    "frames": [
@@ -70,37 +63,44 @@
     "evan_fpr__reach"
    ],
    "shadow": true
+  },
+  "evan_ache": {
+   "atlas": "evan_cou",
+   "frames": [
+    "evan_cou__headache"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
    "place": {
     "actor": "evan",
-    "x": 210,
-    "y": 298,
+    "x": 159.0,
+    "y": 286.8,
     "face": "right"
    }
   },
   {
    "place": {
     "actor": "emera",
-    "x": 262,
-    "y": 290,
+    "x": 198.3,
+    "y": 280.4,
     "face": "right"
    }
   },
   {
    "place": {
     "actor": "veraken",
-    "x": 320,
-    "y": 288,
+    "x": 242.2,
+    "y": 278.8,
     "face": "right"
    }
   },
   {
    "shot": {
-    "x": 280,
-    "y": 280,
+    "x": 212.0,
+    "y": 272.4,
     "h": 34,
     "zoom": 2,
     "frame_y": 0.4,
@@ -119,8 +119,8 @@
       {
        "walk": {
         "actor": "evan",
-        "x": 262,
-        "y": 298,
+        "x": 198.3,
+        "y": 286.8,
         "speed": 60
        }
       }
@@ -139,9 +139,9 @@
       {
        "move": {
         "actor": "emera",
-        "x": 318,
-        "y": 290,
-        "t": 1,
+        "x": 240.7,
+        "y": 280.4,
+        "t": 0.8,
         "ease": "linear",
         "face": "right"
        }
@@ -171,9 +171,9 @@
       {
        "move": {
         "actor": "veraken",
-        "x": 386,
-        "y": 288,
-        "t": 1.1,
+        "x": 292.2,
+        "y": 278.8,
+        "t": 0.88,
         "ease": "linear",
         "face": "right"
        }
@@ -321,9 +321,9 @@
    {
     "move": {
      "actor": "emera",
-     "x": 316,
-     "y": 292,
-     "t": 0.69,
+     "x": 239.2,
+     "y": 282.0,
+     "t": 0.55,
      "ease": "linear",
      "face": "right"
     }
@@ -367,7 +367,7 @@
    {
     "pose": {
      "actor": "evan",
-     "pose": "evan_wet"
+     "pose": "evan_ache"
     }
    }
   ],
@@ -437,31 +437,45 @@
     }
    },
    {
+    "fade": {
+     "to": 1,
+     "duration": 0.35
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_view_mist",
+     "visible": true
+    }
+   },
+   {
+    "ambient": "#ffffff"
+   },
+   {
     "shot": {
-     "x": 90,
-     "y": 230,
-     "h": 60,
-     "zoom": 1.5,
+     "x": 420,
+     "y": 206,
+     "h": 0,
+     "zoom": 2.4,
      "frame_y": 0.4,
-     "move": 1.2
+     "move": 0
     }
    },
    {
-    "prop": {
-     "id": "cm_fog_a",
-     "visible": true
+    "fade": {
+     "to": 0,
+     "duration": 0.5
     }
    },
    {
-    "prop": {
-     "id": "cm_fog_b",
-     "visible": true
-    }
-   },
-   {
-    "prop": {
-     "id": "cm_fog_c",
-     "visible": true
+    "shot": {
+     "x": 800,
+     "y": 206,
+     "h": 0,
+     "zoom": 2.4,
+     "frame_y": 0.4,
+     "move": 7,
+     "wait": false
     }
    },
    {
@@ -486,12 +500,33 @@
   ],
   "n17": [
    {
+    "fade": {
+     "to": 1,
+     "duration": 0.25
+    }
+   },
+   {
+    "prop": {
+     "id": "cm_view_mist",
+     "visible": false
+    }
+   },
+   {
+    "ambient": null
+   },
+   {
     "focus": {
      "actor": "evan",
      "h": 32,
      "zoom": 3,
      "frame_y": 0.4,
      "move": 0
+    }
+   },
+   {
+    "fade": {
+     "to": 0,
+     "duration": 0.25
     }
    },
    {
@@ -523,8 +558,8 @@
   },
   {
    "shot": {
-    "x": 360,
-    "y": 270,
+    "x": 272.5,
+    "y": 264.4,
     "h": 34,
     "zoom": 1.8,
     "frame_y": 0.4,
@@ -547,9 +582,9 @@
      {
       "move": {
        "actor": "veraken",
-       "x": 700,
-       "y": 288,
-       "t": 1.5,
+       "x": 529.9,
+       "y": 278.8,
+       "t": 1.2,
        "ease": "linear",
        "face": "right"
       }
@@ -572,9 +607,9 @@
      {
       "move": {
        "actor": "emera",
-       "x": 640,
-       "y": 292,
-       "t": 1.7,
+       "x": 484.5,
+       "y": 282.0,
+       "t": 1.36,
        "ease": "linear",
        "face": "right"
       }

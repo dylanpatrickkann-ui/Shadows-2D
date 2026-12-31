@@ -6,7 +6,7 @@
   "bestiary_family": "Imperial infantry and knights",
   "eldritch": false,
   "status": "draft",
-  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry spearman.",
+  "look": "Approved sheet imperial_guard_cast: the Imperial halberdier, approved for reuse throughout the Empire (author, 2026-12-30). Design: design/bestiary/BESTIARY.md, entry spearman.",
   "lore": "See design/bestiary/BESTIARY.md (spearman).",
   "stats": {
     "hp": 150,
@@ -28,12 +28,54 @@
     ]
   },
   "render": {
-    "kind": "figure",
+    "kind": "sprite",
+    "cast": "imperial_guard_cast",
+    "char": "imperial_guard",
+    "w": 26,
+    "h": 70,
     "color": "#6e6a58",
     "accent": "#c8b888",
-    "w": 24,
-    "h": 68,
-    "reach": 60
+    "stride": 84,
+    "flinch": 0.22,
+    "reach": 60,
+    "state_anims": {
+      "staggered": "staggered"
+    },
+    "attack_frames": {
+      "thrust": {
+        "tell": [
+          0
+        ],
+        "active": [
+          1
+        ],
+        "recover": [
+          2
+        ]
+      },
+      "sweep": {
+        "tell": [
+          0
+        ],
+        "active": [
+          1
+        ],
+        "recover": [
+          2
+        ]
+      },
+      "butt": {
+        "tell": [
+          0
+        ],
+        "active": [
+          1
+        ],
+        "recover": [
+          2
+        ]
+      }
+    }
   },
   "rewards": {
     "marks": 0,
@@ -41,10 +83,15 @@
     "xp": 0
   },
   "sprites": {
-    "atlas": "code",
-    "frames": [],
-    "todo": [
-      "sheet: spear ready, thrust, sweep, recovery"
+    "atlas": "imperial_guard_cast",
+    "frames": [
+      "idle",
+      "walk",
+      "thrust",
+      "sweep",
+      "butt",
+      "hurt",
+      "staggered"
     ]
   },
   "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."

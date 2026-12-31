@@ -4,7 +4,7 @@
  "family": "human",
  "eldritch": false,
  "status": "draft",
- "look": "His approved narrative drawings of 2026-12-28, borrowed for the duel: walk, sword ready, advance, recoil. TEMPORARY: thrusts, wind blade, flourish and riposte still want drawings of their own (CH-035).",
+ "look": "Approved combat sheet tulio_duel_cast (tulio_duel): thrust, the corrected lunge, wind casting, flourish, parry and riposte, gust, struck.",
  "stats": {
   "hp": 900,
   "attack": 20,
@@ -90,7 +90,7 @@
     "recover": {
      "duration": 0.5
     },
-    "sprite": "advance"
+    "sprite": "thrust"
    },
    "lunging_thrust": {
     "range": [
@@ -118,7 +118,7 @@
     "recover": {
      "duration": 0.9
     },
-    "sprite": "advance"
+    "sprite": "lunge"
    },
    "wind_blade": {
     "range": [
@@ -151,7 +151,7 @@
     "recover": {
      "duration": 0.7
     },
-    "sprite": "armed"
+    "sprite": "wind"
    },
    "flourish": {
     "range": [
@@ -175,7 +175,7 @@
     "recover": {
      "duration": 1.2
     },
-    "sprite": "armed"
+    "sprite": "flourish"
    },
    "stance": {
     "range": [
@@ -194,7 +194,7 @@
      "duration": 0.05,
      "then": "riposte_guard"
     },
-    "sprite": "armed"
+    "sprite": "guard"
    },
    "bash": {
     "range": [
@@ -217,7 +217,7 @@
     "recover": {
      "duration": 0.6
     },
-    "sprite": "advance"
+    "sprite": "riposte"
    }
   },
   "reactions": [
@@ -258,8 +258,8 @@
  },
  "render": {
   "kind": "sprite",
-  "cast": "tulio_cast",
-  "char": "tulio",
+  "cast": "tulio_duel_cast",
+  "char": "tulio_duel",
   "w": 26,
   "h": 72,
   "color": "#5a3a34",
@@ -268,46 +268,87 @@
   "flinch": 0.2,
   "spawn_sparks": false,
   "state_anims": {
-   "measure": "advance",
+   "measure": "walk",
    "riposte_guard": {
-    "anim": "armed",
-    "frames": [
-     1
-    ],
-    "fps": 1
-   },
-   "gust_away": {
-    "anim": "stagger",
+    "anim": "guard",
     "frames": [
      0
     ],
     "fps": 1
    },
-   "staggered": {
-    "anim": "stagger",
+   "gust_away": {
+    "anim": "gust",
     "frames": [
+     0,
      1,
-     2,
-     3,
-     4,
-     5
+     2
     ],
+    "once": true
+   },
+   "staggered": {
+    "anim": "staggered",
     "once": true
    }
   },
   "attack_frames": {
-   "advance": {
+   "thrust": {
     "tell": [
      0
     ],
     "active": [
      1
+    ],
+    "recover": [
+     2
+    ]
+   },
+   "lunge": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1,
+     2
+    ],
+    "recover": [
+     2,
+     3
+    ]
+   },
+   "wind": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     2
+    ]
+   },
+   "flourish": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     2
+    ]
+   },
+   "guard": {
+    "tell": [
+     1
+    ],
+    "active": [
+     0
     ],
     "recover": [
      0
     ]
    },
-   "armed": {
+   "riposte": {
     "tell": [
      0
     ],
@@ -315,8 +356,7 @@
      1
     ],
     "recover": [
-     1,
-     0
+     1
     ]
    }
   }
@@ -327,16 +367,22 @@
   "xp": 0
  },
  "sprites": {
-  "atlas": "tulio_cast",
+  "atlas": "tulio_duel_cast",
   "frames": [
    "idle",
    "walk",
-   "armed",
-   "advance",
-   "stagger"
+   "thrust",
+   "lunge",
+   "wind",
+   "flourish",
+   "guard",
+   "riposte",
+   "gust",
+   "hurt",
+   "staggered"
   ],
   "todo": [
-   "combat sheet: rapier thrust, long lunge, wind blade, flourish, parry and riposte, gust retreat, hurt"
+   "steps between the blows: he circles on two guard drawings"
   ]
  },
  "faction": "outlaw",

@@ -109,3 +109,15 @@ Out of catalog scope (named encounters): the four-armed serpent (B07), the crab 
 
 Drafts included with this pass: `art/requests/guardian.artreq.json` and `art/requests/sentinel.artreq.json`. Prompts and
 row lists only; generate and cut after D06 and D08.
+
+## Drawn casts any encounter may reuse (added 2026-12-30)
+
+Looks only: no encounter, number or allegiance comes with a drawing. "Fights now" says who uses it today.
+
+| Cast, character | What is drawn | Fights now | For a new enemy |
+|---|---|---|---|
+| `imperial_guard_cast`: `imperial_guard`, `imperial_guard_b` | march, thrust, swing, hit, stagger, kneel, hands up, sitting | `couronne_guard`, `spearman` | complete; a spawn picks the face with `"render": {"char": "imperial_guard_b"}` |
+| `imperial_guard_march_cast`: `imperial_guard_c`, `imperial_guard_d` | standing, marching | nobody | people in rooms only, until their heads are laid over the drill board (`tools/derive_act2_prelude.py`) |
+| `kindred_cast`: `kindred_maw`; kit `kindred_parts` | prowl, lope, leap, climb, rear up, attack, stagger, defeat; tongue in eight shapes, four mouths | nobody: a figure of the scene in 2.16 | animations `idle walk run climb attack stagger defeat` are registered; needs a design entry and the author's numbers |
+| `spider_horror_cast`: `spider_horror` | walk, descend, grasp, rear, hit, collapse, dead | nobody: a cutscene only (author, 2026-12-30) | animations `idle walk run attack rear stagger defeat` are registered |
+| `imperial_pilgrim_cast`: `pilgrim_a` to `pilgrim_f` | standing, a step, fleeing or cowering | nobody | refugees, travellers, people to protect |

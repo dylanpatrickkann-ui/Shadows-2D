@@ -1,0 +1,238 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "couronne",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/couronne",
+ "_notes": "COU-01 to COU-10 are plates, used uncut.",
+ "sources": {
+  "COU-11": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-11.png",
+   "sha256": "35afe6e5e2491ebb426ffd490f1294b1db82f6d2d5f52490f8897ae05f972f67",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "COU-12": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-12.png",
+   "sha256": "e9f243261d32988fe4bf7dbda6c2b9c3bbe25abff8b17209be3667ec666888fa",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [],
+ "kits": [
+  {
+   "id": "couronne_props",
+   "atlas": "art/atlases/prototype/couronne_props_atlas.webp",
+   "json": "art/atlases/prototype/couronne_props.json",
+   "im": 82,
+   "density": 4,
+   "native_max": 8,
+   "notes": "Loose scenery for Couronne.",
+   "pieces": [
+    {
+     "id": "cou_barrier",
+     "source": "COU-11",
+     "rect": [
+      13,
+      139,
+      414,
+      227
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cou_broken_barrier",
+     "source": "COU-11",
+     "rect": [
+      461,
+      214,
+      411,
+      141
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cou_rubble",
+     "source": "COU-11",
+     "rect": [
+      904,
+      136,
+      409,
+      216
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cou_roof_debris",
+     "source": "COU-11",
+     "rect": [
+      1346,
+      181,
+      412,
+      172
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cou_crate",
+     "source": "COU-11",
+     "rect": [
+      76,
+      543,
+      287,
+      259
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cou_barrel",
+     "source": "COU-11",
+     "rect": [
+      502,
+      577,
+      304,
+      223
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cou_wall_end",
+     "source": "COU-11",
+     "rect": [
+      877,
+      533,
+      445,
+      256
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cou_sawhorse",
+     "source": "COU-11",
+     "rect": [
+      1362,
+      559,
+      381,
+      241
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    }
+   ]
+  },
+  {
+   "id": "couronne_overlays",
+   "atlas": "art/atlases/prototype/couronne_overlays_atlas.webp",
+   "json": "art/atlases/prototype/couronne_overlays.json",
+   "im": 83,
+   "density": 4,
+   "native_max": 8,
+   "notes": "What the Mist makes of a city: pieces to lay over scenery.",
+   "pieces": [
+    {
+     "id": "cot_spines",
+     "source": "COU-12",
+     "rect": [
+      15,
+      144,
+      413,
+      185
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cot_rib_arch",
+     "source": "COU-12",
+     "rect": [
+      475,
+      16,
+      368,
+      417
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cot_eye_beam",
+     "source": "COU-12",
+     "rect": [
+      905,
+      15,
+      408,
+      422
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cot_window",
+     "source": "COU-12",
+     "rect": [
+      1392,
+      31,
+      334,
+      388
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cot_rib_span",
+     "source": "COU-12",
+     "rect": [
+      38,
+      480,
+      383,
+      381
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cot_crystals",
+     "source": "COU-12",
+     "rect": [
+      473,
+      491,
+      381,
+      363
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cot_scale_wall",
+     "source": "COU-12",
+     "rect": [
+      906,
+      477,
+      381,
+      372
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    },
+    {
+     "id": "cot_window_grown",
+     "source": "COU-12",
+     "rect": [
+      1359,
+      478,
+      388,
+      394
+     ],
+     "scale": 0.13,
+     "role": "prop"
+    }
+   ]
+  }
+ ]
+}

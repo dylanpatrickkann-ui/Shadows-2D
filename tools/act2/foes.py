@@ -46,6 +46,9 @@ RAINOC = {"kind": "sprite", "cast": "rainoc_blades_cast", "char": "rainoc_blades
           "state_anims": {"staggered": "staggered"},
           "attack_frames": {"slash": two(4), "thrust": two(3), "delayed": two(3), "pebble": {"tell": [0, 1, 2], "active": [3], "recover": [4, 5]}, "light_counter": {"tell": [0], "active": [1], "recover": [1]}}}
 
+GUARD = {"kind": "sprite", "cast": "imperial_guard_cast", "char": "imperial_guard", "w": 26, "h": 70, "color": "#6e6250", "accent": "#b8a070", "stride": 84, "flinch": 0.22,
+         "state_anims": {"staggered": "staggered", "kneel": "yield", "gone": "yield"}, "attack_frames": {"jab": two(3), "lunge": two(3)}}
+
 # ---------------------------------------------------------------- prelude
 foe("boss_tulio", "Tulio", "human", (900, 20, 8), {"use": ["boss_rules", "melee_brawler"], "engage": "measure", "fallback": "measure",
     "states": {"measure": {"move": {"type": "strafe", "range": 110, "speed": 150, "depth": 30}, "duration": [.6, 1.1]}, "riposte_guard": {"move": {"type": "hold"}, "duration": 1.1, "then": "measure"},
@@ -56,8 +59,8 @@ foe("boss_tulio", "Tulio", "human", (900, 20, 8), {"use": ["boss_rules", "melee_
                 "stance": {"range": [0, 160], "weight": 1, "cooldown": 7, "tell": {"duration": .3}, "active": {"duration": .05}, "recover": {"duration": .05, "then": "riposte_guard"}}, "bash": hit(1.0, 80, .22, w=0, cd=1, rec=.6)},
     "reactions": [COUNTER, {"on": "hurt", "if": {"player_within": 70}, "chance": .25, "cooldown": 6, "do": [{"goto": "gust_away"}]}]},
     fig("#5a3a34", "#c8502c", 26, 72), f"{BP} §2", "Survival duel: quick thrusts, a long lunge, wind blades, a guarded riposte and a gust to disengage.", faction="outlaw", todo="Tulio in-game sheet: rapier thrust, lunge, flourish, guard, riposte, retreat")
-foe("couronne_guard", "City guard", "human", (90, 12, 6), {"use": ["melee_brawler", "faction_imperial"], "states": KNEEL}, fig("#6e6250", "#b8a070"), "design/adaptation/chapters/act2_empire.md §8.4", "City guard with a spear used as a staff. Beaten, never killed.",
-    defeat={"state": "kneel", "text": "He stays down."}, faction="imperial")
+foe("couronne_guard", "City guard", "human", (90, 12, 6), {"use": ["melee_brawler", "faction_imperial"], "states": KNEEL}, GUARD, "design/adaptation/chapters/act2_empire.md §8.4", "City guard with a spear used as a staff. Beaten, never killed.",
+    defeat={"state": "kneel", "text": "He stays down."}, faction="imperial", todo="nothing open")
 
 # ---------------------------------------------------------------- Evan
 foe("rainoc_trainer", "Rainoc", "human", (600, 12, 4), {"use": ["sparring_tutor"]}, RAINOC, f"{BP} §3", "Training duel: slow honest cuts, a held blow, a pebble that only staggers. Nobody is hurt.", todo="a walk with the sabres drawn, a sidestep, a salute (guard drawings stand in)")

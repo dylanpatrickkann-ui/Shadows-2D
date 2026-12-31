@@ -17,25 +17,31 @@
   }
  },
  "poses": {
-  "alex_kneel": {
-   "atlas": "alex_fpw",
-   "frames": [
-    "alex_fpw__kneel"
-   ],
-   "shadow": true
-  },
-  "rose_down": {
-   "atlas": "rose_fpw",
-   "frames": [
-    "rose_fpw__down"
-   ],
-   "shadow": true,
-   "mirror": true
-  },
   "alex_stand": {
    "atlas": "alex_fpw",
    "frames": [
     "alex_fpw__stand"
+   ],
+   "shadow": true
+  },
+  "rose_asleep": {
+   "atlas": "rose_ai",
+   "frames": [
+    "rose_ai__asleep"
+   ],
+   "shadow": true
+  },
+  "alex_board": {
+   "atlas": "alex_ai",
+   "frames": [
+    "alex_ai__board_rest"
+   ],
+   "shadow": true
+  },
+  "alex_hug": {
+   "atlas": "alex_ai",
+   "frames": [
+    "alex_ai__hug_board"
    ],
    "shadow": true
   }
@@ -50,38 +56,39 @@
   {
    "place": {
     "actor": "alex",
-    "x": 610,
-    "y": 282,
-    "face": "left"
+    "x": 369,
+    "y": 224,
+    "face": "left",
+    "h": 22
    }
   },
   {
    "pose": {
     "actor": "alex",
-    "pose": "alex_kneel"
+    "pose": "alex_hug"
    }
   },
   {
    "place": {
     "actor": "rose",
-    "x": 296,
-    "y": 268,
-    "h": 16,
-    "face": "left"
+    "x": 165,
+    "y": 224,
+    "h": 23,
+    "face": "right"
    }
   },
   {
    "pose": {
     "actor": "rose",
-    "pose": "rose_down"
+    "pose": "rose_asleep"
    }
   },
   {
    "shot": {
-    "x": 450,
-    "y": 250,
+    "x": 270.0,
+    "y": 203.6,
     "h": 50,
-    "zoom": 1.6,
+    "zoom": 1.9,
     "frame_y": 0.4,
     "move": 0
    }
@@ -116,12 +123,30 @@
  "cues": {},
  "outro": [
   {
+   "pose": {
+    "actor": "alex",
+    "pose": "alex_board"
+   }
+  },
+  {
+   "hold": 0.8
+  },
+  {
    "hold": 0.3
   },
   {
    "pose": {
     "actor": "alex",
     "pose": "alex_stand"
+   }
+  },
+  {
+   "place": {
+    "actor": "alex",
+    "x": 340,
+    "y": 236,
+    "h": 0,
+    "face": "left"
    }
   }
  ],

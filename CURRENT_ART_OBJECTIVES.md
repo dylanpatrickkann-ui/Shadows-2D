@@ -53,15 +53,15 @@ character's own approved palette; heights as in the [scale rules](design/rules/r
 1. - [x] **DONE: Yarth (CH-037).** 62 crow drawings, smoke, feathers, the seal in three states; in the chamber, the park, Alainne, the inn and A1; staging approved 2026-12-30 ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Do not generate again.
 2. - [x] **DONE: Gretta (CH-036, PT-002, PR-002).** 43 drawings, 38 with the axe, six portraits; staging approved 2026-12-30 ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Later: a fuller walk (4 now).
 3. - [x] **DONE: Rainoc (CH-039, PT-003, PR-009).** 64 drawings, six portraits, sabres and knives; 2.12, E1 to E5 and the lessons; staging approved 2026-12-30 ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)). Later: a walk with drawn sabres, a salute.
-4. - [ ] **DRAW: Mays (CH-040, PT-003).** Kneeling and drawing 2, looking up, cutting a finger, standing over the circle. Units 2.09 and 2.13.
-5. - [ ] **DRAW: Tulio's combat sheet (CH-035).** Rapier thrust 3, long lunge 4, wind blade 3, flourish 3, parry and riposte 4, gust retreat 3, hurt 2. The duel (`boss_tulio`, 2.16) now borrows his approved narrative sheet.
-6. - [ ] **DRAW: the Kindred creature.** Descending from above, long tongue out, facing a standing person of 6 ft at arm's length, charging past. No request number yet. Now assembled from Alex's shadow drawings (`cine_a2_cm_mist_kindred`).
-7. - [ ] **DRAW: the spider horror (B11).** Infant's face, arms for fangs; standing over a barricade, rearing, spitting acid, struck. Seen in one scene only (`cine_a2_co_gate_spider`).
-8. - [ ] **DRAW: Couronne city guards (NPC-006).** Halberd walk 6, thrust 3, swing 3, hurt, kneeling and yielding. Fought in 2.11, seen in 2.17.
+4. - [x] **INTEGRATED, REVIEW PENDING: Mays (CH-040, PT-003).** 41 drawings, six portraits; 2.09, 2.12, 2.13, E1 to E5 ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)). Do not generate again. Her lash and fall wait for a scene.
+5. - [x] **INTEGRATED, REVIEW PENDING: Tulio's combat sheet (CH-035).** 22 drawings, all used in the duel and in 2.16, 2.17 ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)). Later: steps between the blows.
+6. - [x] **INTEGRATED, REVIEW PENDING: the Kindred creature.** 21 drawings, tongue and mouths as loose pieces; 2.16 ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)). Damage and defeat are kept for a recurring enemy.
+7. - [x] **INTEGRATED, REVIEW PENDING: the spider horror (B11).** 21 drawings; 2.17 ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)).
+8. - [x] **INTEGRATED, REVIEW PENDING: Imperial soldiers and Couronne guards (NPC-006, part of A12).** Four looks; 2.11, 2.17, E1, E2, S5 and the spearman ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)).
 9. - [x] **DONE: Alex and Rose as a pair** (2.06, 2.08), seated, on the stairs, walking; staging approved 2026-12-30 ([record](design/levels/act2/APPROVED_ART_INTEGRATION.md)).
-10. - [ ] **DRAW: at the inn.** Rose asleep and sitting up in bed; Alex sitting on the bed with the board (2.14).
-11. - [ ] **DRAW: rooms.** Alainne inn room, the church of 2.04, Veraken's shack (timber interiors); Couronne streets, docks, slums and courtyard by night (BG-050 to BG-052, KIT-004); the ritual ruin (BG-051); the city from the hill above (2.09); the furrow under the wall, with someone crawling in.
-12. - [ ] **DRAW: small things.** The levitator chain and Emera holding it; pilgrims in brown robes (3 people, walk 6); Veraken with his boot knife; Evan with tendrils at his back; airships far over the hills.
+10. - [x] **INTEGRATED, REVIEW PENDING: at the inn (2.14).** Rose asleep, waking, talking; Alex in bed with the board ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)).
+11. - [x] **INTEGRATED, REVIEW PENDING: rooms.** The church, the inn, the shack, Couronne streets, docks, slums, gate, wall with the furrow, corrupted street, ritual ruin ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)). **STILL DRAW:** the city whole, from the hill above, by night (2.09).
+12. - [x] **INTEGRATED, REVIEW PENDING: small things.** The chain, deck wood, pilgrims, the boot knife, Evan crawling and with tendrils ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)). **STILL DRAW:** airships far over the hills (2.12).
 13. - [ ] **CHECK:** Mist crawler and skitterer (A13) against the approved bestiary designs before drawing; they are drawn by code now.
 
 Smoke pictures, tendrils, glyphs and webs of light are drawn by the game (`strokes`, `design/rules/cinematics.md`): **do not commission them.**

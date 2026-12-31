@@ -1,0 +1,433 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "pilgrims",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/pilgrims",
+ "_notes": "",
+ "sources": {
+  "PIL-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/pilgrims/pil-01.png",
+   "sha256": "0050158ca0d53badff7077d9267976180d9aa4a6013ca7821a3b3bbfe81b505f",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "PIL-02": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/pilgrims/pil-02.png",
+   "sha256": "983db78204d9bdb1dc1bf4619ecb28e6048be211dfa34385e1a065fa779ba8f1",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "PIL-03": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/pilgrims/pil-03.png",
+   "sha256": "192cb8153873f1c5a946f2e68914a6e9cdd2e288fafc331a4bae31a34a9ff44a",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "imperial_pilgrim_cast",
+   "atlas": "art/atlases/prototype/imperial_pilgrim_cast_atlas.webp",
+   "meta_id": "imperial_pilgrim_cast",
+   "cell": [
+    96,
+    82
+   ],
+   "anchor": [
+    48.0,
+    76
+   ],
+   "density": 4,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Six Imperial pilgrims; also refugees and travellers. One drawing for each state.",
+   "characters": {
+    "pilgrim_a": {
+     "source_scales": {
+      "PIL-01": 0.136,
+      "PIL-02": 0.1378,
+      "PIL-03": 0.1333
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0"
+      ],
+      "walk": [
+       "step0",
+       "idle0"
+      ],
+      "run": [
+       "flee"
+      ],
+      "panic": [
+       "flee"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 3.5,
+      "run": 1,
+      "panic": 1
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "PIL-01",
+       "rect": [
+        181,
+        10,
+        185,
+        495
+       ]
+      },
+      {
+       "name": "step0",
+       "source": "PIL-02",
+       "rect": [
+        130,
+        12,
+        287,
+        487
+       ]
+      },
+      {
+       "name": "flee",
+       "source": "PIL-03",
+       "rect": [
+        74,
+        23,
+        383,
+        476
+       ]
+      }
+     ]
+    },
+    "pilgrim_b": {
+     "source_scales": {
+      "PIL-01": 0.127,
+      "PIL-02": 0.1333,
+      "PIL-03": 0.1245
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0"
+      ],
+      "walk": [
+       "step0",
+       "idle0"
+      ],
+      "run": [
+       "flee"
+      ],
+      "panic": [
+       "flee"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 3.5,
+      "run": 1,
+      "panic": 1
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "PIL-01",
+       "rect": [
+        634,
+        26,
+        242,
+        478
+       ]
+      },
+      {
+       "name": "step0",
+       "source": "PIL-02",
+       "rect": [
+        581,
+        29,
+        340,
+        469
+       ]
+      },
+      {
+       "name": "flee",
+       "source": "PIL-03",
+       "rect": [
+        570,
+        38,
+        376,
+        463
+       ]
+      }
+     ]
+    },
+    "pilgrim_c": {
+     "source_scales": {
+      "PIL-01": 0.14,
+      "PIL-02": 0.1428,
+      "PIL-03": 0.1372
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0"
+      ],
+      "walk": [
+       "step0",
+       "idle0"
+      ],
+      "run": [
+       "flee"
+      ],
+      "panic": [
+       "flee"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 3.5,
+      "run": 1,
+      "panic": 1
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "PIL-01",
+       "rect": [
+        1099,
+        10,
+        244,
+        495
+       ]
+      },
+      {
+       "name": "step0",
+       "source": "PIL-02",
+       "rect": [
+        1073,
+        11,
+        319,
+        489
+       ]
+      },
+      {
+       "name": "flee",
+       "source": "PIL-03",
+       "rect": [
+        1059,
+        23,
+        400,
+        477
+       ]
+      }
+     ]
+    },
+    "pilgrim_d": {
+     "source_scales": {
+      "PIL-01": 0.129,
+      "PIL-02": 0.129,
+      "PIL-03": 0.1264
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0"
+      ],
+      "walk": [
+       "step0",
+       "idle0"
+      ],
+      "run": [
+       "step0"
+      ],
+      "panic": [
+       "cower"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 3.5,
+      "run": 1,
+      "panic": 1
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "PIL-01",
+       "rect": [
+        172,
+        522,
+        189,
+        490
+       ]
+      },
+      {
+       "name": "step0",
+       "source": "PIL-02",
+       "rect": [
+        113,
+        523,
+        311,
+        482
+       ]
+      },
+      {
+       "name": "cower",
+       "source": "PIL-03",
+       "rect": [
+        105,
+        607,
+        316,
+        379
+       ]
+      }
+     ]
+    },
+    "pilgrim_e": {
+     "source_scales": {
+      "PIL-01": 0.127,
+      "PIL-02": 0.1287,
+      "PIL-03": 0.1245
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0"
+      ],
+      "walk": [
+       "step0",
+       "idle0"
+      ],
+      "run": [
+       "step0"
+      ],
+      "panic": [
+       "cower"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 3.5,
+      "run": 1,
+      "panic": 1
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "PIL-01",
+       "rect": [
+        623,
+        528,
+        230,
+        482
+       ]
+      },
+      {
+       "name": "step0",
+       "source": "PIL-02",
+       "rect": [
+        561,
+        530,
+        325,
+        475
+       ]
+      },
+      {
+       "name": "cower",
+       "source": "PIL-03",
+       "rect": [
+        542,
+        552,
+        386,
+        431
+       ]
+      }
+     ]
+    },
+    "pilgrim_f": {
+     "source_scales": {
+      "PIL-01": 0.126,
+      "PIL-02": 0.1276,
+      "PIL-03": 0.1235
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0"
+      ],
+      "walk": [
+       "step0",
+       "idle0"
+      ],
+      "run": [
+       "step0"
+      ],
+      "panic": [
+       "cower"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 3.5,
+      "run": 1,
+      "panic": 1
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "PIL-01",
+       "rect": [
+        1091,
+        526,
+        228,
+        485
+       ]
+      },
+      {
+       "name": "step0",
+       "source": "PIL-02",
+       "rect": [
+        1070,
+        527,
+        324,
+        478
+       ]
+      },
+      {
+       "name": "cower",
+       "source": "PIL-03",
+       "rect": [
+        1101,
+        621,
+        287,
+        360
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": []
+}

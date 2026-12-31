@@ -1,0 +1,207 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "inn",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/inn",
+ "_notes": "INN-01 is a room plate, used uncut.",
+ "sources": {
+  "ROSE-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/inn/rose-01.png",
+   "sha256": "618472a8eca493dd218ee1ed1b7627402d941966ed407a5468069d5fb0fcb2ea",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "ALEX-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/inn/alex-01.png",
+   "sha256": "fa529a64792ae483b173ce8a0c052897ff2e1fe2242294e5c69acb7413e08c52",
+   "matte": "magenta",
+   "despill_edge": 400
+  }
+ },
+ "casts": [
+  {
+   "id": "act2p_inn_cast",
+   "atlas": "art/atlases/prototype/act2p_inn_cast_atlas.webp",
+   "meta_id": "act2p_inn_cast",
+   "cell": [
+    92,
+    56
+   ],
+   "anchor": [
+    46.0,
+    50
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Rose and Alex at the inn of Alainne.",
+   "characters": {
+    "rose_ai": {
+     "source_scales": {
+      "ROSE-01": 0.105
+     },
+     "height": 0,
+     "anchor": "bottom_center",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "asleep"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "asleep",
+       "source": "ROSE-01",
+       "rect": [
+        21,
+        109,
+        735,
+        172
+       ]
+      },
+      {
+       "name": "propped",
+       "source": "ROSE-01",
+       "rect": [
+        798,
+        24,
+        714,
+        275
+       ]
+      },
+      {
+       "name": "push_up",
+       "source": "ROSE-01",
+       "rect": [
+        49,
+        334,
+        706,
+        308
+       ]
+      },
+      {
+       "name": "sit_up",
+       "source": "ROSE-01",
+       "rect": [
+        801,
+        319,
+        661,
+        341
+       ]
+      },
+      {
+       "name": "sit_talk",
+       "source": "ROSE-01",
+       "rect": [
+        38,
+        662,
+        642,
+        343
+       ]
+      },
+      {
+       "name": "asleep_away",
+       "source": "ROSE-01",
+       "rect": [
+        775,
+        795,
+        719,
+        182
+       ]
+      }
+     ]
+    },
+    "alex_ai": {
+     "source_scales": {
+      "ALEX-01": 0.116
+     },
+     "height": 0,
+     "anchor": "bottom_center",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "hug_board"
+      ]
+     },
+     "fps": {
+      "idle": 1
+     },
+     "notes": "Charcoal hoodie. The backing reflected in the dark cloth is taken out, so it is a neutral grey.",
+     "frames": [
+      {
+       "name": "board_rest",
+       "source": "ALEX-01",
+       "rect": [
+        84,
+        11,
+        652,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "board_bottle",
+       "source": "ALEX-01",
+       "rect": [
+        825,
+        11,
+        612,
+        359
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sit_quiet",
+       "source": "ALEX-01",
+       "rect": [
+        79,
+        349,
+        609,
+        326
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sit_talk",
+       "source": "ALEX-01",
+       "rect": [
+        802,
+        349,
+        636,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hug_board",
+       "source": "ALEX-01",
+       "rect": [
+        123,
+        679,
+        434,
+        340
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "asleep",
+       "source": "ALEX-01",
+       "rect": [
+        774,
+        783,
+        666,
+        206
+       ],
+       "keep": "main"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": []
+}

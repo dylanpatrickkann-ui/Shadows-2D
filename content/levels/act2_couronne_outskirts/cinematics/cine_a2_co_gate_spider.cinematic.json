@@ -26,6 +26,10 @@
   "g": {
    "ref": "npc",
    "npc": "co_guard"
+  },
+  "spider": {
+   "ref": "npc",
+   "npc": "co_spider"
   }
  },
  "poses": {
@@ -47,13 +51,6 @@
    "atlas": "gretta_axe",
    "frames": [
     "gretta_axe__ready1"
-   ],
-   "shadow": true
-  },
-  "tulio_advance": {
-   "atlas": "tulio",
-   "frames": [
-    "tulio__advance"
    ],
    "shadow": true
   },
@@ -94,13 +91,6 @@
    "atlas": "tulio",
    "frames": [
     "tulio__demand"
-   ],
-   "shadow": true
-  },
-  "tulio_recoil": {
-   "atlas": "tulio",
-   "frames": [
-    "tulio__recoil"
    ],
    "shadow": true
   },
@@ -181,14 +171,110 @@
     "tulio__talk2"
    ],
    "shadow": true
+  },
+  "sp_down": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__descend"
+   ],
+   "shadow": true
+  },
+  "sp_side": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__side"
+   ],
+   "shadow": true
+  },
+  "sp_front": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__front"
+   ],
+   "shadow": true
+  },
+  "sp_hit": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__hit0"
+   ],
+   "shadow": true
+  },
+  "sp_squeal": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__squeal"
+   ],
+   "shadow": true
+  },
+  "sp_gut": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__hit2"
+   ],
+   "shadow": true
+  },
+  "sp_fall": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__collapse"
+   ],
+   "shadow": true
+  },
+  "sp_reach": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__reach"
+   ],
+   "shadow": true
+  },
+  "sp_grasp": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__grasp"
+   ],
+   "shadow": true
+  },
+  "sp_last": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__hit1"
+   ],
+   "shadow": true
+  },
+  "sp_dead": {
+   "atlas": "spider_horror",
+   "frames": [
+    "spider_horror__dead"
+   ],
+   "shadow": true
+  },
+  "tulio_wind": {
+   "atlas": "tulio_duel",
+   "frames": [
+    "tulio_duel__wind_release"
+   ],
+   "shadow": true
+  },
+  "tulio_struck": {
+   "atlas": "tulio_duel",
+   "frames": [
+    "tulio_duel__struck"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
+   "hide": {
+    "actor": "spider"
+   }
+  },
+  {
    "place": {
     "actor": "sophetia",
-    "x": 420,
-    "y": 300,
+    "x": 329.7,
+    "y": 288.4,
     "face": "right"
    }
   },
@@ -201,8 +287,8 @@
   {
    "place": {
     "actor": "tulio",
-    "x": 900,
-    "y": 290,
+    "x": 706.5,
+    "y": 280.4,
     "face": "left"
    }
   },
@@ -215,8 +301,8 @@
   {
    "place": {
     "actor": "gretta",
-    "x": 840,
-    "y": 298,
+    "x": 659.4,
+    "y": 286.8,
     "face": "left"
    }
   },
@@ -229,8 +315,8 @@
   {
    "place": {
     "actor": "w",
-    "x": 990,
-    "y": 306,
+    "x": 777.1,
+    "y": 293.2,
     "face": "left"
    }
   },
@@ -241,8 +327,8 @@
   },
   {
    "shot": {
-    "x": 640,
-    "y": 200,
+    "x": 502.4,
+    "y": 208.4,
     "h": 60,
     "zoom": 1.4,
     "frame_y": 0.4,
@@ -250,43 +336,18 @@
    }
   },
   {
-   "prop": {
-    "id": "co_spider",
-    "visible": true
+   "place": {
+    "actor": "spider",
+    "x": 478.9,
+    "y": 240.4,
+    "h": 190,
+    "face": "right",
+    "pose": "sp_down"
    }
   },
   {
-   "prop": {
-    "id": "co_spider_face",
-    "visible": true
-   }
-  },
-  {
-   "prop_move": {
-    "id": "co_spider",
-    "from": {
-     "x": 600,
-     "y": 236,
-     "h": 150
-    },
-    "x": 680,
-    "y": 262,
-    "h": 0,
-    "t": 2
-   }
-  },
-  {
-   "prop_move": {
-    "id": "co_spider_face",
-    "from": {
-     "x": 600,
-     "y": 237,
-     "h": 172
-    },
-    "x": 684,
-    "y": 263,
-    "h": 22,
-    "t": 2
+   "show": {
+    "actor": "spider"
    }
   },
   {
@@ -296,15 +357,43 @@
    }
   },
   {
-   "hold": 1.6
+   "move": {
+    "actor": "spider",
+    "x": 526.0,
+    "y": 258.0,
+    "t": 1.36,
+    "ease": "smooth",
+    "h": 0
+   }
+  },
+  {
+   "pose": {
+    "actor": "spider",
+    "pose": "sp_front"
+   }
+  },
+  {
+   "shake": {
+    "amp": 6,
+    "t": 0.4
+   }
+  },
+  {
+   "hold": 1.3
   }
  ],
  "cues": {
   "n02": [
    {
+    "pose": {
+     "actor": "spider",
+     "pose": "sp_side"
+    }
+   },
+   {
     "shot": {
-     "x": 780,
-     "y": 262,
+     "x": 612.3,
+     "y": 258.0,
      "h": 46,
      "zoom": 1.7,
      "frame_y": 0.4,
@@ -314,7 +403,7 @@
    {
     "pose": {
      "actor": "tulio",
-     "pose": "tulio_advance"
+     "pose": "tulio_wind"
     }
    },
    {
@@ -325,18 +414,18 @@
    {
     "beam": {
      "from": {
-      "x": 880,
-      "y": 290,
+      "x": 690.8,
+      "y": 280.4,
       "h": 46
      },
      "to": {
-      "x": 700,
-      "y": 264,
+      "x": 549.5,
+      "y": 259.6,
       "h": 60
      },
      "sweep": {
-      "x": 700,
-      "y": 264,
+      "x": 549.5,
+      "y": 259.6,
       "h": 20
      },
      "t": 0.35,
@@ -360,6 +449,12 @@
    },
    {
     "pose": {
+     "actor": "spider",
+     "pose": "sp_hit"
+    }
+   },
+   {
+    "pose": {
      "actor": "gretta",
      "pose": null
     }
@@ -377,8 +472,8 @@
    {
     "move": {
      "actor": "gretta",
-     "x": 880,
-     "y": 300,
+     "x": 690.8,
+     "y": 288.4,
      "t": 0.15,
      "ease": "linear",
      "face": "right"
@@ -408,6 +503,12 @@
    },
    {
     "hold": 0.3
+   },
+   {
+    "pose": {
+     "actor": "spider",
+     "pose": "sp_squeal"
+    }
    }
   ],
   "n03": [
@@ -429,9 +530,15 @@
   ],
   "n04": [
    {
+    "pose": {
+     "actor": "spider",
+     "pose": "sp_grasp"
+    }
+   },
+   {
     "shot": {
-     "x": 760,
-     "y": 270,
+     "x": 596.6,
+     "y": 264.4,
      "h": 44,
      "zoom": 1.8,
      "frame_y": 0.4,
@@ -457,9 +564,9 @@
    {
     "move": {
      "actor": "gretta",
-     "x": 770,
-     "y": 296,
-     "t": 0.65,
+     "x": 604.5,
+     "y": 285.2,
+     "t": 0.52,
      "ease": "linear",
      "face": "left"
     }
@@ -483,9 +590,9 @@
    {
     "move": {
      "actor": "gretta",
-     "x": 706,
-     "y": 298,
-     "t": 0.5,
+     "x": 554.2,
+     "y": 286.8,
+     "t": 0.4,
      "ease": "linear",
      "face": "left"
     }
@@ -504,8 +611,8 @@
    {
     "motes": {
      "at": {
-      "x": 700,
-      "y": 280,
+      "x": 549.5,
+      "y": 272.4,
       "h": 20
      },
      "n": 18,
@@ -520,30 +627,24 @@
     }
    },
    {
+    "pose": {
+     "actor": "spider",
+     "pose": "sp_gut"
+    }
+   },
+   {
     "hold": 0.5
-   },
-   {
-    "prop_move": {
-     "id": "co_spider",
-     "x": 660,
-     "y": 284,
-     "h": -6,
-     "t": 0.6
-    }
-   },
-   {
-    "prop_move": {
-     "id": "co_spider_face",
-     "x": 672,
-     "y": 285,
-     "h": 8,
-     "t": 0.6
-    }
    },
    {
     "pose": {
      "actor": "gretta",
      "pose": "gretta_slide5"
+    }
+   },
+   {
+    "pose": {
+     "actor": "spider",
+     "pose": "sp_fall"
     }
    },
    {
@@ -568,8 +669,8 @@
    {
     "move": {
      "actor": "gretta",
-     "x": 800,
-     "y": 302,
+     "x": 628.0,
+     "y": 290.0,
      "t": 0.25,
      "ease": "linear",
      "face": "right"
@@ -621,9 +722,9 @@
    {
     "move": {
      "actor": "w",
-     "x": 850,
-     "y": 306,
-     "t": 0.93,
+     "x": 667.2,
+     "y": 293.2,
+     "t": 0.74,
      "ease": "linear",
      "face": "left"
     }
@@ -671,8 +772,8 @@
   "n09": [
    {
     "shot": {
-     "x": 760,
-     "y": 268,
+     "x": 596.6,
+     "y": 262.8,
      "h": 44,
      "zoom": 1.8,
      "frame_y": 0.4,
@@ -685,6 +786,12 @@
   ],
   "n10": [
    {
+    "pose": {
+     "actor": "spider",
+     "pose": "sp_reach"
+    }
+   },
+   {
     "sfx": {
      "id": "dark_cast"
     }
@@ -692,13 +799,13 @@
    {
     "beam": {
      "from": {
-      "x": 676,
-      "y": 285,
-      "h": 24
+      "x": 571.5,
+      "y": 276.4,
+      "h": 30
      },
      "to": {
-      "x": 850,
-      "y": 306,
+      "x": 667.2,
+      "y": 293.2,
       "h": 40
      },
      "t": 0.5,
@@ -710,7 +817,7 @@
    {
     "pose": {
      "actor": "tulio",
-     "pose": "tulio_advance"
+     "pose": "tulio_wind"
     }
    },
    {
@@ -746,7 +853,7 @@
    {
     "pose": {
      "actor": "tulio",
-     "pose": "tulio_recoil"
+     "pose": "tulio_struck"
     }
    },
    {
@@ -757,13 +864,13 @@
    {
     "beam": {
      "from": {
-      "x": 676,
-      "y": 285,
-      "h": 24
+      "x": 571.5,
+      "y": 276.4,
+      "h": 30
      },
      "to": {
-      "x": 788,
-      "y": 300,
+      "x": 618.6,
+      "y": 288.4,
       "h": 36
      },
      "t": 0.6,
@@ -775,19 +882,19 @@
    {
     "pose": {
      "actor": "tulio",
-     "pose": "tulio_advance"
+     "pose": "tulio_wind"
     }
    },
    {
     "beam": {
      "from": {
-      "x": 784,
-      "y": 304,
+      "x": 615.4,
+      "y": 291.6,
       "h": 0
      },
      "to": {
-      "x": 780,
-      "y": 304,
+      "x": 612.3,
+      "y": 291.6,
       "h": 80
      },
      "t": 0.9,
@@ -835,9 +942,9 @@
    {
     "move": {
      "actor": "gretta",
-     "x": 720,
-     "y": 296,
-     "t": 0.33,
+     "x": 593.5,
+     "y": 285.2,
+     "t": 0.2,
      "ease": "linear",
      "face": "left"
     }
@@ -867,25 +974,31 @@
     }
    },
    {
+    "pose": {
+     "actor": "spider",
+     "pose": "sp_last"
+    }
+   },
+   {
     "shake": {
      "amp": 7,
      "t": 0.5
     }
    },
    {
-    "prop": {
-     "id": "co_spider_face",
-     "visible": false
-    }
+    "hold": 0.4
    },
    {
-    "hold": 0.4
+    "pose": {
+     "actor": "spider",
+     "pose": "sp_dead"
+    }
    },
    {
     "motes": {
      "at": {
-      "x": 660,
-      "y": 284,
+      "x": 518.1,
+      "y": 275.6,
       "h": 14
      },
      "n": 22,
@@ -896,12 +1009,6 @@
    },
    {
     "hold": 0.6
-   },
-   {
-    "prop": {
-     "id": "co_spider",
-     "visible": false
-    }
    },
    {
     "hold": 0.6
@@ -932,9 +1039,9 @@
    {
     "move": {
      "actor": "gretta",
-     "x": 800,
-     "y": 300,
-     "t": 1.33,
+     "x": 628.0,
+     "y": 288.4,
+     "t": 1.06,
      "ease": "linear",
      "face": "right"
     }
@@ -980,9 +1087,9 @@
    {
     "move": {
      "actor": "tulio",
-     "x": 868,
-     "y": 294,
-     "t": 0.46,
+     "x": 681.4,
+     "y": 283.6,
+     "t": 0.37,
      "ease": "linear",
      "face": "left"
     }

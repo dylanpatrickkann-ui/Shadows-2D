@@ -59,6 +59,34 @@
     "gretta__hand_on_heart"
    ],
    "shadow": true
+  },
+  "pastor_read": {
+   "atlas": "couronne_pastor",
+   "frames": [
+    "couronne_pastor__read"
+   ],
+   "shadow": true
+  },
+  "pastor_explain": {
+   "atlas": "couronne_pastor",
+   "frames": [
+    "couronne_pastor__explain"
+   ],
+   "shadow": true
+  },
+  "pastor_point": {
+   "atlas": "couronne_pastor",
+   "frames": [
+    "couronne_pastor__point"
+   ],
+   "shadow": true
+  },
+  "pastor_pray": {
+   "atlas": "couronne_pastor",
+   "frames": [
+    "couronne_pastor__pray"
+   ],
+   "shadow": true
   }
  },
  "intro": [
@@ -66,6 +94,12 @@
    "fade": {
     "to": 1,
     "duration": 0
+   }
+  },
+  {
+   "pose": {
+    "actor": "pastor",
+    "pose": "pastor_pray"
    }
   },
   {
@@ -122,6 +156,12 @@
      "actor": "gretta",
      "pose": null
     }
+   },
+   {
+    "pose": {
+     "actor": "pastor",
+     "pose": "pastor_read"
+    }
    }
   ],
   "penned": [
@@ -155,6 +195,12 @@
     "pose": {
      "actor": "gretta",
      "pose": "gretta_neutral"
+    }
+   },
+   {
+    "pose": {
+     "actor": "pastor",
+     "pose": "pastor_explain"
     }
    }
   ],
@@ -193,9 +239,21 @@
      "actor": "gretta",
      "pose": "gretta_arms_crossed"
     }
+   },
+   {
+    "pose": {
+     "actor": "pastor",
+     "pose": null
+    }
    }
   ],
   "rest": [
+   {
+    "pose": {
+     "actor": "pastor",
+     "pose": "pastor_point"
+    }
+   },
    {
     "focus": {
      "actor": "gretta",
