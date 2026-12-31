@@ -1,0 +1,161 @@
+{
+ "format": "shadows2d.costume/1",
+ "id": "case_default",
+ "character": "case",
+ "name": "Case: open coat, unkempt uniform (default)",
+ "default": true,
+ "role": "npc",
+ "sheet": {
+  "kind": "cast",
+  "atlas": "case_cast",
+  "actor": "case"
+ },
+ "legacy": {
+  "actors": [
+   "case"
+  ]
+ },
+ "dimensions": {
+  "height": 68
+ },
+ "anchors": {
+  "feet": [
+   0,
+   0
+  ]
+ },
+ "held_objects": [
+  "case_part_held",
+  "case_radio_held",
+  "case_sensor_head_held"
+ ],
+ "poses": [
+  "standing",
+  "walking",
+  "running",
+  "seated on the ground",
+  "seated on a crate",
+  "kneeling",
+  "crouched"
+ ],
+ "animations": {
+  "offer": {
+   "frames": [
+    {
+     "f": "case__talk_palm",
+     "anchors": {
+      "hand_r": [
+       18,
+       -50
+      ]
+     }
+    }
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "inspect_part": {
+   "frames": [
+    {
+     "f": "case__stand_inspect",
+     "anchors": {
+      "hand_r": [
+       12.6,
+       -61
+      ]
+     }
+    }
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "inspect_part_seated": {
+   "frames": [
+    {
+     "f": "case__crossleg_inspect",
+     "anchors": {
+      "hand_r": [
+       11.8,
+       -33.6
+      ]
+     }
+    }
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "work_part_seated": {
+   "frames": [
+    {
+     "f": "case__bench_tinker",
+     "anchors": {
+      "hand_r": [
+       3.5,
+       -33
+      ]
+     }
+    }
+   ],
+   "fps": 1,
+   "loop": true
+  },
+  "work_part_kneeling": {
+   "frames": [
+    {
+     "f": "case__kneel_adjust",
+     "anchors": {
+      "hand_r": [
+       12.2,
+       -18
+      ]
+     }
+    }
+   ],
+   "fps": 1,
+   "loop": true
+  }
+ },
+ "fallback": {
+  "missing_animation": "idle"
+ },
+ "portraits": {
+  "set": "case",
+  "fallback": "character_default"
+ },
+ "actions": {
+  "talk": "talk",
+  "sit": "sit",
+  "kneel": "tinker_kneel",
+  "gesture": "activate",
+  "use_item": "tinker_stand",
+  "inspect": {
+   "anim": "inspect_part",
+   "prop": "case_part_held"
+  },
+  "examine_object": {
+   "anim": "inspect_part_seated",
+   "prop": "case_part_held"
+  }
+ },
+ "availability": {
+  "levels": [
+   "act2_e1_first_camp",
+   "act2_e2_ostet",
+   "act2_e3_hopes_crossing",
+   "act2_e4_fourth_camp",
+   "act2_e5_veyrac"
+  ]
+ },
+ "art": {
+  "status": "integrated 2026-12-30, author review pending",
+  "request": "art/requests/act2r_case_2026_12_30.board_atlas.json",
+  "atlas_meta": [
+   "case_cast.case"
+  ],
+  "visual_debt": [
+   "the walk shows one arm swing in both halves",
+   "height is a guess"
+  ],
+  "lifecycle": "design/rules/character-art-lifecycle.md"
+ }
+}

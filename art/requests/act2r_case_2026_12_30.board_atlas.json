@@ -1,0 +1,1167 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "case",
+ "density": 4,
+ "library": "art/sheets/act2_case_drones/case",
+ "_notes": "CASE-05 goes to art/sheets/case/portraits. Boards are matched by the size of the head; seated and kneeling drawings are drawn larger on their boards and carry a factor.",
+ "sources": {
+  "CASE-01": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/case/CASE-01.png",
+   "sha256": "f729d5c7a2174e485dc82c4fe9fd8205fb2dc638991f715f87a8a82c3f446b34",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "CASE-02": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/case/CASE-02.png",
+   "sha256": "af5bfea84336ebe360e260e4bb343ed3afd66f7ad11fe8a5a570d5a3efe2a911",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "CASE-03": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/case/CASE-03.png",
+   "sha256": "6a5d4bd35b7ff99416784cedd37778cec2af73d4258ea285c512b4e1eba77399",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "CASE-04": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/case/CASE-04.png",
+   "sha256": "6b7d7725c6d1930962fa49a1018467fb0c864f0baaac9b4c46375b61f665288c",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "CASE-06": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/case/CASE-06.png",
+   "sha256": "708b6bff8144109745ea4327e71c299cb70f8548dc72f335b83a43b8e9b5f98f",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "CASE-07": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/case/CASE-07.png",
+   "sha256": "e7e07ebc8a784706b2263a27786aad2259cf8f8d07f12d810e64643a9767d9d0",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "CASE-08": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/case/CASE-08.png",
+   "sha256": "f58820b0a61742824a2141ac18c5ea2b8017e00fc05893773bfe2fe9f0631945",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "case_cast",
+   "atlas": "art/atlases/prototype/case_cast_atlas.webp",
+   "meta_id": "case_cast",
+   "cell": [
+    84,
+    76
+   ],
+   "anchor": [
+    42.0,
+    72
+   ],
+   "density": 5,
+   "cols": 9,
+   "lazy_levels": [],
+   "notes": "Case, technopath (CH-041).",
+   "characters": {
+    "case": {
+     "source_scales": {
+      "CASE-01": 0.1417,
+      "CASE-02": 0.2186,
+      "CASE-03": 0.2125,
+      "CASE-04": 0.2152,
+      "CASE-06": 0.178,
+      "CASE-07": 0.216
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle1",
+       "idle2",
+       "idle3"
+      ],
+      "talk": [
+       "talk_palm",
+       "listen_pockets"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk5",
+       "walk6",
+       "walk4",
+       "walk1",
+       "walk5",
+       "walk2"
+      ],
+      "run": [
+       "run0",
+       "run1",
+       "run2",
+       "run3",
+       "run4",
+       "run5",
+       "run6",
+       "run7"
+      ],
+      "tinker_sit": [
+       "crossleg_tinker",
+       "crossleg_tinker",
+       "crossleg_tinker",
+       "crossleg_tinker",
+       "crossleg_tinker",
+       "crossleg_inspect",
+       "crossleg_inspect"
+      ],
+      "tinker_sit_talk": [
+       "crossleg_talk",
+       "crossleg_idle"
+      ],
+      "sit": [
+       "crossleg_idle"
+      ],
+      "sit_talk": [
+       "crossleg_talk",
+       "crossleg_idle"
+      ],
+      "tinker_kneel": [
+       "kneel_tinker",
+       "kneel_tinker",
+       "kneel_tinker",
+       "kneel_adjust",
+       "kneel_adjust",
+       "kneel_adjust"
+      ],
+      "tinker_kneel_talk": [
+       "kneel_look_up"
+      ],
+      "tinker_bench": [
+       "bench_tinker",
+       "bench_tinker",
+       "bench_tinker",
+       "bench_tinker",
+       "bench_tinker",
+       "bench_tinker",
+       "bench_sit",
+       "bench_sit"
+      ],
+      "tinker_bench_talk": [
+       "bench_sit"
+      ],
+      "tinker_stand": [
+       "stand_workbench",
+       "stand_workbench",
+       "stand_workbench",
+       "stand_workbench",
+       "stand_workbench",
+       "stand_inspect",
+       "stand_inspect"
+      ],
+      "tinker_stand_talk": [
+       "talk_palm",
+       "listen_pockets"
+      ],
+      "remote": [
+       "remote_idle",
+       "remote_idle",
+       "remote_distant",
+       "remote_distant",
+       "remote_distant",
+       "remote_look_up",
+       "remote_look_up",
+       "remote_look_up",
+       "remote_refocus",
+       "remote_refocus"
+      ],
+      "remote_talk": [
+       "remote_refocus",
+       "listen_pockets"
+      ],
+      "remote_sit": [
+       "seated_remote",
+       "seated_remote",
+       "seated_remote",
+       "seated_remote",
+       "seated_remote",
+       "seated_control",
+       "seated_control"
+      ],
+      "remote_sit_talk": [
+       "crossleg_talk",
+       "crossleg_idle"
+      ],
+      "activate": [
+       "stand_align",
+       "stand_align",
+       "stand_align",
+       "stand_activate",
+       "stand_activate"
+      ],
+      "activate_talk": [
+       "talk_palm",
+       "listen_pockets"
+      ],
+      "snap": [
+       "snap_prepare",
+       "snap_release"
+      ],
+      "snap_idle": [
+       "remote_refocus",
+       "remote_refocus",
+       "remote_refocus",
+       "remote_refocus",
+       "remote_refocus",
+       "snap_prepare",
+       "snap_release",
+       "snap_release"
+      ],
+      "snap_idle_talk": [
+       "talk_palm",
+       "listen_pockets"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "talk": 1,
+      "walk": 8,
+      "run": 12,
+      "tinker_sit": 1.4,
+      "tinker_sit_talk": 1,
+      "sit": 1,
+      "sit_talk": 1,
+      "tinker_kneel": 1.4,
+      "tinker_kneel_talk": 1,
+      "tinker_bench": 1.4,
+      "tinker_bench_talk": 1,
+      "tinker_stand": 1.4,
+      "tinker_stand_talk": 1,
+      "remote": 1,
+      "remote_talk": 1,
+      "remote_sit": 1,
+      "remote_sit_talk": 1,
+      "activate": 1,
+      "activate_talk": 1,
+      "snap": 4,
+      "snap_idle": 2,
+      "snap_idle_talk": 1
+     },
+     "hold_last": [
+      "snap"
+     ],
+     "notes": "Case. Height as Evan (68 px) is a guess: no source gives one. Tools, radio, parts, scans and sparks are never in the drawing. The walk uses 7 of 8 drawings in another order (walk3 repeats walk0); both halves show the same arm forward.",
+     "frames": [
+      {
+       "name": "front",
+       "source": "CASE-01",
+       "rect": [
+        208,
+        13,
+        148,
+        480
+       ]
+      },
+      {
+       "name": "front_3q",
+       "source": "CASE-01",
+       "rect": [
+        689,
+        13,
+        137,
+        482
+       ]
+      },
+      {
+       "name": "side",
+       "source": "CASE-01",
+       "rect": [
+        1197,
+        14,
+        91,
+        480
+       ]
+      },
+      {
+       "name": "back",
+       "source": "CASE-01",
+       "rect": [
+        204,
+        524,
+        149,
+        485
+       ]
+      },
+      {
+       "name": "back_3q",
+       "source": "CASE-01",
+       "rect": [
+        693,
+        524,
+        129,
+        485
+       ]
+      },
+      {
+       "name": "smirk",
+       "source": "CASE-01",
+       "rect": [
+        1152,
+        524,
+        145,
+        486
+       ]
+      },
+      {
+       "name": "idle0",
+       "source": "CASE-02",
+       "rect": [
+        150,
+        14,
+        98,
+        311
+       ]
+      },
+      {
+       "name": "idle1",
+       "source": "CASE-02",
+       "rect": [
+        505,
+        14,
+        96,
+        311
+       ]
+      },
+      {
+       "name": "idle2",
+       "source": "CASE-02",
+       "rect": [
+        890,
+        15,
+        98,
+        310
+       ]
+      },
+      {
+       "name": "idle3",
+       "source": "CASE-02",
+       "rect": [
+        1272,
+        15,
+        96,
+        310
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "CASE-02",
+       "rect": [
+        88,
+        355,
+        217,
+        308
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "CASE-02",
+       "rect": [
+        465,
+        354,
+        167,
+        309
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "CASE-02",
+       "rect": [
+        879,
+        352,
+        111,
+        311
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "CASE-02",
+       "rect": [
+        1229,
+        352,
+        211,
+        309
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "CASE-02",
+       "rect": [
+        87,
+        692,
+        216,
+        312
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "CASE-02",
+       "rect": [
+        476,
+        694,
+        145,
+        309
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk6",
+       "source": "CASE-02",
+       "rect": [
+        884,
+        694,
+        123,
+        310
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "walk7",
+       "source": "CASE-02",
+       "rect": [
+        1221,
+        693,
+        220,
+        311
+       ],
+       "anchor": "hip"
+      },
+      {
+       "name": "run0",
+       "source": "CASE-03",
+       "rect": [
+        63,
+        16,
+        272,
+        312
+       ],
+       "scale": 0.95,
+       "anchor": "hip"
+      },
+      {
+       "name": "run1",
+       "source": "CASE-03",
+       "rect": [
+        467,
+        20,
+        202,
+        307
+       ],
+       "scale": 0.95,
+       "anchor": "hip"
+      },
+      {
+       "name": "run2",
+       "source": "CASE-03",
+       "rect": [
+        855,
+        20,
+        190,
+        305
+       ],
+       "scale": 0.95,
+       "anchor": "hip"
+      },
+      {
+       "name": "run3",
+       "source": "CASE-03",
+       "rect": [
+        1217,
+        13,
+        237,
+        296
+       ],
+       "scale": 0.95,
+       "anchor": "hip",
+       "lift": 2.5
+      },
+      {
+       "name": "run4",
+       "source": "CASE-03",
+       "rect": [
+        58,
+        358,
+        282,
+        312
+       ],
+       "scale": 0.95,
+       "anchor": "hip"
+      },
+      {
+       "name": "run5",
+       "source": "CASE-03",
+       "rect": [
+        478,
+        363,
+        184,
+        305
+       ],
+       "scale": 0.95,
+       "anchor": "hip"
+      },
+      {
+       "name": "run6",
+       "source": "CASE-03",
+       "rect": [
+        856,
+        361,
+        191,
+        306
+       ],
+       "scale": 0.95,
+       "anchor": "hip"
+      },
+      {
+       "name": "run7",
+       "source": "CASE-03",
+       "rect": [
+        1194,
+        351,
+        251,
+        301
+       ],
+       "scale": 0.95,
+       "anchor": "hip",
+       "lift": 2.5
+      },
+      {
+       "name": "run_start",
+       "source": "CASE-03",
+       "rect": [
+        39,
+        716,
+        259,
+        289
+       ],
+       "scale": 0.95,
+       "anchor": "hip"
+      },
+      {
+       "name": "brake",
+       "source": "CASE-03",
+       "rect": [
+        436,
+        713,
+        268,
+        291
+       ]
+      },
+      {
+       "name": "sidestep",
+       "source": "CASE-03",
+       "rect": [
+        826,
+        732,
+        284,
+        272
+       ]
+      },
+      {
+       "name": "recover_stand",
+       "source": "CASE-03",
+       "rect": [
+        1270,
+        689,
+        131,
+        320
+       ]
+      },
+      {
+       "name": "listen_pockets",
+       "source": "CASE-04",
+       "rect": [
+        157,
+        14,
+        103,
+        315
+       ]
+      },
+      {
+       "name": "arms_folded",
+       "source": "CASE-04",
+       "rect": [
+        514,
+        14,
+        100,
+        315
+       ]
+      },
+      {
+       "name": "talk_palm",
+       "source": "CASE-04",
+       "rect": [
+        885,
+        14,
+        164,
+        315
+       ]
+      },
+      {
+       "name": "shrug",
+       "source": "CASE-04",
+       "rect": [
+        1245,
+        14,
+        189,
+        315
+       ]
+      },
+      {
+       "name": "chuckle",
+       "source": "CASE-04",
+       "rect": [
+        146,
+        353,
+        115,
+        317
+       ]
+      },
+      {
+       "name": "explain",
+       "source": "CASE-04",
+       "rect": [
+        502,
+        353,
+        182,
+        317
+       ]
+      },
+      {
+       "name": "scratch_head",
+       "source": "CASE-04",
+       "rect": [
+        884,
+        353,
+        132,
+        317
+       ]
+      },
+      {
+       "name": "complain",
+       "source": "CASE-04",
+       "rect": [
+        1262,
+        353,
+        170,
+        317
+       ]
+      },
+      {
+       "name": "hand_hip",
+       "source": "CASE-04",
+       "rect": [
+        133,
+        694,
+        128,
+        318
+       ]
+      },
+      {
+       "name": "advice_finger",
+       "source": "CASE-04",
+       "rect": [
+        503,
+        694,
+        124,
+        318
+       ]
+      },
+      {
+       "name": "think",
+       "source": "CASE-04",
+       "rect": [
+        894,
+        694,
+        103,
+        318
+       ]
+      },
+      {
+       "name": "friendly_smile",
+       "source": "CASE-04",
+       "rect": [
+        1269,
+        694,
+        113,
+        318
+       ]
+      },
+      {
+       "name": "crossleg_idle",
+       "source": "CASE-06",
+       "rect": [
+        82,
+        22,
+        254,
+        265
+       ],
+       "scale": 0.93,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "crossleg_tinker",
+       "source": "CASE-06",
+       "rect": [
+        440,
+        49,
+        263,
+        234
+       ],
+       "scale": 0.93,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "crossleg_inspect",
+       "source": "CASE-06",
+       "rect": [
+        818,
+        23,
+        258,
+        261
+       ],
+       "scale": 0.93,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "crossleg_talk",
+       "source": "CASE-06",
+       "rect": [
+        1190,
+        24,
+        262,
+        259
+       ],
+       "scale": 0.93,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "crouch",
+       "source": "CASE-06",
+       "rect": [
+        91,
+        338,
+        210,
+        260
+       ],
+       "scale": 0.93
+      },
+      {
+       "name": "kneel_tinker",
+       "source": "CASE-06",
+       "rect": [
+        441,
+        347,
+        262,
+        260
+       ],
+       "scale": 0.93
+      },
+      {
+       "name": "kneel_adjust",
+       "source": "CASE-06",
+       "rect": [
+        821,
+        347,
+        239,
+        257
+       ],
+       "scale": 0.93
+      },
+      {
+       "name": "kneel_look_up",
+       "source": "CASE-06",
+       "rect": [
+        1210,
+        326,
+        217,
+        276
+       ],
+       "scale": 0.93
+      },
+      {
+       "name": "bench_sit",
+       "source": "CASE-06",
+       "rect": [
+        122,
+        645,
+        199,
+        362
+       ],
+       "scale": 0.97
+      },
+      {
+       "name": "bench_tinker",
+       "source": "CASE-06",
+       "rect": [
+        462,
+        677,
+        229,
+        329
+       ],
+       "scale": 0.97
+      },
+      {
+       "name": "stand_workbench",
+       "source": "CASE-06",
+       "rect": [
+        852,
+        633,
+        188,
+        378
+       ]
+      },
+      {
+       "name": "stand_inspect",
+       "source": "CASE-06",
+       "rect": [
+        1230,
+        623,
+        165,
+        388
+       ]
+      },
+      {
+       "name": "remote_idle",
+       "source": "CASE-07",
+       "rect": [
+        164,
+        15,
+        100,
+        313
+       ]
+      },
+      {
+       "name": "remote_distant",
+       "source": "CASE-07",
+       "rect": [
+        540,
+        16,
+        100,
+        312
+       ]
+      },
+      {
+       "name": "remote_look_up",
+       "source": "CASE-07",
+       "rect": [
+        916,
+        16,
+        101,
+        312
+       ]
+      },
+      {
+       "name": "remote_refocus",
+       "source": "CASE-07",
+       "rect": [
+        1284,
+        15,
+        100,
+        313
+       ]
+      },
+      {
+       "name": "small_gesture",
+       "source": "CASE-07",
+       "rect": [
+        158,
+        350,
+        104,
+        319
+       ],
+       "scale": 0.985
+      },
+      {
+       "name": "snap_prepare",
+       "source": "CASE-07",
+       "rect": [
+        529,
+        350,
+        111,
+        319
+       ],
+       "scale": 0.985
+      },
+      {
+       "name": "snap_release",
+       "source": "CASE-07",
+       "rect": [
+        907,
+        350,
+        121,
+        320
+       ],
+       "scale": 0.985
+      },
+      {
+       "name": "finger_flick",
+       "source": "CASE-07",
+       "rect": [
+        1276,
+        350,
+        142,
+        320
+       ],
+       "scale": 0.985
+      },
+      {
+       "name": "seated_remote",
+       "source": "CASE-07",
+       "rect": [
+        88,
+        759,
+        244,
+        242
+       ],
+       "scale": 0.86,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "seated_control",
+       "source": "CASE-07",
+       "rect": [
+        460,
+        768,
+        244,
+        233
+       ],
+       "scale": 0.86,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "stand_activate",
+       "source": "CASE-07",
+       "rect": [
+        895,
+        689,
+        151,
+        321
+       ],
+       "scale": 0.985
+      },
+      {
+       "name": "stand_align",
+       "source": "CASE-07",
+       "rect": [
+        1263,
+        690,
+        137,
+        320
+       ],
+       "scale": 0.985
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "case_ritual_cast",
+   "atlas": "art/atlases/prototype/case_ritual_cast_atlas.webp",
+   "meta_id": "case_ritual_cast",
+   "cell": [
+    84,
+    76
+   ],
+   "anchor": [
+    42.0,
+    72
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Case in the later conjuration. Reserved: no scene yet.",
+   "characters": {
+    "case_ritual": {
+     "source_scales": {
+      "CASE-08": 0.216
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "ritual_idle"
+      ],
+      "ritual": [
+       "ritual_palm",
+       "ritual_focus"
+      ],
+      "overload": [
+       "overload_temple",
+       "overload_both_temples",
+       "overload_stagger",
+       "overload_kneel"
+      ],
+      "recover": [
+       "recover_ground",
+       "recover_kneel",
+       "recover_temple",
+       "recover_exhausted"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "ritual": 1,
+      "overload": 3,
+      "recover": 1.5
+     },
+     "hold_last": [
+      "overload",
+      "recover"
+     ],
+     "notes": "Same scale as `case`. Magick, light and sparks are drawn by the game.",
+     "frames": [
+      {
+       "name": "ritual_idle",
+       "source": "CASE-08",
+       "rect": [
+        162,
+        15,
+        103,
+        313
+       ]
+      },
+      {
+       "name": "ritual_palm",
+       "source": "CASE-08",
+       "rect": [
+        532,
+        16,
+        153,
+        311
+       ]
+      },
+      {
+       "name": "ritual_focus",
+       "source": "CASE-08",
+       "rect": [
+        909,
+        15,
+        136,
+        313
+       ]
+      },
+      {
+       "name": "ritual_alarm",
+       "source": "CASE-08",
+       "rect": [
+        1264,
+        14,
+        151,
+        314
+       ]
+      },
+      {
+       "name": "overload_temple",
+       "source": "CASE-08",
+       "rect": [
+        130,
+        351,
+        153,
+        317
+       ],
+       "scale": 0.985
+      },
+      {
+       "name": "overload_both_temples",
+       "source": "CASE-08",
+       "rect": [
+        513,
+        357,
+        129,
+        310
+       ],
+       "scale": 0.985
+      },
+      {
+       "name": "overload_stagger",
+       "source": "CASE-08",
+       "rect": [
+        858,
+        378,
+        177,
+        287
+       ],
+       "scale": 0.985
+      },
+      {
+       "name": "overload_kneel",
+       "source": "CASE-08",
+       "rect": [
+        1212,
+        429,
+        226,
+        225
+       ],
+       "scale": 0.97,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "recover_ground",
+       "source": "CASE-08",
+       "rect": [
+        69,
+        796,
+        225,
+        216
+       ],
+       "scale": 0.85,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "recover_kneel",
+       "source": "CASE-08",
+       "rect": [
+        481,
+        751,
+        182,
+        254
+       ],
+       "scale": 0.82,
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "recover_temple",
+       "source": "CASE-08",
+       "rect": [
+        881,
+        687,
+        128,
+        323
+       ],
+       "scale": 0.97
+      },
+      {
+       "name": "recover_exhausted",
+       "source": "CASE-08",
+       "rect": [
+        1266,
+        685,
+        106,
+        326
+       ],
+       "scale": 0.97
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

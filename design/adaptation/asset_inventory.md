@@ -38,7 +38,7 @@ Standards [A]: illustrated character standard (density 4, 112-px cells, feet at 
 | **Xeras** | Uniform | **E** illustrated (idle, walk, talk, orders, terminal, eight views) | Needs: shadow tide cast (still body, moving shadows), hatch burst, seated or standing debrief **V**. |
 | **Rainoc** | Black officer coat and cap, two sabres; sleeveless with bandoliers (Ch24) | blind walk (eyes closed), twin-sabre combo, parry flurry, knife throw, precog dodge (ghosted), leap strike, aura blades, kneel dying; ritual pose | **M** | Boss-grade package. Two outfits. |
 | **Mays** | Black coat | stick-drawing in dirt (crouch loop), ritual kneel, finger cut, barb lash, stand on dais, die (devoured) | **M** | |
-| **Case** | Open coat, ear studs | tinker crouch, drone control (eyes unfocused), snap-reassemble, ritual pose, lounge | **M** | Drones separate. |
+| **Case** | Open coat, ear studs | tinker crouch, drone control (eyes unfocused), snap-reassemble, ritual pose, lounge | **E** (`case_cast`; ritual in `case_ritual_cast`, no scene yet) | 2026-12-30, author's review of the staging pending. Drones separate. |
 | Darcy | Dress | **E** | Done. |
 | Tim | — | Code-drawn stand-in and `tim_atlas` **E** (TRACKER: "sheet needed, appearance to confirm") | Canon: greasy beard, glassy crimson eyes **V/M**. |
 | Gretta's Outriders (Oswald and 3–4 Chainers) | Valeport; horses | **M** | Can share a base with recolours **R**. |
@@ -86,7 +86,7 @@ Standards [A]: illustrated character standard (density 4, 112-px cells, feet at 
 | Steamworks machinery (forges, smelteries, Aether-arrays, workers and constructs) | **M** | Balcony plate. |
 | Tulio's ship (deck, cells, hold with rum kegs, steering wheel and column, boathouse) | **M** | Interior stealth set plus exterior. |
 | Rose's skiff airship (Ch7–8) | **M/R** | Reuse a generic small airship. |
-| Case's bird-like drones (6) and suicide drones | **M** | Small; animation loop **PG**. |
+| Case's bird-like drones (6) and suicide drones | **E** (`recon_drone_cast`, `case_drone_kit`; `attack_construct_cast` reserved) | 2026-12-30, author's review of the staging pending. Altitude, shadow, scans and sparks **PG**. |
 | Aether-ray turrets and **fire turrets** (bunker) | **M** | |
 | Warding engines (ring around the bunker) | **M** | |
 | Wall phone (brass keys) | **E?** (`interior_kit` phone; suitability unverified) | |
@@ -170,7 +170,8 @@ Standards [A]: illustrated character standard (density 4, 112-px cells, feet at 
 |---|---|
 | Evan, Alex, Emera, Rose (18), Sadem (4), Xeras (4), Chuck | **E** (portrait atlas packer exists) |
 | Sophetia | **S** (base sheet; portrait board?) → **M** if not included |
-| Tulio, Gretta, Veraken, Rainoc, Mays, Case, Ellis/Yarth (crow and man), Tim, Darcy | **M** (Darcy: check) |
+| Case (8) | **E** (2026-12-30) |
+| Tulio, Gretta, Veraken, Rainoc, Mays, Ellis/Yarth (crow and man), Tim, Darcy | **M** (Darcy: check) |
 | Minor Imperial speakers | Use generic or no portraits. |
 
 ## 8. Key cinematic compositions (dedicated framing [A presentation rule])
