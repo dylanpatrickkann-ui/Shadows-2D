@@ -110,7 +110,10 @@ Results on 2026-12-30, on the final tree:
 | `tests/pipeline/test_act2_prelude_art.py`, `test_act2_approved_art.py` | 10 and 7 OK |
 | `./shadows test` | 19 of 19 suites |
 | `tests/regression/harness.py run` (page; plays the prelude through) | OK |
-| `tests/perf/check_performance.py` | OK; most art in memory 367 MB of 400 (`act2_couronne_streets`, desktop) |
+| `tests/perf/check_performance.py` | OK on the working machine; most art in memory 367 MB of 400 (`act2_couronne_streets`, desktop). **Fails on GitHub**, see below |
 
 Four recorded fights were recorded again (`enc_act2_couronne_streets`, `_mist`, `_outskirts`, `enc_act2_e1_first_camp`), because start positions and prop lists changed: they prove that both engines agree now, not that the fights play as before.
 Not done: play by a person, macOS and Windows builds.
+
+**The failing check on GitHub** (`play`, "Performance budgets and leaks"; the browser page only): live canvases, limit 360 MB. `act2_couronne_streets` 394 (`main` failed before this change with 458), `act2_couronne_mist` 384 (`main` 336).
+The check reads the number without collecting garbage first. With a collection after every room the same levels hold 194 and 182 MB here, so the likely cause is dropped canvases not yet collected, not the artwork; this was not proved on GitHub's machine. The check and its limit were left alone.
