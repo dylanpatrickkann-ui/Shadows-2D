@@ -13,12 +13,58 @@
    "npc": "bw_mays"
   }
  },
- "poses": {},
+ "poses": {
+  "mays_wait": {
+   "atlas": "mays",
+   "frames": [
+    "mays__hands_behind"
+   ],
+   "shadow": true
+  },
+  "mays_kneel": {
+   "atlas": "mays",
+   "frames": [
+    "mays__kneel0"
+   ],
+   "shadow": true
+  },
+  "mays_draw": {
+   "atlas": "mays",
+   "frames": [
+    "mays__draw0",
+    "mays__draw1"
+   ],
+   "shadow": true,
+   "fps": 1.4,
+   "once": false
+  },
+  "mays_up": {
+   "atlas": "mays",
+   "frames": [
+    "mays__kneel_up"
+   ],
+   "shadow": true
+  }
+ },
  "intro": [
   {
    "fade": {
     "to": 1,
     "duration": 0
+   }
+  },
+  {
+   "pose": {
+    "actor": "mays",
+    "pose": "mays_wait"
+   }
+  },
+  {
+   "place": {
+    "actor": "mays",
+    "x": 552,
+    "y": 300,
+    "face": "right"
    }
   },
   {
@@ -75,6 +121,21 @@
    },
    {
     "hold": 1
+   },
+   {
+    "pose": {
+     "actor": "mays",
+     "pose": "mays_kneel"
+    }
+   },
+   {
+    "hold": 0.6
+   },
+   {
+    "pose": {
+     "actor": "mays",
+     "pose": "mays_draw"
+    }
    },
    {
     "strokes": {
@@ -541,6 +602,12 @@
   ]
  },
  "outro": [
+  {
+   "pose": {
+    "actor": "mays",
+    "pose": "mays_up"
+   }
+  },
   {
    "hold": 1.6
   },

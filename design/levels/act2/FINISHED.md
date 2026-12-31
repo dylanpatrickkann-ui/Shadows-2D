@@ -41,9 +41,9 @@ The rooms are still the first dressing from approved kits; the words are complet
 
 - The bandits' threats against the two are cut short on purpose; Alex reads their minds and the line "he paled at what they planned" says enough.
 - No gore: the red star flares, the screen goes dark, the leader is gone. The other six and he are fought as the approved encounter has it.
-- Couronne after the Mist is told over black until there is a picture of it.
+- Couronne after the Mist is a painted view since 2026-12-30.
 - **Not from the novel: drafts** ([DRAFT_LINES.md](DRAFT_LINES.md)): everything else in both regions, and all of S1. Every quest and conversation of the three regions is played on foot by the test.
-- Missing art besides the list below: Case (CH-041); Imperial soldiers and an acolyte with two chains (A12); bandits (A11); Rose kneeling by Alex; Evan sitting and drawing in the dirt.
+- Missing art besides the list below: Case (CH-041); an acolyte with two chains (A12); bandits (A11); Rose kneeling by Alex; Evan sitting and drawing in the dirt.
 
 ## What was decided on the way, and why
 Reversible, and listed so the author can object.
@@ -60,26 +60,15 @@ Reversible, and listed so the author can object.
 ## Missing art (a labelled box or stand-in is on screen until it exists)
 | What | Units | Request | Stand-in now |
 |---|---|---|---|
-| **Mays**: kneeling and drawing; a cut finger | 2.09, 2.13 | CH-040, PT-003 | A Haven warlock's coat |
-| **The Kindred creature**: descending, tongue, facing Evan, charging | 2.16 | none yet | Alex's approved shadow drawings, assembled (marked TEMPORARY) |
-| **Tulio's combat sheet**: rapier thrust, long lunge, wind blade, flourish, parry and riposte, gust retreat, hurt | 2.16 | CH-035 | His approved narrative drawings |
-| **The spider horror** (B11): infant's face, arms for fangs, acid | 2.17 | none yet | Shadow drawings, assembled (marked TEMPORARY) |
-| City guards with halberds: walk, strike, swing, kneel | 2.11, 2.17 | NPC-006 | Townsmen in scenes, code-drawn figures in the fight |
 | The Mist's creatures: crawler, skitterer | 2.17 | A13 | Code-drawn |
-| Pilgrims in brown robes, walking | 2.11 | none yet | Ardenne townspeople |
-| Rose asleep and sitting up in bed; Alex in bed with the board | 2.14 | none yet | Her collapse from Fang's Point |
-| Evan drawing in smoke, in street clothes; Evan with black tendrils at his back; crawling | 2.01, 2.07, 2.16 | none yet | A reaching pose; lines drawn in code |
-| Emera holding deck wood; Emera with the levitator chain (and the chain itself) | 2.01, 2.11 | none yet | Ordinary poses, a glint |
-| Veraken holding his boot knife | 2.15 | none yet | His "stop" pose |
-| The furrow under the city wall | 2.16 | none yet | Labelled box |
-| Alainne's inn room; Veraken's shack | 2.14, 2.15 | BG for each | Plank walls and floor of the ship's kit, approved furniture |
-| Couronne: crooked streets, docks, slums, courtyard, gate, all by night | 2.11, 2.15 to 2.17 | BG-050, BG-051, BG-052, KIT-004 | Settlement kit under night light; the approved harbour plate behind the docks |
-| Couronne from above by night; the ritual ruin; airships over the hills | 2.09, 2.12 | BG-051 for the ruin | The harbour plate; settlement ruins, the wilderness kit's fissure |
+| Couronne whole, from the hill above, by night | 2.09 | none yet | The harbour plate |
+| Airships over the hills | 2.12 | none yet | Not shown |
 | Archaic pistols | 2.07 | none yet | Drawn by code |
-| The pastor and the church; guards aiming | 2.04, 2.05 | none yet | Plain walls, townspeople |
+| Guards aiming | 2.05 | none yet | Standing guards |
 
 Filled 2026-12-29: Tulio, his crew, his ship and the port from the sea ([record](TULIO_SHIP_INTEGRATION.md)).
 Filled 2026-12-30: Yarth and his seal, Gretta and her axe, Rainoc, the debrief, Alex's chamber and the skatepark, the rescue, Alainne ([record](APPROVED_ART_INTEGRATION.md)).
+Filled 2026-12-30, second batch: Mays, Tulio's combat sheet, the Kindred creature, the spider, city guards, pilgrims, Rose asleep, Alex in bed, crawling and smoke, deck wood, the chain, the boot knife, the furrow, the inn, the shack, the church, the ritual ruin, Couronne by night ([record](PRELUDE_ART_INTEGRATION.md)).
 
 ## The author's answers, 2026-12-30
 1. **The eye glow** (2.08, E12) is dialogue only for now. No conspicuousness mechanic.

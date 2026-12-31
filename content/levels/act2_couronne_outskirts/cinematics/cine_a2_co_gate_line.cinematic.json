@@ -65,13 +65,6 @@
    ],
    "shadow": true
   },
-  "tulio_advance": {
-   "atlas": "tulio",
-   "frames": [
-    "tulio__advance"
-   ],
-   "shadow": true
-  },
   "tulio_recover2": {
    "atlas": "tulio",
    "frames": [
@@ -106,22 +99,55 @@
     "sophetia_fps__ring_ward"
    ],
    "shadow": true
+  },
+  "tulio_wind": {
+   "atlas": "tulio_duel",
+   "frames": [
+    "tulio_duel__wind_release"
+   ],
+   "shadow": true
+  },
+  "sa_cower": {
+   "atlas": "pilgrim_d",
+   "frames": [
+    "pilgrim_d__cower"
+   ],
+   "shadow": true
+  },
+  "sb_cower": {
+   "atlas": "pilgrim_f",
+   "frames": [
+    "pilgrim_f__cower"
+   ],
+   "shadow": true
   }
  },
  "intro": [
   {
+   "pose": {
+    "actor": "sa",
+    "pose": "sa_cower"
+   }
+  },
+  {
+   "pose": {
+    "actor": "sb",
+    "pose": "sb_cower"
+   }
+  },
+  {
    "place": {
     "actor": "sophetia",
-    "x": 60,
-    "y": 300,
+    "x": 47.1,
+    "y": 288.4,
     "face": "right"
    }
   },
   {
    "place": {
     "actor": "tulio",
-    "x": 640,
-    "y": 290,
+    "x": 502.4,
+    "y": 280.4,
     "face": "right"
    }
   },
@@ -134,8 +160,8 @@
   {
    "place": {
     "actor": "gretta",
-    "x": 470,
-    "y": 296,
+    "x": 368.9,
+    "y": 285.2,
     "face": "right"
    }
   },
@@ -148,15 +174,15 @@
   {
    "place": {
     "actor": "w",
-    "x": 700,
-    "y": 314,
+    "x": 549.5,
+    "y": 299.6,
     "face": "right"
    }
   },
   {
    "shot": {
-    "x": 700,
-    "y": 240,
+    "x": 549.5,
+    "y": 240.4,
     "h": 60,
     "zoom": 1.4,
     "frame_y": 0.4,
@@ -211,9 +237,9 @@
    {
     "move": {
      "actor": "gretta",
-     "x": 590,
-     "y": 296,
-     "t": 0.71,
+     "x": 463.2,
+     "y": 285.2,
+     "t": 0.57,
      "ease": "linear",
      "face": "right"
     }
@@ -243,7 +269,7 @@
    {
     "pose": {
      "actor": "tulio",
-     "pose": "tulio_advance"
+     "pose": "tulio_wind"
     }
    },
    {
@@ -254,18 +280,18 @@
    {
     "beam": {
      "from": {
-      "x": 664,
-      "y": 290,
+      "x": 521.2,
+      "y": 280.4,
       "h": 46
      },
      "to": {
-      "x": 800,
-      "y": 288,
+      "x": 628.0,
+      "y": 278.8,
       "h": 60
      },
      "sweep": {
-      "x": 800,
-      "y": 288,
+      "x": 628.0,
+      "y": 278.8,
       "h": 14
      },
      "t": 0.35,
@@ -325,8 +351,8 @@
   "n06": [
    {
     "shot": {
-     "x": 700,
-     "y": 262,
+     "x": 549.5,
+     "y": 258.0,
      "h": 46,
      "zoom": 1.8,
      "frame_y": 0.4,
@@ -417,9 +443,9 @@
      {
       "move": {
        "actor": "tulio",
-       "x": 960,
-       "y": 290,
-       "t": 1.88,
+       "x": 753.6,
+       "y": 280.4,
+       "t": 1.5,
        "ease": "linear",
        "face": "right"
       }
@@ -455,9 +481,9 @@
      {
       "move": {
        "actor": "gretta",
-       "x": 930,
-       "y": 298,
-       "t": 2.0,
+       "x": 730.1,
+       "y": 286.8,
+       "t": 1.6,
        "ease": "linear",
        "face": "right"
       }
@@ -493,9 +519,9 @@
      {
       "move": {
        "actor": "w",
-       "x": 1000,
-       "y": 306,
-       "t": 1.77,
+       "x": 785.0,
+       "y": 293.2,
+       "t": 1.42,
        "ease": "linear",
        "face": "right"
       }
@@ -517,8 +543,8 @@
      },
      {
       "shot": {
-       "x": 260,
-       "y": 270,
+       "x": 204.1,
+       "y": 264.4,
        "h": 40,
        "zoom": 1.8,
        "frame_y": 0.4,
@@ -543,8 +569,8 @@
   {
    "walk": {
     "actor": "sophetia",
-    "x": 200,
-    "y": 298,
+    "x": 157.0,
+    "y": 286.8,
     "speed": 170
    }
   },

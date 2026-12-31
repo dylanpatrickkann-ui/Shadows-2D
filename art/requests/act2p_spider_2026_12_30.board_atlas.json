@@ -1,0 +1,339 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "spider",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/spider",
+ "_notes": "The face close-up of SPI-01 is reference.",
+ "sources": {
+  "SPI-02": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/spider/spi-02.png",
+   "sha256": "15408c615f9d883f5564ec0bdf2ac109886482f7e2697f74b3528aa62306b632",
+   "matte": "magenta",
+   "despill_edge": 400
+  },
+  "SPI-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/spider/spi-01.png",
+   "sha256": "e48916125ea3914f077b193bcb9cbf1d1bf9c072ff61522d929f6118a3a43d81",
+   "matte": "magenta",
+   "despill_edge": 400
+  },
+  "SPI-03": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/spider/spi-03.png",
+   "sha256": "481995bb65e7744938ac32d46b396a28c49a9c27db78c6a755c17f057bfaeb3f",
+   "matte": "magenta",
+   "despill_edge": 400
+  },
+  "SPI-04": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/spider/spi-04.png",
+   "sha256": "f2c7538c9425ba703381d0516b23d4b95f948460770e8705337acb6c9c312f81",
+   "matte": "magenta",
+   "despill_edge": 400
+  }
+ },
+ "casts": [
+  {
+   "id": "spider_horror_cast",
+   "atlas": "art/atlases/prototype/spider_horror_cast_atlas.webp",
+   "meta_id": "spider_horror_cast",
+   "cell": [
+    188,
+    140
+   ],
+   "anchor": [
+    94.0,
+    133
+   ],
+   "density": 4,
+   "cols": 5,
+   "lazy_levels": [],
+   "notes": "The spider horror of 2.17.",
+   "characters": {
+    "spider_horror": {
+     "source_scales": {
+      "SPI-01": 0.179,
+      "SPI-02": 0.25,
+      "SPI-03": 0.25,
+      "SPI-04": 0.25
+     },
+     "height": 0,
+     "anchor": "bottom_center",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "walk0",
+       "side"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk1"
+      ],
+      "run": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk1"
+      ],
+      "attack": [
+       "clutch",
+       "reach",
+       "grasp"
+      ],
+      "rear": [
+       "clutch",
+       "rear",
+       "rear_guard"
+      ],
+      "stagger": [
+       "hit0",
+       "hit1"
+      ],
+      "defeat": [
+       "hit2",
+       "sag",
+       "collapse",
+       "dead"
+      ],
+      "remains": [
+       "dead"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "remains": 1,
+      "walk": 7,
+      "run": 11,
+      "attack": 6,
+      "rear": 5,
+      "stagger": 6,
+      "defeat": 4
+     },
+     "hold_last": [
+      "attack",
+      "rear",
+      "stagger",
+      "defeat"
+     ],
+     "notes": "The infant-faced spider, the size of an ox-cart. Face as drawn. Acid is drawn by the game.",
+     "frames": [
+      {
+       "name": "walk0",
+       "source": "SPI-02",
+       "rect": [
+        23,
+        26,
+        550,
+        305
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "SPI-02",
+       "rect": [
+        609,
+        22,
+        500,
+        315
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "SPI-02",
+       "rect": [
+        1147,
+        54,
+        615,
+        272
+       ]
+      },
+      {
+       "name": "climb",
+       "source": "SPI-02",
+       "rect": [
+        83,
+        382,
+        406,
+        491
+       ]
+      },
+      {
+       "name": "on_back",
+       "source": "SPI-02",
+       "rect": [
+        597,
+        397,
+        468,
+        405
+       ]
+      },
+      {
+       "name": "descend",
+       "source": "SPI-02",
+       "rect": [
+        1263,
+        343,
+        377,
+        524
+       ]
+      },
+      {
+       "name": "side",
+       "source": "SPI-01",
+       "rect": [
+        34,
+        11,
+        770,
+        407
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "side_far",
+       "source": "SPI-01",
+       "rect": [
+        899,
+        16,
+        668,
+        401
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "front",
+       "source": "SPI-01",
+       "rect": [
+        54,
+        427,
+        888,
+        433
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "reach",
+       "source": "SPI-03",
+       "rect": [
+        19,
+        80,
+        602,
+        322
+       ]
+      },
+      {
+       "name": "clutch",
+       "source": "SPI-03",
+       "rect": [
+        667,
+        81,
+        463,
+        318
+       ]
+      },
+      {
+       "name": "rear",
+       "source": "SPI-03",
+       "rect": [
+        1188,
+        14,
+        544,
+        392
+       ]
+      },
+      {
+       "name": "squeal",
+       "source": "SPI-03",
+       "rect": [
+        37,
+        494,
+        447,
+        354
+       ]
+      },
+      {
+       "name": "grasp",
+       "source": "SPI-03",
+       "rect": [
+        528,
+        474,
+        696,
+        370
+       ]
+      },
+      {
+       "name": "rear_guard",
+       "source": "SPI-03",
+       "rect": [
+        1277,
+        449,
+        452,
+        409
+       ]
+      },
+      {
+       "name": "hit0",
+       "source": "SPI-04",
+       "rect": [
+        30,
+        34,
+        491,
+        382
+       ]
+      },
+      {
+       "name": "hit1",
+       "source": "SPI-04",
+       "rect": [
+        618,
+        45,
+        528,
+        364
+       ]
+      },
+      {
+       "name": "sag",
+       "source": "SPI-04",
+       "rect": [
+        1231,
+        111,
+        516,
+        307
+       ]
+      },
+      {
+       "name": "hit2",
+       "source": "SPI-04",
+       "rect": [
+        31,
+        480,
+        515,
+        359
+       ]
+      },
+      {
+       "name": "collapse",
+       "source": "SPI-04",
+       "rect": [
+        590,
+        558,
+        618,
+        289
+       ]
+      },
+      {
+       "name": "dead",
+       "source": "SPI-04",
+       "rect": [
+        1264,
+        551,
+        463,
+        284
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": []
+}

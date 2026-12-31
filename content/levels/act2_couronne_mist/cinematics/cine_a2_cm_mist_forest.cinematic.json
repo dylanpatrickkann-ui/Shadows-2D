@@ -21,13 +21,6 @@
   }
  },
  "poses": {
-  "evan_crouch": {
-   "atlas": "evan_fpr",
-   "frames": [
-    "evan_fpr__crouch"
-   ],
-   "shadow": true
-  },
   "emera_aid_reach": {
    "atlas": "emera_fph",
    "frames": [
@@ -62,6 +55,20 @@
     "evan_fpk__recoil"
    ],
    "shadow": true
+  },
+  "evan_crawling": {
+   "atlas": "evan_cou",
+   "frames": [
+    "evan_cou__squeeze"
+   ],
+   "shadow": true
+  },
+  "evan_out": {
+   "atlas": "evan_cou",
+   "frames": [
+    "evan_cou__crawl_out"
+   ],
+   "shadow": true
   }
  },
  "intro": [
@@ -76,7 +83,7 @@
   {
    "pose": {
     "actor": "evan",
-    "pose": "evan_crouch"
+    "pose": "evan_crawling"
    }
   },
   {
@@ -123,7 +130,16 @@
    }
   },
   {
-   "hold": 0.9
+   "hold": 0.7
+  },
+  {
+   "pose": {
+    "actor": "evan",
+    "pose": "evan_out"
+   }
+  },
+  {
+   "hold": 0.6
   },
   {
    "pose": {

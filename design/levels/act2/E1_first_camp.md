@@ -47,7 +47,6 @@ Everything here is missing from the asset registry today. Use the ids given befo
 | Who | Stand-in | In the repo | Existing request |
 |---|---|---|---|
 | Case | `haven_officer` | nothing; `haven_officer` is a Haven extra, not him | CH-041, PT-003 |
-| Mays | `haven_red_eyed_guard` | nothing; `haven_red_eyed_guard` is a Haven extra, not him | CH-040, PT-003 |
 
 ### Enemies
 

@@ -36,289 +36,59 @@
    "id": "cs_gate",
    "name": "Pilgrim gate",
    "size": {
-    "w": 1400,
+    "w": 1060,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
+    "bottom": 320,
     "walk_top": 242
    },
    "camera": {
     "mode": "follow",
     "zoom": 1.4,
-    "outside_fill": "#0d0c10"
+    "outside_fill": "#0d0c10",
+    "bounds": {
+     "x": 0,
+     "y": -24,
+     "w": 1060,
+     "h": 353.3
+    }
    },
    "spawns": {
     "start": {
-     "x": 70,
-     "y": 300
+     "x": 53.0,
+     "y": 288.4
     },
     "from_docks": {
-     "x": 1340,
-     "y": 300
+     "x": 1014.4,
+     "y": 288.4
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      0,
      0
     ]
    },
-   "background": [
-    {
-     "sprite": "wld_sky_b",
-     "pos": {
-      "x": 0,
-      "y": 190
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "wld_px_b_rocky_mountains",
-     "pos": {
-      "x": 0,
-      "y": 138
-     },
-     "motion": {
-      "id": "px_b_1",
-      "travel_factor": 0,
-      "camera_factor": 0.82,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_b_rolling_hills",
-     "pos": {
-      "x": 0,
-      "y": 150
-     },
-     "motion": {
-      "id": "px_b_2",
-      "travel_factor": 0,
-      "camera_factor": 0.68,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_b_deciduous_treeline",
-     "pos": {
-      "x": 0,
-      "y": 168
-     },
-     "motion": {
-      "id": "px_b_3",
-      "travel_factor": 0,
-      "camera_factor": 0.5,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_b_conifer_treeline",
-     "pos": {
-      "x": 0,
-      "y": 192
-     },
-     "motion": {
-      "id": "px_b_4",
-      "travel_factor": 0,
-      "camera_factor": 0.35,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_ground_gravel",
-     "floor": true
-    },
-    {
-     "sprite": "wld_decal_trail_dirt",
-     "pos": {
-      "x": 0,
-      "y": 306
-     },
-     "repeat_x": true
-    }
-   ],
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "parallax only (camera_factor)"
-   },
+   "background": [],
    "props": [
-    {
-     "id": "cs_gate_set_0",
-     "sprite": "imp_set_low_stone_wall",
-     "pos": {
-      "x": 60,
-      "y": 236
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_1",
-     "sprite": "imp_set_stone_corner_pillar",
-     "pos": {
-      "x": 116,
-      "y": 236
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_2",
-     "sprite": "imp_set_double_gate",
-     "pos": {
-      "x": 176,
-      "y": 236
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_3",
-     "sprite": "imp_set_stone_corner_pillar",
-     "pos": {
-      "x": 236,
-      "y": 236
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_4",
-     "sprite": "imp_set_two_story_village_home",
-     "pos": {
-      "x": 380,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_5",
-     "sprite": "imp_set_timber_family_home",
-     "pos": {
-      "x": 600,
-      "y": 232
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_6",
-     "sprite": "imp_set_general_store",
-     "pos": {
-      "x": 800,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_7",
-     "sprite": "imp_set_weathered_dwelling",
-     "pos": {
-      "x": 985,
-      "y": 234
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_8",
-     "sprite": "imp_set_prosperous_home",
-     "pos": {
-      "x": 1180,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_9",
-     "sprite": "imp_set_tailor",
-     "pos": {
-      "x": 1400,
-      "y": 234
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_10",
-     "sprite": "imp_set_balcony",
-     "pos": {
-      "x": 500,
-      "y": 238
-     },
-     "solid": false,
-     "elev": 96.0
-    },
-    {
-     "id": "cs_gate_set_11",
-     "sprite": "imp_set_balcony",
-     "pos": {
-      "x": 905,
-      "y": 238
-     },
-     "solid": false,
-     "elev": 90.0,
-     "flip_x": true
-    },
-    {
-     "id": "cs_gate_set_12",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 300,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_13",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 710,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_14",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 1080,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_gate_set_15",
-     "sprite": "imp_set_broken_hanging_sign",
-     "pos": {
-      "x": 690,
-      "y": 238
-     },
-     "solid": false,
-     "elev": 70.0
-    },
     {
      "id": "cs_gate_set_16",
      "sprite": "imp_set_barrel_cart",
      "pos": {
-      "x": 860,
-      "y": 250
+      "x": 651.0,
+      "y": 248.4
      },
      "solid": false
-    },
-    {
-     "id": "cs_gate_set_17",
-     "sprite": "imp_set_laundry_line",
-     "pos": {
-      "x": 492,
-      "y": 236
-     },
-     "solid": false,
-     "elev": 58.0
     },
     {
      "id": "cs_gate_set_18",
      "sprite": "imp_set_stone_bench",
      "pos": {
-      "x": 440,
-      "y": 250
+      "x": 333.1,
+      "y": 248.4
      },
      "solid": false
     },
@@ -326,8 +96,8 @@
      "id": "cs_gate_set_19",
      "sprite": "imp_set_handcart",
      "pos": {
-      "x": 1290,
-      "y": 252
+      "x": 976.5,
+      "y": 250.0
      },
      "solid": false
     }
@@ -338,63 +108,63 @@
      "character": "emera",
      "name": "Emera",
      "pos": {
-      "x": 296,
-      "y": 292
+      "x": 224.1,
+      "y": 282.0
      },
      "facing": "right",
      "anim": "idle"
     },
     {
      "id": "cs_pilgrim_a",
-     "character": "civ_ardenne_03",
+     "character": "pilgrim_a",
      "name": "Pilgrim",
      "pos": {
-      "x": 420,
-      "y": 280
+      "x": 317.9,
+      "y": 272.4
      },
      "facing": "right",
      "anim": "idle"
     },
     {
      "id": "cs_pilgrim_b",
-     "character": "civ_ardenne_08",
+     "character": "pilgrim_b",
      "name": "Pilgrim",
      "pos": {
-      "x": 460,
-      "y": 306
+      "x": 348.2,
+      "y": 293.2
      },
      "facing": "right",
      "anim": "idle"
     },
     {
      "id": "cs_pilgrim_c",
-     "character": "civ_ardenne_05",
+     "character": "pilgrim_c",
      "name": "Pilgrim",
      "pos": {
-      "x": 610,
-      "y": 276
+      "x": 461.8,
+      "y": 269.2
      },
      "facing": "right",
      "anim": "idle"
     },
     {
      "id": "cs_pilgrim_d",
-     "character": "civ_ardenne_11",
+     "character": "pilgrim_e",
      "name": "Pilgrim",
      "pos": {
-      "x": 900,
-      "y": 280
+      "x": 681.3,
+      "y": 272.4
      },
      "facing": "right",
      "anim": "idle"
     },
     {
      "id": "cs_pilgrim_e",
-     "character": "civ_ardenne_01",
+     "character": "pilgrim_f",
      "name": "Pilgrim",
      "pos": {
-      "x": 960,
-      "y": 300
+      "x": 726.7,
+      "y": 288.4
      },
      "facing": "right",
      "anim": "idle"
@@ -404,10 +174,10 @@
     {
      "id": "arrival",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1400,
-      "h": 104
+      "x": 0.0,
+      "y": 237.2,
+      "w": 1059.8,
+      "h": 83.2
      },
      "once": false,
      "until_ready": true,
@@ -426,296 +196,159 @@
      "id": "to_docks",
      "kind": "edge",
      "area": {
-      "x": 1388,
-      "y": 236,
+      "x": 1048,
+      "y": 237.2,
       "w": 12,
-      "h": 104
+      "h": 83.2
      },
      "to_room": "cs_docks",
      "to_spawn": "from_gate"
     }
    ],
-   "notes": "2.11. Couronne by night from the approved settlement kit. Pilgrims in brown robes have no art.",
+   "notes": "2.11. COU-01, approved 2026-12-30: 0.716 engine px a board px, doors a little over 7 ft; the houses stand at y 240.",
    "lighting": {
-    "ambient": "#5a649c",
+    "ambient": "#9ca2cc",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
+     "background": 0,
+     "characters": 0.65,
      "props": 1,
-     "foreground": 1
+     "foreground": 0
     },
     "sources": [
      {
       "id": "lamp_0",
       "at": {
-       "x": 306.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 77.2,
+       "y": 245.2,
+       "h": 62
       },
-      "radius": 200.0,
-      "color": "#ffbf73",
-      "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 1
-      }
+      "radius": 128,
+      "color": "#ffb469",
+      "intensity": 0.8,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_1",
       "at": {
-       "x": 716.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 276.3,
+       "y": 243.6,
+       "h": 40
       },
-      "radius": 200.0,
-      "color": "#ffbf73",
-      "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 2
-      }
+      "radius": 94,
+      "color": "#ffb469",
+      "intensity": 0.5,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_2",
       "at": {
-       "x": 1086.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 478.4,
+       "y": 245.2,
+       "h": 62
       },
-      "radius": 200.0,
-      "color": "#ffbf73",
-      "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 3
-      }
+      "radius": 128,
+      "color": "#ffb469",
+      "intensity": 0.8,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_3",
       "at": {
-       "x": 380.0,
-       "y": 240.0,
-       "h": 30.0
+       "x": 745.6,
+       "y": 243.6,
+       "h": 40
       },
-      "radius": 80.0,
-      "color": "#ffbf73",
-      "intensity": 0.6,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 4
-      }
+      "radius": 94,
+      "color": "#ffb469",
+      "intensity": 0.5,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_4",
       "at": {
-       "x": 800.0,
-       "y": 240.0,
-       "h": 34.0
+       "x": 831.2,
+       "y": 245.2,
+       "h": 62
       },
-      "radius": 90.0,
-      "color": "#ffbf73",
-      "intensity": 0.6,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 5
-      }
+      "radius": 128,
+      "color": "#ffb469",
+      "intensity": 0.8,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_5",
       "at": {
-       "x": 1180.0,
-       "y": 240.0,
-       "h": 40.0
+       "x": 1034.1,
+       "y": 245.2,
+       "h": 62
       },
-      "radius": 90.0,
-      "color": "#ffbf73",
-      "intensity": 0.6,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 6
-      }
+      "radius": 110,
+      "color": "#ffb469",
+      "intensity": 0.7,
+      "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The plate keeps its painted light (influence 0); lamps stand where they are painted and light people and loose things only."
+   },
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-01.png",
+    "top": -24,
+    "height": 353.3,
+    "smooth": true
    }
   },
   {
    "id": "cs_docks",
    "name": "Couronne docks",
    "size": {
-    "w": 1400,
+    "w": 1060,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
+    "bottom": 320,
     "walk_top": 242
    },
    "camera": {
     "mode": "follow",
     "zoom": 1.4,
-    "outside_fill": "#0d0c10"
+    "outside_fill": "#0d0c10",
+    "bounds": {
+     "x": 0,
+     "y": 1,
+     "w": 1060,
+     "h": 353.3
+    }
    },
    "spawns": {
     "start": {
-     "x": 70,
-     "y": 300
+     "x": 53.0,
+     "y": 288.4
     },
     "from_gate": {
-     "x": 60,
-     "y": 300
+     "x": 45.4,
+     "y": 288.4
     },
     "from_alley": {
-     "x": 322,
-     "y": 280
+     "x": 243.8,
+     "y": 272.4
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      1,
      0
     ]
    },
-   "background": [
-    {
-     "sprite": "wld_sky_a",
-     "pos": {
-      "x": 0,
-      "y": 190
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "wld_px_a_rocky_mountains",
-     "pos": {
-      "x": 0,
-      "y": 138
-     },
-     "motion": {
-      "id": "px_a_1",
-      "travel_factor": 0,
-      "camera_factor": 0.82,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_a_rolling_hills",
-     "pos": {
-      "x": 0,
-      "y": 150
-     },
-     "motion": {
-      "id": "px_a_2",
-      "travel_factor": 0,
-      "camera_factor": 0.68,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_a_deciduous_treeline",
-     "pos": {
-      "x": 0,
-      "y": 168
-     },
-     "motion": {
-      "id": "px_a_3",
-      "travel_factor": 0,
-      "camera_factor": 0.5,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_a_conifer_treeline",
-     "pos": {
-      "x": 0,
-      "y": 192
-     },
-     "motion": {
-      "id": "px_a_4",
-      "travel_factor": 0,
-      "camera_factor": 0.35,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_ground_packed_dirt",
-     "floor": true
-    },
-    {
-     "sprite": "wld_decal_trail_dirt",
-     "pos": {
-      "x": 0,
-      "y": 306
-     },
-     "repeat_x": true
-    }
-   ],
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "parallax only (camera_factor)"
-   },
+   "background": [],
    "props": [
-    {
-     "id": "cs_docks_set_city",
-     "pos": {
-      "x": 880,
-      "y": 204
-     },
-     "solid": false,
-     "depth_offset": 0,
-     "sort_offset": -90,
-     "composite": {
-      "image": "art/rooms/tulio_ship/couronne_harbor.webp",
-      "columns": 1,
-      "rows": 1,
-      "width": 1080,
-      "height": 237,
-      "smooth": true,
-      "crop": [
-       0,
-       0,
-       2172,
-       476
-      ]
-     },
-     "layer": "wall",
-     "notes": "Couronne from the sea (approved 2026-12-28), at night by the room's light"
-    },
-    {
-     "id": "cs_docks_set_0",
-     "sprite": "imp_set_inn",
-     "pos": {
-      "x": 170,
-      "y": 238
-     },
-     "solid": false
-    },
     {
      "id": "cs_docks_set_1",
      "sprite": "tsd_cleat",
      "pos": {
-      "x": 520,
-      "y": 250
+      "x": 393.6,
+      "y": 248.4
      },
      "solid": false
     },
@@ -723,8 +356,8 @@
      "id": "cs_docks_set_2",
      "sprite": "tsd_cleat",
      "pos": {
-      "x": 760,
-      "y": 250
+      "x": 575.3,
+      "y": 248.4
      },
      "solid": false
     },
@@ -732,8 +365,8 @@
      "id": "cs_docks_set_3",
      "sprite": "tsd_cleat",
      "pos": {
-      "x": 1000,
-      "y": 250
+      "x": 757.0,
+      "y": 248.4
      },
      "solid": false
     },
@@ -741,8 +374,8 @@
      "id": "cs_docks_set_4",
      "sprite": "imp_set_cargo_pallet",
      "pos": {
-      "x": 440,
-      "y": 256
+      "x": 333.1,
+      "y": 253.2
      },
      "solid": false
     },
@@ -750,8 +383,8 @@
      "id": "cs_docks_set_5",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 620,
-      "y": 250
+      "x": 469.3,
+      "y": 248.4
      },
      "solid": false
     },
@@ -759,8 +392,8 @@
      "id": "cs_docks_set_6",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 648,
-      "y": 254
+      "x": 490.5,
+      "y": 251.6
      },
      "solid": false
     },
@@ -768,8 +401,8 @@
      "id": "cs_docks_set_7",
      "sprite": "imp_store_barrel_closed",
      "pos": {
-      "x": 680,
-      "y": 250
+      "x": 514.8,
+      "y": 248.4
      },
      "solid": false
     },
@@ -777,8 +410,8 @@
      "id": "cs_docks_set_8",
      "sprite": "imp_set_fish_group",
      "pos": {
-      "x": 720,
-      "y": 256
+      "x": 545.0,
+      "y": 253.2
      },
      "solid": false
     },
@@ -786,8 +419,8 @@
      "id": "cs_docks_set_9",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 924,
-      "y": 276
+      "x": 699.5,
+      "y": 269.2
      },
      "solid": false
     },
@@ -795,8 +428,8 @@
      "id": "cs_docks_set_10",
      "sprite": "imp_set_barrel_cart",
      "pos": {
-      "x": 1080,
-      "y": 256
+      "x": 817.6,
+      "y": 253.2
      },
      "solid": false
     },
@@ -804,8 +437,8 @@
      "id": "cs_docks_set_11",
      "sprite": "imp_store_barrel_closed",
      "pos": {
-      "x": 1160,
-      "y": 252
+      "x": 878.1,
+      "y": 250.0
      },
      "solid": false
     },
@@ -813,35 +446,8 @@
      "id": "cs_docks_set_12",
      "sprite": "imp_set_cargo_pallet",
      "pos": {
-      "x": 1220,
-      "y": 256
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_docks_set_13",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 380,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_docks_set_14",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 840,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_docks_set_15",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 1280,
-      "y": 246
+      "x": 923.5,
+      "y": 253.2
      },
      "solid": false
     },
@@ -849,8 +455,8 @@
      "id": "cs_docks_set_16",
      "sprite": "tsd_coil",
      "pos": {
-      "x": 566,
-      "y": 258
+      "x": 428.5,
+      "y": 254.8
      },
      "solid": false
     },
@@ -858,8 +464,8 @@
      "id": "cs_docks_set_17",
      "sprite": "tsd_anchor",
      "pos": {
-      "x": 1130,
-      "y": 252
+      "x": 855.4,
+      "y": 250.0
      },
      "solid": false
     }
@@ -870,8 +476,8 @@
      "character": "crew_old",
      "name": "Sailor",
      "pos": {
-      "x": 928,
-      "y": 292
+      "x": 702.5,
+      "y": 282.0
      },
      "facing": "left",
      "anim": "idle"
@@ -881,8 +487,8 @@
      "character": "veraken",
      "name": "Boy",
      "pos": {
-      "x": 960,
-      "y": 300
+      "x": 726.7,
+      "y": 288.4
      },
      "facing": "left",
      "anim": "idle",
@@ -895,8 +501,8 @@
      "character": "crew_cap",
      "name": "Docker",
      "pos": {
-      "x": 560,
-      "y": 268
+      "x": 423.9,
+      "y": 262.8
      },
      "facing": "right",
      "anim": "idle"
@@ -906,8 +512,8 @@
      "character": "civ_calais_03",
      "name": "Docker",
      "pos": {
-      "x": 1190,
-      "y": 274
+      "x": 900.8,
+      "y": 267.6
      },
      "facing": "left",
      "anim": "idle"
@@ -917,10 +523,10 @@
     {
      "id": "docks",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1400,
-      "h": 104
+      "x": 0.0,
+      "y": 237.2,
+      "w": 1059.8,
+      "h": 83.2
      },
      "once": false,
      "until_ready": true,
@@ -950,10 +556,10 @@
     {
      "id": "passage",
      "area": {
-      "x": 800,
-      "y": 262,
-      "w": 80,
-      "h": 60
+      "x": 605.6,
+      "y": 258.0,
+      "w": 60.6,
+      "h": 48.0
      },
      "on": "interact",
      "once": false,
@@ -991,10 +597,10 @@
     {
      "id": "missing",
      "area": {
-      "x": 170,
-      "y": 250,
-      "w": 90,
-      "h": 80
+      "x": 128.7,
+      "y": 248.4,
+      "w": 68.1,
+      "h": 64.0
      },
      "on": "interact",
      "once": false,
@@ -1036,9 +642,9 @@
      "kind": "edge",
      "area": {
       "x": 0,
-      "y": 236,
+      "y": 237.2,
       "w": 12,
-      "h": 104
+      "h": 83.2
      },
      "to_room": "cs_gate",
      "to_spawn": "from_docks"
@@ -1047,10 +653,10 @@
      "id": "to_alley",
      "kind": "door",
      "area": {
-      "x": 292,
-      "y": 236,
-      "w": 60,
-      "h": 24
+      "x": 221.0,
+      "y": 237.2,
+      "w": 45.4,
+      "h": 19.2
      },
      "to_room": "cs_alley",
      "to_spawn": "from_docks",
@@ -1065,379 +671,122 @@
      "label": "Into the streets"
     }
    ],
-   "notes": "2.11. The harbour plate of 2026-12-28 across the water. In the novel the piers are nearly empty.",
+   "notes": "2.11. COU-03, approved 2026-12-30: 0.716 engine px a board px; the houses stand at y 238.",
    "lighting": {
-    "ambient": "#4c568e",
+    "ambient": "#9ca2cc",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
+     "background": 0,
+     "characters": 0.65,
      "props": 1,
-     "foreground": 1
+     "foreground": 0
     },
     "sources": [
      {
       "id": "lamp_0",
       "at": {
-       "x": 386.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 58.3,
+       "y": 245.2,
+       "h": 80
       },
-      "radius": 200.0,
-      "color": "#ffbf73",
-      "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 1
-      }
+      "radius": 119,
+      "color": "#ffb469",
+      "intensity": 0.8,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_1",
       "at": {
-       "x": 846.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 342.2,
+       "y": 245.2,
+       "h": 60
       },
-      "radius": 200.0,
-      "color": "#ffbf73",
-      "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 2
-      }
+      "radius": 128,
+      "color": "#ffb469",
+      "intensity": 0.8,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_2",
       "at": {
-       "x": 1286.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 751.7,
+       "y": 245.2,
+       "h": 60
       },
-      "radius": 200.0,
-      "color": "#ffbf73",
-      "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 3
-      }
+      "radius": 128,
+      "color": "#ffb469",
+      "intensity": 0.8,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_3",
       "at": {
-       "x": 230.0,
-       "y": 240.0,
-       "h": 40.0
+       "x": 944.7,
+       "y": 245.2,
+       "h": 60
       },
-      "radius": 120.0,
-      "color": "#ffbf73",
+      "radius": 119,
+      "color": "#ffb469",
       "intensity": 0.8,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 4
-      }
-     },
-     {
-      "id": "lamp_4",
-      "at": {
-       "x": 700.0,
-       "y": 190.0,
-       "h": 30.0
-      },
-      "radius": 70.0,
-      "color": "#ffbf73",
-      "intensity": 0.6,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 5
-      }
-     },
-     {
-      "id": "lamp_5",
-      "at": {
-       "x": 900.0,
-       "y": 190.0,
-       "h": 60.0
-      },
-      "radius": 80.0,
-      "color": "#ffbf73",
-      "intensity": 0.5,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 6
-      }
-     },
-     {
-      "id": "lamp_6",
-      "at": {
-       "x": 1050.0,
-       "y": 190.0,
-       "h": 50.0
-      },
-      "radius": 80.0,
-      "color": "#ffbf73",
-      "intensity": 0.5,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 7
-      }
+      "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The plate keeps its painted light (influence 0); lamps stand where they are painted and light people and loose things only."
+   },
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-03.png",
+    "top": 1,
+    "height": 353.3,
+    "smooth": true
    }
   },
   {
    "id": "cs_alley",
    "name": "Slum alleys",
    "size": {
-    "w": 1300,
+    "w": 984,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
+    "bottom": 320,
     "walk_top": 242
    },
    "camera": {
     "mode": "follow",
     "zoom": 1.4,
-    "outside_fill": "#0d0c10"
+    "outside_fill": "#0d0c10",
+    "bounds": {
+     "x": 0,
+     "y": -64,
+     "w": 984,
+     "h": 393.3
+    }
    },
    "spawns": {
     "start": {
-     "x": 70,
-     "y": 300
+     "x": 53.0,
+     "y": 288.4
     },
     "from_docks": {
-     "x": 60,
-     "y": 300
+     "x": 45.4,
+     "y": 288.4
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      2,
      0
     ]
    },
-   "background": [
-    {
-     "sprite": "wld_sky_b",
-     "pos": {
-      "x": 0,
-      "y": 190
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "wld_px_b_rocky_mountains",
-     "pos": {
-      "x": 0,
-      "y": 138
-     },
-     "motion": {
-      "id": "px_b_1",
-      "travel_factor": 0,
-      "camera_factor": 0.82,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_b_rolling_hills",
-     "pos": {
-      "x": 0,
-      "y": 150
-     },
-     "motion": {
-      "id": "px_b_2",
-      "travel_factor": 0,
-      "camera_factor": 0.68,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_b_deciduous_treeline",
-     "pos": {
-      "x": 0,
-      "y": 168
-     },
-     "motion": {
-      "id": "px_b_3",
-      "travel_factor": 0,
-      "camera_factor": 0.5,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_b_conifer_treeline",
-     "pos": {
-      "x": 0,
-      "y": 192
-     },
-     "motion": {
-      "id": "px_b_4",
-      "travel_factor": 0,
-      "camera_factor": 0.35,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_ground_gravel",
-     "floor": true
-    },
-    {
-     "sprite": "wld_decal_trail_dirt",
-     "pos": {
-      "x": 0,
-      "y": 306
-     },
-     "repeat_x": true
-    }
-   ],
+   "background": [],
    "props": [
-    {
-     "id": "cs_alley_set_0",
-     "sprite": "imp_set_weathered_dwelling",
-     "pos": {
-      "x": 110,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_alley_set_1",
-     "sprite": "imp_set_timber_family_home",
-     "pos": {
-      "x": 320,
-      "y": 234
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_alley_set_2",
-     "sprite": "imp_set_weathered_dwelling",
-     "pos": {
-      "x": 520,
-      "y": 238
-     },
-     "solid": false,
-     "flip_x": true
-    },
-    {
-     "id": "cs_alley_set_3",
-     "sprite": "imp_set_two_story_village_home",
-     "pos": {
-      "x": 740,
-      "y": 236
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_alley_set_4",
-     "sprite": "imp_set_stone_farmhouse",
-     "pos": {
-      "x": 960,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_alley_set_5",
-     "sprite": "imp_set_timber_family_home",
-     "pos": {
-      "x": 1180,
-      "y": 234
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_alley_set_6",
-     "sprite": "imp_set_balcony",
-     "pos": {
-      "x": 215,
-      "y": 238
-     },
-     "solid": false,
-     "elev": 88.0
-    },
-    {
-     "id": "cs_alley_set_7",
-     "sprite": "imp_set_balcony",
-     "pos": {
-      "x": 640,
-      "y": 238
-     },
-     "solid": false,
-     "elev": 92.0,
-     "flip_x": true
-    },
-    {
-     "id": "cs_alley_set_8",
-     "sprite": "imp_set_laundry_line",
-     "pos": {
-      "x": 420,
-      "y": 236
-     },
-     "solid": false,
-     "elev": 60.0
-    },
-    {
-     "id": "cs_alley_set_9",
-     "sprite": "imp_set_laundry_line",
-     "pos": {
-      "x": 850,
-      "y": 236
-     },
-     "solid": false,
-     "elev": 64.0
-    },
-    {
-     "id": "cs_alley_set_10",
-     "sprite": "imp_set_broken_window",
-     "pos": {
-      "x": 560,
-      "y": 214
-     },
-     "solid": false,
-     "elev": 34.0,
-     "scale": 0.6
-    },
-    {
-     "id": "cs_alley_set_11",
-     "sprite": "imp_set_shutters_closed",
-     "pos": {
-      "x": 790,
-      "y": 212
-     },
-     "solid": false,
-     "elev": 60.0,
-     "scale": 0.7
-    },
     {
      "id": "cs_alley_set_12",
      "sprite": "imp_set_doorstep_clutter",
      "pos": {
-      "x": 440,
-      "y": 252
+      "x": 333.1,
+      "y": 250.0
      },
      "solid": false
     },
@@ -1445,8 +794,8 @@
      "id": "cs_alley_set_13",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 610,
-      "y": 254
+      "x": 461.8,
+      "y": 251.6
      },
      "solid": false
     },
@@ -1454,26 +803,8 @@
      "id": "cs_alley_set_14",
      "sprite": "imp_ruin_broken_crate_pottery_cluster",
      "pos": {
-      "x": 1060,
-      "y": 254
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_alley_set_15",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 870,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_alley_set_16",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 240,
-      "y": 246
+      "x": 802.4,
+      "y": 251.6
      },
      "solid": false
     },
@@ -1481,8 +812,8 @@
      "id": "cs_alley_set_17",
      "sprite": "imp_store_sack_tied",
      "pos": {
-      "x": 690,
-      "y": 252
+      "x": 522.3,
+      "y": 250.0
      },
      "solid": false
     },
@@ -1490,8 +821,8 @@
      "id": "cs_thief_snag",
      "sprite": "imp_store_wicker_hamper",
      "pos": {
-      "x": 800,
-      "y": 300
+      "x": 605.6,
+      "y": 288.4
      },
      "solid": false,
      "label": "the running boy",
@@ -1543,8 +874,8 @@
      "sprite": "fx_mod_ground_eruption",
      "atlas": "alex_combat_fx_atlas",
      "pos": {
-      "x": 850,
-      "y": 300
+      "x": 643.5,
+      "y": 288.4
      },
      "solid": false,
      "hidden": true,
@@ -1571,8 +902,8 @@
      "character": "veraken",
      "name": "Veraken",
      "pos": {
-      "x": 760,
-      "y": 296
+      "x": 575.3,
+      "y": 285.2
      },
      "facing": "right",
      "anim": "idle",
@@ -1586,11 +917,11 @@
     },
     {
      "id": "cs_guard_a",
-     "character": "civ_ardenne_09",
-     "name": "City guard (stand-in)",
+     "character": "imperial_guard",
+     "name": "City guard",
      "pos": {
-      "x": 1080,
-      "y": 286
+      "x": 817.6,
+      "y": 277.2
      },
      "facing": "left",
      "anim": "idle",
@@ -1607,16 +938,15 @@
         "not_flag": "act2_cs_guards"
        }
       ]
-     },
-     "notes": "STAND-IN: no approved city guard (NPC-006)"
+     }
     },
     {
      "id": "cs_guard_b",
-     "character": "civ_ardenne_04",
-     "name": "City guard (stand-in)",
+     "character": "imperial_guard_b",
+     "name": "City guard",
      "pos": {
-      "x": 1120,
-      "y": 304
+      "x": 847.8,
+      "y": 291.6
      },
      "facing": "left",
      "anim": "idle",
@@ -1633,18 +963,17 @@
         "not_flag": "act2_cs_guards"
        }
       ]
-     },
-     "notes": "STAND-IN: no approved city guard (NPC-006)"
+     }
     }
    ],
    "triggers": [
     {
      "id": "kid",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1300,
-      "h": 104
+      "x": 0.0,
+      "y": 237.2,
+      "w": 984.1,
+      "h": 83.2
      },
      "once": false,
      "until_ready": true,
@@ -1681,10 +1010,10 @@
     {
      "id": "mind",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1300,
-      "h": 104
+      "x": 0.0,
+      "y": 237.2,
+      "w": 984.1,
+      "h": 83.2
      },
      "once": false,
      "until_ready": true,
@@ -1721,10 +1050,10 @@
     {
      "id": "guards",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1300,
-      "h": 104
+      "x": 0.0,
+      "y": 237.2,
+      "w": 984.1,
+      "h": 83.2
      },
      "once": false,
      "until_ready": true,
@@ -1761,10 +1090,10 @@
     {
      "id": "run",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1300,
-      "h": 104
+      "x": 0.0,
+      "y": 237.2,
+      "w": 984.1,
+      "h": 83.2
      },
      "once": false,
      "until_ready": true,
@@ -1810,15 +1139,18 @@
         {
          "enemy_type": "couronne_guard",
          "pos": {
-          "x": 930,
-          "y": 286
+          "x": 704.0,
+          "y": 277.2
          }
         },
         {
          "enemy_type": "couronne_guard",
          "pos": {
-          "x": 1000,
-          "y": 306
+          "x": 757.0,
+          "y": 293.2
+         },
+         "render": {
+          "char": "imperial_guard_b"
          }
         }
        ]
@@ -1832,92 +1164,63 @@
      "kind": "edge",
      "area": {
       "x": 0,
-      "y": 236,
+      "y": 237.2,
       "w": 12,
-      "h": 104
+      "h": 83.2
      },
      "to_room": "cs_docks",
      "to_spawn": "from_alley"
     }
    ],
-   "notes": "2.11. The road to the landward gate. Two guards, as in the novel.",
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "parallax only (camera_factor)"
-   },
+   "notes": "2.11. COU-02, approved 2026-12-30: 0.797 engine px a board px, 1180 wide, the last 196 behind the right edge; the houses stand at y 241.",
    "lighting": {
-    "ambient": "#626ca4",
+    "ambient": "#959cc6",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
+     "background": 0,
+     "characters": 0.65,
      "props": 1,
-     "foreground": 1
+     "foreground": 0
     },
     "sources": [
      {
       "id": "lamp_0",
       "at": {
-       "x": 246.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 330.8,
+       "y": 245.2,
+       "h": 70
       },
-      "radius": 180.0,
-      "color": "#ffbf73",
+      "radius": 136,
+      "color": "#ffb469",
       "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 1
-      }
+      "falloff": "smooth"
      },
      {
       "id": "lamp_1",
       "at": {
-       "x": 876.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 847.1,
+       "y": 245.2,
+       "h": 70
       },
-      "radius": 200.0,
-      "color": "#ffbf73",
+      "radius": 136,
+      "color": "#ffb469",
       "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 2
-      }
-     },
-     {
-      "id": "lamp_2",
-      "at": {
-       "x": 740.0,
-       "y": 240.0,
-       "h": 30.0
-      },
-      "radius": 80.0,
-      "color": "#ffbf73",
-      "intensity": 0.5,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 3
-      }
+      "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The plate keeps its painted light (influence 0); lamps stand where they are painted and light people and loose things only."
+   },
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-02.png",
+    "top": -64,
+    "height": 393.3,
+    "smooth": true
    }
   },
   {
    "id": "cs_ruin",
    "name": "The burned temple above the city",
    "size": {
-    "w": 1000,
+    "w": 1280,
     "h": 360
    },
    "floor": {
@@ -1937,86 +1240,13 @@
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      3,
      0
     ]
    },
-   "background": [
-    {
-     "sprite": "wld_sky_c",
-     "pos": {
-      "x": 0,
-      "y": 190
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "wld_px_c_rocky_mountains",
-     "pos": {
-      "x": 0,
-      "y": 138
-     },
-     "motion": {
-      "id": "px_c_1",
-      "travel_factor": 0,
-      "camera_factor": 0.82,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_rolling_hills",
-     "pos": {
-      "x": 0,
-      "y": 150
-     },
-     "motion": {
-      "id": "px_c_2",
-      "travel_factor": 0,
-      "camera_factor": 0.68,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_deciduous_treeline",
-     "pos": {
-      "x": 0,
-      "y": 168
-     },
-     "motion": {
-      "id": "px_c_3",
-      "travel_factor": 0,
-      "camera_factor": 0.5,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_conifer_treeline",
-     "pos": {
-      "x": 0,
-      "y": 192
-     },
-     "motion": {
-      "id": "px_c_4",
-      "travel_factor": 0,
-      "camera_factor": 0.35,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_ground_gravel",
-     "floor": true
-    },
-    {
-     "sprite": "wld_decal_trail_dirt",
-     "pos": {
-      "x": 0,
-      "y": 306
-     },
-     "repeat_x": true
-    }
-   ],
+   "background": [],
    "triggers": [
     {
      "id": "ritual",
@@ -2100,130 +1330,8 @@
     }
    ],
    "hide_hero": true,
-   "notes": "2.12, 2.13. Ruins from the settlement kit, the fissure from the wilderness kit's magick set.",
+   "notes": "2.12, 2.13. COU-07, approved 2026-12-30: 0.864 engine px a board px; the ruin stands at y 238. The fissure is the wilderness kit's.",
    "props": [
-    {
-     "id": "cs_ruin_set_0",
-     "sprite": "imp_set_ruined_entrance",
-     "pos": {
-      "x": 120,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_1",
-     "sprite": "imp_set_collapsed_wall",
-     "pos": {
-      "x": 230,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_2",
-     "sprite": "imp_set_ruined_stone_boundary",
-     "pos": {
-      "x": 330,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_3",
-     "sprite": "imp_set_collapsed_wall",
-     "pos": {
-      "x": 470,
-      "y": 236
-     },
-     "solid": false,
-     "flip_x": true
-    },
-    {
-     "id": "cs_ruin_set_4",
-     "sprite": "imp_set_ruined_stone_boundary",
-     "pos": {
-      "x": 820,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_5",
-     "sprite": "imp_set_collapsed_wall",
-     "pos": {
-      "x": 930,
-      "y": 242
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_6",
-     "sprite": "wld_tree_weathered_bare_tree",
-     "pos": {
-      "x": 400,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_7",
-     "sprite": "wld_tree_mixed_dead_oak",
-     "pos": {
-      "x": 760,
-      "y": 222
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_8",
-     "sprite": "wld_tree_weathered_twisted_old_tree",
-     "pos": {
-      "x": 40,
-      "y": 236
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_9",
-     "sprite": "wld_rock_a_monolith",
-     "pos": {
-      "x": 560,
-      "y": 244
-     },
-     "solid": false,
-     "scale": 0.8
-    },
-    {
-     "id": "cs_ruin_set_10",
-     "sprite": "wld_rock_b_monolith",
-     "pos": {
-      "x": 712,
-      "y": 246
-     },
-     "solid": false,
-     "scale": 0.8,
-     "flip_x": true
-    },
-    {
-     "id": "cs_ruin_set_11",
-     "sprite": "imp_set_burned_fence",
-     "pos": {
-      "x": 880,
-      "y": 262
-     },
-     "solid": false
-    },
-    {
-     "id": "cs_ruin_set_12",
-     "sprite": "wld_rock_a_layered_slab",
-     "pos": {
-      "x": 300,
-      "y": 316
-     },
-     "solid": false,
-     "scale": 0.5
-    },
     {
      "id": "cs_fissure",
      "sprite": "wld_magick_glowing_fissure",
@@ -2272,58 +1380,29 @@
      }
     }
    ],
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "parallax only (camera_factor)"
-   },
    "lighting": {
-    "ambient": "#6e6394",
+    "ambient": "#959dc8",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
+     "background": 0,
+     "characters": 0.65,
      "props": 1,
-     "foreground": 1
+     "foreground": 0
     },
     "sources": [
      {
-      "id": "lamp_0",
+      "id": "rift",
       "at": {
-       "x": 640.0,
-       "y": 300.0,
-       "h": 8.0
+       "x": 640,
+       "y": 304,
+       "h": 10
       },
-      "radius": 190.0,
+      "radius": 190,
       "color": "#b05ad0",
-      "intensity": 1.0,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 1
-      }
-     },
-     {
-      "id": "lamp_1",
-      "at": {
-       "x": 640.0,
-       "y": 300.0,
-       "h": 30.0
-      },
-      "radius": 90.0,
-      "color": "#ff5a7a",
-      "intensity": 0.8,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 2
-      }
+      "intensity": 0.7,
+      "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The plate keeps its painted light (influence 0); lamps stand where they are painted and light people and loose things only."
    },
    "npcs": [
     {
@@ -2383,15 +1462,15 @@
     },
     {
      "id": "cs_mays",
-     "character": "haven_warlock_coat",
-     "name": "Mays (stand-in)",
+     "character": "mays",
+     "name": "Warlock",
      "pos": {
       "x": 590,
       "y": 304
      },
      "facing": "right",
      "anim": "idle",
-     "notes": "STAND-IN: CH-040"
+     "notes": "Mays. Unnamed until Chapter Twelve (design/adaptation/fidelity.md)."
     },
     {
      "id": "cs_third",
@@ -2404,7 +1483,13 @@
      "facing": "left",
      "anim": "idle"
     }
-   ]
+   ],
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-07.png",
+    "top": -37,
+    "height": 426.7,
+    "smooth": true
+   }
   }
  ],
  "notes": "Hand-owned since 2026-12-29."

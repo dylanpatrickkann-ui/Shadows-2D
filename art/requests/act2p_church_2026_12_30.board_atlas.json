@@ -1,0 +1,126 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "church",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/church",
+ "_notes": "CHU-02 is a room plate, used uncut.",
+ "sources": {
+  "CHU-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/church/chu-01.png",
+   "sha256": "9c8eb9d017dbaa227186fa92372cc814a320054e3abfa16fcc03b6c10f01be19",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "couronne_pastor_cast",
+   "atlas": "art/atlases/prototype/couronne_pastor_cast_atlas.webp",
+   "meta_id": "couronne_pastor_cast",
+   "cell": [
+    60,
+    76
+   ],
+   "anchor": [
+    30.0,
+    70
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "The pastor of 2.04.",
+   "characters": {
+    "couronne_pastor": {
+     "source_scales": {
+      "CHU-01": 0.132
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0"
+      ],
+      "walk": [
+       "idle0"
+      ],
+      "talk": [
+       "explain",
+       "idle0",
+       "point"
+      ]
+     },
+     "fps": {
+      "idle": 1,
+      "walk": 2,
+      "talk": 0.6
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "CHU-01",
+       "rect": [
+        201,
+        17,
+        171,
+        483
+       ]
+      },
+      {
+       "name": "read",
+       "source": "CHU-01",
+       "rect": [
+        661,
+        19,
+        190,
+        481
+       ]
+      },
+      {
+       "name": "explain",
+       "source": "CHU-01",
+       "rect": [
+        1111,
+        15,
+        274,
+        485
+       ]
+      },
+      {
+       "name": "point",
+       "source": "CHU-01",
+       "rect": [
+        177,
+        522,
+        287,
+        487
+       ]
+      },
+      {
+       "name": "pray",
+       "source": "CHU-01",
+       "rect": [
+        652,
+        525,
+        184,
+        484
+       ]
+      },
+      {
+       "name": "look_up",
+       "source": "CHU-01",
+       "rect": [
+        1118,
+        519,
+        176,
+        491
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": []
+}

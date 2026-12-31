@@ -36,56 +36,51 @@
    "id": "cm_shack",
    "name": "Veraken's shack",
    "size": {
-    "w": 760,
+    "w": 400,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
-    "walk_top": 242
+    "bottom": 240,
+    "walk_top": 198
    },
    "camera": {
     "mode": "follow",
-    "zoom": 1.5,
+    "zoom": 2.2,
     "outside_fill": "#0a0709",
     "bounds": {
      "x": 0,
-     "y": 96,
-     "w": 760,
-     "h": 264
+     "y": 63,
+     "w": 400,
+     "h": 182
     }
    },
    "spawns": {
     "start": {
-     "x": 170,
-     "y": 296
+     "x": 89.4,
+     "y": 219.4
     },
     "from_slums": {
-     "x": 700,
-     "y": 300
+     "x": 368.2,
+     "y": 220.9
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      0,
      0
     ]
    },
-   "background": [
-    {
-     "sprite": "tsd_floor",
-     "floor": true
-    }
-   ],
+   "background": [],
    "npcs": [
     {
      "id": "cm_veraken",
      "character": "veraken",
      "name": "Veraken",
      "pos": {
-      "x": 440,
-      "y": 286
+      "x": 231.4,
+      "y": 215.8
      },
      "facing": "left",
      "anim": "idle"
@@ -95,8 +90,8 @@
      "character": "emera",
      "name": "Emera",
      "pos": {
-      "x": 260,
-      "y": 286
+      "x": 136.8,
+      "y": 215.8
      },
      "facing": "right",
      "anim": "idle"
@@ -107,9 +102,9 @@
      "id": "arrival",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 760,
-      "h": 104
+      "y": 196,
+      "w": 400,
+      "h": 46
      },
      "once": false,
      "until_ready": true,
@@ -125,10 +120,10 @@
     {
      "id": "read",
      "area": {
-      "x": 372,
-      "y": 256,
-      "w": 90,
-      "h": 60
+      "x": 190,
+      "y": 198,
+      "w": 70,
+      "h": 40
      },
      "on": "interact",
      "once": false,
@@ -160,9 +155,9 @@
      "id": "deal",
      "area": {
       "x": 0,
-      "y": 236,
-      "w": 760,
-      "h": 104
+      "y": 196,
+      "w": 400,
+      "h": 46
      },
      "once": false,
      "until_ready": true,
@@ -203,122 +198,14 @@
     "attack",
     "offense"
    ],
-   "notes": "2.15. A derelict shack: plank walls from the ship's kit, ruins from the Imperial kit.",
+   "notes": "2.15. COU-05, approved 2026-12-30: 0.315 engine px a board px; the wall stands at y 190. Bedding and broken things from the Imperial kit.",
    "props": [
-    {
-     "id": "cm_shack_set_wall0",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 161.3,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "cm_shack_set_wall1",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 477.9,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "cm_shack_set_wall2",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 794.5,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "cm_shack_set_wall3",
-     "sprite": "tsd_wall",
-     "pos": {
-      "x": 1111.1,
-      "y": 191
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "cm_shack_set_beam0",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 149,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "cm_shack_set_beam1",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 441,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "cm_shack_set_beam2",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 733,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "cm_shack_set_beam3",
-     "sprite": "tsd_beam",
-     "pos": {
-      "x": 1025,
-      "y": 112
-     },
-     "depth_offset": 0,
-     "solid": false,
-     "layer": "wall"
-    },
-    {
-     "id": "cm_shack_set_0",
-     "sprite": "imp_set_broken_window",
-     "pos": {
-      "x": 150,
-      "y": 190
-     },
-     "solid": false,
-     "elev": 34.0
-    },
-    {
-     "id": "cm_shack_set_1",
-     "sprite": "imp_set_broken_window",
-     "pos": {
-      "x": 560,
-      "y": 190
-     },
-     "solid": false,
-     "elev": 34.0
-    },
     {
      "id": "cm_shack_set_2",
      "sprite": "imp_bed_sleeping_mat",
      "pos": {
-      "x": 460,
-      "y": 262
+      "x": 246,
+      "y": 210
      },
      "solid": false
     },
@@ -326,8 +213,8 @@
      "id": "cm_shack_set_3",
      "sprite": "imp_ruin_abandoned_bedding_cluster",
      "pos": {
-      "x": 520,
-      "y": 246
+      "x": 286,
+      "y": 202
      },
      "solid": false
     },
@@ -335,8 +222,8 @@
      "id": "cm_shack_set_4",
      "sprite": "imp_ruin_broken_table_stool",
      "pos": {
-      "x": 290,
-      "y": 232
+      "x": 138,
+      "y": 199
      },
      "solid": false
     },
@@ -344,8 +231,8 @@
      "id": "cm_shack_set_5",
      "sprite": "imp_store_crate_open",
      "pos": {
-      "x": 380,
-      "y": 220
+      "x": 196,
+      "y": 196
      },
      "solid": false
     },
@@ -353,17 +240,8 @@
      "id": "cm_shack_set_6",
      "sprite": "imp_ruin_broken_crate_pottery_cluster",
      "pos": {
-      "x": 620,
-      "y": 226
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_shack_set_7",
-     "sprite": "imp_set_broken_door",
-     "pos": {
-      "x": 690,
-      "y": 238
+      "x": 340,
+      "y": 199
      },
      "solid": false
     },
@@ -371,188 +249,113 @@
      "id": "cm_shack_set_8",
      "sprite": "imp_light_chamberstick",
      "pos": {
-      "x": 384,
-      "y": 220.5
+      "x": 198,
+      "y": 196.5
      },
      "solid": false,
-     "elev": 26.0
-    },
-    {
-     "id": "cm_shack_set_9",
-     "sprite": "tsd_post",
-     "pos": {
-      "x": 230,
-      "y": 208
-     },
-     "solid": false
+     "elev": 17
     }
    ],
    "lighting": {
-    "ambient": "#575a7c",
+    "ambient": "#747aa2",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
+     "background": 0,
+     "characters": 0.65,
      "props": 1,
-     "foreground": 1
+     "foreground": 0
     },
     "sources": [
      {
       "id": "lamp_0",
       "at": {
-       "x": 386.0,
-       "y": 226.0,
-       "h": 34.0
+       "x": 198,
+       "y": 204,
+       "h": 30
       },
-      "radius": 190.0,
-      "color": "#ffbf73",
-      "intensity": 0.85,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 1
-      }
+      "radius": 110,
+      "color": "#ffb469",
+      "intensity": 0.4,
+      "falloff": "smooth"
      },
      {
-      "id": "lamp_1",
+      "id": "door",
       "at": {
-       "x": 150.0,
-       "y": 200.0,
-       "h": 50.0
+       "x": 16,
+       "y": 206,
+       "h": 40
       },
-      "radius": 120.0,
+      "radius": 100,
+      "color": "#ffb469",
+      "intensity": 0.5,
+      "falloff": "smooth"
+     },
+     {
+      "id": "moon",
+      "at": {
+       "x": 248,
+       "y": 200,
+       "h": 50
+      },
+      "radius": 90,
       "color": "#8aa0ff",
       "intensity": 0.5,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 2
-      }
+      "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The plate keeps its painted light (influence 0); lamps stand where they are painted and light people and loose things only."
+   },
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-05.png",
+    "top": 63,
+    "height": 182,
+    "smooth": true
    }
   },
   {
    "id": "cm_slums",
    "name": "The slums, running",
    "size": {
-    "w": 1300,
+    "w": 984,
     "h": 360
    },
    "floor": {
     "top": 190,
-    "bottom": 340,
+    "bottom": 320,
     "walk_top": 242
    },
    "camera": {
     "mode": "follow",
     "zoom": 1.4,
-    "outside_fill": "#0d0c10"
+    "outside_fill": "#0d0c10",
+    "bounds": {
+     "x": 0,
+     "y": -64,
+     "w": 984,
+     "h": 393.3
+    }
    },
    "spawns": {
     "start": {
-     "x": 210,
-     "y": 298
+     "x": 159.0,
+     "y": 286.8
     },
     "from_shack": {
-     "x": 60,
-     "y": 300
+     "x": 45.4,
+     "y": 288.4
     },
     "from_court": {
-     "x": 1240,
-     "y": 300
+     "x": 938.7,
+     "y": 288.4
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      1,
      0
     ]
    },
-   "background": [
-    {
-     "sprite": "wld_sky_c",
-     "pos": {
-      "x": 0,
-      "y": 190
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "wld_px_c_rocky_mountains",
-     "pos": {
-      "x": 0,
-      "y": 138
-     },
-     "motion": {
-      "id": "px_c_1",
-      "travel_factor": 0,
-      "camera_factor": 0.82,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_rolling_hills",
-     "pos": {
-      "x": 0,
-      "y": 150
-     },
-     "motion": {
-      "id": "px_c_2",
-      "travel_factor": 0,
-      "camera_factor": 0.68,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_deciduous_treeline",
-     "pos": {
-      "x": 0,
-      "y": 168
-     },
-     "motion": {
-      "id": "px_c_3",
-      "travel_factor": 0,
-      "camera_factor": 0.5,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_conifer_treeline",
-     "pos": {
-      "x": 0,
-      "y": 192
-     },
-     "motion": {
-      "id": "px_c_4",
-      "travel_factor": 0,
-      "camera_factor": 0.35,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_ground_gravel",
-     "floor": true
-    },
-    {
-     "sprite": "wld_decal_trail_dirt",
-     "pos": {
-      "x": 0,
-      "y": 306
-     },
-     "repeat_x": true
-    }
-   ],
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "parallax only (camera_factor)"
-   },
+   "background": [],
    "ambient": {
     "wind": {
      "x": 14,
@@ -571,94 +374,20 @@
    },
    "props": [
     {
-     "id": "cm_slums_set_0",
-     "sprite": "imp_set_weathered_dwelling",
-     "pos": {
-      "x": 120,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_slums_set_1",
-     "sprite": "imp_set_collapsed_shelter",
-     "pos": {
-      "x": 290,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_slums_set_2",
-     "sprite": "imp_set_weathered_dwelling",
-     "pos": {
-      "x": 450,
-      "y": 236
-     },
-     "solid": false,
-     "flip_x": true
-    },
-    {
-     "id": "cm_slums_set_3",
-     "sprite": "imp_set_timber_family_home",
-     "pos": {
-      "x": 680,
-      "y": 232
-     },
-     "solid": false
-    },
-    {
      "id": "cm_slums_set_4",
      "sprite": "imp_ruin_overturned_handcart",
      "pos": {
-      "x": 820,
-      "y": 250
+      "x": 620.7,
+      "y": 248.4
      },
      "solid": false
-    },
-    {
-     "id": "cm_slums_set_5",
-     "sprite": "imp_set_weathered_dwelling",
-     "pos": {
-      "x": 920,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_slums_set_6",
-     "sprite": "imp_ruin_collapsed_shelter",
-     "pos": {
-      "x": 1070,
-      "y": 244
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_slums_set_7",
-     "sprite": "imp_set_stone_farmhouse",
-     "pos": {
-      "x": 1240,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_slums_set_8",
-     "sprite": "imp_set_laundry_line",
-     "pos": {
-      "x": 560,
-      "y": 236
-     },
-     "solid": false,
-     "elev": 60.0
     },
     {
      "id": "cm_slums_set_9",
      "sprite": "imp_ruin_broken_crate_pottery_cluster",
      "pos": {
-      "x": 380,
-      "y": 250
+      "x": 287.7,
+      "y": 248.4
      },
      "solid": false
     },
@@ -666,75 +395,40 @@
      "id": "cm_slums_set_10",
      "sprite": "imp_ruin_broken_table_stool",
      "pos": {
-      "x": 780,
-      "y": 248
+      "x": 590.5,
+      "y": 246.8
      },
      "solid": false
     },
     {
-     "id": "cm_slums_set_11",
-     "sprite": "imp_set_broken_hanging_sign",
+     "id": "cm_view_mist",
      "pos": {
-      "x": 1010,
-      "y": 236
-     },
-     "solid": false,
-     "elev": 64.0
-    },
-    {
-     "id": "cm_slums_set_12",
-     "sprite": "imp_set_street_lantern",
-     "pos": {
-      "x": 570,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_fog_a",
-     "sprite": "fog_bank_mid_01",
-     "pos": {
-      "x": 60,
-      "y": 236
+      "x": 620,
+      "y": 326
      },
      "solid": false,
      "hidden": true,
-     "scale": 1.6,
-     "opacity": 0.8
-    },
-    {
-     "id": "cm_fog_b",
-     "sprite": "fog_bank_near_01",
-     "pos": {
-      "x": 20,
-      "y": 300
+     "depth_offset": 0,
+     "sort_offset": 900,
+     "elev": 0,
+     "composite": {
+      "image": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-09.png",
+      "columns": 1,
+      "rows": 1,
+      "width": 720,
+      "height": 240.0
      },
-     "solid": false,
-     "hidden": true,
-     "scale": 1.5,
-     "opacity": 0.8
-    },
-    {
-     "id": "cm_fog_c",
-     "sprite": "mist_bank_a",
-     "pos": {
-      "x": 100,
-      "y": 200
-     },
-     "solid": false,
-     "hidden": true,
-     "scale": 1.8,
-     "opacity": 0.8
+     "notes": "a story picture: a scene cuts to it"
     }
    ],
    "triggers": [
     {
      "id": "call",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1300,
-      "h": 104
+      "x": 0.0,
+      "y": 237.2,
+      "w": 984.1,
+      "h": 83.2
      },
      "once": false,
      "until_ready": true,
@@ -774,10 +468,10 @@
     {
      "id": "run",
      "area": {
-      "x": 0,
-      "y": 236,
-      "w": 1300,
-      "h": 104
+      "x": 0.0,
+      "y": 237.2,
+      "w": 984.1,
+      "h": 83.2
      },
      "once": false,
      "until_ready": true,
@@ -825,10 +519,10 @@
      "resolution": {
       "type": "escape",
       "area": {
-       "x": 1120,
-       "y": 236,
-       "w": 100,
-       "h": 104
+       "x": 847.8,
+       "y": 237.2,
+       "w": 75.7,
+       "h": 83.2
       },
       "fail_after": 45,
       "text": "Outrun the Mist",
@@ -841,10 +535,10 @@
      "id": "to_court",
      "kind": "edge",
      "area": {
-      "x": 1288,
-      "y": 236,
+      "x": 972,
+      "y": 237.2,
       "w": 12,
-      "h": 104
+      "h": 83.2
      },
      "to_room": "cm_court",
      "to_spawn": "from_slums",
@@ -862,14 +556,14 @@
     {
      "id": "front",
      "area": {
-      "x": -240,
-      "y": 236,
-      "w": 200,
-      "h": 104
+      "x": -181.7,
+      "y": 237.2,
+      "w": 151.4,
+      "h": 83.2
      },
      "toward": "right",
      "speed": 58,
-     "limit": 1080,
+     "limit": 818,
      "status": [
       "dread"
      ],
@@ -882,54 +576,42 @@
      }
     }
    ],
-   "notes": "2.15. The slums by night from the settlement and Imperial kits; the Mist front is the runtime's own.",
+   "notes": "2.15. COU-02 as in 2.11 (cs_alley), with the Mist behind them.",
    "lighting": {
-    "ambient": "#5a5f90",
+    "ambient": "#959cc6",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
+     "background": 0,
+     "characters": 0.65,
      "props": 1,
-     "foreground": 1
+     "foreground": 0
     },
     "sources": [
      {
       "id": "lamp_0",
       "at": {
-       "x": 576.0,
-       "y": 246.0,
-       "h": 62.0
+       "x": 330.8,
+       "y": 245.2,
+       "h": 70
       },
-      "radius": 190.0,
-      "color": "#ffbf73",
-      "intensity": 0.8,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 1
-      }
+      "radius": 136,
+      "color": "#ffb469",
+      "intensity": 0.85,
+      "falloff": "smooth"
      },
      {
       "id": "lamp_1",
       "at": {
-       "x": 230.0,
-       "y": 240.0,
-       "h": 40.0
+       "x": 847.1,
+       "y": 245.2,
+       "h": 70
       },
-      "radius": 90.0,
-      "color": "#ffbf73",
-      "intensity": 0.4,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 2
-      }
+      "radius": 136,
+      "color": "#ffb469",
+      "intensity": 0.85,
+      "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The plate keeps its painted light (influence 0); lamps stand where they are painted and light people and loose things only."
    },
    "npcs": [
     {
@@ -937,8 +619,8 @@
      "character": "emera",
      "name": "Emera",
      "pos": {
-      "x": 262,
-      "y": 290
+      "x": 198.3,
+      "y": 280.4
      },
      "facing": "right",
      "anim": "idle",
@@ -955,8 +637,8 @@
      "character": "veraken",
      "name": "Veraken",
      "pos": {
-      "x": 320,
-      "y": 288
+      "x": 242.2,
+      "y": 278.8
      },
      "facing": "right",
      "anim": "idle",
@@ -973,8 +655,8 @@
      "character": "emera",
      "name": "Emera",
      "pos": {
-      "x": 1190,
-      "y": 288
+      "x": 900.8,
+      "y": 278.8
      },
      "facing": "left",
      "anim": "idle",
@@ -991,8 +673,8 @@
      "character": "veraken",
      "name": "Veraken",
      "pos": {
-      "x": 1236,
-      "y": 284
+      "x": 935.7,
+      "y": 275.6
      },
      "facing": "left",
      "anim": "idle",
@@ -1004,7 +686,13 @@
       }
      }
     }
-   ]
+   ],
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/couronne/cou-02.png",
+    "top": -64,
+    "height": 393.3,
+    "smooth": true
+   }
   },
   {
    "id": "cm_court",
@@ -1025,102 +713,29 @@
    },
    "spawns": {
     "start": {
-     "x": 110,
+     "x": 27.5,
      "y": 300
     },
     "from_slums": {
-     "x": 60,
+     "x": 15.0,
      "y": 300
     }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      2,
      0
     ]
    },
-   "background": [
-    {
-     "sprite": "wld_sky_c",
-     "pos": {
-      "x": 0,
-      "y": 190
-     },
-     "repeat_x": true
-    },
-    {
-     "sprite": "wld_px_c_rocky_mountains",
-     "pos": {
-      "x": 0,
-      "y": 138
-     },
-     "motion": {
-      "id": "px_c_1",
-      "travel_factor": 0,
-      "camera_factor": 0.82,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_rolling_hills",
-     "pos": {
-      "x": 0,
-      "y": 150
-     },
-     "motion": {
-      "id": "px_c_2",
-      "travel_factor": 0,
-      "camera_factor": 0.68,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_deciduous_treeline",
-     "pos": {
-      "x": 0,
-      "y": 168
-     },
-     "motion": {
-      "id": "px_c_3",
-      "travel_factor": 0,
-      "camera_factor": 0.5,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_px_c_conifer_treeline",
-     "pos": {
-      "x": 0,
-      "y": 192
-     },
-     "motion": {
-      "id": "px_c_4",
-      "travel_factor": 0,
-      "camera_factor": 0.35,
-      "repeat_x": true
-     }
-    },
-    {
-     "sprite": "wld_ground_gravel",
-     "floor": true
-    },
-    {
-     "sprite": "wld_decal_trail_dirt",
-     "pos": {
-      "x": 0,
-      "y": 306
-     },
-     "repeat_x": true
-    }
-   ],
+   "background": [],
    "npcs": [
     {
      "id": "cm_emera3",
      "character": "emera",
      "name": "Emera",
      "pos": {
-      "x": 286,
+      "x": 136,
       "y": 292
      },
      "facing": "right",
@@ -1131,7 +746,7 @@
      "character": "veraken",
      "name": "Veraken",
      "pos": {
-      "x": 214,
+      "x": 64,
       "y": 296
      },
      "facing": "right",
@@ -1142,7 +757,7 @@
      "character": "tulio",
      "name": "Tulio",
      "pos": {
-      "x": 760,
+      "x": 610,
       "y": 292
      },
      "facing": "left",
@@ -1174,7 +789,7 @@
      "character": "crew_warren",
      "name": "Warren",
      "pos": {
-      "x": 930,
+      "x": 780,
       "y": 270
      },
      "facing": "left",
@@ -1188,7 +803,7 @@
      "character": "crew_francois",
      "name": "François",
      "pos": {
-      "x": 1000,
+      "x": 850,
       "y": 300
      },
      "facing": "left",
@@ -1202,7 +817,7 @@
      "character": "crew_ginger",
      "name": "Crewman",
      "pos": {
-      "x": 890,
+      "x": 740,
       "y": 318
      },
      "facing": "left",
@@ -1216,7 +831,7 @@
      "character": "crew_dark",
      "name": "Crewman",
      "pos": {
-      "x": 1060,
+      "x": 910,
       "y": 280
      },
      "facing": "left",
@@ -1230,7 +845,7 @@
      "character": "crew_shaved",
      "name": "Crewman",
      "pos": {
-      "x": 960,
+      "x": 810,
       "y": 324
      },
      "facing": "left",
@@ -1244,13 +859,43 @@
      "character": "crew_red",
      "name": "Crewman",
      "pos": {
-      "x": 1110,
+      "x": 960,
       "y": 312
      },
      "facing": "left",
      "anim": "threaten",
      "if": {
       "flag": "act2_cm_found"
+     }
+    },
+    {
+     "id": "cm_kindred",
+     "character": "kindred_maw",
+     "name": "It",
+     "pos": {
+      "x": 676,
+      "y": 240
+     },
+     "facing": "left",
+     "anim": "climb",
+     "elevation": 150,
+     "if": {
+      "all": [
+       {
+        "objective": {
+         "quest": "act2_cm_mist",
+         "id": "tulio",
+         "done": true
+        }
+       },
+       {
+        "objective": {
+         "quest": "act2_cm_mist",
+         "id": "kindred",
+         "done": false
+        }
+       }
+      ]
      }
     }
    ],
@@ -1391,7 +1036,7 @@
          "id": "tulio",
          "enemy_type": "boss_tulio",
          "pos": {
-          "x": 820,
+          "x": 670,
           "y": 290
          },
          "ai": {
@@ -1415,88 +1060,13 @@
      }
     }
    ],
-   "notes": "2.16. A ruined courtyard against the city wall, from the settlement kit.",
+   "notes": "2.16. COU-06, approved 2026-12-30, turned round so that the way out under the wall is on the side Veraken shows it: 0.953 engine px a board px, the wall stands at y 240. A courtyard of the slums against the city wall.",
    "props": [
-    {
-     "id": "cm_court_set_0",
-     "sprite": "imp_set_low_stone_wall",
-     "pos": {
-      "x": 90,
-      "y": 216
-     },
-     "solid": false,
-     "scale": 2.4
-    },
-    {
-     "id": "cm_court_set_1",
-     "sprite": "imp_set_low_stone_wall",
-     "pos": {
-      "x": 330,
-      "y": 216
-     },
-     "solid": false,
-     "scale": 2.4
-    },
-    {
-     "id": "cm_court_set_2",
-     "sprite": "imp_set_collapsed_wall",
-     "pos": {
-      "x": 560,
-      "y": 226
-     },
-     "solid": false,
-     "scale": 1.5
-    },
-    {
-     "id": "cm_court_set_3",
-     "sprite": "imp_set_two_story_village_home",
-     "pos": {
-      "x": 820,
-      "y": 234
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_court_set_4",
-     "sprite": "imp_set_ruined_entrance",
-     "pos": {
-      "x": 1010,
-      "y": 238
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_court_set_5",
-     "sprite": "imp_set_collapsed_wall",
-     "pos": {
-      "x": 1130,
-      "y": 240
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_court_set_6",
-     "sprite": "imp_set_ruined_stone_boundary",
-     "pos": {
-      "x": 660,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_court_set_7",
-     "sprite": "imp_ruin_broken_palisade",
-     "pos": {
-      "x": 200,
-      "y": 240
-     },
-     "solid": false
-    },
     {
      "id": "cm_court_set_8",
      "sprite": "wld_grass_wild_oats",
      "pos": {
-      "x": 460,
+      "x": 310,
       "y": 262
      },
      "solid": false
@@ -1505,7 +1075,7 @@
      "id": "cm_court_set_9",
      "sprite": "wld_grass_tussock_grass",
      "pos": {
-      "x": 620,
+      "x": 470,
       "y": 322
      },
      "solid": false
@@ -1514,29 +1084,8 @@
      "id": "cm_court_set_10",
      "sprite": "wld_grass_wild_oats",
      "pos": {
-      "x": 980,
+      "x": 830,
       "y": 316
-     },
-     "solid": false
-    },
-    {
-     "id": "cm_court_set_11",
-     "sprite": "imp_set_ruined_well",
-     "pos": {
-      "x": 700,
-      "y": 250
-     },
-     "solid": false,
-     "scale": 0.8
-    },
-    {
-     "id": "cm_hole",
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "the furrow under the wall (no art yet)",
-     "pos": {
-      "x": 342,
-      "y": 250
      },
      "solid": false
     },
@@ -1544,7 +1093,7 @@
      "id": "cm_leaves",
      "sprite": "wld_shrub_dark_shrub",
      "pos": {
-      "x": 346,
+      "x": 192,
       "y": 254
      },
      "solid": false,
@@ -1554,13 +1103,14 @@
        "id": "come",
        "done": false
       }
-     }
+     },
+     "scale": 1.7
     },
     {
      "id": "cm_statue",
      "sprite": "wld_rock_a_monolith",
      "pos": {
-      "x": 420,
+      "x": 270,
       "y": 252
      },
      "solid": false,
@@ -1572,7 +1122,7 @@
      "id": "cm_statue_cut",
      "sprite": "wld_rock_a_large_rock_cluster",
      "pos": {
-      "x": 424,
+      "x": 274,
       "y": 252
      },
      "solid": false,
@@ -1580,116 +1130,53 @@
      "scale": 0.7
     },
     {
-     "id": "cm_thing",
-     "sprite": "fx_mod_tendril_cluster",
-     "atlas": "alex_combat_fx_atlas",
+     "id": "cm_tongue",
+     "sprite": "kt_straight",
      "pos": {
-      "x": 820,
-      "y": 236
+      "x": 596,
+      "y": 293
      },
      "solid": false,
+     "elev": 39,
      "hidden": true,
-     "depth_offset": 0,
-     "sort_offset": 3,
-     "scale": 2.7,
-     "anims": {
-      "go": {
-       "frames": [
-        "fx_mod_tendril_cluster",
-        "fx_mod_ground_eruption",
-        "fx_mod_rising_claws"
-       ],
-       "fps": 5,
-       "mode": "loop"
-      }
-     },
-     "anim": "go",
-     "notes": "TEMPORARY: the Kindred creature, made of approved shadow art"
-    },
-    {
-     "id": "cm_thing_maw",
-     "sprite": "fx_gnashing_maw2",
-     "atlas": "alex_combat_fx_atlas",
-     "pos": {
-      "x": 820,
-      "y": 237
-     },
-     "solid": false,
-     "hidden": true,
-     "depth_offset": 0,
-     "sort_offset": 3,
-     "scale": 1.5,
-     "anims": {
-      "go": {
-       "frames": [
-        "fx_gnashing_maw1",
-        "fx_gnashing_maw2",
-        "fx_gnashing_maw3",
-        "fx_gnashing_maw2"
-       ],
-       "fps": 5,
-       "mode": "loop"
-      }
-     },
-     "anim": "go",
      "flip_x": true,
-     "notes": "TEMPORARY"
+     "scale": 1.25,
+     "depth_offset": 0,
+     "sort_offset": 4,
+     "notes": "the whip tongue, a loose piece: root at the maw"
     }
    ],
-   "background_motion": {
-    "speed": 0,
-    "in_dialogue": "move",
-    "notes": "parallax only (camera_factor)"
-   },
    "lighting": {
-    "ambient": "#5a5f90",
+    "ambient": "#9aa2cc",
     "influence": {
-     "background": 1,
-     "characters": 0.6,
+     "background": 0,
+     "characters": 0.65,
      "props": 1,
-     "foreground": 1
+     "foreground": 0
     },
     "sources": [
      {
-      "id": "lamp_0",
+      "id": "mist",
       "at": {
-       "x": 820.0,
-       "y": 240.0,
-       "h": 40.0
+       "x": 1000,
+       "y": 230,
+       "h": 60
       },
-      "radius": 120.0,
-      "color": "#ffbf73",
-      "intensity": 0.5,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 1
-      }
-     },
-     {
-      "id": "lamp_1",
-      "at": {
-       "x": 120.0,
-       "y": 220.0,
-       "h": 60.0
-      },
-      "radius": 240.0,
+      "radius": 260,
       "color": "#a07ad0",
       "intensity": 0.4,
-      "falloff": "smooth",
-      "glow": 0.5,
-      "flicker": {
-       "amount": 0.1,
-       "speed": 5,
-       "seed": 2
-      }
+      "falloff": "smooth"
      }
     ],
-    "notes": "DRAFT."
+    "notes": "DRAFT. The plate keeps its painted light (influence 0); lamps stand where they are painted and light people and loose things only."
    },
-   "exits": []
+   "exits": [],
+   "painted": {
+    "image": "art/rooms/couronne/wall_mirrored.webp",
+    "top": -70,
+    "height": 470.3,
+    "smooth": true
+   }
   },
   {
    "id": "cm_forest",

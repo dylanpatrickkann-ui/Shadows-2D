@@ -45,7 +45,6 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Who | Stand-in | In the repo | Existing request |
 |---|---|---|---|
-| Sergeant | `civ_ardenne_10` | nothing | NPC-009 |
 | Captain Monte | `civ_ardenne_09` | nothing | NPC-009 |
 
 ### Enemies

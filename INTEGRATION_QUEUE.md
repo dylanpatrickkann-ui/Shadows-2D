@@ -9,6 +9,13 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Act II prelude, 54 approved boards: Mays, Tulio's combat sheet, soldiers, Kindred, spider, pilgrims, Couronne, the inn, the church (2026-12-30)
+
+- Status: in_progress (processed, staged in Godot and tested; author review of the staging pending).
+- Source: `prelude.zip`, filed in `art/source/act2_prelude_2026_12_30/` (54 originals, checksums in `SHA256SUMS.txt`). It came without a manifest or assembly kit.
+- Record: `design/levels/act2/PRELUDE_ART_INTEGRATION.md`; per board `art/sheets/act2_prelude/INVENTORY.csv`.
+- Done when: the author has looked at the staging and answered the questions in the record.
+
 ### Act II, seven approved batches: Yarth, Gretta, debrief, chamber, rescue, Alainne, Rainoc (2026-12-30)
 
 - Status: integrated (PR #55; staging approved by the author 2026-12-30).

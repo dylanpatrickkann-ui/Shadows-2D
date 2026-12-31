@@ -46,6 +46,10 @@
   "d": {
    "ref": "npc",
    "npc": "cm_crew_d"
+  },
+  "it": {
+   "ref": "npc",
+   "npc": "cm_kindred"
   }
  },
  "poses": {
@@ -81,20 +85,6 @@
    "atlas": "tulio",
    "frames": [
     "tulio__ready1"
-   ],
-   "shadow": true
-  },
-  "tulio_advance": {
-   "atlas": "tulio",
-   "frames": [
-    "tulio__advance"
-   ],
-   "shadow": true
-  },
-  "tulio_recoil": {
-   "atlas": "tulio",
-   "frames": [
-    "tulio__recoil"
    ],
    "shadow": true
   },
@@ -154,19 +144,106 @@
    ],
    "shadow": true
   },
-  "evan_crouch": {
-   "atlas": "evan_fpr",
+  "it_climb": {
+   "atlas": "kindred_maw",
    "frames": [
-    "evan_fpr__crouch"
+    "kindred_maw__climb_down0",
+    "kindred_maw__climb_down1"
+   ],
+   "shadow": true,
+   "fps": 2.5,
+   "once": false
+  },
+  "it_leap": {
+   "atlas": "kindred_maw",
+   "frames": [
+    "kindred_maw__leap"
    ],
    "shadow": true
+  },
+  "it_stalk": {
+   "atlas": "kindred_maw",
+   "frames": [
+    "kindred_maw__stalk"
+   ],
+   "shadow": true
+  },
+  "it_walk": {
+   "atlas": "kindred_maw",
+   "frames": [
+    "kindred_maw__walk0",
+    "kindred_maw__walk1",
+    "kindred_maw__walk2"
+   ],
+   "shadow": true,
+   "fps": 5,
+   "once": false
+  },
+  "it_crouch": {
+   "atlas": "kindred_maw",
+   "frames": [
+    "kindred_maw__crouch"
+   ],
+   "shadow": true
+  },
+  "it_coil": {
+   "atlas": "kindred_maw",
+   "frames": [
+    "kindred_maw__coil"
+   ],
+   "shadow": true
+  },
+  "tulio_wind": {
+   "atlas": "tulio_duel",
+   "frames": [
+    "tulio_duel__wind_release"
+   ],
+   "shadow": true
+  },
+  "tulio_struck": {
+   "atlas": "tulio_duel",
+   "frames": [
+    "tulio_duel__struck"
+   ],
+   "shadow": true
+  },
+  "evan_shield": {
+   "atlas": "evan_cou",
+   "frames": [
+    "evan_cou__shield"
+   ],
+   "shadow": true
+  },
+  "evan_down": {
+   "atlas": "evan_cou",
+   "frames": [
+    "evan_cou__crouch_in"
+   ],
+   "shadow": true
+  },
+  "evan_crawl": {
+   "atlas": "evan_cou",
+   "frames": [
+    "evan_cou__crawl0",
+    "evan_cou__crawl1",
+    "evan_cou__squeeze",
+    "evan_cou__crawl2"
+   ],
+   "shadow": true,
+   "fps": 5,
+   "once": false
   }
  },
  "intro": [
   {
+   "hide": {
+    "actor": "it"
+   }
+  },
+  {
    "place": {
     "actor": "evan",
-    "x": 420,
+    "x": 270,
     "y": 300,
     "face": "right"
    }
@@ -180,7 +257,7 @@
   {
    "place": {
     "actor": "emera",
-    "x": 340,
+    "x": 190,
     "y": 290,
     "face": "right"
    }
@@ -188,7 +265,7 @@
   {
    "place": {
     "actor": "veraken",
-    "x": 366,
+    "x": 216,
     "y": 298,
     "face": "right"
    }
@@ -202,7 +279,7 @@
   {
    "place": {
     "actor": "tulio",
-    "x": 600,
+    "x": 450,
     "y": 294,
     "face": "left"
    }
@@ -215,7 +292,7 @@
   },
   {
    "shot": {
-    "x": 520,
+    "x": 370,
     "y": 270,
     "h": 40,
     "zoom": 1.8,
@@ -255,7 +332,7 @@
   {
    "move": {
     "actor": "c",
-    "x": 700,
+    "x": 550,
     "y": 306,
     "t": 6.52,
     "ease": "linear",
@@ -308,52 +385,27 @@
    },
    {
     "shot": {
-     "x": 800,
-     "y": 200,
+     "x": 640,
+     "y": 196,
      "h": 60,
-     "zoom": 1.6,
+     "zoom": 1.7,
      "frame_y": 0.4,
-     "move": 1.6
+     "move": 1.4
     }
    },
    {
-    "prop": {
-     "id": "cm_thing",
-     "visible": true
-    }
-   },
-   {
-    "prop": {
-     "id": "cm_thing_maw",
-     "visible": true
-    }
-   },
-   {
-    "prop_move": {
-     "id": "cm_thing",
-     "from": {
-      "x": 820,
-      "y": 236,
-      "h": 130
-     },
-     "x": 800,
+    "place": {
+     "actor": "it",
+     "x": 676,
      "y": 240,
-     "h": 76,
-     "t": 2.2
+     "h": 120,
+     "face": "left",
+     "pose": "it_climb"
     }
    },
    {
-    "prop_move": {
-     "id": "cm_thing_maw",
-     "from": {
-      "x": 820,
-      "y": 237,
-      "h": 150
-     },
-     "x": 800,
-     "y": 241,
-     "h": 96,
-     "t": 2.2
+    "show": {
+     "actor": "it"
     }
    },
    {
@@ -363,16 +415,26 @@
     }
    },
    {
+    "move": {
+     "actor": "it",
+     "x": 664,
+     "y": 241,
+     "t": 2.2,
+     "ease": "linear",
+     "h": 56
+    }
+   },
+   {
     "hold": 2
    }
   ],
   "n04": [
    {
     "shot": {
-     "x": 640,
-     "y": 260,
+     "x": 560,
+     "y": 256,
      "h": 50,
-     "zoom": 1.6,
+     "zoom": 1.7,
      "frame_y": 0.4,
      "move": 0.4
     }
@@ -388,7 +450,7 @@
    {
     "pose": {
      "actor": "tulio",
-     "pose": "tulio_advance"
+     "pose": "tulio_wind"
     }
    },
    {
@@ -399,19 +461,19 @@
    {
     "beam": {
      "from": {
-      "x": 630,
+      "x": 480,
       "y": 290,
       "h": 46
      },
      "to": {
-      "x": 790,
+      "x": 630,
       "y": 240,
-      "h": 110
+      "h": 90
      },
      "sweep": {
-      "x": 800,
+      "x": 656,
       "y": 240,
-      "h": 70
+      "h": 50
      },
      "t": 0.4,
      "width": 2,
@@ -419,25 +481,29 @@
     }
    },
    {
-    "prop_move": {
-     "id": "cm_thing",
-     "x": 850,
-     "y": 262,
-     "h": 6,
-     "t": 0.6
-    }
-   },
-   {
-    "prop_move": {
-     "id": "cm_thing_maw",
-     "x": 850,
-     "y": 263,
-     "h": 30,
-     "t": 0.6
-    }
-   },
-   {
     "hold": 0.3
+   },
+   {
+    "pose": {
+     "actor": "it",
+     "pose": "it_leap"
+    }
+   },
+   {
+    "move": {
+     "actor": "it",
+     "x": 672,
+     "y": 272,
+     "t": 0.5,
+     "ease": "smooth",
+     "h": 0
+    }
+   },
+   {
+    "pose": {
+     "actor": "it",
+     "pose": "it_coil"
+    }
    },
    {
     "sfx": {
@@ -454,53 +520,36 @@
     "hold": 0.6
    },
    {
+    "pose": {
+     "actor": "it",
+     "pose": "it_stalk"
+    }
+   },
+   {
     "sfx": {
      "id": "shadow_lash"
     }
    },
    {
-    "strokes": {
-     "at": {
-      "x": 846,
-      "y": 280,
-      "h": 34
-     },
-     "lines": [
-      [
-       [
-        0,
-        0
-       ],
-       [
-        -30,
-        8
-       ],
-       [
-        -62,
-        2
-       ],
-       [
-        -96,
-        -6
-       ],
-       [
-        -130,
-        -12
-       ]
-      ]
-     ],
-     "t": 0.14,
-     "hold": 0.3,
-     "fade": 0.4,
-     "taper": true,
-     "width": 3.4,
-     "color": "#5a1220",
-     "glow": "#c03048",
-     "depth": 320
+    "prop": {
+     "id": "cm_tongue",
+     "visible": true
     }
    },
    {
-    "hold": 0.14
+    "hold": 0.24
+   },
+   {
+    "prop": {
+     "id": "cm_tongue",
+     "visible": false
+    }
+   },
+   {
+    "pose": {
+     "actor": "it",
+     "pose": "it_crouch"
+    }
    },
    {
     "fade": {
@@ -532,7 +581,7 @@
    {
     "pose": {
      "actor": "tulio",
-     "pose": "tulio_recoil"
+     "pose": "tulio_struck"
     }
    },
    {
@@ -559,7 +608,7 @@
   "n07": [
    {
     "shot": {
-     "x": 390,
+     "x": 240,
      "y": 270,
      "h": 34,
      "zoom": 2.2,
@@ -603,7 +652,7 @@
   "n09": [
    {
     "shot": {
-     "x": 350,
+     "x": 200,
      "y": 268,
      "h": 36,
      "zoom": 2,
@@ -636,7 +685,7 @@
    {
     "move": {
      "actor": "veraken",
-     "x": 342,
+     "x": 192,
      "y": 266,
      "t": 0.24,
      "ease": "linear",
@@ -686,7 +735,7 @@
    {
     "move": {
      "actor": "emera",
-     "x": 336,
+     "x": 186,
      "y": 268,
      "t": 0.13,
      "ease": "linear",
@@ -753,7 +802,7 @@
    },
    {
     "shot": {
-     "x": 600,
+     "x": 450,
      "y": 262,
      "h": 44,
      "zoom": 1.7,
@@ -762,30 +811,12 @@
     }
    },
    {
-    "prop_move": {
-     "id": "cm_thing",
-     "x": 660,
-     "y": 286,
-     "h": 4,
-     "t": 1.4
-    }
-   },
-   {
-    "prop_move": {
-     "id": "cm_thing_maw",
-     "x": 660,
-     "y": 287,
-     "h": 28,
-     "t": 1.4
-    }
-   },
-   {
     "parallel": [
      [
       {
        "move": {
         "actor": "tulio",
-        "x": 760,
+        "x": 610,
         "y": 300,
         "t": 1.2,
         "ease": "linear",
@@ -797,11 +828,35 @@
       {
        "move": {
         "actor": "w",
-        "x": 880,
+        "x": 730,
         "y": 288,
         "t": 1.2,
         "ease": "linear",
         "face": "left"
+       }
+      }
+     ],
+     [
+      {
+       "pose": {
+        "actor": "it",
+        "pose": "it_walk"
+       }
+      },
+      {
+       "move": {
+        "actor": "it",
+        "x": 510,
+        "y": 288,
+        "t": 1.4,
+        "ease": "linear",
+        "face": "left"
+       }
+      },
+      {
+       "pose": {
+        "actor": "it",
+        "pose": "it_crouch"
        }
       }
      ]
@@ -832,26 +887,8 @@
   ],
   "n14": [
    {
-    "prop_move": {
-     "id": "cm_thing",
-     "x": 496,
-     "y": 292,
-     "h": 2,
-     "t": 2.6
-    }
-   },
-   {
-    "prop_move": {
-     "id": "cm_thing_maw",
-     "x": 494,
-     "y": 293,
-     "h": 26,
-     "t": 2.6
-    }
-   },
-   {
     "shot": {
-     "x": 460,
+     "x": 310,
      "y": 270,
      "h": 34,
      "zoom": 2.4,
@@ -860,7 +897,29 @@
     }
    },
    {
-    "hold": 2.6
+    "pose": {
+     "actor": "it",
+     "pose": "it_walk"
+    }
+   },
+   {
+    "move": {
+     "actor": "it",
+     "x": 338,
+     "y": 292,
+     "t": 2.2,
+     "ease": "linear",
+     "face": "left"
+    }
+   },
+   {
+    "pose": {
+     "actor": "it",
+     "pose": "it_crouch"
+    }
+   },
+   {
+    "hold": 0.4
    }
   ],
   "n15": [
@@ -898,7 +957,7 @@
   "n17": [
    {
     "shot": {
-     "x": 640,
+     "x": 490,
      "y": 270,
      "h": 44,
      "zoom": 1.7,
@@ -909,7 +968,7 @@
    {
     "pose": {
      "actor": "tulio",
-     "pose": "tulio_advance"
+     "pose": "tulio_wind"
     }
    },
    {
@@ -929,14 +988,14 @@
    {
     "pose": {
      "actor": "evan",
-     "pose": "evan_reach"
+     "pose": "evan_shield"
     }
    }
   ],
   "n19": [
    {
     "shot": {
-     "x": 640,
+     "x": 490,
      "y": 262,
      "h": 46,
      "zoom": 1.6,
@@ -945,21 +1004,24 @@
     }
    },
    {
-    "prop_move": {
-     "id": "cm_thing",
-     "x": 730,
-     "y": 292,
-     "h": 4,
-     "t": 0.5
+    "face": {
+     "actor": "it",
+     "dir": "right"
     }
    },
    {
-    "prop_move": {
-     "id": "cm_thing_maw",
-     "x": 736,
-     "y": 293,
-     "h": 30,
-     "t": 0.5
+    "pose": {
+     "actor": "it",
+     "pose": "it_leap"
+    }
+   },
+   {
+    "move": {
+     "actor": "it",
+     "x": 560,
+     "y": 290,
+     "t": 0.5,
+     "ease": "linear"
     }
    },
    {
@@ -980,12 +1042,18 @@
     }
    },
    {
+    "pose": {
+     "actor": "it",
+     "pose": "it_stalk"
+    }
+   },
+   {
     "parallel": [
      [
       {
        "move": {
         "actor": "a",
-        "x": 1120,
+        "x": 970,
         "y": 290,
         "t": 1.4,
         "ease": "linear",
@@ -997,7 +1065,7 @@
       {
        "move": {
         "actor": "f",
-        "x": 1140,
+        "x": 990,
         "y": 304,
         "t": 1.4,
         "ease": "linear",
@@ -1009,7 +1077,7 @@
       {
        "move": {
         "actor": "d",
-        "x": 1100,
+        "x": 950,
         "y": 310,
         "t": 1.4,
         "ease": "linear",
@@ -1028,36 +1096,73 @@
     }
    },
    {
-    "pose": {
-     "actor": "evan",
-     "pose": null
-    }
-   },
-   {
     "walk": {
      "actor": "evan",
-     "x": 344,
-     "y": 270,
+     "x": 232,
+     "y": 262,
      "speed": 170
     }
    },
    {
+    "face": {
+     "actor": "evan",
+     "dir": "left"
+    }
+   },
+   {
     "pose": {
      "actor": "evan",
-     "pose": "evan_crouch"
+     "pose": "evan_down"
+    }
+   },
+   {
+    "shot": {
+     "x": 206,
+     "y": 256,
+     "h": 24,
+     "zoom": 2.6,
+     "frame_y": 0.4,
+     "move": 0.4
     }
    },
    {
     "hold": 0.4
    },
    {
-    "fade": {
-     "to": 1,
-     "duration": 0.5
+    "pose": {
+     "actor": "evan",
+     "pose": "evan_crawl"
     }
    },
    {
-    "hold": 0.5
+    "parallel": [
+     [
+      {
+       "move": {
+        "actor": "evan",
+        "x": 192,
+        "y": 247,
+        "t": 1.1,
+        "ease": "linear",
+        "face": "left"
+       }
+      }
+     ],
+     [
+      {
+       "hold": 0.5
+      },
+      {
+       "fade": {
+        "to": 1,
+        "duration": 0.6
+       }
+      }
+     ]
+    ]
+   },
+   {
+    "hold": 0.4
    }
   ]
  },

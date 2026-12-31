@@ -1,0 +1,1181 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "imperial",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/imperial",
+ "_notes": "IMP-01 bust is reference.",
+ "sources": {
+  "IMP-02": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/imperial/imp-02.png",
+   "sha256": "074888661267756a4154253ece1db5b3465781390be3636b6f6e101933260688",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-03": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/imperial/imp-03.png",
+   "sha256": "0fa2e3e387b9edee2f47a7de0403467b8504eb1eeb9c8e17bb80cce7801788dc",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-04": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/imperial/imp-04.png",
+   "sha256": "b5e418307f480af52c611c0178a2dde0d257fc60a091615728360039225ceca9",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/imperial/imp-01.png",
+   "sha256": "8209ddd203eb3b6733bc697b4c28700bfdf53791a7bfcdc4f48b5b4412cbccb7",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-02b": {
+   "path": "art/sheets/act2_prelude/derived/guard_b_march.png",
+   "sha256": "aa778a196e2a867add9173cb6629916381efdea90ac85b225347dce9f00934fe",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-03b": {
+   "path": "art/sheets/act2_prelude/derived/guard_b_drill.png",
+   "sha256": "d307e6fd72c6ba1aa9127d07bb3c8a8c52e3bb2245a2d9c6b63266f7f77c2539",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-04b": {
+   "path": "art/sheets/act2_prelude/derived/guard_b_hurt.png",
+   "sha256": "866dd32c1226ea4fa14b033d3c1b5b3fd0b62dd6409f7ce10df3c2232644c41c",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-02c": {
+   "path": "art/sheets/act2_prelude/derived/guard_c_march.png",
+   "sha256": "2ea9fc411d37645d6df8e1e86da25ba55786af516649419ef6ec726cdbeb7e6b",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-02d": {
+   "path": "art/sheets/act2_prelude/derived/guard_d_march.png",
+   "sha256": "fdaf6467fcf73e7831b67f18d91c3e5ec648acd06d5b8d847f8f8271a58c0e5b",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-06": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/imperial/imp-06.png",
+   "sha256": "318f82096ee213c62cf38d40c76253796752d630279725a47bbede4f8d2710a4",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "IMP-05": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/imperial/imp-05.png",
+   "sha256": "6a2c813fb98b9961f89498fbdaeccd0e679b9a6feab469f86a45439cca8fdbf3",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "imperial_guard_cast",
+   "atlas": "art/atlases/prototype/imperial_guard_cast_atlas.webp",
+   "meta_id": "imperial_guard_cast",
+   "cell": [
+    176,
+    86
+   ],
+   "anchor": [
+    88.0,
+    80
+   ],
+   "density": 4,
+   "cols": 5,
+   "lazy_levels": [],
+   "notes": "Imperial soldiers, usable anywhere in the Empire. b wears another approved head on the same drawings (tools/derive_act2_prelude.py).",
+   "characters": {
+    "imperial_guard": {
+     "source_scales": {
+      "IMP-02": 0.187,
+      "IMP-03": 0.148,
+      "IMP-04": 0.166,
+      "IMP-01": 0.0855
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "jab": [
+       "level",
+       "thrust",
+       "level"
+      ],
+      "lunge": [
+       "ready2",
+       "swing",
+       "ready3"
+      ],
+      "sweep": [
+       "ready2",
+       "swing",
+       "ready3"
+      ],
+      "butt": [
+       "ready",
+       "level",
+       "ready3"
+      ],
+      "hurt": [
+       "hit"
+      ],
+      "advance": [
+       "ready",
+       "ready3"
+      ],
+      "thrust": [
+       "level",
+       "thrust",
+       "level"
+      ],
+      "swing": [
+       "ready2",
+       "swing",
+       "ready3"
+      ],
+      "staggered": [
+       "hit",
+       "stagger"
+      ],
+      "down": [
+       "sit"
+      ],
+      "yield": [
+       "surrender_knee"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "walk": 7,
+      "run": 10,
+      "advance": 4,
+      "thrust": 8,
+      "swing": 8,
+      "staggered": 5,
+      "yield": 1,
+      "down": 1
+     },
+     "hold_last": [
+      "thrust",
+      "swing",
+      "staggered"
+     ],
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "IMP-02",
+       "rect": [
+        166,
+        7,
+        138,
+        415
+       ]
+      },
+      {
+       "name": "idle1",
+       "source": "IMP-02",
+       "rect": [
+        597,
+        7,
+        152,
+        414
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "IMP-02",
+       "rect": [
+        992,
+        7,
+        205,
+        415
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "IMP-02",
+       "rect": [
+        1464,
+        7,
+        178,
+        415
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "IMP-02",
+       "rect": [
+        128,
+        449,
+        185,
+        417
+       ]
+      },
+      {
+       "name": "walk3",
+       "source": "IMP-02",
+       "rect": [
+        545,
+        449,
+        228,
+        418
+       ]
+      },
+      {
+       "name": "walk4",
+       "source": "IMP-02",
+       "rect": [
+        1034,
+        449,
+        163,
+        418
+       ]
+      },
+      {
+       "name": "walk5",
+       "source": "IMP-02",
+       "rect": [
+        1423,
+        449,
+        223,
+        418
+       ]
+      },
+      {
+       "name": "ready",
+       "source": "IMP-03",
+       "rect": [
+        94,
+        12,
+        318,
+        419
+       ]
+      },
+      {
+       "name": "level",
+       "source": "IMP-03",
+       "rect": [
+        630,
+        33,
+        453,
+        396
+       ]
+      },
+      {
+       "name": "thrust",
+       "source": "IMP-03",
+       "rect": [
+        1204,
+        32,
+        556,
+        398
+       ]
+      },
+      {
+       "name": "ready2",
+       "source": "IMP-03",
+       "rect": [
+        75,
+        445,
+        364,
+        431
+       ]
+      },
+      {
+       "name": "swing",
+       "source": "IMP-03",
+       "rect": [
+        596,
+        481,
+        515,
+        395
+       ]
+      },
+      {
+       "name": "ready3",
+       "source": "IMP-03",
+       "rect": [
+        1259,
+        452,
+        363,
+        424
+       ]
+      },
+      {
+       "name": "hit",
+       "source": "IMP-04",
+       "rect": [
+        133,
+        13,
+        281,
+        401
+       ]
+      },
+      {
+       "name": "stagger",
+       "source": "IMP-04",
+       "rect": [
+        642,
+        46,
+        412,
+        360
+       ]
+      },
+      {
+       "name": "kneel",
+       "source": "IMP-04",
+       "rect": [
+        1200,
+        108,
+        483,
+        311
+       ]
+      },
+      {
+       "name": "surrender_knee",
+       "source": "IMP-04",
+       "rect": [
+        142,
+        520,
+        245,
+        337
+       ]
+      },
+      {
+       "name": "hands_up",
+       "source": "IMP-04",
+       "rect": [
+        722,
+        432,
+        225,
+        429
+       ]
+      },
+      {
+       "name": "sit",
+       "source": "IMP-04",
+       "rect": [
+        1230,
+        588,
+        377,
+        256
+       ]
+      },
+      {
+       "name": "front",
+       "source": "IMP-01",
+       "rect": [
+        72,
+        12,
+        295,
+        845
+       ]
+      },
+      {
+       "name": "side",
+       "source": "IMP-01",
+       "rect": [
+        487,
+        12,
+        207,
+        842
+       ]
+      },
+      {
+       "name": "back",
+       "source": "IMP-01",
+       "rect": [
+        784,
+        12,
+        306,
+        841
+       ]
+      }
+     ]
+    },
+    "imperial_guard_b": {
+     "source_scales": {
+      "IMP-02b": 0.187,
+      "IMP-03b": 0.148,
+      "IMP-04b": 0.166
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "jab": [
+       "level",
+       "thrust",
+       "level"
+      ],
+      "lunge": [
+       "ready2",
+       "swing",
+       "ready3"
+      ],
+      "sweep": [
+       "ready2",
+       "swing",
+       "ready3"
+      ],
+      "butt": [
+       "ready",
+       "level",
+       "ready3"
+      ],
+      "hurt": [
+       "hit"
+      ],
+      "advance": [
+       "ready",
+       "ready3"
+      ],
+      "thrust": [
+       "level",
+       "thrust",
+       "level"
+      ],
+      "swing": [
+       "ready2",
+       "swing",
+       "ready3"
+      ],
+      "staggered": [
+       "hit",
+       "stagger"
+      ],
+      "down": [
+       "sit"
+      ],
+      "yield": [
+       "surrender_knee"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "walk": 7,
+      "run": 10,
+      "advance": 4,
+      "thrust": 8,
+      "swing": 8,
+      "staggered": 5,
+      "yield": 1,
+      "down": 1
+     },
+     "hold_last": [
+      "thrust",
+      "swing",
+      "staggered"
+     ],
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "IMP-02b",
+       "rect": [
+        166,
+        7,
+        138,
+        415
+       ]
+      },
+      {
+       "name": "idle1",
+       "source": "IMP-02b",
+       "rect": [
+        597,
+        7,
+        152,
+        414
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "IMP-02b",
+       "rect": [
+        992,
+        7,
+        205,
+        415
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "IMP-02b",
+       "rect": [
+        1464,
+        7,
+        178,
+        415
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "IMP-02b",
+       "rect": [
+        128,
+        449,
+        185,
+        417
+       ]
+      },
+      {
+       "name": "walk3",
+       "source": "IMP-02b",
+       "rect": [
+        545,
+        449,
+        228,
+        418
+       ]
+      },
+      {
+       "name": "walk4",
+       "source": "IMP-02b",
+       "rect": [
+        1034,
+        449,
+        163,
+        418
+       ]
+      },
+      {
+       "name": "walk5",
+       "source": "IMP-02b",
+       "rect": [
+        1423,
+        449,
+        223,
+        418
+       ]
+      },
+      {
+       "name": "ready",
+       "source": "IMP-03b",
+       "rect": [
+        94,
+        12,
+        318,
+        419
+       ]
+      },
+      {
+       "name": "level",
+       "source": "IMP-03b",
+       "rect": [
+        630,
+        33,
+        453,
+        396
+       ]
+      },
+      {
+       "name": "thrust",
+       "source": "IMP-03b",
+       "rect": [
+        1204,
+        32,
+        556,
+        398
+       ]
+      },
+      {
+       "name": "ready2",
+       "source": "IMP-03b",
+       "rect": [
+        75,
+        445,
+        364,
+        431
+       ]
+      },
+      {
+       "name": "swing",
+       "source": "IMP-03b",
+       "rect": [
+        596,
+        481,
+        515,
+        395
+       ]
+      },
+      {
+       "name": "ready3",
+       "source": "IMP-03b",
+       "rect": [
+        1259,
+        452,
+        363,
+        424
+       ]
+      },
+      {
+       "name": "hit",
+       "source": "IMP-04b",
+       "rect": [
+        133,
+        13,
+        281,
+        401
+       ]
+      },
+      {
+       "name": "stagger",
+       "source": "IMP-04b",
+       "rect": [
+        642,
+        46,
+        412,
+        360
+       ]
+      },
+      {
+       "name": "surrender_knee",
+       "source": "IMP-04b",
+       "rect": [
+        142,
+        520,
+        245,
+        337
+       ]
+      },
+      {
+       "name": "hands_up",
+       "source": "IMP-04b",
+       "rect": [
+        722,
+        432,
+        225,
+        429
+       ]
+      },
+      {
+       "name": "sit",
+       "source": "IMP-04b",
+       "rect": [
+        1230,
+        588,
+        377,
+        256
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "imperial_guard_march_cast",
+   "atlas": "art/atlases/prototype/imperial_guard_march_cast_atlas.webp",
+   "meta_id": "imperial_guard_march_cast",
+   "cell": [
+    64,
+    86
+   ],
+   "anchor": [
+    32.0,
+    80
+   ],
+   "density": 4,
+   "cols": 8,
+   "lazy_levels": [],
+   "notes": "Two more Imperial soldiers, standing and marching only: approved heads on the march board.",
+   "characters": {
+    "imperial_guard_c": {
+     "source_scales": {
+      "IMP-02c": 0.187
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "walk": 7,
+      "run": 10
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "IMP-02c",
+       "rect": [
+        166,
+        7,
+        138,
+        415
+       ]
+      },
+      {
+       "name": "idle1",
+       "source": "IMP-02c",
+       "rect": [
+        597,
+        7,
+        152,
+        414
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "IMP-02c",
+       "rect": [
+        992,
+        7,
+        205,
+        415
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "IMP-02c",
+       "rect": [
+        1464,
+        7,
+        178,
+        415
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "IMP-02c",
+       "rect": [
+        128,
+        449,
+        185,
+        417
+       ]
+      },
+      {
+       "name": "walk3",
+       "source": "IMP-02c",
+       "rect": [
+        545,
+        449,
+        228,
+        418
+       ]
+      },
+      {
+       "name": "walk4",
+       "source": "IMP-02c",
+       "rect": [
+        1034,
+        449,
+        163,
+        418
+       ]
+      },
+      {
+       "name": "walk5",
+       "source": "IMP-02c",
+       "rect": [
+        1423,
+        449,
+        223,
+        418
+       ]
+      }
+     ]
+    },
+    "imperial_guard_d": {
+     "source_scales": {
+      "IMP-02d": 0.187
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "walk": 7,
+      "run": 10
+     },
+     "notes": "",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "IMP-02d",
+       "rect": [
+        166,
+        7,
+        138,
+        415
+       ]
+      },
+      {
+       "name": "idle1",
+       "source": "IMP-02d",
+       "rect": [
+        597,
+        7,
+        152,
+        414
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "IMP-02d",
+       "rect": [
+        992,
+        7,
+        205,
+        415
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "IMP-02d",
+       "rect": [
+        1464,
+        7,
+        178,
+        415
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "IMP-02d",
+       "rect": [
+        128,
+        449,
+        185,
+        417
+       ]
+      },
+      {
+       "name": "walk3",
+       "source": "IMP-02d",
+       "rect": [
+        545,
+        449,
+        228,
+        418
+       ]
+      },
+      {
+       "name": "walk4",
+       "source": "IMP-02d",
+       "rect": [
+        1034,
+        449,
+        163,
+        418
+       ]
+      },
+      {
+       "name": "walk5",
+       "source": "IMP-02d",
+       "rect": [
+        1423,
+        449,
+        223,
+        418
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "imperial_guard_kit",
+   "atlas": "art/atlases/prototype/imperial_guard_kit_atlas.webp",
+   "json": "art/atlases/prototype/imperial_guard_kit.json",
+   "im": 85,
+   "density": 4,
+   "native_max": 6,
+   "notes": "Imperial equipment and heads as loose pieces.",
+   "pieces": [
+    {
+     "id": "ig_kettle_hat",
+     "source": "IMP-06",
+     "rect": [
+      85,
+      99,
+      305,
+      234
+     ],
+     "scale": 0.075,
+     "role": "prop"
+    },
+    {
+     "id": "ig_helmet",
+     "source": "IMP-06",
+     "rect": [
+      547,
+      75,
+      238,
+      279
+     ],
+     "scale": 0.075,
+     "role": "prop"
+    },
+    {
+     "id": "ig_breastplate",
+     "source": "IMP-06",
+     "rect": [
+      947,
+      49,
+      304,
+      351
+     ],
+     "scale": 0.075,
+     "role": "prop"
+    },
+    {
+     "id": "ig_shield",
+     "source": "IMP-06",
+     "rect": [
+      1416,
+      30,
+      259,
+      386
+     ],
+     "scale": 0.075,
+     "role": "prop"
+    },
+    {
+     "id": "ig_halberd",
+     "source": "IMP-06",
+     "rect": [
+      40,
+      455,
+      391,
+      406
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "ig_staff",
+     "source": "IMP-06",
+     "rect": [
+      478,
+      466,
+      370,
+      381
+     ],
+     "scale": 0.12,
+     "role": "prop"
+    },
+    {
+     "id": "ig_sash",
+     "source": "IMP-06",
+     "rect": [
+      920,
+      524,
+      339,
+      331
+     ],
+     "scale": 0.06,
+     "role": "prop"
+    },
+    {
+     "id": "ig_patch",
+     "source": "IMP-06",
+     "rect": [
+      1412,
+      527,
+      282,
+      295
+     ],
+     "scale": 0.06,
+     "role": "prop"
+    },
+    {
+     "id": "ig_head_a",
+     "source": "IMP-05",
+     "rect": [
+      74,
+      41,
+      303,
+      356
+     ],
+     "scale": 0.034,
+     "role": "prop"
+    },
+    {
+     "id": "ig_head_b",
+     "source": "IMP-05",
+     "rect": [
+      518,
+      41,
+      303,
+      356
+     ],
+     "scale": 0.034,
+     "role": "prop"
+    },
+    {
+     "id": "ig_head_c",
+     "source": "IMP-05",
+     "rect": [
+      962,
+      41,
+      303,
+      356
+     ],
+     "scale": 0.034,
+     "role": "prop"
+    },
+    {
+     "id": "ig_head_d",
+     "source": "IMP-05",
+     "rect": [
+      1405,
+      41,
+      303,
+      356
+     ],
+     "scale": 0.034,
+     "role": "prop"
+    },
+    {
+     "id": "ig_head_e",
+     "source": "IMP-05",
+     "rect": [
+      98,
+      474,
+      263,
+      367
+     ],
+     "scale": 0.034,
+     "role": "prop"
+    },
+    {
+     "id": "ig_head_f",
+     "source": "IMP-05",
+     "rect": [
+      541,
+      474,
+      264,
+      367
+     ],
+     "scale": 0.034,
+     "role": "prop"
+    },
+    {
+     "id": "ig_head_g",
+     "source": "IMP-05",
+     "rect": [
+      985,
+      475,
+      263,
+      366
+     ],
+     "scale": 0.034,
+     "role": "prop"
+    },
+    {
+     "id": "ig_head_h",
+     "source": "IMP-05",
+     "rect": [
+      1429,
+      474,
+      263,
+      367
+     ],
+     "scale": 0.034,
+     "role": "prop"
+    }
+   ]
+  }
+ ]
+}

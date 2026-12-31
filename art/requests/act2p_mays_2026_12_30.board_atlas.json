@@ -1,0 +1,560 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "mays",
+ "density": 4,
+ "library": "art/sheets/act2_prelude/mays",
+ "_notes": "MAYS-08 goes to art/sheets/mays/portraits; the bust of MAYS-01 is reference.",
+ "sources": {
+  "MAYS-02": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/mays/mays-02.png",
+   "sha256": "4ce81e67eb8f4ceea2eb3993469ea8aedf17ba92489bfafa932c3f19dfada872",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "MAYS-01": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/mays/mays-01.png",
+   "sha256": "7085530c32352037c8ca83929e92acbca54c36622f67065dd1c2f41bd670719a",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "MAYS-03": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/mays/mays-03.png",
+   "sha256": "43d0fc6a513863bfb57aeae71aeeca6d355bc032da4c55c9e0e08b209e5f545e",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "MAYS-04": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/mays/mays-04.png",
+   "sha256": "ed30a597448a6165841fb2d56e8c59c7dd358fcef456140a4a407c4f79ea1a8b",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "MAYS-05": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/mays/mays-05.png",
+   "sha256": "3bada70c377658ec1f735c1c542d2285eea0e4889ab2e8bcfddc7c96350565e5",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "MAYS-06": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/mays/mays-06.png",
+   "sha256": "e87e2096738be0bfdeec72c06c5bd29a8aaabb752d29f4373d331a4eda944b8b",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "MAYS-07": {
+   "path": "art/source/act2_prelude_2026_12_30/originals/mays/mays-07.png",
+   "sha256": "ecf566f91fe50a5d2a383b977cbe91f74f029326f1d56973e4ffec336fa7fefc",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "mays_cast",
+   "atlas": "art/atlases/prototype/mays_cast_atlas.webp",
+   "meta_id": "mays_cast",
+   "cell": [
+    116,
+    84
+   ],
+   "anchor": [
+    58.0,
+    78
+   ],
+   "density": 5,
+   "cols": 7,
+   "lazy_levels": [],
+   "notes": "Lieutenant Mays.",
+   "characters": {
+    "mays": {
+     "source_scales": {
+      "MAYS-01": 0.0801,
+      "MAYS-02": 0.159,
+      "MAYS-03": 0.1429,
+      "MAYS-04": 0.1429,
+      "MAYS-05": 0.141,
+      "MAYS-06": 0.1435,
+      "MAYS-07": 0.1425
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "draw": [
+       "kneel0",
+       "draw0",
+       "draw1",
+       "draw0"
+      ],
+      "lash": [
+       "lash0",
+       "lash1",
+       "lash2",
+       "lash3",
+       "lash4",
+       "lash5"
+      ],
+      "defeat": [
+       "hurt0",
+       "hurt1",
+       "stumble",
+       "knee",
+       "fallen",
+       "down"
+      ]
+     },
+     "fps": {
+      "idle": 1.2,
+      "walk": 8,
+      "run": 11,
+      "draw": 1.5,
+      "lash": 9,
+      "defeat": 6
+     },
+     "hold_last": [
+      "lash",
+      "defeat"
+     ],
+     "notes": "Lieutenant Mays, 5 ft 9. No magick in any drawing: glyph, blood and tendril are drawn by the game.",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "MAYS-02",
+       "rect": [
+        171,
+        18,
+        109,
+        412
+       ]
+      },
+      {
+       "name": "idle1",
+       "source": "MAYS-02",
+       "rect": [
+        609,
+        18,
+        115,
+        412
+       ]
+      },
+      {
+       "name": "walk0",
+       "source": "MAYS-02",
+       "rect": [
+        1006,
+        18,
+        220,
+        411
+       ]
+      },
+      {
+       "name": "walk1",
+       "source": "MAYS-02",
+       "rect": [
+        1463,
+        18,
+        175,
+        412
+       ]
+      },
+      {
+       "name": "walk2",
+       "source": "MAYS-02",
+       "rect": [
+        134,
+        461,
+        173,
+        412
+       ]
+      },
+      {
+       "name": "walk3",
+       "source": "MAYS-02",
+       "rect": [
+        555,
+        461,
+        234,
+        411
+       ]
+      },
+      {
+       "name": "walk4",
+       "source": "MAYS-02",
+       "rect": [
+        1021,
+        462,
+        171,
+        411
+       ]
+      },
+      {
+       "name": "walk5",
+       "source": "MAYS-02",
+       "rect": [
+        1482,
+        462,
+        175,
+        411
+       ]
+      },
+      {
+       "name": "front",
+       "source": "MAYS-01",
+       "rect": [
+        109,
+        24,
+        211,
+        824
+       ]
+      },
+      {
+       "name": "side",
+       "source": "MAYS-01",
+       "rect": [
+        472,
+        24,
+        151,
+        821
+       ]
+      },
+      {
+       "name": "back",
+       "source": "MAYS-01",
+       "rect": [
+        819,
+        26,
+        205,
+        819
+       ]
+      },
+      {
+       "name": "hands_behind",
+       "source": "MAYS-03",
+       "rect": [
+        163,
+        16,
+        127,
+        462
+       ]
+      },
+      {
+       "name": "offer",
+       "source": "MAYS-03",
+       "rect": [
+        675,
+        16,
+        180,
+        462
+       ]
+      },
+      {
+       "name": "gesture_low",
+       "source": "MAYS-03",
+       "rect": [
+        1187,
+        15,
+        200,
+        463
+       ]
+      },
+      {
+       "name": "arms_crossed",
+       "source": "MAYS-03",
+       "rect": [
+        163,
+        528,
+        127,
+        462
+       ]
+      },
+      {
+       "name": "claw_up",
+       "source": "MAYS-03",
+       "rect": [
+        653,
+        528,
+        227,
+        462
+       ]
+      },
+      {
+       "name": "claw_out",
+       "source": "MAYS-03",
+       "rect": [
+        1178,
+        525,
+        250,
+        465
+       ]
+      },
+      {
+       "name": "dagger_sheathed",
+       "source": "MAYS-04",
+       "rect": [
+        148,
+        17,
+        142,
+        461
+       ]
+      },
+      {
+       "name": "dagger_show",
+       "source": "MAYS-04",
+       "rect": [
+        676,
+        17,
+        182,
+        461
+       ]
+      },
+      {
+       "name": "star_sign",
+       "source": "MAYS-04",
+       "rect": [
+        1147,
+        17,
+        184,
+        461
+       ]
+      },
+      {
+       "name": "dagger_low",
+       "source": "MAYS-04",
+       "rect": [
+        112,
+        529,
+        283,
+        461
+       ]
+      },
+      {
+       "name": "invoke",
+       "source": "MAYS-04",
+       "rect": [
+        618,
+        497,
+        311,
+        493
+       ]
+      },
+      {
+       "name": "dagger_offer",
+       "source": "MAYS-04",
+       "rect": [
+        1162,
+        524,
+        187,
+        466
+       ]
+      },
+      {
+       "name": "stand",
+       "source": "MAYS-05",
+       "rect": [
+        208,
+        15,
+        130,
+        474
+       ]
+      },
+      {
+       "name": "kneel0",
+       "source": "MAYS-05",
+       "rect": [
+        618,
+        75,
+        260,
+        400
+       ]
+      },
+      {
+       "name": "draw0",
+       "source": "MAYS-05",
+       "rect": [
+        1112,
+        129,
+        280,
+        351
+       ]
+      },
+      {
+       "name": "draw1",
+       "source": "MAYS-05",
+       "rect": [
+        92,
+        641,
+        296,
+        348
+       ]
+      },
+      {
+       "name": "kneel_up",
+       "source": "MAYS-05",
+       "rect": [
+        600,
+        606,
+        284,
+        383
+       ]
+      },
+      {
+       "name": "rise",
+       "source": "MAYS-05",
+       "rect": [
+        1128,
+        532,
+        260,
+        456
+       ]
+      },
+      {
+       "name": "lash0",
+       "source": "MAYS-06",
+       "rect": [
+        110,
+        17,
+        256,
+        464
+       ]
+      },
+      {
+       "name": "lash1",
+       "source": "MAYS-06",
+       "rect": [
+        587,
+        19,
+        270,
+        462
+       ]
+      },
+      {
+       "name": "lash2",
+       "source": "MAYS-06",
+       "rect": [
+        1096,
+        18,
+        390,
+        463
+       ]
+      },
+      {
+       "name": "lash3",
+       "source": "MAYS-06",
+       "rect": [
+        50,
+        534,
+        368,
+        459
+       ]
+      },
+      {
+       "name": "lash4",
+       "source": "MAYS-06",
+       "rect": [
+        591,
+        526,
+        267,
+        468
+       ]
+      },
+      {
+       "name": "lash5",
+       "source": "MAYS-06",
+       "rect": [
+        1135,
+        529,
+        221,
+        465
+       ]
+      },
+      {
+       "name": "hurt0",
+       "source": "MAYS-07",
+       "rect": [
+        145,
+        24,
+        187,
+        467
+       ]
+      },
+      {
+       "name": "hurt1",
+       "source": "MAYS-07",
+       "rect": [
+        576,
+        36,
+        248,
+        457
+       ]
+      },
+      {
+       "name": "stumble",
+       "source": "MAYS-07",
+       "rect": [
+        1069,
+        84,
+        406,
+        406
+       ]
+      },
+      {
+       "name": "knee",
+       "source": "MAYS-07",
+       "rect": [
+        44,
+        628,
+        352,
+        332
+       ]
+      },
+      {
+       "name": "fallen",
+       "source": "MAYS-07",
+       "rect": [
+        494,
+        708,
+        457,
+        239
+       ],
+       "anchor": "bottom_center"
+      },
+      {
+       "name": "down",
+       "source": "MAYS-07",
+       "rect": [
+        1006,
+        785,
+        506,
+        150
+       ],
+       "anchor": "bottom_center"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": []
+}

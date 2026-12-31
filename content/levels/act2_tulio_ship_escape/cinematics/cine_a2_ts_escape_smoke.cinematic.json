@@ -13,13 +13,6 @@
   }
  },
  "poses": {
-  "evan_reach": {
-   "atlas": "evan_fpk",
-   "frames": [
-    "evan_fpk__reach"
-   ],
-   "shadow": true
-  },
   "evan_recoil": {
    "atlas": "evan_fpk",
    "frames": [
@@ -34,6 +27,17 @@
    ],
    "shadow": true,
    "mirror": true
+  },
+  "evan_smoke": {
+   "atlas": "evan_cou",
+   "frames": [
+    "evan_cou__smoke_point",
+    "evan_cou__smoke_draw",
+    "evan_cou__smoke_shape"
+   ],
+   "shadow": true,
+   "fps": 1.2,
+   "once": false
   }
  },
  "intro": [
@@ -61,7 +65,7 @@
   {
    "pose": {
     "actor": "evan",
-    "pose": "evan_reach"
+    "pose": "evan_smoke"
    }
   },
   {

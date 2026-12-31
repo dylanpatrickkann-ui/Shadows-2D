@@ -4,7 +4,7 @@
  "family": "human",
  "eldritch": false,
  "status": "draft",
- "look": "PLACEHOLDER (code-drawn).",
+ "look": "Approved sheet imperial_guard_cast (imperial_guard).",
  "stats": {
   "hp": 90,
   "attack": 12,
@@ -49,11 +49,44 @@
   }
  },
  "render": {
-  "kind": "figure",
+  "kind": "sprite",
+  "cast": "imperial_guard_cast",
+  "char": "imperial_guard",
+  "w": 26,
+  "h": 70,
   "color": "#6e6250",
   "accent": "#b8a070",
-  "w": 26,
-  "h": 68
+  "stride": 84,
+  "flinch": 0.22,
+  "state_anims": {
+   "staggered": "staggered",
+   "kneel": "yield",
+   "gone": "yield"
+  },
+  "attack_frames": {
+   "jab": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     2
+    ]
+   },
+   "lunge": {
+    "tell": [
+     0
+    ],
+    "active": [
+     1
+    ],
+    "recover": [
+     2
+    ]
+   }
+  }
  },
  "rewards": {
   "marks": 0,
@@ -61,10 +94,10 @@
   "xp": 0
  },
  "sprites": {
-  "atlas": "code",
+  "atlas": "imperial_guard_cast",
   "frames": [],
   "todo": [
-   "sheet when an art package is approved"
+   "nothing open"
   ]
  },
  "faction": "imperial",

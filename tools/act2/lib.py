@@ -23,16 +23,16 @@ BP = "design/book_one_boss_planning.md"
 CAST = {
     "evan": ("Evan", "evan_companion", True), "alex": ("Alex", "alex_companion", True), "emera": ("Emera", "emera", True),
     "rose": ("Rose", "rose", True), "veraken": ("Veraken", "veraken", True), "sophetia": ("Sophetia", "sophetia", True), "xeras": ("Xeras", "xeras", True), "sadem": ("Dr. Sadem", "sadem", True),
-    "rainoc": ("Rainoc", "rainoc", True), "case": ("Case", "haven_officer", False), "mays": ("Mays", "haven_red_eyed_guard", False),
+    "rainoc": ("Rainoc", "rainoc", True), "case": ("Case", "haven_officer", False), "mays": ("Mays", "mays", True),
     "tulio": ("Tulio", "tulio", True), "gretta": ("Gretta", "gretta", True), "yarth": ("Yarth", "yarth", True),
-    "monte": ("Captain Monte", "civ_ardenne_09", False), "sergeant": ("Sergeant", "civ_ardenne_10", False),
+    "monte": ("Captain Monte", "civ_ardenne_09", False), "sergeant": ("Sergeant", "imperial_guard_d", True),
     "beyond": ("...", None, False), "narrator_voice": ("...", None, False), "knight": ("Knight", None, False), "scholar": ("Guild scholar", None, False), "officer": ("Imperial officer", None, False), "gareth": ("Gareth", None, False),
 }
 
 
 def face(who):
-    """Has a portrait: everybody with approved art but the crow."""
-    return CAST.get(who, (0, 0, False))[2] and who != "yarth"
+    """Has a portrait: everybody with approved art but the crow and the Imperial soldiers."""
+    return CAST.get(who, (0, 0, False))[2] and who not in ("yarth", "sergeant")
 
 
 def civ(town, n, role):

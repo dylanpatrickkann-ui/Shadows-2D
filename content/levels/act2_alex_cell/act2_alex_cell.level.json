@@ -44,16 +44,22 @@
    },
    "floor": {
     "top": 196,
-    "bottom": 300,
+    "bottom": 320,
     "walk_top": 212
    },
    "camera": {
     "mode": "follow",
     "zoom": 1.8,
-    "outside_fill": "#0d0c10"
+    "outside_fill": "#0d0c10",
+    "bounds": {
+     "x": 0,
+     "y": -23,
+     "w": 620,
+     "h": 360
+    }
    },
    "style": {
-    "d": "kit",
+    "d": "painted",
     "grid": [
      0,
      0
@@ -66,62 +72,8 @@
      "y": 262
     }
    },
-   "background": [
-    {
-     "placeholder": {
-      "kind": "panel",
-      "color": "#2f2730",
-      "stripe": "#3d333e"
-     },
-     "pos": {
-      "x": 0,
-      "y": 196
-     },
-     "size": {
-      "w": 620,
-      "h": 196
-     },
-     "notes": "greybox wall: no approved church interior"
-    },
-    {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#463c42"
-     },
-     "notes": "greybox floor"
-    }
-   ],
+   "background": [],
    "props": [
-    {
-     "id": "ac_ch_window_0",
-     "sprite": "imp_set_gothic_window",
-     "pos": {
-      "x": 130,
-      "y": 196
-     },
-     "elev": 30,
-     "solid": false
-    },
-    {
-     "id": "ac_ch_window_1",
-     "sprite": "imp_set_gothic_window",
-     "pos": {
-      "x": 310,
-      "y": 196
-     },
-     "elev": 30,
-     "solid": false
-    },
-    {
-     "id": "ac_ch_window_2",
-     "sprite": "imp_set_gothic_window",
-     "pos": {
-      "x": 490,
-      "y": 196
-     },
-     "elev": 30,
-     "solid": false
-    },
     {
      "id": "ac_ch_lectern",
      "sprite": "imp_set_scholarly_lectern",
@@ -129,26 +81,6 @@
       "x": 520,
       "y": 232
      },
-     "solid": false
-    },
-    {
-     "id": "ac_ch_lamp_a",
-     "sprite": "imp_set_enchanted_wall_lamp",
-     "pos": {
-      "x": 220,
-      "y": 200
-     },
-     "elev": 40,
-     "solid": false
-    },
-    {
-     "id": "ac_ch_lamp_b",
-     "sprite": "imp_set_enchanted_wall_lamp",
-     "pos": {
-      "x": 400,
-      "y": 200
-     },
-     "elev": 40,
      "solid": false
     }
    ],
@@ -166,15 +98,14 @@
     },
     {
      "id": "ac_pastor",
-     "character": "civ_ardenne_05",
-     "name": "Pastor (stand-in)",
+     "character": "couronne_pastor",
+     "name": "Pastor",
      "pos": {
       "x": 352,
       "y": 254
      },
      "facing": "left",
-     "anim": "idle",
-     "notes": "STAND-IN: an old pastor; no sheet."
+     "anim": "idle"
     },
     {
      "id": "ac_flock_a",
@@ -221,7 +152,24 @@
     }
    ],
    "exits": [],
-   "notes": "2.04. Greybox walls; windows, lamps and lectern from the approved settlement kit."
+   "notes": "2.04. CHU-02, approved 2026-12-30: 0.552 engine px a board px; the wall stands at y 196.",
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/church/chu-02.png",
+    "top": -23,
+    "height": 360,
+    "smooth": true
+   },
+   "lighting": {
+    "ambient": "#d8cdbb",
+    "influence": {
+     "background": 0,
+     "characters": 0.6,
+     "props": 0.7,
+     "foreground": 0
+    },
+    "sources": [],
+    "notes": "DRAFT. Warm daylight of the plate."
+   }
   },
   {
    "id": "ac_cell",

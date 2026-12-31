@@ -110,7 +110,7 @@ def levels():
     camp(L, "camp", "living")
     L.rest("living").travel("camp")
     L.npc("ostet", "tailor", civ("ostet", 3, "Tailor"), idle=["Good cloth, honest price, no questions"]).npc("ostet", "baker", civ("ostet", 6, "Baker"), idle=["Everything smells better in here"]).npc("ostet", "gossip", civ("ostet", 8, "Resident"), idle=["The cave again"])
-    L.npc("relay", "sentry_a", ("Relay sentry", "civ_ostet_01", False), idle=["Eyes front"], x=560, if_={"not": {"encounter": {"room": "e2_relay", "id": "e2_relay_guards"}}}).npc("relay", "sentry_b", ("Relay sentry", "civ_ostet_04", False), idle=["Eyes front"], x=940, if_={"not": {"encounter": {"room": "e2_relay", "id": "e2_relay_guards"}}})
+    L.npc("relay", "sentry_a", ("Relay sentry", "imperial_guard_c", True), idle=["Eyes front"], x=560, if_={"not": {"encounter": {"room": "e2_relay", "id": "e2_relay_guards"}}}).npc("relay", "sentry_b", ("Relay sentry", "imperial_guard_d", True), idle=["Eyes front"], x=940, if_={"not": {"encounter": {"room": "e2_relay", "id": "e2_relay_guards"}}})
     L.rooms["relay"]["R"]["encounters"].append({"id": "e2_relay_guards", "lock_room": True, "persistence": "once", "waves": [{"spawns": [foe("swordsman", 700, 270), foe("spearman", 780, 316), foe("archer", 1000, 290)]}]})
     L.arrive("the same tents, a different treeline; Evan is getting good at pegs", fx=[])
     L.quest("q4", "A Piece of Home", None, [
@@ -264,7 +264,7 @@ def levels():
     L.room("field", "Battlefield wreckage", "abandoned", 1300).room("woods", "Woodland road", "forest", 1300).room("road", "The road", "forest", 1400)
     L.tree({"camp": ["veyrac"]}).connect("camp", "living", "D").connect("camp", "tent", "D").connect("veyrac", "school", "D").connect("veyrac", "empty", "R").connect("camp", "field", "D").connect("camp", "woods", "D", locked={"objective": {"quest": "act2_e5_q2", "id": "order", "done": False}}, bark_="Nobody has sent him that way.").connect("woods", "road", "R")
     camp(L, "camp", "living")
-    L.npc("tent", "mays2", ("Mays", "haven_red_eyed_guard", False), idle=["She has said what she wanted to say"]).npc("school", "teacher", civ("ostet", 6, "Teacher"), idle=["Sums, then letters, then noise"]).npc("school", "child", civ("ostet", 8, "Child"), idle=["About the same age"])
+    L.npc("tent", "mays2", ("Mays", "mays", True), idle=["She has said what she wanted to say"]).npc("school", "teacher", civ("ostet", 6, "Teacher"), idle=["Sums, then letters, then noise"]).npc("school", "child", civ("ostet", 8, "Child"), idle=["About the same age"])
     L.rest("living").travel("camp")
     L.arrive("Evan does not look at Emera, or at Veraken", needs=["subdued Evan idle"], fx=[])
     L.quest("q1", "An Invitation", None, [
