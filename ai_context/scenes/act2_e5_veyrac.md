@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.25 · engine key: `act2_e5_veyrac` · master: `content/levels/act2_e5_veyrac/act2_e5_veyrac.level.json`
 
-Party: evan · start: e5_camp · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of E5, 9 rooms, 5 quests; placeholder text and stand-ins; needs in design/levels/act2/
+Party: evan · start: e5_camp · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of E5, 9 rooms, 5 quests; placeholder text and stand-ins; needs in design/levels/act2/; Case and his drones staged 2026-12-30, review pending
 
 **Summary:** Mays names the Gate, a knight refuses to turn around, and a boy decides who Evan is.
 
@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_e5_veyrac.webp` (all rooms); per room 
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `e5_camp` | Fifth Camp: clearing | 1300×360 | rainoc, haven_officer, mays | e5_veyrac, e5_living, e5_tent, e5_field, e5_woods | 19/3 |  |  |
+| `e5_camp` | Fifth Camp: clearing | 1300×360 | rainoc, case, mays | e5_veyrac, e5_living, e5_tent, e5_field, e5_woods | 25/3 |  |  |
 | `e5_living` | Living quarters | 1100×360 | emera, veraken | e5_camp | 12/6 |  |  |
 | `e5_tent` | Mays's tent | 760×360 | mays | e5_camp | 0/1 |  |  |
 | `e5_veyrac` | Veyrac | 1600×360 |  | e5_camp, e5_school, e5_empty | 6/0 |  |  |
@@ -27,11 +27,12 @@ Preview: `ai_context/previews/scenes/act2_e5_veyrac.webp` (all rooms); per room 
 | `e5_road` | The road | 1400×360 |  | e5_woods | 11/3 |  |  |
 
 
-## Runtime art loaded for this level (62.65 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (65.28 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
-| `art/atlases/prototype/haven_military_cast_atlas.webp` | 4032×2688 | 1.53 | not_recorded |
+| `art/atlases/prototype/case_cast_atlas.webp` | 3780×3040 | 3.55 | not_recorded |
+| `art/atlases/prototype/case_drone_kit_atlas.webp` | 4057×255 | 0.61 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 4034×694 | 2.42 | not_recorded |
 | `art/atlases/prototype/imp_military_kit_atlas.webp` | 4072×888 | 2.66 | not_recorded |
@@ -60,6 +61,7 @@ Preview: `ai_context/previews/scenes/act2_e5_veyrac.webp` (all rooms); per room 
 
 | atlas | frames | preview |
 |---|---|---|
+| `art/atlases/prototype/case_drone_kit_atlas.webp` | 32 | `ai_context/previews/environments/case_drone_kit_atlas.webp` |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 30 | `ai_context/previews/environments/imp_kitchen_kit_atlas.webp` |
 | `art/atlases/prototype/imp_military_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_military_kit_atlas.webp` |
@@ -105,7 +107,7 @@ Preview: `ai_context/previews/scenes/act2_e5_veyrac.webp` (all rooms); per room 
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_officer`, `mays`, `rainoc`, `veraken`
+`case`, `emera`, `evan`, `mays`, `rainoc`, `veraken`
 
 ## Retrieval
 

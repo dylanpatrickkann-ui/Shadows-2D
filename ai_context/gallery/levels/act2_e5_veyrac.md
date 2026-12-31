@@ -2,7 +2,7 @@
 
 `act2_e5_veyrac` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e5_veyrac.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299916475)** (14.9 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18315085642)** (14.8 MB, until 30 Jan 2027)
 
 <a id="act2-e5-veyrac-e5-camp"></a>
 
@@ -33,6 +33,42 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E5: arrival, Cinematic 2/2](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_arrival--2.webp)
+
+<a id="act2-e5-veyrac-e5-field"></a>
+
+## Battlefield wreckage
+
+Room `e5_field` · changed 31 Dec 2026
+
+On arrival
+
+![Battlefield wreckage, On arrival](../thumbs/act2_e5_veyrac/e5_field.webp)
+
+<details><summary>Whole room</summary>
+
+![Battlefield wreckage, whole room](../../previews/rooms/act2_e5_veyrac__e5_field.webp)
+
+</details>
+
+<a id="act2-e5-veyrac-e5-field-encounter-e5-field-patrol"></a>
+
+### e5_field_patrol (construct_drone_swarm, construct_gunner)
+
+Encounter `e5_field_patrol` · changed 29 Dec 2026
+
+Encounter
+
+![e5_field_patrol (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_field_patrol.webp)
+
+<a id="act2-e5-veyrac-e5-field-encounter-e5-q3-machines"></a>
+
+### e5_q3_machines (construct_drone_swarm, construct_gunner)
+
+Encounter `e5_q3_machines` · changed 29 Dec 2026
+
+Encounter
+
+![e5_q3_machines (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q3_machines.webp)
 
 <a id="act2-e5-veyrac-e5-tent"></a>
 
@@ -93,42 +129,6 @@ Encounter `e5_q2_party` · changed 31 Dec 2026
 Encounter
 
 ![e5_q2_party (archer, spearman, swordsman), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q2_party.webp)
-
-<a id="act2-e5-veyrac-e5-field"></a>
-
-## Battlefield wreckage
-
-Room `e5_field` · changed 26 Dec 2026
-
-On arrival
-
-![Battlefield wreckage, On arrival](../thumbs/act2_e5_veyrac/e5_field.webp)
-
-<details><summary>Whole room</summary>
-
-![Battlefield wreckage, whole room](../../previews/rooms/act2_e5_veyrac__e5_field.webp)
-
-</details>
-
-<a id="act2-e5-veyrac-e5-field-encounter-e5-field-patrol"></a>
-
-### e5_field_patrol (construct_drone_swarm, construct_gunner)
-
-Encounter `e5_field_patrol` · changed 29 Dec 2026
-
-Encounter
-
-![e5_field_patrol (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_field_patrol.webp)
-
-<a id="act2-e5-veyrac-e5-field-encounter-e5-q3-machines"></a>
-
-### e5_q3_machines (construct_drone_swarm, construct_gunner)
-
-Encounter `e5_q3_machines` · changed 29 Dec 2026
-
-Encounter
-
-![e5_q3_machines (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q3_machines.webp)
 
 <a id="act2-e5-veyrac-e5-living"></a>
 

@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.24 · engine key: `act2_e4_fourth_camp` · master: `content/levels/act2_e4_fourth_camp/act2_e4_fourth_camp.level.json`
 
-Party: evan · start: e4_trail · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of E4, 11 rooms, 6 quests; placeholder text and stand-ins; needs in design/levels/act2/
+Party: evan · start: e4_trail · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of E4, 11 rooms, 6 quests; placeholder text and stand-ins; needs in design/levels/act2/; Case and his drones staged 2026-12-30, review pending
 
 **Summary:** A deer, a hunt that is really a hunt, a portrait, a television, and a night watch.
 
@@ -17,7 +17,7 @@ Preview: `ai_context/previews/scenes/act2_e4_fourth_camp.webp` (all rooms); per 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
 | `e4_trail` | On the march | 1200×360 |  | e4_camp | 9/2 |  |  |
-| `e4_camp` | Fourth Camp: clearing | 1300×360 | rainoc, haven_officer, mays | e4_town, e4_living, e4_hunt, e4_abbeyroad, e4_watch | 19/2 |  |  |
+| `e4_camp` | Fourth Camp: clearing | 1300×360 | rainoc, case, mays | e4_town, e4_living, e4_hunt, e4_abbeyroad, e4_watch | 23/2 |  |  |
 | `e4_living` | Living quarters | 1000×360 | emera, veraken | e4_camp | 12/2 |  |  |
 | `e4_town` | Settlement (name open) | 1600×360 | civ_ostet_04, civ_ostet_01 | e4_camp, e4_guild | 7/1 |  |  |
 | `e4_guild` | Artisans' guild | 900×360 | civ_ardenne_02, civ_ardenne_06 | e4_town | 7/1 |  |  |
@@ -25,15 +25,16 @@ Preview: `ai_context/previews/scenes/act2_e4_fourth_camp.webp` (all rooms); per 
 | `e4_den` | The clearing | 1300×360 |  | e4_hunt | 12/2 |  |  |
 | `e4_abbeyroad` | Abbey road | 1000×360 |  | e4_camp, e4_abbey | 6/1 |  |  |
 | `e4_abbey` | Ruined abbey | 1300×360 |  | e4_abbeyroad, e4_pinnacle | 1/2 |  |  |
-| `e4_pinnacle` | Abbey pinnacle | 1100×360 |  | e4_abbey, e4_abbeyroad | 2/2 |  |  |
+| `e4_pinnacle` | Abbey pinnacle | 1100×360 |  | e4_abbey, e4_abbeyroad | 3/2 |  |  |
 | `e4_watch` | Watch position | 1000×360 |  |  | 1/3 |  |  |
 
 
-## Runtime art loaded for this level (61.54 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (64.17 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
-| `art/atlases/prototype/haven_military_cast_atlas.webp` | 4032×2688 | 1.53 | not_recorded |
+| `art/atlases/prototype/case_cast_atlas.webp` | 3780×3040 | 3.55 | not_recorded |
+| `art/atlases/prototype/case_drone_kit_atlas.webp` | 4057×255 | 0.61 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 4034×694 | 2.42 | not_recorded |
 | `art/atlases/prototype/imp_military_kit_atlas.webp` | 4072×888 | 2.66 | not_recorded |
@@ -62,6 +63,7 @@ Preview: `ai_context/previews/scenes/act2_e4_fourth_camp.webp` (all rooms); per 
 
 | atlas | frames | preview |
 |---|---|---|
+| `art/atlases/prototype/case_drone_kit_atlas.webp` | 32 | `ai_context/previews/environments/case_drone_kit_atlas.webp` |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 30 | `ai_context/previews/environments/imp_kitchen_kit_atlas.webp` |
 | `art/atlases/prototype/imp_military_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_military_kit_atlas.webp` |
@@ -104,7 +106,7 @@ Preview: `ai_context/previews/scenes/act2_e4_fourth_camp.webp` (all rooms); per 
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_officer`, `mays`, `rainoc`, `veraken`
+`case`, `emera`, `evan`, `mays`, `rainoc`, `veraken`
 
 ## Retrieval
 

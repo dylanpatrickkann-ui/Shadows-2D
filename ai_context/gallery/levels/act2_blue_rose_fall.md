@@ -2,7 +2,7 @@
 
 `act2_blue_rose_fall` · [← all levels](../README.md) · [scene notes](../../scenes/act2_blue_rose_fall.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300116099)** (7.6 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18314906229)** (7.6 MB, until 30 Jan 2027)
 
 <a id="act2-blue-rose-fall-br-adrift"></a>
 

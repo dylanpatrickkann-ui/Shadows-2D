@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.23 · engine key: `act2_e3_hopes_crossing` · master: `content/levels/act2_e3_hopes_crossing/act2_e3_hopes_crossing.level.json`
 
-Party: evan · start: e3_camp · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of E3, 11 rooms, 5 quests; placeholder text and stand-ins; needs in design/levels/act2/
+Party: evan · start: e3_camp · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of E3, 11 rooms, 5 quests; placeholder text and stand-ins; needs in design/levels/act2/; Case and his drones staged 2026-12-30, review pending
 
 **Summary:** Refugees crowd the road, Emera is homesick, and the pass Evan is asked to take is the way out.
 
@@ -16,25 +16,25 @@ Preview: `ai_context/previews/scenes/act2_e3_hopes_crossing.webp` (all rooms); p
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `e3_camp` | Third Camp: clearing | 1300×360 | rainoc, haven_officer, mays | e3_town, e3_living, e3_valley, e3_approach | 18/3 |  |  |
+| `e3_camp` | Third Camp: clearing | 1300×360 | rainoc, case, mays | e3_town, e3_living, e3_valley, e3_approach | 22/3 |  |  |
 | `e3_living` | Living quarters | 1000×360 | emera, veraken | e3_camp | 12/2 |  |  |
 | `e3_town` | Hope's Crossing | 1700×360 | civ_ostet_06, civ_ostet_02 | e3_camp, e3_roadside | 9/0 |  |  |
 | `e3_roadside` | Refugee road | 1400×360 | civ_ardenne_04, civ_ardenne_08 | e3_town, e3_wagon | 10/1 |  |  |
 | `e3_wagon` | Abandoned wagon | 1200×360 |  | e3_roadside | 8/4 |  |  |
-| `e3_valley` | Woodland valley | 1400×360 | inspection_drone | e3_camp, e3_vantage, e3_shelter, e3_glen | 13/1 |  |  |
-| `e3_vantage` | Valley vantage | 1200×360 | inspection_drone | e3_valley | 11/3 |  |  |
+| `e3_valley` | Woodland valley | 1400×360 | recon_drone | e3_camp, e3_vantage, e3_shelter, e3_glen | 13/1 |  |  |
+| `e3_vantage` | Valley vantage | 1200×360 | recon_drone | e3_valley | 11/3 |  |  |
 | `e3_shelter` | Roadside shelter | 900×360 |  | e3_valley | 4/5 |  |  |
 | `e3_glen` | Peaceful glen | 1100×360 |  | e3_valley | 9/1 |  |  |
 | `e3_approach` | Mountain approach | 1400×360 |  | e3_pass | 11/2 |  |  |
 | `e3_pass` | The pass | 1300×360 |  |  | 11/2 |  |  |
 
 
-## Runtime art loaded for this level (80.55 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (82.78 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
-| `art/atlases/prototype/haven_constructs_atlas.webp` | 3840×2240 | 1.6 | not_recorded |
-| `art/atlases/prototype/haven_military_cast_atlas.webp` | 4032×2688 | 1.53 | not_recorded |
+| `art/atlases/prototype/case_cast_atlas.webp` | 3780×3040 | 3.55 | not_recorded |
+| `art/atlases/prototype/case_drone_kit_atlas.webp` | 4057×255 | 0.61 | not_recorded |
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 3977×1440 | 5.68 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_fx_kit_atlas.webp` | 4060×770 | 2.13 | not_recorded |
@@ -55,6 +55,7 @@ Preview: `ai_context/previews/scenes/act2_e3_hopes_crossing.webp` (all rooms); p
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/mays_cast_atlas.webp` | 4060×2520 | 1.86 | not_recorded |
 | `art/atlases/prototype/rainoc_cast_atlas.webp` | 3744×1280 | 1.27 | not_recorded |
+| `art/atlases/prototype/recon_drone_cast_atlas.webp` | 4032×2304 | 1.21 | not_recorded |
 | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
@@ -68,6 +69,7 @@ Preview: `ai_context/previews/scenes/act2_e3_hopes_crossing.webp` (all rooms); p
 
 | atlas | frames | preview |
 |---|---|---|
+| `art/atlases/prototype/case_drone_kit_atlas.webp` | 32 | `ai_context/previews/environments/case_drone_kit_atlas.webp` |
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_fort_kit_atlas.webp` |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
 | `art/atlases/prototype/imp_fx_kit_atlas.webp` | 66 | `ai_context/previews/environments/imp_fx_kit_atlas.webp` |
@@ -116,7 +118,7 @@ Preview: `ai_context/previews/scenes/act2_e3_hopes_crossing.webp` (all rooms); p
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_officer`, `mays`, `rainoc`, `veraken`
+`case`, `emera`, `evan`, `mays`, `rainoc`, `recon_drone`, `veraken`
 
 ## Retrieval
 

@@ -2,7 +2,7 @@
 
 `act2_e3_hopes_crossing` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e3_hopes_crossing.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18298719734)** (14.6 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18313963029)** (14.5 MB, until 30 Jan 2027)
 
 <a id="act2-e3-hopes-crossing-e3-camp"></a>
 
@@ -33,6 +33,58 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E3: arrival, Cinematic 2/2](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_arrival--2.webp)
+
+<a id="act2-e3-hopes-crossing-e3-valley"></a>
+
+## Woodland valley
+
+Room `e3_valley` · changed 31 Dec 2026
+
+On arrival
+
+![Woodland valley, On arrival](../thumbs/act2_e3_hopes_crossing/e3_valley.webp)
+
+<details><summary>Whole room</summary>
+
+![Woodland valley, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_valley.webp)
+
+</details>
+
+<a id="act2-e3-hopes-crossing-e3-valley-encounter-e3-q2-station-a"></a>
+
+### e3_q2_station_a (wolf)
+
+Encounter `e3_q2_station_a` · changed 26 Dec 2026
+
+Encounter
+
+![e3_q2_station_a (wolf), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q2_station_a.webp)
+
+<a id="act2-e3-hopes-crossing-e3-vantage"></a>
+
+## Valley vantage
+
+Room `e3_vantage` · changed 31 Dec 2026
+
+On arrival
+
+![Valley vantage, On arrival](../thumbs/act2_e3_hopes_crossing/e3_vantage.webp)
+
+<details><summary>Whole room</summary>
+
+![Valley vantage, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_vantage.webp)
+
+</details>
+
+<a id="act2-e3-hopes-crossing-e3-vantage-encounter-e3-q2-station-b"></a>
+
+### e3_q2_station_b (stoneback, wolf)
+
+Encounter `e3_q2_station_b` · changed 26 Dec 2026
+
+Encounter
+
+![e3_q2_station_b (stoneback, wolf), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q2_station_b.webp)
 
 <a id="act2-e3-hopes-crossing-e3-approach"></a>
 
@@ -223,58 +275,6 @@ Encounter `e3_q5_beasts` · changed 26 Dec 2026
 Encounter
 
 ![e3_q5_beasts (wolf), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q5_beasts.webp)
-
-<a id="act2-e3-hopes-crossing-e3-valley"></a>
-
-## Woodland valley
-
-Room `e3_valley` · changed 26 Dec 2026
-
-On arrival
-
-![Woodland valley, On arrival](../thumbs/act2_e3_hopes_crossing/e3_valley.webp)
-
-<details><summary>Whole room</summary>
-
-![Woodland valley, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_valley.webp)
-
-</details>
-
-<a id="act2-e3-hopes-crossing-e3-valley-encounter-e3-q2-station-a"></a>
-
-### e3_q2_station_a (wolf)
-
-Encounter `e3_q2_station_a` · changed 26 Dec 2026
-
-Encounter
-
-![e3_q2_station_a (wolf), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q2_station_a.webp)
-
-<a id="act2-e3-hopes-crossing-e3-vantage"></a>
-
-## Valley vantage
-
-Room `e3_vantage` · changed 26 Dec 2026
-
-On arrival
-
-![Valley vantage, On arrival](../thumbs/act2_e3_hopes_crossing/e3_vantage.webp)
-
-<details><summary>Whole room</summary>
-
-![Valley vantage, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_vantage.webp)
-
-</details>
-
-<a id="act2-e3-hopes-crossing-e3-vantage-encounter-e3-q2-station-b"></a>
-
-### e3_q2_station_b (stoneback, wolf)
-
-Encounter `e3_q2_station_b` · changed 26 Dec 2026
-
-Encounter
-
-![e3_q2_station_b (stoneback, wolf), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q2_station_b.webp)
 
 <a id="act2-e3-hopes-crossing-e3-glen"></a>
 

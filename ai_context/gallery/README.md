@@ -6,76 +6,76 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
-**[Bellereve](levels/act2_a4_bellereve.md#act2-a4-bellereve-a4-hideout-encounter-a4-q1-captain) · a4_q1_captain (archer, mercenary_captain, spearman, swordsman)**  
-Encounter · 31 Dec 2026
-
-[![a4_q1_captain (archer, mercenary_captain, spearman, swordsman)](thumbs/act2_a4_bellereve/encounter--a4_q1_captain.webp)](levels/act2_a4_bellereve.md#act2-a4-bellereve-a4-hideout-encounter-a4-q1-captain)
-
-**[Alainne: the inn](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room) · Alainne: inn room, night**  
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp) · First Camp: clearing**  
 Room · 31 Dec 2026
 
-[![Alainne: inn room, night](thumbs/act2_alainne_inn/ai_room.webp)](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room)
+[![First Camp: clearing](thumbs/act2_e1_first_camp/e1_camp.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp)
 
-**[Alainne: the inn](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room-cinematic-cine-a2-ai-arrival) · 2.14: bone tired**  
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp) · 11: a consolation prize**  
 Cinematic · 31 Dec 2026
 
-[![2.14: bone tired](thumbs/act2_alainne_inn/cinematic--cine_a2_ai_arrival--1.webp)](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room-cinematic-cine-a2-ai-arrival)
+[![11: a consolation prize](thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--1.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp)
 
-**[Alainne: the inn](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room-cinematic-cine-a2-ai-night-seven) · 2.14: average**  
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk) · 11: then what's stopping you?**  
 Cinematic · 31 Dec 2026
 
-[![2.14: average](thumbs/act2_alainne_inn/cinematic--cine_a2_ai_night_seven--1.webp)](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room-cinematic-cine-a2-ai-night-seven)
+[![11: then what's stopping you?](thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--1.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk)
 
-**[Alainne: the inn](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room-cinematic-cine-a2-ai-night-torch) · 2.14: like a torch on the horizon**  
-Cinematic · 31 Dec 2026
-
-[![2.14: like a torch on the horizon](thumbs/act2_alainne_inn/cinematic--cine_a2_ai_night_torch--1.webp)](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room-cinematic-cine-a2-ai-night-torch)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-church-cinematic-cine-a2-ac-church) · 2.04: Couronne**  
-Cinematic · 31 Dec 2026
-
-[![2.04: Couronne](thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--1.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-church-cinematic-cine-a2-ac-church)
-
-**[Below](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival) · 2.01: the stand-off**  
-Cinematic · 31 Dec 2026
-
-[![2.01: the stand-off](thumbs/act2_blue_rose_fall/cinematic--cine_a2_br_arrival--1.webp)](levels/act2_blue_rose_fall.md#act2-blue-rose-fall-br-adrift-cinematic-cine-a2-br-arrival)
-
-**[The wreck](levels/act2_blue_rose_wreck.md#act2-blue-rose-wreck-bw-overlook-cinematic-cine-a2-bw-arrival) · 2.09: and she began to draw**  
-Cinematic · 31 Dec 2026
-
-[![2.09: and she began to draw](thumbs/act2_blue_rose_wreck/cinematic--cine_a2_bw_arrival--1.webp)](levels/act2_blue_rose_wreck.md#act2-blue-rose-wreck-bw-overlook-cinematic-cine-a2-bw-arrival)
-
-**[The Mist](levels/act2_couronne_mist.md#act2-couronne-mist-cm-court) · Ruined courtyard**  
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-wreck) · Downed drone**  
 Room · 31 Dec 2026
 
-[![Ruined courtyard](thumbs/act2_couronne_mist/cm_court.webp)](levels/act2_couronne_mist.md#act2-couronne-mist-cm-court)
+[![Downed drone](thumbs/act2_e1_first_camp/e1_wreck.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-wreck)
 
-**[The Mist](levels/act2_couronne_mist.md#act2-couronne-mist-cm-court-cinematic-cine-a2-cm-mist-come) · 2.16: come with us**  
-Cinematic · 31 Dec 2026
+**[Second Camp, near Ostet](levels/act2_e2_ostet.md#act2-e2-ostet-e2-camp) · Second Camp: clearing**  
+Room · 31 Dec 2026
 
-[![2.16: come with us](thumbs/act2_couronne_mist/cinematic--cine_a2_cm_mist_come--1.webp)](levels/act2_couronne_mist.md#act2-couronne-mist-cm-court-cinematic-cine-a2-cm-mist-come)
+[![Second Camp: clearing](thumbs/act2_e2_ostet/e2_camp.webp)](levels/act2_e2_ostet.md#act2-e2-ostet-e2-camp)
 
-**[The Mist](levels/act2_couronne_mist.md#act2-couronne-mist-cm-court-cinematic-cine-a2-cm-mist-kindred) · 2.16: kindred**  
-Cinematic · 31 Dec 2026
+**[Second Camp, near Ostet](levels/act2_e2_ostet.md#act2-e2-ostet-e2-top) · Tower: upper chamber and roof**  
+Room · 31 Dec 2026
 
-[![2.16: kindred](thumbs/act2_couronne_mist/cinematic--cine_a2_cm_mist_kindred--1.webp)](levels/act2_couronne_mist.md#act2-couronne-mist-cm-court-cinematic-cine-a2-cm-mist-kindred)
+[![Tower: upper chamber and roof](thumbs/act2_e2_ostet/e2_top.webp)](levels/act2_e2_ostet.md#act2-e2-ostet-e2-top)
 
-**[The Mist](levels/act2_couronne_mist.md#act2-couronne-mist-cm-court-encounter-cm-mist-tulio) · cm_mist_tulio (boss_tulio)**  
-Encounter · 31 Dec 2026
+**[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-camp) · Third Camp: clearing**  
+Room · 31 Dec 2026
 
-[![cm_mist_tulio (boss_tulio)](thumbs/act2_couronne_mist/encounter--cm_mist_tulio.webp)](levels/act2_couronne_mist.md#act2-couronne-mist-cm-court-encounter-cm-mist-tulio)
+[![Third Camp: clearing](thumbs/act2_e3_hopes_crossing/e3_camp.webp)](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-camp)
+
+**[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-valley) · Woodland valley**  
+Room · 31 Dec 2026
+
+[![Woodland valley](thumbs/act2_e3_hopes_crossing/e3_valley.webp)](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-valley)
+
+**[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-vantage) · Valley vantage**  
+Room · 31 Dec 2026
+
+[![Valley vantage](thumbs/act2_e3_hopes_crossing/e3_vantage.webp)](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-vantage)
+
+**[Fourth Camp](levels/act2_e4_fourth_camp.md#act2-e4-fourth-camp-e4-camp) · Fourth Camp: clearing**  
+Room · 31 Dec 2026
+
+[![Fourth Camp: clearing](thumbs/act2_e4_fourth_camp/e4_camp.webp)](levels/act2_e4_fourth_camp.md#act2-e4-fourth-camp-e4-camp)
+
+**[Fourth Camp](levels/act2_e4_fourth_camp.md#act2-e4-fourth-camp-e4-pinnacle) · Abbey pinnacle**  
+Room · 31 Dec 2026
+
+[![Abbey pinnacle](thumbs/act2_e4_fourth_camp/e4_pinnacle.webp)](levels/act2_e4_fourth_camp.md#act2-e4-fourth-camp-e4-pinnacle)
+
+**[Fifth Camp, near Veyrac](levels/act2_e5_veyrac.md#act2-e5-veyrac-e5-camp) · Fifth Camp: clearing**  
+Room · 31 Dec 2026
+
+[![Fifth Camp: clearing](thumbs/act2_e5_veyrac/e5_camp.webp)](levels/act2_e5_veyrac.md#act2-e5-veyrac-e5-camp)
 
 ## Levels
 
-- **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 31 Dec 2026<br>5 rooms, 9 cinematics
-- **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 31 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
-- **[Fort Grossir](levels/act2_s3_fort_grossir.md)** · 31 Dec 2026<br>11 rooms, 2 cinematics, 8 encounters
 - **[Fifth Camp, near Veyrac](levels/act2_e5_veyrac.md)** · 31 Dec 2026<br>9 rooms, 8 cinematics, 4 encounters
 - **[Fourth Camp](levels/act2_e4_fourth_camp.md)** · 31 Dec 2026<br>11 rooms, 4 cinematics, 4 encounters
 - **[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md)** · 31 Dec 2026<br>11 rooms, 3 cinematics, 8 encounters
 - **[Second Camp, near Ostet](levels/act2_e2_ostet.md)** · 31 Dec 2026<br>12 rooms, 3 cinematics, 7 encounters
 - **[First Camp](levels/act2_e1_first_camp.md)** · 31 Dec 2026<br>10 rooms, 5 cinematics, 10 encounters
+- **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 31 Dec 2026<br>5 rooms, 9 cinematics
+- **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 31 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
+- **[Fort Grossir](levels/act2_s3_fort_grossir.md)** · 31 Dec 2026<br>11 rooms, 2 cinematics, 8 encounters
 - **[Couronne](levels/act2_couronne_streets.md)** · 31 Dec 2026<br>4 rooms, 9 cinematics, 1 encounter
 - **[Out of Couronne](levels/act2_couronne_outskirts.md)** · 31 Dec 2026<br>2 rooms, 5 cinematics, 2 encounters
 - **[The Mist](levels/act2_couronne_mist.md)** · 31 Dec 2026<br>4 rooms, 7 cinematics, 2 encounters

@@ -2,7 +2,85 @@
 
 `act2_e1_first_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e1_first_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300240075)** (15.6 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18315080349)** (15.6 MB, until 30 Jan 2027)
+
+<a id="act2-e1-first-camp-e1-camp"></a>
+
+## First Camp: clearing
+
+Room `e1_camp` · changed 31 Dec 2026
+
+On arrival
+
+![First Camp: clearing, On arrival](../thumbs/act2_e1_first_camp/e1_camp.webp)
+
+<details><summary>Whole room</summary>
+
+![First Camp: clearing, whole room](../../previews/rooms/act2_e1_first_camp__e1_camp.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp"></a>
+
+### 11: a consolation prize
+
+Cinematic `cine_a2_e1_q0_camp` · changed 31 Dec 2026
+
+Cinematic 1/3
+
+![11: a consolation prize, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--1.webp)
+
+Cinematic 2/3
+
+![11: a consolation prize, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--2.webp)
+
+Cinematic 3/3
+
+![11: a consolation prize, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--3.webp)
+
+<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk"></a>
+
+### 11: then what's stopping you?
+
+Cinematic `cine_a2_e1_q0_talk` · changed 31 Dec 2026
+
+Cinematic 1/3
+
+![11: then what's stopping you?, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--1.webp)
+
+Cinematic 2/3
+
+![11: then what's stopping you?, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--2.webp)
+
+Cinematic 3/3
+
+![11: then what's stopping you?, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--3.webp)
+
+<a id="act2-e1-first-camp-e1-wreck"></a>
+
+## Downed drone
+
+Room `e1_wreck` · changed 31 Dec 2026
+
+On arrival
+
+![Downed drone, On arrival](../thumbs/act2_e1_first_camp/e1_wreck.webp)
+
+<details><summary>Whole room</summary>
+
+![Downed drone, whole room](../../previews/rooms/act2_e1_first_camp__e1_wreck.webp)
+
+</details>
+
+<a id="act2-e1-first-camp-e1-wreck-encounter-e1-q2-bandits"></a>
+
+### e1_q2_bandits (bandit, brigand)
+
+Encounter `e1_q2_bandits` · changed 29 Dec 2026
+
+Encounter
+
+![e1_q2_bandits (bandit, brigand), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q2_bandits.webp)
 
 <a id="act2-e1-first-camp-e1-road"></a>
 
@@ -65,58 +143,6 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![11: another warlock, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_rainoc--3.webp)
-
-<a id="act2-e1-first-camp-e1-camp"></a>
-
-## First Camp: clearing
-
-Room `e1_camp` · changed 31 Dec 2026
-
-On arrival
-
-![First Camp: clearing, On arrival](../thumbs/act2_e1_first_camp/e1_camp.webp)
-
-<details><summary>Whole room</summary>
-
-![First Camp: clearing, whole room](../../previews/rooms/act2_e1_first_camp__e1_camp.webp)
-
-</details>
-
-<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp"></a>
-
-### 11: a consolation prize
-
-Cinematic `cine_a2_e1_q0_camp` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![11: a consolation prize, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--1.webp)
-
-Cinematic 2/3
-
-![11: a consolation prize, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--2.webp)
-
-Cinematic 3/3
-
-![11: a consolation prize, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--3.webp)
-
-<a id="act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk"></a>
-
-### 11: then what's stopping you?
-
-Cinematic `cine_a2_e1_q0_talk` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![11: then what's stopping you?, Cinematic 1/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--1.webp)
-
-Cinematic 2/3
-
-![11: then what's stopping you?, Cinematic 2/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--2.webp)
-
-Cinematic 3/3
-
-![11: then what's stopping you?, Cinematic 3/3](../thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--3.webp)
 
 <a id="act2-e1-first-camp-e1-ground"></a>
 
@@ -197,32 +223,6 @@ On arrival
 ![Living quarters, whole room](../../previews/rooms/act2_e1_first_camp__e1_living.webp)
 
 </details>
-
-<a id="act2-e1-first-camp-e1-wreck"></a>
-
-## Downed drone
-
-Room `e1_wreck` · changed 30 Dec 2026
-
-On arrival
-
-![Downed drone, On arrival](../thumbs/act2_e1_first_camp/e1_wreck.webp)
-
-<details><summary>Whole room</summary>
-
-![Downed drone, whole room](../../previews/rooms/act2_e1_first_camp__e1_wreck.webp)
-
-</details>
-
-<a id="act2-e1-first-camp-e1-wreck-encounter-e1-q2-bandits"></a>
-
-### e1_q2_bandits (bandit, brigand)
-
-Encounter `e1_q2_bandits` · changed 29 Dec 2026
-
-Encounter
-
-![e1_q2_bandits (bandit, brigand), Encounter](../thumbs/act2_e1_first_camp/encounter--e1_q2_bandits.webp)
 
 <a id="act2-e1-first-camp-e1-grove"></a>
 

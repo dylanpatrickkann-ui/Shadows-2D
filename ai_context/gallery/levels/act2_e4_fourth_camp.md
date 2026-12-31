@@ -2,7 +2,7 @@
 
 `act2_e4_fourth_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e4_fourth_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299871552)** (8.5 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18314616500)** (8.5 MB, until 30 Jan 2027)
 
 <a id="act2-e4-fourth-camp-e4-camp"></a>
 
@@ -19,6 +19,32 @@ On arrival
 ![Fourth Camp: clearing, whole room](../../previews/rooms/act2_e4_fourth_camp__e4_camp.webp)
 
 </details>
+
+<a id="act2-e4-fourth-camp-e4-pinnacle"></a>
+
+## Abbey pinnacle
+
+Room `e4_pinnacle` · changed 31 Dec 2026
+
+On arrival
+
+![Abbey pinnacle, On arrival](../thumbs/act2_e4_fourth_camp/e4_pinnacle.webp)
+
+<details><summary>Whole room</summary>
+
+![Abbey pinnacle, whole room](../../previews/rooms/act2_e4_fourth_camp__e4_pinnacle.webp)
+
+</details>
+
+<a id="act2-e4-fourth-camp-e4-pinnacle-encounter-e4-q4-necromancer"></a>
+
+### e4_q4_necromancer (animator)
+
+Encounter `e4_q4_necromancer` · changed 26 Dec 2026
+
+Encounter
+
+![e4_q4_necromancer (animator), Encounter](../thumbs/act2_e4_fourth_camp/encounter--e4_q4_necromancer.webp)
 
 <a id="act2-e4-fourth-camp-e4-trail"></a>
 
@@ -205,32 +231,6 @@ Encounter `e4_q4_dead` · changed 26 Dec 2026
 Encounter
 
 ![e4_q4_dead (shambler, skeleton), Encounter](../thumbs/act2_e4_fourth_camp/encounter--e4_q4_dead.webp)
-
-<a id="act2-e4-fourth-camp-e4-pinnacle"></a>
-
-## Abbey pinnacle
-
-Room `e4_pinnacle` · changed 26 Dec 2026
-
-On arrival
-
-![Abbey pinnacle, On arrival](../thumbs/act2_e4_fourth_camp/e4_pinnacle.webp)
-
-<details><summary>Whole room</summary>
-
-![Abbey pinnacle, whole room](../../previews/rooms/act2_e4_fourth_camp__e4_pinnacle.webp)
-
-</details>
-
-<a id="act2-e4-fourth-camp-e4-pinnacle-encounter-e4-q4-necromancer"></a>
-
-### e4_q4_necromancer (animator)
-
-Encounter `e4_q4_necromancer` · changed 26 Dec 2026
-
-Encounter
-
-![e4_q4_necromancer (animator), Encounter](../thumbs/act2_e4_fourth_camp/encounter--e4_q4_necromancer.webp)
 
 <a id="act2-e4-fourth-camp-e4-watch"></a>
 

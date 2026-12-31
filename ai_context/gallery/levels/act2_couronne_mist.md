@@ -2,7 +2,7 @@
 
 `act2_couronne_mist` · [← all levels](../README.md) · [scene notes](../../scenes/act2_couronne_mist.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300090708)** (8.6 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18315280044)** (8.6 MB, until 30 Jan 2027)
 
 <a id="act2-couronne-mist-cm-shack"></a>
 

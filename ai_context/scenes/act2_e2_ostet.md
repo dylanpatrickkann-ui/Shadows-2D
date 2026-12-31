@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.22 · engine key: `act2_e2_ostet` · master: `content/levels/act2_e2_ostet/act2_e2_ostet.level.json`
 
-Party: evan · start: e2_camp · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of E2, 12 rooms, 5 quests; placeholder text and stand-ins; needs in design/levels/act2/
+Party: evan · start: e2_camp · tracker: type=level, written=partial, art_requested=no, art_in=partial, integrated=yes, tested=2026-12-26: greybox of E2, 12 rooms, 5 quests; placeholder text and stand-ins; needs in design/levels/act2/; Case and his drones staged 2026-12-30, review pending
 
 **Summary:** A working village, a boy who will not ask for anything, and an order that sounds like protection.
 
@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `e2_camp` | Second Camp: clearing | 1300×360 | rainoc, haven_officer, mays | e2_ostet, e2_living, e2_crest, e2_fork, e2_relay | 19/3 |  |  |
+| `e2_camp` | Second Camp: clearing | 1300×360 | rainoc, case, mays | e2_ostet, e2_living, e2_crest, e2_fork, e2_relay | 24/3 |  |  |
 | `e2_living` | Living quarters | 1000×360 | emera, veraken | e2_camp | 12/2 |  |  |
 | `e2_ostet` | Ostet: village street | 1700×360 | civ_ostet_03, civ_ostet_06, civ_ostet_08 | e2_camp | 9/0 |  |  |
 | `e2_crest` | Quiet crest | 900×360 |  | e2_camp | 6/1 |  |  |
@@ -24,17 +24,18 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 | `e2_grove` | Altered grove | 1300×360 |  | e2_fork | 16/7 |  |  |
 | `e2_tower` | Wizard tower: lower rooms | 1200×360 |  | e2_fork, e2_stair | 0/1 |  |  |
 | `e2_stair` | Tower stair | 1100×360 |  | e2_tower, e2_top | 1/1 |  |  |
-| `e2_top` | Tower: upper chamber and roof | 1100×360 |  | e2_stair, e2_tower | 3/3 |  |  |
+| `e2_top` | Tower: upper chamber and roof | 1100×360 |  | e2_stair, e2_tower | 4/3 |  |  |
 | `e2_cave` | Ostet cave | 1300×360 |  | e2_fork | 2/3 |  |  |
 | `e2_relay` | Relay approach | 1400×360 | imperial_guard_c, imperial_guard_d | e2_mast | 11/0 |  |  |
 | `e2_mast` | Imperial relay | 1200×360 |  |  | 12/3 |  |  |
 
 
-## Runtime art loaded for this level (74.28 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (76.91 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
-| `art/atlases/prototype/haven_military_cast_atlas.webp` | 4032×2688 | 1.53 | not_recorded |
+| `art/atlases/prototype/case_cast_atlas.webp` | 3780×3040 | 3.55 | not_recorded |
+| `art/atlases/prototype/case_drone_kit_atlas.webp` | 4057×255 | 0.61 | not_recorded |
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 3977×1440 | 5.68 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 4034×694 | 2.42 | not_recorded |
@@ -68,6 +69,7 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 
 | atlas | frames | preview |
 |---|---|---|
+| `art/atlases/prototype/case_drone_kit_atlas.webp` | 32 | `ai_context/previews/environments/case_drone_kit_atlas.webp` |
 | `art/atlases/prototype/imp_fort_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_fort_kit_atlas.webp` |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
 | `art/atlases/prototype/imp_kitchen_kit_atlas.webp` | 30 | `ai_context/previews/environments/imp_kitchen_kit_atlas.webp` |
@@ -114,7 +116,7 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_officer`, `mays`, `rainoc`, `veraken`
+`case`, `emera`, `evan`, `mays`, `rainoc`, `veraken`
 
 ## Retrieval
 

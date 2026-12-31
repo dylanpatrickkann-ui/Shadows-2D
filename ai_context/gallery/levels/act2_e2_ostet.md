@@ -2,7 +2,7 @@
 
 `act2_e2_ostet` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e2_ostet.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300195536)** (10.8 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18315010479)** (10.8 MB, until 30 Jan 2027)
 
 <a id="act2-e2-ostet-e2-camp"></a>
 
@@ -33,6 +33,32 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E2: arrival, Cinematic 2/2](../thumbs/act2_e2_ostet/cinematic--cine_a2_e2_arrival--2.webp)
+
+<a id="act2-e2-ostet-e2-top"></a>
+
+## Tower: upper chamber and roof
+
+Room `e2_top` · changed 31 Dec 2026
+
+On arrival
+
+![Tower: upper chamber and roof, On arrival](../thumbs/act2_e2_ostet/e2_top.webp)
+
+<details><summary>Whole room</summary>
+
+![Tower: upper chamber and roof, whole room](../../previews/rooms/act2_e2_ostet__e2_top.webp)
+
+</details>
+
+<a id="act2-e2-ostet-e2-top-encounter-e2-q2-wizard"></a>
+
+### e2_q2_wizard (ghost)
+
+Encounter `e2_q2_wizard` · changed 26 Dec 2026
+
+Encounter
+
+![e2_q2_wizard (ghost), Encounter](../thumbs/act2_e2_ostet/encounter--e2_q2_wizard.webp)
 
 <a id="act2-e2-ostet-e2-relay"></a>
 
@@ -215,32 +241,6 @@ On arrival
 ![Tower stair, whole room](../../previews/rooms/act2_e2_ostet__e2_stair.webp)
 
 </details>
-
-<a id="act2-e2-ostet-e2-top"></a>
-
-## Tower: upper chamber and roof
-
-Room `e2_top` · changed 26 Dec 2026
-
-On arrival
-
-![Tower: upper chamber and roof, On arrival](../thumbs/act2_e2_ostet/e2_top.webp)
-
-<details><summary>Whole room</summary>
-
-![Tower: upper chamber and roof, whole room](../../previews/rooms/act2_e2_ostet__e2_top.webp)
-
-</details>
-
-<a id="act2-e2-ostet-e2-top-encounter-e2-q2-wizard"></a>
-
-### e2_q2_wizard (ghost)
-
-Encounter `e2_q2_wizard` · changed 26 Dec 2026
-
-Encounter
-
-![e2_q2_wizard (ghost), Encounter](../thumbs/act2_e2_ostet/encounter--e2_q2_wizard.webp)
 
 <a id="act2-e2-ostet-e2-cave"></a>
 
