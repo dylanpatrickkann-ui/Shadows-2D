@@ -23,7 +23,7 @@ BP = "design/book_one_boss_planning.md"
 CAST = {
     "evan": ("Evan", "evan_companion", True), "alex": ("Alex", "alex_companion", True), "emera": ("Emera", "emera", True),
     "rose": ("Rose", "rose", True), "veraken": ("Veraken", "veraken", True), "sophetia": ("Sophetia", "sophetia", True), "xeras": ("Xeras", "xeras", True), "sadem": ("Dr. Sadem", "sadem", True),
-    "rainoc": ("Rainoc", "rainoc", True), "case": ("Case", "haven_officer", False), "mays": ("Mays", "mays", True),
+    "rainoc": ("Rainoc", "rainoc", True), "case": ("Case", "case", True), "mays": ("Mays", "mays", True),
     "tulio": ("Tulio", "tulio", True), "gretta": ("Gretta", "gretta", True), "yarth": ("Yarth", "yarth", True),
     "monte": ("Captain Monte", "civ_ardenne_09", False), "sergeant": ("Sergeant", "imperial_guard_d", True),
     "beyond": ("...", None, False), "narrator_voice": ("...", None, False), "knight": ("Knight", None, False), "scholar": ("Guild scholar", None, False), "officer": ("Imperial officer", None, False), "gareth": ("Gareth", None, False),
@@ -128,8 +128,9 @@ def talk(npc, oid, title, *lines, fx=(), choices=None):
     return Step("talk", oid, title, npc=npc, lines=lines, fx=list(fx), choices=choices)
 
 
-def look(room, oid, title, text, box=None, kit=None, fx=(), stay=True, label="Examine"):
-    return Step("look", oid, title, room=room, text=text, box=box, kit=kit, fx=list(fx), stay=stay, label=label)
+def look(room, oid, title, text, box=None, kit=None, fx=(), stay=True, label="Examine", leaves=None, up=0):
+    """leaves: an approved piece that stands on the spot (up px above the floor) once the step is done."""
+    return Step("look", oid, title, room=room, text=text, box=box, kit=kit, fx=list(fx), stay=stay, label=label, leaves=leaves, up=up)
 
 
 def take(room, oid, title, item, text, box=None, kit=None, fx=()):
@@ -460,6 +461,8 @@ class Level:
         elif s.kind in ("look", "take"):
             x = self.slot(room, "act")
             self.box(room, f"{self.code}_{sid}", k["box"] or s.title, x, 304, if_=None if k["stay"] else gate, kit=k["kit"])
+            if k.get("leaves"):
+                self.box(room, f"{self.code}_{sid}_done", None, x, 305, if_={"objective": {"quest": qid, "id": s.oid, "done": True}}, kit=k["leaves"], elev=k["up"])
             if s.kind == "take":
                 iid, iname = k["item"]
                 items.append(iid)

@@ -118,6 +118,8 @@ Tags: [C] manuscript canon (chapter), [A] approved adaptation (repo doc), [P] pr
 
 ### Case
 - **Canon [C Ch11–12, Ch16, Ch22]:** around nineteen to mid-twenties [?]. Copper hair shorn close, open coat, unkempt uniform, ear studs. Easy-going, snarky. **Technopath:** sees through drone eyes, runs facility systems, reassembles parts with a snap. Six bird-like drones, later two suicide drones; turrets; speakers. Wears **Sword Bodyspray** (reminds Evan of Alex). Advice: "See something broken? Do your best to put it back together and move on." Beyond-self: corkscrews and ticking metronomes in a choir. **Killed by Gretta off-page** [C Ch24].
+- **Look [A 2026-12-30]:** approved boards CASE-01 to CASE-08 (sheet `case`, portraits `case`): cropped copper hair, ear studs, long open dark brown coat over an open grey shirt. His height is not given anywhere; the game draws him as tall as Evan (a guess).
+- **Planning note [P], game only, not implemented:** Evan's possible pseudo-crush: `design/gdd/expanded_game_planning_notes.md`.
 
 ---
 

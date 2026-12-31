@@ -4,7 +4,7 @@
  "speakers": {
   "case": {
    "name": "Case",
-   "portrait": false
+   "character": "case"
   },
   "evan": {
    "name": "Evan",
@@ -55,6 +55,7 @@
  "nodes": {
   "n0": {
    "speaker": "case",
+   "expression": "concerned",
    "lines": [
     "There she is! Aw, look at you. Who did this to you, huh?"
    ],
@@ -62,6 +63,7 @@
   },
   "n1": {
    "speaker": "case",
+   "expression": "wry_smile",
    "lines": [
     "Hey, Brewer. You like walks? Woods, birds, possible death?"
    ],
@@ -69,6 +71,7 @@
   },
   "n2": {
    "speaker": "case",
+   "expression": "speaking",
    "lines": [
     "See something broken, put it back together and move on. That’s my whole philosophy. It’s also my whole job, so that worked out."
    ],
@@ -83,6 +86,7 @@
   },
   "n1_2": {
    "speaker": "case",
+   "expression": "sarcastic",
    "lines": [
     "I’m one drone short. She went dark about a mile out, and the captain says I can’t go stomping after her myself.",
     "Something about being “essential.” I’ve never been so insulted."
@@ -121,11 +125,20 @@
   },
   "n0_2": {
    "speaker": "case",
+   "expression": "speaking",
    "lines": [
     "She takes pictures of trees. That’s it. That’s her whole job.",
     "See, the rotor’s fine. It’s just the coupler. Hold this. No, by the edge. By the *edge*."
    ],
-   "next": "n0_3"
+   "next": "n0_3",
+   "effects": [
+    {
+     "npc_anim": {
+      "id": "e1_case",
+      "anim": "tinker_kneel"
+     }
+    }
+   ]
   },
   "n0_3": {
    "speaker": "narrator",
@@ -136,6 +149,7 @@
   },
   "n0_4": {
    "speaker": "case",
+   "expression": "concerned",
    "lines": [
     "You okay?"
    ],
@@ -150,6 +164,7 @@
   },
   "n0_6": {
    "speaker": "case",
+   "expression": "laughing",
    "lines": [
     "Handsome guy?"
    ],
@@ -165,6 +180,12 @@
      "quest": {
       "quest": "act2_e1_q2",
       "objective": "back"
+     }
+    },
+    {
+     "npc_anim": {
+      "id": "e1_case",
+      "anim": "tinker_sit"
      }
     }
    ],

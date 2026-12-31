@@ -960,7 +960,7 @@
      "id": "e1_camp_set_12",
      "sprite": "imp_set_workbench",
      "pos": {
-      "x": 420,
+      "x": 766,
       "y": 246
      },
      "solid": false
@@ -969,7 +969,7 @@
      "id": "e1_camp_set_13",
      "sprite": "imp_furn_portable_writing_desk",
      "pos": {
-      "x": 560,
+      "x": 420,
       "y": 246
      },
      "solid": false
@@ -978,7 +978,7 @@
      "id": "e1_camp_set_14",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 700,
+      "x": 824,
       "y": 246
      },
      "solid": false
@@ -997,6 +997,73 @@
       }
      },
      "sprite": "imp_furn_portable_writing_desk"
+    },
+    {
+     "id": "e1_case_0",
+     "pos": {
+      "x": 715,
+      "y": 279
+     },
+     "solid": false,
+     "sprite": "cd_radio_open"
+    },
+    {
+     "id": "e1_case_1",
+     "pos": {
+      "x": 774,
+      "y": 280
+     },
+     "solid": false,
+     "sprite": "cd_toolbox"
+    },
+    {
+     "id": "e1_case_2",
+     "pos": {
+      "x": 692,
+      "y": 270
+     },
+     "solid": false,
+     "sprite": "cd_cable_spool"
+    },
+    {
+     "id": "e1_case_3",
+     "pos": {
+      "x": 684,
+      "y": 288
+     },
+     "solid": false,
+     "if": {
+      "quest": {
+       "id": "act2_e1_q2",
+       "state": "completed"
+      }
+     },
+     "anim": "perch",
+     "sprite": "cd_drone_perched",
+     "anims": {
+      "perch": {
+       "frames": [
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched_scan",
+        "cd_drone_perched_scan"
+       ],
+       "fps": 1
+      }
+     }
+    },
+    {
+     "id": "e1_case_scene_radio",
+     "pos": {
+      "x": 395,
+      "y": 287
+     },
+     "solid": false,
+     "hidden": true,
+     "sprite": "cd_radio_open",
+     "notes": "only in cine_a2_e1_q0_camp"
     }
    ],
    "npcs": [
@@ -1014,16 +1081,26 @@
     },
     {
      "id": "e1_case",
-     "character": "haven_officer",
-     "name": "Case (stand-in)",
+     "character": "case",
+     "name": "Case",
      "pos": {
-      "x": 290,
+      "x": 740,
       "y": 276
      },
      "facing": "left",
-     "anim": "idle",
+     "anim": "tinker_sit",
      "dialogue": "a2d_e1_case",
-     "notes": "STAND-IN: Case has no approved in-game sheet; haven_officer is borrowed."
+     "anim_states": [
+      {
+       "if": {
+        "quest": {
+         "id": "act2_e1_q2",
+         "state": "completed"
+        }
+       },
+       "anim": "remote_sit"
+      }
+     ]
     },
     {
      "id": "e1_mays",
@@ -2980,6 +3057,14 @@
       "x": 1240,
       "y": 226
      }
+    },
+    {
+     "sprite": "wld_decal_patch_dirt",
+     "pos": {
+      "x": 378,
+      "y": 326
+     },
+     "notes": "torn ground where the drone came down"
     }
    ],
    "background_motion": {
@@ -3118,9 +3203,7 @@
       "y": 300
      },
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "secondary wreckage"
+     "sprite": "cd_salvage_bundle"
     },
     {
      "id": "e1_q2_wreckage",
@@ -3129,9 +3212,7 @@
       "y": 304
      },
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "drone wreckage"
+     "sprite": "cd_wing_left"
     },
     {
      "id": "e1_q2_drone",
@@ -3164,9 +3245,45 @@
        }
       ]
      },
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "disabled drone"
+     "sprite": "cd_drone_wreck_flat"
+    },
+    {
+     "id": "e1_wreck_piece_0",
+     "pos": {
+      "x": 312,
+      "y": 296
+     },
+     "solid": false,
+     "sprite": "cd_dented_wing_plate"
+    },
+    {
+     "id": "e1_wreck_piece_1",
+     "pos": {
+      "x": 352,
+      "y": 312
+     },
+     "solid": false,
+     "sprite": "cd_split_tail"
+    },
+    {
+     "id": "e1_wreck_piece_2",
+     "pos": {
+      "x": 341,
+      "y": 298
+     },
+     "solid": false,
+     "flip_x": true,
+     "sprite": "cd_side_plate"
+    },
+    {
+     "id": "e1_wreck_piece_3",
+     "pos": {
+      "x": 222,
+      "y": 294
+     },
+     "solid": false,
+     "flip_x": true,
+     "sprite": "cd_dented_wing_plate"
     }
    ],
    "triggers": [

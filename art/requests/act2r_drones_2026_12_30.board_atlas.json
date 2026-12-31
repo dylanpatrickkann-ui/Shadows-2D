@@ -1,0 +1,1383 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "drones",
+ "density": 8,
+ "library": "art/sheets/act2_case_drones/drones",
+ "_notes": "Flight drawings hang from one point of the chassis (measured by eye), 38 px above the anchor; the game adds any other height and the ground shadow. Standing drawings stand on their claws.",
+ "sources": {
+  "DRONE-01": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/drones/DRONE-01.png",
+   "sha256": "014a93e994c599191df2e91fb387eac118b524137eb1323f4501273ea8bc8a9e",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "DRONE-02": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/drones/DRONE-02.png",
+   "sha256": "9ea85ac131a437f93149eaccd21b031cc204dc3ef54602ee774e1a994bbb54d1",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "DRONE-03": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/drones/DRONE-03.png",
+   "sha256": "0b62efde63f0c467e29e7a16e6da28d0227e7adca73068b72bf57027942c5af1",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "DRONE-04": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/drones/DRONE-04.png",
+   "sha256": "130f8250551b0a93bed519a021b2d2db5217cfc413c5bb3b21090682d4f0fb25",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "DRONE-05": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/drones/DRONE-05.png",
+   "sha256": "1e20348886797098330baf6129a4938b0030bcea8ff48513ac81b02d28afce7a",
+   "matte": "magenta",
+   "despill_edge": 4
+  },
+  "DRONE-06": {
+   "path": "art/source/act2_case_drones_2026_12_30/originals/drones/DRONE-06.png",
+   "sha256": "e418bc82d6d6c513bc64ff7ea23cbaacb3ebcf73d654ac7191688f965318441b",
+   "matte": "magenta",
+   "despill_edge": 4
+  }
+ },
+ "casts": [
+  {
+   "id": "recon_drone_cast",
+   "atlas": "art/atlases/prototype/recon_drone_cast_atlas.webp",
+   "meta_id": "recon_drone_cast",
+   "cell": [
+    56,
+    72
+   ],
+   "anchor": [
+    28.0,
+    68
+   ],
+   "density": 8,
+   "cols": 9,
+   "lazy_levels": [],
+   "notes": "Case's reconnaissance drone; not the civilian inspection drone.",
+   "characters": {
+    "recon_drone": {
+     "source_scales": {
+      "DRONE-01": 0.0802,
+      "DRONE-02": 0.109,
+      "DRONE-03": 0.108,
+      "DRONE-04": 0.1045
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "construct",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "hover_up",
+       "hover_mid",
+       "hover_down",
+       "hover_return"
+      ],
+      "talk": [
+       "hover_up",
+       "hover_mid",
+       "hover_down",
+       "hover_return"
+      ],
+      "walk": [
+       "cruise_up",
+       "cruise_mid",
+       "cruise_down",
+       "cruise_return"
+      ],
+      "perch": [
+       "ground_idle",
+       "ground_idle",
+       "ground_idle",
+       "ground_scan",
+       "ground_scan"
+      ],
+      "takeoff": [
+       "takeoff_rest",
+       "takeoff_unfold",
+       "takeoff_lift",
+       "takeoff_airborne"
+      ],
+      "land": [
+       "land_brake",
+       "land_legs",
+       "land_touch",
+       "land_fold"
+      ],
+      "damaged": [
+       "flight_scratched",
+       "flight_bent_wing"
+      ],
+      "fall": [
+       "flight_malfunction",
+       "fall_dark"
+      ],
+      "off": [
+       "powered_down"
+      ],
+      "stowed": [
+       "stowed"
+      ]
+     },
+     "fps": {
+      "idle": 7,
+      "talk": 7,
+      "walk": 8,
+      "perch": 1,
+      "takeoff": 6,
+      "land": 6,
+      "damaged": 4,
+      "fall": 5,
+      "off": 1,
+      "stowed": 1
+     },
+     "hold_last": [
+      "takeoff",
+      "land",
+      "fall"
+     ],
+     "notes": "Raven-sized: 28 px from beak to tail (about 2 ft 5).",
+     "frames": [
+      {
+       "name": "side_flight",
+       "source": "DRONE-01",
+       "rect": [
+        21,
+        195,
+        414,
+        150
+       ],
+       "anchor_px": [
+        280,
+        125
+       ],
+       "lift": 38
+      },
+      {
+       "name": "front_3q_spread",
+       "source": "DRONE-01",
+       "rect": [
+        481,
+        158,
+        519,
+        215
+       ],
+       "anchor_px": [
+        262,
+        170
+       ],
+       "lift": 38
+      },
+      {
+       "name": "top_spread",
+       "source": "DRONE-01",
+       "rect": [
+        1014,
+        126,
+        516,
+        301
+       ],
+       "anchor_px": [
+        258,
+        125
+       ],
+       "lift": 38
+      },
+      {
+       "name": "rest_folded",
+       "source": "DRONE-01",
+       "rect": [
+        50,
+        672,
+        350,
+        215
+       ]
+      },
+      {
+       "name": "rear_3q",
+       "source": "DRONE-01",
+       "rect": [
+        502,
+        646,
+        456,
+        233
+       ],
+       "anchor_px": [
+        225,
+        95
+       ],
+       "lift": 38
+      },
+      {
+       "name": "low_3q_flight",
+       "source": "DRONE-01",
+       "rect": [
+        1002,
+        626,
+        519,
+        251
+       ],
+       "anchor_px": [
+        262,
+        180
+       ],
+       "lift": 38
+      },
+      {
+       "name": "cruise_up",
+       "source": "DRONE-02",
+       "rect": [
+        60,
+        86,
+        290,
+        169
+       ],
+       "anchor_px": [
+        158,
+        142
+       ],
+       "lift": 38
+      },
+      {
+       "name": "cruise_mid",
+       "source": "DRONE-02",
+       "rect": [
+        407,
+        139,
+        332,
+        116
+       ],
+       "anchor_px": [
+        195,
+        88
+       ],
+       "lift": 38
+      },
+      {
+       "name": "cruise_down",
+       "source": "DRONE-02",
+       "rect": [
+        832,
+        167,
+        275,
+        119
+       ],
+       "anchor_px": [
+        155,
+        61
+       ],
+       "lift": 38
+      },
+      {
+       "name": "cruise_return",
+       "source": "DRONE-02",
+       "rect": [
+        1176,
+        144,
+        335,
+        111
+       ],
+       "anchor_px": [
+        207,
+        82
+       ],
+       "lift": 38
+      },
+      {
+       "name": "hover_up",
+       "source": "DRONE-02",
+       "rect": [
+        81,
+        382,
+        243,
+        215
+       ],
+       "anchor_px": [
+        134,
+        164
+       ],
+       "lift": 38
+      },
+      {
+       "name": "hover_mid",
+       "source": "DRONE-02",
+       "rect": [
+        432,
+        435,
+        295,
+        162
+       ],
+       "anchor_px": [
+        187,
+        106
+       ],
+       "lift": 38
+      },
+      {
+       "name": "hover_down",
+       "source": "DRONE-02",
+       "rect": [
+        836,
+        472,
+        276,
+        158
+       ],
+       "anchor_px": [
+        172,
+        62
+       ],
+       "lift": 38
+      },
+      {
+       "name": "hover_return",
+       "source": "DRONE-02",
+       "rect": [
+        1193,
+        436,
+        302,
+        166
+       ],
+       "anchor_px": [
+        177,
+        114
+       ],
+       "lift": 38
+      },
+      {
+       "name": "bank_toward",
+       "source": "DRONE-02",
+       "rect": [
+        56,
+        759,
+        284,
+        180
+       ],
+       "anchor_px": [
+        166,
+        135
+       ],
+       "lift": 38
+      },
+      {
+       "name": "bank_away",
+       "source": "DRONE-02",
+       "rect": [
+        423,
+        794,
+        303,
+        110
+       ],
+       "anchor_px": [
+        224,
+        80
+       ],
+       "lift": 38
+      },
+      {
+       "name": "brake",
+       "source": "DRONE-02",
+       "rect": [
+        806,
+        731,
+        286,
+        201
+       ],
+       "anchor_px": [
+        207,
+        142
+       ],
+       "lift": 38
+      },
+      {
+       "name": "accelerate",
+       "source": "DRONE-02",
+       "rect": [
+        1188,
+        810,
+        305,
+        106
+       ],
+       "anchor_px": [
+        192,
+        65
+       ],
+       "lift": 38
+      },
+      {
+       "name": "takeoff_rest",
+       "source": "DRONE-03",
+       "rect": [
+        64,
+        137,
+        270,
+        170
+       ]
+      },
+      {
+       "name": "takeoff_unfold",
+       "source": "DRONE-03",
+       "rect": [
+        413,
+        132,
+        308,
+        173
+       ]
+      },
+      {
+       "name": "takeoff_lift",
+       "source": "DRONE-03",
+       "rect": [
+        792,
+        48,
+        331,
+        246
+       ],
+       "anchor_px": [
+        176,
+        142
+       ],
+       "lift": 38
+      },
+      {
+       "name": "takeoff_airborne",
+       "source": "DRONE-03",
+       "rect": [
+        1157,
+        118,
+        362,
+        116
+       ],
+       "anchor_px": [
+        213,
+        89
+       ],
+       "lift": 38
+      },
+      {
+       "name": "land_brake",
+       "source": "DRONE-03",
+       "rect": [
+        51,
+        356,
+        297,
+        226
+       ],
+       "anchor_px": [
+        164,
+        178
+       ],
+       "lift": 38
+      },
+      {
+       "name": "land_legs",
+       "source": "DRONE-03",
+       "rect": [
+        403,
+        409,
+        344,
+        213
+       ],
+       "anchor_px": [
+        197,
+        120
+       ],
+       "lift": 38
+      },
+      {
+       "name": "land_touch",
+       "source": "DRONE-03",
+       "rect": [
+        778,
+        472,
+        345,
+        169
+       ]
+      },
+      {
+       "name": "land_fold",
+       "source": "DRONE-03",
+       "rect": [
+        1196,
+        472,
+        271,
+        169
+       ]
+      },
+      {
+       "name": "ground_idle",
+       "source": "DRONE-03",
+       "rect": [
+        64,
+        771,
+        269,
+        172
+       ]
+      },
+      {
+       "name": "ground_scan",
+       "source": "DRONE-03",
+       "rect": [
+        429,
+        784,
+        270,
+        159
+       ]
+      },
+      {
+       "name": "stowed",
+       "source": "DRONE-03",
+       "rect": [
+        813,
+        829,
+        280,
+        105
+       ]
+      },
+      {
+       "name": "powered_down",
+       "source": "DRONE-03",
+       "rect": [
+        1196,
+        770,
+        270,
+        173
+       ]
+      },
+      {
+       "name": "flight_scratched",
+       "source": "DRONE-04",
+       "rect": [
+        32,
+        93,
+        333,
+        203
+       ],
+       "anchor_px": [
+        190,
+        119
+       ],
+       "lift": 38
+      },
+      {
+       "name": "flight_bent_wing",
+       "source": "DRONE-04",
+       "rect": [
+        409,
+        106,
+        336,
+        194
+       ],
+       "anchor_px": [
+        193,
+        116
+       ],
+       "lift": 38
+      },
+      {
+       "name": "flight_malfunction",
+       "source": "DRONE-04",
+       "rect": [
+        818,
+        71,
+        267,
+        236
+       ],
+       "anchor_px": [
+        150,
+        137
+       ],
+       "lift": 38
+      },
+      {
+       "name": "fall_dark",
+       "source": "DRONE-04",
+       "rect": [
+        1203,
+        126,
+        272,
+        199
+       ],
+       "anchor_px": [
+        150,
+        93
+       ],
+       "lift": 38
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "attack_construct_cast",
+   "atlas": "art/atlases/prototype/attack_construct_cast_atlas.webp",
+   "meta_id": "attack_construct_cast",
+   "cell": [
+    56,
+    72
+   ],
+   "anchor": [
+    28.0,
+    68
+   ],
+   "density": 8,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Case's expendable magickal construct. Reserved for scenes already written; no enemy, no numbers.",
+   "characters": {
+    "attack_construct": {
+     "source_scales": {
+      "DRONE-06": 0.109
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "construct",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "attack_flight_up",
+       "attack_flight_mid",
+       "attack_flight_down",
+       "attack_flight_return"
+      ],
+      "poised": [
+       "attack_poised"
+      ],
+      "dive": [
+       "attack_dive"
+      ],
+      "glide": [
+       "attack_glide"
+      ],
+      "perch": [
+       "attack_ground"
+      ],
+      "wreck": [
+       "attack_wreck"
+      ]
+     },
+     "fps": {
+      "idle": 8,
+      "poised": 1,
+      "dive": 1,
+      "glide": 1,
+      "perch": 1,
+      "wreck": 1
+     },
+     "notes": "Red optic and crystal tell it from the scout. Glow, trail and blast are drawn by the game. Two are left for the late sequence, none after the bridge.",
+     "frames": [
+      {
+       "name": "attack_side_flight",
+       "source": "DRONE-06",
+       "rect": [
+        42,
+        140,
+        297,
+        114
+       ],
+       "anchor_px": [
+        237,
+        87
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_front_3q",
+       "source": "DRONE-06",
+       "rect": [
+        430,
+        105,
+        297,
+        164
+       ],
+       "anchor_px": [
+        180,
+        130
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_top",
+       "source": "DRONE-06",
+       "rect": [
+        788,
+        89,
+        350,
+        214
+       ],
+       "anchor_px": [
+        175,
+        85
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_ground",
+       "source": "DRONE-06",
+       "rect": [
+        1218,
+        142,
+        250,
+        146
+       ]
+      },
+      {
+       "name": "attack_flight_up",
+       "source": "DRONE-06",
+       "rect": [
+        87,
+        381,
+        216,
+        206
+       ],
+       "anchor_px": [
+        162,
+        164
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_flight_mid",
+       "source": "DRONE-06",
+       "rect": [
+        430,
+        442,
+        289,
+        139
+       ],
+       "anchor_px": [
+        201,
+        90
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_flight_down",
+       "source": "DRONE-06",
+       "rect": [
+        816,
+        464,
+        263,
+        147
+       ],
+       "anchor_px": [
+        183,
+        63
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_flight_return",
+       "source": "DRONE-06",
+       "rect": [
+        1194,
+        439,
+        293,
+        145
+       ],
+       "anchor_px": [
+        210,
+        91
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_poised",
+       "source": "DRONE-06",
+       "rect": [
+        42,
+        732,
+        317,
+        191
+       ],
+       "anchor_px": [
+        193,
+        127
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_dive",
+       "source": "DRONE-06",
+       "rect": [
+        470,
+        705,
+        197,
+        207
+       ],
+       "anchor_px": [
+        141,
+        173
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_glide",
+       "source": "DRONE-06",
+       "rect": [
+        792,
+        792,
+        298,
+        84
+       ],
+       "anchor_px": [
+        229,
+        60
+       ],
+       "lift": 38
+      },
+      {
+       "name": "attack_wreck",
+       "source": "DRONE-06",
+       "rect": [
+        1187,
+        798,
+        313,
+        110
+       ],
+       "anchor": "bottom_center",
+       "scale": 0.85
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "case_drone_kit",
+   "atlas": "art/atlases/prototype/case_drone_kit_atlas.webp",
+   "json": "art/atlases/prototype/case_drone_kit.json",
+   "im": 87,
+   "density": 8,
+   "native_max": 8,
+   "notes": "The scout on the ground, wrecked and open for service; its loose parts; radio, relay, toolbox and other field gear. Loose parts are near the size of the assembled bird, not made to join at the pixel.",
+   "pieces": [
+    {
+     "id": "cd_drone_perched",
+     "source": "DRONE-03",
+     "rect": [
+      64,
+      771,
+      269,
+      172
+     ],
+     "scale": 0.108,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_drone_perched_scan",
+     "source": "DRONE-03",
+     "rect": [
+      429,
+      784,
+      270,
+      159
+     ],
+     "scale": 0.108,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_drone_stowed",
+     "source": "DRONE-03",
+     "rect": [
+      813,
+      829,
+      280,
+      105
+     ],
+     "scale": 0.108,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_drone_powered_down",
+     "source": "DRONE-03",
+     "rect": [
+      1196,
+      770,
+      270,
+      173
+     ],
+     "scale": 0.108,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_drone_wreck_awkward",
+     "source": "DRONE-04",
+     "rect": [
+      44,
+      404,
+      293,
+      196
+     ],
+     "scale": 0.0867,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case",
+      "wreck"
+     ]
+    },
+    {
+     "id": "cd_drone_wreck_flat",
+     "source": "DRONE-04",
+     "rect": [
+      412,
+      479,
+      325,
+      108
+     ],
+     "scale": 0.0867,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case",
+      "wreck"
+     ]
+    },
+    {
+     "id": "cd_drone_wreck_crumpled",
+     "source": "DRONE-04",
+     "rect": [
+      795,
+      449,
+      304,
+      162
+     ],
+     "scale": 0.0867,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case",
+      "wreck"
+     ]
+    },
+    {
+     "id": "cd_drone_wreck_open",
+     "source": "DRONE-04",
+     "rect": [
+      1171,
+      448,
+      329,
+      163
+     ],
+     "scale": 0.0867,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case",
+      "wreck"
+     ]
+    },
+    {
+     "id": "cd_drone_service_top_open",
+     "source": "DRONE-04",
+     "rect": [
+      31,
+      710,
+      321,
+      232
+     ],
+     "scale": 0.0867,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case",
+      "service"
+     ]
+    },
+    {
+     "id": "cd_drone_service_socket",
+     "source": "DRONE-04",
+     "rect": [
+      404,
+      743,
+      328,
+      199
+     ],
+     "scale": 0.0867,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case",
+      "service"
+     ]
+    },
+    {
+     "id": "cd_drone_service_side_open",
+     "source": "DRONE-04",
+     "rect": [
+      788,
+      742,
+      334,
+      201
+     ],
+     "scale": 0.0867,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case",
+      "service"
+     ]
+    },
+    {
+     "id": "cd_drone_salvage_body",
+     "source": "DRONE-04",
+     "rect": [
+      1220,
+      745,
+      217,
+      198
+     ],
+     "scale": 0.0867,
+     "role": "prop",
+     "tags": [
+      "drone",
+      "case",
+      "service"
+     ]
+    },
+    {
+     "id": "cd_bare_chassis",
+     "source": "DRONE-05",
+     "rect": [
+      48,
+      72,
+      206,
+      194
+     ],
+     "scale": 0.0802,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_sensor_head",
+     "source": "DRONE-05",
+     "rect": [
+      348,
+      116,
+      178,
+      113
+     ],
+     "width": 7.5,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_wing_left",
+     "source": "DRONE-05",
+     "rect": [
+      567,
+      88,
+      253,
+      162
+     ],
+     "scale": 0.0802,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_wing_right",
+     "source": "DRONE-05",
+     "rect": [
+      859,
+      88,
+      247,
+      163
+     ],
+     "scale": 0.0802,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_split_tail",
+     "source": "DRONE-05",
+     "rect": [
+      1160,
+      84,
+      177,
+      190
+     ],
+     "width": 9,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_landing_leg_extended",
+     "source": "DRONE-05",
+     "rect": [
+      84,
+      333,
+      133,
+      219
+     ],
+     "height": 7.5,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_landing_leg_folded",
+     "source": "DRONE-05",
+     "rect": [
+      356,
+      351,
+      127,
+      168
+     ],
+     "height": 5.5,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_side_plate",
+     "source": "DRONE-05",
+     "rect": [
+      578,
+      372,
+      230,
+      142
+     ],
+     "width": 8,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_top_hatch",
+     "source": "DRONE-05",
+     "rect": [
+      872,
+      379,
+      214,
+      136
+     ],
+     "width": 8,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_dented_wing_plate",
+     "source": "DRONE-05",
+     "rect": [
+      1136,
+      375,
+      215,
+      142
+     ],
+     "width": 11,
+     "role": "prop",
+     "tags": [
+      "drone part",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_aetheric_analysis_array",
+     "source": "DRONE-05",
+     "rect": [
+      64,
+      595,
+      161,
+      191
+     ],
+     "height": 15,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_processor",
+     "source": "DRONE-05",
+     "rect": [
+      328,
+      625,
+      196,
+      138
+     ],
+     "width": 10,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_secondary_relay",
+     "source": "DRONE-05",
+     "rect": [
+      609,
+      638,
+      164,
+      112
+     ],
+     "width": 11,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_salvage_bundle",
+     "source": "DRONE-05",
+     "rect": [
+      857,
+      629,
+      217,
+      127
+     ],
+     "width": 17,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_cable_spool",
+     "source": "DRONE-05",
+     "rect": [
+      1150,
+      623,
+      200,
+      159
+     ],
+     "width": 15,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_power_pack",
+     "source": "DRONE-05",
+     "rect": [
+      44,
+      859,
+      206,
+      198
+     ],
+     "width": 15,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_charging_cable",
+     "source": "DRONE-05",
+     "rect": [
+      313,
+      891,
+      219,
+      154
+     ],
+     "width": 15,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_radio_open",
+     "source": "DRONE-05",
+     "rect": [
+      600,
+      851,
+      184,
+      210
+     ],
+     "height": 19,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_radio_closed",
+     "source": "DRONE-05",
+     "rect": [
+      891,
+      847,
+      153,
+      213
+     ],
+     "scale_of": "cd_radio_open",
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    },
+    {
+     "id": "cd_toolbox",
+     "source": "DRONE-05",
+     "rect": [
+      1136,
+      869,
+      241,
+      188
+     ],
+     "width": 20,
+     "role": "prop",
+     "tags": [
+      "field engineering",
+      "case"
+     ]
+    }
+   ]
+  }
+ ]
+}

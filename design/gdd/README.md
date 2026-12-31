@@ -21,6 +21,7 @@ Companion files in this folder:
 - [kantsville_act3_outline.md](kantsville_act3_outline.md): author-approved nineteen Act III sequences, shared town states, siege infestation, bosses, story gates and cinematic direction (current Act III working design).
 - [pursuit_act4_outline.md](pursuit_act4_outline.md): author-approved fourteen Act IV sequences, Mouselles, Old Elysium, cooperative traversal and bunker entrance (current Act IV working design).
 - [gate_act5_outline.md](gate_act5_outline.md): author-approved nineteen Act V sequences, Precursor City, final military warlock confrontations, Alex and Yarth bosses, Gate opening and Haven epilogue (current Act V working design).
+- [expanded_game_planning_notes.md](expanded_game_planning_notes.md): ideas kept for the expanded game; none implemented, none canon.
 - [decisions.md](decisions.md): every open decision with a recommended default, ordered by what it blocks.
 - [briefs/](briefs/): level briefs in the roadmap's brief format, starting with the unbuilt Act I levels.
 - [production/](production/README.md): the production register (`units.csv`, every unit of Book One in play order with

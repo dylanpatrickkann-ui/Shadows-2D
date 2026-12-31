@@ -338,6 +338,107 @@
     },
     {
      "id": "e5_camp_set_13",
+     "sprite": "imp_set_workbench",
+     "pos": {
+      "x": 766,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "e5_case_0",
+     "pos": {
+      "x": 742,
+      "y": 275
+     },
+     "solid": false,
+     "scale": 0.74,
+     "sort_offset": -9,
+     "sprite": "imp_store_crate_closed"
+    },
+    {
+     "id": "e5_case_1",
+     "pos": {
+      "x": 704,
+      "y": 284
+     },
+     "solid": false,
+     "if": {
+      "not": {
+       "quest": {
+        "id": "act2_e5_q3",
+        "state": "completed"
+       }
+      }
+     },
+     "sprite": "cd_drone_wreck_open"
+    },
+    {
+     "id": "e5_case_2",
+     "pos": {
+      "x": 700,
+      "y": 284
+     },
+     "solid": false,
+     "if": {
+      "quest": {
+       "id": "act2_e5_q3",
+       "state": "completed"
+      }
+     },
+     "anim": "perch",
+     "anims": {
+      "perch": {
+       "frames": [
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched_scan",
+        "cd_drone_perched_scan"
+       ],
+       "fps": 1
+      }
+     },
+     "sprite": "cd_drone_perched"
+    },
+    {
+     "id": "e5_case_3",
+     "pos": {
+      "x": 682,
+      "y": 274
+     },
+     "solid": false,
+     "if": {
+      "not": {
+       "quest": {
+        "id": "act2_e5_q3",
+        "state": "completed"
+       }
+      }
+     },
+     "sprite": "cd_salvage_bundle"
+    },
+    {
+     "id": "e5_case_4",
+     "pos": {
+      "x": 774,
+      "y": 280
+     },
+     "solid": false,
+     "sprite": "cd_aetheric_analysis_array"
+    },
+    {
+     "id": "e5_case_5",
+     "pos": {
+      "x": 796,
+      "y": 286
+     },
+     "solid": false,
+     "sprite": "cd_toolbox"
+    },
+    {
+     "id": "e5_camp_set_20",
      "sprite": "imp_mil_campaign_map_table",
      "pos": {
       "x": 260,
@@ -346,8 +447,8 @@
      "solid": false
     },
     {
-     "id": "e5_camp_set_14",
-     "sprite": "imp_set_workbench",
+     "id": "e5_camp_set_21",
+     "sprite": "imp_furn_portable_writing_desk",
      "pos": {
       "x": 420,
       "y": 246
@@ -355,19 +456,10 @@
      "solid": false
     },
     {
-     "id": "e5_camp_set_15",
-     "sprite": "imp_furn_portable_writing_desk",
-     "pos": {
-      "x": 560,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "e5_camp_set_16",
+     "id": "e5_camp_set_22",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 700,
+      "x": 824,
       "y": 246
      },
      "solid": false
@@ -431,16 +523,26 @@
     },
     {
      "id": "e5_case",
-     "character": "haven_officer",
-     "name": "Case (stand-in)",
+     "character": "case",
+     "name": "Case",
      "pos": {
-      "x": 290,
+      "x": 740,
       "y": 276
      },
      "facing": "left",
-     "anim": "idle",
+     "anim": "tinker_bench",
      "dialogue": "a2d_e5_case",
-     "notes": "STAND-IN: Case has no approved in-game sheet; haven_officer is borrowed."
+     "anim_states": [
+      {
+       "if": {
+        "quest": {
+         "id": "act2_e5_q3",
+         "state": "completed"
+        }
+       },
+       "anim": "snap_idle"
+      }
+     ]
     },
     {
      "id": "e5_mays",
@@ -2273,9 +2375,7 @@
       "y": 300
      },
      "solid": false,
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "spare parts"
+     "sprite": "cd_processor"
     },
     {
      "id": "e5_disc_022",
@@ -2319,9 +2419,7 @@
        }
       ]
      },
-     "sprite": "placeholder",
-     "placeholder_box": true,
-     "label": "usable parts"
+     "sprite": "cd_salvage_bundle"
     }
    ],
    "triggers": [

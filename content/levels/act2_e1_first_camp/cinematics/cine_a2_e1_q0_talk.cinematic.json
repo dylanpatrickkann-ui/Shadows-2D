@@ -51,13 +51,6 @@
    ],
    "shadow": true
   },
-  "case_gesture": {
-   "atlas": "haven_officer",
-   "frames": [
-    "haven_officer__gesture"
-   ],
-   "shadow": true
-  },
   "veraken_camp_laugh": {
    "atlas": "veraken",
    "frames": [
@@ -134,6 +127,23 @@
     "evan_fpk__reach"
    ],
    "shadow": true
+  },
+  "case_pockets": {
+   "atlas": "case",
+   "frames": [
+    "case__listen_pockets"
+   ],
+   "shadow": true
+  },
+  "case_explain": {
+   "atlas": "case",
+   "frames": [
+    "case__explain",
+    "case__talk_palm",
+    "case__friendly_smile"
+   ],
+   "shadow": true,
+   "fps": 0.6
   }
  },
  "intro": [
@@ -195,6 +205,12 @@
    }
   },
   {
+   "pose": {
+    "actor": "case",
+    "pose": "case_pockets"
+   }
+  },
+  {
    "place": {
     "actor": "mays",
     "x": 700,
@@ -250,7 +266,7 @@
    {
     "pose": {
      "actor": "case",
-     "pose": "case_gesture"
+     "pose": "case_explain"
     }
    },
    {

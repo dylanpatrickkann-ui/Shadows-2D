@@ -44,13 +44,6 @@
    ],
    "shadow": true
   },
-  "case_gesture": {
-   "atlas": "haven_officer",
-   "frames": [
-    "haven_officer__gesture"
-   ],
-   "shadow": true
-  },
   "rainoc_explain": {
    "atlas": "rainoc",
    "frames": [
@@ -97,6 +90,50 @@
    "atlas": "evan_fph",
    "frames": [
     "evan_fph__kneel_raise"
+   ],
+   "shadow": true
+  },
+  "case_tinker": {
+   "atlas": "case",
+   "frames": [
+    "case__crossleg_tinker",
+    "case__crossleg_inspect"
+   ],
+   "shadow": true,
+   "fps": 0.6
+  },
+  "case_hey": {
+   "atlas": "case",
+   "frames": [
+    "case__crossleg_talk"
+   ],
+   "shadow": true
+  },
+  "case_on_it": {
+   "atlas": "case",
+   "frames": [
+    "case__friendly_smile"
+   ],
+   "shadow": true
+  },
+  "case_shrug": {
+   "atlas": "case",
+   "frames": [
+    "case__shrug"
+   ],
+   "shadow": true
+  },
+  "case_offer": {
+   "atlas": "case",
+   "frames": [
+    "case__talk_palm"
+   ],
+   "shadow": true
+  },
+  "case_pockets": {
+   "atlas": "case",
+   "frames": [
+    "case__listen_pockets"
    ],
    "shadow": true
   }
@@ -151,6 +188,18 @@
     "x": 420,
     "y": 284,
     "face": "left"
+   }
+  },
+  {
+   "pose": {
+    "actor": "case",
+    "pose": "case_tinker"
+   }
+  },
+  {
+   "prop": {
+    "id": "e1_case_scene_radio",
+    "visible": true
    }
   },
   {
@@ -338,7 +387,7 @@
    {
     "pose": {
      "actor": "case",
-     "pose": "case_gesture"
+     "pose": "case_hey"
     }
    }
   ],
@@ -929,7 +978,7 @@
    {
     "pose": {
      "actor": "case",
-     "pose": null
+     "pose": "case_on_it"
     }
    }
   ],
@@ -1028,7 +1077,7 @@
    {
     "pose": {
      "actor": "case",
-     "pose": "case_gesture"
+     "pose": "case_shrug"
     }
    }
   ],
@@ -1036,15 +1085,15 @@
    {
     "pose": {
      "actor": "case",
-     "pose": "case_gesture"
+     "pose": "case_offer"
     }
    },
    {
     "motes": {
      "at": {
       "actor": "case",
-      "x": -10,
-      "h": 40
+      "x": -18,
+      "h": 50
      },
      "n": 8,
      "radius": 4,
@@ -1124,7 +1173,7 @@
    {
     "pose": {
      "actor": "case",
-     "pose": null
+     "pose": "case_pockets"
     }
    },
    {
@@ -1703,6 +1752,12 @@
  ],
  "end": [
   {
+   "npc_anim": {
+    "id": "e1_case",
+    "anim": "tinker_sit"
+   }
+  },
+  {
    "objective": "In private."
   }
  ],
@@ -1711,5 +1766,5 @@
   "y": 300,
   "face": "right"
  },
- "notes": "The vial is ichor, as in the novel; no item is given and nothing is measured. Mays is not named here, as in the novel. Art missing: Case (CH-041), Mays (CH-040), Evan sitting and drawing, the maze of mirrors."
+ "notes": "The vial is ichor, as in the novel; no item is given and nothing is measured. Mays is not named here, as in the novel. Art missing: Mays (CH-040), Evan sitting and drawing, the maze of mirrors."
 }

@@ -323,6 +323,82 @@
     },
     {
      "id": "e3_camp_set_12",
+     "sprite": "imp_set_workbench",
+     "pos": {
+      "x": 766,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "e3_case_0",
+     "pos": {
+      "x": 710,
+      "y": 281
+     },
+     "solid": false,
+     "if": {
+      "not": {
+       "quest": {
+        "id": "act2_e3_q2",
+        "state": [
+         "active",
+         "completed"
+        ]
+       }
+      }
+     },
+     "sprite": "cd_drone_service_side_open"
+    },
+    {
+     "id": "e3_case_1",
+     "pos": {
+      "x": 700,
+      "y": 284
+     },
+     "solid": false,
+     "if": {
+      "quest": {
+       "id": "act2_e3_q2",
+       "state": "completed"
+      }
+     },
+     "anim": "perch",
+     "anims": {
+      "perch": {
+       "frames": [
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched",
+        "cd_drone_perched_scan",
+        "cd_drone_perched_scan"
+       ],
+       "fps": 1
+      }
+     },
+     "sprite": "cd_drone_perched"
+    },
+    {
+     "id": "e3_case_2",
+     "pos": {
+      "x": 774,
+      "y": 282
+     },
+     "solid": false,
+     "sprite": "cd_power_pack"
+    },
+    {
+     "id": "e3_case_3",
+     "pos": {
+      "x": 792,
+      "y": 288
+     },
+     "solid": false,
+     "sprite": "cd_charging_cable"
+    },
+    {
+     "id": "e3_camp_set_17",
      "sprite": "imp_mil_campaign_map_table",
      "pos": {
       "x": 260,
@@ -331,8 +407,8 @@
      "solid": false
     },
     {
-     "id": "e3_camp_set_13",
-     "sprite": "imp_set_workbench",
+     "id": "e3_camp_set_18",
+     "sprite": "imp_furn_portable_writing_desk",
      "pos": {
       "x": 420,
       "y": 246
@@ -340,19 +416,10 @@
      "solid": false
     },
     {
-     "id": "e3_camp_set_14",
-     "sprite": "imp_furn_portable_writing_desk",
-     "pos": {
-      "x": 560,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "e3_camp_set_15",
+     "id": "e3_camp_set_19",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 700,
+      "x": 824,
       "y": 246
      },
      "solid": false
@@ -423,16 +490,35 @@
     },
     {
      "id": "e3_case",
-     "character": "haven_officer",
-     "name": "Case (stand-in)",
+     "character": "case",
+     "name": "Case",
      "pos": {
-      "x": 290,
+      "x": 740,
       "y": 276
      },
      "facing": "left",
-     "anim": "idle",
+     "anim": "tinker_kneel",
      "dialogue": "a2d_e3_case",
-     "notes": "STAND-IN: Case has no approved in-game sheet; haven_officer is borrowed."
+     "anim_states": [
+      {
+       "if": {
+        "quest": {
+         "id": "act2_e3_q2",
+         "state": "active"
+        }
+       },
+       "anim": "remote"
+      },
+      {
+       "if": {
+        "quest": {
+         "id": "act2_e3_q2",
+         "state": "completed"
+        }
+       },
+       "anim": "activate"
+      }
+     ]
     },
     {
      "id": "e3_mays",
@@ -2386,7 +2472,7 @@
    "npcs": [
     {
      "id": "e3_drone",
-     "character": "inspection_drone",
+     "character": "recon_drone",
      "name": "Recon drone",
      "pos": {
       "x": 560,
@@ -2885,7 +2971,7 @@
    "npcs": [
     {
      "id": "e3_drone2",
-     "character": "inspection_drone",
+     "character": "recon_drone",
      "name": "Recon drone",
      "pos": {
       "x": 560,

@@ -36,10 +36,53 @@ def phantoms(room, oid, title, text):
                  reactions=[{"on": "tick", "once": False, "if": {"sanity_lte": 0}, "do": [{"perception": {"cue": "insanity", "duration": 5}}]}])
 
 
-def camp(L, home, living, kit="camp"):
-    L.npc(home, "rainoc", idle=["Rainoc watches the tree line and has time for a question"]).npc(home, "case", idle=["Case has something open on the bench and wants to talk about it"]).npc(home, "mays", idle=["Mays keeps her notes face down"])
+CASE_X = 740      # Case's corner of every camp: right of all doorways, so whoever walks up to him comes from the side he works on
+
+
+def corner(L, home, anim, states=(), bench=None, things=()):
+    """Case at work (design/levels/act2/CASE_DRONES_ART_INTEGRATION.md). states: (condition, animation), first match; things: (piece, dx, y, condition, extra fields)."""
+    X = CASE_X
+    L.npc(home, "case", idle=["Case has something open on the bench and wants to talk about it"], x=X, anim=anim, **({"anim_states": [{"if": c, "anim": n} for c, n in states]} if states else {}))
+    L.deco(home, ("imp_set_workbench", *(bench or (X + 26, 246))))
+    for i, (piece, dx, y, when, more) in enumerate(things):
+        L.box(home, f"{L.code}_case_{i}", None, X + dx, y, if_=when, kit=piece, **more)
+
+
+def camp(L, home, living, case):
+    """case: what `corner` needs, per camp."""
+    L.npc(home, "rainoc", idle=["Rainoc watches the tree line and has time for a question"])
+    corner(L, home, **case)
+    L.npc(home, "mays", idle=["Mays keeps her notes face down"], x=410)
     L.npc(living, "emera", idle=["Emera on camp life, unimpressed"]).npc(living, "veraken", idle=["Veraken has questions about how things in Haven work"])
-    L.deco(home, ("imp_mil_campaign_map_table", 260, 246), ("imp_set_workbench", 420, 246), ("imp_furn_portable_writing_desk", 560, 246), ("imp_store_crate_closed", 700, 246)).deco(living, ("imp_tent_infantry_wedge", 240, 226), ("imp_hearth_military_fire_ring", 460, 262), ("imp_bed_military_bedroll", 640, 250))
+    L.deco(home, ("imp_mil_campaign_map_table", 260, 246), ("imp_furn_portable_writing_desk", 420, 246), ("imp_store_crate_closed", CASE_X + 84, 246)).deco(living, ("imp_tent_infantry_wedge", 240, 226), ("imp_hearth_military_fire_ring", 460, 262), ("imp_bed_military_bedroll", 640, 250))
+
+
+def stage(q, *states):
+    """A quest's state as a condition: stage("act2_e2_q2", "completed")."""
+    return {"quest": {"id": q, "state": list(states) if len(states) > 1 else states[0]}}
+
+
+def before(q):
+    return {"not": stage(q, "active", "completed")}
+
+
+PERCH = {"anim": "perch", "anims": {"perch": {"frames": ["cd_drone_perched"] * 4 + ["cd_drone_perched_scan"] * 2, "fps": 1}}}
+CASE = {
+    # E1's camp is hand-owned (adopted); this is what it holds as well
+    "e1": {"anim": "tinker_sit", "states": [(stage("act2_e1_q2", "completed"), "remote_sit")],
+           "things": [("cd_radio_open", -25, 279, None, {}), ("cd_toolbox", 34, 280, None, {}), ("cd_cable_spool", -48, 270, None, {}), ("cd_drone_perched", -56, 288, stage("act2_e1_q2", "completed"), PERCH)]},
+    # the relay on the bench goes with Evan; afterwards the radio is shut: signal, finally
+    "e2": {"anim": "tinker_stand", "states": [(stage("act2_e2_q2", "completed"), "idle")], "bench": (CASE_X - 42, 270),
+           "things": [("cd_secondary_relay", -40, 271, before("act2_e2_q2"), {"elev": 24}), ("cd_processor", -57, 271, None, {"elev": 24}), ("cd_radio_open", 36, 282, {"not": stage("act2_e2_q2", "completed")}, {}), ("cd_radio_closed", 36, 282, stage("act2_e2_q2", "completed"), {}), ("cd_toolbox", 58, 272, None, {})]},
+    # while the drone is out he sees through it
+    "e3": {"anim": "tinker_kneel", "states": [(stage("act2_e3_q2", "active"), "remote"), (stage("act2_e3_q2", "completed"), "activate")],
+           "things": [("cd_drone_service_side_open", -30, 281, before("act2_e3_q2"), {}), ("cd_drone_perched", -40, 284, stage("act2_e3_q2", "completed"), PERCH), ("cd_power_pack", 34, 282, None, {}), ("cd_charging_cable", 52, 288, None, {})]},
+    "e4": {"anim": "tinker_sit", "states": [(stage("act2_e4_q4", "completed"), "sit")],
+           "things": [("cd_radio_open", -25, 279, {"not": stage("act2_e4_q4", "completed")}, {}), ("cd_radio_closed", -27, 279, stage("act2_e4_q4", "completed"), {}), ("cd_cable_spool", 38, 282, None, {}), ("cd_toolbox", 60, 274, None, {})]},
+    # something broken, put back together with a snap of the fingers
+    "e5": {"anim": "tinker_bench", "states": [(stage("act2_e5_q3", "completed"), "snap_idle")],
+           "things": [("imp_store_crate_closed", 2, 275, None, {"scale": .74, "sort_offset": -9}), ("cd_drone_wreck_open", -36, 284, {"not": stage("act2_e5_q3", "completed")}, {}), ("cd_drone_perched", -40, 284, stage("act2_e5_q3", "completed"), PERCH), ("cd_salvage_bundle", -58, 274, {"not": stage("act2_e5_q3", "completed")}, {}), ("cd_aetheric_analysis_array", 34, 280, None, {}), ("cd_toolbox", 56, 286, None, {})]},
+}
 
 
 def levels():
@@ -52,7 +95,7 @@ def levels():
     L.room("outskirts", "Couronne outskirts", "abandoned", 1200).room("streets", "Ruined streets", "ardenne", 1400).room("temple", "Abandoned temple", "temple", 1000)
     L.connect("road", "camp", "R", locked={"objective": {"quest": "act2_e1_q0", "id": "rainoc", "done": False}}, bark_="Not alone. Not yet.", back=False)
     L.tree({"camp": ["ground"]}).connect("camp", "living", "D").connect("camp", "fork", "D").connect("fork", "wreck", "D").connect("fork", "grove", "R").connect("fork", "outskirts", "D").tree({"outskirts": ["streets"], "streets": ["temple"]})
-    camp(L, "camp", "living")
+    camp(L, "camp", "living", CASE["e1"])
     L.rest("living").travel("camp").shop("camp", "quartermaster", ("Quartermaster", "haven_enlisted_guard", True), "E1: Drafting Pencils, Athletic Jacket, Training Wraps, Training Shoes; bandages and ordinary food")
     L.arrive("morning after; no breakfast; Emera with a radio, Veraken limping, Evan asleep for twelve hours", needs=["forest camp without a camp"])
     L.quest("q0", "Warlock", None, [
@@ -71,9 +114,9 @@ def levels():
         scene("ground", "praise", "Well done", "He means it, and Evan can tell", needs=["Rainoc salute"]),
     ], mandatory=True, after=["q0"], reward="core progression", summary="Rainoc wants to see what he can do.", on_done=fin("e1", "act2_e2_ostet"))
     L.quest("q2", "Case quest", "case", [
-        look("wreck", "wreckage", "Find the wreckage", "Shot, not fallen", box="drone wreckage"),
+        look("wreck", "wreckage", "Find the wreckage", "Shot, not fallen", kit="cd_wing_left"),
         fight("wreck", "bandits", "The bandits who shot it down", [foe("bandit", 820, 270), foe("bandit", 900, 316), foe("brigand", 980, 290)]),
-        take("wreck", "drone", "Recover the drone", ("disabled_drone", "Disabled drone"), "Dented, dark, light enough to carry", box="disabled drone"),
+        take("wreck", "drone", "Recover the drone", ("disabled_drone", "Disabled drone"), "Dented, dark, light enough to carry", kit="cd_drone_wreck_flat"),
         talk("case", "back", "Bring it back to Case", "A machine with a boring, useful job. Case is delighted, the way Alex would be"),
     ], after=["q0"], offer="Case lost a drone over the woods and would like it back", reward="supplies", summary="Case's drone went down in the woods.")
     L.quest("q3", "Mays quest", "mays", [
@@ -92,7 +135,7 @@ def levels():
         look("temple", "voices", "Get out", "Voices that know his name, and what he draws", box="the way out", label="Back away", fx=[{"sanity": -10}]),
         phantoms("temple", "phantoms", "What stands in the way", "They were always between him and the way out"),
     ], after=["q0"], found="temple", summary="The ruined streets end at a temple nobody loots.")
-    L.disc(5, "wreck", "secondary wreckage", "Loose salvage, away from the drone", "Electronic Components x2, Scrap Metal x3").disc(6, "streets", "collapsed shop", "Someone's shop, someone's till", "Silver Trinket x1, Bandages x2", kit="imp_ruin_broken_crate_pottery_cluster")
+    L.disc(5, "wreck", "secondary wreckage", "Loose salvage, away from the drone", "Electronic Components x2, Scrap Metal x3", kit="cd_salvage_bundle").disc(6, "streets", "collapsed shop", "Someone's shop, someone's till", "Silver Trinket x1, Bandages x2", kit="imp_ruin_broken_crate_pottery_cluster")
     L.disc(7, "outskirts", "artist's satchel", "Another artist dropped this and ran", "Drafting Pencils x1", kit="imp_belong_travel_rucksack").disc(8, "temple", "temple traces", "Stone that has been asked to do something stone does not do")
     L.patrol("outskirts", "Looters outside Couronne", foe("bandit", 620, 270), foe("bandit", 720, 316), foe("highwayman", 820, 290))
     out.append(L)
@@ -107,7 +150,7 @@ def levels():
     L.tree({"camp": ["ostet"]}).connect("camp", "living", "D").connect("camp", "crest", "D").connect("camp", "fork", "D").connect("fork", "tower", "D").connect("fork", "grove", "R").connect("fork", "cave", "D")
     L.tree({"tower": ["stair"], "stair": ["top"]}).connect("top", "tower", "D", locked={"not_flag": "act2_e2_tower_latch"}, bark_="Latched from this side.", label="Shortcut down", oneway=True)
     L.connect("camp", "relay", "D", locked={"objective": {"quest": q1, "id": "ready", "done": False}}, bark_="No reason to go that way yet.", label="Mission: the relay", back=False).connect("relay", "mast", "R", back=False)
-    camp(L, "camp", "living")
+    camp(L, "camp", "living", CASE["e2"])
     L.rest("living").travel("camp")
     L.npc("ostet", "tailor", civ("ostet", 3, "Tailor"), idle=["Good cloth, honest price, no questions"]).npc("ostet", "baker", civ("ostet", 6, "Baker"), idle=["Everything smells better in here"]).npc("ostet", "gossip", civ("ostet", 8, "Resident"), idle=["The cave again"])
     L.npc("relay", "sentry_a", ("Relay sentry", "imperial_guard_c", True), idle=["Eyes front"], x=560, if_={"not": {"encounter": {"room": "e2_relay", "id": "e2_relay_guards"}}}).npc("relay", "sentry_b", ("Relay sentry", "imperial_guard_d", True), idle=["Eyes front"], x=940, if_={"not": {"encounter": {"room": "e2_relay", "id": "e2_relay_guards"}}})
@@ -130,7 +173,7 @@ def levels():
     L.quest("q2", "Dead Signal", "case", [
         fight("tower", "dead", "The lower rooms", [foe("skeleton", 720, 270), foe("skeleton", 820, 316), foe("shambler", 920, 290)]),
         fight("top", "wizard", "The wizard's ghost", [foe("ghost", 760, 290, "wizard", boss={"name": "The tower's wizard"}, stats={"hp_mult": 3})], boss=True),
-        look("top", "install", "Install the relay", "Case's lights come on, one after another", box="Elysian relay mount", label="Install"),
+        look("top", "install", "Install the relay", "Case's lights come on, one after another", box="Elysian relay mount", label="Install", leaves="cd_secondary_relay", up=19),
         look("top", "latch", "Open the latch", "A quicker way down", box="latch", label="Unlatch", fx=[{"set_flag": "act2_e2_tower_latch"}, {"set_flag": "disc_010_found"}]),
         talk("case", "back", "Report to Case", "Signal, finally. He complains about the hardware the way Alex did"),
     ], offer="Case has a relay and nowhere high enough to put it", reward="supplies", summary="Put Case's relay on top of the old tower.")
@@ -158,7 +201,7 @@ def levels():
     L.room("valley", "Woodland valley", "forest", 1400).room("vantage", "Valley vantage", "forest", 1200).room("shelter", "Roadside shelter", "ruin", 900).room("glen", "Peaceful glen", "forest", 1100, "Night outing; nothing here is hostile and nothing is hidden.").room("approach", "Mountain approach", "garrison", 1400).room("pass", "The pass", "garrison", 1300)
     L.tree({"camp": ["town"], "town": ["roadside"], "roadside": ["wagon"]}).connect("camp", "living", "D").connect("camp", "valley", "D").connect("valley", "vantage", "R").connect("valley", "shelter", "D").connect("valley", "glen", "D")
     L.connect("camp", "approach", "D", locked={"objective": {"quest": "act2_e3_q1", "id": "ready", "done": False}}, bark_="Not without orders.", label="Mission: the pass", back=False).connect("approach", "pass", "R", back=False)
-    camp(L, "camp", "living")
+    camp(L, "camp", "living", CASE["e3"])
     L.rest("living").travel("camp")
     L.npc("town", "shopkeeper", civ("ostet", 6, "Shopkeeper"), idle=["Prices went up again. He is sorry about it"]).npc("town", "rumour", civ("ostet", 2, "Traveller"), idle=["Machines in the hills, warlocks behind them"]).npc("roadside", "family", civ("ardenne", 4, "Refugee mother"), idle=["They left with what they could carry"]).npc("roadside", "refugee", civ("ardenne", 8, "Refugee"), idle=["The pass is still open, they say. Just get to the pass"])
     L.arrive("wagons on the road all night, all going the same way", fx=[])
@@ -178,7 +221,7 @@ def levels():
         fight("pass", "goff", "Sir Goff", [foe("sir_goff", 860, 290, "goff", boss={"name": "Sir Goff"})], boss=True),
         scene("pass", "wagons", "What the pass was for", "From the overlook: wagons, hundreds of people, and nowhere for them to go", said("evan", "You said we were stopping reinforcements. Those are families down there.", f"{HQ} §15.4 (illustrative)"), said("rainoc", "And what happens to your family if you let the Empire dictate where we can go?", f"{HQ} §15.4 (illustrative)"), said("evan", "That doesn't make this right.", f"{HQ} §15.4 (illustrative)"), said("rainoc", "Then become good enough that you never have to stand helpless and watch someone you love die again.", f"{HQ} §15.4 (illustrative)"), needs=["overlook with wagon queue", "Goff's fate (open)"]),
     ], mandatory=True, after=["q4"], reward="core progression", blocked="Sir Goff's fate after his defeat is open: he yields and leaves, nothing more is said", summary="Rainoc wants the mountain pass.", on_done=fin("e3", "act2_e4_fourth_camp"))
-    DR = [("Recon drone", "inspection_drone", True)]
+    DR = [("Recon drone", "recon_drone", True)]
     L.npc("valley", "drone", DR[0], idle=["The drone hovers and hums"], x=560, faction="civilian", if_={"quest": {"id": "act2_e3_q2", "state": "active"}}).npc("vantage", "drone2", DR[0], idle=["The drone hovers and hums"], x=560, faction="civilian", if_={"quest": {"id": "act2_e3_q2", "state": "active"}})
     PR = lambda n, t: {"type": "protect", "npcs": [n], "seconds": 30, "text": t, "fail_text": "Case swears over the radio. Again."}
     L.quest("q2", "Eyes in the Sky", "case", [
@@ -209,7 +252,7 @@ def levels():
     L.room("hunt", "Hunting ground", "forest", 1300).room("den", "The clearing", "forest", 1300).room("abbeyroad", "Abbey road", "mist", 1000).room("abbey", "Ruined abbey", "crypt", 1300).room("pinnacle", "Abbey pinnacle", "tower", 1100).room("watch", "Watch position", "night", 1000, "Night; cinematic. The player never aims at anyone here.")
     L.connect("trail", "camp", "R", locked={"objective": {"quest": "act2_e4_q0", "id": "deer", "done": False}}, bark_="Something moved.", back=False).tree({"camp": ["town"]}).connect("town", "guild", "D").connect("camp", "living", "D").connect("camp", "hunt", "D").tree({"hunt": ["den"]}).connect("camp", "abbeyroad", "D").tree({"abbeyroad": ["abbey"], "abbey": ["pinnacle"]})
     L.connect("pinnacle", "abbeyroad", "D", locked={"not_flag": "act2_e4_abbey_latch"}, bark_="Latched from this side.", label="Shortcut out", oneway=True).connect("camp", "watch", "D", locked={"objective": {"quest": "act2_e4_q1", "id": "ready", "done": False}}, bark_="His watch isn't until tonight.", label="Night watch", back=False)
-    camp(L, "camp", "living")
+    camp(L, "camp", "living", CASE["e4"])
     L.rest("living").travel("camp")
     L.npc("town", "mother", civ("ostet", 4, "Older woman"), idle=["Her son leaves on the first of the month"]).npc("town", "recruit", civ("ostet", 1, "Recruit"), idle=["He says he isn't nervous"], if_={"quest": {"id": "act2_e4_q5", "state": ["active", "completed"]}}).npc("guild", "artisan", civ("ardenne", 2, "Artisan"), idle=["Work he would like someone to notice"]).npc("guild", "porter", civ("ardenne", 6, "Guild porter"), idle=["The stores are not open to visitors"])
     L.arrive("a march through thin forest; Evan is thinking about schools, and tutors, and whether the boy would like the sea", needs=["march staging"], fx=[])
@@ -240,7 +283,7 @@ def levels():
     L.quest("q4", "TV on the Radio", "case", [
         fight("abbey", "dead", "The nave", [foe("skeleton", 720, 270), foe("shambler", 800, 316), foe("skeleton", 900, 290)]),
         fight("pinnacle", "necromancer", "The Chainer who stayed", [foe("animator", 780, 290, "necromancer", boss={"name": "Fallen Chainer"}, stats={"hp_mult": 1.6})], boss=True),
-        look("pinnacle", "install", "Install the transceiver", "Green light", box="transceiver mount", label="Install", fx=[{"set_flag": "act2_e4_abbey_latch"}, {"set_flag": "disc_019_found"}]),
+        look("pinnacle", "install", "Install the transceiver", "Green light", box="transceiver mount", label="Install", leaves="cd_radio_closed", up=19, fx=[{"set_flag": "act2_e4_abbey_latch"}, {"set_flag": "disc_019_found"}]),
         talk("case", "back", "Tell Case it works", "It was for the finale of Air Force", choices=[("*Stay and watch it*", [bark("[Placeholder: fifteen seconds of Air Force]")]), ("*Leave him to it*", [])]),
     ], offer="Case needs a transceiver somewhere high, and would rather not say why", reward="disc_018 is separate", summary="Put a transceiver on top of the ruined abbey.")
     L.flags["act2_e4_abbey_latch"] = "The abbey shortcut is open (disc_019)."
@@ -263,7 +306,7 @@ def levels():
     L.room("camp", "Fifth Camp: clearing", "camp", 1300).room("living", "Living quarters", "camp", 1100).room("tent", "Mays's tent", "interior", 760).room("veyrac", "Veyrac", "rural", 1600).room("school", "Village school", "home", 760, "Safe: nothing hostile here.").room("empty", "Abandoned building", "ruin", 1000)
     L.room("field", "Battlefield wreckage", "abandoned", 1300).room("woods", "Woodland road", "forest", 1300).room("road", "The road", "forest", 1400)
     L.tree({"camp": ["veyrac"]}).connect("camp", "living", "D").connect("camp", "tent", "D").connect("veyrac", "school", "D").connect("veyrac", "empty", "R").connect("camp", "field", "D").connect("camp", "woods", "D", locked={"objective": {"quest": "act2_e5_q2", "id": "order", "done": False}}, bark_="Nobody has sent him that way.").connect("woods", "road", "R")
-    camp(L, "camp", "living")
+    camp(L, "camp", "living", CASE["e5"])
     L.npc("tent", "mays2", ("Mays", "mays", True), idle=["She has said what she wanted to say"]).npc("school", "teacher", civ("ostet", 6, "Teacher"), idle=["Sums, then letters, then noise"]).npc("school", "child", civ("ostet", 8, "Child"), idle=["About the same age"])
     L.rest("living").travel("camp")
     L.arrive("Evan does not look at Emera, or at Veraken", needs=["subdued Evan idle"], fx=[])
@@ -292,7 +335,7 @@ def levels():
     ], mandatory=True, after=["q2"], summary="Evan has run out of people to report to.", on_done=fin("e5", "act2_crossroads"))
     L.quest("q3", "Some Assembly Required", "case", [
         fight("field", "machines", "Machines that no longer know him", [foe("construct_drone_swarm", 760, 270), foe("construct_drone_swarm", 840, 316), foe("construct_gunner", 980, 290)], text="Sparking, half blind, firing at everything"),
-        take("field", "parts", "Recover the parts", ("repair_parts", "Repair parts"), "Two good couplings and a bad one", box="usable parts"),
+        take("field", "parts", "Recover the parts", ("repair_parts", "Repair parts"), "Two good couplings and a bad one", kit="cd_salvage_bundle"),
         talk("case", "fit", "Fix it together", "Coupling, then regulator, then swearing", choices=[("*Coupling first*", []), ("*Regulator first, then start over*", [])]),
     ], offer="Case could fix it if the battlefield would give the parts back", reward="disc_021 and disc_022 are separate", summary="Salvage parts for Case from the battlefield.")
     L.quest("q4", "The World Outside", "teacher", [
@@ -301,7 +344,7 @@ def levels():
         look("school", "draw", "Draw something for them", "A dragon, by popular demand. One of them is about the right age", box="blackboard", label="Draw"),
         talk("teacher", "thanks", "The teacher", "She thanks him for an ordinary afternoon"),
     ], offer="A school, no books, and more children every week", reward="none; an ordinary afternoon", summary="The school in Veyrac needs almost everything.")
-    L.disc(21, "field", "spare parts", "Not the ones Case asked for", "Magitek Components x2, Military Processor x1").disc(22, "field", "damaged field storage", "The lock is melted, which helps", "Cognitive Regulator x1").disc(23, "empty", "classroom alcove", "A register, stopped mid-page", kit="imp_set_bookcase").disc(24, "woods", "roadside cache", "Left by someone faster", "Healing draught x2, Coagulant x1", kit="imp_store_crate_open")
+    L.disc(21, "field", "spare parts", "Not the ones Case asked for", "Magitek Components x2, Military Processor x1", kit="cd_processor").disc(22, "field", "damaged field storage", "The lock is melted, which helps", "Cognitive Regulator x1").disc(23, "empty", "classroom alcove", "A register, stopped mid-page", kit="imp_set_bookcase").disc(24, "woods", "roadside cache", "Left by someone faster", "Healing draught x2, Coagulant x1", kit="imp_store_crate_open")
     L.patrol("field", "Lost machines", foe("construct_drone_swarm", 620, 270), foe("construct_gunner", 720, 316))
     out.append(L)
     return out

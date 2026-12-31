@@ -40,12 +40,6 @@ XP counts the quest and its fights together.
 
 Everything here is missing from the asset registry today. Use the ids given before opening a new request.
 
-### People
-
-| Who | Stand-in | In the repo | Existing request |
-|---|---|---|---|
-| Case | `haven_officer` | nothing; `haven_officer` is a Haven extra, not him | CH-041, PT-003 |
-
 ### Enemies
 
 | Enemy | Now | Package or request | What the approved fight needs |
@@ -63,9 +57,7 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Object | Try first |
 |---|---|
-| spare parts | nothing suitable: new |
 | damaged field storage | `imp_store_sack_tied`, `imp_food_apple_crate`, `imp_store_crate_open` |
-| usable parts | nothing suitable: new |
 | school books | `imp_set_checkpoint_desk`, `imp_set_enchantment_desk`, `imp_light_healer_desk_lamp` |
 | writing materials | nothing suitable: new |
 | blackboard | `imp_food_cured_meat_board`, `imp_cook_cutting_board_knife` |

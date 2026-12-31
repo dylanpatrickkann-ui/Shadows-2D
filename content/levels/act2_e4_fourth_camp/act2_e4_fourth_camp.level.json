@@ -725,6 +725,65 @@
     },
     {
      "id": "e4_camp_set_13",
+     "sprite": "imp_set_workbench",
+     "pos": {
+      "x": 766,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "e4_case_0",
+     "pos": {
+      "x": 715,
+      "y": 279
+     },
+     "solid": false,
+     "if": {
+      "not": {
+       "quest": {
+        "id": "act2_e4_q4",
+        "state": "completed"
+       }
+      }
+     },
+     "sprite": "cd_radio_open"
+    },
+    {
+     "id": "e4_case_1",
+     "pos": {
+      "x": 713,
+      "y": 279
+     },
+     "solid": false,
+     "if": {
+      "quest": {
+       "id": "act2_e4_q4",
+       "state": "completed"
+      }
+     },
+     "sprite": "cd_radio_closed"
+    },
+    {
+     "id": "e4_case_2",
+     "pos": {
+      "x": 778,
+      "y": 282
+     },
+     "solid": false,
+     "sprite": "cd_cable_spool"
+    },
+    {
+     "id": "e4_case_3",
+     "pos": {
+      "x": 800,
+      "y": 274
+     },
+     "solid": false,
+     "sprite": "cd_toolbox"
+    },
+    {
+     "id": "e4_camp_set_18",
      "sprite": "imp_mil_campaign_map_table",
      "pos": {
       "x": 260,
@@ -733,8 +792,8 @@
      "solid": false
     },
     {
-     "id": "e4_camp_set_14",
-     "sprite": "imp_set_workbench",
+     "id": "e4_camp_set_19",
+     "sprite": "imp_furn_portable_writing_desk",
      "pos": {
       "x": 420,
       "y": 246
@@ -742,19 +801,10 @@
      "solid": false
     },
     {
-     "id": "e4_camp_set_15",
-     "sprite": "imp_furn_portable_writing_desk",
-     "pos": {
-      "x": 560,
-      "y": 246
-     },
-     "solid": false
-    },
-    {
-     "id": "e4_camp_set_16",
+     "id": "e4_camp_set_20",
      "sprite": "imp_store_crate_closed",
      "pos": {
-      "x": 700,
+      "x": 824,
       "y": 246
      },
      "solid": false
@@ -818,16 +868,26 @@
     },
     {
      "id": "e4_case",
-     "character": "haven_officer",
-     "name": "Case (stand-in)",
+     "character": "case",
+     "name": "Case",
      "pos": {
-      "x": 290,
+      "x": 740,
       "y": 276
      },
      "facing": "left",
-     "anim": "idle",
+     "anim": "tinker_sit",
      "dialogue": "a2d_e4_case",
-     "notes": "STAND-IN: Case has no approved in-game sheet; haven_officer is borrowed."
+     "anim_states": [
+      {
+       "if": {
+        "quest": {
+         "id": "act2_e4_q4",
+         "state": "completed"
+        }
+       },
+       "anim": "sit"
+      }
+     ]
     },
     {
      "id": "e4_mays",
@@ -3386,6 +3446,23 @@
      "sprite": "placeholder",
      "placeholder_box": true,
      "label": "transceiver mount"
+    },
+    {
+     "id": "e4_q4_install_done",
+     "pos": {
+      "x": 235,
+      "y": 305
+     },
+     "solid": false,
+     "if": {
+      "objective": {
+       "quest": "act2_e4_q4",
+       "id": "install",
+       "done": true
+      }
+     },
+     "elev": 19,
+     "sprite": "cd_radio_closed"
     }
    ],
    "triggers": [

@@ -40,6 +40,8 @@ func _initialize() -> void:
 		if j.get("hero"):
 			w.p.x = w.jx(j["hero"][0])
 			w.p.z = w.jz(j["hero"][1])
+			w.cam_shot = null
+			w.snap_cam()
 		w.pc_fade = null
 		if j.get("cinematic"):
 			w.cinema.start(j["cinematic"])

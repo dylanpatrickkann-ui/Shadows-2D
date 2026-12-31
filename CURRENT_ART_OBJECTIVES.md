@@ -62,7 +62,9 @@ character's own approved palette; heights as in the [scale rules](design/rules/r
 10. - [x] **INTEGRATED, REVIEW PENDING: at the inn (2.14).** Rose asleep, waking, talking; Alex in bed with the board ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)).
 11. - [x] **INTEGRATED, REVIEW PENDING: rooms.** The church, the inn, the shack, Couronne streets, docks, slums, gate, wall with the furrow, corrupted street, ritual ruin ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)). **STILL DRAW:** the city whole, from the hill above, by night (2.09).
 12. - [x] **INTEGRATED, REVIEW PENDING: small things.** The chain, deck wood, pilgrims, the boot knife, Evan crawling and with tendrils ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)). **STILL DRAW:** airships far over the hills (2.12).
-13. - [ ] **CHECK:** Mist crawler and skitterer (A13) against the approved bestiary designs before drawing; they are drawn by code now.
+13. - [x] **INTEGRATED, REVIEW PENDING: Case (CH-041, PT-003).** 78 drawings, eight portraits; the camps E1 to E5 and the two scenes of Chapter Eleven ([record](design/levels/act2/CASE_DRONES_ART_INTEGRATION.md)). Do not generate again. The run, the views from the front and back and the ritual wait for a scene. Later, if wanted: a second half of the walk with the other arm forward.
+14. - [x] **INTEGRATED, REVIEW PENDING: Case's reconnaissance drone and field gear.** 42 drawings of the bird and its wrecks, 20 parts and tools ([record](design/levels/act2/CASE_DRONES_ART_INTEGRATION.md)). Do not generate again. **RESERVED:** the expendable construct (12 drawings), for scenes of Acts IV and V only.
+15. - [ ] **CHECK:** Mist crawler and skitterer (A13) against the approved bestiary designs before drawing; they are drawn by code now.
 
 Smoke pictures, tendrils, glyphs and webs of light are drawn by the game (`strokes`, `design/rules/cinematics.md`): **do not commission them.**
 

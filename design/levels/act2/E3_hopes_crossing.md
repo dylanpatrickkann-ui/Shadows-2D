@@ -42,12 +42,6 @@ XP counts the quest and its fights together.
 
 Everything here is missing from the asset registry today. Use the ids given before opening a new request.
 
-### People
-
-| Who | Stand-in | In the repo | Existing request |
-|---|---|---|---|
-| Case | `haven_officer` | nothing; `haven_officer` is a Haven extra, not him | CH-041, PT-003 |
-
 ### Enemies
 
 | Enemy | Now | Package or request | What the approved fight needs |

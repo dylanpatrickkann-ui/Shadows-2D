@@ -36,7 +36,6 @@ Ordered by how many levels each item unblocks.
 
 | Who | Levels | Existing request | In the repo |
 |---|---|---|---|
-| Case | 5 | CH-041, PT-003 | nothing; `haven_officer` is a Haven extra, not him |
 | Captain Monte | 1 | NPC-009 | nothing |
 
 ### Enemies
