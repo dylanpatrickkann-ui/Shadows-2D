@@ -1031,6 +1031,11 @@ func _paint_front(ci: Node2D) -> void:
 	for s in w.shots:
 		var y: float = FT + s["z"] - s["y"]
 		ellipse(ci, s["x"], FT + s["z"], s["r"], 2.5, Color(0, 0, 0, 0.25))
+		var drawn = w.combat.look(s["owner"]).get("projectile") if s["owner"] != null else null
+		if drawn:                    # an arrow: it leaves the bow at the hand's height and settles on the line it hits on
+			y -= drawn.get("lift", 0.0) * clampf(1 - (absf(s["x"] - s["owner"].x) - 14) / 140, 0, 1)
+			arts_view._fx(ci, drawn["frame"], s["x"], y, 1, 1, Vector2(s["vx"], s["vz"]).angle(), 1.0)
+			continue
 		ci.draw_circle(Vector2(s["x"], y), s["r"] + 3, Color(Color(s["col"]), 0.35))
 		ci.draw_circle(Vector2(s["x"], y), s["r"] * 0.55, Color("#fff6d8"))
 	for f in w.fx:

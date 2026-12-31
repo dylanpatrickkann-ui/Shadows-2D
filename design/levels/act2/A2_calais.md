@@ -45,8 +45,8 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
-| `bandit` | code-drawn placeholder | A11 |  |
-| `highwayman` | code-drawn placeholder | A11 |  |
+| `bandit` | drawn (2026-12-31) | A11, done: `irr_bandit`, `irr_bandit_b` |  |
+| `highwayman` | drawn (2026-12-31) | A11, done: `irr_highwayman` |  |
 | `salamander` | code-drawn placeholder | none: bestiary entry only |  |
 | `wisp` | code-drawn placeholder | none: bestiary entry only |  |
 | `witch_hunter` | code-drawn placeholder | none: bestiary entry only | Witch Hunter sheet (shared human sword set, long coat) |

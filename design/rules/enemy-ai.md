@@ -158,6 +158,9 @@ reuse plan `design/bestiary/HAVEN_CRIMINAL_CAST.md`.
   them over the state's duration.
 - `stride`: engine px covered by one walk cycle. Walk frames then follow the ground covered, and play backwards when backing off.
 - `flinch`: seconds the `hurt` anim shows after a hit (not during an attack). `spawn_sparks: false`: no arrival sparks.
+- `projectile`: `{"frame": <kit frame>, "lift": px}` draws the shot as that picture, turned along its flight (Godot; the page keeps its glowing dot). `lift` is
+  how much higher than the line it hits on it leaves the hand; it sinks within 140 px. Hits do not change.
+- A spawn may name another `cast` too, not only another `char`; Godot loads it with the room.
 - A cast without a `death` row holds its last `staggered` pose if killed: give it a non-lethal `defeat` or draw the row.
 - Effect `enemy_anim`: `{"id": <spawn id>, "anim", "frame"}` poses an enemy while a cinematic or script runs (gestures before a fight);
   `frame` holds one frame, `"anim": null` ends it, and it always ends with the scene.

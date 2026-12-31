@@ -42,8 +42,8 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
-| `bandit` | code-drawn placeholder | A11 |  |
-| `brigand` | code-drawn placeholder | A11 |  |
+| `bandit` | drawn (2026-12-31) | A11, done: `irr_bandit`, `irr_bandit_b` |  |
+| `brigand` | drawn (2026-12-31) | A11, done: `irr_brigand` |  |
 | `roadwarden_captain` | code-drawn placeholder | none: bestiary entry only |  |
 | `chainer_acolyte` | code-drawn placeholder | A12 |  |
 

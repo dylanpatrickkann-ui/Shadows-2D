@@ -27,11 +27,11 @@ PEOPLE = {
 }
 # enemy -> (package or request, reuse rule)
 BEASTS = {
-    "bandit": "A11", "brigand": "A11", "highwayman": "A11", "poacher": "A11", "smuggler_leader": "none of its own: base from A11", "levy": "A12", "spearman": "A12", "swordsman": "A12", "archer": "A12", "bulwark": "none of its own: base from A12", "couronne_guard": "NPC-006, base from A12",
+    "bandit": "A11, done: `irr_bandit`, `irr_bandit_b`", "brigand": "A11, done: `irr_brigand`", "highwayman": "A11, done: `irr_highwayman`", "poacher": "A11, done: `irr_poacher`", "smuggler_leader": "none of its own: base from A11", "levy": "A12", "spearman": "A12", "swordsman": "A12", "archer": "A12", "bulwark": "none of its own: base from A12", "couronne_guard": "NPC-006, base from A12",
     "chainer_acolyte": "A12", "chainer_inquisitor": "none of its own: base from A12", "wolf": "A10", "direwolf": "A10 (its own larger art)", "deer": "A08", "rabbit": "A09", "tick": "A15", "shrike": "A15", "beyond_crawler": "A13", "couronne_horror": "A13 (Maw at boss scale)",
     "ardenne_stalker": "A16 (Stalker plus one arm effect)", "skitterer": "A13",
 }
-RUNTIME = {"construct_drone_swarm": "drone_illustrated_atlas (in game)"}
+RUNTIME = {"construct_drone_swarm": "drone_illustrated_atlas (in game)", **{n: "drawn (2026-12-31)" for n in ("bandit", "brigand", "highwayman", "poacher")}}
 KIT_HINT = (  # words in a placeholder's label -> frame name parts to look for in the approved kits
     (("crate", "chest", "cache", "bundle", "samples", "storage", "satchel"), ("crate", "chest", "sack", "satchel")), (("cot",), ("cot", "bed")), (("table",), ("table",)), (("desk", "papers", "readings", "books", "list of names"), ("desk", "scroll", "book")),
     (("cabinet",), ("cabinet", "cupboard")), (("horses",), ("horse",)), (("ward", "sigil", "circle"), ("ward", "rune", "circle")), (("shed", "ash", "scorched"), ("scorch", "burn", "ash")), (("tracks", "prints", "footprints"), ("footprint", "track", "print")),
@@ -145,7 +145,7 @@ def write(levels):
     cited = set(re.findall(r"\b(?:BG|CH|PT|PR|NPC|MV|KIT|CR)-\d{3}\b", json.dumps([PEOPLE, BEASTS, SETS])))
     assert cited <= raw, f"request ids that do not exist: {sorted(cited - raw)}"
     keep = {"README.md", "FINISHED.md", "DRAFT_LINES.md", "TULIO_SHIP_ART_PLAN.md", "TULIO_SHIP_INTEGRATION.md", "APPROVED_ART_INTEGRATION.md",
-            "PRELUDE_ART_INTEGRATION.md", "CASE_DRONES_ART_INTEGRATION.md"}   # written by hand
+            "PRELUDE_ART_INTEGRATION.md", "CASE_DRONES_ART_INTEGRATION.md", "IRREGULARS_ART_INTEGRATION.md"}   # written by hand
     for L in levels:
         name = page(L)
         keep.add(name)

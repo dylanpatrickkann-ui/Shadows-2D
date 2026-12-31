@@ -1,6 +1,6 @@
 # Current art objectives
 
-**Last reviewed:** 2026-12-25 (Act I plays end to end; visible gaps in play order: [polish backlog](design/levels/act_one_polish_backlog.md), section 2. 2026-12-24: Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
+**Last reviewed:** 2026-12-31 (package A11, Imperial irregulars, integrated; author review pending. 2026-12-25: Act I plays end to end; visible gaps in play order: [polish backlog](design/levels/act_one_polish_backlog.md), section 2. 2026-12-24: Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
 **Current focus:** Act II / the Empire; the author accepted the end-to-end Act I pre-alpha vertical slice and deferred broader sprite-style normalization until pose coverage is known. Retain outstanding Act I polish and existing art approvals below.
 **Purpose:** Read this first when asked what art we need, what to generate next, or where art production left off. This is a short, living priority list, not a duplicate asset registry or a claim that every listed proposal is author-approved.
 
@@ -64,7 +64,8 @@ character's own approved palette; heights as in the [scale rules](design/rules/r
 12. - [x] **INTEGRATED, REVIEW PENDING: small things.** The chain, deck wood, pilgrims, the boot knife, Evan crawling and with tendrils ([record](design/levels/act2/PRELUDE_ART_INTEGRATION.md)). **STILL DRAW:** airships far over the hills (2.12).
 13. - [x] **INTEGRATED, REVIEW PENDING: Case (CH-041, PT-003).** 78 drawings, eight portraits; the camps E1 to E5 and the two scenes of Chapter Eleven ([record](design/levels/act2/CASE_DRONES_ART_INTEGRATION.md)). Do not generate again. The run, the views from the front and back and the ritual wait for a scene. Later, if wanted: a second half of the walk with the other arm forward.
 14. - [x] **INTEGRATED, REVIEW PENDING: Case's reconnaissance drone and field gear.** 42 drawings of the bird and its wrecks, 20 parts and tools ([record](design/levels/act2/CASE_DRONES_ART_INTEGRATION.md)). Do not generate again. **RESERVED:** the expendable construct (12 drawings), for scenes of Acts IV and V only.
-15. - [ ] **CHECK:** Mist crawler and skitterer (A13) against the approved bestiary designs before drawing; they are drawn by code now.
+15. - [x] **INTEGRATED, REVIEW PENDING: Imperial irregulars (A11, 2026-12-31).** Two bandits, brigand, highwayman, poacher, 12 props: 372 drawings, 228 in use, in Chapter Eleven's scene and all twelve fights of E1, A1, A2, A5, S1, S4 that have them ([record](design/levels/act2/IRREGULARS_ART_INTEGRATION.md)). Do not generate again: BANDIT-01 to 12, BRIGAND-01 to 08 with F10, HIGHWAYMAN-01 to 07, POACHER-01 to 08 with F11, A11-PROPS-01. **STILL DRAW, if wanted:** the leader's kick (Chapter Eleven, "A kick sent him rolling").
+16. - [ ] **CHECK:** Mist crawler and skitterer (A13) against the approved bestiary designs before drawing; they are drawn by code now.
 
 Smoke pictures, tendrils, glyphs and webs of light are drawn by the game (`strokes`, `design/rules/cinematics.md`): **do not commission them.**
 

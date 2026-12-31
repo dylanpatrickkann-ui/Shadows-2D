@@ -9,6 +9,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from act2.lib import two_bandits  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 OUT = ROOT / "content/levels/test_act2_systems"
@@ -66,6 +69,7 @@ def spawn(k, x, y, sid=None, **o):
 
 def enc(eid, spawns, **k):
     waves = k.pop("waves", None) or [{"spawns": spawns}]
+    two_bandits([f for w in waves for f in w["spawns"]])
     return {"id": eid, "lock_room": True, "waves": waves, "persistence": k.pop("persistence", "repeatable"), **k}
 
 

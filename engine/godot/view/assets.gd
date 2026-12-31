@@ -171,9 +171,13 @@ func room_art(w, R) -> Dictionary:
 		for wv in en["d"].get("waves", []):
 			for s in wv["spawns"]:
 				var d = c.enemy(s["enemy_type"])
-				var q = d.get("render", {}).get("cast") if d else null
-				if q:
-					_sheet(out, "castset", q)
+				if not d:
+					continue
+				var look: Dictionary = c.merge(d.get("render", {}), s["render"]) if s.get("render") else d.get("render", {})      # a spawn may wear another sheet
+				if look.get("cast"):
+					_sheet(out, "castset", look["cast"])
+				if look.get("projectile"):
+					_kit(out, look["projectile"]["frame"])
 	for id in w.party + [w.hero]:
 		_sheet(out, "spr", id)
 	for id in w.wardrobe.appearance.values():      # what a story made someone wear

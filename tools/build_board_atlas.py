@@ -20,7 +20,9 @@ Manifest (shadows2d.board_atlas/1)
        "characters": {char: {"height": logical px of the median "reference" pose, "source_heights": {source: px},
                              "reference": [frame names], "anchor": "base_feet"|"hip"|"bottom_center"|"pair"|"center",
                              "frames": [{"name", "source", "rect", "anchor", "keep", "dx", "lift", "mirror",
-                                         "contacts": {what: [[x, y] board px, ...]} -> meta "contacts", logical px from the anchor}],
+                                         "contacts": {what: [[x, y] board px, ...]} -> meta "contacts", logical px from the anchor,
+                                         "dropped": {"of": earlier frame, "rect", "erase"}: a thing lying loose in that drawing
+                                                    (a weapon let go) stays where it lies while this one is shown}],
                              "anims", "fps", "hold_last", "no_mirror", "occlusion_only", "status", "notes",
                              "left": {frame: left-facing drawing shown instead of the mirrored frame}}}}]
   anims may name another character's drawings of the same sheet as "<char>__<frame>" (the crow every crow uses, and Yarth)
@@ -427,7 +429,7 @@ def build_cast(M, C, check, report):
                 meds.append(body_height(im))
         board_scale[src] = Hb * D / statistics.median(meds)
     for cid, A in C['characters'].items():
-        crops = {}
+        crops, lies = {}, {}
         for F in A['frames']:
             if 'image' in F:                     # a carried-over cell (no new art for that slot), placed below
                 continue
@@ -487,6 +489,16 @@ def build_cast(M, C, check, report):
                 report.append(f"OVERFLOW {C['id']}:{cid}.{F['name']} by {over} atlas px (cell {CW}x{CH})")
             cell = Image.new('RGBA', (CW, CH))
             cell.alpha_composite(sim, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
+            lies[F['name']] = (F['source'], box, s, x, y)
+            if 'dropped' in F:                      # opt-in (Imperial irregulars 2026-12-31): see the docstring; approved pixels, moved nowhere
+                q = F['dropped']
+                k, b0, s0, x0, y0 = lies[q['of']]
+                loose, b1 = Board.get(k, M['sources'][k]).cut(q['rect'], 'main', q.get('erase', ()))
+                loose = scale_img(loose, s0)
+                at = (round(x0 + (b1[0] - b0[0]) * s0), round(y0 + (b1[1] - b0[1]) * s0))
+                if min(at) < 0 or at[0] + loose.width > CW or at[1] + loose.height > CH:
+                    report.append(f"OVERFLOW {C['id']}:{cid}.{F['name']} dropped piece at {at}")
+                cell.alpha_composite(loose, (max(0, at[0]), max(0, at[1])))
             nm = F['name'] if C.get('flat') else f"{cid}__{F['name']}"
             cells.append(cell)
             names.append(nm)

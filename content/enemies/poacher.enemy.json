@@ -6,7 +6,7 @@
   "bestiary_family": "Imperial irregular combatants",
   "eldritch": false,
   "status": "draft",
-  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry poacher.",
+  "look": "Approved sheet irr_poacher_cast (bow, a knife up close); his arrow is irr_arrow of irregulars_kit. Design: design/bestiary/BESTIARY.md, entry poacher. Author review in the engine pending.",
   "lore": "See design/bestiary/BESTIARY.md (poacher).",
   "stats": {
     "hp": 90,
@@ -64,11 +64,61 @@
     ]
   },
   "render": {
-    "kind": "figure",
-    "color": "#4f5a3a",
-    "accent": "#d8c8a0",
+    "kind": "sprite",
+    "cast": "irr_poacher_cast",
+    "char": "irr_poacher",
     "w": 24,
-    "h": 64
+    "h": 68,
+    "stride": 80,
+    "flinch": 0.2,
+    "state_anims": {
+      "evade": "retreat",
+      "flee": "run",
+      "staggered": {
+        "anim": "staggered",
+        "once": true
+      }
+    },
+    "attack_frames": {
+      "shot": {
+        "tell": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          5
+        ],
+        "active": [
+          6
+        ],
+        "recover": [
+          6,
+          7
+        ]
+      },
+      "sidearm": {
+        "tell": [
+          0,
+          1
+        ],
+        "active": [
+          2,
+          3
+        ],
+        "recover": [
+          4,
+          5
+        ]
+      }
+    },
+    "projectile": {
+      "frame": "irr_arrow",
+      "lift": 18
+    },
+    "color": "#4f5a3a",
+    "accent": "#d8c8a0"
   },
   "rewards": {
     "marks": 0,
@@ -76,11 +126,18 @@
     "xp": 0
   },
   "sprites": {
-    "atlas": "code",
-    "frames": [],
-    "todo": [
-      "sheet: bow draw/release, retreat, hunter idle"
+    "atlas": "irr_poacher_cast",
+    "frames": [
+      "idle",
+      "walk",
+      "run",
+      "shot",
+      "sidearm",
+      "retreat",
+      "hurt",
+      "staggered",
+      "death"
     ]
   },
-  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists. Traps and hunting dogs from the review are encounter options, not built here."
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Drawn 2026-12-31 (package A11); the look changes no number and no behaviour. Traps and hunting dogs from the review are encounter options, not built here."
 }

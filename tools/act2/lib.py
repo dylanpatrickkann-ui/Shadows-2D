@@ -192,6 +192,16 @@ def foe(kind, x, y=None, sid=None, hostile=True, **k):
     return {**({"id": sid} if sid else {}), "enemy_type": kind, "pos": {"x": x, "y": y or 290}, **({"ai": ai} if ai else {}), **k}
 
 
+SECOND = {"cast": "irr_bandit_b_cast", "char": "irr_bandit_b"}     # the short-sword man (package A11, 2026-12-31): a look, nothing else
+
+
+def two_bandits(foes):
+    """Bandits come in two approved looks: every second one of a fight wears the other."""
+    for i, f in enumerate([f for f in foes if f["enemy_type"] == "bandit"]):
+        if i % 2:
+            f["render"] = dict(SECOND)
+
+
 # ---------------------------------------------------------------- one level
 class Level:
     def __init__(self, lid, code, lead, title, goal, unit, order, summary, roster=None, disabled=None, dev=None, next_=None, hub=None, ko=None):
@@ -349,6 +359,7 @@ class Level:
         return self
 
     def _foes(self, foes):
+        two_bandits(foes)
         for f in foes:
             self.art.append(("enemy", f["enemy_type"], None, None))
 

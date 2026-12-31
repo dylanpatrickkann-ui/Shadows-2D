@@ -48,11 +48,11 @@ Everything here is missing from the asset registry today. Use the ids given befo
 | `shambler` | code-drawn placeholder | none: bestiary entry only |  |
 | `skeleton` | code-drawn placeholder | none: bestiary entry only |  |
 | `witch_hunter` | code-drawn placeholder | none: bestiary entry only | Witch Hunter sheet (shared human sword set, long coat) |
-| `bandit` | code-drawn placeholder | A11 |  |
-| `highwayman` | code-drawn placeholder | A11 |  |
+| `bandit` | drawn (2026-12-31) | A11, done: `irr_bandit`, `irr_bandit_b` |  |
+| `highwayman` | drawn (2026-12-31) | A11, done: `irr_highwayman` |  |
 | `couronne_horror` | code-drawn placeholder | A13 (Maw at boss scale) | none by default: scale the Maw sheet when it exists |
-| `brigand` | code-drawn placeholder | A11 |  |
-| `poacher` | code-drawn placeholder | A11 |  |
+| `brigand` | drawn (2026-12-31) | A11, done: `irr_brigand` |  |
+| `poacher` | drawn (2026-12-31) | A11, done: `irr_poacher` |  |
 | `animator` | code-drawn placeholder | none: bestiary entry only |  |
 
 ### Props and story objects
