@@ -2,7 +2,111 @@
 
 `test_act2_systems` · [← all levels](../README.md) · [scene notes](../../scenes/test_act2_systems.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51878255915/artifacts/17885166276)** (31.2 MB, until 25 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18298749630)** (31.2 MB, until 30 Jan 2027)
+
+<a id="test-act2-systems-a2-shadowstep"></a>
+
+## Test: Shadow Step
+
+Room `a2_shadowstep` · changed 26 Dec 2026
+
+On arrival
+
+![Test: Shadow Step, On arrival](../thumbs/test_act2_systems/a2_shadowstep.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: Shadow Step, whole room](../../previews/rooms/test_act2_systems__a2_shadowstep.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-shadowstep-encounter-step-fight"></a>
+
+### step_fight (spearman, swordsman)
+
+Encounter `step_fight` · changed 31 Dec 2026
+
+Encounter
+
+![step_fight (spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--step_fight.webp)
+
+<a id="test-act2-systems-a2-squad"></a>
+
+## Test: squad
+
+Room `a2_squad` · changed 26 Dec 2026
+
+On arrival
+
+![Test: squad, On arrival](../thumbs/test_act2_systems/a2_squad.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: squad, whole room](../../previews/rooms/test_act2_systems__a2_squad.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-squad-encounter-squad"></a>
+
+### squad (archer, spearman, swordsman, test_captain)
+
+Encounter `squad` · changed 31 Dec 2026
+
+Encounter
+
+![squad (archer, spearman, swordsman, test_captain), Encounter](../thumbs/test_act2_systems/encounter--squad.webp)
+
+<a id="test-act2-systems-a2-protect"></a>
+
+## Test: protect
+
+Room `a2_protect` · changed 26 Dec 2026
+
+On arrival
+
+![Test: protect, On arrival](../thumbs/test_act2_systems/a2_protect.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: protect, whole room](../../previews/rooms/test_act2_systems__a2_protect.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-protect-encounter-hold-line"></a>
+
+### hold_line (beyond_crawler, spearman, swordsman)
+
+Encounter `hold_line` · changed 31 Dec 2026
+
+Encounter
+
+![hold_line (beyond_crawler, spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--hold_line.webp)
+
+<a id="test-act2-systems-a2-factions"></a>
+
+## Test: factions
+
+Room `a2_factions` · changed 26 Dec 2026
+
+On arrival
+
+![Test: factions, On arrival](../thumbs/test_act2_systems/a2_factions.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: factions, whole room](../../previews/rooms/test_act2_systems__a2_factions.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-factions-encounter-three-way"></a>
+
+### three_way (bandit, beyond_crawler, brigand, spearman, swordsman)
+
+Encounter `three_way` · changed 31 Dec 2026
+
+Encounter
+
+![three_way (bandit, beyond_crawler, brigand, spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--three_way.webp)
 
 <a id="test-act2-systems-a2-precog"></a>
 
@@ -82,32 +186,6 @@ Encounter
 
 ![kin (beyond_crawler, maw, skitterer), Encounter](../thumbs/test_act2_systems/encounter--kin.webp)
 
-<a id="test-act2-systems-a2-shadowstep"></a>
-
-## Test: Shadow Step
-
-Room `a2_shadowstep` · changed 26 Dec 2026
-
-On arrival
-
-![Test: Shadow Step, On arrival](../thumbs/test_act2_systems/a2_shadowstep.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: Shadow Step, whole room](../../previews/rooms/test_act2_systems__a2_shadowstep.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-shadowstep-encounter-step-fight"></a>
-
-### step_fight (spearman, swordsman)
-
-Encounter `step_fight` · changed 29 Dec 2026
-
-Encounter
-
-![step_fight (spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--step_fight.webp)
-
 <a id="test-act2-systems-a2-devour"></a>
 
 ## Test: Devour
@@ -185,32 +263,6 @@ Encounter `keeper` · changed 29 Dec 2026
 Encounter
 
 ![keeper (test_inquisitor), Encounter](../thumbs/test_act2_systems/encounter--keeper.webp)
-
-<a id="test-act2-systems-a2-squad"></a>
-
-## Test: squad
-
-Room `a2_squad` · changed 26 Dec 2026
-
-On arrival
-
-![Test: squad, On arrival](../thumbs/test_act2_systems/a2_squad.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: squad, whole room](../../previews/rooms/test_act2_systems__a2_squad.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-squad-encounter-squad"></a>
-
-### squad (archer, spearman, swordsman, test_captain)
-
-Encounter `squad` · changed 29 Dec 2026
-
-Encounter
-
-![squad (archer, spearman, swordsman, test_captain), Encounter](../thumbs/test_act2_systems/encounter--squad.webp)
 
 <a id="test-act2-systems-a2-objects"></a>
 
@@ -290,32 +342,6 @@ Encounter
 
 ![hawk (test_warhawk), Encounter](../thumbs/test_act2_systems/encounter--hawk.webp)
 
-<a id="test-act2-systems-a2-protect"></a>
-
-## Test: protect
-
-Room `a2_protect` · changed 26 Dec 2026
-
-On arrival
-
-![Test: protect, On arrival](../thumbs/test_act2_systems/a2_protect.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: protect, whole room](../../previews/rooms/test_act2_systems__a2_protect.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-protect-encounter-hold-line"></a>
-
-### hold_line (beyond_crawler, spearman, swordsman)
-
-Encounter `hold_line` · changed 29 Dec 2026
-
-Encounter
-
-![hold_line (beyond_crawler, spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--hold_line.webp)
-
 <a id="test-act2-systems-a2-escort"></a>
 
 ## Test: escort
@@ -341,32 +367,6 @@ Encounter `road` · changed 29 Dec 2026
 Encounter
 
 ![road (bandit, highwayman), Encounter](../thumbs/test_act2_systems/encounter--road.webp)
-
-<a id="test-act2-systems-a2-factions"></a>
-
-## Test: factions
-
-Room `a2_factions` · changed 26 Dec 2026
-
-On arrival
-
-![Test: factions, On arrival](../thumbs/test_act2_systems/a2_factions.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: factions, whole room](../../previews/rooms/test_act2_systems__a2_factions.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-factions-encounter-three-way"></a>
-
-### three_way (bandit, beyond_crawler, brigand, spearman, swordsman)
-
-Encounter `three_way` · changed 29 Dec 2026
-
-Encounter
-
-![three_way (bandit, beyond_crawler, brigand, spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--three_way.webp)
 
 <a id="test-act2-systems-a2-survive"></a>
 

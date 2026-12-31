@@ -2,13 +2,13 @@
 
 `act2_e2_ostet` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e2_ostet.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244945356)** (10.8 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300195536)** (10.8 MB, until 30 Jan 2027)
 
 <a id="act2-e2-ostet-e2-camp"></a>
 
 ## Second Camp: clearing
 
-Room `e2_camp` · changed 30 Dec 2026
+Room `e2_camp` · changed 31 Dec 2026
 
 On arrival
 
@@ -38,7 +38,7 @@ Cinematic 2/2
 
 ## Relay approach
 
-Room `e2_relay` · changed 26 Dec 2026
+Room `e2_relay` · changed 31 Dec 2026
 
 On arrival
 
@@ -54,7 +54,7 @@ On arrival
 
 ### e2_relay_guards (archer, spearman, swordsman)
 
-Encounter `e2_relay_guards` · changed 29 Dec 2026
+Encounter `e2_relay_guards` · changed 31 Dec 2026
 
 Encounter
 

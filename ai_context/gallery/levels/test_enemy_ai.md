@@ -4,32 +4,6 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50928866658/artifacts/17493371069)** (3.6 MB, until 20 Jan 2027)
 
-<a id="test-enemy-ai-ai-yard"></a>
-
-## Test yard (squad)
-
-Room `ai_yard` · changed 21 Dec 2026
-
-On arrival
-
-![Test yard (squad), On arrival](../thumbs/test_enemy_ai/ai_yard.webp)
-
-<details><summary>Whole room</summary>
-
-![Test yard (squad), whole room](../../previews/rooms/test_enemy_ai__ai_yard.webp)
-
-</details>
-
-<a id="test-enemy-ai-ai-yard-encounter-ai-squad"></a>
-
-### ai_squad (construct_drone_swarm, construct_gunner, street_thug)
-
-Encounter `ai_squad` · changed 29 Dec 2026
-
-Encounter
-
-![ai_squad (construct_drone_swarm, construct_gunner, street_thug), Encounter](../thumbs/test_enemy_ai/encounter--ai_squad.webp)
-
 <a id="test-enemy-ai-ai-pen"></a>
 
 ## Bestiary pen
@@ -60,7 +34,7 @@ Encounter
 
 ### pen_guard (archer, sentinel, spearman, swordsman)
 
-Encounter `pen_guard` · changed 29 Dec 2026
+Encounter `pen_guard` · changed 31 Dec 2026
 
 Encounter
 
@@ -75,6 +49,32 @@ Encounter `pen_wildlife` · changed 21 Dec 2026
 Encounter
 
 ![pen_wildlife (chicken, crow, deer, dog, fox, rabbit, sheep, wolf), Encounter](../thumbs/test_enemy_ai/encounter--pen_wildlife.webp)
+
+<a id="test-enemy-ai-ai-yard"></a>
+
+## Test yard (squad)
+
+Room `ai_yard` · changed 21 Dec 2026
+
+On arrival
+
+![Test yard (squad), On arrival](../thumbs/test_enemy_ai/ai_yard.webp)
+
+<details><summary>Whole room</summary>
+
+![Test yard (squad), whole room](../../previews/rooms/test_enemy_ai__ai_yard.webp)
+
+</details>
+
+<a id="test-enemy-ai-ai-yard-encounter-ai-squad"></a>
+
+### ai_squad (construct_drone_swarm, construct_gunner, street_thug)
+
+Encounter `ai_squad` · changed 29 Dec 2026
+
+Encounter
+
+![ai_squad (construct_drone_swarm, construct_gunner, street_thug), Encounter](../thumbs/test_enemy_ai/encounter--ai_squad.webp)
 
 <a id="test-enemy-ai-ai-foundry"></a>
 

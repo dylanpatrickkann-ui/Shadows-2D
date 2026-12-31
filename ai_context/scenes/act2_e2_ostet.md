@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `e2_camp` | Second Camp: clearing | 1300×360 | rainoc, haven_officer, haven_red_eyed_guard | e2_ostet, e2_living, e2_crest, e2_fork, e2_relay | 19/3 |  |  |
+| `e2_camp` | Second Camp: clearing | 1300×360 | rainoc, haven_officer, mays | e2_ostet, e2_living, e2_crest, e2_fork, e2_relay | 19/3 |  |  |
 | `e2_living` | Living quarters | 1000×360 | emera, veraken | e2_camp | 12/2 |  |  |
 | `e2_ostet` | Ostet: village street | 1700×360 | civ_ostet_03, civ_ostet_06, civ_ostet_08 | e2_camp | 9/0 |  |  |
 | `e2_crest` | Quiet crest | 900×360 |  | e2_camp | 6/1 |  |  |
@@ -26,11 +26,11 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 | `e2_stair` | Tower stair | 1100×360 |  | e2_tower, e2_top | 1/1 |  |  |
 | `e2_top` | Tower: upper chamber and roof | 1100×360 |  | e2_stair, e2_tower | 3/3 |  |  |
 | `e2_cave` | Ostet cave | 1300×360 |  | e2_fork | 2/3 |  |  |
-| `e2_relay` | Relay approach | 1400×360 | civ_ostet_01, civ_ostet_04 | e2_mast | 11/0 |  |  |
+| `e2_relay` | Relay approach | 1400×360 | imperial_guard_c, imperial_guard_d | e2_mast | 11/0 |  |  |
 | `e2_mast` | Imperial relay | 1200×360 |  |  | 12/3 |  |  |
 
 
-## Runtime art loaded for this level (71.99 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (74.28 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -49,6 +49,8 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/imperial_guard_march_cast_atlas.webp` | 2048×688 | 0.44 | not_recorded |
+| `art/atlases/prototype/mays_cast_atlas.webp` | 4060×2520 | 1.86 | not_recorded |
 | `art/atlases/prototype/rainoc_cast_atlas.webp` | 3744×1280 | 1.27 | not_recorded |
 | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
 | `art/atlases/prototype/wld_cliffs_kit_atlas.webp` | 3837×388 | 1.57 | not_recorded |
@@ -112,7 +114,7 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_officer`, `haven_red_eyed_guard`, `rainoc`, `veraken`
+`emera`, `evan`, `haven_officer`, `mays`, `rainoc`, `veraken`
 
 ## Retrieval
 

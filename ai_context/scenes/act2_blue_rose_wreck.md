@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.06 · engine key: `act2_blue_rose_wreck` · master: `content/levels/act2_blue_rose_wreck/act2_blue_rose_wreck.level.json`
 
-Party: sophetia · start: bw_overlook · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-29: finished scenes of 2.09 and 2.10, 2 rooms: approved beach, harbour plate for the overlook; missing: Mays; author review pending; design/levels/act2/FINISHED.md
+Party: sophetia · start: bw_overlook · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.09 with Mays drawing; the city from above is still the harbour plate; staging of the new art waits for the author; design/levels/act2/PRELUDE_ART_INTEGRATION.md
 
 **Summary:** An unnamed officer draws above Couronne. On the beach Sophetia reads the wreck, survives the trap, feels the Aether tear, and parts from Tulio.
 
@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_blue_rose_wreck.webp` (all rooms); per
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `bw_overlook` | Above Couronne | 900×360 | haven_warlock_coat |  | 9/1 | cinematic |  |
+| `bw_overlook` | Above Couronne | 900×360 | mays |  | 9/1 | cinematic |  |
 | `bw_beach` | The beach | 1400×360 | tulio, crew_red, crew_shaved, crew_francois |  | 87/6 |  | `art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png` |
 
 
@@ -38,7 +38,7 @@ Preview: `ai_context/previews/scenes/act2_blue_rose_wreck.webp` (all rooms); per
 | `art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png` | 2172×724 | 2.42 | approved |
 
 
-Cinematic rooms (extra, decoded only while shown): `bw_overlook` +22.98 MB
+Cinematic rooms (extra, decoded only while shown): `bw_overlook` +23.3 MB
 
 
 ## Environment kits
@@ -70,7 +70,7 @@ Cinematic rooms (extra, decoded only while shown): `bw_overlook` +22.98 MB
 
 ## Characters (packs in `ai_context/characters/`)
 
-`haven_warlock_coat`, `sophetia`, `tulio`
+`mays`, `sophetia`, `tulio`
 
 ## Retrieval
 

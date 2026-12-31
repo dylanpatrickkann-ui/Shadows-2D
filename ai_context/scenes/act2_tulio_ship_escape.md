@@ -23,10 +23,11 @@ Preview: `ai_context/previews/scenes/act2_tulio_ship_escape.webp` (all rooms); p
 | `ts_shore` | The shore | 1113×371 | tulio, sophetia, crew_old |  | 42/1 | cinematic | `art/source/tulio_ship_2026_12_28/original_pngs/08_wreck/24_ts09a_moonlit_beach.png` |
 
 
-## Runtime art loaded for this level (35.97 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (37.17 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/act2p_party_cast_atlas.webp` | 2880×1560 | 1.2 | not_recorded |
 | `art/atlases/prototype/blue_rose_hd_atlas.webp` | 3862×1147 | 2.85 | not_recorded |
 | `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 3.02 | not_recorded |
 | `art/atlases/prototype/fp_hostage_pairs_atlas.webp` | 3840×1600 | 1.62 | not_recorded |

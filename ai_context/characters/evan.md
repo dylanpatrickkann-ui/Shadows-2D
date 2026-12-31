@@ -12,6 +12,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
+| `act2p_party_cast` | `art/atlases/prototype/act2p_party_cast_atlas.webp` | 2880×1560 | 480×390 @x5 (logical 78.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `act2p_party_cast` → `evan_cou` | `art/atlases/prototype/act2p_party_cast_atlas.webp` | 2880×1560 | 480×390 @x5 (logical 78.0) | 8 | crawl:4, draw_smoke:3, idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `evan` | `art/atlases/prototype/evan_atlas.png` | 3584×3136 | 448×448 @x4 (logical 112.0) | 53 | cast:6, create:1, draw:1, help:1, idle:7, investigate:1, jump:4, land:2, run:8, sketch:8, talk:6, walk:8 | approval **not_recorded** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (shared) |
 | `evan_2x` | `art/atlases/prototype/evan_2x_atlas.png` | 3584×896 | 224×224 @x2 (logical 112.0) | 53 | cast:6, create:1, draw:1, help:1, idle:7, investigate:1, jump:4, land:2, run:8, sketch:8, talk:6, walk:8 | approval **not_recorded** · resolution 2x (x2) · slicing sliced · packing packed · engine loaded (shared) |
 | `evan_alex_hospital` | `art/atlases/prototype/evan_alex_hospital_atlas.png` | 3584×448 | 448×448 @x4 (logical 112.0) | 7 | idle:1, walk:6 | approval **integrated** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (shared) |
@@ -50,6 +52,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | evan_alex_hospital_escape | hospital clothes (grey tee and sweatpants, barefoot) / Legacy hospital extraction and unchanged Alex and Rose NPC source | integrated | Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending. / hospital_awakening only: subject room (Evan scene poses + Alex NPC), corridor and stairwell (paired hero sprite). 2026-12-03: the corridor/stairwell paired hero sprite now comes from the approved six-pose support sheet (record evan_alex_hospital_support_v2); the subject-room Alex NPC from alex_hospital_illustrated_v1. | 0 |
 | evan_alex_hospital_support_v2 | hospital clothes / paired hero sprite: Evan supports a hazy, weak Alex (one composite actor, one transform) | integrated | — / hospital_awakening corridor and stairwell (room hero_sprite); idle = frame 1, walk = six poses at 6 fps | 1 |
 | evan_brewer_master | street and hospital / Street, combat, diner, rooftop, Study, hospital story and playable pair, and dialogue portraits | integrated | — / — | 0 |
+| evan_couronne | street clothes / crawling, smoke and shadow gestures | integrated | — / — | 0 |
 | evan_doorknob_hd | street clothes / knob grab and recoil 6 | integrated | — / — | 0 |
 | evan_fall_hd | street clothes / railing 6, recovery 2 | integrated | — / — | 0 |
 | evan_illustrated_haven_v1 | pre-Awakening street / illustrated idle and walk | frame_approved | — / — | 1 |

@@ -2,13 +2,13 @@
 
 `act2_alainne_inn` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alainne_inn.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52801294875/artifacts/18262781248)** (3.0 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300130860)** (3.4 MB, until 30 Jan 2027)
 
 <a id="act2-alainne-inn-ai-room"></a>
 
 ## Alainne: inn room, night
 
-Room `ai_room` · changed 30 Dec 2026
+Room `ai_room` · changed 31 Dec 2026
 
 On arrival
 
@@ -24,7 +24,7 @@ On arrival
 
 ### 2.14: bone tired
 
-Cinematic `cine_a2_ai_arrival` · changed 30 Dec 2026
+Cinematic `cine_a2_ai_arrival` · changed 31 Dec 2026
 
 Cinematic 1/2
 
@@ -38,7 +38,7 @@ Cinematic 2/2
 
 ### 2.14: average
 
-Cinematic `cine_a2_ai_night_seven` · changed 30 Dec 2026
+Cinematic `cine_a2_ai_night_seven` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -56,7 +56,7 @@ Cinematic 3/3
 
 ### 2.14: like a torch on the horizon
 
-Cinematic `cine_a2_ai_night_torch` · changed 30 Dec 2026
+Cinematic `cine_a2_ai_night_torch` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -74,7 +74,7 @@ Cinematic 3/3
 
 ### 2.14: something blooming beyond the horizon
 
-Cinematic `cine_a2_ai_night_window` · changed 30 Dec 2026
+Cinematic `cine_a2_ai_night_window` · changed 31 Dec 2026
 
 Cinematic 1/3
 

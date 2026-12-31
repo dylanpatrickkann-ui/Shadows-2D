@@ -10,6 +10,8 @@ Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/v
 
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
+| `act2p_party_cast` | `art/atlases/prototype/act2p_party_cast_atlas.webp` | 2880×1560 | 480×390 @x5 (logical 78.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `act2p_party_cast` → `veraken_cou` | `art/atlases/prototype/act2p_party_cast_atlas.webp` | 2880×1560 | 480×390 @x5 (logical 78.0) | 5 | draw_knife:4, idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `veraken_cast` | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 320×272 @x4 (logical 68.0) | 0 |  | approval **library** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `veraken_cast` → `veraken` | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 320×272 @x4 (logical 68.0) | 106 | barrier:6, camp_eat:1, camp_laugh:1, camp_listen:1, camp_rest:1, camp_sit:1, camp_sleep:1, cast:6, climb_rear:6, climb_side:6, exhaust:2, exhaust_recover:4, hit:5, idle:8, jump:6, pickup:6, reach:6, roll:6, run:6, scout_advance:1, scout_alert:1, scout_duck:1, scout_look_back:1, scout_peek:1, scout_s | approval **library** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `veraken_hood_cast` | `art/atlases/prototype/veraken_hood_cast_atlas.webp` | 3200×816 | 320×272 @x4 (logical 68.0) | 0 |  | approval **library** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
@@ -25,6 +27,7 @@ Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/v
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
 | veraken_approved_2026_12_14__veraken_cast__veraken |  / art package veraken_approved_2026_12_14: veraken_cast | library | — / — | 0 |
+| veraken_boot_knife |  / boot knife | integrated | — / — | 0 |
 
 
 ## Dialogue

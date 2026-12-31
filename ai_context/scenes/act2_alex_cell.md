@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.03 · engine key: `act2_alex_cell` · master: `content/levels/act2_alex_cell/act2_alex_cell.level.json`
 
-Party: alex · start: ac_church · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.04 to 2.06 with approved chamber, skatepark, Yarth, Gretta, Rose and guard; missing: the church and its pastor; staging of the new art approved by the author 2026-12-30; design/levels/act2/APPROVED_ART_INTEGRATION.md
+Party: alex · start: ac_church · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.04 to 2.06; the church and its pastor added; staging of the new art waits for the author; design/levels/act2/PRELUDE_ART_INTEGRATION.md
 
 **Summary:** In Couronne a pastor sends a report on. In a locked chamber Alex, coming apart, makes a deal with a voice, steps through the dark into the skatepark, and goes to Huxley for the only pilot he knows.
 
@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_alex_cell.webp` (all rooms); per room 
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `ac_church` | A church in Couronne | 620×360 | gretta, civ_ardenne_05, civ_ardenne_06, civ_ardenne_02 |  | 6/1 | cinematic |  |
+| `ac_church` | A church in Couronne | 620×360 | gretta, couronne_pastor, civ_ardenne_06, civ_ardenne_02 |  | 1/1 | cinematic | `art/source/act2_prelude_2026_12_30/originals/church/chu-02.png` |
 | `ac_cell` | A private chamber | 290.45×360 | yarth, haven_enlisted_guard, haven_enlisted_guard, haven_enlisted_guard |  | 22/6 |  |  |
 | `ac_skatepark` | The skatepark | 740.4×360 | yarth, resident_hoodie_bun, resident_bomber_glasses |  | 9/2 |  |  |
 | `ac_ward` | Huxley Medical Center | 368.86×360 | haven_enlisted_guard | ac_roserm | 0/1 |  |  |
@@ -38,7 +38,7 @@ Preview: `ai_context/previews/scenes/act2_alex_cell.webp` (all rooms); per room 
 | `art/atlases/prototype/yarth_fx_atlas.webp` | 4034×664 | 0.82 | not_recorded |
 
 
-Cinematic rooms (extra, decoded only while shown): `ac_church` +10.84 MB
+Cinematic rooms (extra, decoded only while shown): `ac_church` +9.84 MB
 
 
 ## Environment kits
@@ -51,7 +51,6 @@ Cinematic rooms (extra, decoded only while shown): `ac_church` +10.84 MB
 | `art/atlases/prototype/hospital_escape_kit_atlas.png` | 10 | `ai_context/previews/environments/hospital_escape_kit_atlas.webp` |
 | `art/atlases/prototype/hx_kit_atlas.webp` | 16 | `ai_context/previews/environments/hx_kit_atlas.webp` |
 | `art/atlases/prototype/imp_set_civic_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_set_civic_kit_atlas.webp` |
-| `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_set_structure_kit_atlas.webp` |
 | `art/atlases/prototype/yarth_fx_atlas.webp` | 21 | `ai_context/previews/environments/yarth_fx_atlas.webp` |
 
 ## Dialogue
@@ -71,7 +70,7 @@ Cinematic rooms (extra, decoded only while shown): `ac_church` +10.84 MB
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `gretta`, `haven_enlisted_guard`, `rose`, `yarth`
+`alex`, `couronne_pastor`, `gretta`, `haven_enlisted_guard`, `rose`, `yarth`
 
 ## Retrieval
 

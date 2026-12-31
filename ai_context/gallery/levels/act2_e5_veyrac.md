@@ -2,13 +2,13 @@
 
 `act2_e5_veyrac` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e5_veyrac.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18242709721)** (14.8 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299916475)** (14.9 MB, until 30 Jan 2027)
 
 <a id="act2-e5-veyrac-e5-camp"></a>
 
 ## Fifth Camp: clearing
 
-Room `e5_camp` · changed 30 Dec 2026
+Room `e5_camp` · changed 31 Dec 2026
 
 On arrival
 
@@ -33,6 +33,66 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E5: arrival, Cinematic 2/2](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_arrival--2.webp)
+
+<a id="act2-e5-veyrac-e5-tent"></a>
+
+## Mays's tent
+
+Room `e5_tent` · changed 31 Dec 2026
+
+On arrival
+
+![Mays's tent, On arrival](../thumbs/act2_e5_veyrac/e5_tent.webp)
+
+<details><summary>Whole room</summary>
+
+![Mays's tent, whole room](../../previews/rooms/act2_e5_veyrac__e5_tent.webp)
+
+</details>
+
+<a id="act2-e5-veyrac-e5-tent-cinematic-cine-a2-e5-q1-pitch"></a>
+
+### E5: Mays's tent
+
+Cinematic `cine_a2_e5_q1_pitch` · changed 31 Dec 2026
+
+Cinematic 1/3
+
+![E5: Mays's tent, Cinematic 1/3](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_q1_pitch--1.webp)
+
+Cinematic 2/3
+
+![E5: Mays's tent, Cinematic 2/3](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_q1_pitch--2.webp)
+
+Cinematic 3/3
+
+![E5: Mays's tent, Cinematic 3/3](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_q1_pitch--3.webp)
+
+<a id="act2-e5-veyrac-e5-woods"></a>
+
+## Woodland road
+
+Room `e5_woods` · changed 26 Dec 2026
+
+On arrival
+
+![Woodland road, On arrival](../thumbs/act2_e5_veyrac/e5_woods.webp)
+
+<details><summary>Whole room</summary>
+
+![Woodland road, whole room](../../previews/rooms/act2_e5_veyrac__e5_woods.webp)
+
+</details>
+
+<a id="act2-e5-veyrac-e5-woods-encounter-e5-q2-party"></a>
+
+### e5_q2_party (archer, spearman, swordsman)
+
+Encounter `e5_q2_party` · changed 31 Dec 2026
+
+Encounter
+
+![e5_q2_party (archer, spearman, swordsman), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q2_party.webp)
 
 <a id="act2-e5-veyrac-e5-field"></a>
 
@@ -69,32 +129,6 @@ Encounter `e5_q3_machines` · changed 29 Dec 2026
 Encounter
 
 ![e5_q3_machines (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q3_machines.webp)
-
-<a id="act2-e5-veyrac-e5-woods"></a>
-
-## Woodland road
-
-Room `e5_woods` · changed 26 Dec 2026
-
-On arrival
-
-![Woodland road, On arrival](../thumbs/act2_e5_veyrac/e5_woods.webp)
-
-<details><summary>Whole room</summary>
-
-![Woodland road, whole room](../../previews/rooms/act2_e5_veyrac__e5_woods.webp)
-
-</details>
-
-<a id="act2-e5-veyrac-e5-woods-encounter-e5-q2-party"></a>
-
-### e5_q2_party (archer, spearman, swordsman)
-
-Encounter `e5_q2_party` · changed 29 Dec 2026
-
-Encounter
-
-![e5_q2_party (archer, spearman, swordsman), Encounter](../thumbs/act2_e5_veyrac/encounter--e5_q2_party.webp)
 
 <a id="act2-e5-veyrac-e5-living"></a>
 
@@ -167,40 +201,6 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E5: The skatepark, Cinematic 2/2](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_q5_skatepark--2.webp)
-
-<a id="act2-e5-veyrac-e5-tent"></a>
-
-## Mays's tent
-
-Room `e5_tent` · changed 26 Dec 2026
-
-On arrival
-
-![Mays's tent, On arrival](../thumbs/act2_e5_veyrac/e5_tent.webp)
-
-<details><summary>Whole room</summary>
-
-![Mays's tent, whole room](../../previews/rooms/act2_e5_veyrac__e5_tent.webp)
-
-</details>
-
-<a id="act2-e5-veyrac-e5-tent-cinematic-cine-a2-e5-q1-pitch"></a>
-
-### E5: Mays's tent
-
-Cinematic `cine_a2_e5_q1_pitch` · changed 26 Dec 2026
-
-Cinematic 1/3
-
-![E5: Mays's tent, Cinematic 1/3](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_q1_pitch--1.webp)
-
-Cinematic 2/3
-
-![E5: Mays's tent, Cinematic 2/3](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_q1_pitch--2.webp)
-
-Cinematic 3/3
-
-![E5: Mays's tent, Cinematic 3/3](../thumbs/act2_e5_veyrac/cinematic--cine_a2_e5_q1_pitch--3.webp)
 
 <a id="act2-e5-veyrac-e5-veyrac"></a>
 

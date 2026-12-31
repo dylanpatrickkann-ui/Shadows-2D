@@ -17,7 +17,7 @@ Preview: `ai_context/previews/scenes/act2_e4_fourth_camp.webp` (all rooms); per 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
 | `e4_trail` | On the march | 1200×360 |  | e4_camp | 9/2 |  |  |
-| `e4_camp` | Fourth Camp: clearing | 1300×360 | rainoc, haven_officer, haven_red_eyed_guard | e4_town, e4_living, e4_hunt, e4_abbeyroad, e4_watch | 19/2 |  |  |
+| `e4_camp` | Fourth Camp: clearing | 1300×360 | rainoc, haven_officer, mays | e4_town, e4_living, e4_hunt, e4_abbeyroad, e4_watch | 19/2 |  |  |
 | `e4_living` | Living quarters | 1000×360 | emera, veraken | e4_camp | 12/2 |  |  |
 | `e4_town` | Settlement (name open) | 1600×360 | civ_ostet_04, civ_ostet_01 | e4_camp, e4_guild | 7/1 |  |  |
 | `e4_guild` | Artisans' guild | 900×360 | civ_ardenne_02, civ_ardenne_06 | e4_town | 7/1 |  |  |
@@ -29,7 +29,7 @@ Preview: `ai_context/previews/scenes/act2_e4_fourth_camp.webp` (all rooms); per 
 | `e4_watch` | Watch position | 1000×360 |  |  | 1/3 |  |  |
 
 
-## Runtime art loaded for this level (59.68 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (61.54 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -45,6 +45,7 @@ Preview: `ai_context/previews/scenes/act2_e4_fourth_camp.webp` (all rooms); per 
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 3547×276 | 0.82 | not_recorded |
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/mays_cast_atlas.webp` | 4060×2520 | 1.86 | not_recorded |
 | `art/atlases/prototype/rainoc_cast_atlas.webp` | 3744×1280 | 1.27 | not_recorded |
 | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
 | `art/atlases/prototype/wld_cliffs_kit_atlas.webp` | 3837×388 | 1.57 | not_recorded |
@@ -103,7 +104,7 @@ Preview: `ai_context/previews/scenes/act2_e4_fourth_camp.webp` (all rooms); per 
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_officer`, `haven_red_eyed_guard`, `rainoc`, `veraken`
+`emera`, `evan`, `haven_officer`, `mays`, `rainoc`, `veraken`
 
 ## Retrieval
 

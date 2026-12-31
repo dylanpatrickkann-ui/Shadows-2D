@@ -2,13 +2,13 @@
 
 `act2_alex_cell` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alex_cell.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243607755)** (4.5 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299354495)** (4.9 MB, until 30 Jan 2027)
 
 <a id="act2-alex-cell-ac-church"></a>
 
 ## A church in Couronne
 
-Room `ac_church` · changed 30 Dec 2026
+Room `ac_church` · changed 31 Dec 2026
 
 <details><summary>Whole room</summary>
 
@@ -20,7 +20,7 @@ Room `ac_church` · changed 30 Dec 2026
 
 ### 2.04: Couronne
 
-Cinematic `cine_a2_ac_church` · changed 30 Dec 2026
+Cinematic `cine_a2_ac_church` · changed 31 Dec 2026
 
 Cinematic 1/3
 

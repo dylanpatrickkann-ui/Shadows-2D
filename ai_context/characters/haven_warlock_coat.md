@@ -2,7 +2,7 @@
 
 Kind: art_only · master: `None`
 
-Levels: act2_blue_rose_wreck, act2_couronne_streets, act2_e1_first_camp · spoken lines: 0
+Levels: act2_couronne_streets · spoken lines: 0
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/haven_warlock_coat.webp`
 

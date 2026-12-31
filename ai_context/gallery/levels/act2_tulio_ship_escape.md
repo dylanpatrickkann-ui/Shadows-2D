@@ -2,7 +2,7 @@
 
 `act2_tulio_ship_escape` · [← all levels](../README.md) · [scene notes](../../scenes/act2_tulio_ship_escape.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52801294875/artifacts/18263250379)** (7.1 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299298167)** (6.8 MB, until 30 Jan 2027)
 
 <a id="act2-tulio-ship-escape-ts-cell"></a>
 
@@ -56,7 +56,7 @@ Cinematic 3/3
 
 ### 2.07: Evan painted with smoke
 
-Cinematic `cine_a2_ts_escape_smoke` · changed 30 Dec 2026
+Cinematic `cine_a2_ts_escape_smoke` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -147,10 +147,6 @@ Room `ts_deck` · changed 30 Dec 2026
 On arrival
 
 ![On deck, On arrival](../thumbs/act2_tulio_ship_escape/ts_deck.webp)
-
-Later state
-
-![On deck, Later state](../thumbs/act2_tulio_ship_escape/ts_deck--later.webp)
 
 <details><summary>Whole room</summary>
 

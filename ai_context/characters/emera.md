@@ -12,6 +12,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
+| `act2p_party_cast` | `art/atlases/prototype/act2p_party_cast_atlas.webp` | 2880×1560 | 480×390 @x5 (logical 78.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `act2p_party_cast` → `emera_cou` | `art/atlases/prototype/act2p_party_cast_atlas.webp` | 2880×1560 | 480×390 @x5 (logical 78.0) | 1 | idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `emera` | `art/atlases/prototype/emera_atlas.png` | 1792×336 | 112×112 @x1 (logical 112.0) | 43 | crouch_work:5, hurt:2, idle:7, interact:1, jump:4, land:2, run:8, talk:6, walk:8 | approval **integrated** · resolution legacy_1x (x1) · slicing sliced · packing packed · engine loaded (shared) |
 | `emera_illustrated` | `art/sheets/haven_illustrated/emera/atlas.png` | 3584×3584 | 448×448 @x4 (logical 112.0) | 62 | crouch_hold:1, crouch_work:5, deploy:6, hurt:2, idle:7, interact:1, jump:4, land:2, repair:6, rifle_aim:2, rifle_fire:2, rifle_recoil:1, rifle_recover:1, run:8, talk:6, walk:8 | approval **frame_approved** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (cached) |
 | `emera_lift_cast` | `art/atlases/prototype/emera_lift_cast_atlas.webp` | 3360×1428 | 420×476 @x7 (logical 68.0) | 0 |  | approval **integrated** · resolution hd (x7) · slicing sliced · packing packed · engine loaded (level_scoped) |
@@ -30,6 +32,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
 | emera_base | base work outfit (teal utility jacket, goggles, tool belt, backpack) / 43 hero frames: idle 7, walk 8, run 8, jump 4, la | integrated | Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending. / Playable hero of emera_drone_bay (Emera roster). | 0 |
+| emera_couronne |  / deck wood, the levitator chain | integrated | — / — | 0 |
 | emera_fall_hd | teal jacket, backpack / release 3, plunge 3, rail climb 6, repair 6, recovery 2 | integrated | — / — | 0 |
 | emera_illustrated_haven_v1 | base work outfit: teal utility jacket, goggles, tool belt and backpack / illustrated movement, conversation, repair, dep | frame_approved | — / — | 5 |
 | emera_lift_restaurant_hd | canonical teal jacket, cream shirt, goggles, tool belt; backpack on (lift), beside her (seated), collected (departure) / | integrated | — / — | 1 |

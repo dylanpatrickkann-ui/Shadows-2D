@@ -2,7 +2,47 @@
 
 `act2_s3_fort_grossir` · [← all levels](../README.md) · [scene notes](../../scenes/act2_s3_fort_grossir.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244311471)** (9.9 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299288142)** (9.9 MB, until 30 Jan 2027)
+
+<a id="act2-s3-fort-grossir-s3-siege"></a>
+
+## The wall, under attack
+
+Room `s3_siege` · changed 26 Dec 2026
+
+On arrival
+
+![The wall, under attack, On arrival](../thumbs/act2_s3_fort_grossir/s3_siege.webp)
+
+Later state
+
+![The wall, under attack, Later state](../thumbs/act2_s3_fort_grossir/s3_siege--later.webp)
+
+<details><summary>Whole room</summary>
+
+![The wall, under attack, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_siege.webp)
+
+</details>
+
+<a id="act2-s3-fort-grossir-s3-siege-encounter-s3-q1-first"></a>
+
+### s3_q1_first (construct_drone_swarm, shrike, spearman, swordsman)
+
+Encounter `s3_q1_first` · changed 31 Dec 2026
+
+Encounter
+
+![s3_q1_first (construct_drone_swarm, shrike, spearman, swordsman), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_first.webp)
+
+<a id="act2-s3-fort-grossir-s3-siege-encounter-s3-q1-second"></a>
+
+### s3_q1_second (construct_gunner, tick)
+
+Encounter `s3_q1_second` · changed 29 Dec 2026
+
+Encounter
+
+![s3_q1_second (construct_gunner, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_second.webp)
 
 <a id="act2-s3-fort-grossir-s3-yard"></a>
 
@@ -131,46 +171,6 @@ Encounter `s3_q4_machines` · changed 29 Dec 2026
 Encounter
 
 ![s3_q4_machines (construct_drone_swarm, construct_gunner), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q4_machines.webp)
-
-<a id="act2-s3-fort-grossir-s3-siege"></a>
-
-## The wall, under attack
-
-Room `s3_siege` · changed 26 Dec 2026
-
-On arrival
-
-![The wall, under attack, On arrival](../thumbs/act2_s3_fort_grossir/s3_siege.webp)
-
-Later state
-
-![The wall, under attack, Later state](../thumbs/act2_s3_fort_grossir/s3_siege--later.webp)
-
-<details><summary>Whole room</summary>
-
-![The wall, under attack, whole room](../../previews/rooms/act2_s3_fort_grossir__s3_siege.webp)
-
-</details>
-
-<a id="act2-s3-fort-grossir-s3-siege-encounter-s3-q1-first"></a>
-
-### s3_q1_first (construct_drone_swarm, shrike, spearman, swordsman)
-
-Encounter `s3_q1_first` · changed 29 Dec 2026
-
-Encounter
-
-![s3_q1_first (construct_drone_swarm, shrike, spearman, swordsman), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_first.webp)
-
-<a id="act2-s3-fort-grossir-s3-siege-encounter-s3-q1-second"></a>
-
-### s3_q1_second (construct_gunner, tick)
-
-Encounter `s3_q1_second` · changed 29 Dec 2026
-
-Encounter
-
-![s3_q1_second (construct_gunner, tick), Encounter](../thumbs/act2_s3_fort_grossir/encounter--s3_q1_second.webp)
 
 <a id="act2-s3-fort-grossir-s3-command"></a>
 

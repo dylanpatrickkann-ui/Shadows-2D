@@ -16,7 +16,7 @@ Preview: `ai_context/previews/scenes/act2_e3_hopes_crossing.webp` (all rooms); p
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `e3_camp` | Third Camp: clearing | 1300×360 | rainoc, haven_officer, haven_red_eyed_guard | e3_town, e3_living, e3_valley, e3_approach | 18/3 |  |  |
+| `e3_camp` | Third Camp: clearing | 1300×360 | rainoc, haven_officer, mays | e3_town, e3_living, e3_valley, e3_approach | 18/3 |  |  |
 | `e3_living` | Living quarters | 1000×360 | emera, veraken | e3_camp | 12/2 |  |  |
 | `e3_town` | Hope's Crossing | 1700×360 | civ_ostet_06, civ_ostet_02 | e3_camp, e3_roadside | 9/0 |  |  |
 | `e3_roadside` | Refugee road | 1400×360 | civ_ardenne_04, civ_ardenne_08 | e3_town, e3_wagon | 10/1 |  |  |
@@ -29,7 +29,7 @@ Preview: `ai_context/previews/scenes/act2_e3_hopes_crossing.webp` (all rooms); p
 | `e3_pass` | The pass | 1300×360 |  |  | 11/2 |  |  |
 
 
-## Runtime art loaded for this level (78.69 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (80.55 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -53,6 +53,7 @@ Preview: `ai_context/previews/scenes/act2_e3_hopes_crossing.webp` (all rooms); p
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/mays_cast_atlas.webp` | 4060×2520 | 1.86 | not_recorded |
 | `art/atlases/prototype/rainoc_cast_atlas.webp` | 3744×1280 | 1.27 | not_recorded |
 | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
@@ -115,7 +116,7 @@ Preview: `ai_context/previews/scenes/act2_e3_hopes_crossing.webp` (all rooms); p
 
 ## Characters (packs in `ai_context/characters/`)
 
-`emera`, `evan`, `haven_officer`, `haven_red_eyed_guard`, `rainoc`, `veraken`
+`emera`, `evan`, `haven_officer`, `mays`, `rainoc`, `veraken`
 
 ## Retrieval
 

@@ -12,6 +12,8 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 
 | package | atlas | px | cell | frames | anims (frames) | status |
 |---|---|---|---|---|---|---|
+| `act2p_inn_cast` | `art/atlases/prototype/act2p_inn_cast_atlas.webp` | 2760×560 | 460×280 @x5 (logical 56.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `act2p_inn_cast` → `rose_ai` | `art/atlases/prototype/act2p_inn_cast_atlas.webp` | 2760×560 | 460×280 @x5 (logical 56.0) | 1 | idle:1 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `av_cast` | `art/atlases/prototype/av_cast_atlas.webp` | 3780×1680 | 540×420 @x5 (logical 84.0) | 0 |  | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `av_cast` → `rose_av` | `art/atlases/prototype/av_cast_atlas.webp` | 3780×1680 | 540×420 @x5 (logical 84.0) | 14 | idle:1, run:6, sit:1, walk:6 | approval **integrated** · resolution hd (x5) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `fp_window_cast` | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 528×492 @x6 (logical 82.0) | 0 |  | approval **integrated** · resolution hd (x6) · slicing sliced · packing packed · engine loaded (level_scoped) |
@@ -35,6 +37,7 @@ Canonical art reference (full resolution; fetch only for detailed art direction)
 | rose_escape | hospital staff disguise (lab coat) - escape gestures / 8 gesture frames: idle, look, hip, beckon, multitool (2), gesture | integrated | Extraction and runtime checked headless (tests/regression/hospital_escape.js, review shots). Author frame review pending. / hospital_awakening corridor and stairwell NPC. The Level 6 rose_hospital hero atlas is unchanged. | 0 |
 | rose_hospital | hospital staff disguise / 78 atlas cells across locomotion, stealth and interactions; camera withdrawal reuses earlier p | integrated | Extraction and runtime reviewed for Alpha. Author frame review pending. / Rose only, from Level 6 hospital reception through the stair landing. | 4 |
 | rose_hospital_gown | hospital gown / cuffed, sitting, standing, walk 6 | integrated | — / — | 0 |
+| rose_inn | captain's coat / asleep, waking, talking | integrated | — / — | 0 |
 | rose_interlude | hatless base (red coat, gold trim) / wind 8, phone_answer 4, phone_talk 7, phone_listen 5, phone_end 4, gesture 6, phone | design_approved | engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending / integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it | 2 |
 | rose_investigation | hatless base (red coat, gold trim) / read 8, retrieve 6, examine 2 | design_approved | engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending / integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it | 1 |
 | rose_lockpick | hatless base (red coat, gold trim) / lockpick_ready 4 (approach), lockpick_loop 8, lockpick_recover 4 (cancel/stand) | design_approved | engineering-reviewed 2026-11-29 (crop, matte, scale, anchor); author frame approval pending / integrated as candidate in Interlude I + Level 6 opening (test entries); no other level uses it | 2 |

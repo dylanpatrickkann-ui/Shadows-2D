@@ -21,10 +21,11 @@ Preview: `ai_context/previews/scenes/act2_blue_rose_fall.webp` (all rooms); per 
 | `br_tow` | Tulio's deck | 900×371 | emera, crew_shaved, crew_bosun, crew_cap, tulio, sophetia |  | 18/4 |  |  |
 
 
-## Runtime art loaded for this level (31.97 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (33.17 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/act2p_party_cast_atlas.webp` | 2880×1560 | 1.2 | not_recorded |
 | `art/atlases/prototype/blue_rose_hd_atlas.webp` | 3862×1147 | 2.85 | not_recorded |
 | `art/atlases/prototype/fp_fall_cast_atlas.webp` | 3360×2700 | 3.02 | not_recorded |
 | `art/atlases/prototype/fp_split_cast_atlas.webp` | 3864×3312 | 3.28 | not_recorded |

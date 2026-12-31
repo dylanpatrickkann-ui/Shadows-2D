@@ -13,18 +13,23 @@ Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/t
 | `tulio_cast` | `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 576×384 @x4 (logical 96.0) | 0 |  | approval **integrated** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `tulio_cast` → `tulio` | `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 576×384 @x4 (logical 96.0) | 39 | advance:2, armed:2, draw:3, idle:6, run:8, stagger:6, talk:4, walk:8 | approval **integrated** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 | `tulio_crew` | `art/atlases/prototype/tulio_crew_atlas.webp` | 3456×352 | 288×352 @x4 (logical 88.0) | 0 |  | approval **approved** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `tulio_duel_cast` | `art/atlases/prototype/tulio_duel_cast_atlas.webp` | 3328×2208 | 832×368 @x4 (logical 92.0) | 0 |  | approval **integrated** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
+| `tulio_duel_cast` → `tulio_duel` | `art/atlases/prototype/tulio_duel_cast_atlas.webp` | 3328×2208 | 832×368 @x4 (logical 92.0) | 30 | flourish:3, guard:3, gust:3, hurt:1, idle:4, lunge:4, riposte:2, staggered:2, thrust:3, walk:2, wind:3 | approval **integrated** · resolution hd (x4) · slicing sliced · packing packed · engine loaded (level_scoped) |
 
 
 ## Art lifecycle records (`art/character_art_registry.json`)
 
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
+| tulio_duel | captain / thrust, corrected lunge, wind casting, flourish, parry and riposte, gust, struck | integrated | — / — | 2 |
 | tulio_narrative | captain / idle 4, walk 8, run 8, talk 4, sword and stumble 12, six portraits | integrated | — / — | 1 |
 
 
 Open visual debt (active records, first items):
 
 - tulio_narrative: combat drawings for B02 (fencing, wind magic) are a separate package
+- tulio_duel: circles on two guard drawings
+- tulio_duel: the sheathed dagger is drawn on some boards only
 
 
 ## Portraits (6) — `art/atlases/prototype/portraits_atlas.png`

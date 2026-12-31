@@ -2,13 +2,13 @@
 
 `act2_blue_rose_wreck` · [← all levels](../README.md) · [scene notes](../../scenes/act2_blue_rose_wreck.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52801294875/artifacts/18262581731)** (2.4 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299822449)** (2.3 MB, until 30 Jan 2027)
 
 <a id="act2-blue-rose-wreck-bw-overlook"></a>
 
 ## Above Couronne
 
-Room `bw_overlook` · changed 30 Dec 2026
+Room `bw_overlook` · changed 31 Dec 2026
 
 <details><summary>Whole room</summary>
 
@@ -20,7 +20,7 @@ Room `bw_overlook` · changed 30 Dec 2026
 
 ### 2.09: and she began to draw
 
-Cinematic `cine_a2_bw_arrival` · changed 30 Dec 2026
+Cinematic `cine_a2_bw_arrival` · changed 31 Dec 2026
 
 Cinematic 1/3
 

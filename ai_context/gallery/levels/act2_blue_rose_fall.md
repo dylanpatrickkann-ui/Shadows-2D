@@ -2,7 +2,7 @@
 
 `act2_blue_rose_fall` · [← all levels](../README.md) · [scene notes](../../scenes/act2_blue_rose_fall.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52801294875/artifacts/18262363807)** (7.7 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300116099)** (7.6 MB, until 30 Jan 2027)
 
 <a id="act2-blue-rose-fall-br-adrift"></a>
 
@@ -24,7 +24,7 @@ On arrival
 
 ### 2.01: the stand-off
 
-Cinematic `cine_a2_br_arrival` · changed 29 Dec 2026
+Cinematic `cine_a2_br_arrival` · changed 31 Dec 2026
 
 Cinematic 1/3
 

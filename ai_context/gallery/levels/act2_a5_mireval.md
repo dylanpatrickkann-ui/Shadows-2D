@@ -2,7 +2,7 @@
 
 `act2_a5_mireval` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a5_mireval.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52806852645/artifacts/18264667281)** (7.2 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299598510)** (7.2 MB, until 30 Jan 2027)
 
 <a id="act2-a5-mireval-a5-inn"></a>
 

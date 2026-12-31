@@ -2,13 +2,13 @@
 
 `act2_e3_hopes_crossing` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e3_hopes_crossing.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243193703)** (14.6 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18298719734)** (14.6 MB, until 30 Jan 2027)
 
 <a id="act2-e3-hopes-crossing-e3-camp"></a>
 
 ## Third Camp: clearing
 
-Room `e3_camp` · changed 30 Dec 2026
+Room `e3_camp` · changed 31 Dec 2026
 
 On arrival
 
@@ -33,6 +33,42 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![E3: arrival, Cinematic 2/2](../thumbs/act2_e3_hopes_crossing/cinematic--cine_a2_e3_arrival--2.webp)
+
+<a id="act2-e3-hopes-crossing-e3-approach"></a>
+
+## Mountain approach
+
+Room `e3_approach` · changed 26 Dec 2026
+
+On arrival
+
+![Mountain approach, On arrival](../thumbs/act2_e3_hopes_crossing/e3_approach.webp)
+
+<details><summary>Whole room</summary>
+
+![Mountain approach, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_approach.webp)
+
+</details>
+
+<a id="act2-e3-hopes-crossing-e3-approach-encounter-e3-q1-defenders"></a>
+
+### e3_q1_defenders (archer, spearman, swordsman)
+
+Encounter `e3_q1_defenders` · changed 31 Dec 2026
+
+Encounter
+
+![e3_q1_defenders (archer, spearman, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_defenders.webp)
+
+<a id="act2-e3-hopes-crossing-e3-approach-encounter-e3-q1-second"></a>
+
+### e3_q1_second (archer, swordsman)
+
+Encounter `e3_q1_second` · changed 29 Dec 2026
+
+Encounter
+
+![e3_q1_second (archer, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_second.webp)
 
 <a id="act2-e3-hopes-crossing-e3-pass"></a>
 
@@ -103,42 +139,6 @@ Encounter `e3_q3_phantoms` · changed 29 Dec 2026
 Encounter
 
 ![e3_q3_phantoms (whisperer), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q3_phantoms.webp)
-
-<a id="act2-e3-hopes-crossing-e3-approach"></a>
-
-## Mountain approach
-
-Room `e3_approach` · changed 26 Dec 2026
-
-On arrival
-
-![Mountain approach, On arrival](../thumbs/act2_e3_hopes_crossing/e3_approach.webp)
-
-<details><summary>Whole room</summary>
-
-![Mountain approach, whole room](../../previews/rooms/act2_e3_hopes_crossing__e3_approach.webp)
-
-</details>
-
-<a id="act2-e3-hopes-crossing-e3-approach-encounter-e3-q1-defenders"></a>
-
-### e3_q1_defenders (archer, spearman, swordsman)
-
-Encounter `e3_q1_defenders` · changed 29 Dec 2026
-
-Encounter
-
-![e3_q1_defenders (archer, spearman, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_defenders.webp)
-
-<a id="act2-e3-hopes-crossing-e3-approach-encounter-e3-q1-second"></a>
-
-### e3_q1_second (archer, swordsman)
-
-Encounter `e3_q1_second` · changed 29 Dec 2026
-
-Encounter
-
-![e3_q1_second (archer, swordsman), Encounter](../thumbs/act2_e3_hopes_crossing/encounter--e3_q1_second.webp)
 
 <a id="act2-e3-hopes-crossing-e3-living"></a>
 

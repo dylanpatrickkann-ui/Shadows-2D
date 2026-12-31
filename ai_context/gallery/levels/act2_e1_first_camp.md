@@ -2,13 +2,13 @@
 
 `act2_e1_first_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e1_first_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244281547)** (15.6 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300240075)** (15.6 MB, until 30 Jan 2027)
 
 <a id="act2-e1-first-camp-e1-road"></a>
 
 ## Forest road
 
-Room `e1_road` · changed 30 Dec 2026
+Room `e1_road` · changed 31 Dec 2026
 
 On arrival
 
@@ -52,7 +52,7 @@ Cinematic 3/3
 
 ### 11: another warlock
 
-Cinematic `cine_a2_e1_q0_rainoc` · changed 30 Dec 2026
+Cinematic `cine_a2_e1_q0_rainoc` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -70,7 +70,7 @@ Cinematic 3/3
 
 ## First Camp: clearing
 
-Room `e1_camp` · changed 30 Dec 2026
+Room `e1_camp` · changed 31 Dec 2026
 
 On arrival
 

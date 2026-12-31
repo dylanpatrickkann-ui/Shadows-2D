@@ -2,13 +2,13 @@
 
 `act2_couronne_mist` · [← all levels](../README.md) · [scene notes](../../scenes/act2_couronne_mist.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52801294875/artifacts/18261733535)** (7.5 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300090708)** (8.6 MB, until 30 Jan 2027)
 
 <a id="act2-couronne-mist-cm-shack"></a>
 
 ## Veraken's shack
 
-Room `cm_shack` · changed 30 Dec 2026
+Room `cm_shack` · changed 31 Dec 2026
 
 On arrival
 
@@ -24,7 +24,7 @@ On arrival
 
 ### 2.15: already sold it
 
-Cinematic `cine_a2_cm_arrival` · changed 30 Dec 2026
+Cinematic `cine_a2_cm_arrival` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -42,7 +42,7 @@ Cinematic 3/3
 
 ### 2.15: and then you leave me alone
 
-Cinematic `cine_a2_cm_mist_deal` · changed 30 Dec 2026
+Cinematic `cine_a2_cm_mist_deal` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -60,7 +60,7 @@ Cinematic 3/3
 
 ### 2.15: like a knife plunging
 
-Cinematic `cine_a2_cm_mist_read` · changed 30 Dec 2026
+Cinematic `cine_a2_cm_mist_read` · changed 31 Dec 2026
 
 Cinematic 1/2
 
@@ -74,7 +74,7 @@ Cinematic 2/2
 
 ## The slums, running
 
-Room `cm_slums` · changed 30 Dec 2026
+Room `cm_slums` · changed 31 Dec 2026
 
 On arrival
 
@@ -90,7 +90,7 @@ On arrival
 
 ### cm_mist_run (no waves)
 
-Encounter `cm_mist_run` · changed 26 Dec 2026
+Encounter `cm_mist_run` · changed 31 Dec 2026
 
 Encounter
 
@@ -100,7 +100,7 @@ Encounter
 
 ### 2.15: we see you, Knight
 
-Cinematic `cine_a2_cm_mist_call` · changed 30 Dec 2026
+Cinematic `cine_a2_cm_mist_call` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -118,7 +118,7 @@ Cinematic 3/3
 
 ## Ruined courtyard
 
-Room `cm_court` · changed 30 Dec 2026
+Room `cm_court` · changed 31 Dec 2026
 
 On arrival
 
@@ -138,7 +138,7 @@ Later state
 
 ### cm_mist_tulio (boss_tulio)
 
-Encounter `cm_mist_tulio` · changed 30 Dec 2026
+Encounter `cm_mist_tulio` · changed 31 Dec 2026
 
 Encounter
 
@@ -148,7 +148,7 @@ Encounter
 
 ### 2.16: come with us
 
-Cinematic `cine_a2_cm_mist_come` · changed 30 Dec 2026
+Cinematic `cine_a2_cm_mist_come` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -166,7 +166,7 @@ Cinematic 3/3
 
 ### 2.16: kindred
 
-Cinematic `cine_a2_cm_mist_kindred` · changed 30 Dec 2026
+Cinematic `cine_a2_cm_mist_kindred` · changed 31 Dec 2026
 
 Cinematic 1/3
 
@@ -200,7 +200,7 @@ On arrival
 
 ### 2.16: the embrace of the forest
 
-Cinematic `cine_a2_cm_mist_forest` · changed 30 Dec 2026
+Cinematic `cine_a2_cm_mist_forest` · changed 31 Dec 2026
 
 Cinematic 1/3
 

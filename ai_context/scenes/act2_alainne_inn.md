@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.08 · engine key: `act2_alainne_inn` · master: `content/levels/act2_alainne_inn/act2_alainne_inn.level.json`
 
-Party: alex · start: ai_room · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-29: finished scenes of 2.14, 1 room; missing: Rose asleep; author review pending; design/levels/act2/FINISHED.md
+Party: alex · start: ai_room · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.14 with the painted room, Rose asleep and waking, Alex in bed with the board; staging of the new art waits for the author; design/levels/act2/PRELUDE_ART_INTEGRATION.md
 
 **Summary:** A red moon, a feverish pilot, and the truth about Project Seven.
 
@@ -16,20 +16,20 @@ Preview: `ai_context/previews/scenes/act2_alainne_inn.webp` (all rooms); per roo
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `ai_room` | Alainne: inn room, night | 700×360 | rose_fpw, yarth |  | 17/4 |  |  |
+| `ai_room` | Alainne: inn room, night | 420×360 | rose_ai, yarth |  | 7/4 |  | `art/source/act2_prelude_2026_12_30/originals/inn/inn-01.png` |
 
 
-## Runtime art loaded for this level (20.87 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (14.36 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
+| `art/atlases/prototype/act2p_inn_cast_atlas.webp` | 2760×560 | 0.63 | not_recorded |
 | `art/atlases/prototype/fp_window_cast_atlas.webp` | 3696×3936 | 4.78 | not_recorded |
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 3840×839 | 2.66 | not_recorded |
 | `art/atlases/prototype/imp_lighting_kit_atlas.webp` | 2540×381 | 0.69 | not_recorded |
 | `art/atlases/prototype/imp_set_interior_kit_atlas.webp` | 3793×809 | 2.55 | not_recorded |
-| `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 3909×1144 | 4.11 | not_recorded |
-| `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 4081×1919 | 5.3 | not_recorded |
 | `art/atlases/prototype/yarth_cast_atlas.webp` | 3456×1632 | 0.77 | not_recorded |
+| `art/source/act2_prelude_2026_12_30/originals/inn/inn-01.png` | 1748×899 | 2.27 | approved_source |
 
 
 ## Environment kits
@@ -39,8 +39,6 @@ Preview: `ai_context/previews/scenes/act2_alainne_inn.webp` (all rooms); per roo
 | `art/atlases/prototype/imp_furniture_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_furniture_kit_atlas.webp` |
 | `art/atlases/prototype/imp_lighting_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_lighting_kit_atlas.webp` |
 | `art/atlases/prototype/imp_set_interior_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_set_interior_kit_atlas.webp` |
-| `art/atlases/prototype/imp_set_structure_kit_atlas.webp` | 18 | `ai_context/previews/environments/imp_set_structure_kit_atlas.webp` |
-| `art/atlases/prototype/tulio_ship_rooms_atlas.webp` | 42 | `ai_context/previews/environments/tulio_ship_rooms_atlas.webp` |
 
 ## Dialogue
 
