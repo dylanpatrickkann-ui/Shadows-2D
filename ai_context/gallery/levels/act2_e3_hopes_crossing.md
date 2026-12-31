@@ -2,7 +2,7 @@
 
 `act2_e3_hopes_crossing` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e3_hopes_crossing.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18313963029)** (14.5 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53043355959/artifacts/18364246210)** (14.5 MB, until 30 Jan 2027)
 
 <a id="act2-e3-hopes-crossing-e3-camp"></a>
 

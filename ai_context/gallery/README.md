@@ -6,73 +6,78 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp) · First Camp: clearing**  
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-orepath-encounter-a1-orepath-patrol) · a1_orepath_patrol (bandit, poacher)**  
+Encounter · 31 Dec 2026
+
+[![a1_orepath_patrol (bandit, poacher)](thumbs/act2_a1_alainne/encounter--a1_orepath_patrol.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-orepath-encounter-a1-orepath-patrol)
+
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road) · The road northeast**  
 Room · 31 Dec 2026
 
-[![First Camp: clearing](thumbs/act2_e1_first_camp/e1_camp.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp)
+[![The road northeast](thumbs/act2_a1_alainne/a1_road.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road)
 
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp) · 11: a consolation prize**  
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven) · 11: seven minds**  
 Cinematic · 31 Dec 2026
 
-[![11: a consolation prize](thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_camp--1.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-camp)
+[![11: seven minds](thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--1.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven)
 
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk) · 11: then what's stopping you?**  
-Cinematic · 31 Dec 2026
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-encounter-a1-q1-bandits) · a1_q1_bandits (bandit, brigand, highwayman, poacher)**  
+Encounter · 31 Dec 2026
 
-[![11: then what's stopping you?](thumbs/act2_e1_first_camp/cinematic--cine_a2_e1_q0_talk--1.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-camp-cinematic-cine-a2-e1-q0-talk)
+[![a1_q1_bandits (bandit, brigand, highwayman, poacher)](thumbs/act2_a1_alainne/encounter--a1_q1_bandits.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-encounter-a1-q1-bandits)
 
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-wreck) · Downed drone**  
-Room · 31 Dec 2026
+**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-cache-encounter-a2-q2-rest) · a2_q2_rest (bandit, highwayman)**  
+Encounter · 31 Dec 2026
 
-[![Downed drone](thumbs/act2_e1_first_camp/e1_wreck.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-wreck)
+[![a2_q2_rest (bandit, highwayman)](thumbs/act2_a2_calais/encounter--a2_q2_rest.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-cache-encounter-a2-q2-rest)
 
-**[Second Camp, near Ostet](levels/act2_e2_ostet.md#act2-e2-ostet-e2-camp) · Second Camp: clearing**  
-Room · 31 Dec 2026
+**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-junction-encounter-a2-junction-patrol) · a2_junction_patrol (bandit, highwayman)**  
+Encounter · 31 Dec 2026
 
-[![Second Camp: clearing](thumbs/act2_e2_ostet/e2_camp.webp)](levels/act2_e2_ostet.md#act2-e2-ostet-e2-camp)
+[![a2_junction_patrol (bandit, highwayman)](thumbs/act2_a2_calais/encounter--a2_junction_patrol.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-junction-encounter-a2-junction-patrol)
 
-**[Second Camp, near Ostet](levels/act2_e2_ostet.md#act2-e2-ostet-e2-top) · Tower: upper chamber and roof**  
-Room · 31 Dec 2026
+**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-smugglers-encounter-a2-q5-guards) · a2_q5_guards (bandit, highwayman)**  
+Encounter · 31 Dec 2026
 
-[![Tower: upper chamber and roof](thumbs/act2_e2_ostet/e2_top.webp)](levels/act2_e2_ostet.md#act2-e2-ostet-e2-top)
+[![a2_q5_guards (bandit, highwayman)](thumbs/act2_a2_calais/encounter--a2_q5_guards.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-smugglers-encounter-a2-q5-guards)
 
-**[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-camp) · Third Camp: clearing**  
-Room · 31 Dec 2026
+**[Mireval](levels/act2_a5_mireval.md#act2-a5-mireval-a5-trails-encounter-a5-trails-patrol) · a5_trails_patrol (bandit, brigand)**  
+Encounter · 31 Dec 2026
 
-[![Third Camp: clearing](thumbs/act2_e3_hopes_crossing/e3_camp.webp)](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-camp)
+[![a5_trails_patrol (bandit, brigand)](thumbs/act2_a5_mireval/encounter--a5_trails_patrol.webp)](levels/act2_a5_mireval.md#act2-a5-mireval-a5-trails-encounter-a5-trails-patrol)
 
-**[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-valley) · Woodland valley**  
-Room · 31 Dec 2026
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-outskirts-encounter-e1-outskirts-patrol) · e1_outskirts_patrol (bandit, highwayman)**  
+Encounter · 31 Dec 2026
 
-[![Woodland valley](thumbs/act2_e3_hopes_crossing/e3_valley.webp)](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-valley)
+[![e1_outskirts_patrol (bandit, highwayman)](thumbs/act2_e1_first_camp/encounter--e1_outskirts_patrol.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-outskirts-encounter-e1-outskirts-patrol)
 
-**[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-vantage) · Valley vantage**  
-Room · 31 Dec 2026
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-streets-encounter-e1-q4-looters) · e1_q4_looters (bandit, highwayman)**  
+Encounter · 31 Dec 2026
 
-[![Valley vantage](thumbs/act2_e3_hopes_crossing/e3_vantage.webp)](levels/act2_e3_hopes_crossing.md#act2-e3-hopes-crossing-e3-vantage)
+[![e1_q4_looters (bandit, highwayman)](thumbs/act2_e1_first_camp/encounter--e1_q4_looters.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-streets-encounter-e1-q4-looters)
 
-**[Fourth Camp](levels/act2_e4_fourth_camp.md#act2-e4-fourth-camp-e4-camp) · Fourth Camp: clearing**  
-Room · 31 Dec 2026
+**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-wreck-encounter-e1-q2-bandits) · e1_q2_bandits (bandit, brigand)**  
+Encounter · 31 Dec 2026
 
-[![Fourth Camp: clearing](thumbs/act2_e4_fourth_camp/e4_camp.webp)](levels/act2_e4_fourth_camp.md#act2-e4-fourth-camp-e4-camp)
+[![e1_q2_bandits (bandit, brigand)](thumbs/act2_e1_first_camp/encounter--e1_q2_bandits.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-wreck-encounter-e1-q2-bandits)
 
-**[Fourth Camp](levels/act2_e4_fourth_camp.md#act2-e4-fourth-camp-e4-pinnacle) · Abbey pinnacle**  
-Room · 31 Dec 2026
+**[Refugee Camp](levels/act2_s1_refugee_camp.md#act2-s1-refugee-camp-s1-barracks-encounter-s1-q4-squatters) · s1_q4_squatters (bandit, brigand, poacher)**  
+Encounter · 31 Dec 2026
 
-[![Abbey pinnacle](thumbs/act2_e4_fourth_camp/e4_pinnacle.webp)](levels/act2_e4_fourth_camp.md#act2-e4-fourth-camp-e4-pinnacle)
-
-**[Fifth Camp, near Veyrac](levels/act2_e5_veyrac.md#act2-e5-veyrac-e5-camp) · Fifth Camp: clearing**  
-Room · 31 Dec 2026
-
-[![Fifth Camp: clearing](thumbs/act2_e5_veyrac/e5_camp.webp)](levels/act2_e5_veyrac.md#act2-e5-veyrac-e5-camp)
+[![s1_q4_squatters (bandit, brigand, poacher)](thumbs/act2_s1_refugee_camp/encounter--s1_q4_squatters.webp)](levels/act2_s1_refugee_camp.md#act2-s1-refugee-camp-s1-barracks-encounter-s1-q4-squatters)
 
 ## Levels
 
+- **[Valcroix](levels/act2_s4_valcroix.md)** · 31 Dec 2026<br>12 rooms, 5 cinematics, 4 encounters
+- **[Refugee Camp](levels/act2_s1_refugee_camp.md)** · 31 Dec 2026<br>10 rooms, 2 cinematics, 7 encounters
+- **[First Camp](levels/act2_e1_first_camp.md)** · 31 Dec 2026<br>10 rooms, 5 cinematics, 10 encounters
+- **[Mireval](levels/act2_a5_mireval.md)** · 31 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters
+- **[Calais](levels/act2_a2_calais.md)** · 31 Dec 2026<br>10 rooms, 3 cinematics, 8 encounters
+- **[Alainne](levels/act2_a1_alainne.md)** · 31 Dec 2026<br>11 rooms, 3 cinematics, 4 encounters
 - **[Fifth Camp, near Veyrac](levels/act2_e5_veyrac.md)** · 31 Dec 2026<br>9 rooms, 8 cinematics, 4 encounters
 - **[Fourth Camp](levels/act2_e4_fourth_camp.md)** · 31 Dec 2026<br>11 rooms, 4 cinematics, 4 encounters
 - **[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md)** · 31 Dec 2026<br>11 rooms, 3 cinematics, 8 encounters
 - **[Second Camp, near Ostet](levels/act2_e2_ostet.md)** · 31 Dec 2026<br>12 rooms, 3 cinematics, 7 encounters
-- **[First Camp](levels/act2_e1_first_camp.md)** · 31 Dec 2026<br>10 rooms, 5 cinematics, 10 encounters
 - **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 31 Dec 2026<br>5 rooms, 9 cinematics
 - **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 31 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
 - **[Fort Grossir](levels/act2_s3_fort_grossir.md)** · 31 Dec 2026<br>11 rooms, 2 cinematics, 8 encounters
@@ -84,14 +89,9 @@ Room · 31 Dec 2026
 - **[The Crow](levels/act2_alex_cell.md)** · 31 Dec 2026<br>5 rooms, 9 cinematics
 - **[Alainne: the inn](levels/act2_alainne_inn.md)** · 31 Dec 2026<br>1 room, 4 cinematics
 - **[Bellereve](levels/act2_a4_bellereve.md)** · 31 Dec 2026<br>14 rooms, 3 cinematics, 2 encounters
-- **[Mireval](levels/act2_a5_mireval.md)** · 30 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters
-- **[Alainne](levels/act2_a1_alainne.md)** · 30 Dec 2026<br>11 rooms, 3 cinematics, 4 encounters
-- **[Calais](levels/act2_a2_calais.md)** · 30 Dec 2026<br>10 rooms, 3 cinematics, 8 encounters
 - **[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md)** · 30 Dec 2026<br>9 rooms, 4 cinematics, 4 encounters
 - **[The debrief](levels/act2_xeras_debrief.md)** · 30 Dec 2026<br>1 room, 3 cinematics
-- **[Valcroix](levels/act2_s4_valcroix.md)** · 30 Dec 2026<br>12 rooms, 5 cinematics, 4 encounters
 - **[Ardenne](levels/act2_s2_ardenne.md)** · 30 Dec 2026<br>9 rooms, 1 cinematic, 4 encounters
-- **[Refugee Camp](levels/act2_s1_refugee_camp.md)** · 30 Dec 2026<br>10 rooms, 2 cinematics, 7 encounters
 - **[Alainne: arrival](levels/act2_alainne_arrival.md)** · 30 Dec 2026<br>3 rooms, 8 cinematics
 - **[Level 1: The Errand](levels/level1_errand.md)** · 29 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
 - **[Haven, early morning](levels/haven_morning.md)** · 29 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
@@ -113,8 +113,8 @@ Room · 31 Dec 2026
 
 ## Test levels
 
-- **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 31 Dec 2026<br>3 rooms, 5 encounters
 - **[Test: Act II systems](levels/test_act2_systems.md)** · 31 Dec 2026<br>29 rooms, 22 encounters
+- **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 31 Dec 2026<br>3 rooms, 5 encounters
 - **[Test: innate utilities](levels/test_utilities.md)** · 29 Dec 2026<br>1 room, 1 encounter
 - **[Test: Settlement kit and Veraken](levels/test_settlement.md)** · 19 Dec 2026<br>7 rooms
 - **[Test: Lighting](levels/test_lighting.md)** · 16 Dec 2026<br>2 rooms

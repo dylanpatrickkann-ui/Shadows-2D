@@ -30,7 +30,7 @@ Preview: `ai_context/previews/scenes/act2_s4_valcroix.webp` (all rooms); per roo
 | `s4_h_victory` | Fifteen years ago: victory | 1200×360 |  |  | 25/2 |  |  |
 
 
-## Runtime art loaded for this level (81.01 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (83.26 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -55,6 +55,7 @@ Preview: `ai_context/previews/scenes/act2_s4_valcroix.webp` (all rooms); per roo
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/irr_bandit_b_cast_atlas.webp` | 4080×3640 | 2.25 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
 | `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |

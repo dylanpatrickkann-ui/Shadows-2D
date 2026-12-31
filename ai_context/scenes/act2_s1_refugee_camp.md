@@ -28,7 +28,7 @@ Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per
 | `s1_depot` | Supply depot | 1300×360 |  | s1_streets | 1/2 |  |  |
 
 
-## Runtime art loaded for this level (60.18 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (62.43 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -46,6 +46,7 @@ Preview: `ai_context/previews/scenes/act2_s1_refugee_camp.webp` (all rooms); per
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/irr_bandit_b_cast_atlas.webp` | 4080×3640 | 2.25 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
 | `art/atlases/prototype/tulio_atlas.webp` | 4032×2304 | 2.21 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |

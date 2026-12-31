@@ -2,7 +2,137 @@
 
 `test_act2_systems` · [← all levels](../README.md) · [scene notes](../../scenes/test_act2_systems.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18298749630)** (31.2 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53043355959/artifacts/18364750172)** (31.2 MB, until 30 Jan 2027)
+
+<a id="test-act2-systems-a2-devour"></a>
+
+## Test: Devour
+
+Room `a2_devour` · changed 26 Dec 2026
+
+On arrival
+
+![Test: Devour, On arrival](../thumbs/test_act2_systems/a2_devour.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: Devour, whole room](../../previews/rooms/test_act2_systems__a2_devour.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-devour-encounter-seven"></a>
+
+### seven (bandit, brigand, highwayman, poacher)
+
+Encounter `seven` · changed 31 Dec 2026
+
+Encounter
+
+![seven (bandit, brigand, highwayman, poacher), Encounter](../thumbs/test_act2_systems/encounter--seven.webp)
+
+<a id="test-act2-systems-a2-objects"></a>
+
+## Test: combat objects
+
+Room `a2_objects` · changed 26 Dec 2026
+
+On arrival
+
+![Test: combat objects, On arrival](../thumbs/test_act2_systems/a2_objects.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: combat objects, whole room](../../previews/rooms/test_act2_systems__a2_objects.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-objects-encounter-object-fight"></a>
+
+### object_fight (bandit, brigand)
+
+Encounter `object_fight` · changed 31 Dec 2026
+
+Encounter
+
+![object_fight (bandit, brigand), Encounter](../thumbs/test_act2_systems/encounter--object_fight.webp)
+
+<a id="test-act2-systems-a2-escape"></a>
+
+## Test: escape
+
+Room `a2_escape` · changed 26 Dec 2026
+
+On arrival
+
+![Test: escape, On arrival](../thumbs/test_act2_systems/a2_escape.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: escape, whole room](../../previews/rooms/test_act2_systems__a2_escape.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-escape-encounter-escape"></a>
+
+### escape (bandit, wolf)
+
+Encounter `escape` · changed 31 Dec 2026
+
+Encounter
+
+![escape (bandit, wolf), Encounter](../thumbs/test_act2_systems/encounter--escape.webp)
+
+<a id="test-act2-systems-a2-escort"></a>
+
+## Test: escort
+
+Room `a2_escort` · changed 26 Dec 2026
+
+On arrival
+
+![Test: escort, On arrival](../thumbs/test_act2_systems/a2_escort.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: escort, whole room](../../previews/rooms/test_act2_systems__a2_escort.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-escort-encounter-road"></a>
+
+### road (bandit, highwayman)
+
+Encounter `road` · changed 31 Dec 2026
+
+Encounter
+
+![road (bandit, highwayman), Encounter](../thumbs/test_act2_systems/encounter--road.webp)
+
+<a id="test-act2-systems-a2-factions"></a>
+
+## Test: factions
+
+Room `a2_factions` · changed 26 Dec 2026
+
+On arrival
+
+![Test: factions, On arrival](../thumbs/test_act2_systems/a2_factions.webp)
+
+<details><summary>Whole room</summary>
+
+![Test: factions, whole room](../../previews/rooms/test_act2_systems__a2_factions.webp)
+
+</details>
+
+<a id="test-act2-systems-a2-factions-encounter-three-way"></a>
+
+### three_way (bandit, beyond_crawler, brigand, spearman, swordsman)
+
+Encounter `three_way` · changed 31 Dec 2026
+
+Encounter
+
+![three_way (bandit, beyond_crawler, brigand, spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--three_way.webp)
 
 <a id="test-act2-systems-a2-shadowstep"></a>
 
@@ -82,32 +212,6 @@ Encounter
 
 ![hold_line (beyond_crawler, spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--hold_line.webp)
 
-<a id="test-act2-systems-a2-factions"></a>
-
-## Test: factions
-
-Room `a2_factions` · changed 26 Dec 2026
-
-On arrival
-
-![Test: factions, On arrival](../thumbs/test_act2_systems/a2_factions.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: factions, whole room](../../previews/rooms/test_act2_systems__a2_factions.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-factions-encounter-three-way"></a>
-
-### three_way (bandit, beyond_crawler, brigand, spearman, swordsman)
-
-Encounter `three_way` · changed 31 Dec 2026
-
-Encounter
-
-![three_way (bandit, beyond_crawler, brigand, spearman, swordsman), Encounter](../thumbs/test_act2_systems/encounter--three_way.webp)
-
 <a id="test-act2-systems-a2-precog"></a>
 
 ## Test: Precognition
@@ -186,32 +290,6 @@ Encounter
 
 ![kin (beyond_crawler, maw, skitterer), Encounter](../thumbs/test_act2_systems/encounter--kin.webp)
 
-<a id="test-act2-systems-a2-devour"></a>
-
-## Test: Devour
-
-Room `a2_devour` · changed 26 Dec 2026
-
-On arrival
-
-![Test: Devour, On arrival](../thumbs/test_act2_systems/a2_devour.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: Devour, whole room](../../previews/rooms/test_act2_systems__a2_devour.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-devour-encounter-seven"></a>
-
-### seven (bandit, brigand, highwayman, poacher)
-
-Encounter `seven` · changed 29 Dec 2026
-
-Encounter
-
-![seven (bandit, brigand, highwayman, poacher), Encounter](../thumbs/test_act2_systems/encounter--seven.webp)
-
 <a id="test-act2-systems-a2-ward"></a>
 
 ## Test: Chain ward
@@ -264,58 +342,6 @@ Encounter
 
 ![keeper (test_inquisitor), Encounter](../thumbs/test_act2_systems/encounter--keeper.webp)
 
-<a id="test-act2-systems-a2-objects"></a>
-
-## Test: combat objects
-
-Room `a2_objects` · changed 26 Dec 2026
-
-On arrival
-
-![Test: combat objects, On arrival](../thumbs/test_act2_systems/a2_objects.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: combat objects, whole room](../../previews/rooms/test_act2_systems__a2_objects.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-objects-encounter-object-fight"></a>
-
-### object_fight (bandit, brigand)
-
-Encounter `object_fight` · changed 29 Dec 2026
-
-Encounter
-
-![object_fight (bandit, brigand), Encounter](../thumbs/test_act2_systems/encounter--object_fight.webp)
-
-<a id="test-act2-systems-a2-escape"></a>
-
-## Test: escape
-
-Room `a2_escape` · changed 26 Dec 2026
-
-On arrival
-
-![Test: escape, On arrival](../thumbs/test_act2_systems/a2_escape.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: escape, whole room](../../previews/rooms/test_act2_systems__a2_escape.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-escape-encounter-escape"></a>
-
-### escape (bandit, wolf)
-
-Encounter `escape` · changed 29 Dec 2026
-
-Encounter
-
-![escape (bandit, wolf), Encounter](../thumbs/test_act2_systems/encounter--escape.webp)
-
 <a id="test-act2-systems-a2-flyer"></a>
 
 ## Test: Warhawk pattern
@@ -341,32 +367,6 @@ Encounter `hawk` · changed 29 Dec 2026
 Encounter
 
 ![hawk (test_warhawk), Encounter](../thumbs/test_act2_systems/encounter--hawk.webp)
-
-<a id="test-act2-systems-a2-escort"></a>
-
-## Test: escort
-
-Room `a2_escort` · changed 26 Dec 2026
-
-On arrival
-
-![Test: escort, On arrival](../thumbs/test_act2_systems/a2_escort.webp)
-
-<details><summary>Whole room</summary>
-
-![Test: escort, whole room](../../previews/rooms/test_act2_systems__a2_escort.webp)
-
-</details>
-
-<a id="test-act2-systems-a2-escort-encounter-road"></a>
-
-### road (bandit, highwayman)
-
-Encounter `road` · changed 29 Dec 2026
-
-Encounter
-
-![road (bandit, highwayman), Encounter](../thumbs/test_act2_systems/encounter--road.webp)
 
 <a id="test-act2-systems-a2-survive"></a>
 

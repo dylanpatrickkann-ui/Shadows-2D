@@ -47,7 +47,7 @@ Preview: `ai_context/previews/scenes/test_act2_systems.webp` (all rooms); per ro
 | `a2_routes` | Test: routes | 1100×360 |  |  | 4/6 |  |  |
 
 
-## Runtime art loaded for this level (62.15 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (64.4 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -65,6 +65,7 @@ Preview: `ai_context/previews/scenes/test_act2_systems.webp` (all rooms); per ro
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 4045×1927 | 6.52 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/irr_bandit_b_cast_atlas.webp` | 4080×3640 | 2.25 | not_recorded |
 | `art/atlases/prototype/sophetia_cast_atlas.webp` | 4000×1200 | 1.57 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |

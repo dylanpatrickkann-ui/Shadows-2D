@@ -2,7 +2,33 @@
 
 `act2_a5_mireval` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a5_mireval.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18299598510)** (7.2 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53043355959/artifacts/18364186300)** (7.3 MB, until 30 Jan 2027)
+
+<a id="act2-a5-mireval-a5-trails"></a>
+
+## Countryside trails
+
+Room `a5_trails` · changed 30 Dec 2026
+
+On arrival
+
+![Countryside trails, On arrival](../thumbs/act2_a5_mireval/a5_trails.webp)
+
+<details><summary>Whole room</summary>
+
+![Countryside trails, whole room](../../previews/rooms/act2_a5_mireval__a5_trails.webp)
+
+</details>
+
+<a id="act2-a5-mireval-a5-trails-encounter-a5-trails-patrol"></a>
+
+### a5_trails_patrol (bandit, brigand)
+
+Encounter `a5_trails_patrol` · changed 31 Dec 2026
+
+Encounter
+
+![a5_trails_patrol (bandit, brigand), Encounter](../thumbs/act2_a5_mireval/encounter--a5_trails_patrol.webp)
 
 <a id="act2-a5-mireval-a5-inn"></a>
 
@@ -51,32 +77,6 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![A5: Partner, Cinematic 3/3](../thumbs/act2_a5_mireval/cinematic--cine_a2_a5_q1_partner--3.webp)
-
-<a id="act2-a5-mireval-a5-trails"></a>
-
-## Countryside trails
-
-Room `a5_trails` · changed 30 Dec 2026
-
-On arrival
-
-![Countryside trails, On arrival](../thumbs/act2_a5_mireval/a5_trails.webp)
-
-<details><summary>Whole room</summary>
-
-![Countryside trails, whole room](../../previews/rooms/act2_a5_mireval__a5_trails.webp)
-
-</details>
-
-<a id="act2-a5-mireval-a5-trails-encounter-a5-trails-patrol"></a>
-
-### a5_trails_patrol (bandit, brigand)
-
-Encounter `a5_trails_patrol` · changed 29 Dec 2026
-
-Encounter
-
-![a5_trails_patrol (bandit, brigand), Encounter](../thumbs/act2_a5_mireval/encounter--a5_trails_patrol.webp)
 
 <a id="act2-a5-mireval-a5-gate"></a>
 

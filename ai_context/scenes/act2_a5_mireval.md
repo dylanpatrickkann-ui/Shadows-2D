@@ -25,7 +25,7 @@ Preview: `ai_context/previews/scenes/act2_a5_mireval.webp` (all rooms); per room
 | `a5_gate` | Imperial checkpoint | 1700×360 | rose |  | 16/5 |  |  |
 
 
-## Runtime art loaded for this level (52.44 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (54.69 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -46,6 +46,7 @@ Preview: `ai_context/previews/scenes/act2_a5_mireval.webp` (all rooms); per room
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 3547×276 | 0.82 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/irr_bandit_b_cast_atlas.webp` | 4080×3640 | 2.25 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 | `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |

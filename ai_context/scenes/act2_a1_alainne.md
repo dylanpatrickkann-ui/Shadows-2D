@@ -26,10 +26,10 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `a1_hunt` | Hunting grounds | 1300×360 |  | a1_fork | 12/2 |  |  |
 | `a1_orepath` | Ore road | 1300×360 |  | a1_fork | 14/5 |  |  |
 | `a1_cave` | Cave | 1100×360 |  | a1_fork | 4/4 |  |  |
-| `a1_road` | The road northeast | 1500×360 | rose_av, civ_calais_08, civ_ostet_02, civ_calais_02, civ_ardenne_05, civ_ostet_04, civ_ardenne_02, civ_ostet_01 |  | 12/4 |  |  |
+| `a1_road` | The road northeast | 1500×360 | rose_av, irr_brigand, irr_bandit, irr_bandit_b, irr_bandit, irr_highwayman, irr_highwayman, irr_poacher |  | 12/4 |  |  |
 
 
-## Runtime art loaded for this level (71.73 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (90.0 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -54,6 +54,14 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 3547×276 | 0.82 | not_recorded |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
+| `art/atlases/prototype/irr_bandit_b_cast_atlas.webp` | 4080×3640 | 2.25 | not_recorded |
+| `art/atlases/prototype/irr_bandit_b_scene_cast_atlas.webp` | 4080×1820 | 1.25 | not_recorded |
+| `art/atlases/prototype/irr_bandit_cast_atlas.webp` | 4080×3640 | 2.38 | not_recorded |
+| `art/atlases/prototype/irr_bandit_scene_cast_atlas.webp` | 4080×1820 | 1.31 | not_recorded |
+| `art/atlases/prototype/irr_brigand_cast_atlas.webp` | 4080×4095 | 3.69 | not_recorded |
+| `art/atlases/prototype/irr_brigand_scene_cast_atlas.webp` | 4080×2730 | 2.52 | not_recorded |
+| `art/atlases/prototype/irr_highwayman_cast_atlas.webp` | 4080×3600 | 2.42 | not_recorded |
+| `art/atlases/prototype/irr_poacher_cast_atlas.webp` | 4080×3680 | 2.45 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 | `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
@@ -115,7 +123,7 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `rose`, `yarth`
+`alex`, `irr_bandit`, `irr_bandit_b`, `irr_brigand`, `irr_highwayman`, `irr_poacher`, `rose`, `yarth`
 
 ## Retrieval
 

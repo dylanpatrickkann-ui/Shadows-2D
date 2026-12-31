@@ -2,7 +2,105 @@
 
 `act2_a1_alainne` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a1_alainne.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52923259576/artifacts/18313929095)** (10.1 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53043355959/artifacts/18364355906)** (10.1 MB, until 30 Jan 2027)
+
+<a id="act2-a1-alainne-a1-orepath"></a>
+
+## Ore road
+
+Room `a1_orepath` · changed 30 Dec 2026
+
+On arrival
+
+![Ore road, On arrival](../thumbs/act2_a1_alainne/a1_orepath.webp)
+
+<details><summary>Whole room</summary>
+
+![Ore road, whole room](../../previews/rooms/act2_a1_alainne__a1_orepath.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-orepath-encounter-a1-orepath-patrol"></a>
+
+### a1_orepath_patrol (bandit, poacher)
+
+Encounter `a1_orepath_patrol` · changed 31 Dec 2026
+
+Encounter
+
+![a1_orepath_patrol (bandit, poacher), Encounter](../thumbs/act2_a1_alainne/encounter--a1_orepath_patrol.webp)
+
+<a id="act2-a1-alainne-a1-orepath-encounter-a1-q4-beast"></a>
+
+### a1_q4_beast (stoneback)
+
+Encounter `a1_q4_beast` · changed 26 Dec 2026
+
+Encounter
+
+![a1_q4_beast (stoneback), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q4_beast.webp)
+
+<a id="act2-a1-alainne-a1-road"></a>
+
+## The road northeast
+
+Room `a1_road` · changed 31 Dec 2026
+
+On arrival
+
+![The road northeast, On arrival](../thumbs/act2_a1_alainne/a1_road.webp)
+
+<details><summary>Whole room</summary>
+
+![The road northeast, whole room](../../previews/rooms/act2_a1_alainne__a1_road.webp)
+
+</details>
+
+<a id="act2-a1-alainne-a1-road-encounter-a1-q1-bandits"></a>
+
+### a1_q1_bandits (bandit, brigand, highwayman, poacher)
+
+Encounter `a1_q1_bandits` · changed 31 Dec 2026
+
+Encounter
+
+![a1_q1_bandits (bandit, brigand, highwayman, poacher), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q1_bandits.webp)
+
+<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-after"></a>
+
+### 11: what am I?
+
+Cinematic `cine_a2_a1_q1_after` · changed 30 Dec 2026
+
+Cinematic 1/3
+
+![11: what am I?, Cinematic 1/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--1.webp)
+
+Cinematic 2/3
+
+![11: what am I?, Cinematic 2/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--2.webp)
+
+Cinematic 3/3
+
+![11: what am I?, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--3.webp)
+
+<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven"></a>
+
+### 11: seven minds
+
+Cinematic `cine_a2_a1_q1_seven` · changed 31 Dec 2026
+
+Cinematic 1/3
+
+![11: seven minds, Cinematic 1/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--1.webp)
+
+Cinematic 2/3
+
+![11: seven minds, Cinematic 2/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--2.webp)
+
+Cinematic 3/3
+
+![11: seven minds, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--3.webp)
 
 <a id="act2-a1-alainne-a1-room"></a>
 
@@ -37,68 +135,6 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![A1: that is real money, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_arrival--3.webp)
-
-<a id="act2-a1-alainne-a1-road"></a>
-
-## The road northeast
-
-Room `a1_road` · changed 30 Dec 2026
-
-On arrival
-
-![The road northeast, On arrival](../thumbs/act2_a1_alainne/a1_road.webp)
-
-<details><summary>Whole room</summary>
-
-![The road northeast, whole room](../../previews/rooms/act2_a1_alainne__a1_road.webp)
-
-</details>
-
-<a id="act2-a1-alainne-a1-road-encounter-a1-q1-bandits"></a>
-
-### a1_q1_bandits (bandit, brigand, highwayman, poacher)
-
-Encounter `a1_q1_bandits` · changed 30 Dec 2026
-
-Encounter
-
-![a1_q1_bandits (bandit, brigand, highwayman, poacher), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q1_bandits.webp)
-
-<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-after"></a>
-
-### 11: what am I?
-
-Cinematic `cine_a2_a1_q1_after` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![11: what am I?, Cinematic 1/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--1.webp)
-
-Cinematic 2/3
-
-![11: what am I?, Cinematic 2/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--2.webp)
-
-Cinematic 3/3
-
-![11: what am I?, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_after--3.webp)
-
-<a id="act2-a1-alainne-a1-road-cinematic-cine-a2-a1-q1-seven"></a>
-
-### 11: seven minds
-
-Cinematic `cine_a2_a1_q1_seven` · changed 30 Dec 2026
-
-Cinematic 1/3
-
-![11: seven minds, Cinematic 1/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--1.webp)
-
-Cinematic 2/3
-
-![11: seven minds, Cinematic 2/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--2.webp)
-
-Cinematic 3/3
-
-![11: seven minds, Cinematic 3/3](../thumbs/act2_a1_alainne/cinematic--cine_a2_a1_q1_seven--3.webp)
 
 <a id="act2-a1-alainne-a1-fork"></a>
 
@@ -205,42 +241,6 @@ Encounter `a1_q2_game` · changed 26 Dec 2026
 Encounter
 
 ![a1_q2_game (deer, rabbit), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q2_game.webp)
-
-<a id="act2-a1-alainne-a1-orepath"></a>
-
-## Ore road
-
-Room `a1_orepath` · changed 30 Dec 2026
-
-On arrival
-
-![Ore road, On arrival](../thumbs/act2_a1_alainne/a1_orepath.webp)
-
-<details><summary>Whole room</summary>
-
-![Ore road, whole room](../../previews/rooms/act2_a1_alainne__a1_orepath.webp)
-
-</details>
-
-<a id="act2-a1-alainne-a1-orepath-encounter-a1-orepath-patrol"></a>
-
-### a1_orepath_patrol (bandit, poacher)
-
-Encounter `a1_orepath_patrol` · changed 29 Dec 2026
-
-Encounter
-
-![a1_orepath_patrol (bandit, poacher), Encounter](../thumbs/act2_a1_alainne/encounter--a1_orepath_patrol.webp)
-
-<a id="act2-a1-alainne-a1-orepath-encounter-a1-q4-beast"></a>
-
-### a1_q4_beast (stoneback)
-
-Encounter `a1_q4_beast` · changed 26 Dec 2026
-
-Encounter
-
-![a1_q4_beast (stoneback), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q4_beast.webp)
 
 <a id="act2-a1-alainne-a1-cave"></a>
 

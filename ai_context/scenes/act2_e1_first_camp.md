@@ -28,7 +28,7 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 | `e1_temple` | Abandoned temple | 1000×360 |  | e1_streets | 3/5 |  |  |
 
 
-## Runtime art loaded for this level (83.7 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (85.95 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -52,6 +52,7 @@ Preview: `ai_context/previews/scenes/act2_e1_first_camp.webp` (all rooms); per r
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 3908×751 | 2.36 | not_recorded |
 | `art/atlases/prototype/imperial_civilians_atlas.webp` | 2240×864 | 0.66 | not_recorded |
 | `art/atlases/prototype/imperial_guard_cast_atlas.webp` | 3520×3096 | 1.84 | not_recorded |
+| `art/atlases/prototype/irr_bandit_b_cast_atlas.webp` | 4080×3640 | 2.25 | not_recorded |
 | `art/atlases/prototype/mays_cast_atlas.webp` | 4060×2520 | 1.86 | not_recorded |
 | `art/atlases/prototype/rainoc_blades_cast_atlas.webp` | 3920×1760 | 1.28 | not_recorded |
 | `art/atlases/prototype/rainoc_cast_atlas.webp` | 3744×1280 | 1.27 | not_recorded |

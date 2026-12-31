@@ -2,7 +2,95 @@
 
 `act2_a2_calais` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a2_calais.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244945328)** (10.7 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53043355959/artifacts/18362788980)** (10.7 MB, until 30 Jan 2027)
+
+<a id="act2-a2-calais-a2-junction"></a>
+
+## Woodland junction
+
+Room `a2_junction` · changed 30 Dec 2026
+
+On arrival
+
+![Woodland junction, On arrival](../thumbs/act2_a2_calais/a2_junction.webp)
+
+<details><summary>Whole room</summary>
+
+![Woodland junction, whole room](../../previews/rooms/act2_a2_calais__a2_junction.webp)
+
+</details>
+
+<a id="act2-a2-calais-a2-junction-encounter-a2-junction-patrol"></a>
+
+### a2_junction_patrol (bandit, highwayman)
+
+Encounter `a2_junction_patrol` · changed 31 Dec 2026
+
+Encounter
+
+![a2_junction_patrol (bandit, highwayman), Encounter](../thumbs/act2_a2_calais/encounter--a2_junction_patrol.webp)
+
+<a id="act2-a2-calais-a2-cache"></a>
+
+## Bandit camp
+
+Room `a2_cache` · changed 26 Dec 2026
+
+On arrival
+
+![Bandit camp, On arrival](../thumbs/act2_a2_calais/a2_cache.webp)
+
+<details><summary>Whole room</summary>
+
+![Bandit camp, whole room](../../previews/rooms/act2_a2_calais__a2_cache.webp)
+
+</details>
+
+<a id="act2-a2-calais-a2-cache-encounter-a2-q2-rest"></a>
+
+### a2_q2_rest (bandit, highwayman)
+
+Encounter `a2_q2_rest` · changed 31 Dec 2026
+
+Encounter
+
+![a2_q2_rest (bandit, highwayman), Encounter](../thumbs/act2_a2_calais/encounter--a2_q2_rest.webp)
+
+<a id="act2-a2-calais-a2-smugglers"></a>
+
+## Smugglers' hideout
+
+Room `a2_smugglers` · changed 26 Dec 2026
+
+On arrival
+
+![Smugglers' hideout, On arrival](../thumbs/act2_a2_calais/a2_smugglers.webp)
+
+<details><summary>Whole room</summary>
+
+![Smugglers' hideout, whole room](../../previews/rooms/act2_a2_calais__a2_smugglers.webp)
+
+</details>
+
+<a id="act2-a2-calais-a2-smugglers-encounter-a2-q5-guards"></a>
+
+### a2_q5_guards (bandit, highwayman)
+
+Encounter `a2_q5_guards` · changed 31 Dec 2026
+
+Encounter
+
+![a2_q5_guards (bandit, highwayman), Encounter](../thumbs/act2_a2_calais/encounter--a2_q5_guards.webp)
+
+<a id="act2-a2-calais-a2-smugglers-encounter-a2-q5-leader"></a>
+
+### a2_q5_leader (smuggler_leader)
+
+Encounter `a2_q5_leader` · changed 26 Dec 2026
+
+Encounter
+
+![a2_q5_leader (smuggler_leader), Encounter](../thumbs/act2_a2_calais/encounter--a2_q5_leader.webp)
 
 <a id="act2-a2-calais-a2-cottage"></a>
 
@@ -57,94 +145,6 @@ Cinematic 1/2
 Cinematic 2/2
 
 ![A2: Bitter medicine, Cinematic 2/2](../thumbs/act2_a2_calais/cinematic--cine_a2_a2_q1_treat--2.webp)
-
-<a id="act2-a2-calais-a2-junction"></a>
-
-## Woodland junction
-
-Room `a2_junction` · changed 30 Dec 2026
-
-On arrival
-
-![Woodland junction, On arrival](../thumbs/act2_a2_calais/a2_junction.webp)
-
-<details><summary>Whole room</summary>
-
-![Woodland junction, whole room](../../previews/rooms/act2_a2_calais__a2_junction.webp)
-
-</details>
-
-<a id="act2-a2-calais-a2-junction-encounter-a2-junction-patrol"></a>
-
-### a2_junction_patrol (bandit, highwayman)
-
-Encounter `a2_junction_patrol` · changed 29 Dec 2026
-
-Encounter
-
-![a2_junction_patrol (bandit, highwayman), Encounter](../thumbs/act2_a2_calais/encounter--a2_junction_patrol.webp)
-
-<a id="act2-a2-calais-a2-cache"></a>
-
-## Bandit camp
-
-Room `a2_cache` · changed 26 Dec 2026
-
-On arrival
-
-![Bandit camp, On arrival](../thumbs/act2_a2_calais/a2_cache.webp)
-
-<details><summary>Whole room</summary>
-
-![Bandit camp, whole room](../../previews/rooms/act2_a2_calais__a2_cache.webp)
-
-</details>
-
-<a id="act2-a2-calais-a2-cache-encounter-a2-q2-rest"></a>
-
-### a2_q2_rest (bandit, highwayman)
-
-Encounter `a2_q2_rest` · changed 29 Dec 2026
-
-Encounter
-
-![a2_q2_rest (bandit, highwayman), Encounter](../thumbs/act2_a2_calais/encounter--a2_q2_rest.webp)
-
-<a id="act2-a2-calais-a2-smugglers"></a>
-
-## Smugglers' hideout
-
-Room `a2_smugglers` · changed 26 Dec 2026
-
-On arrival
-
-![Smugglers' hideout, On arrival](../thumbs/act2_a2_calais/a2_smugglers.webp)
-
-<details><summary>Whole room</summary>
-
-![Smugglers' hideout, whole room](../../previews/rooms/act2_a2_calais__a2_smugglers.webp)
-
-</details>
-
-<a id="act2-a2-calais-a2-smugglers-encounter-a2-q5-guards"></a>
-
-### a2_q5_guards (bandit, highwayman)
-
-Encounter `a2_q5_guards` · changed 29 Dec 2026
-
-Encounter
-
-![a2_q5_guards (bandit, highwayman), Encounter](../thumbs/act2_a2_calais/encounter--a2_q5_guards.webp)
-
-<a id="act2-a2-calais-a2-smugglers-encounter-a2-q5-leader"></a>
-
-### a2_q5_leader (smuggler_leader)
-
-Encounter `a2_q5_leader` · changed 26 Dec 2026
-
-Encounter
-
-![a2_q5_leader (smuggler_leader), Encounter](../thumbs/act2_a2_calais/encounter--a2_q5_leader.webp)
 
 <a id="act2-a2-calais-a2-room"></a>
 
