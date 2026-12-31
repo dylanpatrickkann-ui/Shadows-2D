@@ -1,0 +1,1137 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "irregulars_highwayman",
+ "density": 5,
+ "library": "art/sheets/act2_irregulars/highwayman",
+ "_notes": "Scales: height of standing drawings; on boards of crouched drawings halfway between that and the size of the head. Walks and runs hang from the hip, so the body does not rock over the standing foot.",
+ "sources": {
+  "HIGHWAYMAN-01": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-01.png",
+   "sha256": "ae2302bc6c73eb944866556df7f8bfe23c6c9aa33e2cd6d5cb7134aa17084a8a",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "HIGHWAYMAN-02": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-02.png",
+   "sha256": "78903c0f2bd06fa017c808650e60a29bfe97f946e6750ccae3882ff97e52d5db",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "HIGHWAYMAN-03": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-03.png",
+   "sha256": "6df4611c7ca36280ca5be5b8b0123b3f846b89e89fa57d75771aead1f7a646bf",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "HIGHWAYMAN-04": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-04.png",
+   "sha256": "f7b2ddad9bfad6a7951d6780794774a3414b6732dfe88a4b5a515c731e82222d",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "HIGHWAYMAN-05": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-05.png",
+   "sha256": "bcea2f1e39ea9ef64e107d97b3ea0a13858bd131f8fa39703465cde35e3e34d7",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "HIGHWAYMAN-06": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-06.png",
+   "sha256": "40f6f3de5618c2c206d0ef3503d876bf9377a63a3c7202b09275cbf8f28a06d7",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "HIGHWAYMAN-07": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-07.png",
+   "sha256": "8d2d2cd9701bc1b6a116d6e1c50e8c7ebb933d1b90342cb10c92018e396b1aec",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "irr_highwayman_cast",
+   "atlas": "art/atlases/prototype/irr_highwayman_cast_atlas.webp",
+   "meta_id": "irr_highwayman_cast",
+   "cell": [
+    136,
+    90
+   ],
+   "anchor": [
+    68.0,
+    82
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Highwayman, dagger: standing, moving, fighting, falling.",
+   "characters": {
+    "irr_highwayman": {
+     "source_scales": {
+      "HIGHWAYMAN-02": 0.2034,
+      "HIGHWAYMAN-03": 0.1782,
+      "HIGHWAYMAN-04": 0.1782,
+      "HIGHWAYMAN-05": 0.1969,
+      "HIGHWAYMAN-06": 0.1341,
+      "HIGHWAYMAN-07": 0.1929
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "npc",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle2",
+       "idle2",
+       "idle0",
+       "idle1"
+      ],
+      "prowl": [
+       "prowl"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "run0",
+       "run1",
+       "run2",
+       "run3",
+       "run4",
+       "run5"
+      ],
+      "slash": [
+       "slash1",
+       "slash2",
+       "slash3",
+       "slash4"
+      ],
+      "slash_2": [
+       "second0",
+       "second1",
+       "second2",
+       "second3",
+       "second4"
+      ],
+      "lunge": [
+       "thrust1",
+       "thrust2",
+       "thrust3",
+       "thrust4",
+       "thrust5"
+      ],
+      "dodge": [
+       "dodge0",
+       "dodge1",
+       "dodge2",
+       "dodge3",
+       "dodge4"
+      ],
+      "hurt": [
+       "hurt0",
+       "hurt1"
+      ],
+      "staggered": [
+       "hurt2",
+       "hurt3",
+       "hurt2",
+       "hurt4"
+      ],
+      "recover": [
+       "hurt4",
+       "hurt5"
+      ],
+      "death": [
+       "fall0",
+       "fall1",
+       "fall2",
+       "fall3",
+       "fall4",
+       "fall5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "walk": 8,
+      "run": 11,
+      "hurt": 8,
+      "staggered": 5,
+      "death": 8,
+      "dodge": 10,
+      "backstep": 10,
+      "give_up": 4,
+      "talk": 2,
+      "flee": 11,
+      "slash": 20,
+      "slash_2": 20,
+      "lunge": 12,
+      "recover": 6,
+      "retreat_cut": 12
+     },
+     "hold_last": [
+      "death",
+      "recover"
+     ],
+     "notes": "Highwayman, dagger",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        134,
+        12,
+        117,
+        343
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        490,
+        11,
+        117,
+        344
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle2",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        843,
+        12,
+        126,
+        343
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "prowl",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        1160,
+        41,
+        202,
+        314
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        108,
+        11,
+        207,
+        336
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        478,
+        11,
+        182,
+        335
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        885,
+        12,
+        144,
+        334
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        1194,
+        15,
+        217,
+        331
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        1552,
+        13,
+        184,
+        332
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        1942,
+        12,
+        140,
+        334
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run0",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        33,
+        383,
+        276,
+        286
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run1",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        452,
+        387,
+        198,
+        320
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run2",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        804,
+        380,
+        211,
+        326
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run3",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        1136,
+        380,
+        302,
+        263
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run4",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        1554,
+        392,
+        182,
+        315
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run5",
+       "source": "HIGHWAYMAN-02",
+       "rect": [
+        1876,
+        384,
+        234,
+        323
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "slash1",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        434,
+        18,
+        246,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash2",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        783,
+        14,
+        280,
+        340
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash3",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        1144,
+        11,
+        240,
+        343
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash4",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        1503,
+        12,
+        242,
+        342
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "second0",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        64,
+        373,
+        247,
+        342
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "second1",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        426,
+        376,
+        252,
+        339
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "second2",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        784,
+        379,
+        243,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "second3",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        1135,
+        382,
+        261,
+        333
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "second4",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        1506,
+        376,
+        241,
+        339
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "thrust1",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        429,
+        17,
+        250,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "thrust2",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        757,
+        13,
+        327,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "thrust3",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        1105,
+        19,
+        368,
+        327
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "thrust4",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        1544,
+        12,
+        231,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "thrust5",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        1888,
+        13,
+        224,
+        340
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "dodge0",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        89,
+        35,
+        227,
+        315
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "dodge1",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        474,
+        15,
+        189,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "dodge2",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        814,
+        10,
+        191,
+        316
+       ],
+       "keep": "main",
+       "lift": 4
+      },
+      {
+       "name": "dodge3",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        1146,
+        48,
+        245,
+        302
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "dodge4",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        1517,
+        53,
+        175,
+        297
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt0",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        89,
+        376,
+        215,
+        340
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt1",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        439,
+        419,
+        194,
+        297
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt2",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        775,
+        401,
+        238,
+        312
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt3",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        1108,
+        405,
+        285,
+        308
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt4",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        1517,
+        445,
+        177,
+        272
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt5",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        1853,
+        404,
+        233,
+        312
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "fall0",
+       "source": "HIGHWAYMAN-06",
+       "rect": [
+        121,
+        76,
+        261,
+        438
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall1",
+       "source": "HIGHWAYMAN-06",
+       "rect": [
+        595,
+        130,
+        285,
+        389
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall2",
+       "source": "HIGHWAYMAN-06",
+       "rect": [
+        1113,
+        134,
+        284,
+        366
+       ],
+       "keep": "all",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         738,
+         495,
+         98,
+         24
+        ]
+       }
+      },
+      {
+       "name": "fall3",
+       "source": "HIGHWAYMAN-06",
+       "rect": [
+        23,
+        662,
+        398,
+        294
+       ],
+       "keep": "all",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         738,
+         495,
+         98,
+         24
+        ]
+       }
+      },
+      {
+       "name": "fall4",
+       "source": "HIGHWAYMAN-06",
+       "rect": [
+        462,
+        740,
+        427,
+        213
+       ],
+       "keep": "all",
+       "anchor": "bottom_center",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         738,
+         495,
+         98,
+         24
+        ]
+       }
+      },
+      {
+       "name": "fall5",
+       "source": "HIGHWAYMAN-06",
+       "rect": [
+        948,
+        805,
+        569,
+        150
+       ],
+       "keep": "all",
+       "anchor": "bottom_center",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         738,
+         495,
+         98,
+         24
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "irr_highwayman_scene_cast",
+   "atlas": "art/atlases/prototype/irr_highwayman_scene_cast_atlas.webp",
+   "meta_id": "irr_highwayman_scene_cast",
+   "cell": [
+    136,
+    90
+   ],
+   "anchor": [
+    68.0,
+    82
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Highwayman, dagger: talking, surrender, turnarounds and moves no fight uses; apart, so that a fight does not load them.",
+   "characters": {
+    "irr_highwayman_scene": {
+     "source_scales": {
+      "HIGHWAYMAN-01": 0.1408,
+      "HIGHWAYMAN-03": 0.1782,
+      "HIGHWAYMAN-04": 0.1782,
+      "HIGHWAYMAN-05": 0.1969,
+      "HIGHWAYMAN-07": 0.1929
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "npc",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "talk"
+      ],
+      "talk": [
+       "talk",
+       "offer",
+       "talk",
+       "point"
+      ],
+      "laugh": [
+       "laugh"
+      ],
+      "taunt": [
+       "taunt"
+      ],
+      "ready": [
+       "ready"
+      ],
+      "retreat_cut": [
+       "retreat_cut0",
+       "retreat_cut1",
+       "retreat_cut2",
+       "retreat_cut3",
+       "retreat_cut4",
+       "retreat_cut5"
+      ],
+      "give_up": [
+       "yield0",
+       "yield1",
+       "yield2",
+       "yield3"
+      ],
+      "turnaround": [
+       "front",
+       "side",
+       "back"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "give_up": 4,
+      "talk": 2,
+      "retreat_cut": 12
+     },
+     "hold_last": [
+      "give_up",
+      "retreat_cut"
+     ],
+     "notes": "Highwayman, dagger",
+     "frames": [
+      {
+       "name": "front",
+       "source": "HIGHWAYMAN-01",
+       "rect": [
+        183,
+        13,
+        156,
+        484
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "side",
+       "source": "HIGHWAYMAN-01",
+       "rect": [
+        707,
+        13,
+        107,
+        482
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "back",
+       "source": "HIGHWAYMAN-01",
+       "rect": [
+        1204,
+        12,
+        176,
+        484
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ready",
+       "source": "HIGHWAYMAN-01",
+       "rect": [
+        99,
+        550,
+        280,
+        458
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "stance",
+       "source": "HIGHWAYMAN-01",
+       "rect": [
+        603,
+        562,
+        304,
+        442
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "taunt",
+       "source": "HIGHWAYMAN-01",
+       "rect": [
+        1141,
+        530,
+        290,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash0",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        72,
+        13,
+        236,
+        341
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash5",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        1868,
+        16,
+        218,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "second5",
+       "source": "HIGHWAYMAN-03",
+       "rect": [
+        1869,
+        377,
+        217,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "thrust0",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        73,
+        11,
+        232,
+        341
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "retreat_cut0",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        65,
+        372,
+        239,
+        341
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "retreat_cut1",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        433,
+        377,
+        235,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "retreat_cut2",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        745,
+        379,
+        288,
+        331
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "retreat_cut3",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        1115,
+        383,
+        270,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "retreat_cut4",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        1504,
+        375,
+        233,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "retreat_cut5",
+       "source": "HIGHWAYMAN-04",
+       "rect": [
+        1872,
+        375,
+        224,
+        339
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "dodge5",
+       "source": "HIGHWAYMAN-05",
+       "rect": [
+        1850,
+        49,
+        215,
+        301
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "yield0",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        107,
+        370,
+        178,
+        332
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield1",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        452,
+        371,
+        177,
+        328
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield2",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        808,
+        369,
+        209,
+        330
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield3",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        1160,
+        369,
+        221,
+        330
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "talk",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        126,
+        725,
+        154,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "offer",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        475,
+        724,
+        182,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "point",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        819,
+        726,
+        194,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "laugh",
+       "source": "HIGHWAYMAN-07",
+       "rect": [
+        1183,
+        725,
+        142,
+        353
+       ],
+       "keep": "main"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

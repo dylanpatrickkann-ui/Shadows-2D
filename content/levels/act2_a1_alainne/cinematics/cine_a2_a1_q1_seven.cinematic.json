@@ -128,6 +128,80 @@
     "alex_fpw__strain"
    ],
    "shadow": true
+  },
+  "lead_fist": {
+   "atlas": "irr_brigand_scene",
+   "frames": [
+    "irr_brigand_scene__fist"
+   ],
+   "shadow": true
+  },
+  "lead_wind": {
+   "atlas": "irr_brigand_scene",
+   "frames": [
+    "irr_brigand_scene__punch_wind"
+   ],
+   "shadow": true
+  },
+  "lead_punch": {
+   "atlas": "irr_brigand_scene",
+   "frames": [
+    "irr_brigand_scene__punch"
+   ],
+   "shadow": true
+  },
+  "lead_gloat": {
+   "atlas": "irr_brigand_scene",
+   "frames": [
+    "irr_brigand_scene__gloat"
+   ],
+   "shadow": true
+  },
+  "lead_laugh": {
+   "atlas": "irr_brigand_scene",
+   "frames": [
+    "irr_brigand_scene__laugh"
+   ],
+   "shadow": true
+  },
+  "ba_offer": {
+   "atlas": "irr_bandit_scene",
+   "frames": [
+    "irr_bandit_scene__offer"
+   ],
+   "shadow": true
+  },
+  "ba_laugh": {
+   "atlas": "irr_bandit_scene",
+   "frames": [
+    "irr_bandit_scene__laugh"
+   ],
+   "shadow": true
+  },
+  "bb_laugh": {
+   "atlas": "irr_bandit_b_scene",
+   "frames": [
+    "irr_bandit_b_scene__laugh"
+   ],
+   "shadow": true
+  },
+  "bb_point": {
+   "atlas": "irr_bandit_b_scene",
+   "frames": [
+    "irr_bandit_b_scene__point"
+   ],
+   "shadow": true
+  },
+  "bow_nock": {
+   "atlas": "irr_poacher",
+   "frames": [
+    "irr_poacher__nock1",
+    "irr_poacher__nock2",
+    "irr_poacher__nock5"
+   ],
+   "shadow": true,
+   "fps": 2.5,
+   "once": true
   }
  },
  "intro": [
@@ -842,6 +916,12 @@
     ]
    },
    {
+    "pose": {
+     "actor": "bow",
+     "pose": "bow_nock"
+    }
+   },
+   {
     "hold": 0.3
    }
   ],
@@ -911,6 +991,12 @@
   ],
   "n25": [
    {
+    "pose": {
+     "actor": "ba",
+     "pose": "ba_offer"
+    }
+   },
+   {
     "focus_between": {
      "actors": [
       "lead",
@@ -923,7 +1009,27 @@
     }
    }
   ],
+  "n26": [
+   {
+    "pose": {
+     "actor": "ba",
+     "pose": null
+    }
+   },
+   {
+    "pose": {
+     "actor": "bb",
+     "pose": "bb_laugh"
+    }
+   }
+  ],
   "n27": [
+   {
+    "pose": {
+     "actor": "bb",
+     "pose": null
+    }
+   },
    {
     "focus": {
      "actor": "alex",
@@ -1037,7 +1143,28 @@
     ]
    },
    {
-    "hold": 0.4
+    "pose": {
+     "actor": "lead",
+     "pose": "lead_fist"
+    }
+   },
+   {
+    "hold": 0.15
+   },
+   {
+    "pose": {
+     "actor": "lead",
+     "pose": "lead_wind"
+    }
+   },
+   {
+    "hold": 0.25
+   },
+   {
+    "pose": {
+     "actor": "lead",
+     "pose": "lead_punch"
+    }
    },
    {
     "sfx": {
@@ -1074,6 +1201,14 @@
    },
    {
     "hold": 0.6
+   }
+  ],
+  "n32": [
+   {
+    "pose": {
+     "actor": "lead",
+     "pose": "lead_gloat"
+    }
    }
   ],
   "n33": [
@@ -1114,6 +1249,12 @@
     ]
    },
    {
+    "pose": {
+     "actor": "lead",
+     "pose": "lead_fist"
+    }
+   },
+   {
     "sfx": {
      "id": "table_thump"
     }
@@ -1134,7 +1275,35 @@
     "hold": 0.4
    }
   ],
+  "n34": [
+   {
+    "pose": {
+     "actor": "lead",
+     "pose": "lead_laugh"
+    }
+   },
+   {
+    "pose": {
+     "actor": "ba",
+     "pose": "ba_laugh"
+    }
+   }
+  ],
+  "n35": [
+   {
+    "pose": {
+     "actor": "bb",
+     "pose": "bb_point"
+    }
+   }
+  ],
   "n36": [
+   {
+    "pose": {
+     "actor": "lead",
+     "pose": "lead_gloat"
+    }
+   },
    {
     "focus": {
      "actor": "alex",
@@ -1415,5 +1584,5 @@
   "y": 304,
   "face": "right"
  },
- "notes": "The threats the men make towards the two are shortened on purpose. The seven are fought afterwards by the encounter. Art missing: bandits (A11), Alex with Rose's arm over his shoulder, Alex on the ground."
+ "notes": "The threats the men make towards the two are shortened on purpose. The seven are fought afterwards by the encounter. Bandits: package A11 (2026-12-31), staging to be reviewed by the author. Art missing: the leader's kick (n33), Alex with Rose's arm over his shoulder, Alex on the ground."
 }

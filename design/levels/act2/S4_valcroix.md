@@ -47,8 +47,8 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
-| `bandit` | code-drawn placeholder | A11 |  |
-| `highwayman` | code-drawn placeholder | A11 |  |
+| `bandit` | drawn (2026-12-31) | A11, done: `irr_bandit`, `irr_bandit_b` |  |
+| `highwayman` | drawn (2026-12-31) | A11, done: `irr_highwayman` |  |
 | `construct_gunner` | code-drawn placeholder | none: bestiary entry only |  |
 | `bulwark` | code-drawn placeholder | none of its own: base from A12 |  |
 | `gareth` | code-drawn placeholder | none: bestiary entry only | Gareth: distinctive sheet; warlock casting set |

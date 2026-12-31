@@ -1,0 +1,1365 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "irregulars_poacher",
+ "density": 5,
+ "library": "art/sheets/act2_irregulars/poacher",
+ "_notes": "Scales: height of standing drawings; on boards of crouched drawings halfway between that and the size of the head. Walks and runs hang from the hip, so the body does not rock over the standing foot.",
+ "sources": {
+  "POACHER-01": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-01.png",
+   "sha256": "3fd2862c2db2ef7755ee3ba032ecda733048ebab9aa14212aa26cd41707b945e",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-02": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-02.png",
+   "sha256": "4f1f7b5fb85c786328e3f5186de9337eac0b81d9a7f39dd62c61e5c8ca436650",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-03A": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-03A.png",
+   "sha256": "1e3e439ba32dffb67bf8df74ffc21d26326a5d7c6826b4603fdb88a86f0286d2",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-03B": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-03B.png",
+   "sha256": "41148cd52544d30fc5acda79f9e1735c321997ab14655ed5d9ad16468b25d2a6",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-03C": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-03C.png",
+   "sha256": "f25132eda697724a0a009e3510244d820a5ac4eec857be3b47f836fac61f6ea6",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-04": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-04.png",
+   "sha256": "1bc9bd805893282be5c5049cbbd0a3c9b460137057446aa32816f719a33708ff",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-05": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-05.png",
+   "sha256": "cd5278b0a15215d619513f0c17b6c70c97f6417e5f83f4986046a12d6e8e27ef",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-06": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-06.png",
+   "sha256": "36594a3450e885d792d30126c5d610252b8956cf66fbd35a53d31b494036de9d",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-07": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-07.png",
+   "sha256": "ea68efd2461a69b67b252856ccd89edaac9ae758f87e5b86799d03e586904389",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-08": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-08.png",
+   "sha256": "c4d572ecd8947429701882c0bc50416cc4e9e6bd779a6a93e669a71bb5aaf4ff",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "POACHER-08-F11": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-08-F11.png",
+   "sha256": "34cb7e488ca29880a0532d40576ec9b64156fe690ae83e033426c64292d58c77",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "irr_poacher_cast",
+   "atlas": "art/atlases/prototype/irr_poacher_cast_atlas.webp",
+   "meta_id": "irr_poacher_cast",
+   "cell": [
+    136,
+    92
+   ],
+   "anchor": [
+    68.0,
+    82
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Poacher, bow and knife: standing, moving, fighting, falling.",
+   "characters": {
+    "irr_poacher": {
+     "source_scales": {
+      "POACHER-02": 0.1943,
+      "POACHER-03B": 0.1399,
+      "POACHER-03C": 0.1399,
+      "POACHER-04": 0.1999,
+      "POACHER-05": 0.1965,
+      "POACHER-07": 0.1272,
+      "POACHER-08": 0.1938
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "npc",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1",
+       "idle0",
+       "idle3"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "run0",
+       "run1",
+       "run2",
+       "run3",
+       "run4",
+       "run5"
+      ],
+      "shot": [
+       "nock1",
+       "nock2",
+       "nock5",
+       "aim1",
+       "aim2",
+       "aim3",
+       "aim4",
+       "aim5"
+      ],
+      "sidearm": [
+       "knife0",
+       "knife1",
+       "knife2",
+       "knife3",
+       "knife4",
+       "knife5"
+      ],
+      "retreat": [
+       "retreat0",
+       "retreat1",
+       "retreat2",
+       "retreat3",
+       "retreat4",
+       "retreat5"
+      ],
+      "hurt": [
+       "hurt0",
+       "hurt1"
+      ],
+      "staggered": [
+       "hurt0",
+       "hurt1",
+       "hurt1",
+       "hurt2"
+      ],
+      "death": [
+       "fall0",
+       "fall1",
+       "fall2",
+       "fall3",
+       "fall4",
+       "fall5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "walk": 8,
+      "run": 11,
+      "hurt": 8,
+      "staggered": 5,
+      "death": 8,
+      "dodge": 10,
+      "backstep": 10,
+      "give_up": 4,
+      "talk": 2,
+      "flee": 11,
+      "shot": 10,
+      "sidearm": 20,
+      "retreat": 8,
+      "watch": 1,
+      "handle_gear": 1.5,
+      "nock": 5,
+      "draw_knife": 8,
+      "set_down": 3
+     },
+     "hold_last": [
+      "death",
+      "set_down"
+     ],
+     "notes": "Poacher, bow and knife",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "POACHER-08",
+       "rect": [
+        119,
+        8,
+        140,
+        351
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "idle1",
+       "source": "POACHER-08",
+       "rect": [
+        475,
+        8,
+        141,
+        351
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "idle2",
+       "source": "POACHER-08",
+       "rect": [
+        833,
+        7,
+        129,
+        352
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "idle3",
+       "source": "POACHER-08",
+       "rect": [
+        1185,
+        8,
+        145,
+        351
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "walk0",
+       "source": "POACHER-02",
+       "rect": [
+        129,
+        6,
+        182,
+        348
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "POACHER-02",
+       "rect": [
+        495,
+        6,
+        165,
+        349
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "POACHER-02",
+       "rect": [
+        875,
+        6,
+        143,
+        348
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "POACHER-02",
+       "rect": [
+        1215,
+        6,
+        199,
+        349
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "POACHER-02",
+       "rect": [
+        1605,
+        6,
+        134,
+        349
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "POACHER-02",
+       "rect": [
+        1968,
+        6,
+        132,
+        347
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "run0",
+       "source": "POACHER-02",
+       "rect": [
+        36,
+        378,
+        307,
+        331
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "run1",
+       "source": "POACHER-02",
+       "rect": [
+        464,
+        375,
+        193,
+        340
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "run2",
+       "source": "POACHER-02",
+       "rect": [
+        793,
+        374,
+        229,
+        340
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "run3",
+       "source": "POACHER-02",
+       "rect": [
+        1103,
+        380,
+        328,
+        329
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "run4",
+       "source": "POACHER-02",
+       "rect": [
+        1555,
+        387,
+        194,
+        328
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "run5",
+       "source": "POACHER-02",
+       "rect": [
+        1887,
+        375,
+        227,
+        341
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "nock1",
+       "source": "POACHER-03C",
+       "rect": [
+        606,
+        13,
+        250,
+        484
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "nock2",
+       "source": "POACHER-03C",
+       "rect": [
+        1118,
+        11,
+        258,
+        486
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "nock5",
+       "source": "POACHER-03C",
+       "rect": [
+        1141,
+        525,
+        254,
+        484
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "aim1",
+       "source": "POACHER-03B",
+       "rect": [
+        594,
+        12,
+        303,
+        483
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "aim2",
+       "source": "POACHER-03B",
+       "rect": [
+        1090,
+        6,
+        340,
+        490
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "aim3",
+       "source": "POACHER-03B",
+       "rect": [
+        67,
+        507,
+        363,
+        504
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "aim4",
+       "source": "POACHER-03B",
+       "rect": [
+        576,
+        506,
+        350,
+        505
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "aim5",
+       "source": "POACHER-03B",
+       "rect": [
+        1137,
+        526,
+        201,
+        486
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "knife0",
+       "source": "POACHER-05",
+       "rect": [
+        115,
+        373,
+        160,
+        344
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "knife1",
+       "source": "POACHER-05",
+       "rect": [
+        468,
+        373,
+        171,
+        344
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "knife2",
+       "source": "POACHER-05",
+       "rect": [
+        807,
+        374,
+        200,
+        342
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "knife3",
+       "source": "POACHER-05",
+       "rect": [
+        1161,
+        375,
+        247,
+        340
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "knife4",
+       "source": "POACHER-05",
+       "rect": [
+        1533,
+        373,
+        192,
+        343
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "knife5",
+       "source": "POACHER-05",
+       "rect": [
+        1925,
+        372,
+        161,
+        345
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "retreat0",
+       "source": "POACHER-04",
+       "rect": [
+        135,
+        8,
+        136,
+        340
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "retreat1",
+       "source": "POACHER-04",
+       "rect": [
+        495,
+        8,
+        141,
+        338
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "retreat2",
+       "source": "POACHER-04",
+       "rect": [
+        830,
+        8,
+        173,
+        334
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "retreat3",
+       "source": "POACHER-04",
+       "rect": [
+        1202,
+        11,
+        162,
+        334
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "retreat4",
+       "source": "POACHER-04",
+       "rect": [
+        1582,
+        11,
+        136,
+        331
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "retreat5",
+       "source": "POACHER-04",
+       "rect": [
+        1952,
+        10,
+        127,
+        337
+       ],
+       "keep": "all",
+       "anchor": "hip"
+      },
+      {
+       "name": "hurt0",
+       "source": "POACHER-04",
+       "rect": [
+        95,
+        375,
+        185,
+        341
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "hurt1",
+       "source": "POACHER-04",
+       "rect": [
+        457,
+        392,
+        196,
+        322
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "hurt2",
+       "source": "POACHER-04",
+       "rect": [
+        1935,
+        371,
+        139,
+        345
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall0",
+       "source": "POACHER-07",
+       "rect": [
+        87,
+        34,
+        266,
+        505
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall1",
+       "source": "POACHER-07",
+       "rect": [
+        538,
+        111,
+        419,
+        437
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall2",
+       "source": "POACHER-07",
+       "rect": [
+        1101,
+        108,
+        292,
+        406
+       ],
+       "keep": "all",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         686,
+         470,
+         272,
+         80
+        ],
+        "erase": [
+         [
+          676,
+          455,
+          121,
+          52
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall3",
+       "source": "POACHER-07",
+       "rect": [
+        27,
+        636,
+        438,
+        343
+       ],
+       "keep": "all",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         686,
+         470,
+         272,
+         80
+        ],
+        "erase": [
+         [
+          676,
+          455,
+          121,
+          52
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall4",
+       "source": "POACHER-07",
+       "rect": [
+        487,
+        734,
+        469,
+        228
+       ],
+       "keep": "all",
+       "anchor": "bottom_center",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         686,
+         470,
+         272,
+         80
+        ],
+        "erase": [
+         [
+          676,
+          455,
+          121,
+          52
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall5",
+       "source": "POACHER-07",
+       "rect": [
+        988,
+        772,
+        534,
+        169
+       ],
+       "keep": "all",
+       "anchor": "bottom_center",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         686,
+         470,
+         272,
+         80
+        ],
+        "erase": [
+         [
+          676,
+          455,
+          121,
+          52
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "irr_poacher_scene_cast",
+   "atlas": "art/atlases/prototype/irr_poacher_scene_cast_atlas.webp",
+   "meta_id": "irr_poacher_scene_cast",
+   "cell": [
+    136,
+    92
+   ],
+   "anchor": [
+    68.0,
+    82
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Poacher, bow and knife: talking, surrender, turnarounds and moves no fight uses; apart, so that a fight does not load them.",
+   "characters": {
+    "irr_poacher_scene": {
+     "source_scales": {
+      "POACHER-01": 0.1399,
+      "POACHER-03A": 0.1399,
+      "POACHER-03B": 0.1399,
+      "POACHER-03C": 0.1399,
+      "POACHER-04": 0.1999,
+      "POACHER-05": 0.1965,
+      "POACHER-06": 0.1399,
+      "POACHER-08": 0.1938,
+      "POACHER-08-F11": 0.0465
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "npc",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "rest_a"
+      ],
+      "talk": [
+       "talk",
+       "offer",
+       "talk",
+       "explain"
+      ],
+      "laugh": [
+       "laugh"
+      ],
+      "watch": [
+       "look_up",
+       "rest_a",
+       "look_back"
+      ],
+      "handle_gear": [
+       "strap",
+       "quiver",
+       "inspect"
+      ],
+      "nock": [
+       "nock0",
+       "nock3",
+       "nock4"
+      ],
+      "draw_knife": [
+       "draw_knife0",
+       "draw_knife1",
+       "draw_knife2",
+       "draw_knife3",
+       "draw_knife4",
+       "draw_knife5"
+      ],
+      "set_down": [
+       "kneel0",
+       "kneel1",
+       "kneel2",
+       "kneel3",
+       "kneel4",
+       "kneel5"
+      ],
+      "give_up": [
+       "yield0",
+       "yield1",
+       "yield2",
+       "yield3"
+      ],
+      "turnaround": [
+       "front",
+       "side",
+       "back"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "give_up": 4,
+      "talk": 2,
+      "watch": 1,
+      "handle_gear": 1.5,
+      "nock": 5,
+      "draw_knife": 8,
+      "set_down": 3
+     },
+     "hold_last": [
+      "give_up",
+      "set_down",
+      "draw_knife",
+      "nock"
+     ],
+     "notes": "Poacher, bow and knife",
+     "frames": [
+      {
+       "name": "front",
+       "source": "POACHER-01",
+       "rect": [
+        156,
+        11,
+        188,
+        486
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "side",
+       "source": "POACHER-01",
+       "rect": [
+        672,
+        11,
+        162,
+        485
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "back",
+       "source": "POACHER-01",
+       "rect": [
+        1187,
+        11,
+        196,
+        485
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "ready",
+       "source": "POACHER-01",
+       "rect": [
+        87,
+        534,
+        291,
+        476
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "cautious",
+       "source": "POACHER-01",
+       "rect": [
+        583,
+        558,
+        308,
+        447
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "gesture",
+       "source": "POACHER-01",
+       "rect": [
+        1154,
+        523,
+        276,
+        485
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "rest_a",
+       "source": "POACHER-03A",
+       "rect": [
+        156,
+        10,
+        186,
+        487
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "look_up",
+       "source": "POACHER-03A",
+       "rect": [
+        664,
+        7,
+        164,
+        489
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "look_back",
+       "source": "POACHER-03A",
+       "rect": [
+        1174,
+        10,
+        182,
+        486
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "strap",
+       "source": "POACHER-03A",
+       "rect": [
+        151,
+        524,
+        193,
+        487
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "quiver",
+       "source": "POACHER-03A",
+       "rect": [
+        640,
+        523,
+        207,
+        488
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "inspect",
+       "source": "POACHER-03A",
+       "rect": [
+        1155,
+        521,
+        213,
+        490
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "aim0",
+       "source": "POACHER-03B",
+       "rect": [
+        151,
+        11,
+        192,
+        486
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "nock0",
+       "source": "POACHER-03C",
+       "rect": [
+        155,
+        11,
+        188,
+        485
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "nock3",
+       "source": "POACHER-03C",
+       "rect": [
+        143,
+        525,
+        259,
+        484
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "nock4",
+       "source": "POACHER-03C",
+       "rect": [
+        639,
+        525,
+        267,
+        484
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "draw_knife0",
+       "source": "POACHER-05",
+       "rect": [
+        129,
+        8,
+        145,
+        348
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "draw_knife1",
+       "source": "POACHER-05",
+       "rect": [
+        480,
+        11,
+        157,
+        345
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "draw_knife2",
+       "source": "POACHER-05",
+       "rect": [
+        830,
+        11,
+        169,
+        345
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "draw_knife3",
+       "source": "POACHER-05",
+       "rect": [
+        1193,
+        9,
+        169,
+        347
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "draw_knife4",
+       "source": "POACHER-05",
+       "rect": [
+        1554,
+        8,
+        169,
+        348
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "draw_knife5",
+       "source": "POACHER-05",
+       "rect": [
+        1936,
+        8,
+        150,
+        348
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "kneel0",
+       "source": "POACHER-06",
+       "rect": [
+        153,
+        11,
+        192,
+        487
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "kneel1",
+       "source": "POACHER-06",
+       "rect": [
+        622,
+        51,
+        230,
+        431
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "kneel2",
+       "source": "POACHER-06",
+       "rect": [
+        1094,
+        155,
+        367,
+        327
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "kneel3",
+       "source": "POACHER-06",
+       "rect": [
+        77,
+        669,
+        364,
+        337
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "kneel4",
+       "source": "POACHER-06",
+       "rect": [
+        621,
+        671,
+        293,
+        333
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "kneel5",
+       "source": "POACHER-06",
+       "rect": [
+        1146,
+        520,
+        197,
+        487
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield0",
+       "source": "POACHER-08",
+       "rect": [
+        86,
+        371,
+        171,
+        343
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield1",
+       "source": "POACHER-08",
+       "rect": [
+        445,
+        371,
+        172,
+        343
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield2",
+       "source": "POACHER-08",
+       "rect": [
+        786,
+        373,
+        247,
+        332
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield3",
+       "source": "POACHER-08",
+       "rect": [
+        1160,
+        370,
+        244,
+        336
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "talk",
+       "source": "POACHER-08",
+       "rect": [
+        110,
+        733,
+        149,
+        348
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "offer",
+       "source": "POACHER-08",
+       "rect": [
+        468,
+        736,
+        149,
+        345
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "explain",
+       "source": "POACHER-08-F11",
+       "rect": [
+        204,
+        23,
+        603,
+        1463
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "laugh",
+       "source": "POACHER-08",
+       "rect": [
+        1175,
+        732,
+        167,
+        349
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "swap0",
+       "source": "POACHER-04",
+       "rect": [
+        797,
+        380,
+        214,
+        334
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "swap1",
+       "source": "POACHER-04",
+       "rect": [
+        1136,
+        398,
+        248,
+        316
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "swap2",
+       "source": "POACHER-04",
+       "rect": [
+        1501,
+        419,
+        229,
+        295
+       ],
+       "keep": "all"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

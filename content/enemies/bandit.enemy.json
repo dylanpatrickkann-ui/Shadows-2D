@@ -6,7 +6,7 @@
   "bestiary_family": "Imperial irregular combatants",
   "eldritch": false,
   "status": "draft",
-  "look": "PLACEHOLDER (code-drawn). Approved design: design/bestiary/BESTIARY.md, entry bandit.",
+  "look": "Approved sheets irr_bandit_cast (club) and irr_bandit_b_cast (short sword): two men, one enemy; a spawn picks the second with \"render\": {\"cast\": \"irr_bandit_b_cast\", \"char\": \"irr_bandit_b\"}. Design: design/bestiary/BESTIARY.md, entry bandit. Author review in the engine pending.",
   "lore": "See design/bestiary/BESTIARY.md (bandit).",
   "stats": {
     "hp": 110,
@@ -64,11 +64,55 @@
     ]
   },
   "render": {
-    "kind": "figure",
+    "kind": "sprite",
+    "cast": "irr_bandit_cast",
+    "char": "irr_bandit",
+    "w": 24,
+    "h": 68,
+    "stride": 84,
+    "flinch": 0.2,
+    "state_anims": {
+      "back_off": {
+        "anim": "backstep",
+        "once": true
+      },
+      "flee": "run",
+      "staggered": {
+        "anim": "staggered",
+        "once": true
+      }
+    },
+    "attack_frames": {
+      "jab": {
+        "tell": [
+          0,
+          1
+        ],
+        "active": [
+          2,
+          3
+        ],
+        "recover": [
+          4
+        ]
+      },
+      "lunge": {
+        "tell": [
+          0,
+          1,
+          2
+        ],
+        "active": [
+          3
+        ],
+        "recover": [
+          4,
+          5
+        ]
+      }
+    },
     "color": "#6a5440",
-    "accent": "#c9a27a",
-    "w": 26,
-    "h": 66
+    "accent": "#c9a27a"
   },
   "rewards": {
     "marks": 0,
@@ -76,11 +120,19 @@
     "xp": 0
   },
   "sprites": {
-    "atlas": "code",
-    "frames": [],
-    "todo": [
-      "sheet: shared human melee, weapon variants, run"
+    "atlas": "irr_bandit_cast",
+    "frames": [
+      "idle",
+      "walk",
+      "run",
+      "jab",
+      "lunge",
+      "backstep",
+      "hurt",
+      "staggered",
+      "recover",
+      "death"
     ]
   },
-  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Placeholder code-drawn look until an art package exists."
+  "_notes": "Bestiary AI pass 2026-12-21. Stats and every AI number are DRAFT placeholders (no enemy stat curve in design/rules/stats.md yet). Drawn 2026-12-31 (package A11); the look changes no number and no behaviour."
 }

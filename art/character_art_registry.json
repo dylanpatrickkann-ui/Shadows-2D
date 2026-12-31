@@ -1,7 +1,7 @@
 {
   "format": "shadows2d.character_art_registry/1",
   "_notes": "Character art lifecycle register (design/rules/character-art-lifecycle.md section 4). One record per character/outfit/animation package: canonical reference, candidate source + hash, normalised outputs and frame keys, status, visual debt for the end-of-Alpha review. TRACKER.csv only summarises. Statuses: requested -> candidate -> design_approved -> frame_approved -> integrated -> superseded; provisional_alpha = author-accepted for Alpha with recorded debt. Hero atlases (evan_atlas, alex_atlas) are untouched by Level 5. Rose (2026-11-29): rose_atlas is a NEW hero atlas (no previous active art); evan_atlas/alex_atlas untouched. 2026-12-05 art handoffs: Tim (arkham_tim), medical staff, Study six-subject session (study_* casts), Haven military library. Status \"library\" = imported reusable art with no placement; \"archived\" = removed from play, design kept.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "canonical_bibles": {
     "evan": {
       "path": "art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png",
@@ -6899,6 +6899,333 @@
       "review_notes": "The magenta reflected in the cloth is taken out: neutral charcoal.",
       "visual_debt": [
         "differs from the hero sheet until the author's consistency pass"
+      ]
+    },
+    {
+      "id": "irregular_bandit",
+      "character_id": "irr_bandit",
+      "outfit": "patched vest, club",
+      "package": "A11: idle, walk, run, attacks, reactions, defeat; surrender and talking on a sheet of their own",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-01.png",
+          "sha256": "c44153be551631c9bcd0ceeb66aed2154557f4baed8a8b2cf1d47bc854d16aa8",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-02.png",
+          "sha256": "215e7703ac0306cbc9b60444512ca3297ebb94e89f1a4080a81b2e8501c86fcb",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-03.png",
+          "sha256": "e55c079dfd5f3c240171aac24fe8dc83d1e8bed1f0b746ed0c4b4bb29f1eae25",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-04.png",
+          "sha256": "2c2e8bed31389554bd4718236302c287cea631b360357fb40cc36037ea2698c6",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-05.png",
+          "sha256": "bae0c63c097b5d4bbd1a84ece20a4c205f9315676c4872e9a989789ea22f0c21",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-06.png",
+          "sha256": "da0e3c333da0bf2d05a2ba661ea8189757958141116a53cbec633e550b3b2b5c",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/irr_bandit_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#irr_bandit_cast",
+        "manifest": "art/requests/act2i_bandit_2026_12_31.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-31",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging pending"
+      },
+      "review_notes": "Height is a guess; the author has not confirmed it.",
+      "visual_debt": [
+        "heavy overhead swing registered, no attack uses it"
+      ]
+    },
+    {
+      "id": "irregular_bandit_b",
+      "character_id": "irr_bandit_b",
+      "outfit": "quilted jacket, short sword",
+      "package": "A11: idle, walk, run, attacks, reactions, defeat; surrender and talking on a sheet of their own",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-07.png",
+          "sha256": "5a4e29e6b1b0d5d66acd7b7fead090227a8a15f7be36134862377528e858e898",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-08.png",
+          "sha256": "c7d25fb424aa6b424a4468fce9c24e743e10935dfbc7051dd8a8367b306415fb",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-09.png",
+          "sha256": "008fef57f4ff717e1a1998430c2eaf68e403f89cbce467f6662d8f0b89615a48",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-10.png",
+          "sha256": "1a2fd22ad85cef1a0d9d22f2b3630078bd8662a6a2dd44b813466deca69bf6d6",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-11.png",
+          "sha256": "f651aa5c662640b2d7e30cca3685ad7ff234df7fbd43d0ea748074c5967427d5",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-12.png",
+          "sha256": "0437304ac8370f997d9ecba8e000c22e53ce695d60988adbfd0abe56ff16ba5d",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/irr_bandit_b_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#irr_bandit_b_cast",
+        "manifest": "art/requests/act2i_bandit_b_2026_12_31.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-31",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging pending"
+      },
+      "review_notes": "Height is a guess; the author has not confirmed it.",
+      "visual_debt": [
+        "heavy overhead slash registered, no attack uses it"
+      ]
+    },
+    {
+      "id": "irregular_brigand",
+      "character_id": "irr_brigand",
+      "outfit": "mail and leather, axe",
+      "package": "A11: idle, walk, run, attacks, reactions, defeat; surrender and talking on a sheet of their own",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-01.png",
+          "sha256": "a840891d3ed973598b36f7120815d53bfeb4648f479acf9de07e69cb8b0463b2",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-02.png",
+          "sha256": "f25320bb4ebe85fa0f279e9b81d5122d895724147324bb6db9165a6488dbd0c7",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-03.png",
+          "sha256": "12d0bb845138de4a35861550c0228a59ae94e5f154e2e781ee077d1fb3e84e12",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-04.png",
+          "sha256": "8dde94709ce89d894b42776198c54e46e5c368ed7f8aad19500fbc9aee7bc451",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-05.png",
+          "sha256": "eecb8dc7e2c645761bf5e1a837d1d182e0a72d07d1cc8f755005b315a3f53122",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-06.png",
+          "sha256": "3f75bd6cd79909677e09b71e3ff9da0ef5234b8a9c739c97461c01549278f053",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-07.png",
+          "sha256": "beeb2f663fb02a1c52be74ba4ca51e7727e76ae70a620d26a83b902d5d786aab",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-08.png",
+          "sha256": "4392aded0352d0ec8468eec5fd902d06ac5788d1b73afc3de3d0f4b4c1ae1a47",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-08-F10.png",
+          "sha256": "64d5aa3bc403bccb3c8dbe994b4f5dc85c0a5c7677dd5ddf39f5b74e043e0149",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/irr_brigand_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#irr_brigand_cast",
+        "manifest": "art/requests/act2i_brigand_2026_12_31.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 72,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-31",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging pending"
+      },
+      "review_notes": "Height is a guess; the author has not confirmed it.",
+      "visual_debt": [
+        "one idle drawing",
+        "no kick for Chapter Eleven",
+        "cleave and sweep registered, no attack uses them"
+      ]
+    },
+    {
+      "id": "irregular_highwayman",
+      "character_id": "irr_highwayman",
+      "outfit": "vest and scarf, dagger",
+      "package": "A11: idle, walk, run, attacks, reactions, defeat; surrender and talking on a sheet of their own",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-01.png",
+          "sha256": "ae2302bc6c73eb944866556df7f8bfe23c6c9aa33e2cd6d5cb7134aa17084a8a",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-02.png",
+          "sha256": "78903c0f2bd06fa017c808650e60a29bfe97f946e6750ccae3882ff97e52d5db",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-03.png",
+          "sha256": "6df4611c7ca36280ca5be5b8b0123b3f846b89e89fa57d75771aead1f7a646bf",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-04.png",
+          "sha256": "f7b2ddad9bfad6a7951d6780794774a3414b6732dfe88a4b5a515c731e82222d",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-05.png",
+          "sha256": "bcea2f1e39ea9ef64e107d97b3ea0a13858bd131f8fa39703465cde35e3e34d7",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-06.png",
+          "sha256": "40f6f3de5618c2c206d0ef3503d876bf9377a63a3c7202b09275cbf8f28a06d7",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/HIGHWAYMAN-07.png",
+          "sha256": "8d2d2cd9701bc1b6a116d6e1c50e8c7ebb933d1b90342cb10c92018e396b1aec",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/irr_highwayman_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#irr_highwayman_cast",
+        "manifest": "art/requests/act2i_highwayman_2026_12_31.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-31",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging pending"
+      },
+      "review_notes": "Height is a guess; the author has not confirmed it.",
+      "visual_debt": [
+        "retreating slash registered, no attack uses it"
+      ]
+    },
+    {
+      "id": "irregular_poacher",
+      "character_id": "irr_poacher",
+      "outfit": "green hood, bow and knife",
+      "package": "A11: idle, walk, run, attacks, reactions, defeat; surrender and talking on a sheet of their own",
+      "status": "integrated",
+      "candidate_sources": [
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-01.png",
+          "sha256": "3fd2862c2db2ef7755ee3ba032ecda733048ebab9aa14212aa26cd41707b945e",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-02.png",
+          "sha256": "4f1f7b5fb85c786328e3f5186de9337eac0b81d9a7f39dd62c61e5c8ca436650",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-03A.png",
+          "sha256": "1e3e439ba32dffb67bf8df74ffc21d26326a5d7c6826b4603fdb88a86f0286d2",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-03B.png",
+          "sha256": "41148cd52544d30fc5acda79f9e1735c321997ab14655ed5d9ad16468b25d2a6",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-03C.png",
+          "sha256": "f25132eda697724a0a009e3510244d820a5ac4eec857be3b47f836fac61f6ea6",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-04.png",
+          "sha256": "1bc9bd805893282be5c5049cbbd0a3c9b460137057446aa32816f719a33708ff",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-05.png",
+          "sha256": "cd5278b0a15215d619513f0c17b6c70c97f6417e5f83f4986046a12d6e8e27ef",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-06.png",
+          "sha256": "36594a3450e885d792d30126c5d610252b8956cf66fbd35a53d31b494036de9d",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-07.png",
+          "sha256": "ea68efd2461a69b67b252856ccd89edaac9ae758f87e5b86799d03e586904389",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-08.png",
+          "sha256": "c4d572ecd8947429701882c0bc50416cc4e9e6bd779a6a93e669a71bb5aaf4ff",
+          "handoff_status": "approved"
+        },
+        {
+          "path": "art/source/act2_irregulars_2026_12_31/originals/POACHER-08-F11.png",
+          "sha256": "34cb7e488ca29880a0532d40576ec9b64156fe690ae83e033426c64292d58c77",
+          "handoff_status": "approved"
+        }
+      ],
+      "normalized_outputs": {
+        "atlas": "art/atlases/prototype/irr_poacher_cast_atlas.webp",
+        "meta": "art/atlases/prototype/atlas_meta.json#irr_poacher_cast",
+        "manifest": "art/requests/act2i_poacher_2026_12_31.board_atlas.json",
+        "builder": "tools/build_board_atlas.py"
+      },
+      "logical_height": 68,
+      "atlas_density": 5,
+      "approval": {
+        "date": "2026-12-31",
+        "decision": "approved",
+        "scope": "source boards; in-engine staging pending"
+      },
+      "review_notes": "Height is a guess; the author has not confirmed it.",
+      "visual_debt": [
+        "three stagger drawings change the bow hand and are not played"
       ]
     }
   ],

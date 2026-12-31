@@ -1,0 +1,1084 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "irregulars_bandit_b",
+ "density": 5,
+ "library": "art/sheets/act2_irregulars/bandit_b",
+ "_notes": "Scales: height of standing drawings; on boards of crouched drawings halfway between that and the size of the head. Walks and runs hang from the hip, so the body does not rock over the standing foot.",
+ "sources": {
+  "BANDIT-07": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-07.png",
+   "sha256": "5a4e29e6b1b0d5d66acd7b7fead090227a8a15f7be36134862377528e858e898",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BANDIT-08": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-08.png",
+   "sha256": "c7d25fb424aa6b424a4468fce9c24e743e10935dfbc7051dd8a8367b306415fb",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BANDIT-09": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-09.png",
+   "sha256": "008fef57f4ff717e1a1998430c2eaf68e403f89cbce467f6662d8f0b89615a48",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BANDIT-10": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-10.png",
+   "sha256": "1a2fd22ad85cef1a0d9d22f2b3630078bd8662a6a2dd44b813466deca69bf6d6",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BANDIT-11": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-11.png",
+   "sha256": "f651aa5c662640b2d7e30cca3685ad7ff234df7fbd43d0ea748074c5967427d5",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BANDIT-12": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BANDIT-12.png",
+   "sha256": "0437304ac8370f997d9ecba8e000c22e53ce695d60988adbfd0abe56ff16ba5d",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "irr_bandit_b_cast",
+   "atlas": "art/atlases/prototype/irr_bandit_b_cast_atlas.webp",
+   "meta_id": "irr_bandit_b_cast",
+   "cell": [
+    136,
+    91
+   ],
+   "anchor": [
+    68.0,
+    82
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Bandit B, short sword: standing, moving, fighting, falling.",
+   "characters": {
+    "irr_bandit_b": {
+     "source_scales": {
+      "BANDIT-08": 0.2001,
+      "BANDIT-09": 0.1976,
+      "BANDIT-10": 0.1864,
+      "BANDIT-11": 0.213,
+      "BANDIT-12": 0.1946
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "npc",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0",
+       "idle0",
+       "idle1",
+       "idle1",
+       "idle0",
+       "idle2"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "run0",
+       "run1",
+       "run2",
+       "run3",
+       "run4",
+       "run5"
+      ],
+      "jab": [
+       "strike1",
+       "strike2",
+       "strike3",
+       "strike4",
+       "strike5"
+      ],
+      "lunge": [
+       "lunge0",
+       "lunge1",
+       "lunge2",
+       "lunge3",
+       "lunge4",
+       "lunge5"
+      ],
+      "backstep": [
+       "step_back0",
+       "step_back1",
+       "step_back2",
+       "step_back3"
+      ],
+      "hurt": [
+       "hurt0",
+       "hurt1"
+      ],
+      "staggered": [
+       "hurt2",
+       "hurt3",
+       "hurt2",
+       "hurt4"
+      ],
+      "recover": [
+       "hurt4",
+       "hurt5"
+      ],
+      "death": [
+       "fall0",
+       "fall1",
+       "fall2",
+       "fall3",
+       "fall4",
+       "fall5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "walk": 8,
+      "run": 11,
+      "hurt": 8,
+      "staggered": 5,
+      "death": 8,
+      "dodge": 10,
+      "backstep": 10,
+      "give_up": 4,
+      "talk": 2,
+      "flee": 11,
+      "jab": 16,
+      "lunge": 12,
+      "heavy": 9,
+      "recover": 6
+     },
+     "hold_last": [
+      "death",
+      "recover"
+     ],
+     "notes": "Bandit B, short sword",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "BANDIT-12",
+       "rect": [
+        120,
+        10,
+        134,
+        350
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle1",
+       "source": "BANDIT-12",
+       "rect": [
+        476,
+        11,
+        135,
+        349
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle2",
+       "source": "BANDIT-12",
+       "rect": [
+        834,
+        11,
+        136,
+        350
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "idle3",
+       "source": "BANDIT-12",
+       "rect": [
+        1166,
+        22,
+        175,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "BANDIT-08",
+       "rect": [
+        101,
+        9,
+        205,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "BANDIT-08",
+       "rect": [
+        473,
+        9,
+        158,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "BANDIT-08",
+       "rect": [
+        864,
+        9,
+        134,
+        338
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "BANDIT-08",
+       "rect": [
+        1190,
+        9,
+        196,
+        338
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "BANDIT-08",
+       "rect": [
+        1572,
+        9,
+        129,
+        339
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "BANDIT-08",
+       "rect": [
+        1933,
+        9,
+        166,
+        338
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run0",
+       "source": "BANDIT-08",
+       "rect": [
+        33,
+        384,
+        300,
+        293
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run1",
+       "source": "BANDIT-08",
+       "rect": [
+        428,
+        389,
+        209,
+        326
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run2",
+       "source": "BANDIT-08",
+       "rect": [
+        778,
+        386,
+        219,
+        329
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run3",
+       "source": "BANDIT-08",
+       "rect": [
+        1120,
+        384,
+        294,
+        285
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run4",
+       "source": "BANDIT-08",
+       "rect": [
+        1522,
+        391,
+        200,
+        324
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run5",
+       "source": "BANDIT-08",
+       "rect": [
+        1870,
+        387,
+        217,
+        328
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "strike1",
+       "source": "BANDIT-09",
+       "rect": [
+        434,
+        11,
+        217,
+        340
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "strike2",
+       "source": "BANDIT-09",
+       "rect": [
+        718,
+        20,
+        336,
+        331
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "strike3",
+       "source": "BANDIT-09",
+       "rect": [
+        1146,
+        18,
+        308,
+        333
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "strike4",
+       "source": "BANDIT-09",
+       "rect": [
+        1511,
+        18,
+        298,
+        333
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "strike5",
+       "source": "BANDIT-09",
+       "rect": [
+        1895,
+        7,
+        189,
+        344
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "lunge0",
+       "source": "BANDIT-10",
+       "rect": [
+        46,
+        16,
+        223,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "lunge1",
+       "source": "BANDIT-10",
+       "rect": [
+        392,
+        22,
+        252,
+        329
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "lunge2",
+       "source": "BANDIT-10",
+       "rect": [
+        687,
+        20,
+        350,
+        333
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "lunge3",
+       "source": "BANDIT-10",
+       "rect": [
+        1075,
+        26,
+        426,
+        327
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "lunge4",
+       "source": "BANDIT-10",
+       "rect": [
+        1503,
+        42,
+        306,
+        310
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "lunge5",
+       "source": "BANDIT-10",
+       "rect": [
+        1869,
+        13,
+        229,
+        340
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "step_back0",
+       "source": "BANDIT-10",
+       "rect": [
+        63,
+        376,
+        233,
+        340
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "step_back1",
+       "source": "BANDIT-10",
+       "rect": [
+        390,
+        378,
+        262,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "step_back2",
+       "source": "BANDIT-10",
+       "rect": [
+        739,
+        378,
+        224,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "step_back3",
+       "source": "BANDIT-10",
+       "rect": [
+        1104,
+        379,
+        281,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt0",
+       "source": "BANDIT-11",
+       "rect": [
+        121,
+        36,
+        175,
+        315
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt1",
+       "source": "BANDIT-11",
+       "rect": [
+        479,
+        57,
+        145,
+        294
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt2",
+       "source": "BANDIT-11",
+       "rect": [
+        826,
+        35,
+        163,
+        316
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt3",
+       "source": "BANDIT-11",
+       "rect": [
+        1174,
+        47,
+        176,
+        304
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt4",
+       "source": "BANDIT-11",
+       "rect": [
+        1529,
+        116,
+        197,
+        235
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt5",
+       "source": "BANDIT-11",
+       "rect": [
+        1890,
+        69,
+        181,
+        282
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "fall0",
+       "source": "BANDIT-11",
+       "rect": [
+        105,
+        425,
+        161,
+        277
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall1",
+       "source": "BANDIT-11",
+       "rect": [
+        446,
+        485,
+        244,
+        215
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall2",
+       "source": "BANDIT-11",
+       "rect": [
+        809,
+        467,
+        172,
+        234
+       ],
+       "keep": "all",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         590,
+         680,
+         102,
+         24
+        ],
+        "erase": [
+         [
+          580,
+          670,
+          22,
+          15
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall3",
+       "source": "BANDIT-11",
+       "rect": [
+        1108,
+        515,
+        295,
+        183
+       ],
+       "keep": "all",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         590,
+         680,
+         102,
+         24
+        ],
+        "erase": [
+         [
+          580,
+          670,
+          22,
+          15
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall4",
+       "source": "BANDIT-11",
+       "rect": [
+        1463,
+        570,
+        302,
+        128
+       ],
+       "keep": "all",
+       "anchor": "bottom_center",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         590,
+         680,
+         102,
+         24
+        ],
+        "erase": [
+         [
+          580,
+          670,
+          22,
+          15
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall5",
+       "source": "BANDIT-11",
+       "rect": [
+        1824,
+        617,
+        324,
+        78
+       ],
+       "keep": "all",
+       "anchor": "bottom_center",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         590,
+         680,
+         102,
+         24
+        ],
+        "erase": [
+         [
+          580,
+          670,
+          22,
+          15
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "irr_bandit_b_scene_cast",
+   "atlas": "art/atlases/prototype/irr_bandit_b_scene_cast_atlas.webp",
+   "meta_id": "irr_bandit_b_scene_cast",
+   "cell": [
+    136,
+    91
+   ],
+   "anchor": [
+    68.0,
+    82
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Bandit B, short sword: talking, surrender, turnarounds and moves no fight uses; apart, so that a fight does not load them.",
+   "characters": {
+    "irr_bandit_b_scene": {
+     "source_scales": {
+      "BANDIT-07": 0.1417,
+      "BANDIT-09": 0.1976,
+      "BANDIT-10": 0.1864,
+      "BANDIT-12": 0.1946
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "npc",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "talk"
+      ],
+      "talk": [
+       "talk",
+       "offer",
+       "talk",
+       "point"
+      ],
+      "laugh": [
+       "laugh"
+      ],
+      "taunt": [
+       "taunt"
+      ],
+      "ready": [
+       "ready"
+      ],
+      "alert": [
+       "alert"
+      ],
+      "heavy": [
+       "heavy0",
+       "heavy1",
+       "heavy2",
+       "heavy3",
+       "heavy4",
+       "heavy5"
+      ],
+      "give_up": [
+       "yield0",
+       "yield1",
+       "yield2",
+       "yield3"
+      ],
+      "turnaround": [
+       "front",
+       "side",
+       "back"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "give_up": 4,
+      "talk": 2,
+      "heavy": 9
+     },
+     "hold_last": [
+      "give_up",
+      "heavy"
+     ],
+     "notes": "Bandit B, short sword",
+     "frames": [
+      {
+       "name": "front",
+       "source": "BANDIT-07",
+       "rect": [
+        179,
+        11,
+        168,
+        485
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "side",
+       "source": "BANDIT-07",
+       "rect": [
+        707,
+        13,
+        97,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "back",
+       "source": "BANDIT-07",
+       "rect": [
+        1176,
+        13,
+        191,
+        478
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ready",
+       "source": "BANDIT-07",
+       "rect": [
+        118,
+        532,
+        259,
+        477
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "alert",
+       "source": "BANDIT-07",
+       "rect": [
+        614,
+        530,
+        258,
+        479
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "taunt",
+       "source": "BANDIT-07",
+       "rect": [
+        1136,
+        531,
+        291,
+        479
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "strike0",
+       "source": "BANDIT-09",
+       "rect": [
+        90,
+        7,
+        182,
+        344
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "heavy0",
+       "source": "BANDIT-09",
+       "rect": [
+        90,
+        370,
+        182,
+        343
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "heavy1",
+       "source": "BANDIT-09",
+       "rect": [
+        437,
+        379,
+        213,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "heavy2",
+       "source": "BANDIT-09",
+       "rect": [
+        755,
+        354,
+        266,
+        359
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "heavy3",
+       "source": "BANDIT-09",
+       "rect": [
+        1111,
+        394,
+        292,
+        319
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "heavy4",
+       "source": "BANDIT-09",
+       "rect": [
+        1469,
+        425,
+        336,
+        288
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "heavy5",
+       "source": "BANDIT-09",
+       "rect": [
+        1894,
+        372,
+        195,
+        341
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "step_back4",
+       "source": "BANDIT-10",
+       "rect": [
+        1475,
+        389,
+        213,
+        327
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "step_back5",
+       "source": "BANDIT-10",
+       "rect": [
+        1851,
+        373,
+        241,
+        343
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "yield0",
+       "source": "BANDIT-12",
+       "rect": [
+        94,
+        373,
+        187,
+        340
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield1",
+       "source": "BANDIT-12",
+       "rect": [
+        442,
+        372,
+        178,
+        342
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield2",
+       "source": "BANDIT-12",
+       "rect": [
+        798,
+        372,
+        233,
+        347
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield3",
+       "source": "BANDIT-12",
+       "rect": [
+        1156,
+        368,
+        240,
+        351
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "talk",
+       "source": "BANDIT-12",
+       "rect": [
+        100,
+        729,
+        153,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "offer",
+       "source": "BANDIT-12",
+       "rect": [
+        440,
+        728,
+        223,
+        353
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "point",
+       "source": "BANDIT-12",
+       "rect": [
+        788,
+        731,
+        225,
+        349
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "laugh",
+       "source": "BANDIT-12",
+       "rect": [
+        1168,
+        732,
+        168,
+        348
+       ],
+       "keep": "main"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

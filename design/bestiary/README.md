@@ -117,6 +117,9 @@ Looks only: no encounter, number or allegiance comes with a drawing. "Fights now
 | Cast, character | What is drawn | Fights now | For a new enemy |
 |---|---|---|---|
 | `imperial_guard_cast`: `imperial_guard`, `imperial_guard_b` | march, thrust, swing, hit, stagger, kneel, hands up, sitting | `couronne_guard`, `spearman` | complete; a spawn picks the face with `"render": {"char": "imperial_guard_b"}` |
+| `irr_bandit_cast`: `irr_bandit`; `irr_bandit_b_cast`: `irr_bandit_b` | stand, walk, run, swing, lunge, backstep, hit, stagger, fall | `bandit` | complete; a spawn picks the short sword with `"render": {"cast": "irr_bandit_b_cast", "char": "irr_bandit_b"}` |
+| `irr_brigand_cast`, `irr_highwayman_cast`, `irr_poacher_cast` | the same; guard, guard break (brigand); two cuts, thrust, dodge (highwayman); bow, knife, retreat (poacher) | `brigand`, `highwayman`, `poacher` | complete |
+| `irr_<name>_scene_cast` of all five | surrender, talking, laughing, turnarounds, heavy blows, the leader's punch | nobody: scenes | `give_up` serves a non-lethal `defeat` |
 | `imperial_guard_march_cast`: `imperial_guard_c`, `imperial_guard_d` | standing, marching | nobody | people in rooms only, until their heads are laid over the drill board (`tools/derive_act2_prelude.py`) |
 | `kindred_cast`: `kindred_maw`; kit `kindred_parts` | prowl, lope, leap, climb, rear up, attack, stagger, defeat; tongue in eight shapes, four mouths | nobody: a figure of the scene in 2.16 | animations `idle walk run climb attack stagger defeat` are registered; needs a design entry and the author's numbers |
 | `spider_horror_cast`: `spider_horror` | walk, descend, grasp, rear, hit, collapse, dead | nobody: a cutscene only (author, 2026-12-30) | animations `idle walk run attack rear stagger defeat` are registered |

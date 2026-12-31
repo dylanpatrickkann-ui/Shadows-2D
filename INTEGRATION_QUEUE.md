@@ -9,6 +9,13 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Act II, Imperial irregulars, package A11, 38 approved boards and two replacements (2026-12-31)
+
+- Status: in_progress (processed, staged in Godot and tested; author review of the staging pending).
+- Source: `Act_II_Imperial_Irregulars_Approved_Art.zip`, filed in `art/source/act2_irregulars_2026_12_31/` (40 originals, its own manifest and instructions in `handoff/`).
+- Record: `design/levels/act2/IRREGULARS_ART_INTEGRATION.md`; per board `art/sheets/act2_irregulars/INVENTORY.csv`.
+- Done when: the author has looked at the staging and answered the questions in the record.
+
 ### Act II, Case and the mechanical drones, 14 approved boards (2026-12-30)
 
 - Status: in_progress (processed, staged in Godot and tested; author review of the staging pending).

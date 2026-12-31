@@ -47,10 +47,10 @@ Everything here is missing from the asset registry today. Use the ids given befo
 
 | Enemy | Now | Package or request | What the approved fight needs |
 |---|---|---|---|
-| `bandit` | code-drawn placeholder | A11 |  |
-| `poacher` | code-drawn placeholder | A11 |  |
-| `brigand` | code-drawn placeholder | A11 |  |
-| `highwayman` | code-drawn placeholder | A11 |  |
+| `bandit` | drawn (2026-12-31) | A11, done: `irr_bandit`, `irr_bandit_b` |  |
+| `poacher` | drawn (2026-12-31) | A11, done: `irr_poacher` |  |
+| `brigand` | drawn (2026-12-31) | A11, done: `irr_brigand` |  |
+| `highwayman` | drawn (2026-12-31) | A11, done: `irr_highwayman` |  |
 | `deer` | code-drawn placeholder | A08 |  |
 | `rabbit` | code-drawn placeholder | A09 |  |
 | `stoneback` | code-drawn placeholder | none: bestiary entry only |  |

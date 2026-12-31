@@ -43,7 +43,7 @@ The rooms are still the first dressing from approved kits; the words are complet
 - No gore: the red star flares, the screen goes dark, the leader is gone. The other six and he are fought as the approved encounter has it.
 - Couronne after the Mist is a painted view since 2026-12-30.
 - **Not from the novel: drafts** ([DRAFT_LINES.md](DRAFT_LINES.md)): everything else in both regions, and all of S1. Every quest and conversation of the three regions is played on foot by the test.
-- Missing art besides the list below: an acolyte with two chains (A12); bandits (A11); Rose kneeling by Alex; Evan sitting and drawing in the dirt.
+- Missing art besides the list below: an acolyte with two chains (A12); the leader's kick; Rose kneeling by Alex; Evan sitting and drawing in the dirt.
 
 ## What was decided on the way, and why
 Reversible, and listed so the author can object.
@@ -70,6 +70,7 @@ Filled 2026-12-29: Tulio, his crew, his ship and the port from the sea ([record]
 Filled 2026-12-30: Yarth and his seal, Gretta and her axe, Rainoc, the debrief, Alex's chamber and the skatepark, the rescue, Alainne ([record](APPROVED_ART_INTEGRATION.md)).
 Filled 2026-12-30, second batch: Mays, Tulio's combat sheet, the Kindred creature, the spider, city guards, pilgrims, Rose asleep, Alex in bed, crawling and smoke, deck wood, the chain, the boot knife, the furrow, the inn, the shack, the church, the ritual ruin, Couronne by night ([record](PRELUDE_ART_INTEGRATION.md)).
 Filled 2026-12-30, third batch: Case, his reconnaissance drone, its wreck and his field gear ([record](CASE_DRONES_ART_INTEGRATION.md)).
+Filled 2026-12-31: the bandits of A11, in the scene and in every fight of Act II that has them ([record](IRREGULARS_ART_INTEGRATION.md)).
 
 ## The author's answers, 2026-12-30
 1. **The eye glow** (2.08, E12) is dialogue only for now. No conspicuousness mechanic.

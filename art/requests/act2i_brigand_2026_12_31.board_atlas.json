@@ -1,0 +1,1345 @@
+{
+ "format": "shadows2d.board_atlas/1",
+ "id": "irregulars_brigand",
+ "density": 5,
+ "library": "art/sheets/act2_irregulars/brigand",
+ "_notes": "Scales: height of standing drawings; on boards of crouched drawings halfway between that and the size of the head. Walks and runs hang from the hip, so the body does not rock over the standing foot.",
+ "sources": {
+  "BRIGAND-01": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-01.png",
+   "sha256": "a840891d3ed973598b36f7120815d53bfeb4648f479acf9de07e69cb8b0463b2",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BRIGAND-02": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-02.png",
+   "sha256": "f25320bb4ebe85fa0f279e9b81d5122d895724147324bb6db9165a6488dbd0c7",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BRIGAND-03": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-03.png",
+   "sha256": "12d0bb845138de4a35861550c0228a59ae94e5f154e2e781ee077d1fb3e84e12",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BRIGAND-04": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-04.png",
+   "sha256": "8dde94709ce89d894b42776198c54e46e5c368ed7f8aad19500fbc9aee7bc451",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BRIGAND-05": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-05.png",
+   "sha256": "eecb8dc7e2c645761bf5e1a837d1d182e0a72d07d1cc8f755005b315a3f53122",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BRIGAND-06": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-06.png",
+   "sha256": "3f75bd6cd79909677e09b71e3ff9da0ef5234b8a9c739c97461c01549278f053",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BRIGAND-07": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-07.png",
+   "sha256": "beeb2f663fb02a1c52be74ba4ca51e7727e76ae70a620d26a83b902d5d786aab",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BRIGAND-08": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-08.png",
+   "sha256": "4392aded0352d0ec8468eec5fd902d06ac5788d1b73afc3de3d0f4b4c1ae1a47",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  },
+  "BRIGAND-08-F10": {
+   "path": "art/source/act2_irregulars_2026_12_31/originals/BRIGAND-08-F10.png",
+   "sha256": "64d5aa3bc403bccb3c8dbe994b4f5dc85c0a5c7677dd5ddf39f5b74e043e0149",
+   "matte": "alpha",
+   "ramp": [
+    24,
+    200
+   ]
+  }
+ },
+ "casts": [
+  {
+   "id": "irr_brigand_cast",
+   "atlas": "art/atlases/prototype/irr_brigand_cast_atlas.webp",
+   "meta_id": "irr_brigand_cast",
+   "cell": [
+    136,
+    91
+   ],
+   "anchor": [
+    68.0,
+    83
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Brigand, axe and mail: standing, moving, fighting, falling.",
+   "characters": {
+    "irr_brigand": {
+     "source_scales": {
+      "BRIGAND-02": 0.2108,
+      "BRIGAND-03": 0.2049,
+      "BRIGAND-04": 0.2044,
+      "BRIGAND-05": 0.1999,
+      "BRIGAND-06": 0.1916,
+      "BRIGAND-07": 0.1317,
+      "BRIGAND-08": 0.2035
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "npc",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "idle0"
+      ],
+      "walk": [
+       "walk0",
+       "walk1",
+       "walk2",
+       "walk3",
+       "walk4",
+       "walk5"
+      ],
+      "run": [
+       "run0",
+       "run1",
+       "run2",
+       "run3",
+       "run4",
+       "run5"
+      ],
+      "guard_walk": [
+       "guard_walk0",
+       "guard_walk1",
+       "guard_walk2",
+       "guard_walk3",
+       "guard_walk4",
+       "guard_walk5"
+      ],
+      "guard": [
+       "guard0",
+       "guard1",
+       "guard1",
+       "guard5"
+      ],
+      "block": [
+       "guard2",
+       "guard3",
+       "guard4",
+       "guard5"
+      ],
+      "strike": [
+       "slash1",
+       "slash2",
+       "slash3",
+       "slash4",
+       "slash5"
+      ],
+      "bash": [
+       "counter1",
+       "counter2",
+       "counter3",
+       "counter4",
+       "counter5"
+      ],
+      "guard_break": [
+       "break1",
+       "break2",
+       "break3",
+       "break4",
+       "break5"
+      ],
+      "hurt": [
+       "hurt0",
+       "hurt1"
+      ],
+      "staggered": [
+       "hurt2",
+       "hurt3",
+       "hurt3",
+       "hurt4"
+      ],
+      "death": [
+       "fall0",
+       "fall1",
+       "fall2",
+       "fall3",
+       "fall4",
+       "fall5"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "walk": 8,
+      "run": 11,
+      "hurt": 8,
+      "staggered": 5,
+      "death": 8,
+      "dodge": 10,
+      "backstep": 10,
+      "give_up": 4,
+      "talk": 2,
+      "flee": 11,
+      "strike": 14,
+      "bash": 16,
+      "guard": 3,
+      "guard_walk": 7,
+      "guard_break": 6,
+      "block": 8,
+      "cleave": 9,
+      "sweep": 9,
+      "punch": 7
+     },
+     "hold_last": [
+      "death",
+      "guard_break"
+     ],
+     "notes": "Brigand, axe and mail",
+     "frames": [
+      {
+       "name": "idle0",
+       "source": "BRIGAND-08",
+       "rect": [
+        107,
+        6,
+        153,
+        351
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "walk0",
+       "source": "BRIGAND-02",
+       "rect": [
+        113,
+        10,
+        236,
+        341
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk1",
+       "source": "BRIGAND-02",
+       "rect": [
+        477,
+        9,
+        192,
+        342
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk2",
+       "source": "BRIGAND-02",
+       "rect": [
+        878,
+        10,
+        153,
+        341
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk3",
+       "source": "BRIGAND-02",
+       "rect": [
+        1199,
+        10,
+        212,
+        341
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk4",
+       "source": "BRIGAND-02",
+       "rect": [
+        1592,
+        10,
+        125,
+        341
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "walk5",
+       "source": "BRIGAND-02",
+       "rect": [
+        1959,
+        9,
+        124,
+        342
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run0",
+       "source": "BRIGAND-02",
+       "rect": [
+        35,
+        374,
+        330,
+        341
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run1",
+       "source": "BRIGAND-02",
+       "rect": [
+        474,
+        374,
+        212,
+        341
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run2",
+       "source": "BRIGAND-02",
+       "rect": [
+        804,
+        371,
+        231,
+        343
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run3",
+       "source": "BRIGAND-02",
+       "rect": [
+        1126,
+        376,
+        313,
+        327
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run4",
+       "source": "BRIGAND-02",
+       "rect": [
+        1564,
+        375,
+        170,
+        340
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "run5",
+       "source": "BRIGAND-02",
+       "rect": [
+        1892,
+        371,
+        238,
+        343
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "guard_walk0",
+       "source": "BRIGAND-03",
+       "rect": [
+        57,
+        9,
+        289,
+        336
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "guard_walk1",
+       "source": "BRIGAND-03",
+       "rect": [
+        465,
+        9,
+        233,
+        337
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "guard_walk2",
+       "source": "BRIGAND-03",
+       "rect": [
+        822,
+        9,
+        232,
+        337
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "guard_walk3",
+       "source": "BRIGAND-03",
+       "rect": [
+        1140,
+        9,
+        272,
+        335
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "guard_walk4",
+       "source": "BRIGAND-03",
+       "rect": [
+        1543,
+        9,
+        228,
+        336
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "guard_walk5",
+       "source": "BRIGAND-03",
+       "rect": [
+        1885,
+        10,
+        243,
+        335
+       ],
+       "keep": "main",
+       "anchor": "hip"
+      },
+      {
+       "name": "guard0",
+       "source": "BRIGAND-03",
+       "rect": [
+        74,
+        374,
+        246,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "guard1",
+       "source": "BRIGAND-03",
+       "rect": [
+        426,
+        375,
+        231,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "guard2",
+       "source": "BRIGAND-03",
+       "rect": [
+        774,
+        375,
+        263,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "guard3",
+       "source": "BRIGAND-03",
+       "rect": [
+        1152,
+        378,
+        265,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "guard4",
+       "source": "BRIGAND-03",
+       "rect": [
+        1505,
+        375,
+        265,
+        337
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "guard5",
+       "source": "BRIGAND-03",
+       "rect": [
+        1885,
+        374,
+        235,
+        338
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash1",
+       "source": "BRIGAND-04",
+       "rect": [
+        399,
+        23,
+        258,
+        326
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash2",
+       "source": "BRIGAND-04",
+       "rect": [
+        725,
+        8,
+        258,
+        340
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash3",
+       "source": "BRIGAND-04",
+       "rect": [
+        1062,
+        34,
+        373,
+        314
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash4",
+       "source": "BRIGAND-04",
+       "rect": [
+        1407,
+        40,
+        390,
+        308
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash5",
+       "source": "BRIGAND-04",
+       "rect": [
+        1833,
+        15,
+        247,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "counter1",
+       "source": "BRIGAND-05",
+       "rect": [
+        392,
+        396,
+        254,
+        316
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "counter2",
+       "source": "BRIGAND-05",
+       "rect": [
+        745,
+        388,
+        267,
+        323
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "counter3",
+       "source": "BRIGAND-05",
+       "rect": [
+        1093,
+        393,
+        317,
+        318
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "counter4",
+       "source": "BRIGAND-05",
+       "rect": [
+        1434,
+        420,
+        361,
+        291
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "counter5",
+       "source": "BRIGAND-05",
+       "rect": [
+        1868,
+        385,
+        252,
+        327
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "break1",
+       "source": "BRIGAND-06",
+       "rect": [
+        403,
+        10,
+        308,
+        347
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "break2",
+       "source": "BRIGAND-06",
+       "rect": [
+        743,
+        35,
+        266,
+        322
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "break3",
+       "source": "BRIGAND-06",
+       "rect": [
+        1136,
+        7,
+        255,
+        350
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "break4",
+       "source": "BRIGAND-06",
+       "rect": [
+        1478,
+        58,
+        279,
+        299
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "break5",
+       "source": "BRIGAND-06",
+       "rect": [
+        1846,
+        11,
+        307,
+        346
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt0",
+       "source": "BRIGAND-06",
+       "rect": [
+        43,
+        370,
+        308,
+        349
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt1",
+       "source": "BRIGAND-06",
+       "rect": [
+        399,
+        405,
+        269,
+        314
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt2",
+       "source": "BRIGAND-06",
+       "rect": [
+        746,
+        370,
+        293,
+        349
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt3",
+       "source": "BRIGAND-06",
+       "rect": [
+        1117,
+        423,
+        274,
+        296
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt4",
+       "source": "BRIGAND-06",
+       "rect": [
+        1480,
+        375,
+        281,
+        345
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "fall0",
+       "source": "BRIGAND-07",
+       "rect": [
+        85,
+        64,
+        288,
+        486
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall1",
+       "source": "BRIGAND-07",
+       "rect": [
+        525,
+        110,
+        421,
+        454
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fall2",
+       "source": "BRIGAND-07",
+       "rect": [
+        1095,
+        95,
+        298,
+        436
+       ],
+       "keep": "all",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         606,
+         504,
+         336,
+         60
+        ],
+        "erase": [
+         [
+          595,
+          490,
+          250,
+          27
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall3",
+       "source": "BRIGAND-07",
+       "rect": [
+        20,
+        632,
+        424,
+        306
+       ],
+       "keep": "all",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         606,
+         504,
+         336,
+         60
+        ],
+        "erase": [
+         [
+          595,
+          490,
+          250,
+          27
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall4",
+       "source": "BRIGAND-07",
+       "rect": [
+        461,
+        744,
+        473,
+        200
+       ],
+       "keep": "all",
+       "anchor": "bottom_center",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         606,
+         504,
+         336,
+         60
+        ],
+        "erase": [
+         [
+          595,
+          490,
+          250,
+          27
+         ]
+        ]
+       }
+      },
+      {
+       "name": "fall5",
+       "source": "BRIGAND-07",
+       "rect": [
+        967,
+        806,
+        555,
+        129
+       ],
+       "keep": "all",
+       "anchor": "bottom_center",
+       "dropped": {
+        "of": "fall1",
+        "rect": [
+         606,
+         504,
+         336,
+         60
+        ],
+        "erase": [
+         [
+          595,
+          490,
+          250,
+          27
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "irr_brigand_scene_cast",
+   "atlas": "art/atlases/prototype/irr_brigand_scene_cast_atlas.webp",
+   "meta_id": "irr_brigand_scene_cast",
+   "cell": [
+    136,
+    91
+   ],
+   "anchor": [
+    68.0,
+    83
+   ],
+   "density": 5,
+   "cols": 6,
+   "lazy_levels": [],
+   "notes": "Brigand, axe and mail: talking, surrender, turnarounds and moves no fight uses; apart, so that a fight does not load them.",
+   "characters": {
+    "irr_brigand_scene": {
+     "source_scales": {
+      "BRIGAND-01": 0.1475,
+      "BRIGAND-04": 0.2044,
+      "BRIGAND-05": 0.1999,
+      "BRIGAND-06": 0.1916,
+      "BRIGAND-08": 0.2035,
+      "BRIGAND-08-F10": 0.0523
+     },
+     "height": 0,
+     "anchor": "base_feet",
+     "role": "npc",
+     "status": "approved_source",
+     "anims": {
+      "idle": [
+       "fist"
+      ],
+      "talk": [
+       "sneer",
+       "point"
+      ],
+      "laugh": [
+       "laugh"
+      ],
+      "threaten": [
+       "threaten"
+      ],
+      "cleave": [
+       "cleave0",
+       "cleave1",
+       "cleave2",
+       "cleave3",
+       "cleave4",
+       "cleave5"
+      ],
+      "sweep": [
+       "sweep0",
+       "sweep1",
+       "sweep2",
+       "sweep3",
+       "sweep4",
+       "sweep5"
+      ],
+      "punch": [
+       "fist",
+       "punch_wind",
+       "punch",
+       "gloat"
+      ],
+      "give_up": [
+       "yield0",
+       "yield1",
+       "yield2",
+       "yield3"
+      ],
+      "turnaround": [
+       "front",
+       "side",
+       "back"
+      ]
+     },
+     "fps": {
+      "idle": 1.6,
+      "give_up": 4,
+      "talk": 2,
+      "cleave": 9,
+      "sweep": 9,
+      "punch": 7
+     },
+     "hold_last": [
+      "give_up",
+      "punch",
+      "cleave",
+      "sweep"
+     ],
+     "notes": "Brigand, axe and mail",
+     "frames": [
+      {
+       "name": "front",
+       "source": "BRIGAND-01",
+       "rect": [
+        185,
+        8,
+        187,
+        491
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "side",
+       "source": "BRIGAND-01",
+       "rect": [
+        709,
+        8,
+        105,
+        487
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "back",
+       "source": "BRIGAND-01",
+       "rect": [
+        1163,
+        8,
+        211,
+        488
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "ready",
+       "source": "BRIGAND-01",
+       "rect": [
+        108,
+        523,
+        330,
+        488
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "guard_model",
+       "source": "BRIGAND-01",
+       "rect": [
+        591,
+        524,
+        359,
+        488
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "threaten",
+       "source": "BRIGAND-01",
+       "rect": [
+        1131,
+        521,
+        312,
+        494
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "slash0",
+       "source": "BRIGAND-04",
+       "rect": [
+        69,
+        15,
+        249,
+        334
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "cleave0",
+       "source": "BRIGAND-04",
+       "rect": [
+        73,
+        380,
+        244,
+        332
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "cleave1",
+       "source": "BRIGAND-04",
+       "rect": [
+        386,
+        368,
+        245,
+        344
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "cleave2",
+       "source": "BRIGAND-04",
+       "rect": [
+        713,
+        360,
+        270,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "cleave3",
+       "source": "BRIGAND-04",
+       "rect": [
+        1057,
+        402,
+        297,
+        309
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "cleave4",
+       "source": "BRIGAND-04",
+       "rect": [
+        1391,
+        431,
+        361,
+        281
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "cleave5",
+       "source": "BRIGAND-04",
+       "rect": [
+        1829,
+        389,
+        252,
+        323
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sweep0",
+       "source": "BRIGAND-05",
+       "rect": [
+        51,
+        23,
+        275,
+        329
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sweep1",
+       "source": "BRIGAND-05",
+       "rect": [
+        375,
+        27,
+        280,
+        325
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sweep2",
+       "source": "BRIGAND-05",
+       "rect": [
+        702,
+        56,
+        316,
+        296
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sweep3",
+       "source": "BRIGAND-05",
+       "rect": [
+        1079,
+        34,
+        376,
+        317
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sweep4",
+       "source": "BRIGAND-05",
+       "rect": [
+        1438,
+        51,
+        407,
+        301
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sweep5",
+       "source": "BRIGAND-05",
+       "rect": [
+        1871,
+        16,
+        250,
+        336
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "counter0",
+       "source": "BRIGAND-05",
+       "rect": [
+        63,
+        381,
+        250,
+        330
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "break0",
+       "source": "BRIGAND-06",
+       "rect": [
+        33,
+        9,
+        307,
+        348
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "hurt5",
+       "source": "BRIGAND-06",
+       "rect": [
+        1845,
+        372,
+        309,
+        348
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "sneer",
+       "source": "BRIGAND-08",
+       "rect": [
+        445,
+        6,
+        200,
+        351
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "laugh",
+       "source": "BRIGAND-08",
+       "rect": [
+        808,
+        5,
+        210,
+        352
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "point",
+       "source": "BRIGAND-08",
+       "rect": [
+        1153,
+        10,
+        243,
+        347
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "yield0",
+       "source": "BRIGAND-08",
+       "rect": [
+        95,
+        372,
+        174,
+        342
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield1",
+       "source": "BRIGAND-08",
+       "rect": [
+        434,
+        367,
+        190,
+        347
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield2",
+       "source": "BRIGAND-08",
+       "rect": [
+        784,
+        367,
+        251,
+        355
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "yield3",
+       "source": "BRIGAND-08",
+       "rect": [
+        1137,
+        367,
+        263,
+        355
+       ],
+       "keep": "all"
+      },
+      {
+       "name": "fist",
+       "source": "BRIGAND-08",
+       "rect": [
+        74,
+        727,
+        194,
+        354
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "punch_wind",
+       "source": "BRIGAND-08-F10",
+       "rect": [
+        198,
+        35,
+        736,
+        1348
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "punch",
+       "source": "BRIGAND-08",
+       "rect": [
+        761,
+        739,
+        297,
+        341
+       ],
+       "keep": "main"
+      },
+      {
+       "name": "gloat",
+       "source": "BRIGAND-08",
+       "rect": [
+        1156,
+        726,
+        209,
+        355
+       ],
+       "keep": "main"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

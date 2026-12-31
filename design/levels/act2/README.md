@@ -42,11 +42,11 @@ Ordered by how many levels each item unblocks.
 
 | Enemy | Levels | Package or request |
 |---|---|---|
-| `bandit` | E1, A1, A2, A5, S1, S4 | A11 |
-| `highwayman` | E1, A1, A2, S1, S4 | A11 |
+| `bandit` | E1, A1, A2, A5, S1, S4 | drawn (2026-12-31) |
+| `highwayman` | E1, A1, A2, S1, S4 | drawn (2026-12-31) |
 | `stoneback` | E2, E3, A1, A3, S2 | none: bestiary entry only |
 | `archer` | E1, E3, E5, A4 | A12 |
-| `brigand` | E1, A1, A5, S1 | A11 |
+| `brigand` | E1, A1, A5, S1 | drawn (2026-12-31) |
 | `skeleton` | E2, E4, S1, S2 | none: bestiary entry only |
 | `shambler` | E2, E4, S1, S2 | none: bestiary entry only |
 | `swordsman` | E3, E5, A4, S3 | A12 |
@@ -58,7 +58,7 @@ Ordered by how many levels each item unblocks.
 | `whisperer` | E1, E3 | none: bestiary entry only |
 | `animator` | E4, S1 | none: bestiary entry only |
 | `construct_drone_swarm` | E5, S3 | drone_illustrated_atlas (in game) |
-| `poacher` | A1, S1 | A11 |
+| `poacher` | A1, S1 | drawn (2026-12-31) |
 | `witch_hunter` | A2, S1 | none: bestiary entry only |
 | `levy` | E1 | A12 |
 | `rainoc_trainer` | E1 | CH-039 |
