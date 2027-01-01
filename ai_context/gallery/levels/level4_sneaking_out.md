@@ -4,6 +4,22 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/51874902420/artifacts/17884365573)** (1.1 MB, until 25 Jan 2027)
 
+<a id="level4-sneaking-out-alley-residential"></a>
+
+## Residential alley
+
+Room `alley_residential` · changed 1 Jan 2027
+
+On arrival
+
+![Residential alley, On arrival](../thumbs/level4_sneaking_out/alley_residential.webp)
+
+<details><summary>Whole room</summary>
+
+![Residential alley, whole room](../../previews/rooms/level4_sneaking_out__alley_residential.webp)
+
+</details>
+
 <a id="level4-sneaking-out-opening-street"></a>
 
 ## Street corner
@@ -89,22 +105,6 @@ Later state
 <details><summary>Whole room</summary>
 
 ![Darcy's room, whole room](../../previews/rooms/level4_sneaking_out__darcy_bedroom.webp)
-
-</details>
-
-<a id="level4-sneaking-out-alley-residential"></a>
-
-## Residential alley
-
-Room `alley_residential` · changed 29 Nov 2026
-
-On arrival
-
-![Residential alley, On arrival](../thumbs/level4_sneaking_out/alley_residential.webp)
-
-<details><summary>Whole room</summary>
-
-![Residential alley, whole room](../../previews/rooms/level4_sneaking_out__alley_residential.webp)
 
 </details>
 

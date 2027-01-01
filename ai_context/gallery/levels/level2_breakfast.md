@@ -8,7 +8,7 @@
 
 ## The diner
 
-Room `diner` · changed 16 Dec 2026
+Room `diner` · changed 1 Jan 2027
 
 On arrival
 

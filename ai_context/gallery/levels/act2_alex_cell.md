@@ -2,43 +2,13 @@
 
 `act2_alex_cell` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alex_cell.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53116323806/artifacts/18392337755)** (4.9 MB, until 31 Jan 2027)
-
-<a id="act2-alex-cell-ac-church"></a>
-
-## A church in Couronne
-
-Room `ac_church` · changed 31 Dec 2026
-
-<details><summary>Whole room</summary>
-
-![A church in Couronne, whole room](../../previews/rooms/act2_alex_cell__ac_church.webp)
-
-</details>
-
-<a id="act2-alex-cell-ac-church-cinematic-cine-a2-ac-church"></a>
-
-### 2.04: Couronne
-
-Cinematic `cine_a2_ac_church` · changed 31 Dec 2026
-
-Cinematic 1/3
-
-![2.04: Couronne, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--1.webp)
-
-Cinematic 2/3
-
-![2.04: Couronne, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--2.webp)
-
-Cinematic 3/3
-
-![2.04: Couronne, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--3.webp)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53122784128/artifacts/18395004026)** (4.9 MB, until 31 Jan 2027)
 
 <a id="act2-alex-cell-ac-cell"></a>
 
 ## A private chamber
 
-Room `ac_cell` · changed 30 Dec 2026
+Room `ac_cell` · changed 1 Jan 2027
 
 On arrival
 
@@ -144,7 +114,7 @@ Cinematic 3/3
 
 ## The skatepark
 
-Room `ac_skatepark` · changed 30 Dec 2026
+Room `ac_skatepark` · changed 1 Jan 2027
 
 On arrival
 
@@ -192,11 +162,27 @@ Cinematic 3/3
 
 ![2.05: a pilot, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_pilot--3.webp)
 
+<a id="act2-alex-cell-ac-ward"></a>
+
+## Huxley Medical Center
+
+Room `ac_ward` · changed 1 Jan 2027
+
+On arrival
+
+![Huxley Medical Center, On arrival](../thumbs/act2_alex_cell/ac_ward.webp)
+
+<details><summary>Whole room</summary>
+
+![Huxley Medical Center, whole room](../../previews/rooms/act2_alex_cell__ac_ward.webp)
+
+</details>
+
 <a id="act2-alex-cell-ac-roserm"></a>
 
 ## Rose's room
 
-Room `ac_roserm` · changed 30 Dec 2026
+Room `ac_roserm` · changed 1 Jan 2027
 
 On arrival
 
@@ -226,18 +212,32 @@ Cinematic 3/3
 
 ![2.06: like a hawk, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_rescue--3.webp)
 
-<a id="act2-alex-cell-ac-ward"></a>
+<a id="act2-alex-cell-ac-church"></a>
 
-## Huxley Medical Center
+## A church in Couronne
 
-Room `ac_ward` · changed 29 Dec 2026
-
-On arrival
-
-![Huxley Medical Center, On arrival](../thumbs/act2_alex_cell/ac_ward.webp)
+Room `ac_church` · changed 31 Dec 2026
 
 <details><summary>Whole room</summary>
 
-![Huxley Medical Center, whole room](../../previews/rooms/act2_alex_cell__ac_ward.webp)
+![A church in Couronne, whole room](../../previews/rooms/act2_alex_cell__ac_church.webp)
 
 </details>
+
+<a id="act2-alex-cell-ac-church-cinematic-cine-a2-ac-church"></a>
+
+### 2.04: Couronne
+
+Cinematic `cine_a2_ac_church` · changed 31 Dec 2026
+
+Cinematic 1/3
+
+![2.04: Couronne, Cinematic 1/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--1.webp)
+
+Cinematic 2/3
+
+![2.04: Couronne, Cinematic 2/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--2.webp)
+
+Cinematic 3/3
+
+![2.04: Couronne, Cinematic 3/3](../thumbs/act2_alex_cell/cinematic--cine_a2_ac_church--3.webp)

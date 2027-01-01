@@ -2,13 +2,13 @@
 
 `act2_alainne_inn` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alainne_inn.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52888562196/artifacts/18300130860)** (3.4 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53122784128/artifacts/18395352902)** (3.5 MB, until 31 Jan 2027)
 
 <a id="act2-alainne-inn-ai-room"></a>
 
 ## Alainne: inn room, night
 
-Room `ai_room` · changed 31 Dec 2026
+Room `ai_room` · changed 1 Jan 2027
 
 On arrival
 

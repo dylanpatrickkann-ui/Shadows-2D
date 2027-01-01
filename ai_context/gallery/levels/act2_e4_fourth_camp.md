@@ -2,7 +2,7 @@
 
 `act2_e4_fourth_camp` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e4_fourth_camp.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53116323806/artifacts/18392896926)** (8.5 MB, until 31 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53122784128/artifacts/18394919270)** (8.5 MB, until 31 Jan 2027)
 
 <a id="act2-e4-fourth-camp-e4-camp"></a>
 

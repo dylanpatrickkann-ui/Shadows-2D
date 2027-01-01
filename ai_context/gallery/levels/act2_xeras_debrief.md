@@ -2,13 +2,13 @@
 
 `act2_xeras_debrief` · [← all levels](../README.md) · [scene notes](../../scenes/act2_xeras_debrief.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18243178648)** (2.3 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53122784128/artifacts/18395122435)** (2.3 MB, until 31 Jan 2027)
 
 <a id="act2-xeras-debrief-xd-chamber"></a>
 
 ## A chamber over the clouds
 
-Room `xd_chamber` · changed 30 Dec 2026
+Room `xd_chamber` · changed 1 Jan 2027
 
 On arrival
 
@@ -64,7 +64,7 @@ Cinematic 3/3
 
 ### 2.03: the window
 
-Cinematic `cine_a2_xd_window` · changed 30 Dec 2026
+Cinematic `cine_a2_xd_window` · changed 1 Jan 2027
 
 Cinematic 1/2
 

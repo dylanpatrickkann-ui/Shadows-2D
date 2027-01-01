@@ -64,7 +64,7 @@ Cinematic 3/3
 
 ### Alex: first magick
 
-Cinematic `cine_mr_discovery` · changed 25 Dec 2026
+Cinematic `cine_mr_discovery` · changed 1 Jan 2027
 
 Cinematic 1/3
 
@@ -136,7 +136,7 @@ Cinematic 3/3
 
 ### Evan reaches
 
-Cinematic `cine_mr_first_reach` · changed 25 Dec 2026
+Cinematic `cine_mr_first_reach` · changed 1 Jan 2027
 
 Cinematic 1/3
 

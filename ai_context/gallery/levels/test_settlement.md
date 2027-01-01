@@ -2,7 +2,7 @@
 
 `test_settlement` · [← all levels](../README.md) · [scene notes](../../scenes/test_settlement.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53116323806/artifacts/18392817291)** (2.9 MB, until 31 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53122784128/artifacts/18395426648)** (2.9 MB, until 31 Jan 2027)
 
 <a id="test-settlement-set-ostet"></a>
 

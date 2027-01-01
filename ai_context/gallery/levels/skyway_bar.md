@@ -8,7 +8,7 @@
 
 ## Skyway Bar — Fang’s Point
 
-Room `skyway_bar_room` · changed 21 Dec 2026
+Room `skyway_bar_room` · changed 1 Jan 2027
 
 On arrival
 

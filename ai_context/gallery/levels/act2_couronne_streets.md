@@ -4,6 +4,104 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53116323806/artifacts/18392274071)** (9.4 MB, until 31 Jan 2027)
 
+<a id="act2-couronne-streets-cs-warehouse-yard"></a>
+
+## Warehouse exterior
+
+Room `cs_warehouse_yard` · changed 1 Jan 2027
+
+On arrival
+
+![Warehouse exterior, On arrival](../thumbs/act2_couronne_streets/cs_warehouse_yard.webp)
+
+Later state
+
+![Warehouse exterior, Later state](../thumbs/act2_couronne_streets/cs_warehouse_yard--later.webp)
+
+<details><summary>Whole room</summary>
+
+![Warehouse exterior, whole room](../../previews/rooms/act2_couronne_streets__cs_warehouse_yard.webp)
+
+</details>
+
+<a id="act2-couronne-streets-cs-warehouse-loading"></a>
+
+## Warehouse — loading room
+
+Room `cs_warehouse_loading` · changed 1 Jan 2027
+
+On arrival
+
+![Warehouse — loading room, On arrival](../thumbs/act2_couronne_streets/cs_warehouse_loading.webp)
+
+<details><summary>Whole room</summary>
+
+![Warehouse — loading room, whole room](../../previews/rooms/act2_couronne_streets__cs_warehouse_loading.webp)
+
+</details>
+
+<a id="act2-couronne-streets-cs-warehouse-loading-encounter-cs-loading-guard"></a>
+
+### cs_loading_guard (couronne_guard)
+
+Encounter `cs_loading_guard` · changed 1 Jan 2027
+
+Encounter
+
+![cs_loading_guard (couronne_guard), Encounter](../thumbs/act2_couronne_streets/encounter--cs_loading_guard.webp)
+
+<a id="act2-couronne-streets-cs-warehouse-store"></a>
+
+## Warehouse — stockroom
+
+Room `cs_warehouse_store` · changed 1 Jan 2027
+
+On arrival
+
+![Warehouse — stockroom, On arrival](../thumbs/act2_couronne_streets/cs_warehouse_store.webp)
+
+<details><summary>Whole room</summary>
+
+![Warehouse — stockroom, whole room](../../previews/rooms/act2_couronne_streets__cs_warehouse_store.webp)
+
+</details>
+
+<a id="act2-couronne-streets-cs-warehouse-store-encounter-cs-stock-guard"></a>
+
+### cs_stock_guard (couronne_guard)
+
+Encounter `cs_stock_guard` · changed 1 Jan 2027
+
+Encounter
+
+![cs_stock_guard (couronne_guard), Encounter](../thumbs/act2_couronne_streets/encounter--cs_stock_guard.webp)
+
+<a id="act2-couronne-streets-cs-backstreets"></a>
+
+## Backstreets
+
+Room `cs_backstreets` · changed 1 Jan 2027
+
+On arrival
+
+![Backstreets, On arrival](../thumbs/act2_couronne_streets/cs_backstreets.webp)
+
+<details><summary>Whole room</summary>
+
+![Backstreets, whole room](../../previews/rooms/act2_couronne_streets__cs_backstreets.webp)
+
+</details>
+
+<a id="act2-couronne-streets-cs-backstreets-encounter-cs-robber-fight"></a>
+
+### cs_robber_fight (bandit)
+
+Encounter `cs_robber_fight` · changed 1 Jan 2027
+
+Encounter
+
+![cs_robber_fight (bandit), Encounter](../thumbs/act2_couronne_streets/encounter--cs_robber_fight.webp)
+
 <a id="act2-couronne-streets-cs-gate"></a>
 
 ## Pilgrim gate
@@ -175,104 +273,6 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![2.11: a thousand pardons, ma'am, Cinematic 3/3](../thumbs/act2_couronne_streets/cinematic--cine_a2_cs_thief_passage--3.webp)
-
-<a id="act2-couronne-streets-cs-warehouse-yard"></a>
-
-## Warehouse exterior
-
-Room `cs_warehouse_yard` · changed 1 Jan 2027
-
-On arrival
-
-![Warehouse exterior, On arrival](../thumbs/act2_couronne_streets/cs_warehouse_yard.webp)
-
-Later state
-
-![Warehouse exterior, Later state](../thumbs/act2_couronne_streets/cs_warehouse_yard--later.webp)
-
-<details><summary>Whole room</summary>
-
-![Warehouse exterior, whole room](../../previews/rooms/act2_couronne_streets__cs_warehouse_yard.webp)
-
-</details>
-
-<a id="act2-couronne-streets-cs-warehouse-loading"></a>
-
-## Warehouse — loading room
-
-Room `cs_warehouse_loading` · changed 1 Jan 2027
-
-On arrival
-
-![Warehouse — loading room, On arrival](../thumbs/act2_couronne_streets/cs_warehouse_loading.webp)
-
-<details><summary>Whole room</summary>
-
-![Warehouse — loading room, whole room](../../previews/rooms/act2_couronne_streets__cs_warehouse_loading.webp)
-
-</details>
-
-<a id="act2-couronne-streets-cs-warehouse-loading-encounter-cs-loading-guard"></a>
-
-### cs_loading_guard (couronne_guard)
-
-Encounter `cs_loading_guard` · changed 1 Jan 2027
-
-Encounter
-
-![cs_loading_guard (couronne_guard), Encounter](../thumbs/act2_couronne_streets/encounter--cs_loading_guard.webp)
-
-<a id="act2-couronne-streets-cs-warehouse-store"></a>
-
-## Warehouse — stockroom
-
-Room `cs_warehouse_store` · changed 1 Jan 2027
-
-On arrival
-
-![Warehouse — stockroom, On arrival](../thumbs/act2_couronne_streets/cs_warehouse_store.webp)
-
-<details><summary>Whole room</summary>
-
-![Warehouse — stockroom, whole room](../../previews/rooms/act2_couronne_streets__cs_warehouse_store.webp)
-
-</details>
-
-<a id="act2-couronne-streets-cs-warehouse-store-encounter-cs-stock-guard"></a>
-
-### cs_stock_guard (couronne_guard)
-
-Encounter `cs_stock_guard` · changed 1 Jan 2027
-
-Encounter
-
-![cs_stock_guard (couronne_guard), Encounter](../thumbs/act2_couronne_streets/encounter--cs_stock_guard.webp)
-
-<a id="act2-couronne-streets-cs-backstreets"></a>
-
-## Backstreets
-
-Room `cs_backstreets` · changed 1 Jan 2027
-
-On arrival
-
-![Backstreets, On arrival](../thumbs/act2_couronne_streets/cs_backstreets.webp)
-
-<details><summary>Whole room</summary>
-
-![Backstreets, whole room](../../previews/rooms/act2_couronne_streets__cs_backstreets.webp)
-
-</details>
-
-<a id="act2-couronne-streets-cs-backstreets-encounter-cs-robber-fight"></a>
-
-### cs_robber_fight (bandit)
-
-Encounter `cs_robber_fight` · changed 1 Jan 2027
-
-Encounter
-
-![cs_robber_fight (bandit), Encounter](../thumbs/act2_couronne_streets/encounter--cs_robber_fight.webp)
 
 <a id="act2-couronne-streets-cs-slums"></a>
 

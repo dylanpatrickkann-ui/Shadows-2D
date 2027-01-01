@@ -4,6 +4,78 @@
 
 **[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/50498068202/artifacts/17313353218)** (2.6 MB, until 18 Jan 2027)
 
+<a id="level5-the-study-air-train"></a>
+
+## Air-train, rear car
+
+Room `air_train` · changed 1 Jan 2027
+
+On arrival
+
+![Air-train, rear car, On arrival](../thumbs/level5_the_study/air_train.webp)
+
+<details><summary>Whole room</summary>
+
+![Air-train, rear car, whole room](../../previews/rooms/level5_the_study__air_train.webp)
+
+</details>
+
+<a id="level5-the-study-interview-room"></a>
+
+## Interview room
+
+Room `interview_room` · changed 1 Jan 2027
+
+On arrival
+
+![Interview room, On arrival](../thumbs/level5_the_study/interview_room.webp)
+
+<details><summary>Whole room</summary>
+
+![Interview room, whole room](../../previews/rooms/level5_the_study__interview_room.webp)
+
+</details>
+
+<a id="level5-the-study-research-lounge"></a>
+
+## Waiting lounge
+
+Room `research_lounge` · changed 1 Jan 2027
+
+On arrival
+
+![Waiting lounge, On arrival](../thumbs/level5_the_study/research_lounge.webp)
+
+Later state
+
+![Waiting lounge, Later state](../thumbs/level5_the_study/research_lounge--later.webp)
+
+<details><summary>Whole room</summary>
+
+![Waiting lounge, whole room](../../previews/rooms/level5_the_study__research_lounge.webp)
+
+</details>
+
+<a id="level5-the-study-group-testing"></a>
+
+## Group testing room
+
+Room `group_testing` · changed 1 Jan 2027
+
+On arrival
+
+![Group testing room, On arrival](../thumbs/level5_the_study/group_testing.webp)
+
+Later state
+
+![Group testing room, Later state](../thumbs/level5_the_study/group_testing--later.webp)
+
+<details><summary>Whole room</summary>
+
+![Group testing room, whole room](../../previews/rooms/level5_the_study__group_testing.webp)
+
+</details>
+
 <a id="level5-the-study-medical-plaza"></a>
 
 ## New Innsmouth Medical School plaza
@@ -17,22 +89,6 @@ On arrival
 <details><summary>Whole room</summary>
 
 ![New Innsmouth Medical School plaza, whole room](../../previews/rooms/level5_the_study__medical_plaza.webp)
-
-</details>
-
-<a id="level5-the-study-interview-room"></a>
-
-## Interview room
-
-Room `interview_room` · changed 17 Dec 2026
-
-On arrival
-
-![Interview room, On arrival](../thumbs/level5_the_study/interview_room.webp)
-
-<details><summary>Whole room</summary>
-
-![Interview room, whole room](../../previews/rooms/level5_the_study__interview_room.webp)
 
 </details>
 
@@ -56,46 +112,6 @@ Later state
 
 </details>
 
-<a id="level5-the-study-research-lounge"></a>
-
-## Waiting lounge
-
-Room `research_lounge` · changed 5 Dec 2026
-
-On arrival
-
-![Waiting lounge, On arrival](../thumbs/level5_the_study/research_lounge.webp)
-
-Later state
-
-![Waiting lounge, Later state](../thumbs/level5_the_study/research_lounge--later.webp)
-
-<details><summary>Whole room</summary>
-
-![Waiting lounge, whole room](../../previews/rooms/level5_the_study__research_lounge.webp)
-
-</details>
-
-<a id="level5-the-study-group-testing"></a>
-
-## Group testing room
-
-Room `group_testing` · changed 5 Dec 2026
-
-On arrival
-
-![Group testing room, On arrival](../thumbs/level5_the_study/group_testing.webp)
-
-Later state
-
-![Group testing room, Later state](../thumbs/level5_the_study/group_testing--later.webp)
-
-<details><summary>Whole room</summary>
-
-![Group testing room, whole room](../../previews/rooms/level5_the_study__group_testing.webp)
-
-</details>
-
 <a id="level5-the-study-research-lobby"></a>
 
 ## Research annex: reception
@@ -113,22 +129,6 @@ Later state
 <details><summary>Whole room</summary>
 
 ![Research annex: reception, whole room](../../previews/rooms/level5_the_study__research_lobby.webp)
-
-</details>
-
-<a id="level5-the-study-air-train"></a>
-
-## Air-train, rear car
-
-Room `air_train` · changed 29 Nov 2026
-
-On arrival
-
-![Air-train, rear car, On arrival](../thumbs/level5_the_study/air_train.webp)
-
-<details><summary>Whole room</summary>
-
-![Air-train, rear car, whole room](../../previews/rooms/level5_the_study__air_train.webp)
 
 </details>
 

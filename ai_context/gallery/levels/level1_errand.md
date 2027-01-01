@@ -2,7 +2,41 @@
 
 `level1_errand` · [← all levels](../README.md) · [scene notes](../../scenes/level1_errand.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53116323806/artifacts/18392896937)** (12.9 MB, until 31 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53122784128/artifacts/18395352923)** (12.9 MB, until 31 Jan 2027)
+
+<a id="level1-errand-diner"></a>
+
+## The diner
+
+Room `diner` · changed 1 Jan 2027
+
+On arrival
+
+![The diner, On arrival](../thumbs/level1_errand/diner.webp)
+
+<details><summary>Whole room</summary>
+
+![The diner, whole room](../../previews/rooms/level1_errand__diner.webp)
+
+</details>
+
+<a id="level1-errand-diner-cinematic-sunday-breakfast"></a>
+
+### Sunday breakfast with Dad
+
+Cinematic `sunday_breakfast` · changed 4 Dec 2026
+
+Cinematic 1/3
+
+![Sunday breakfast with Dad, Cinematic 1/3](../thumbs/level1_errand/cinematic--sunday_breakfast--1.webp)
+
+Cinematic 2/3
+
+![Sunday breakfast with Dad, Cinematic 2/3](../thumbs/level1_errand/cinematic--sunday_breakfast--2.webp)
+
+Cinematic 3/3
+
+![Sunday breakfast with Dad, Cinematic 3/3](../thumbs/level1_errand/cinematic--sunday_breakfast--3.webp)
 
 <a id="level1-errand-market-crossing"></a>
 
@@ -87,40 +121,6 @@ On arrival
 ![Market Row, whole room](../../previews/rooms/level1_errand__market_row.webp)
 
 </details>
-
-<a id="level1-errand-diner"></a>
-
-## The diner
-
-Room `diner` · changed 16 Dec 2026
-
-On arrival
-
-![The diner, On arrival](../thumbs/level1_errand/diner.webp)
-
-<details><summary>Whole room</summary>
-
-![The diner, whole room](../../previews/rooms/level1_errand__diner.webp)
-
-</details>
-
-<a id="level1-errand-diner-cinematic-sunday-breakfast"></a>
-
-### Sunday breakfast with Dad
-
-Cinematic `sunday_breakfast` · changed 4 Dec 2026
-
-Cinematic 1/3
-
-![Sunday breakfast with Dad, Cinematic 1/3](../thumbs/level1_errand/cinematic--sunday_breakfast--1.webp)
-
-Cinematic 2/3
-
-![Sunday breakfast with Dad, Cinematic 2/3](../thumbs/level1_errand/cinematic--sunday_breakfast--2.webp)
-
-Cinematic 3/3
-
-![Sunday breakfast with Dad, Cinematic 3/3](../thumbs/level1_errand/cinematic--sunday_breakfast--3.webp)
 
 <a id="level1-errand-steamworks-train"></a>
 
