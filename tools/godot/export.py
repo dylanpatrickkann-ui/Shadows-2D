@@ -70,14 +70,15 @@ def artwork(data):
 
 
 def plays(content):
-    """The recorded campaign, replayed on the masters the build will carry: a line, scene or room left out stops the export."""
+    """Check the real Guardian on the exported masters, then replay the whole archived Act I route with the old solo fight."""
+    subprocess.run([GODOT, "--headless", "--path", str(GD), "-s", "tests/guardian_support.gd", "--", str(ROOT), "--content", str(content)], check=True)
     out = OUT / "replay.json"
-    subprocess.run([GODOT, "--headless", "--path", str(GD), "-s", "tests/replay.gd", "--", str(ROOT), str(out), "act1", "--content", str(content)],
+    subprocess.run([GODOT, "--headless", "--path", str(GD), "-s", "tests/replay.gd", "--", str(ROOT), str(out), "act1", "--legacy-guardian", "--content", str(content)],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     r = json.loads(out.read_text(encoding="utf-8"))["act1"]
     if r.get("first"):
         raise SystemExit(f"the build's content does not play like the page: {json.dumps(r['first'], ensure_ascii=False)[:400]}")
-    print(f"the whole act plays on the build's content ({r['steps']} steps)")
+    print(f"the archived Act I route plays on the build's content ({r['steps']} steps, legacy Guardian projection); current Guardian verified separately")
 
 
 def main():

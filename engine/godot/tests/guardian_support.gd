@@ -146,9 +146,9 @@ func skip_scene(w) -> void:
 		tick(w)
 	w.press("inv", false)
 
-func check_bundle() -> void:
+func check_bundle(bundle := "res://data/content.json") -> void:
 	var c := Content.new()
-	if not c.load_bundle():
+	if not c.load_bundle(bundle):
 		ok("real Godot content bundle loads", false)
 		return
 	var w := World.new(c)
@@ -209,6 +209,8 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	check_support(args[0])
 	if not args.has("--unit-only"):
-		check_bundle()
+		var k := args.find("--content")
+		check_bundle(args[k + 1] if k >= 0 else "res://data/content.json")
 	print(JSON.stringify({"checks": checks, "bad": bad}))
 	quit(1 if not bad.is_empty() else 0)
+

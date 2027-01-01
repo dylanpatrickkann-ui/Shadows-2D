@@ -185,10 +185,11 @@ def main():
         p = result(OUT / "play.json")
         check(f"live {lv}", bool(p) and p["first"] is None and p["matched"] >= p["steps"] - 1 and not p["missing"], json.dumps(p))
     if a.build:
+        godot("guardian_support.gd", "--content", OUT / "export/content.json")
         (OUT / "play.json").unlink(missing_ok=True)
         godot("play.gd", OUT / "play.json", "--trace", "act1", "--files", OUT / "export/files.json", window=True, flags=("--fixed-fps", "30"))
         p = result(OUT / "play.json")
-        check("build files, whole act", bool(p) and p["first"] is None and p["matched"] >= p["steps"] - 1 and not p["missing"], json.dumps(p))
+        check("build files, archived whole act (legacy Guardian projection)", bool(p) and p["first"] is None and p["matched"] >= p["steps"] - 1 and not p["missing"], json.dumps(p))
     if a.strip:
         if not a.reuse_page_pictures:
             subprocess.run([sys.executable, str(ROOT / "tools/godot/oracle.py"), "strip"], check=True, stdout=subprocess.DEVNULL)
