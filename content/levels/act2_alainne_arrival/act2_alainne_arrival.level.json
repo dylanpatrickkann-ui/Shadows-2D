@@ -755,7 +755,34 @@
              }
             ]
            }
-          ]
+          ],
+          "disposition": {
+           "rules": {
+            "flight_committed": {
+             "order": 5,
+             "if": {
+              "var_gte": {
+               "flight_committed": 1
+              }
+             },
+             "is": "afraid"
+            }
+           }
+          },
+          "states": {
+           "flee": {
+            "on_enter": [
+             {
+              "set": {
+               "flight_committed": 1
+              }
+             }
+            ],
+            "move": {
+             "leave": true
+            }
+           }
+          }
          }
         }
        ]
@@ -803,7 +830,43 @@
              }
             ]
            }
-          ]
+          ],
+          "disposition": {
+           "rules": {
+            "flight_committed": {
+             "order": 5,
+             "if": {
+              "var_gte": {
+               "flight_committed": 1
+              }
+             },
+             "is": "afraid"
+            },
+            "startled": {
+             "if": {
+              "all": [
+               {
+                "player_within": 170
+               }
+              ]
+             }
+            }
+           }
+          },
+          "states": {
+           "flee": {
+            "on_enter": [
+             {
+              "set": {
+               "flight_committed": 1
+              }
+             }
+            ],
+            "move": {
+             "leave": true
+            }
+           }
+          }
          }
         }
        ]
@@ -851,7 +914,43 @@
              }
             ]
            }
-          ]
+          ],
+          "disposition": {
+           "rules": {
+            "flight_committed": {
+             "order": 5,
+             "if": {
+              "var_gte": {
+               "flight_committed": 1
+              }
+             },
+             "is": "afraid"
+            },
+            "startled": {
+             "if": {
+              "all": [
+               {
+                "player_within": 170
+               }
+              ]
+             }
+            }
+           }
+          },
+          "states": {
+           "flee": {
+            "on_enter": [
+             {
+              "set": {
+               "flight_committed": 1
+              }
+             }
+            ],
+            "move": {
+             "leave": true
+            }
+           }
+          }
          }
         }
        ]

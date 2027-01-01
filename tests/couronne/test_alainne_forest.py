@@ -106,6 +106,10 @@ class Forest(unittest.TestCase):
                 if s["enemy_type"] in ("deer","rabbit"):
                     self.assertEqual(len(found),1)
                     self.assertEqual(found[0]["id"], "raw_game_meat")
+                    self.assertEqual(s["ai"]["disposition"]["rules"]["flight_committed"]["is"], "afraid")
+                    self.assertEqual(s["ai"]["states"]["flee"]["on_enter"], [{"set":{"flight_committed":1}}])
+                    if s["enemy_type"] == "rabbit":
+                        self.assertEqual(s["ai"]["disposition"]["rules"]["startled"]["if"]["all"], [{"player_within":170}])
                     rewards.append(found[0]["reward"])
                 else:
                     self.assertFalse(found)

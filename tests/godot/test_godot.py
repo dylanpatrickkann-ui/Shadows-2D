@@ -58,6 +58,9 @@ def result(path):
 
 def tables():
     """What the running page registered (levels, sheets, casts, kits) against what tools/registry.py works out for Godot."""
+    # The committed Studio preview is rebuilt asynchronously on main; PR content can be newer.
+    # Compare the page built from the exact same masters as the Godot bundle, not a stale generated page.
+    subprocess.run([sys.executable, str(ROOT / "tools/build_prototype.py")], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable, str(ROOT / "tools/godot/oracle.py"), "tables"], check=True, stdout=subprocess.DEVNULL)
     sys.path.insert(0, str(ROOT / "tools"))
     import registry
@@ -133,6 +136,8 @@ def main():
     godot("audio.gd", OUT / "audio.json")
     g = result(OUT / "audio.json")
     check("sound", g.get("bad") == [] and g.get("checks", 0) > 80, f"{g.get('checks')} checks {g.get('bad') or ''}"[:600])
+
+    godot("forest_wildlife.gd", OUT / "forest_wildlife.json")
 
     godot("story.gd", OUT / "story.json")
     g = result(OUT / "story.json")
