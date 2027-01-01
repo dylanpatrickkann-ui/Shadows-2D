@@ -327,7 +327,171 @@ func act(id: String) -> void:
 	w.events.hook("ally", {"ally": id})
 
 
+# Encounter-local support, never party members. The data lives on the encounter and the timers
+# live on its runtime record, so retries, room changes and the story split cannot carry them forward.
+func support_spec(id: String) -> Variant:
+	if w.enc == null or w.enc["room"] != w.rk:
+		return null
+	for a in w.nn(w.enc["d"].get("support"), {}).get("actors", []):
+		if a["npc"] == id:
+			return a
+	return null
+
+
+func end_support(en: Dictionary, retry := false) -> void:
+	if not en["d"].get("support"):
+		return
+	for a in en["d"]["support"]["actors"]:
+		var n: E.Npc = w.npc(a["npc"])
+		if n == null:
+			continue
+		w.wardrobe.stop(n.id, "encounter_support")
+		n.walking = false
+		n.running = false
+		if retry:
+			n.x = w.jx(n.data["pos"]["x"])
+			n.z = w.jz(n.data["pos"]["y"])
+			n.face = 1 if n.data.get("facing") == "right" else -1
+	en["support_state"] = {}
+	tracers = tracers.filter(func(t): return not t.get("support"))
+
+
+func support_pose(id: String) -> Variant:
+	var a = support_spec(id)
+	if a == null:
+		return null
+	var S = w.enc.get("support_state", {}).get(id)
+	if S == null or S["pose_t"] <= 0:
+		return null
+	return S.get("pose")
+
+
+func _support_state(a: Dictionary) -> Dictionary:
+	var states: Dictionary = w.enc["support_state"]
+	if not states.has(a["npc"]):
+		states[a["npc"]] = {"cd": a.get("delay", 0.0), "guard_cd": 4.0, "pose_t": 0.0, "pose": null}
+	return states[a["npc"]]
+
+
+func _support_trace(n: E.Npc, x: float, z: float, h: float, col: String, width: float) -> void:
+	tracers.append({"x0": n.x + n.face * 12, "y0": w.sy(n.z, 40.0), "x1": x, "y1": w.sy(z, h),
+		"t": 0.22, "T": 0.22, "color": col, "width": width, "support": true})
+
+
+func _support_move(n: E.Npc, tx: float, tz: float, speed: float, dt: float) -> void:
+	tx = clampf(tx, w.FW, w.room.w - w.FW)
+	tz = clampf(tz, w.room.zr[0], w.room.zr[1])
+	var dx: float = tx - n.x
+	var dz: float = tz - n.z
+	var dist := sqrt(dx * dx + dz * dz)
+	n.walking = false
+	n.running = false
+	if dist < 5.0:
+		return
+	var step := minf(dist, speed * dt)
+	var nx := n.x + dx / dist * step
+	var nz := n.z + dz / dist * step
+	var old_x: float = n.x
+	var old_z: float = n.z
+	if w.blocker(nx, n.z, 0.0) == null:
+		n.x = nx
+	if w.blocker(n.x, nz, 0.0) == null:
+		n.z = nz
+	# A crate in the direct lane: try the other edge of the floor before giving up.
+	if absf(n.x - old_x) < 0.01 and absf(dx) > 5.0:
+		for edge in [w.room.zr[1], w.room.zr[0]]:
+			var slide := move_toward(n.z, float(edge), step)
+			if absf(slide - n.z) > 0.01 and w.blocker(n.x, slide, 0.0) == null:
+				n.z = slide
+				break
+	n.walking = absf(n.x - old_x) + absf(n.z - old_z) > 0.01
+	n.running = n.walking and speed > 150.0
+
+
+func _support_tick(dt: float) -> void:
+	var en = w.enc
+	if en == null or en["room"] != w.rk or not en["d"].get("support") or w.arts.freeze != null or w.p.hp <= 0 or w.cinema.cine != null:
+		return
+	var boss: E.Enemy = null
+	for e in en["mobs"]:
+		if e.boss != null and not e.dead and not e.yielded:
+			boss = e
+			break
+	if boss == null:
+		return
+	for a in en["d"]["support"]["actors"]:
+		var n: E.Npc = w.npc(a["npc"])
+		if n == null or not w.npcs_here().has(n):
+			continue
+		var S := _support_state(a)
+		S["cd"] -= dt
+		S["guard_cd"] -= dt
+		S["pose_t"] -= dt
+		var danger: bool = boss.ph in ["tell", "active"]
+		var side := -1 if n.x < boss.x else 1
+		var melee: bool = a["kind"] == "shadow"
+		var distance: float = w.jx(a["distance"] + (75 if melee and danger else 0))
+		var tx: float = boss.x + side * distance
+		# Stay on a playable side of the boss near either wall.
+		if tx < w.FW or tx > w.room.w - w.FW:
+			tx = boss.x - side * distance
+		var tz: float = boss.z + w.jx(a["lane"])
+		if S["pose_t"] <= 0:
+			_support_move(n, tx, tz, w.jx(a["speed"]), dt)
+		else:
+			n.walking = false
+			n.running = false
+		n.face = -1 if boss.x < n.x else 1
+		var far := sqrt((boss.x - n.x) ** 2 + (boss.z - n.z) ** 2)
+		if S["cd"] > 0 or S["pose_t"] > 0 or boss.invuln > 0 or not boss.aggro or far > w.jx(a["range"]) or (melee and danger):
+			continue
+		S["cd"] = a["cooldown"]
+		S["pose_t"] = 0.35
+		S["pose"] = a.get("pose")
+		n.walking = false
+		n.running = false
+		if a.get("action"):
+			w.wardrobe.act(n.id, a["action"], {"duration": 0.35}, "encounter_support")
+		# Support contributes damage without interrupting boss tells or farming the hero's on-kill effects.
+		var d: float = w.combat.damage(w.combat.attack_of(a["character"]), a["multiplier"], w.combat.enemy_stats(boss)["armor"], 0.0)
+		d = w.ailments.foe_takes(boss, d, "physical" if a["kind"] == "shot" else ("eldritch" if melee else "light"), true)
+		boss.hp -= d
+		boss.flash = 0.12
+		_support_trace(n, boss.x, boss.z, boss.y, a["color"], a["width"])
+		w.combat.sparks(boss.x, boss.z, boss.y, 6, a["color"])
+		if d > 0:
+			w.combat.pop(boss.x, boss.z, boss.y + 26, w.num(d), a["color"])
+		if boss.hp <= 0:
+			w.combat.kill(boss, false)
+			break
+
+
+## A nearby support caster can soften one blow, then must recover. This is light magick, not a Chain ward.
+func support_guard(e: E.Enemy, d: float) -> float:
+	if d <= 0 or w.enc == null or w.enc["room"] != w.rk or not w.enc["mobs"].has(e) or not w.enc["d"].get("support"):
+		return d
+	for a in w.enc["d"]["support"]["actors"]:
+		var G = a.get("guard")
+		if G == null:
+			continue
+		var n: E.Npc = w.npc(a["npc"])
+		if n == null or not w.npcs_here().has(n):
+			continue
+		var S := _support_state(a)
+		if S["guard_cd"] > 0 or sqrt((n.x - w.p.x) ** 2 + (n.z - w.p.z) ** 2) > w.jx(G["range"]):
+			continue
+		S["guard_cd"] = G["cooldown"]
+		S["pose_t"] = 0.5
+		S["pose"] = G.get("pose", a.get("pose"))
+		n.face = -1 if w.p.x < n.x else 1
+		_support_trace(n, w.p.x, w.p.z, w.p.y + 42, "#fff0ae", 7.0)
+		w.combat.pop(w.p.x, w.p.z, w.p.y + 80, "Ward", "#fff0ae")
+		return maxf(1.0, RB.jsround(d * G["multiplier"]))
+	return d
+
+
 func tick(dt: float) -> void:
+	_support_tick(dt)
 	for f in tracers:
 		f["t"] -= dt
 	tracers = tracers.filter(func(f): return f["t"] > 0)

@@ -118,7 +118,7 @@ func _trap(ci: Node2D, h: Dictionary) -> void:
 
 func front(ci: Node2D) -> void:
 	for f in w.company.tracers:
-		ci.draw_line(Vector2(f["x0"], f["y0"]), Vector2(f["x1"], f["y1"]), Color("#ffe9b0", f["t"] / f["T"]), 2.0, true)
+		ci.draw_line(Vector2(f["x0"], f["y0"]), Vector2(f["x1"], f["y1"]), Color(f.get("color", "#ffe9b0"), f["t"] / f["T"]), f.get("width", 2.0), true)
 	for q in w.nn(w.watchers.data().get("watchers"), []):
 		var o = w.watchers.who(q)
 		var st = w.watchers.watch.get(q["ref"])

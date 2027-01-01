@@ -313,7 +313,7 @@ func hurt_player(e: E.Enemy, mult: float, kind := "melee", src = null) -> void:
 	var F: Dictionary = w.ailments.foe_mods(e)
 	var ab: Array = w.arts.absorb(w.arts.mitigate(maxf(1.0, RB.jsround(damage(es["atk"], mult, w.stat["armor"], es["pierce"]) * M["damage_in"] * (M["eldritch_in"] * F["eldritch_out"] if es["eldritch"] else 1.0) * F["damage_out"]
 		* (1.0 if es["eldritch"] else F["physical_out"])))))
-	var d: float = ab[0]
+	var d: float = w.company.support_guard(e, ab[0])
 	p.hp -= d
 	w.foresight.struck(e)
 	if hit_status:
@@ -368,6 +368,7 @@ func knocked_out() -> void:
 			en["trig"]["fired"] = false
 			en["trig"]["inside"] = false
 			en["trig"]["cd_t"] = 0.0          # an early defeat must not leave the place that starts the fight asleep
+		w.company.end_support(en, true)
 		w.enc = null
 		if not errand and en["d"].get("reset_effects"):
 			w.run_effects(en["d"]["reset_effects"])
@@ -397,7 +398,7 @@ func start_encounter(id: String, trig) -> void:
 			return
 		if not w.encounters.can_start(en["d"], w.rk):
 			return
-		en.merge({"active": true, "trig": trig, "room": w.rk, "mobs": [], "wave_mobs": {}, "spawned": {}, "idx": 0, "t": 0.0, "rfired": {}, "rt": 0.0, "threat": 0.0, "overrun": false, "how": ""}, true)
+		en.merge({"active": true, "trig": trig, "room": w.rk, "mobs": [], "wave_mobs": {}, "spawned": {}, "idx": 0, "t": 0.0, "rfired": {}, "rt": 0.0, "threat": 0.0, "overrun": false, "how": "", "support_state": {}}, true)
 		var waves: Array = en["d"]["waves"]
 		for i in waves.size():
 			if not waves[i].get("when") and not waves[i].get("manual"):
@@ -425,6 +426,10 @@ func _spawn_wave(en: Dictionary, wi: int) -> void:
 		e.sz = e.z
 		e.x1 = w.room.w - 30
 		init_enemy(e, s)
+		var support = en["d"].get("support")
+		if support and e.boss != null:
+			e.max_hp = RB.jsround(e.max_hp * support.get("hp_mult", 1.0))
+			e.hp = e.max_hp
 		e.mortal = en["d"].get("to_the_death") == true
 		if e.ai != null:
 			if not en["d"].get("ambient"):
@@ -496,6 +501,7 @@ func update_encounter() -> void:
 	if w.objectives.tick(en):
 		return
 	if en["mobs"].all(func(e): return e.dead and e.dead_t > w.nn(look(e).get("clear_after"), 1.0)) and not _enc_pending(en):
+		w.company.end_support(en)
 		w.enc = null
 		en["active"] = false
 		if en["d"].get("persistence"):

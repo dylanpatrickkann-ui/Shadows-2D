@@ -138,6 +138,7 @@ def main():
     check("sound", g.get("bad") == [] and g.get("checks", 0) > 80, f"{g.get('checks')} checks {g.get('bad') or ''}"[:600])
 
     godot("forest_wildlife.gd", OUT / "forest_wildlife.json")
+    godot("guardian_support.gd", OUT / "guardian_support.json")
 
     godot("story.gd", OUT / "story.json")
     g = result(OUT / "story.json")

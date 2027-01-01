@@ -6,7 +6,7 @@
 
 A **follower** is a story NPC who walks after the controlled character: Rose in the Act II prelude (2.08, Alainne),
 escorts, guided walks. A follower is **not** a party member: never controllable, no combat statistics, never in
-`S.party`, never in the party menu, and it does not fight. Runtime `engine/shared/followfx.js` (pure steering and
+`S.party`, never in the party menu, and it does not fight by default. A level may explicitly author temporary combat support for existing room NPCs using an encounter's Godot-only `support` block (see content-format.md); this is not a persistent follower or controllable party slot. Runtime `engine/shared/followfx.js` (pure steering and
 bookkeeping); the engine owns the NPC object (existing drawing, animation, talk, cinematic actor code).
 
 ## Effects (`follower`)

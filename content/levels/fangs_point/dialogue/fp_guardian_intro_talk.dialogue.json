@@ -1,0 +1,105 @@
+{
+  "format": "shadows2d.dialogue/1",
+  "id": "fp_guardian_intro_talk",
+  "title": "Fang's Point: subject retrieval",
+  "speakers": {
+    "guardian": {
+      "name": "Guardian",
+      "portrait": false
+    },
+    "alex": {
+      "name": "Alex",
+      "character": "alex"
+    },
+    "evan": {
+      "name": "Evan",
+      "character": "evan"
+    },
+    "rose": {
+      "name": "Rose",
+      "character": "rose"
+    },
+    "sophetia": {
+      "name": "Sophetia",
+      "character": "sophetia"
+    }
+  },
+  "entry": [
+    {
+      "node": "halt"
+    }
+  ],
+  "nodes": {
+    "halt": {
+      "speaker": "guardian",
+      "lines": [
+        "Halt. Subjects C-49 and B-52 identified."
+      ],
+      "next": "alex"
+    },
+    "alex": {
+      "speaker": "alex",
+      "lines": [
+        "Oh, you've gotta be fucking kidding me."
+      ],
+      "next": "return"
+    },
+    "return": {
+      "speaker": "guardian",
+      "lines": [
+        "You are required to return to the medical facility. Do not resist."
+      ],
+      "next": "roseq"
+    },
+    "roseq": {
+      "speaker": "evan",
+      "lines": [
+        "Rose?"
+      ],
+      "next": "protect"
+    },
+    "protect": {
+      "speaker": "rose",
+      "lines": [
+        "Stay behind me."
+      ],
+      "next": "stand_clear"
+    },
+    "stand_clear": {
+      "speaker": "guardian",
+      "lines": [
+        "Unauthorized personnel. Stand clear of the subjects."
+      ],
+      "next": "evan"
+    },
+    "evan": {
+      "speaker": "evan",
+      "lines": [
+        "We're not going back there."
+      ],
+      "next": "alex2"
+    },
+    "alex2": {
+      "speaker": "alex",
+      "lines": [
+        "Damn right we're not."
+      ],
+      "next": "ready"
+    },
+    "ready": {
+      "speaker": "sophetia",
+      "lines": [
+        "Evan, use your magick. We'll help you."
+      ],
+      "next": "protocol"
+    },
+    "protocol": {
+      "speaker": "guardian",
+      "lines": [
+        "Compliance denied. Initiating retrieval protocol."
+      ],
+      "next": "@end"
+    }
+  },
+  "notes": "Original adaptation dialogue: the checkpoint identifies the subjects escaped from the hospital. Alex is C-49; Evan is B-52. Do not imply any later power unlock."
+}

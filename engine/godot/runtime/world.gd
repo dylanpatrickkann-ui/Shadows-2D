@@ -1351,7 +1351,7 @@ func _place_followers() -> void:
 func _followers(dt: float) -> void:
 	for n in npcs_here():
 		var F = n.follow
-		if F == null:
+		if F == null or company.support_spec(n.id) != null:
 			continue
 		var gp := jx(nn(F.get("gap"), 24.0))
 		var post = F.get("hold") if enc != null else null
