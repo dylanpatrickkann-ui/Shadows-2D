@@ -17,8 +17,9 @@ import stream_bench as SB  # noqa: E402
 
 B = json.loads((HERE / "budgets.json").read_text(encoding="utf-8"))
 HTML = Path(sys.argv[sys.argv.index("--html") + 1]) if "--html" in sys.argv else SB.ROOT / "engine/prototype/index.html"   # another build, e.g. an older one
+# canvases are counted after a garbage collection (stream_bench.py "measured"): without one the figure held garbage and moved by 100 MB from run to run
 TOUR = """(async()=>{const L=LEVELS[%s];HERO=L.hero||(L.party||[HERO])[0];begin(%s);BENCH.quiet();await BENCH.settle();const o={peak:0,canvases:0,rooms:0};
- for(const k of Object.keys(ROOMS)){enter(k);BENCH.quiet();await BENCH.settle();for(let i=0;i<4;i++)BENCH.frame();await BENCH.sleep(120);o.rooms++;o.peak=Math.max(o.peak,AM.decoded());o.canvases=Math.max(o.canvases,window.__canvases().bytes)}
+ for(const k of Object.keys(ROOMS)){enter(k);BENCH.quiet();await BENCH.settle();for(let i=0;i<4;i++)BENCH.frame();await BENCH.sleep(120);o.rooms++;o.peak=Math.max(o.peak,AM.decoded());for(let i=0;i<2;i++){gc();await BENCH.sleep(30)}o.canvases=Math.max(o.canvases,window.__canvases().bytes)}
  return{...o,late:[...AM.late],missing:[...AM.missing.keys()]}})()"""
 LOOP = """(async()=>{HERO='evan';begin('fangs');BENCH.quiet();await BENCH.settle();saveGame();for(const k of['fp_checkpoint','fp_service_corridor','fp_lower_dock']){enter(k);BENCH.quiet();await BENCH.settle();for(let i=0;i<6;i++)BENCH.frame()}
  await BENCH.cinematic('cine_fp_wrench_throw',12);for(let j=0;j<3;j++){loadGame();BENCH.quiet();await BENCH.settle();for(let i=0;i<4;i++)BENCH.frame()}
