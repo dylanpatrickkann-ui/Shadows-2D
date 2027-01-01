@@ -6,6 +6,26 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint) · Checkpoint**  
+Room · 1 Jan 2027
+
+[![Checkpoint](thumbs/fangs_point/fp_checkpoint.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint)
+
+**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint-cinematic-cine-fp-guardian-intro) · Fang's Point: retrieval protocol**  
+Cinematic · 1 Jan 2027
+
+[![Fang's Point: retrieval protocol](thumbs/fangs_point/cinematic--cine_fp_guardian_intro--1.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint-cinematic-cine-fp-guardian-intro)
+
+**[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint-encounter-fp-guardian) · fp_guardian (guardian)**  
+Encounter · 1 Jan 2027
+
+[![fp_guardian (guardian)](thumbs/fangs_point/encounter--fp_guardian.webp)](levels/fangs_point.md#fangs-point-fp-checkpoint-encounter-fp-guardian)
+
+**[Fang's Point](levels/fangs_point.md#fangs-point-fp-lower-dock) · Lower dock**  
+Room · 1 Jan 2027
+
+[![Lower dock](thumbs/fangs_point/fp_lower_dock.webp)](levels/fangs_point.md#fangs-point-fp-lower-dock)
+
 **[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-forest-den-encounter-av-forest-lion-enc) · av_forest_lion_enc (mountain_lion)**  
 Encounter · 1 Jan 2027
 
@@ -46,28 +66,9 @@ Room · 1 Jan 2027
 
 [![The skatepark](thumbs/act2_alex_cell/ac_skatepark.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-skatepark)
 
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-ward) · Huxley Medical Center**  
-Room · 1 Jan 2027
-
-[![Huxley Medical Center](thumbs/act2_alex_cell/ac_ward.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-ward)
-
-**[Couronne](levels/act2_couronne_streets.md#act2-couronne-streets-cs-backstreets-encounter-cs-robber-fight) · cs_robber_fight (bandit)**  
-Encounter · 1 Jan 2027
-
-[![cs_robber_fight (bandit)](thumbs/act2_couronne_streets/encounter--cs_robber_fight.webp)](levels/act2_couronne_streets.md#act2-couronne-streets-cs-backstreets-encounter-cs-robber-fight)
-
-**[Couronne](levels/act2_couronne_streets.md#act2-couronne-streets-cs-warehouse-loading) · Warehouse — loading room**  
-Room · 1 Jan 2027
-
-[![Warehouse — loading room](thumbs/act2_couronne_streets/cs_warehouse_loading.webp)](levels/act2_couronne_streets.md#act2-couronne-streets-cs-warehouse-loading)
-
-**[Couronne](levels/act2_couronne_streets.md#act2-couronne-streets-cs-warehouse-loading-encounter-cs-loading-guard) · cs_loading_guard (couronne_guard)**  
-Encounter · 1 Jan 2027
-
-[![cs_loading_guard (couronne_guard)](thumbs/act2_couronne_streets/encounter--cs_loading_guard.webp)](levels/act2_couronne_streets.md#act2-couronne-streets-cs-warehouse-loading-encounter-cs-loading-guard)
-
 ## Levels
 
+- **[Fang's Point](levels/fangs_point.md)** · 1 Jan 2027<br>9 rooms, 15 cinematics, 1 encounter
 - **[Haven: Skyway Bar](levels/skyway_bar.md)** · 1 Jan 2027<br>1 room, 1 cinematic
 - **[Haven: Maintenance room](levels/maintenance_room.md)** · 1 Jan 2027<br>1 room, 12 cinematics
 - **[Level 5: The Study](levels/level5_the_study.md)** · 1 Jan 2027<br>8 rooms
@@ -104,7 +105,6 @@ Encounter · 1 Jan 2027
 - **[Opening](levels/opening.md)** · 27 Dec 2026<br>13 rooms, 13 cinematics
 - **[The crossroads](levels/act2_crossroads.md)** · 26 Dec 2026<br>1 room
 - **[Level 3: Pomni Park](levels/level3_arkham_park.md)** · 26 Dec 2026<br>5 rooms
-- **[Fang's Point](levels/fangs_point.md)** · 26 Dec 2026<br>9 rooms, 14 cinematics, 1 encounter
 - **[Haven: the lift and Uncle Pai's](levels/emera_lift_restaurant.md)** · 25 Dec 2026<br>2 rooms, 4 cinematics
 - **[Haven: mining-drone bay](levels/emera_drone_bay.md)** · 25 Dec 2026<br>1 room
 - **[Level 6: Infiltration](levels/level6_infiltration.md)** · 21 Dec 2026<br>10 rooms

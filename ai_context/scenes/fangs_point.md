@@ -79,6 +79,7 @@ Cinematic rooms (extra, decoded only while shown): `fp_exterior` +2.2 MB, `fp_fl
 |---|---|---|---|---|
 | `fp_dock_talk` | 2 | 3 | evan, xeras |  |
 | `fp_fall_talk` | 2 | 2 | evan, sophetia |  |
+| `fp_guardian_intro_talk` | 10 | 10 | alex, evan, guardian, rose, sophetia |  |
 | `fp_gunship_talk` | 3 | 4 | sophetia, xeras |  |
 | `fp_hostage_talk` | 5 | 6 | evan, sophetia |  |
 | `fp_knob_talk` | 1 | 1 | sophetia |  |
@@ -90,7 +91,7 @@ Cinematic rooms (extra, decoded only while shown): `fp_exterior` +2.2 MB, `fp_fl
 
 ## Characters (packs in `ai_context/characters/`)
 
-`alex`, `alex_companion`, `emera`, `evan`, `evan_companion`, `haven_mech_soldier`, `rose`, `sadem`, `sophetia`, `xeras`
+`alex`, `alex_companion`, `emera`, `evan`, `evan_companion`, `guardian`, `haven_mech_soldier`, `rose`, `sadem`, `sophetia`, `xeras`
 
 ## Retrieval
 

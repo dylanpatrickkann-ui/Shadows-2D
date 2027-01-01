@@ -2,13 +2,13 @@
 
 `fangs_point` · [← all levels](../README.md) · [scene notes](../../scenes/fangs_point.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53122784128/artifacts/18394688908)** (17.7 MB, until 31 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53168776428/artifacts/18413373522)** (18.8 MB, until 31 Jan 2027)
 
 <a id="fangs-point-fp-skyport"></a>
 
 ## Skyport concourse
 
-Room `fp_skyport` · changed 26 Dec 2026
+Room `fp_skyport` · changed 1 Jan 2027
 
 On arrival
 
@@ -24,7 +24,7 @@ On arrival
 
 ## Checkpoint
 
-Room `fp_checkpoint` · changed 26 Dec 2026
+Room `fp_checkpoint` · changed 1 Jan 2027
 
 On arrival
 
@@ -44,11 +44,29 @@ Later state
 
 ### fp_guardian (guardian)
 
-Encounter `fp_guardian` · changed 26 Dec 2026
+Encounter `fp_guardian` · changed 1 Jan 2027
 
 Encounter
 
 ![fp_guardian (guardian), Encounter](../thumbs/fangs_point/encounter--fp_guardian.webp)
+
+<a id="fangs-point-fp-checkpoint-cinematic-cine-fp-guardian-intro"></a>
+
+### Fang's Point: retrieval protocol
+
+Cinematic `cine_fp_guardian_intro` · changed 1 Jan 2027
+
+Cinematic 1/3
+
+![Fang's Point: retrieval protocol, Cinematic 1/3](../thumbs/fangs_point/cinematic--cine_fp_guardian_intro--1.webp)
+
+Cinematic 2/3
+
+![Fang's Point: retrieval protocol, Cinematic 2/3](../thumbs/fangs_point/cinematic--cine_fp_guardian_intro--2.webp)
+
+Cinematic 3/3
+
+![Fang's Point: retrieval protocol, Cinematic 3/3](../thumbs/fangs_point/cinematic--cine_fp_guardian_intro--3.webp)
 
 <a id="fangs-point-fp-checkpoint-cinematic-cine-fp-split"></a>
 
@@ -68,37 +86,11 @@ Cinematic 3/3
 
 ![Fang's Point: Xeras and the split, Cinematic 3/3](../thumbs/fangs_point/cinematic--cine_fp_split--3.webp)
 
-<a id="fangs-point-fp-floor-overhead"></a>
-
-## Checkpoint floor, from above
-
-Room `fp_floor_overhead` · changed 26 Dec 2026
-
-<details><summary>Whole room</summary>
-
-![Checkpoint floor, from above, whole room](../../previews/rooms/fangs_point__fp_floor_overhead.webp)
-
-</details>
-
-<a id="fangs-point-fp-floor-overhead-cinematic-cine-fp-floor-cut"></a>
-
-### Fang's Point: the cut floor from above
-
-Cinematic `cine_fp_floor_cut` · changed 26 Dec 2026
-
-Cinematic 1/2
-
-![Fang's Point: the cut floor from above, Cinematic 1/2](../thumbs/fangs_point/cinematic--cine_fp_floor_cut--1.webp)
-
-Cinematic 2/2
-
-![Fang's Point: the cut floor from above, Cinematic 2/2](../thumbs/fangs_point/cinematic--cine_fp_floor_cut--2.webp)
-
 <a id="fangs-point-fp-service-corridor"></a>
 
 ## Service corridor
 
-Room `fp_service_corridor` · changed 26 Dec 2026
+Room `fp_service_corridor` · changed 1 Jan 2027
 
 On arrival
 
@@ -146,7 +138,7 @@ Cinematic 2/2
 
 ## Lower dock
 
-Room `fp_lower_dock` · changed 26 Dec 2026
+Room `fp_lower_dock` · changed 1 Jan 2027
 
 On arrival
 
@@ -252,7 +244,7 @@ Cinematic 3/3
 
 ## Observation corridor
 
-Room `fp_observation` · changed 26 Dec 2026
+Room `fp_observation` · changed 1 Jan 2027
 
 On arrival
 
@@ -308,7 +300,7 @@ Cinematic 3/3
 
 ## Fang's Point, from outside
 
-Room `fp_exterior` · changed 26 Dec 2026
+Room `fp_exterior` · changed 1 Jan 2027
 
 <details><summary>Whole room</summary>
 
@@ -334,7 +326,7 @@ Cinematic 2/2
 
 ## Open sky
 
-Room `fp_open_sky` · changed 26 Dec 2026
+Room `fp_open_sky` · changed 1 Jan 2027
 
 <details><summary>Whole room</summary>
 
@@ -364,7 +356,7 @@ Cinematic 3/3
 
 ## The sea
 
-Room `fp_open_sea` · changed 26 Dec 2026
+Room `fp_open_sea` · changed 1 Jan 2027
 
 <details><summary>Whole room</summary>
 
@@ -389,3 +381,29 @@ Cinematic 2/3
 Cinematic 3/3
 
 ![The Blue Rose: the sea, Cinematic 3/3](../thumbs/fangs_point/cinematic--cine_fp_splashdown--3.webp)
+
+<a id="fangs-point-fp-floor-overhead"></a>
+
+## Checkpoint floor, from above
+
+Room `fp_floor_overhead` · changed 26 Dec 2026
+
+<details><summary>Whole room</summary>
+
+![Checkpoint floor, from above, whole room](../../previews/rooms/fangs_point__fp_floor_overhead.webp)
+
+</details>
+
+<a id="fangs-point-fp-floor-overhead-cinematic-cine-fp-floor-cut"></a>
+
+### Fang's Point: the cut floor from above
+
+Cinematic `cine_fp_floor_cut` · changed 26 Dec 2026
+
+Cinematic 1/2
+
+![Fang's Point: the cut floor from above, Cinematic 1/2](../thumbs/fangs_point/cinematic--cine_fp_floor_cut--1.webp)
+
+Cinematic 2/2
+
+![Fang's Point: the cut floor from above, Cinematic 2/2](../thumbs/fangs_point/cinematic--cine_fp_floor_cut--2.webp)

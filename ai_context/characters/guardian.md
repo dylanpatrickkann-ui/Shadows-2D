@@ -2,7 +2,7 @@
 
 Kind: art_only · master: `None`
 
-Levels: — · spoken lines: 0
+Levels: fangs_point · spoken lines: 4
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/guardian.webp`
 
@@ -19,6 +19,11 @@ Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/g
 | record | outfit / package | status | frame / runtime | visual debt |
 |---|---|---|---|---|
 | guardian_hd__guardian_hd__guardian |  / art package guardian_hd: guardian_hd | library | — / — | 0 |
+
+
+## Dialogue
+
+`fp_guardian_intro_talk`
 
 
 ## Retrieval
