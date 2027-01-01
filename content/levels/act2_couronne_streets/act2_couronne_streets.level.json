@@ -1083,6 +1083,35 @@
    ],
    "triggers": [
     {
+     "id": "drug_study_talk",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1010,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "flag": "act2_cs_arrived"
+       },
+       {
+        "not_flag": "act2_cs_exp_drug_study"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_drug_study"
+      },
+      {
+       "start_dialogue": "a2d_cs_exp_drug_study"
+      }
+     ]
+    },
+    {
      "id": "culture",
      "area": {
       "x": 465,

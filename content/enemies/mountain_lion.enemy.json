@@ -1,0 +1,117 @@
+{
+ "id": "mountain_lion",
+ "name": "Mountain lion",
+ "family": "beast",
+ "bestiary_family": "Ordinary hostile wildlife",
+ "eldritch": false,
+ "status": "draft",
+ "look": "PLACEHOLDER (code-drawn). Ordinary solitary feline; approved bestiary entry mountain_lion.",
+ "stats": {
+  "hp": 88,
+  "attack": 12,
+  "armor": 2,
+  "pierce": 0,
+  "move_speed": 1
+ },
+ "flies": false,
+ "behaviour": {
+  "summary": "Stalks, pounces, swipes, and flees when badly hurt.",
+  "weak_to": [],
+  "resists": []
+ },
+ "ai": {
+  "use": [
+   "melee_brawler"
+  ],
+  "disposition": {
+   "default": "hostile",
+   "rules": {
+    "wounded": {
+     "order": 10,
+     "if": {
+      "hp_below": 0.25
+     },
+     "is": "afraid"
+    }
+   },
+   "states": {
+    "afraid": "flee"
+   }
+  },
+  "states": {
+   "close_in": {
+    "move": {
+     "type": "approach",
+     "range": 85,
+     "speed": 108
+    },
+    "anim": "walk"
+   },
+   "flee": {
+    "move": {
+     "type": "flee",
+     "speed": 220,
+     "leave": true
+    },
+    "anim": "run"
+   },
+   "staggered": {
+    "move": {
+     "type": "hold"
+    },
+    "anim": "stagger",
+    "y": 24,
+    "then": [
+     {
+      "if": {
+       "disposition": "afraid"
+      },
+      "to": "flee"
+     },
+     {
+      "to": "close_in"
+     }
+    ]
+   }
+  },
+  "attacks": {
+   "jab": {
+    "tell": {
+     "anim": "crouch"
+    },
+    "active": {
+     "anim": "swipe"
+    }
+   },
+   "lunge": {
+    "tell": {
+     "anim": "crouch"
+    },
+    "active": {
+     "anim": "pounce"
+    }
+   }
+  }
+ },
+ "render": {
+  "kind": "beast",
+  "color": "#a88b67",
+  "accent": "#d1bf97",
+  "w": 57,
+  "h": 37,
+  "death": "collapse"
+ },
+ "rewards": {
+  "marks": 0,
+  "items": [],
+  "xp": 0
+ },
+ "sprites": {
+  "atlas": "code",
+  "frames": [],
+  "todo": [
+   "sheet: stalk, run, pounce, claw, retreat"
+  ]
+ },
+ "_notes": "Approved bestiary species, first greybox implementation. Reuses existing melee movement and attacks; all balance and code-drawn art provisional."
+}

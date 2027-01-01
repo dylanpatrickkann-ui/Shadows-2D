@@ -270,7 +270,7 @@
       "w": 12,
       "h": 90
      },
-     "to_room": "av_village",
+     "to_room": "av_forest_trail",
      "to_spawn": "from_edge",
      "locked_if": {
       "objective": {
@@ -294,6 +294,877 @@
     "sources": [],
     "notes": "DRAFT. The approved picture has its own light; this only seats the people in it."
    }
+  },
+  {
+   "id": "av_forest_trail",
+   "name": "Forest trail",
+   "size": {
+    "w": 900,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 334,
+    "walk_top": 226
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#23312c"
+   },
+   "disabled": [
+    "board"
+   ],
+   "spawns": {
+    "start": {
+     "x": 52,
+     "y": 280
+    },
+    "from_edge": {
+     "x": 48,
+     "y": 280
+    },
+    "from_village": {
+     "x": 850,
+     "y": 280
+    },
+    "from_glade": {
+     "x": 675,
+     "y": 283
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#23312c",
+      "stripe": "#192923"
+     },
+     "pos": {
+      "x": 0,
+      "y": 226
+     },
+     "size": {
+      "w": 900,
+      "h": 226
+     },
+     "notes": "Greybox woodland/rock silhouette; new art pending"
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#192823",
+      "stripe": "#192823"
+     },
+     "pos": {
+      "x": 90,
+      "y": 226
+     },
+     "size": {
+      "w": 40,
+      "h": 170
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#17251d",
+      "stripe": "#17251d"
+     },
+     "pos": {
+      "x": 310,
+      "y": 226
+     },
+     "size": {
+      "w": 35,
+      "h": 208
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#192823",
+      "stripe": "#192823"
+     },
+     "pos": {
+      "x": 520,
+      "y": 226
+     },
+     "size": {
+      "w": 58,
+      "h": 196
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#17251d",
+      "stripe": "#17251d"
+     },
+     "pos": {
+      "x": 780,
+      "y": 226
+     },
+     "size": {
+      "w": 40,
+      "h": 210
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#6c7352",
+      "stripe": "#49563e"
+     },
+     "pos": {
+      "x": 646,
+      "y": 226
+     },
+     "size": {
+      "w": 58,
+      "h": 94
+     },
+     "notes": "Greybox trail opening; labelled Game trail exit at its base."
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#40493b"
+     },
+     "notes": "Greybox path; open left and right escape lanes"
+    }
+   ],
+   "lighting": {
+    "ambient": "#a3b7be",
+    "influence": {
+     "background": 0,
+     "characters": 0.65,
+     "props": 0.65,
+     "foreground": 0
+    },
+    "sources": []
+   },
+   "notes": "Required short northbound trail. Rose's existing cross-room follower carries through; direct village route stays open. Canid scene runs on first approach, then optional hunting turnoff.",
+   "encounters": [
+    {
+     "id": "av_forest_wolf_enc",
+     "ambient": true,
+     "lock_room": false,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "av_forest_wolf",
+         "enemy_type": "wolf",
+         "pos": {
+          "x": 365,
+          "y": 279
+         },
+         "ai": {
+          "vars": {
+           "follower": 1
+          },
+          "add_reactions": [
+           {
+            "on": "fled",
+            "once": true,
+            "do": [
+             {
+              "set_flag": "act2_av_forest_wolf_gone"
+             }
+            ]
+           },
+           {
+            "on": "death",
+            "once": true,
+            "do": [
+             {
+              "set_flag": "act2_av_forest_wolf_gone"
+             }
+            ]
+           }
+          ],
+          "stagger": {
+           "resume": "flee"
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "Ambient wildlife; no route is gated by killing it."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "spawn_av_forest_wolf_enc",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 900,
+      "h": 108
+     },
+     "once": true,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_av_forest_wolf_gone"
+     },
+     "effects": [
+      {
+       "start_encounter": "av_forest_wolf_enc"
+      }
+     ]
+    },
+    {
+     "id": "wolf_first_contact",
+     "area": {
+      "x": 160,
+      "y": 226,
+      "w": 440,
+      "h": 108
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "not_flag": "act2_av_forest_wolf_met"
+       },
+       {
+        "not_flag": "act2_av_forest_wolf_gone"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_av_forest_wolf_met"
+      },
+      {
+       "start_dialogue": "a2d_av_forest_wolf"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_village",
+     "kind": "edge",
+     "area": {
+      "x": 888,
+      "y": 226,
+      "w": 12,
+      "h": 108
+     },
+     "to_room": "av_village",
+     "to_spawn": "from_edge"
+    },
+    {
+     "id": "to_edge",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 12,
+      "h": 108
+     },
+     "to_room": "av_edge",
+     "to_spawn": "from_village"
+    },
+    {
+     "id": "to_glade",
+     "kind": "door",
+     "area": {
+      "x": 648,
+      "y": 226,
+      "w": 54,
+      "h": 40
+     },
+     "to_room": "av_forest_glade",
+     "to_spawn": "from_trail",
+     "label": "Game trail"
+    }
+   ]
+  },
+  {
+   "id": "av_forest_glade",
+   "name": "Woodland glade",
+   "size": {
+    "w": 950,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 334,
+    "walk_top": 226
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#304035"
+   },
+   "disabled": [
+    "board"
+   ],
+   "spawns": {
+    "start": {
+     "x": 46,
+     "y": 278
+    },
+    "from_trail": {
+     "x": 46,
+     "y": 278
+    },
+    "from_den": {
+     "x": 900,
+     "y": 281
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#304035",
+      "stripe": "#22372a"
+     },
+     "pos": {
+      "x": 0,
+      "y": 226
+     },
+     "size": {
+      "w": 950,
+      "h": 226
+     },
+     "notes": "Greybox woodland/rock silhouette; new art pending"
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#233429",
+      "stripe": "#233429"
+     },
+     "pos": {
+      "x": 100,
+      "y": 226
+     },
+     "size": {
+      "w": 32,
+      "h": 188
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#263b2d",
+      "stripe": "#263b2d"
+     },
+     "pos": {
+      "x": 435,
+      "y": 226
+     },
+     "size": {
+      "w": 45,
+      "h": 215
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#233429",
+      "stripe": "#233429"
+     },
+     "pos": {
+      "x": 820,
+      "y": 226
+     },
+     "size": {
+      "w": 60,
+      "h": 182
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#535b3e"
+     },
+     "notes": "Greybox path; open left and right escape lanes"
+    }
+   ],
+   "lighting": {
+    "ambient": "#afc0a0",
+    "influence": {
+     "background": 0,
+     "characters": 0.65,
+     "props": 0.65,
+     "foreground": 0
+    },
+    "sources": []
+   },
+   "notes": "Optional hunting clearing; nothing hostile. Three individually tracked prey, open lanes to both edges; a successful kill gives raw game meat, an escape does not.",
+   "encounters": [
+    {
+     "id": "av_forest_deer_enc",
+     "ambient": true,
+     "lock_room": false,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "av_forest_deer",
+         "enemy_type": "deer",
+         "pos": {
+          "x": 410,
+          "y": 276
+         },
+         "ai": {
+          "add_reactions": [
+           {
+            "on": "fled",
+            "once": true,
+            "do": [
+             {
+              "set_flag": "act2_av_forest_deer_gone"
+             }
+            ]
+           },
+           {
+            "on": "death",
+            "once": true,
+            "do": [
+             {
+              "give_item": {
+               "id": "raw_game_meat",
+               "reward": "alainne_forest_deer_gone"
+              }
+             },
+             {
+              "set_flag": "act2_av_forest_deer_gone"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "Ambient wildlife; no route is gated by killing it."
+    },
+    {
+     "id": "av_forest_rabbit_a_enc",
+     "ambient": true,
+     "lock_room": false,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "av_forest_rabbit_a",
+         "enemy_type": "rabbit",
+         "pos": {
+          "x": 615,
+          "y": 300
+         },
+         "ai": {
+          "add_reactions": [
+           {
+            "on": "fled",
+            "once": true,
+            "do": [
+             {
+              "set_flag": "act2_av_forest_rabbit_a_gone"
+             }
+            ]
+           },
+           {
+            "on": "death",
+            "once": true,
+            "do": [
+             {
+              "give_item": {
+               "id": "raw_game_meat",
+               "reward": "alainne_forest_rabbit_a_gone"
+              }
+             },
+             {
+              "set_flag": "act2_av_forest_rabbit_a_gone"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "Ambient wildlife; no route is gated by killing it."
+    },
+    {
+     "id": "av_forest_rabbit_b_enc",
+     "ambient": true,
+     "lock_room": false,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "av_forest_rabbit_b",
+         "enemy_type": "rabbit",
+         "pos": {
+          "x": 805,
+          "y": 251
+         },
+         "ai": {
+          "add_reactions": [
+           {
+            "on": "fled",
+            "once": true,
+            "do": [
+             {
+              "set_flag": "act2_av_forest_rabbit_b_gone"
+             }
+            ]
+           },
+           {
+            "on": "death",
+            "once": true,
+            "do": [
+             {
+              "give_item": {
+               "id": "raw_game_meat",
+               "reward": "alainne_forest_rabbit_b_gone"
+              }
+             },
+             {
+              "set_flag": "act2_av_forest_rabbit_b_gone"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "Ambient wildlife; no route is gated by killing it."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "spawn_av_forest_deer_enc",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 950,
+      "h": 108
+     },
+     "once": true,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_av_forest_deer_gone"
+     },
+     "effects": [
+      {
+       "start_encounter": "av_forest_deer_enc"
+      }
+     ]
+    },
+    {
+     "id": "spawn_av_forest_rabbit_a_enc",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 950,
+      "h": 108
+     },
+     "once": true,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_av_forest_rabbit_a_gone"
+     },
+     "effects": [
+      {
+       "start_encounter": "av_forest_rabbit_a_enc"
+      }
+     ]
+    },
+    {
+     "id": "spawn_av_forest_rabbit_b_enc",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 950,
+      "h": 108
+     },
+     "once": true,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_av_forest_rabbit_b_gone"
+     },
+     "effects": [
+      {
+       "start_encounter": "av_forest_rabbit_b_enc"
+      }
+     ]
+    },
+    {
+     "id": "hunting_note",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 950,
+      "h": 108
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_av_forest_hunt_talk"
+     },
+     "effects": [
+      {
+       "set_flag": "act2_av_forest_hunt_talk"
+      },
+      {
+       "start_dialogue": "a2d_av_forest_hunt"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_trail",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 12,
+      "h": 108
+     },
+     "to_room": "av_forest_trail",
+     "to_spawn": "from_glade"
+    },
+    {
+     "id": "to_den",
+     "kind": "edge",
+     "area": {
+      "x": 938,
+      "y": 226,
+      "w": 12,
+      "h": 108
+     },
+     "to_room": "av_forest_den",
+     "to_spawn": "from_glade"
+    }
+   ]
+  },
+  {
+   "id": "av_forest_den",
+   "name": "Rocky den",
+   "size": {
+    "w": 720,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 334,
+    "walk_top": 226
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#282d2a"
+   },
+   "disabled": [
+    "board"
+   ],
+   "spawns": {
+    "start": {
+     "x": 46,
+     "y": 279
+    },
+    "from_glade": {
+     "x": 46,
+     "y": 279
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#282d2a",
+      "stripe": "#1d211f"
+     },
+     "pos": {
+      "x": 0,
+      "y": 226
+     },
+     "size": {
+      "w": 720,
+      "h": 226
+     },
+     "notes": "Greybox woodland/rock silhouette; new art pending"
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#171c1b",
+      "stripe": "#171c1b"
+     },
+     "pos": {
+      "x": 160,
+      "y": 226
+     },
+     "size": {
+      "w": 160,
+      "h": 195
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#141917",
+      "stripe": "#141917"
+     },
+     "pos": {
+      "x": 395,
+      "y": 226
+     },
+     "size": {
+      "w": 145,
+      "h": 225
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#171c1b",
+      "stripe": "#171c1b"
+     },
+     "pos": {
+      "x": 602,
+      "y": 226
+     },
+     "size": {
+      "w": 105,
+      "h": 195
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#494743"
+     },
+     "notes": "Greybox path; open left and right escape lanes"
+    }
+   ],
+   "lighting": {
+    "ambient": "#9da9a5",
+    "influence": {
+     "background": 0,
+     "characters": 0.65,
+     "props": 0.65,
+     "foreground": 0
+    },
+    "sources": []
+   },
+   "notes": "Optional predator den; one ordinary mountain lion actively stalks Alex. Open return; no forced kill and no human, construct, or Mist foe. Cave wall is only an art placeholder.",
+   "encounters": [
+    {
+     "id": "av_forest_lion_enc",
+     "ambient": true,
+     "lock_room": false,
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "av_forest_lion",
+         "enemy_type": "mountain_lion",
+         "pos": {
+          "x": 520,
+          "y": 276
+         },
+         "ai": {
+          "add_reactions": [
+           {
+            "on": "fled",
+            "once": true,
+            "do": [
+             {
+              "set_flag": "act2_av_forest_lion_gone"
+             }
+            ]
+           },
+           {
+            "on": "death",
+            "once": true,
+            "do": [
+             {
+              "set_flag": "act2_av_forest_lion_gone"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "notes": "Ambient wildlife; no route is gated by killing it."
+    }
+   ],
+   "triggers": [
+    {
+     "id": "spawn_av_forest_lion_enc",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 720,
+      "h": 108
+     },
+     "once": true,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_av_forest_lion_gone"
+     },
+     "effects": [
+      {
+       "start_encounter": "av_forest_lion_enc"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_glade",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 226,
+      "w": 12,
+      "h": 108
+     },
+     "to_room": "av_forest_glade",
+     "to_spawn": "from_den"
+    }
+   ]
   },
   {
    "id": "av_village",
@@ -454,7 +1325,7 @@
       "w": 12,
       "h": 94
      },
-     "to_room": "av_edge",
+     "to_room": "av_forest_trail",
      "to_spawn": "from_village"
     },
     {
@@ -959,5 +1830,5 @@
    }
   }
  ],
- "notes": "Hand-owned since 2026-12-29. The manuscript's Avinci is Alainne. The novel's order is kept; conspicuousness stays a line of Rose's and a place to sit, not a mechanic (open decision)."
+ "notes": "Hand-owned since 2026-12-29. The manuscript's Avinci is Alainne. The novel's order is kept; conspicuousness stays a line of Rose's and a place to sit, not a mechanic (open decision). Author-approved exploratory forest detour (2027-01-01); original scripted arrival/tavern sequence and disabled inputs remain unchanged outside forest rooms."
 }
