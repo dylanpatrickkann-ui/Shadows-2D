@@ -57,12 +57,16 @@
    },
    "spawns": {
     "start": {
-     "x": 53.0,
+     "x": 53,
      "y": 288.4
     },
     "from_docks": {
      "x": 1014.4,
      "y": 288.4
+    },
+    "from_square": {
+     "x": 870,
+     "y": 290
     }
    },
    "style": {
@@ -78,7 +82,7 @@
      "id": "cs_gate_set_16",
      "sprite": "imp_set_barrel_cart",
      "pos": {
-      "x": 651.0,
+      "x": 651,
       "y": 248.4
      },
      "solid": false
@@ -97,7 +101,7 @@
      "sprite": "imp_set_handcart",
      "pos": {
       "x": 976.5,
-      "y": 250.0
+      "y": 250
      },
      "solid": false
     }
@@ -109,7 +113,7 @@
      "name": "Emera",
      "pos": {
       "x": 224.1,
-      "y": 282.0
+      "y": 282
      },
      "facing": "right",
      "anim": "idle"
@@ -123,7 +127,8 @@
       "y": 272.4
      },
      "facing": "right",
-     "anim": "idle"
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_pilgrim_road"
     },
     {
      "id": "cs_pilgrim_b",
@@ -134,7 +139,8 @@
       "y": 293.2
      },
      "facing": "right",
-     "anim": "idle"
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_pilgrim_clothes"
     },
     {
      "id": "cs_pilgrim_c",
@@ -145,7 +151,8 @@
       "y": 269.2
      },
      "facing": "right",
-     "anim": "idle"
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_pilgrim_season"
     },
     {
      "id": "cs_pilgrim_d",
@@ -156,7 +163,8 @@
       "y": 272.4
      },
      "facing": "right",
-     "anim": "idle"
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_pilgrim_road"
     },
     {
      "id": "cs_pilgrim_e",
@@ -167,16 +175,17 @@
       "y": 288.4
      },
      "facing": "right",
-     "anim": "idle"
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_pilgrim_clothes"
     }
    ],
    "triggers": [
     {
      "id": "arrival",
      "area": {
-      "x": 0.0,
+      "x": 83,
       "y": 237.2,
-      "w": 1059.8,
+      "w": 976.8,
       "h": 83.2
      },
      "once": false,
@@ -187,6 +196,35 @@
      "effects": [
       {
        "cinematic": "cine_a2_cs_arrival"
+      }
+     ]
+    },
+    {
+     "id": "chain_intro",
+     "area": {
+      "x": 210,
+      "y": 242,
+      "w": 220,
+      "h": 78
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "not_flag": "act2_cs_exp_chain_intro"
+       },
+       {
+        "flag": "act2_cs_arrived"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_chain_intro"
+      },
+      {
+       "start_dialogue": "a2d_cs_exp_gate_chain"
       }
      ]
     }
@@ -203,6 +241,19 @@
      },
      "to_room": "cs_docks",
      "to_spawn": "from_gate"
+    },
+    {
+     "id": "to_square",
+     "kind": "door",
+     "area": {
+      "x": 844,
+      "y": 242,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_square",
+     "to_spawn": "from_gate",
+     "label": "Pilgrim square"
     }
    ],
    "notes": "2.11. COU-01, approved 2026-12-30: 0.716 engine px a board px, doors a little over 7 ft; the houses stand at y 240.",
@@ -298,6 +349,855 @@
    }
   },
   {
+   "id": "cs_square",
+   "name": "Pilgrim square",
+   "size": {
+    "w": 970,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 236
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 290
+    },
+    "from_gate": {
+     "x": 80,
+     "y": 284
+    },
+    "from_market": {
+     "x": 860,
+     "y": 284
+    },
+    "from_temple": {
+     "x": 360,
+     "y": 284
+    },
+    "from_residential": {
+     "x": 620,
+     "y": 284
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#777170",
+      "stripe": "#6c6664"
+     },
+     "pos": {
+      "x": 0,
+      "y": 236
+     },
+     "size": {
+      "w": 970,
+      "h": 236
+     },
+     "notes": "Couronne greybox frontage"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#666061"
+     },
+     "notes": "Greybox walking surface"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_square_door_gate",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 80,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_square_door_market",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 860,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_square_door_temple",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 360,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_square_door_residential",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 620,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_square_bench",
+     "sprite": "imp_set_stone_bench",
+     "pos": {
+      "x": 460,
+      "y": 248
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_square_handcart",
+     "sprite": "imp_set_handcart",
+     "pos": {
+      "x": 520,
+      "y": 249
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_square_pedlar",
+     "character": "civ_ostet_06",
+     "name": "Pedlar",
+     "pos": {
+      "x": 225,
+      "y": 286
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_pedlar"
+    },
+    {
+     "id": "cs_square_pilgrim",
+     "character": "pilgrim_b",
+     "name": "Pilgrim",
+     "pos": {
+      "x": 745,
+      "y": 287
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_square_pilgrim"
+    }
+   ],
+   "triggers": [],
+   "exits": [
+    {
+     "id": "to_gate",
+     "kind": "door",
+     "area": {
+      "x": 54,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_gate",
+     "to_spawn": "from_square",
+     "label": "City gate"
+    },
+    {
+     "id": "to_market",
+     "kind": "door",
+     "area": {
+      "x": 834,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_market",
+     "to_spawn": "from_square",
+     "label": "Market lane"
+    },
+    {
+     "id": "to_temple",
+     "kind": "door",
+     "area": {
+      "x": 334,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_temple",
+     "to_spawn": "from_square",
+     "label": "Church of the Chain"
+    },
+    {
+     "id": "to_residential",
+     "kind": "door",
+     "area": {
+      "x": 594,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_residential",
+     "to_spawn": "from_square",
+     "label": "Residential street"
+    }
+   ],
+   "notes": "Couronne exploration greybox; art after layout approval."
+  },
+  {
+   "id": "cs_market",
+   "name": "Market lane",
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 236
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 290
+    },
+    "from_square": {
+     "x": 90,
+     "y": 284
+    },
+    "from_residential": {
+     "x": 570,
+     "y": 284
+    },
+    "from_docks": {
+     "x": 880,
+     "y": 284
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#777170",
+      "stripe": "#6c6664"
+     },
+     "pos": {
+      "x": 0,
+      "y": 236
+     },
+     "size": {
+      "w": 1000,
+      "h": 236
+     },
+     "notes": "Couronne greybox frontage"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#666061"
+     },
+     "notes": "Greybox walking surface"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_market_door_square",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 90,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_market_door_residential",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 570,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_market_door_docks",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 880,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_market_stocks",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 265,
+      "y": 248
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_market_sacks",
+     "sprite": "imp_store_sack_tied",
+     "pos": {
+      "x": 360,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_market_handcart",
+     "sprite": "imp_set_barrel_cart",
+     "pos": {
+      "x": 745,
+      "y": 248
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_market_merchant",
+     "character": "civ_ostet_07",
+     "name": "Supply merchant",
+     "pos": {
+      "x": 310,
+      "y": 290
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_shop"
+    },
+    {
+     "id": "cs_market_weaver",
+     "character": "civ_ostet_02",
+     "name": "Cloth merchant",
+     "pos": {
+      "x": 705,
+      "y": 286
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_weaver"
+    }
+   ],
+   "triggers": [],
+   "exits": [
+    {
+     "id": "to_square",
+     "kind": "door",
+     "area": {
+      "x": 64,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_square",
+     "to_spawn": "from_market",
+     "label": "Pilgrim square"
+    },
+    {
+     "id": "to_residential",
+     "kind": "door",
+     "area": {
+      "x": 544,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_residential",
+     "to_spawn": "from_market",
+     "label": "Residential street"
+    },
+    {
+     "id": "to_docks",
+     "kind": "door",
+     "area": {
+      "x": 854,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_docks",
+     "to_spawn": "from_market",
+     "label": "Harbor"
+    }
+   ],
+   "notes": "Couronne exploration greybox; art after layout approval."
+  },
+  {
+   "id": "cs_temple",
+   "name": "Church of the Chain",
+   "size": {
+    "w": 620,
+    "h": 360
+   },
+   "floor": {
+    "top": 196,
+    "bottom": 320,
+    "walk_top": 212
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1.8,
+    "outside_fill": "#0d0c10",
+    "bounds": {
+     "x": 0,
+     "y": -23,
+     "w": 620,
+     "h": 360
+    }
+   },
+   "style": {
+    "d": "painted",
+    "grid": [
+     1,
+     2
+    ]
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 282
+    },
+    "from_square": {
+     "x": 70,
+     "y": 260
+    }
+   },
+   "background": [],
+   "props": [
+    {
+     "id": "cs_temple_lectern",
+     "sprite": "imp_set_scholarly_lectern",
+     "pos": {
+      "x": 520,
+      "y": 232
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_temple_holy_chain",
+     "sprite": "placeholder",
+     "pos": {
+      "x": 275,
+      "y": 229
+     },
+     "solid": false,
+     "label": "The Chain",
+     "notes": "Greybox sacred Chain marker, not Emera's levitator bracelet."
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_temple_pastor",
+     "character": "couronne_pastor",
+     "name": "Pastor",
+     "pos": {
+      "x": 345,
+      "y": 254
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_pastor"
+    },
+    {
+     "id": "cs_temple_gretta",
+     "character": "gretta",
+     "name": "Gretta",
+     "pos": {
+      "x": 490,
+      "y": 256
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_gretta"
+    },
+    {
+     "id": "cs_temple_worshipper",
+     "character": "civ_ardenne_06",
+     "name": "Worshipper",
+     "pos": {
+      "x": 135,
+      "y": 254
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_worshipper"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "chain_near",
+     "area": {
+      "x": 210,
+      "y": 212,
+      "w": 112,
+      "h": 108
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "not_flag": "act2_cs_exp_chain_near"
+       },
+       {
+        "flag": "act2_cs_arrived"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_chain_near"
+      },
+      {
+       "start_dialogue": "a2d_cs_exp_nausea"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_square",
+     "kind": "door",
+     "area": {
+      "x": 44,
+      "y": 212,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_square",
+     "to_spawn": "from_temple",
+     "label": "Pilgrim square"
+    }
+   ],
+   "notes": "Same painted church as ac_church; greybox interaction positions.",
+   "painted": {
+    "image": "art/source/act2_prelude_2026_12_30/originals/church/chu-02.png",
+    "top": -23,
+    "height": 360,
+    "smooth": true
+   },
+   "lighting": {
+    "ambient": "#d8cdbb",
+    "influence": {
+     "background": 0,
+     "characters": 0.6,
+     "props": 0.7,
+     "foreground": 0
+    },
+    "sources": [],
+    "notes": "DRAFT. Warm daylight of the plate."
+   }
+  },
+  {
+   "id": "cs_residential",
+   "name": "Residential street",
+   "size": {
+    "w": 1010,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 236
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 290
+    },
+    "from_square": {
+     "x": 140,
+     "y": 284
+    },
+    "from_market": {
+     "x": 400,
+     "y": 284
+    },
+    "from_warehouse_yard": {
+     "x": 870,
+     "y": 284
+    },
+    "from_slums": {
+     "x": 650,
+     "y": 284
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     2
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#777170",
+      "stripe": "#6c6664"
+     },
+     "pos": {
+      "x": 0,
+      "y": 236
+     },
+     "size": {
+      "w": 1010,
+      "h": 236
+     },
+     "notes": "Couronne greybox frontage"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#666061"
+     },
+     "notes": "Greybox walking surface"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_residential_door_square",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 140,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_residential_door_market",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 400,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_residential_door_warehouse_yard",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 870,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_residential_door_slums",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 650,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_residential_bench",
+     "sprite": "imp_set_stone_bench",
+     "pos": {
+      "x": 250,
+      "y": 249
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_residential_cart",
+     "sprite": "imp_set_handcart",
+     "pos": {
+      "x": 510,
+      "y": 250
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_residential_farmer",
+     "character": "civ_ostet_05",
+     "name": "Woman",
+     "pos": {
+      "x": 285,
+      "y": 291
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_farmer"
+    },
+    {
+     "id": "cs_residential_resident",
+     "character": "civ_ostet_01",
+     "name": "Resident",
+     "pos": {
+      "x": 775,
+      "y": 285
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_resident"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "drug_study_talk",
+     "area": {
+      "x": 0,
+      "y": 236,
+      "w": 1010,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "flag": "act2_cs_arrived"
+       },
+       {
+        "not_flag": "act2_cs_exp_drug_study"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_drug_study"
+      },
+      {
+       "start_dialogue": "a2d_cs_exp_drug_study"
+      }
+     ]
+    },
+    {
+     "id": "culture",
+     "area": {
+      "x": 465,
+      "y": 236,
+      "w": 120,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "not_flag": "act2_cs_exp_city_culture"
+       },
+       {
+        "flag": "act2_cs_arrived"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_city_culture"
+      },
+      {
+       "start_dialogue": "a2d_cs_exp_culture"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_square",
+     "kind": "door",
+     "area": {
+      "x": 114,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_square",
+     "to_spawn": "from_residential",
+     "label": "Pilgrim square"
+    },
+    {
+     "id": "to_market",
+     "kind": "door",
+     "area": {
+      "x": 374,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_market",
+     "to_spawn": "from_residential",
+     "label": "Market lane"
+    },
+    {
+     "id": "to_warehouse_yard",
+     "kind": "door",
+     "area": {
+      "x": 844,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_warehouse_yard",
+     "to_spawn": "from_residential",
+     "label": "Warehouse yard"
+    },
+    {
+     "id": "to_slums",
+     "kind": "door",
+     "area": {
+      "x": 624,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_slums",
+     "to_spawn": "from_residential",
+     "label": "Poor quarter"
+    }
+   ],
+   "notes": "Couronne exploration greybox; art after layout approval."
+  },
+  {
    "id": "cs_docks",
    "name": "Couronne docks",
    "size": {
@@ -322,7 +1222,7 @@
    },
    "spawns": {
     "start": {
-     "x": 53.0,
+     "x": 53,
      "y": 288.4
     },
     "from_gate": {
@@ -332,6 +1232,18 @@
     "from_alley": {
      "x": 243.8,
      "y": 272.4
+    },
+    "from_market": {
+     "x": 940,
+     "y": 290
+    },
+    "from_warehouse_yard": {
+     "x": 345,
+     "y": 290
+    },
+    "from_backstreets": {
+     "x": 1000,
+     "y": 290
     }
    },
    "style": {
@@ -365,7 +1277,7 @@
      "id": "cs_docks_set_3",
      "sprite": "tsd_cleat",
      "pos": {
-      "x": 757.0,
+      "x": 757,
       "y": 248.4
      },
      "solid": false
@@ -410,7 +1322,7 @@
      "id": "cs_docks_set_8",
      "sprite": "imp_set_fish_group",
      "pos": {
-      "x": 545.0,
+      "x": 545,
       "y": 253.2
      },
      "solid": false
@@ -438,7 +1350,7 @@
      "sprite": "imp_store_barrel_closed",
      "pos": {
       "x": 878.1,
-      "y": 250.0
+      "y": 250
      },
      "solid": false
     },
@@ -465,7 +1377,7 @@
      "sprite": "tsd_anchor",
      "pos": {
       "x": 855.4,
-      "y": 250.0
+      "y": 250
      },
      "solid": false
     }
@@ -477,7 +1389,7 @@
      "name": "Sailor",
      "pos": {
       "x": 702.5,
-      "y": 282.0
+      "y": 282
      },
      "facing": "left",
      "anim": "idle"
@@ -505,7 +1417,8 @@
       "y": 262.8
      },
      "facing": "right",
-     "anim": "idle"
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_docker_a"
     },
     {
      "id": "cs_docker_b",
@@ -516,17 +1429,18 @@
       "y": 267.6
      },
      "facing": "left",
-     "anim": "idle"
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_docker_b"
     }
    ],
    "triggers": [
     {
      "id": "docks",
      "area": {
-      "x": 0.0,
-      "y": 237.2,
-      "w": 1059.8,
-      "h": 83.2
+      "x": 75,
+      "y": 242,
+      "w": 910,
+      "h": 78
      },
      "once": false,
      "until_ready": true,
@@ -557,9 +1471,9 @@
      "id": "passage",
      "area": {
       "x": 605.6,
-      "y": 258.0,
+      "y": 258,
       "w": 60.6,
-      "h": 48.0
+      "h": 48
      },
      "on": "interact",
      "once": false,
@@ -600,7 +1514,7 @@
       "x": 128.7,
       "y": 248.4,
       "w": 68.1,
-      "h": 64.0
+      "h": 64
      },
      "on": "interact",
      "once": false,
@@ -653,7 +1567,7 @@
      "id": "to_alley",
      "kind": "door",
      "area": {
-      "x": 221.0,
+      "x": 221,
       "y": 237.2,
       "w": 45.4,
       "h": 19.2
@@ -668,7 +1582,46 @@
       }
      },
      "locked_bark": "Not without the bracelet.",
-     "label": "Into the streets"
+     "label": "Lane toward the landward gate"
+    },
+    {
+     "id": "to_market",
+     "kind": "door",
+     "area": {
+      "x": 914,
+      "y": 242,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_market",
+     "to_spawn": "from_docks",
+     "label": "Market lane"
+    },
+    {
+     "id": "to_warehouse_yard",
+     "kind": "door",
+     "area": {
+      "x": 319,
+      "y": 242,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_warehouse_yard",
+     "to_spawn": "from_docks",
+     "label": "Warehouse yard"
+    },
+    {
+     "id": "to_backstreets",
+     "kind": "door",
+     "area": {
+      "x": 974,
+      "y": 242,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_backstreets",
+     "to_spawn": "from_docks",
+     "label": "Backstreets"
     }
    ],
    "notes": "2.11. COU-03, approved 2026-12-30: 0.716 engine px a board px; the houses stand at y 238.",
@@ -740,6 +1693,1205 @@
    }
   },
   {
+   "id": "cs_warehouse_yard",
+   "name": "Warehouse exterior",
+   "size": {
+    "w": 1020,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 236
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 290
+    },
+    "from_residential": {
+     "x": 80,
+     "y": 284
+    },
+    "from_docks": {
+     "x": 880,
+     "y": 284
+    },
+    "from_backstreets": {
+     "x": 270,
+     "y": 284
+    },
+    "from_warehouse_loading": {
+     "x": 720,
+     "y": 284
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     2
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#777170",
+      "stripe": "#6c6664"
+     },
+     "pos": {
+      "x": 0,
+      "y": 236
+     },
+     "size": {
+      "w": 1020,
+      "h": 236
+     },
+     "notes": "Couronne greybox frontage"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#666061"
+     },
+     "notes": "Greybox walking surface"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_warehouse_yard_door_residential",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 80,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_warehouse_yard_door_docks",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 880,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_warehouse_yard_door_backstreets",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 270,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_warehouse_yard_door_warehouse_loading",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 720,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_warehouse_yard_cargo",
+     "sprite": "imp_set_cargo_pallet",
+     "pos": {
+      "x": 345,
+      "y": 249
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_warehouse_yard_latch",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 478,
+      "y": 256
+     },
+     "solid": false,
+     "label": "Loose loading hatch catch",
+     "tags": [
+      "telekinesis"
+     ],
+     "if": {
+      "not_flag": "act2_cs_exp_warehouse_unlocked"
+     },
+     "telekinesis": {
+      "activate": true,
+      "effects": [
+       {
+        "set_flag": "act2_cs_exp_warehouse_unlocked"
+       },
+       {
+        "bark": {
+         "speaker": "emera",
+         "text": "Nice. You pulled the catch loose."
+        }
+       },
+       {
+        "checkpoint": true
+       }
+      ]
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_warehouse_yard_laborer",
+     "character": "civ_calais_03",
+     "name": "Laborer",
+     "pos": {
+      "x": 175,
+      "y": 285
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_yard_worker"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "inspect_hatch",
+     "area": {
+      "x": 520,
+      "y": 242,
+      "w": 76,
+      "h": 72
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_cs_exp_warehouse_unlocked"
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_warehouse_unlocked"
+      },
+      {
+       "start_dialogue": "a2d_cs_exp_warehouse_entry"
+      }
+     ],
+     "on": "interact",
+     "label": "Search the loading hatch"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_residential",
+     "kind": "door",
+     "area": {
+      "x": 54,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_residential",
+     "to_spawn": "from_warehouse_yard",
+     "label": "Residential street"
+    },
+    {
+     "id": "to_docks",
+     "kind": "door",
+     "area": {
+      "x": 854,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_docks",
+     "to_spawn": "from_warehouse_yard",
+     "label": "Harbor"
+    },
+    {
+     "id": "to_backstreets",
+     "kind": "door",
+     "area": {
+      "x": 244,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_backstreets",
+     "to_spawn": "from_warehouse_yard",
+     "label": "Backstreets"
+    },
+    {
+     "id": "to_warehouse_loading",
+     "kind": "door",
+     "area": {
+      "x": 694,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_warehouse_loading",
+     "to_spawn": "from_warehouse_yard",
+     "label": "Warehouse loading door",
+     "locked_if": {
+      "not_flag": "act2_cs_exp_warehouse_unlocked"
+     },
+     "locked_bark": "The loading door is latched. Look for another way inside."
+    }
+   ],
+   "notes": "Couronne exploration greybox; art after layout approval."
+  },
+  {
+   "id": "cs_warehouse_loading",
+   "name": "Warehouse — loading room",
+   "size": {
+    "w": 720,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 236
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 290
+    },
+    "from_warehouse_yard": {
+     "x": 85,
+     "y": 284
+    },
+    "from_warehouse_store": {
+     "x": 630,
+     "y": 284
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     2
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#5b514b",
+      "stripe": "#4b413c"
+     },
+     "pos": {
+      "x": 0,
+      "y": 236
+     },
+     "size": {
+      "w": 720,
+      "h": 236
+     },
+     "notes": "Couronne greybox frontage"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6b5c4c"
+     },
+     "notes": "Greybox walking surface"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_warehouse_loading_door_warehouse_yard",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 85,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_warehouse_loading_door_warehouse_store",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 630,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_warehouse_loading_loot_crates",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 440,
+      "y": 246
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_warehouse_loading_pallet",
+     "sprite": "imp_set_cargo_pallet",
+     "pos": {
+      "x": 260,
+      "y": 250
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [],
+   "triggers": [
+    {
+     "id": "guard_approach",
+     "area": {
+      "x": 130,
+      "y": 236,
+      "w": 545,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_cs_exp_loading_clear"
+     },
+     "effects": [
+      {
+       "start_encounter": "cs_loading_guard"
+      }
+     ]
+    },
+    {
+     "id": "loot",
+     "area": {
+      "x": 406,
+      "y": 244,
+      "w": 90,
+      "h": 77
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "flag": "act2_cs_exp_loading_clear"
+       },
+       {
+        "not_flag": "act2_cs_exp_loading_loot"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_loading_loot"
+      },
+      {
+       "give_item": "linen_bandage"
+      },
+      {
+       "give_item": "hemp_rope"
+      },
+      {
+       "bark": {
+        "speaker": "emera",
+        "text": "Bandages and rope. Might come in handy."
+       }
+      },
+      {
+       "checkpoint": true
+      }
+     ],
+     "on": "interact",
+     "label": "Search the cargo"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_warehouse_yard",
+     "kind": "door",
+     "area": {
+      "x": 59,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_warehouse_yard",
+     "to_spawn": "from_warehouse_loading",
+     "label": "Warehouse yard"
+    },
+    {
+     "id": "to_warehouse_store",
+     "kind": "door",
+     "area": {
+      "x": 604,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_warehouse_store",
+     "to_spawn": "from_warehouse_loading",
+     "label": "Stockroom",
+     "locked_if": {
+      "not_flag": "act2_cs_exp_loading_clear"
+     },
+     "locked_bark": "Not while the guard is standing."
+    }
+   ],
+   "notes": "Couronne exploration greybox; art after layout approval.",
+   "encounters": [
+    {
+     "id": "cs_loading_guard",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "cs_loading_guard_guard",
+         "enemy_type": "couronne_guard",
+         "pos": {
+          "x": 510,
+          "y": 290
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "act2_cs_exp_loading_clear"
+      },
+      {
+       "checkpoint": true
+      }
+     ],
+     "notes": "Existing City guard archetype; no stat changes."
+    }
+   ]
+  },
+  {
+   "id": "cs_warehouse_store",
+   "name": "Warehouse — stockroom",
+   "size": {
+    "w": 740,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 236
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 290
+    },
+    "from_warehouse_loading": {
+     "x": 80,
+     "y": 284
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     5,
+     2
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#5b514b",
+      "stripe": "#4b413c"
+     },
+     "pos": {
+      "x": 0,
+      "y": 236
+     },
+     "size": {
+      "w": 740,
+      "h": 236
+     },
+     "notes": "Couronne greybox frontage"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#6b5c4c"
+     },
+     "notes": "Greybox walking surface"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_warehouse_store_door_warehouse_loading",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 80,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_warehouse_store_loot_crate",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 570,
+      "y": 247
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_warehouse_store_sacks",
+     "sprite": "imp_store_sack_tied",
+     "pos": {
+      "x": 330,
+      "y": 248
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [],
+   "triggers": [
+    {
+     "id": "guard_approach",
+     "area": {
+      "x": 130,
+      "y": 236,
+      "w": 565,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_cs_exp_stock_clear"
+     },
+     "effects": [
+      {
+       "start_encounter": "cs_stock_guard"
+      }
+     ]
+    },
+    {
+     "id": "loot",
+     "area": {
+      "x": 535,
+      "y": 244,
+      "w": 90,
+      "h": 77
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "flag": "act2_cs_exp_stock_clear"
+       },
+       {
+        "not_flag": "act2_cs_exp_stock_loot"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_stock_loot"
+      },
+      {
+       "give_item": "travel_bread"
+      },
+      {
+       "add_marks": 4
+      },
+      {
+       "bark": {
+        "speaker": "evan",
+        "text": "Some bread. And a few coins."
+       }
+      },
+      {
+       "checkpoint": true
+      }
+     ],
+     "on": "interact",
+     "label": "Search the stockroom"
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_warehouse_loading",
+     "kind": "door",
+     "area": {
+      "x": 54,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_warehouse_loading",
+     "to_spawn": "from_warehouse_store",
+     "label": "Loading room"
+    }
+   ],
+   "notes": "Couronne exploration greybox; art after layout approval.",
+   "encounters": [
+    {
+     "id": "cs_stock_guard",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "cs_stock_guard_guard",
+         "enemy_type": "couronne_guard",
+         "pos": {
+          "x": 510,
+          "y": 290
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "act2_cs_exp_stock_clear"
+      },
+      {
+       "checkpoint": true
+      }
+     ],
+     "notes": "Existing City guard archetype; no stat changes."
+    }
+   ]
+  },
+  {
+   "id": "cs_backstreets",
+   "name": "Backstreets",
+   "size": {
+    "w": 990,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 236
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 290
+    },
+    "from_warehouse_yard": {
+     "x": 140,
+     "y": 284
+    },
+    "from_docks": {
+     "x": 800,
+     "y": 284
+    },
+    "from_slums": {
+     "x": 550,
+     "y": 284
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#777170",
+      "stripe": "#6c6664"
+     },
+     "pos": {
+      "x": 0,
+      "y": 236
+     },
+     "size": {
+      "w": 990,
+      "h": 236
+     },
+     "notes": "Couronne greybox frontage"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#666061"
+     },
+     "notes": "Greybox walking surface"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_backstreets_door_warehouse_yard",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 140,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_backstreets_door_docks",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 800,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_backstreets_door_slums",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 550,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_backstreets_throw_crate",
+     "sprite": "imp_store_crate_closed",
+     "pos": {
+      "x": 440,
+      "y": 295
+     },
+     "solid": false,
+     "label": "Crate",
+     "tags": [
+      "telekinesis"
+     ],
+     "if": {
+      "all": [
+       {
+        "flag": "act2_cs_exp_robber_met"
+       },
+       {
+        "not_flag": "act2_cs_exp_robber_clear"
+       }
+      ]
+     },
+     "telekinesis": {
+      "target": "cs_robber"
+     }
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_backstreets_resident",
+     "character": "civ_ostet_04",
+     "name": "Resident",
+     "pos": {
+      "x": 300,
+      "y": 286
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_back_local"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "robber_warning",
+     "area": {
+      "x": 95,
+      "y": 236,
+      "w": 820,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "not_flag": "act2_cs_exp_robber_met"
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_robber_met"
+      },
+      {
+       "start_dialogue": "a2d_cs_exp_robber"
+      }
+     ]
+    },
+    {
+     "id": "robber_fight",
+     "area": {
+      "x": 95,
+      "y": 236,
+      "w": 820,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "flag": "act2_cs_exp_robber_met"
+       },
+       {
+        "not_flag": "act2_cs_exp_robber_clear"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "start_encounter": "cs_robber_fight"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_warehouse_yard",
+     "kind": "door",
+     "area": {
+      "x": 114,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_warehouse_yard",
+     "to_spawn": "from_backstreets",
+     "label": "Warehouse yard"
+    },
+    {
+     "id": "to_docks",
+     "kind": "door",
+     "area": {
+      "x": 774,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_docks",
+     "to_spawn": "from_backstreets",
+     "label": "Harbor"
+    },
+    {
+     "id": "to_slums",
+     "kind": "door",
+     "area": {
+      "x": 524,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_slums",
+     "to_spawn": "from_backstreets",
+     "label": "Poor quarter"
+    }
+   ],
+   "notes": "Couronne exploration greybox; art after layout approval.",
+   "encounters": [
+    {
+     "id": "cs_robber_fight",
+     "lock_room": true,
+     "persistence": "once",
+     "waves": [
+      {
+       "spawns": [
+        {
+         "id": "cs_robber",
+         "enemy_type": "bandit",
+         "pos": {
+          "x": 700,
+          "y": 285
+         },
+         "ai": {
+          "disposition": null
+         }
+        }
+       ]
+      }
+     ],
+     "on_clear": [
+      {
+       "set_flag": "act2_cs_exp_robber_clear"
+      },
+      {
+       "checkpoint": true
+      }
+     ],
+     "notes": "Optional robber; existing bandit archetype and Evan's existing human-sparing rule."
+    }
+   ]
+  },
+  {
+   "id": "cs_slums",
+   "name": "Poor quarter",
+   "size": {
+    "w": 1000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 340,
+    "walk_top": 236
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 50,
+     "y": 290
+    },
+    "from_residential": {
+     "x": 130,
+     "y": 284
+    },
+    "from_backstreets": {
+     "x": 790,
+     "y": 284
+    },
+    "from_alley": {
+     "x": 929,
+     "y": 284
+    }
+   },
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     1
+    ]
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#777170",
+      "stripe": "#6c6664"
+     },
+     "pos": {
+      "x": 0,
+      "y": 236
+     },
+     "size": {
+      "w": 1000,
+      "h": 236
+     },
+     "notes": "Couronne greybox frontage"
+    },
+    {
+     "placeholder": {
+      "kind": "floor",
+      "color": "#666061"
+     },
+     "notes": "Greybox walking surface"
+    }
+   ],
+   "props": [
+    {
+     "id": "cs_slums_door_residential",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 130,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_slums_door_backstreets",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 790,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_slums_gate_lane",
+     "sprite": "imp_set_timber_door_closed",
+     "pos": {
+      "x": 929,
+      "y": 236
+     },
+     "solid": false,
+     "layer": "wall"
+    },
+    {
+     "id": "cs_slums_broken_crates",
+     "sprite": "imp_ruin_broken_crate_pottery_cluster",
+     "pos": {
+      "x": 310,
+      "y": 249
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_slums_clutter",
+     "sprite": "imp_set_doorstep_clutter",
+     "pos": {
+      "x": 695,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cs_slums_hamper",
+     "sprite": "imp_store_wicker_hamper",
+     "pos": {
+      "x": 525,
+      "y": 250
+     },
+     "solid": false
+    }
+   ],
+   "npcs": [
+    {
+     "id": "cs_slums_poor_woman",
+     "character": "civ_ostet_02",
+     "name": "Woman",
+     "pos": {
+      "x": 250,
+      "y": 289
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_poor"
+    },
+    {
+     "id": "cs_slums_drunk",
+     "character": "civ_calais_05",
+     "name": "Drunk",
+     "pos": {
+      "x": 605,
+      "y": 300
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_drunk"
+    },
+    {
+     "id": "cs_slums_old_man",
+     "character": "civ_ostet_07",
+     "name": "Old man",
+     "pos": {
+      "x": 875,
+      "y": 285
+     },
+     "facing": "left",
+     "anim": "idle",
+     "dialogue": "a2d_cs_exp_old_man"
+    }
+   ],
+   "triggers": [
+    {
+     "id": "slums_comparison",
+     "area": {
+      "x": 360,
+      "y": 236,
+      "w": 145,
+      "h": 104
+     },
+     "once": false,
+     "until_ready": true,
+     "if": {
+      "all": [
+       {
+        "not_flag": "act2_cs_exp_slums"
+       },
+       {
+        "flag": "act2_cs_arrived"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "set_flag": "act2_cs_exp_slums"
+      },
+      {
+       "start_dialogue": "a2d_cs_exp_slums"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_residential",
+     "kind": "door",
+     "area": {
+      "x": 104,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_residential",
+     "to_spawn": "from_slums",
+     "label": "Residential street"
+    },
+    {
+     "id": "to_backstreets",
+     "kind": "door",
+     "area": {
+      "x": 764,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_backstreets",
+     "to_spawn": "from_slums",
+     "label": "Backstreets"
+    },
+    {
+     "id": "to_alley",
+     "kind": "door",
+     "area": {
+      "x": 903,
+      "y": 236,
+      "w": 52,
+      "h": 30
+     },
+     "to_room": "cs_alley",
+     "to_spawn": "from_slums",
+     "label": "Lane toward the landward gate",
+     "locked_if": {
+      "objective": {
+       "quest": "act2_cs_thief",
+       "id": "missing",
+       "done": false
+      }
+     },
+     "locked_bark": "Let's look for passage first."
+    }
+   ],
+   "notes": "Couronne exploration greybox; art after layout approval."
+  },
+  {
    "id": "cs_alley",
    "name": "Slum alleys",
    "size": {
@@ -764,10 +2916,14 @@
    },
    "spawns": {
     "start": {
-     "x": 53.0,
+     "x": 53,
      "y": 288.4
     },
     "from_docks": {
+     "x": 45.4,
+     "y": 288.4
+    },
+    "from_slums": {
      "x": 45.4,
      "y": 288.4
     }
@@ -786,7 +2942,7 @@
      "sprite": "imp_set_doorstep_clutter",
      "pos": {
       "x": 333.1,
-      "y": 250.0
+      "y": 250
      },
      "solid": false
     },
@@ -813,7 +2969,7 @@
      "sprite": "imp_store_sack_tied",
      "pos": {
       "x": 522.3,
-      "y": 250.0
+      "y": 250
      },
      "solid": false
     },
@@ -970,7 +3126,7 @@
     {
      "id": "kid",
      "area": {
-      "x": 0.0,
+      "x": 0,
       "y": 237.2,
       "w": 984.1,
       "h": 83.2
@@ -1010,7 +3166,7 @@
     {
      "id": "mind",
      "area": {
-      "x": 0.0,
+      "x": 0,
       "y": 237.2,
       "w": 984.1,
       "h": 83.2
@@ -1050,7 +3206,7 @@
     {
      "id": "guards",
      "area": {
-      "x": 0.0,
+      "x": 0,
       "y": 237.2,
       "w": 984.1,
       "h": 83.2
@@ -1090,7 +3246,7 @@
     {
      "id": "run",
      "area": {
-      "x": 0.0,
+      "x": 0,
       "y": 237.2,
       "w": 984.1,
       "h": 83.2
@@ -1139,14 +3295,14 @@
         {
          "enemy_type": "couronne_guard",
          "pos": {
-          "x": 704.0,
+          "x": 704,
           "y": 277.2
          }
         },
         {
          "enemy_type": "couronne_guard",
          "pos": {
-          "x": 757.0,
+          "x": 757,
           "y": 293.2
          },
          "render": {
@@ -1492,5 +3648,5 @@
    }
   }
  ],
- "notes": "Hand-owned since 2026-12-29."
+ "notes": "Hand-owned since 2026-12-29.\nAuthor-directed pre-Mist exploration greybox; all original plot cinematic IDs and handover retained."
 }

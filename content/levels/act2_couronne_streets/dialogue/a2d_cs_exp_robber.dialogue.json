@@ -1,0 +1,79 @@
+{
+ "id": "a2d_cs_exp_robber",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "emera": {
+   "name": "Emera",
+   "character": "emera"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "portrait": false
+  },
+  "robber": {
+   "name": "Robber",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "robber",
+   "lines": [
+    "Hold there. That's a fine coat. Empty your pockets."
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "speaker": "evan",
+   "lines": [
+    "Look, man, we're just trying to get somewhere."
+   ],
+   "next": "n2"
+  },
+  "n2": {
+   "speaker": "robber",
+   "lines": [
+    "And I'm just trying to eat. Pockets. Now."
+   ],
+   "next": "n3"
+  },
+  "n3": {
+   "speaker": "emera",
+   "lines": [
+    "Evan, watch his hands."
+   ],
+   "next": "n4"
+  },
+  "n4": {
+   "speaker": "narrator",
+   "lines": [
+    "*Ordinary melee attacks and dodges conserve Sanity. Magickal attacks draw on Sanity; check their costs in the Arts menu.*"
+   ],
+   "next": "n4b"
+  },
+  "n5": {
+   "speaker": "narrator",
+   "lines": [
+    "*Try using your contextual Telekinesis ability near the crate to throw it. Follow the current control prompt.*"
+   ],
+   "next": "@end"
+  },
+  "n4b": {
+   "speaker": "narrator",
+   "lines": [
+    "*Precognition warns you of incoming blows, but drains Sanity while active. Turn it off when you no longer need it.*"
+   ],
+   "next": "n5"
+  }
+ },
+ "notes": "[A] Author-directed exploration beat; [P] draft adaptation dialogue, not manuscript text."
+}

@@ -58,6 +58,9 @@ def result(path):
 
 def tables():
     """What the running page registered (levels, sheets, casts, kits) against what tools/registry.py works out for Godot."""
+    # The committed Studio preview is rebuilt asynchronously on main; PR content can be newer.
+    # Compare the page built from the exact same masters as the Godot bundle, not a stale generated page.
+    subprocess.run([sys.executable, str(ROOT / "tools/build_prototype.py")], check=True, stdout=subprocess.DEVNULL)
     subprocess.run([sys.executable, str(ROOT / "tools/godot/oracle.py"), "tables"], check=True, stdout=subprocess.DEVNULL)
     sys.path.insert(0, str(ROOT / "tools"))
     import registry
@@ -134,6 +137,8 @@ def main():
     g = result(OUT / "audio.json")
     check("sound", g.get("bad") == [] and g.get("checks", 0) > 80, f"{g.get('checks')} checks {g.get('bad') or ''}"[:600])
 
+    godot("forest_wildlife.gd", OUT / "forest_wildlife.json")
+
     godot("story.gd", OUT / "story.json")
     g = result(OUT / "story.json")
     check("Act II on foot, from Act I's card", g.get("bad") == [] and g.get("checks", 0) >= 11 and not g.get("missing"), f"{len(g.get('trail') or [])} rooms, {g.get('lines')} lines, ends in {g.get('ended')} {g.get('bad') or ''}"[:600])
@@ -162,6 +167,10 @@ def main():
     godot("pad.gd", OUT / "pad.json")
     g = result(OUT / "pad.json")
     check("everything with a controller alone", g.get("failed") == 0 and g.get("checks", 0) > 40, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
+
+    godot("exploration.gd", OUT / "exploration.json")
+    g = result(OUT / "exploration.json")
+    check("Couronne and the forest explored with a controller", g.get("failed") == 0 and g.get("checks", 0) > 250, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
 
     godot("seating.gd", OUT / "seating.json")
     g = result(OUT / "seating.json")

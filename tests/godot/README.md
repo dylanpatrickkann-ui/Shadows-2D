@@ -16,6 +16,7 @@ python tests/godot/test_godot.py --strip              # + a full frame of every 
 | Geometry | Depth, elevation, colliders, props, NPCs, spawns, camera targets in 88 rooms | `golden/geometry.json.gz` |
 | Saves | Where each of the page's checkpoint saves leads | `golden/saves.json.gz` |
 | Keys and buttons | The button map, moving keys and buttons, and the real scene with a controller alone | `design/rules/gamepad.md` |
+| Open places | Couronne before the Mist and the forest before Alainne with a controller alone: every way, person, choice, purchase, fight and animal, and a save after each (`exploration.gd`) | `design/levels/act2/DEMO_EXPLORATION_PASS.md` |
 | Seating | Every room's `seating` names people, props and drawings that exist; ropes come to rest | `design/rules/content-format.md` |
 | Live, build | Recordings as keyboard events into `main.tscn` | the same traces |
 | Pictures | Rooms without HUD and particles; `picture_known.json` | drawn fresh from the page |
