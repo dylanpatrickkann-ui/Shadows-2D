@@ -414,3 +414,7 @@ Rules, formats and the effect reference: `design/rules/character-appearance.md`.
 - Legacy fields keep working and map to costumes: level `player.appearance` outfits, room `hero_sprite`, `hero_scene`,
   `hero_outfit`, `hero_seating`, NPC `character` actor ids (`legacy` block of each costume).
 
+
+
+### Temporary encounter support (Godot)
+An encounter may have a `support` block with `hp_mult` (boss spawns only) and `actors` entries. An actor selects the room NPC (`npc`), stat source (`character`), role `kind` (shadow, shot, light), desired boss-relative `distance` and `lane`, `speed`, `range`, initial `delay`, `cooldown`, and attack `multiplier`. Optional `color` and `width` draw the shot/tether; `pose` selects an existing `atlas` / `frame` (optional mirror); `action` uses an existing wardrobe action. Optional `guard` is a nearby hit-reduction cue with `range`, `cooldown`, `multiplier` and optional pose. Distances use room JSON pixels, times seconds. All numbers are tunable; encounter actors are neither party members nor independently damageable. Runtime state belongs to that active encounter and resets on retry. The legacy Studio preview ignores this gameplay block.

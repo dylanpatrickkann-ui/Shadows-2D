@@ -1,0 +1,176 @@
+{
+ "format": "shadows2d.cinematic/1",
+ "id": "cine_fp_guardian_intro",
+ "title": "Fang's Point: retrieval protocol",
+ "room": "fp_checkpoint",
+ "dialogue": "fp_guardian_intro_talk",
+ "once": true,
+ "skippable": true,
+ "letterbox": true,
+ "portraits": false,
+ "actors": {
+  "evan": {
+   "ref": "hero"
+  },
+  "alex": {
+   "ref": "npc",
+   "npc": "fp_alex_gate"
+  },
+  "rose": {
+   "ref": "npc",
+   "npc": "fp_rose_gate"
+  },
+  "sophetia": {
+   "ref": "npc",
+   "npc": "fp_sophetia_gate"
+  }
+ },
+ "poses": {
+  "rose_ready": {
+   "atlas": "rose_fpw",
+   "frames": [
+    "rose_fpw__aim"
+   ],
+   "shadow": true,
+   "mirror": true
+  },
+  "sophetia_ready": {
+   "atlas": "sophetia_fps",
+   "frames": [
+    "sophetia_fps__ring_ready"
+   ],
+   "shadow": true
+  }
+ },
+ "intro": [
+  {
+   "face": {
+    "actor": "evan",
+    "dir": "right"
+   }
+  },
+  {
+   "face": {
+    "actor": "alex",
+    "dir": "right"
+   }
+  },
+  {
+   "face": {
+    "actor": "rose",
+    "dir": "right"
+   }
+  },
+  {
+   "face": {
+    "actor": "sophetia",
+    "dir": "right"
+   }
+  },
+  {
+   "shot": {
+    "x": 375,
+    "y": 217,
+    "h": 48,
+    "zoom": 2,
+    "frame_y": 0.46
+   }
+  },
+  {
+   "hold": 0.35
+  }
+ ],
+ "cues": {
+  "alex": [
+   {
+    "shot": {
+     "x": 110,
+     "y": 218,
+     "h": 34,
+     "zoom": 2,
+     "frame_y": 0.48
+    }
+   }
+  ],
+  "return": [
+   {
+    "shot": {
+     "x": 375,
+     "y": 217,
+     "h": 48,
+     "zoom": 2,
+     "frame_y": 0.46
+    }
+   }
+  ],
+  "roseq": [
+   {
+    "shot": {
+     "x": 110,
+     "y": 218,
+     "h": 34,
+     "zoom": 2,
+     "frame_y": 0.48
+    }
+   }
+  ],
+  "stand_clear": [
+   {
+    "shot": {
+     "x": 375,
+     "y": 217,
+     "h": 48,
+     "zoom": 2,
+     "frame_y": 0.46
+    }
+   }
+  ],
+  "evan": [
+   {
+    "shot": {
+     "x": 110,
+     "y": 218,
+     "h": 34,
+     "zoom": 2,
+     "frame_y": 0.48
+    }
+   }
+  ],
+  "ready": [
+   {
+    "pose": {
+     "actor": "rose",
+     "pose": "rose_ready"
+    }
+   },
+   {
+    "pose": {
+     "actor": "sophetia",
+     "pose": "sophetia_ready"
+    }
+   }
+  ],
+  "protocol": [
+   {
+    "shot": {
+     "x": 375,
+     "y": 217,
+     "h": 48,
+     "zoom": 2,
+     "frame_y": 0.46
+    }
+   }
+  ]
+ },
+ "outro": [
+  {
+   "hold": 0.25
+  }
+ ],
+ "end": [
+  {
+   "objective": "Disable the Guardian."
+  }
+ ],
+ "notes": "The trigger spawns and locks the real encounter before starting this skippable conversation. Activation completes when simulation resumes; skipping never skips combat. Uses the existing pistol and ring poses."
+}

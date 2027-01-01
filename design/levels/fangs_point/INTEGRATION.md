@@ -7,12 +7,17 @@
 - **Hand-overs.** The Skyway Bar cinematic ends in the concourse. The last shot sets `act1_complete`, saves and shows the End of Act I card; Continue shows that card again.
 - **Checkpoints.** Level start, checkpoint entry (Evan), landing (Sophetia), dock (Emera), corridor (Alex), berth before the gunship. Each resumes with the right lead, alone in the party.
 - **Pockets.** Sophetia and Emera bring their own (`player.lead_rosters`); Evan and Alex share the boys' inventory as in the rest of the act.
-- **Followers** (`follow`, `design/rules/content-format.md`). Alex, Sophetia and Rose walk the concourse with Evan and stand clear at the entrance while the Guardian fights. Evan follows Sophetia on a
+- **Followers** (`follow`, `design/rules/content-format.md`). Alex, Sophetia and Rose walk the concourse with Evan. In Godot they now move and attack during the Guardian fight (2027-01-01); in the Studio's legacy preview they retain their entrance blocking. Evan follows Sophetia on a
   24 px leash. Rose runs beside Alex. In `cine_fp_fall` the three clips that walked Evan ahead to the door were removed: they existed only because there was no follower. He now waits next to her and comes along.
 - **Power.** The split sets `power_telepathy_send_alex`, which opens Alex's Telepathy (GDD section 6). Evan's stays shut.
 - **Skipping.** `cine_fp_split` and `cine_fp_floor_cut` now also set `fp_landed` when skipped.
 
 Preview: `level_blocking.webp`; HD art review: `hd_2026_12_20_review.webp`.
+
+## Guardian introduction and combat support (2027-01-01)
+- `cine_fp_guardian_intro` / `fp_guardian_intro_talk`: escaped-subject recognition on crossing the trigger, skippable dialogue over the real locked encounter, then release to combat. C-49 is Alex; B-52 is Evan. Existing `fp_guardian_down` and `cine_fp_split` are unchanged.
+- `fp_guardian.support` is local to this encounter. Three autonomous NPCs reposition and deal damage without interrupting boss tells; Sophetia reduces occasional nearby hits. The boss gets provisional 1.35× HP in Godot only. The training arena stays solo and unchanged. No roster, power, ammunition or resource changes. The companion attack poses reuse existing art; no new sheets.
+- Weak-point/cargo improvements are outside this change. Support is provisional (NPCs are not individually damageable); playtest on desktop before adjusting the HP multiplier, intervals or damage.
 
 ## The finale: window, gunship, fall and sea (2026-12-24)
 Twelve boards approved by the author, filed byte-identical in `art/source/fangs_point_finale_2026_12_24/` (hashes 12/12; the package's texts in `handoff_finale/`; its six reference

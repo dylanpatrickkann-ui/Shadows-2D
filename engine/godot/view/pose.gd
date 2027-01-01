@@ -268,6 +268,13 @@ func npc(n) -> Dictionary:
 	var ca := cine_pose(w.cinema.actor_for(n.id), n.face)
 	if not ca.is_empty():
 		return ca
+	var support = w.company.support_pose(n.id)
+	if support != null:
+		var sh: String = support["atlas"]
+		var face: int = -n.face if support.get("mirror") else n.face
+		var draw := make("nsh", sh, support["frame"], face, c.meta(sh))
+		if not draw.is_empty():
+			return draw
 	var talking: bool = not w.dlg.is_empty() and w.dlg[0]["who"] == n.name
 	var t: float = w.t
 	var worn = w.wardrobe.npc_sheet(n)

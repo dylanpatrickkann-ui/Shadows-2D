@@ -1,5 +1,6 @@
 extends SceneTree
 ## godot --headless --path engine/godot -s tests/replay.gd -- <repo root> <out.json> [level ...] [--content <content.json of a build>]
+## --legacy-guardian projects the old solo encounter for the historical Act I export tape only.
 ## Replays the inputs recorded from the page (tools/godot/oracle.py traces) and compares the state after every step.
 
 const Content := preload("res://runtime/content.gd")
@@ -18,6 +19,9 @@ func _init() -> void:
 		return
 	if k >= 0:
 		a = a.slice(0, k)
+	if a.has("--legacy-guardian"):
+		a.erase("--legacy-guardian")
+		legacy_guardian(c)
 	var out := {}
 	var files := Array(DirAccess.get_files_at(a[0] + "/tests/godot/golden")).filter(func(f): return f.ends_with(".trace.json.gz"))
 	for f in files:
@@ -29,6 +33,21 @@ func _init() -> void:
 	w.store_string(JSON.stringify(out))
 	w.close()
 	quit()
+
+
+## The archived page tape predates the Godot-only Guardian support. Replaying it with
+## this narrow, in-memory projection still verifies the entire campaign route and its
+## post-Guardian scenes. guardian_support.gd exercises the actual, unmodified export.
+static func legacy_guardian(c) -> void:
+	for r in c.data["levels"]["fangs_point"]["rooms"]:
+		if r["id"] != "fp_checkpoint":
+			continue
+		for t in r["triggers"]:
+			if t["id"] == "fp_guardian_fight":
+				t["effects"] = t["effects"].filter(func(e): return e.get("cinematic") != "cine_fp_guardian_intro")
+		for en in r["encounters"]:
+			if en["id"] == "fp_guardian":
+				en.erase("support")
 
 
 static func load_gz(path: String) -> Dictionary:

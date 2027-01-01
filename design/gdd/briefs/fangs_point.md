@@ -33,13 +33,13 @@ same places [A]. Overlapping events replay selectively, never twice in full (E16
 
 ## 4. B01 Guardian (Evan)
 - **Arena:** widened checkpoint with a shutter behind the party, scanner arch, 4–6 cargo props tagged `telekinesis`
-  that respawn on their racks. Rose and Sophetia stand out of the lanes [A]; Sophetia occasionally speaks, never
-  carries the fight.
+  that respawn on their racks. The checkpoint identifies Subjects C-49 and B-52, closes off escape and orders a return to the hospital. The boys refuse. Rose, Alex and Sophetia now help the player autonomously (author request 2027-01-01); keep Evan the only playable lead.
 - **Moves [A escape plan, bestiary Guardian]:** telegraphed arm sweep (evade, punish recovery); braced charge (evade
   for an opening); slow suppression shot (move). One phase.
 - **Weak point:** a TK-thrown crate staggers it and opens the power core for a short window; hits on the open core do
   the real damage. **Winnable without TK** through basic combat on recovery windows, only slower [A].
 - **Evan's kit here:** combo, dash, Shadow Strike, TK throw. No precog, no Blade (G1).
+- **Support:** Godot-only encounter-local Alex shadow attacks, Rose pistol shots and Sophetia light bolts / occasional nearby protective ward. Allies avoid the boss attack lane and recover rather than acquire independent HP or KO states. Increase only the campaign spawn's HP (initial draft +35%); playtest and retune. No later power unlocks.
 - **Resolution:** defeat → shutdown animation → brief recovery → straight into 1.17.
 - Needs: bestiary S01 (sprite renderer for AI enemies), weak-point state, regenerated Guardian art at native size
   (B-D08).
