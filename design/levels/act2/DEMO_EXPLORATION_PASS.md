@@ -23,7 +23,47 @@ Proposed first expansion: make the city feel like a place Evan and Emera visited
 
 Timing: candidates are available only before the theft is revealed. Ideally the player can encounter them before choosing to ask for passage, and the missing-bracelet interaction remains a clear point of no return. Once that beat begins, remove or close optional offers cleanly; no chores during the escape. Never lock the existing main path behind a side quest or alter the sailor/bracelet/Veraken outcome. No quest reward may enable bypassing that outcome.
 
-Do not add the market and all three candidates at once; first author-review one small optional interaction in an existing room, then add a room if it helps. Confirm available utility and interaction syntax from a current room context before authoring. Obtain a revision-checked narrative/room patch context for implementation.
+Design and greybox the branching district graph first, then add optional interactions and new rooms in reviewable passes. Confirm available utility and interaction syntax from a current room context before authoring. Obtain a revision-checked narrative/room patch context for implementation.
+
+## Couronne topology — author direction: explorable and branching
+
+The author explicitly requested a less linear, explorable, branching Couronne. That design goal is approved; every proposed room, route, activity and dialogue addition below remains [P] pending review.
+
+The existing pre-Mist Couronne is effectively a chain: pilgrim gate → docks → alley → ritual cinematic. Although the gate/docks connection is reversible, the alley is locked until the missing-bracelet objective completes, and the alley's area-wide story triggers quickly chain into the pursuit and guard fight. More NPCs along that chain alone will not solve the problem.
+
+### Proposed district graph [P]
+
+Build a navigable lower-city district with short rooms linked by visible doors, street edges and depth exits. Room identifiers below are working names, not registered ids. Current masters are marked existing.
+
+- Pilgrim gate (`cs_gate`, existing) ↔ pilgrim square.
+- Pilgrim square ↔ market lane, temple courtyard and residential street.
+- Market lane ↔ harbor/docks (`cs_docks`, existing) and residential street.
+- Temple courtyard ↔ residential street.
+- Residential street ↔ waterfront warehouses.
+- Waterfront warehouses ↔ harbor/docks and backstreet junction.
+- Harbor/docks ↔ backstreet junction.
+- Backstreet junction → slum pursuit (`cs_alley`, existing) only after the main quest reaches the existing missing-bracelet milestone; trigger the pursuit once, preserve its guard fight and escape.
+- Burned temple (`cs_ruin`, existing) remains a cinematic, not a pre-Mist exploration destination.
+
+This is a nine-room explorable/pursuit district plus the separate ritual cinematic. It deliberately contains multiple navigational loops: square–market–residential–square; square–temple–residential–square; market–harbor–warehouses–residential–market; harbor–warehouses–backstreet–harbor. It is not a sequence of nine mandatory rooms. The current direct gate–docks shortcut can remain if it fits the actual map and does not compromise routing.
+
+### Main story inside the district
+
+1. Arrival: preserve the pilgrim arrival and give the player the broad objective of finding a way out of town. The gate remains enterable from the district; no actual escape or return to the earlier campaign level.
+2. Free exploration: before talking to the sailor, the player can reach the docks through market or residential/warehouse routes, visit optional NPCs in any order, and go back. The one-time docks planning cinematic stays anchored to the first docks visit; it explains the salvaged silver bracelet and remains unchanged. Do not start the pickpocket event merely by crossing the docks.
+3. Intentional story progression: the existing “Ask for passage” interaction plays the manuscript collision with the boy, negotiation and discovery that the bracelet is missing. The separate missing-bracelet conversation ends with Evan and Emera deciding to walk out through the closest city gate. Preserve those lines and quest objective sequence.
+4. Search after theft: optional rumors/route hints on dockside and residential paths may direct the player towards the backstreet junction; they are not prerequisites. Make more than one traversal route available to that junction, and lead the player to the existing slum scene where they find Veraken. No alternate successful departure; the story converges into the manuscript confrontation.
+5. Once the pursuit begins, narrow the routes and run existing cinematic/combat sequence. Following the ritual, Mist evacuation is a separate state/level: provide meaningful escape choices where approved, but no leisurely commerce or guaranteed survival for new NPCs. Pre-Mist discovery may make a later route familiar, not magically move props or unlock a story contradiction.
+
+### Make choices meaningful without inventing a divergent ending
+
+- **Navigation:** fast direct route or a detour through a different set of streets; allow backtracking freely before the pursuit commitment.
+- **Discovery:** a few optional shops, environmental details and character conversations; avoid empty rooms or invisible exits. At least one reason to enter every district.
+- **Mechanics:** optional shortcuts or rewards using already-learned Telekinesis, Telepathy or Precognition only when supported by the current runtime and story grants; ordinary route remains available. No rebalancing or new powers on this branch.
+- **Quests:** modest self-contained jobs and hidden discoveries, with alternative solutions where appropriate. Rewards never supersede the bracelet story requirement; keep money/prices TBD.
+- **Story:** preserve the main outcomes and manuscript dialogue while making the player's route and discoveries genuinely optional. No mandatory errands simply to extend play time.
+
+Implementation order after author approval: establish district topology and room exits in a greybox using approved kits, test walking the direct route plus every loop and shortcut, then author optional content on the tested graph, then dress with appropriate painted plates. Avoid requesting new art until district layout is stable. Preserve the existing level id, quest id, cinematic ids, flags and main hand-over. Use visual exit labels consistently; check reciprocal spawns, backtracking, saved story state, controller selection of overlapping interactions and no route that bypasses a mandatory beat. If a new map/quest navigation UI is needed, coordinate with the engine branch instead of changing it concurrently.
 
 ## Later passes [P]
 
@@ -35,7 +75,7 @@ Do not add the market and all three candidates at once; first author-review one 
 
 ## Design questions for author
 
-- Where should the first exploration pass begin: Couronne, Haven, or both?
+- Review the Couronne district graph above first; decide which districts and loops to keep before implementation.
 - How large should the optional content layer be: a few meaningful encounters per location, or substantially larger free-roaming hubs?
 - Does the author want resource/economic choices (e.g. optional shop purchases, earning coin) in addition to quests and exploration? No prices or rewards set yet.
 - Approve, revise, or reject each Couronne proposal independently. This document does not authorize new content by itself.
