@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/gretta.char.json` · speaker: `gretta`
 
-Levels: act2_alex_cell, act2_couronne_outskirts, act2_s1_refugee_camp, act2_s2_ardenne, act2_s3_fort_grossir, act2_s4_valcroix, act2_s5_monte, test_utilities · spoken lines: 26 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
+Levels: act2_alex_cell, act2_couronne_outskirts, act2_couronne_streets, act2_s1_refugee_camp, act2_s2_ardenne, act2_s3_fort_grossir, act2_s4_valcroix, act2_s5_monte, test_utilities · spoken lines: 30 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/gretta.webp`
 
@@ -40,7 +40,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`a2d_ac_church`, `a2d_co_gate_line`, `a2d_co_gate_meet`, `a2d_co_gate_spider`, `a2d_s1_arrival`, `a2d_s1_gretta`, `a2d_s1_q1_distribute`, `a2d_s1_tulio`, `a2d_s1_volunteer`
+`a2d_ac_church`, `a2d_co_gate_line`, `a2d_co_gate_meet`, `a2d_co_gate_spider`, `a2d_cs_exp_gretta`, `a2d_s1_arrival`, `a2d_s1_gretta`, `a2d_s1_q1_distribute`, `a2d_s1_tulio`, `a2d_s1_volunteer`
 
 
 ## Retrieval

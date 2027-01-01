@@ -2,7 +2,7 @@
 
 Kind: art_only · master: `None`
 
-Levels: act2_alex_cell · spoken lines: 0 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
+Levels: act2_alex_cell, act2_couronne_streets · spoken lines: 0 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/couronne_pastor.webp`
 

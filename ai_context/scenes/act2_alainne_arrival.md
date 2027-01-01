@@ -2,7 +2,7 @@
 
 Region: unassigned · order: 7.05 · engine key: `act2_alainne_arrival` · master: `content/levels/act2_alainne_arrival/act2_alainne_arrival.level.json`
 
-Party: alex · start: av_edge · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=yes, tested=2026-12-30: 2.08 with its approved rooms, craft, Yarth, pairs and seated drawings; staging of the new art approved by the author 2026-12-30; design/levels/act2/APPROVED_ART_INTEGRATION.md
+Party: alex · start: av_edge · tracker: type=level, written=yes, art_requested=partial, art_in=yes, integrated=partial, tested=2026-12-30: 2.08 approved staging; 2027-01-01 optional forest greybox and first canid-affinity scene; limited AI runtime checks pass; full level playtest pending
 
 **Summary:** Alex lands in the Empire with a hostage who can barely walk, finds a village, a tavern and a direction, and lets Rose talk him out of a fight.
 
@@ -16,8 +16,11 @@ Preview: `ai_context/previews/scenes/act2_alainne_arrival.webp` (all rooms); per
 
 | room | name | size | npcs | exits | props/triggers |  | painted plate |
 |---|---|---|---|---|---|---|---|
-| `av_edge` | Edge of the forest | 925.6×360 | rose_av, yarth | av_village | 1/3 |  |  |
-| `av_village` | Alainne: village street | 925.6×360 | civ_ostet_02, civ_ostet_05 | av_edge, av_tavern | 3/1 |  |  |
+| `av_edge` | Edge of the forest | 925.6×360 | rose_av, yarth | av_forest_trail | 1/3 |  |  |
+| `av_forest_trail` | Forest trail | 900×360 |  | av_village, av_edge, av_forest_glade | 0/2 |  |  |
+| `av_forest_glade` | Woodland glade | 950×360 |  | av_forest_trail, av_forest_den | 0/4 |  |  |
+| `av_forest_den` | Rocky den | 720×360 |  | av_forest_glade | 0/1 |  |  |
+| `av_village` | Alainne: village street | 925.6×360 | civ_ostet_02, civ_ostet_05 | av_forest_trail, av_tavern | 3/1 |  |  |
 | `av_tavern` | Alainne: tavern | 422.7×360 | civ_ostet_07, civ_ostet_03, civ_ostet_01, civ_ostet_06 | av_village | 6/4 |  |  |
 
 
@@ -62,6 +65,8 @@ Preview: `ai_context/previews/scenes/act2_alainne_arrival.webp` (all rooms); per
 | `a2d_av_arrival_stairs` | 6 | 6 | alex, narrator, rose |  |
 | `a2d_av_arrival_table` | 23 | 27 | alex, narrator, rose |  |
 | `a2d_av_arrival_village` | 6 | 8 | alex, narrator, rose |  |
+| `a2d_av_forest_hunt` | 4 | 4 | alex, rose |  |
+| `a2d_av_forest_wolf` | 8 | 8 | alex, rose |  |
 
 
 ## Characters (packs in `ai_context/characters/`)

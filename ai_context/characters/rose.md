@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/rose.char.json` · bio: `design/characters/rose.md` · speaker: `rose`
 
-Levels: act2_a1_alainne, act2_a2_calais, act2_a3_geralt_manor, act2_a4_bellereve, act2_a5_mireval, act2_alainne_arrival, act2_alainne_inn, act2_alex_cell, fangs_point, hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, skyway_bar, test_act2_systems, test_utilities · spoken lines: 112 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
+Levels: act2_a1_alainne, act2_a2_calais, act2_a3_geralt_manor, act2_a4_bellereve, act2_a5_mireval, act2_alainne_arrival, act2_alainne_inn, act2_alex_cell, fangs_point, hospital_awakening, interlude_01_blue_rose, level6_infiltration, maintenance_room, skyway_bar, test_act2_systems, test_utilities · spoken lines: 117 · tracker: type=character, written=yes, art_requested=yes, art_in=yes, integrated=partial, tested=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/rose.webp`
 
@@ -75,7 +75,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`a2d_a1_arrival`, `a2d_a1_q1_after`, `a2d_a1_q1_seven`, `a2d_a1_rose`, `a2d_a1_rose2`, `a2d_ac_rescue`, `a2d_ai_night_seven`, `a2d_av_arrival`, `a2d_av_arrival_carry`, `a2d_av_arrival_inside`, `a2d_av_arrival_lantern`, `a2d_av_arrival_scout`, `a2d_av_arrival_stairs`, `a2d_av_arrival_table`, `a2d_av_arrival_village`, `fp_strike_talk`, `fp_window_talk`, `int_blue_rose_call`, `l6_dead_drop`, `mr_rose`, `skyway_bar_talk`
+`a2d_a1_arrival`, `a2d_a1_q1_after`, `a2d_a1_q1_seven`, `a2d_a1_rose`, `a2d_a1_rose2`, `a2d_ac_rescue`, `a2d_ai_night_seven`, `a2d_av_arrival`, `a2d_av_arrival_carry`, `a2d_av_arrival_inside`, `a2d_av_arrival_lantern`, `a2d_av_arrival_scout`, `a2d_av_arrival_stairs`, `a2d_av_arrival_table`, `a2d_av_arrival_village`, `a2d_av_forest_hunt`, `a2d_av_forest_wolf`, `fp_strike_talk`, `fp_window_talk`, `int_blue_rose_call`, `l6_dead_drop`, `mr_rose`, `skyway_bar_talk`
 
 
 ## Retrieval
