@@ -1,6 +1,6 @@
 # Demo playtest — exploration and optional content pass
 
-Status: [P] design worklist, awaiting author review. Started after the author's controller playthrough through Couronne. This is not an approval of any new quest, reward, location, or story outcome.
+Status: [P] design worklist, awaiting author review. Combined with the engine branch and playtested 2027-01-01 (end of this page). Started after the author's controller playthrough through Couronne. This is not an approval of any new quest, reward, location, or story outcome.
 
 ## Parallel work agreement
 
@@ -96,7 +96,7 @@ Implemented greybox masters on this branch: 13 rooms total (12 traversable inclu
 
 [P] Draft dialogue is authored for review. The shop is a minimal dialogue purchase using marks and registered inventory materials: bread (2), linen bandage (3), rope (4); prices and the four-mark loot reward are provisional. No ichor or healing effect. One of each item at a time because the current ordinary give_item path doesn't increment duplicate quantities. The existing manuscript theft still requires the bracelet. The sacred Chain marker is a greybox placeholder in the existing painted church, and nausea is narrative plus a brief low-intensity reuse of the existing skyway_attention perception cue, not an arbitrary Sanity penalty. The new kit rooms use provisional panels and approved props. Additional art and final room staging are pending author feedback.
 
-Validation: structural checks of the new masters should cover route graph, spawn targets, one-shot loot, item and dialogue IDs, and original quest objective preservation. Full Godot/Studio testing, generated registries, and controller playthrough must be run on a checkout after the engine branch has settled. No merge until review.
+Validation: structural checks of the new masters should cover route graph, spawn targets, one-shot loot, item and dialogue IDs, and original quest objective preservation. Full Godot testing, generated registries and a controller playthrough were done on the combined tree on 2027-01-01: see "Combined playtest" at the end.
 
 Greybox refinements: the temple is a sanctuary off the square, not a second through-street. The warehouse interiors are similarly a side branch. The full pre-Mist hub stays accessible while searching for the landward gate after the theft; the pursuit itself still commits to the existing one-way narrative. This deliberately prioritizes the user's exploration goal, while preserving the mandatory events. The core static tests and schema-fragment validation passed on the fetched masters; Godot runtime, visual exits and integration remain to be checked after checkout/build.
 
@@ -112,8 +112,22 @@ Greybox refinements: the temple is a sanctuary off the square, not a second thro
 - Kills of the three edible prey each grant one portion of raw game meat with an individual stable reward id; fled animals grant nothing. Kills/escapes set a local per-animal gone flag so they do not respawn on a saved arrival. Food is a material awaiting cooking/consumption design, not a new edible healing item. No stat/economy curve was approved.
 - Forest wildlife flight uses the existing off-edge AI movement, latched in the three glade spawn patches so prey do not stop when Alex stops pursuing. Rabbit proximity overrides the inherited running-speed conjunction using an explicit one-element condition array. Existing encounters retain their authored dispositions and recorded replay baselines; broader rollout can be tested and rerecorded separately. These are content-only AI changes; no controller or runtime source edits. Mountain lion and meat art/stats are provisional.
 
-Validation: run python tests/couronne/test_exploration.py and python tests/couronne/test_alainne_forest.py; focused Godot test: godot --headless --path engine/godot -s tests/forest_wildlife.gd -- <repo root>. The focused harness uses actual Godot AI/runtime classes plus a minimal host/effects spy (no build bundle or art). Confirmed committed flight, left and right off-edge escape, kill-only food, friendly/following/non-retaliating wolf, predator disposition, and the repository AI vocab validator. Full Godot campaign build, controller navigation, actual follower staging, save/reload and visual review still pending; merge in the engine branch only after a combined playtest.
+Validation: run python tests/couronne/test_exploration.py and python tests/couronne/test_alainne_forest.py; focused Godot test: godot --headless --path engine/godot -s tests/forest_wildlife.gd -- <repo root>. The focused harness uses actual Godot AI/runtime classes plus a minimal host/effects spy (no build bundle or art). Confirmed committed flight, left and right off-edge escape, kill-only food, friendly/following/non-retaliating wolf, predator disposition, and the repository AI vocab validator. Full Godot campaign build, controller navigation, actual follower staging and save/reload: done 2027-01-01, see "Combined playtest". Visual review by the author is still pending.
 
 ### Merge-readiness follow-up
 
 GitHub's initial checks found a null AI condition (flag-index validation), a changed legacy wildlife replay baseline, and a stale generated preview used in the registry comparison. Flight latching and rabbit proximity are now deliberate local encounter patches for the forest; the existing shared archetypes are unchanged. The Godot table comparison rebuilds its preview from the same masters as its bundle, and the focused wildlife runtime regression is included in the Godot test runner. No generated page was hand-edited.
+
+## Combined playtest, 2027-01-01
+
+This content and the engine branch (movable controls, Arts on a controller, seating, performance) were put together and played in Godot's main scene with simulated controller input only:
+`engine/godot/tests/exploration.gd`, part of `python tests/godot/test_godot.py`.
+
+Covered: every exit of both levels with its arrival place, everybody who talks, all choices with the D-pad, the shop (prices, one of each, nothing unaffordable), the hatch by hand and by Telekinesis, the crate thrown at the robber,
+both guards and the robber with blows and with every Art slot, Sanity spent by Arts and by Precognition, loot once, the wolf (friendly, follows, never bites, flees when struck), a deer shot with Shadow Bolt for meat, rabbits that escape,
+the lion, Rose following, and a save and a return after each.
+
+Changed by it: **save points**. The new rooms had none, so quitting put the player back at the last story scene without what was bought, found or won since. A `checkpoint` now follows each purchase, the hatch, each won fight,
+each loot, the meeting with the wolf, the first sight of the glade, each kill there and the end of the lion. No words, prices, rewards, numbers or rooms were changed.
+
+Not decided by it: everything marked [P] above stays [P], and the look of the rooms is not reviewed.

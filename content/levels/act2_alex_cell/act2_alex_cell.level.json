@@ -947,7 +947,21 @@
     }
    ],
    "exits": [],
-   "notes": "2.05. The private chamber as approved (AC-01 is background BG-034): sink and mirror in the alcove, bed in the dark half. In the novel the bathroom is a separate tiny room."
+   "notes": "2.05. The private chamber as approved (AC-01 is background BG-034): sink and mirror in the alcove, bed in the dark half. In the novel the bathroom is a separate tiny room.",
+   "seating": [
+    {
+     "who": "hero",
+     "frames": "alex_ac__lean_sink",
+     "x": 7
+    },
+    {
+     "who": "hero",
+     "frames": "alex_ac__lie",
+     "x": 2,
+     "h": -2,
+     "shadow": false
+    }
+   ]
   },
   {
    "size": {
@@ -1075,8 +1089,8 @@
      "id": "ac_ledge",
      "sprite": "ac_ledge",
      "pos": {
-      "x": 440,
-      "y": 206
+      "x": 498,
+      "y": 222
      },
      "solid": false
     },
@@ -1457,7 +1471,7 @@
        "checkpoint": true
       },
       {
-       "objective": "Get behind the guard and hold him (hold U, let go in time)."
+       "objective": "Get behind the guard and hold him (hold {key:utility}, let go in time)."
       }
      ]
     }
@@ -1754,7 +1768,17 @@
     }
    ],
    "exits": [],
-   "notes": "2.06. The approved hospital plate of Act I; Rose, the guard and the coils from the approved batch HX."
+   "notes": "2.06. The approved hospital plate of Act I; Rose, the guard and the coils from the approved batch HX.",
+   "seating": [
+    {
+     "who": "ac_rose",
+     "frames": "rose_hx__recline",
+     "x": 3,
+     "h": -4,
+     "sort": 8,
+     "shadow": false
+    }
+   ]
   }
  ],
  "notes": "Hand-owned since 2026-12-29 (tools/act2/prelude.py names it in FINISHED; every unit is `manual` in the generator's ledger). The greybox's skiff dock is gone: the novel cuts from \"you owe me\" to Evan and shows the airship only when it lands (Ch. 8)."

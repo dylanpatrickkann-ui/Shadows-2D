@@ -30,7 +30,6 @@ var assets
 var hits := []              ## [Rect2, {action: value}]
 var scroll := {}
 var talent_tree := TalentTree.new()
-var pad := false            ## show the pad's button names
 
 
 func setup(world, h, a) -> void:
@@ -95,7 +94,7 @@ static func pct(v: float) -> String:
 
 
 func keys(s: String) -> String:
-	return s.replace("{use}", "A" if pad else "E").replace("{alt}", "X" if pad else "J")
+	return hud.controls.words(s.replace("{use}", hud.key("use")).replace("{alt}", hud.key("attack")))
 
 
 # ----- the frame
@@ -137,7 +136,7 @@ func _draw() -> void:
 	var how := "←→ tab   ↑↓ select"
 	if M.tab == "talents":
 		how = keys("arrows move   {alt} next tree" if M.talents.inside else ("←→ tab   ↓ into the tree   {alt} next tree" if M.talents.node(w, M.who) != null else "←→ tab   {alt} next tree"))
-	text(how + ("   A confirm   B close" if pad else "   I / Esc close"), B.position.x + 20, fy, "b4", 13, FAINT)
+	text(how + ("   %s confirm   %s close" % [hud.key("use"), hud.key("inv")] if hud.controls.pad else "   %s / Esc close" % hud.controls.name_of("inv")), B.position.x + 20, fy, "b4", 13, FAINT)
 	if M.msg["t"] > 0:
 		text(M.msg["s"], B.get_center().x, fy, "b6", 14, Color(XP, minf(1.0, M.msg["t"] * 2)), 1)
 	elif not L.is_empty() and M.index(L) >= 0:
@@ -168,7 +167,7 @@ func _party(M) -> void:
 		hits.append([Rect2(x + 16, y, 176, 58), {"who": id}])
 		y += 64
 	if w.party.size() > 1:
-		text("LB: next member" if pad else "C: next member", x + 28, y + 14, "b4", 12, FAINT)
+		text("%s: next member" % hud.key("switch"), x + 28, y + 14, "b4", 12, FAINT)
 
 
 func _list(M, L: Array) -> void:
@@ -182,13 +181,14 @@ func _list(M, L: Array) -> void:
 		var r: Dictionary = L[top + k]
 		var y := C.position.y + k * ROW
 		if r.has("header"):
-			head(r["label"], x, y + 20, LIST)
+			if r["label"]:
+				head(keys(r["label"]), x, y + 20, LIST)
 			continue
 		var on: bool = top + k == s
 		if on:
 			rect(x, y + 2, LIST, ROW - 4, HI)
 			rect(x, y + 2, 3, ROW - 4, ACC)
-		text(r["label"], x + 12, y + 19, "b6" if on else "b4", 16, FAINT if r.get("dim") else TXT)
+		text(keys(r["label"]), x + 12, y + 19, "b6" if on else "b4", 16, FAINT if r.get("dim") else TXT)
 		var v = r.get("right")
 		if v is Callable:
 			v = v.call()
@@ -214,7 +214,7 @@ func _detail(M, d: Dictionary, D: Rect2) -> void:
 			para(keys(d["text"]), x, y + 22, a, "b4", 15, FAINT)
 		"goal":
 			text("Now", x, y + 22, "o7", 20)
-			para(d["text"], x, y + 50, a)
+			para(keys(d["text"]), x, y + 50, a)
 		"quest":
 			var q: Dictionary = d["quest"]
 			var z := y + 22

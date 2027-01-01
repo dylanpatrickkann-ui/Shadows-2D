@@ -12,6 +12,7 @@ var assets
 var fonts := {}
 var snapshot: ImageTexture     ## outgoing shot of a dissolve
 var popups                     ## PopupsView
+var controls = preload("res://controls.gd").new()     ## names the keys; the program puts its own here
 var hidden_ui := false         ## picture tests compare the world only
 
 
@@ -27,6 +28,11 @@ func setup(world, a) -> void:
 		f.data = FileAccess.get_file_as_bytes(path)
 		f.oversampling = 2.0
 		fonts[k] = f
+
+
+## what to press for something, in a menu or while somebody talks
+func key(action: String) -> String:
+	return controls.name_of(action, true)
 
 
 func width(s: String, f: String, size: int) -> float:
@@ -76,7 +82,7 @@ func rect(x: float, y: float, a: float, b: float, col) -> void:
 
 
 func frame(x: float, y: float, a: float, b: float, col, t := 1.0) -> void:
-	draw_rect(Rect2(x + t / 2, y + t / 2, a - t, b - t), Color(col), false, t)
+	draw_rect(Rect2(x + t / 2, y + t / 2, a - t, b - t), col if col is Color else Color(col), false, t)
 
 
 func world(x: float, y: float) -> Vector2:
@@ -104,9 +110,10 @@ func _draw() -> void:
 		_status()
 	if w.toast["t"] > 0:
 		var a := minf(1.0, w.toast["t"])
-		var q := width(w.toast["s"], "b6", 18) + 30
+		var said: String = controls.words(w.toast["s"])
+		var q := width(said, "b6", 18) + 30
 		rect(W / 2 - q / 2, 64, q, 34, Color(0.047, 0.035, 0.07, 0.8 * a))
-		text(w.toast["s"], W / 2, 87, "b6", 18, Color("#efe6dc", a), 1)
+		text(said, W / 2, 87, "b6", 18, Color("#efe6dc", a), 1)
 	if w.fade > 0:
 		rect(0, 0, W, H, Color(0, 0, 0, clampf(w.fade * 1.6, 0, 1)))
 	popups.draw()
@@ -133,7 +140,7 @@ func _bars(lb: float) -> void:
 		rect(0, H - h, W, h, "#000000")
 	var C = w.cinema.cine
 	if C != null and C["J"].get("skippable") != false and not C["skipping"]:
-		var lab := "Hold Esc · Skip"
+		var lab := "Hold %s · Skip" % (key("inv") if controls.pad else "Esc")
 		var q := ceilf(width(lab, "b6", 14)) + 24
 		rect(W - q - 14, 10, q, 26, Color(0.047, 0.035, 0.07, 0.72))
 		frame(W - q - 14, 10, q, 26, "#4a3a55")
@@ -191,10 +198,11 @@ func _status() -> void:
 		text(w.room.name, W / 2, 41, "o6", 20, Color("#efe6dc", a), 1)
 	_minimap()
 	if w.LV.get("showGoal") and w.goal:
-		var s: String = "Goal: " + str(w.goal)
+		var s: String = "Goal: " + controls.words(w.goal)
 		rect(14, 84, width(s, "b6", 13) + 16, 20, bg)
 		text(s, 22, 99, "b6", 13, "#efe6dc")
 	_objective()
+	_arts_bar()
 	_restraint()
 	_pull()
 	_offers()
@@ -214,6 +222,55 @@ func _status() -> void:
 					if P.get("when") is Dictionary and P["when"].get("hp_below"):
 						rect(W / 2 - 211 + 420 * P["when"]["hp_below"], 126, 2, 13, "#efe6dc")
 				break
+
+
+## the Arts that can be cast here: [[slot, ability]]. None before the Awakening, and none where nobody fights
+func _arts() -> Array:
+	if not w.running or w.run != null or not w.dlg.is_empty() or w.popups.open != null or w.cinema.cine != null or not w.arts.is_open(w.hero) or w.dis.has("offense") or w.dis.has("powers"):
+		return []
+	var out := []
+	var L: Array = w.chars[w.hero]["loadout"]
+	for i in L.size():
+		if L[i] and w.c.data["ABILITIES"].has(L[i]) and w.c.data["ABILITIES"][L[i]]["kind"] == "active" and w.arts.knows(w.hero, L[i]):
+			out.append([i, L[i]])
+	return out
+
+
+## Equipped Arts along the bottom: what to press, and how long until it is ready. Quiet outside a fight, bright while the Arts button is held.
+func _arts_bar() -> void:
+	var L := _arts()
+	if L.is_empty():
+		return
+	var chord: bool = controls.pad and L.any(func(q): return controls.button_of("art%d" % (q[0] + 1)).begins_with("mod+"))
+	var hold: bool = chord and controls.mod
+	var a := 1.0 if w.in_combat or hold else 0.8
+	const S := Vector2(84, 38)
+	var lead := width(controls.button_name(controls.button_of("arts")) + " +", "b7", 14) + 16 if chord else 0.0
+	var x := (W - lead - L.size() * (S.x + 4) + 4) / 2
+	var y := H - S.y - 12
+	if chord:
+		text(controls.button_name(controls.button_of("arts")) + " +", x, y + 24, "b7", 14, Color("#ffd0a8" if hold else "#efe6dc", a))
+		x += lead
+	var q: Dictionary = w.chars[w.hero]
+	for l in L:
+		var A: Dictionary = w.arts.effective(l[1])
+		var left: float = q["cds"].get(l[1], 0.0)
+		var ready: bool = left <= 1e-6 and not w.arts.blocked() and q["mana"] >= w.nn(w.nn(A.get("cost"), {}).get("mana"), 0.0) * w.arts.cost_scale(A, "mana", w.hero)
+		rect(x, y, S.x, S.y, Color(0.047, 0.035, 0.07, 0.8 * a))
+		if left > 0:
+			rect(x, y, S.x * clampf(left / maxf(0.1, w.nn(A.get("cooldown_s"), 1.0)), 0, 1), S.y, Color(0.431, 0.314, 0.667, 0.4 * a))
+		frame(x, y, S.x, S.y, Color("#d0703c" if hold else "#b89560", a * (1.0 if ready else 0.4)))
+		var ink := Color("#efe6dc", a * (1.0 if ready else 0.5))
+		var b: String = controls.button_of("art%d" % (l[0] + 1))
+		text(controls.button_name(b.trim_prefix("mod+") if chord and b.begins_with("mod+") else b) if controls.pad else controls.name_of("art%d" % (l[0] + 1)), x + 7, y + 15, "b7", 13, Color("#ffd0a8", ink.a))
+		if left > 0:
+			text("%.1f" % left, x + S.x - 6, y + 15, "b6", 12, ink, 2)
+		var name_: String = w.c.data["ABILITIES"][l[1]]["name"]
+		var size := 12
+		while size > 8 and width(name_, "b4", size) > S.x - 12:
+			size -= 1
+		text(name_, x + 7, y + 31, "b4", size, ink)
+		x += S.x + 4
 
 
 ## what the running encounter asks for, with its clock and how much danger the people it protects are in
@@ -270,14 +327,14 @@ func _offers() -> void:
 	var a = w.company.prompt()
 	if a != null:
 		var who = w.c.data["CHARS"].get(a["actor"])
-		L.append("R  %s: %s" % [who["name"] if who else str(a["actor"]).capitalize(), a["name"]])
+		L.append("%s  %s: %s" % [controls.name_of("ally"), who["name"] if who else str(a["actor"]).capitalize(), a["name"]])
 	if w.watchers.hold == null and not w.combat.busy() and w.watchers.target() != null:
-		L.append("Hold U  Restrain")
+		L.append("Hold %s  Restrain" % controls.name_of("utility"))
 	if w.popups.scry_prop() != null:
-		L.append("U  Scry")
+		L.append("%s  Scry" % controls.name_of("utility"))
 	for i in L.size():
 		var q := width(L[i], "b6", 13) + 18
-		var y := H - 64 - i * 28
+		var y := H - (64 if _arts().is_empty() else 92) - i * 28
 		rect(W - 24 - q, y - 16, q, 23, Color(0.047, 0.035, 0.07, 0.82))
 		text(L[i], W - 33, y, "b6", 13, "#efe6dc", 2)
 
@@ -324,7 +381,7 @@ func _minimap() -> void:
 
 
 func _prompt(at: Vector2, label = null) -> void:
-	var s: String = (str(label) + "  ·  E") if label else "E"
+	var s: String = (str(label) + "  ·  " + controls.name_of("use")) if label else controls.name_of("use")
 	var q := maxf(24.0, ceilf(width(s, "b7", 14)) + 16)
 	rect(at.x - q / 2, at.y - 20, q, 20, Color(0.08, 0.06, 0.11, 0.85))
 	frame(at.x - q / 2, at.y - 20, q, 20, "#b89560")
@@ -332,7 +389,7 @@ func _prompt(at: Vector2, label = null) -> void:
 
 
 func _bubble(at: Vector2, s: String, col := Color(0.98, 0.965, 0.933, 0.96)) -> void:
-	var ls := fold(s, "b6", 15, 230)
+	var ls := fold(controls.words(s), "b6", 15, 230)
 	var q := 0.0
 	for l in ls:
 		q = maxf(q, width(l, "b6", 15))
@@ -386,10 +443,10 @@ func _labels(C) -> void:
 	for n in w.npcs_here():
 		if quiet and w.run == null and w.near_npc(n):
 			var at := world(n.x, FT + n.z - (n.y + 46 if n.sit else 76.0))
-			var q := width(n.name, "b6", 14) + 40
+			var q := width(n.name + "  ·  " + controls.name_of("use"), "b6", 14) + 18 if controls.name_of("use") != "E" else width(n.name, "b6", 14) + 40
 			rect(at.x - q / 2, at.y - 22, q, 22, Color(0.08, 0.06, 0.11, 0.85))
 			frame(at.x - q / 2, at.y - 22, q, 22, "#d0703c")
-			text(n.name + "  ·  E", at.x, at.y - 6, "b6", 14, "#efe6dc", 1)
+			text(n.name + "  ·  " + controls.name_of("use"), at.x, at.y - 6, "b6", 14, "#efe6dc", 1)
 		if n.bub and C == null:
 			_bubble(world(n.x, FT + n.z - (78 if n.sit else 80)), n.bub["s"])
 	if quiet:
@@ -398,7 +455,7 @@ func _labels(C) -> void:
 				_prompt(world(o["x"], FT + o["z"] - 56), o.get("label"))
 		if w.stealth.lock != null:
 			var at := world(w.p.x, FT + w.p.z - w.p.y - 86)
-			text("Picking lock · Move or press E to cancel", at.x, at.y - 7, "b7", 13, "#ffffff", 1)
+			text("Picking lock · Move or press %s to cancel" % controls.name_of("use"), at.x, at.y - 7, "b7", 13, "#ffffff", 1)
 			rect(at.x - 34, at.y, 68 * w.stealth.lock["elapsed"] / w.stealth.lock["door"]["lockpick"]["seconds"], 4, "#ffffff")
 		else:
 			for q in [w.at_inspect["d"] if w.at_inspect != null else null, w.at_door]:
@@ -406,7 +463,7 @@ func _labels(C) -> void:
 					var a: Dictionary = q["area"]
 					_prompt(world(RB.jx(a["x"] + a["w"] / 2), FT + RB.jz(a["y"]) - 70))
 		for q in w.utilities.offers():
-			text(q[0], world(q[1], 0).x, world(0, FT + q[2] - 90).y, "b4", 14, "#efe6dc", 1)
+			text(controls.words(q[0]), world(q[1], 0).x, world(0, FT + q[2] - 90).y, "b4", 14, "#efe6dc", 1)
 		if w.stealth.guard_id():
 			var g = w.npc(w.stealth.guard_id())
 			var at := world(g.x, FT + g.z - 79)
@@ -423,17 +480,18 @@ func _narrator() -> void:
 	if w.bcur == null or _hero_bark():
 		return
 	var says: String = "" if w.nn(w.bcur["who"], "narrator") == "narrator" else str(w.bcur["who"]).capitalize() + ": "
-	var ls := fold(says + w.bcur["s"], "b4i", 17, 560)
+	var ls := fold(says + controls.words(w.bcur["s"]), "b4i", 17, 560)
 	var q := 0.0
 	for l in ls:
 		q = maxf(q, width(l, "b4i", 17))
 	q += 40
 	var h: float = ls.size() * 22 + 16.0
-	rect(W / 2 - q / 2, H - 24 - h, q, h, Color(0.063, 0.043, 0.086, 0.86))
-	frame(W / 2 - q / 2, H - 24 - h, q, h, "#b89560")
+	var low := 24.0 if _arts().is_empty() else 76.0       # above the Arts
+	rect(W / 2 - q / 2, H - low - h, q, h, Color(0.063, 0.043, 0.086, 0.86))
+	frame(W / 2 - q / 2, H - low - h, q, h, "#b89560")
 	var em := false
 	for i in ls.size():
-		em = rich(ls[i], W / 2, H + 3 - h + i * 22, "b4i", 17, "#e8dccb", em, 1)
+		em = rich(ls[i], W / 2, H + 27 - low - h + i * 22, "b4i", 17, "#e8dccb", em, 1)
 
 
 ## the portrait of a line: the costume the speaker wears (wardrobe.gd), and the face the line or the scene asks for
@@ -454,7 +512,7 @@ func _dialogue(d: Dictionary, C) -> void:
 	var tw := 40.0 + 880 - 24 - tx - 16
 	var mind: bool = d.get("voice") == "mind"
 	var body := "b4" if d["who"] and not mind else "b4i"
-	var lines: Array = fold(d["s"], body, 20, tw)
+	var lines: Array = fold(controls.words(d["s"]), body, 20, tw)
 	var ch: Array = d["ch"] if d.get("ch") != null else []
 	var rows: Array = ch.map(func(q): return fold("[" + q["text"] + "]" if q["action"] else q["text"], "b6i" if q["action"] else "b6", 18, tw - 28))
 	var ch_h := 0.0
@@ -493,9 +551,9 @@ func _dialogue(d: Dictionary, C) -> void:
 				text(("▸ " if on and j == 0 else "   ") + rows[i][j], tx, y + j * 22, ("b6i" if act else "b6") if on else ("b4i" if act else "b4"), 18,
 					("#bfe6dc" if on else "#8fb3aa") if act else ("#ffd0a8" if on else "#a89aa8"))
 			y += h
-		text("↑↓ choose · E pick", 900, by + bh - 12, "b4", 13, "#6b5a6e", 2)
+		text("↑↓ choose · %s pick" % key("use"), 900, by + bh - 12, "b4", 13, "#6b5a6e", 2)
 	else:
-		text(("▸ " if int(floor(w.t * 2)) % 2 else "  ") + "E / Space", 900, by + bh - 12, "b4", 14, "#a89aa8", 2)
+		text(("▸ " if int(floor(w.t * 2)) % 2 else "  ") + (key("use") if controls.pad else "%s / %s" % [controls.name_of("use"), controls.name_of("jump")]), 900, by + bh - 12, "b4", 14, "#a89aa8", 2)
 
 
 func _kit(n: String, r: Rect2, a := 1.0) -> void:

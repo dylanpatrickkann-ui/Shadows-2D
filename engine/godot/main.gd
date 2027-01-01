@@ -18,8 +18,8 @@ const MenuView := preload("res://view/menu.gd")
 const Title := preload("res://view/title.gd")
 const Speaker := preload("res://view/speaker.gd")
 const Controls := preload("res://controls.gd")
-const SETTINGS := "user://settings.cfg"
 
+var settings_file := "user://settings.cfg"      ## tests put theirs elsewhere
 var world
 var assets
 var stage
@@ -65,6 +65,7 @@ func _ready() -> void:
 		set(q, {"stage": Stage, "overlay": Overlay, "hud": Hud}[q].new())
 		logical.add_child(get(q))
 		get(q).setup(world, assets)
+	hud.controls = controls
 	menu_view = MenuView.new()
 	logical.add_child(menu_view)
 	menu_view.setup(world, hud, assets)
@@ -89,10 +90,8 @@ func _ready() -> void:
 		{"label": "Screen distortion", "right": func(): return on.call(world.perception.distortion > 0), "hint": "{use} change", "pick": func():
 			world.perception.distortion = 0.0 if world.perception.distortion > 0 else 1.0
 			_store(), "detail": {"kind": "text", "text": "The picture sways when Sanity runs low. Turn this off if it is uncomfortable."}},
-		_loud("Volume", "master"), _loud("Music", "music"), _loud("Ambience", "ambience"), _loud("Effects", "effects"), _loud("Voices", "dialogue"),
-		{"label": "Controller vibration", "right": func(): return on.call(controls.rumble), "hint": "{use} change", "pick": func():
-			controls.rumble = not controls.rumble
-			_store()}]
+		_loud("Volume", "master"), _loud("Music", "music"), _loud("Ambience", "ambience"), _loud("Effects", "effects"), _loud("Voices", "dialogue")]
+	world.menu.controls = _control_rows
 	if OS.get_cmdline_user_args().has("--watch"):
 		watch = 1.0
 		stamp = FileAccess.get_modified_time(bundle)
@@ -109,6 +108,64 @@ func _loud(label: String, channel: String) -> Dictionary:
 	return {"label": label, "right": func(): return "%d%%" % roundi(speaker.volumes[channel] * 100), "hint": "{use} louder   {alt} quieter", "pick": turn.bind(1), "alt": turn.bind(-1)}
 
 
+## The tab "Controls": what is on which key, or on which button once a controller is in use
+func _control_rows() -> Array:
+	var P: bool = controls.pad
+	var out := [{"header": true, "label": "Controller" if P else "Keyboard"}]
+	for q in controls.ACTIONS:
+		var id: String = q[0]
+		if (q[3] == "") if P else q[2].is_empty():
+			continue
+		out.append({"label": q[1], "bright": controls.listening == id, "right": func(): return _bound_to(id), "hint": "{use} change   {alt} reset", "pick": controls.listen.bind(id), "alt": _usual.bind(id),
+			"detail": {"kind": "text", "text": _about(id, P)}})
+	out.append({"label": "Reset all", "pick": func():
+		controls.reset(P)
+		world.menu.say("The %s is back to usual." % ("controller" if P else "keyboard"))
+		_store()})
+	if P:
+		out.append_array([{"header": true, "label": "Controller settings"},
+			{"label": "Vibration", "right": func(): return "on" if controls.rumble else "off", "hint": "{use} change", "pick": func():
+				controls.rumble = not controls.rumble
+				_store()},
+			{"label": "Stick dead zone", "right": func(): return "%d%%" % roundi(controls.dead * 100), "hint": "{use} larger   {alt} smaller", "pick": _dead.bind(1), "alt": _dead.bind(-1),
+				"detail": {"kind": "text", "text": "How far the stick moves before you do. Make it larger if someone walks off on their own."}},
+			{"label": "Button names", "right": func(): return controls.SETS[controls.names] if controls.names >= 0 else "%s (found)" % controls.SETS[controls.found], "hint": "{use} change", "pick": func():
+				controls.names = (controls.names + 2) % 4 - 1
+				_store()}])
+	else:
+		out.append({"label": "Controller", "right": "press one of its buttons", "detail": {"kind": "text", "text": "This list shows the controller as soon as you use one."}})
+	return out
+
+
+func _bound_to(id: String) -> String:
+	if controls.listening == id:
+		return "Press a button…" if controls.listen_pad else "Press a key…"
+	return controls.button_name(controls.button_of(id)) if controls.pad else ", ".join(controls.key_of(id).map(func(k): return controls.key_name(k)))
+
+
+func _about(id: String, P: bool) -> String:
+	if controls.listening == id:
+		return "Press the new %s. %s leaves it as it was." % ["button, or hold the Arts button and press one" if P and id != "arts" else ("button" if P else "key"), controls.button_name("start") if P else "Esc"]
+	if id == "arts":
+		return "Hold it, and the other buttons cast the Arts you have equipped. Any button can be the Arts button."
+	if P and id == "jump":
+		return "The same button uses what you stand in front of."
+	if id == "inv":
+		return "%s always opens the menu too. Hold it to skip a scene." % (controls.button_name("start") if P else "Esc")
+	return "If something else is on that %s, the two change places." % ("button" if P else "key")
+
+
+func _usual(id: String) -> void:
+	var row: Array = controls._row(id)
+	world.menu.say(controls._take_button(id, row[3]) if controls.pad else controls.usual_keys(id))
+	_store()
+
+
+func _dead(d: int) -> void:
+	controls.dead = clampf(controls.dead + d * 0.05, 0.1, 0.7)
+	_store()
+
+
 func _full() -> bool:
 	return DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 
@@ -120,8 +177,8 @@ func _toggle_full() -> void:
 
 func _settings() -> void:
 	var f := ConfigFile.new()
-	f.load(SETTINGS)
-	controls.rumble = f.get_value("input", "rumble", true)
+	f.load(settings_file)
+	controls.restore(f)
 	world.perception.distortion = f.get_value("picture", "distortion", 1.0)
 	for c in speaker.volumes:
 		speaker.volumes[c] = clampf(f.get_value("sound", c, speaker.volumes[c]), 0.0, 1.0)
@@ -131,12 +188,12 @@ func _settings() -> void:
 
 func _store() -> void:
 	var f := ConfigFile.new()
-	f.set_value("input", "rumble", controls.rumble)
+	controls.save(f)
 	f.set_value("picture", "distortion", world.perception.distortion)
 	f.set_value("picture", "fullscreen", _full())
 	for c in speaker.volumes:
 		f.set_value("sound", c, speaker.volumes[c])
-	f.save(SETTINGS)
+	f.save(settings_file)
 
 
 # ------------------------------------------------------------------ title and end card
@@ -259,13 +316,13 @@ func _process(delta: float) -> void:
 		if world.running:
 			world.after_step()
 		_dissolve()
+	controls.tick(delta)
 	if world.p.hurt_t > hurt:
 		controls.shake(0.55, 0.16)
 	hurt = world.p.hurt_t
 	stage.render()
 	overlay.render()
 	hud.queue_redraw()
-	menu_view.pad = controls.pad
 	menu_view.render()
 
 
@@ -329,8 +386,18 @@ func _input(ev: InputEvent) -> void:
 		elif world.popups.open != null:
 			hud.popups.click(at)
 		return
-	var ui: bool = menu or card != null or world.menu.is_open or world.popups.open != null
-	for q in controls.read(ev, ui, _near):
+	if controls.listening and not world.menu.is_open:
+		controls.listening = ""
+	if controls.listening:
+		var said: Variant = controls.capture(ev)
+		if said != null:
+			if said:
+				world.menu.say(said)
+				world.audio.emit("ui_pick")
+				_store()
+			return
+	var where: int = Controls.MENU if menu or card != null or world.menu.is_open or world.popups.open != null else (Controls.TALK if not world.dlg.is_empty() else Controls.WORLD)
+	for q in controls.read(ev, where, _near):
 		if menu or card != null:
 			if q[1]:
 				world.audio.emit("ui_pick" if q[0] in ["use", "jump"] else "ui_move")

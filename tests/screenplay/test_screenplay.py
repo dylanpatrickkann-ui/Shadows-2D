@@ -62,6 +62,8 @@ def main():
     old = json.loads(lf.read_text(encoding="utf-8"))
     old["rooms"][0]["triggers"] += [{"id": "left_over", "if": {"all": [{"objective": {"quest": "act2_av_arrival", "id": "long_gone", "done": False}}]}, "effects": []}]
     lf.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # places that are not steps of the quest (the forest's animals and talk): writing the scene must leave every one of them
+    others = {t["id"] for r in old["rooms"] for t in r.get("triggers", []) if '"objective": {' not in json.dumps(t.get("if")) and t["id"] != "arrival"}
     before = {f: f.read_text(encoding="utf-8") for f in (tmp / "content").rglob("*.json")}
     sp.ROOT, real = tmp, sp.ROOT
     try:
@@ -87,7 +89,7 @@ def main():
         R = {r["id"]: r for r in L["rooms"]}
         T = {t["id"]: t for r in L["rooms"] for t in r.get("triggers", [])}
         ok("places start the scenes, in order", T["one"]["label"] == "Look" and T["one"]["effects"][0] == {"set_flag": "act2_zz_test"} and {"objective": {"quest": "act2_av_arrival", "id": "two", "done": True}} in T["three"]["if"]["all"], T)
-        ok("the old steps' places are gone, the arrival stays", "arrival" in T and "carry" not in T and len(T) == 3, sorted(T))
+        ok("the old steps' places are gone, the arrival stays", set(T) == {"arrival", "one", "three"} | others, (sorted(T), sorted(others)))
         Q = json.loads((tmp / "content/quests/act2_av_arrival.quest.json").read_text(encoding="utf-8"))
         old = json.loads(before[tmp / "content/quests/act2_av_arrival.quest.json"])
         ok("rewards and what follows are left alone", all(Q[k] == old[k] for k in ("rewards", "on_complete", "start", "id")) and [s["objectives"][0]["id"] for s in Q["stages"]] == ["one", "two", "three"], Q)

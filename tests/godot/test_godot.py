@@ -94,7 +94,7 @@ def main():
     if not GODOT:
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json", "ships.json", "talents.json", "spares.json"):
+    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json", "ships.json", "talents.json", "spares.json", "pad.json", "seating.json"):
         (OUT / f).unlink(missing_ok=True)
     r = subprocess.run([sys.executable, str(ROOT / "tools/godot/build_content.py")], capture_output=True, text=True)
     check("bundle", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
@@ -162,7 +162,19 @@ def main():
 
     godot("controls.gd", OUT / "controls.json")
     g = result(OUT / "controls.json")
-    check("gamepad map", g.get("failed") == 0, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:400])
+    check("keys, buttons and moving them", g.get("failed") == 0, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:400])
+
+    godot("pad.gd", OUT / "pad.json")
+    g = result(OUT / "pad.json")
+    check("everything with a controller alone", g.get("failed") == 0 and g.get("checks", 0) > 40, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
+
+    godot("exploration.gd", OUT / "exploration.json")
+    g = result(OUT / "exploration.json")
+    check("Couronne and the forest explored with a controller", g.get("failed") == 0 and g.get("checks", 0) > 250, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
+
+    godot("seating.gd", OUT / "seating.json")
+    g = result(OUT / "seating.json")
+    check("who sits and lies where, ropes at rest", g.get("failed") == 0 and g.get("checks", 0) > 40, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
 
     if a.tables:
         tables()

@@ -57,14 +57,14 @@ func _mind(m: Dictionary) -> void:
 	if m["kind"] == "charm_result":
 		_mid("Charm · Rolled %d" % m["roll"], 230, 24)
 		_mid("They open up." if m["success"] else "They are unconvinced.", 278, 24)
-		_mid("Press U / E or click to continue.", 330, 17)
+		_mid("Press %s or click to continue." % (h.key("use") if h.controls.pad else "%s / %s" % [h.key("utility"), h.key("use")]), 330, 17)
 		return
 	_mid("Search their thoughts", 212, 24)
 	var q := W - 360
 	h.rect(180, 260, q, 20, "#090710")
 	h.rect(180 + m["start"] * q, 260, m["width"] * q, 20, "#8c6da3")
 	h.draw_circle(Vector2(180 + m["pos"] * q, 270), 7, Color(INK), true, -1, true)
-	_mid("Press U or click when the symbol reaches the highlighted section.", 325, 17)
+	_mid("Press %s or click when the symbol reaches the highlighted section." % h.key("utility"), 325, 17)
 
 
 func _lines(s: String, y: float, most: float) -> float:
@@ -83,6 +83,7 @@ func _button(id: String, label: String, x: float) -> void:
 func _puzzle(m: Dictionary) -> void:
 	var fix: bool = m["kind"] == "repair"
 	var C: Dictionary = m["cfg"]
+	var go: String = h.key("use") if h.controls.pad else "%s / %s" % [h.key("use"), h.key("utility")]
 	h.rect(0, 0, W, H, Color(0.031, 0.02, 0.059, 0.88))
 	h.rect(90, 35, W - 180, H - 70, "#21182b")
 	h.frame(90, 35, W - 180, H - 70, "#b89560")
@@ -95,7 +96,7 @@ func _puzzle(m: Dictionary) -> void:
 			y = _lines("This inscription has already been altered.", y + 10, 40)
 		for q in clues:
 			y = _lines(q, y + 8, 45)
-		_button("submit", "Alter glyph · E / U" if not m["slots"].is_empty() and not done else "Close · E / U", W / 2 - 190)
+		_button("submit", "Alter glyph · " + go if not m["slots"].is_empty() and not done else "Close · " + go, W / 2 - 190)
 	else:
 		_lines((C["description"] if C.get("description") else "Connect the left input to the right output.") if fix else " ".join(clues), 85, 50)
 		var n: int = m["cells"].size() if fix else m["slots"].size()
@@ -107,9 +108,9 @@ func _puzzle(m: Dictionary) -> void:
 			var G: Array = w.c.data["UTILITIES"]["arcane"]["glyphs"]
 			for i in G.size():
 				_mid("%s: %s" % [G[i]["name"], G[i]["meaning"]], 285 + i * 20, 13, "b4", "#c9b4d4")
-		_mid(m["message"] if m["message"] else "Arrows select · U / Space changes · E checks · I / Esc leaves", H - 127, 14, "b4", "#f4c991")
-		_button("submit", "Check · E", W / 2 - 190)
-	_button("leave", "Leave · I / Esc", W / 2 + 10)
+		_mid(m["message"] if m["message"] else ("%s change · %s check · %s leave" % [h.key("jump"), h.key("use"), h.key("inv")] if h.controls.pad else "Arrows select · %s / %s changes · %s checks · %s / Esc leaves" % [h.key("utility"), h.key("jump"), h.key("use"), h.key("inv")]), H - 127, 14, "b4", "#f4c991")
+		_button("submit", "Check · " + h.key("use"), W / 2 - 190)
+	_button("leave", "Leave · " + (h.key("inv") if h.controls.pad else h.key("inv") + " / Esc"), W / 2 + 10)
 
 
 func _cell(m: Dictionary, i: int, at: Vector2, z: float) -> void:
