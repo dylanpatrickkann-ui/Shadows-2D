@@ -1,0 +1,114 @@
+{
+ "id": "a2d_cs_exp_gretta",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "emera": {
+   "name": "Emera",
+   "character": "emera"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "portrait": false
+  },
+  "gretta": {
+   "name": "Gretta",
+   "character": "gretta"
+  }
+ },
+ "entry": [
+  {
+   "if": {
+    "not_flag": "act2_cs_exp_gretta_met"
+   },
+   "node": "n0"
+  },
+  {
+   "node": "repeat"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "evan",
+   "lines": [
+    "That's a hell of an axe. Do you just walk around carrying that thing?"
+   ],
+   "next": "n1",
+   "effects": [
+    {
+     "set_flag": "act2_cs_exp_gretta_met"
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "gretta",
+   "lines": [
+    "Aye. Do you walk around asking every armed stranger foolish questions?"
+   ],
+   "next": "n2"
+  },
+  "n2": {
+   "speaker": "emera",
+   "lines": [
+    "Just this one, apparently. I'm Emera. That's Evan."
+   ],
+   "next": "n3"
+  },
+  "n3": {
+   "speaker": "gretta",
+   "lines": [
+    "Gretta. I'm waiting on the pastor, so be quick."
+   ],
+   "next": "n4"
+  },
+  "n4": {
+   "speaker": "narrator",
+   "lines": [
+    "*Evan glanced at the axe. The same strange nausea returned, sharp enough to make him take a step back.*"
+   ],
+   "next": "n5",
+   "effects": [
+    {
+     "perception": {
+      "cue": "skyway_attention",
+      "intensity": 0.35,
+      "duration": 2,
+      "scope": "room"
+     }
+    }
+   ]
+  },
+  "n5": {
+   "speaker": "gretta",
+   "lines": [
+    "You look ill, boy. Get some air."
+   ],
+   "next": "n6"
+  },
+  "n6": {
+   "speaker": "evan",
+   "lines": [
+    "Yeah. Sorry. I think I will."
+   ],
+   "next": "n7"
+  },
+  "n7": {
+   "speaker": "emera",
+   "lines": [
+    "Come on, Evan."
+   ],
+   "next": "@end"
+  },
+  "repeat": {
+   "speaker": "gretta",
+   "lines": [
+    "Mind your step. The pastor's business isn't yours."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[A] Author-directed exploration beat; [P] draft adaptation dialogue, not manuscript text."
+}

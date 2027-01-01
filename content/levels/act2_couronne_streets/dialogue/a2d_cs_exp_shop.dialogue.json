@@ -1,0 +1,118 @@
+{
+ "format": "shadows2d.dialogue/1",
+ "id": "a2d_cs_exp_shop",
+ "speakers": {
+  "merchant": {
+   "name": "Supply merchant",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "shop"
+  }
+ ],
+ "nodes": {
+  "shop": {
+   "speaker": "merchant",
+   "lines": [
+    "Bread, linen, rope. Two marks for bread, three for linen, four for rope. Coin first, please.",
+    "You two look as if you've walked straight out of a strange tailor's shop."
+   ],
+   "choices": [
+    {
+     "text": "Buy travel bread (2 marks)",
+     "if": {
+      "all": [
+       {
+        "marks_gte": 2
+       },
+       {
+        "not_item": "travel_bread"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "transfer_marks": -2
+      },
+      {
+       "give_item": "travel_bread"
+      }
+     ],
+     "next": "bought_travel_bread"
+    },
+    {
+     "text": "Buy linen bandage (3 marks)",
+     "if": {
+      "all": [
+       {
+        "marks_gte": 3
+       },
+       {
+        "not_item": "linen_bandage"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "transfer_marks": -3
+      },
+      {
+       "give_item": "linen_bandage"
+      }
+     ],
+     "next": "bought_linen_bandage"
+    },
+    {
+     "text": "Buy hemp rope (4 marks)",
+     "if": {
+      "all": [
+       {
+        "marks_gte": 4
+       },
+       {
+        "not_item": "hemp_rope"
+       }
+      ]
+     },
+     "effects": [
+      {
+       "transfer_marks": -4
+      },
+      {
+       "give_item": "hemp_rope"
+      }
+     ],
+     "next": "bought_hemp_rope"
+    },
+    {
+     "text": "Just looking.",
+     "next": "@end"
+    }
+   ]
+  },
+  "bought_travel_bread": {
+   "speaker": "merchant",
+   "lines": [
+    "There you are. Safe travels."
+   ],
+   "next": "@end"
+  },
+  "bought_linen_bandage": {
+   "speaker": "merchant",
+   "lines": [
+    "There you are. Safe travels."
+   ],
+   "next": "@end"
+  },
+  "bought_hemp_rope": {
+   "speaker": "merchant",
+   "lines": [
+    "There you are. Safe travels."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[A] Basic supplies, no ichor. [P] Provisional prices; one copy of each ordinary material at a time (give_item does not stack ordinary duplicate purchases)."
+}

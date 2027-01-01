@@ -1,0 +1,78 @@
+{
+ "id": "a2d_cs_exp_nausea",
+ "format": "shadows2d.dialogue/1",
+ "speakers": {
+  "evan": {
+   "name": "Evan",
+   "character": "evan"
+  },
+  "emera": {
+   "name": "Emera",
+   "character": "emera"
+  },
+  "narrator": {
+   "name": "Narrator",
+   "portrait": false
+  }
+ },
+ "entry": [
+  {
+   "node": "n0"
+  }
+ ],
+ "nodes": {
+  "n0": {
+   "speaker": "narrator",
+   "lines": [
+    "*At this distance, the links looked like nothing more than worked metal. Evan's stomach turned over.*"
+   ],
+   "next": "n1",
+   "effects": [
+    {
+     "perception": {
+      "cue": "skyway_attention",
+      "intensity": 0.35,
+      "duration": 2,
+      "scope": "room"
+     }
+    }
+   ]
+  },
+  "n1": {
+   "speaker": "evan",
+   "lines": [
+    "Oh. Fuck."
+   ],
+   "next": "n2"
+  },
+  "n2": {
+   "speaker": "emera",
+   "lines": [
+    "What is it?"
+   ],
+   "next": "n3"
+  },
+  "n3": {
+   "speaker": "evan",
+   "lines": [
+    "I don't know. I feel sick. Just out of nowhere."
+   ],
+   "next": "n4"
+  },
+  "n4": {
+   "speaker": "emera",
+   "lines": [
+    "Sit down if you need to. It's probably the boat."
+   ],
+   "next": "n5"
+  },
+  "n5": {
+   "speaker": "evan",
+   "lines": [
+    "No, I— It's fine. Just… let's not hang around this thing."
+   ],
+   "next": "@end"
+  }
+ },
+ "notes": "[A] Author-directed exploration beat; [P] draft adaptation dialogue, not manuscript text."
+}
