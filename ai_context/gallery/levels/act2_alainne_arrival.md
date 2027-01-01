@@ -2,13 +2,13 @@
 
 `act2_alainne_arrival` · [← all levels](../README.md) · [scene notes](../../scenes/act2_alainne_arrival.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/52753527128/artifacts/18244845460)** (7.5 MB, until 29 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53116323806/artifacts/18392209212)** (7.7 MB, until 31 Jan 2027)
 
 <a id="act2-alainne-arrival-av-edge"></a>
 
 ## Edge of the forest
 
-Room `av_edge` · changed 30 Dec 2026
+Room `av_edge` · changed 1 Jan 2027
 
 On arrival
 
@@ -74,11 +74,109 @@ Cinematic 3/3
 
 ![2.08: north-up, Cinematic 3/3](../thumbs/act2_alainne_arrival/cinematic--cine_a2_av_arrival_scout--3.webp)
 
+<a id="act2-alainne-arrival-av-forest-trail"></a>
+
+## Forest trail
+
+Room `av_forest_trail` · changed 1 Jan 2027
+
+On arrival
+
+![Forest trail, On arrival](../thumbs/act2_alainne_arrival/av_forest_trail.webp)
+
+<details><summary>Whole room</summary>
+
+![Forest trail, whole room](../../previews/rooms/act2_alainne_arrival__av_forest_trail.webp)
+
+</details>
+
+<a id="act2-alainne-arrival-av-forest-trail-encounter-av-forest-wolf-enc"></a>
+
+### av_forest_wolf_enc (wolf)
+
+Encounter `av_forest_wolf_enc` · changed 1 Jan 2027
+
+Encounter
+
+![av_forest_wolf_enc (wolf), Encounter](../thumbs/act2_alainne_arrival/encounter--av_forest_wolf_enc.webp)
+
+<a id="act2-alainne-arrival-av-forest-glade"></a>
+
+## Woodland glade
+
+Room `av_forest_glade` · changed 1 Jan 2027
+
+On arrival
+
+![Woodland glade, On arrival](../thumbs/act2_alainne_arrival/av_forest_glade.webp)
+
+<details><summary>Whole room</summary>
+
+![Woodland glade, whole room](../../previews/rooms/act2_alainne_arrival__av_forest_glade.webp)
+
+</details>
+
+<a id="act2-alainne-arrival-av-forest-glade-encounter-av-forest-deer-enc"></a>
+
+### av_forest_deer_enc (deer)
+
+Encounter `av_forest_deer_enc` · changed 1 Jan 2027
+
+Encounter
+
+![av_forest_deer_enc (deer), Encounter](../thumbs/act2_alainne_arrival/encounter--av_forest_deer_enc.webp)
+
+<a id="act2-alainne-arrival-av-forest-glade-encounter-av-forest-rabbit-a-enc"></a>
+
+### av_forest_rabbit_a_enc (rabbit)
+
+Encounter `av_forest_rabbit_a_enc` · changed 1 Jan 2027
+
+Encounter
+
+![av_forest_rabbit_a_enc (rabbit), Encounter](../thumbs/act2_alainne_arrival/encounter--av_forest_rabbit_a_enc.webp)
+
+<a id="act2-alainne-arrival-av-forest-glade-encounter-av-forest-rabbit-b-enc"></a>
+
+### av_forest_rabbit_b_enc (rabbit)
+
+Encounter `av_forest_rabbit_b_enc` · changed 1 Jan 2027
+
+Encounter
+
+![av_forest_rabbit_b_enc (rabbit), Encounter](../thumbs/act2_alainne_arrival/encounter--av_forest_rabbit_b_enc.webp)
+
+<a id="act2-alainne-arrival-av-forest-den"></a>
+
+## Rocky den
+
+Room `av_forest_den` · changed 1 Jan 2027
+
+On arrival
+
+![Rocky den, On arrival](../thumbs/act2_alainne_arrival/av_forest_den.webp)
+
+<details><summary>Whole room</summary>
+
+![Rocky den, whole room](../../previews/rooms/act2_alainne_arrival__av_forest_den.webp)
+
+</details>
+
+<a id="act2-alainne-arrival-av-forest-den-encounter-av-forest-lion-enc"></a>
+
+### av_forest_lion_enc (mountain_lion)
+
+Encounter `av_forest_lion_enc` · changed 1 Jan 2027
+
+Encounter
+
+![av_forest_lion_enc (mountain_lion), Encounter](../thumbs/act2_alainne_arrival/encounter--av_forest_lion_enc.webp)
+
 <a id="act2-alainne-arrival-av-village"></a>
 
 ## Alainne: village street
 
-Room `av_village` · changed 30 Dec 2026
+Room `av_village` · changed 1 Jan 2027
 
 On arrival
 

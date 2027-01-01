@@ -6,6 +6,46 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge) · Edge of the forest**  
+Room · 1 Jan 2027
+
+[![Edge of the forest](thumbs/act2_alainne_arrival/av_edge.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-edge)
+
+**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-forest-den) · Rocky den**  
+Room · 1 Jan 2027
+
+[![Rocky den](thumbs/act2_alainne_arrival/av_forest_den.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-forest-den)
+
+**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-forest-den-encounter-av-forest-lion-enc) · av_forest_lion_enc (mountain_lion)**  
+Encounter · 1 Jan 2027
+
+[![av_forest_lion_enc (mountain_lion)](thumbs/act2_alainne_arrival/encounter--av_forest_lion_enc.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-forest-den-encounter-av-forest-lion-enc)
+
+**[Alainne: arrival](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-forest-glade) · Woodland glade**  
+Room · 1 Jan 2027
+
+[![Woodland glade](thumbs/act2_alainne_arrival/av_forest_glade.webp)](levels/act2_alainne_arrival.md#act2-alainne-arrival-av-forest-glade)
+
+**[Couronne](levels/act2_couronne_streets.md#act2-couronne-streets-cs-alley) · Slum alleys**  
+Room · 1 Jan 2027
+
+[![Slum alleys](thumbs/act2_couronne_streets/cs_alley.webp)](levels/act2_couronne_streets.md#act2-couronne-streets-cs-alley)
+
+**[Couronne](levels/act2_couronne_streets.md#act2-couronne-streets-cs-alley-encounter-cs-thief-guards) · cs_thief_guards (couronne_guard)**  
+Encounter · 1 Jan 2027
+
+[![cs_thief_guards (couronne_guard)](thumbs/act2_couronne_streets/encounter--cs_thief_guards.webp)](levels/act2_couronne_streets.md#act2-couronne-streets-cs-alley-encounter-cs-thief-guards)
+
+**[Couronne](levels/act2_couronne_streets.md#act2-couronne-streets-cs-backstreets) · Backstreets**  
+Room · 1 Jan 2027
+
+[![Backstreets](thumbs/act2_couronne_streets/cs_backstreets.webp)](levels/act2_couronne_streets.md#act2-couronne-streets-cs-backstreets)
+
+**[Couronne](levels/act2_couronne_streets.md#act2-couronne-streets-cs-backstreets-encounter-cs-robber-fight) · cs_robber_fight (bandit)**  
+Encounter · 1 Jan 2027
+
+[![cs_robber_fight (bandit)](thumbs/act2_couronne_streets/encounter--cs_robber_fight.webp)](levels/act2_couronne_streets.md#act2-couronne-streets-cs-backstreets-encounter-cs-robber-fight)
+
 **[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-orepath-encounter-a1-orepath-patrol) · a1_orepath_patrol (bandit, poacher)**  
 Encounter · 31 Dec 2026
 
@@ -26,48 +66,10 @@ Encounter · 31 Dec 2026
 
 [![a1_q1_bandits (bandit, brigand, highwayman, poacher)](thumbs/act2_a1_alainne/encounter--a1_q1_bandits.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-road-encounter-a1-q1-bandits)
 
-**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-cache-encounter-a2-q2-rest) · a2_q2_rest (bandit, highwayman)**  
-Encounter · 31 Dec 2026
-
-[![a2_q2_rest (bandit, highwayman)](thumbs/act2_a2_calais/encounter--a2_q2_rest.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-cache-encounter-a2-q2-rest)
-
-**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-junction-encounter-a2-junction-patrol) · a2_junction_patrol (bandit, highwayman)**  
-Encounter · 31 Dec 2026
-
-[![a2_junction_patrol (bandit, highwayman)](thumbs/act2_a2_calais/encounter--a2_junction_patrol.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-junction-encounter-a2-junction-patrol)
-
-**[Calais](levels/act2_a2_calais.md#act2-a2-calais-a2-smugglers-encounter-a2-q5-guards) · a2_q5_guards (bandit, highwayman)**  
-Encounter · 31 Dec 2026
-
-[![a2_q5_guards (bandit, highwayman)](thumbs/act2_a2_calais/encounter--a2_q5_guards.webp)](levels/act2_a2_calais.md#act2-a2-calais-a2-smugglers-encounter-a2-q5-guards)
-
-**[Mireval](levels/act2_a5_mireval.md#act2-a5-mireval-a5-trails-encounter-a5-trails-patrol) · a5_trails_patrol (bandit, brigand)**  
-Encounter · 31 Dec 2026
-
-[![a5_trails_patrol (bandit, brigand)](thumbs/act2_a5_mireval/encounter--a5_trails_patrol.webp)](levels/act2_a5_mireval.md#act2-a5-mireval-a5-trails-encounter-a5-trails-patrol)
-
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-outskirts-encounter-e1-outskirts-patrol) · e1_outskirts_patrol (bandit, highwayman)**  
-Encounter · 31 Dec 2026
-
-[![e1_outskirts_patrol (bandit, highwayman)](thumbs/act2_e1_first_camp/encounter--e1_outskirts_patrol.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-outskirts-encounter-e1-outskirts-patrol)
-
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-streets-encounter-e1-q4-looters) · e1_q4_looters (bandit, highwayman)**  
-Encounter · 31 Dec 2026
-
-[![e1_q4_looters (bandit, highwayman)](thumbs/act2_e1_first_camp/encounter--e1_q4_looters.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-streets-encounter-e1-q4-looters)
-
-**[First Camp](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-wreck-encounter-e1-q2-bandits) · e1_q2_bandits (bandit, brigand)**  
-Encounter · 31 Dec 2026
-
-[![e1_q2_bandits (bandit, brigand)](thumbs/act2_e1_first_camp/encounter--e1_q2_bandits.webp)](levels/act2_e1_first_camp.md#act2-e1-first-camp-e1-wreck-encounter-e1-q2-bandits)
-
-**[Refugee Camp](levels/act2_s1_refugee_camp.md#act2-s1-refugee-camp-s1-barracks-encounter-s1-q4-squatters) · s1_q4_squatters (bandit, brigand, poacher)**  
-Encounter · 31 Dec 2026
-
-[![s1_q4_squatters (bandit, brigand, poacher)](thumbs/act2_s1_refugee_camp/encounter--s1_q4_squatters.webp)](levels/act2_s1_refugee_camp.md#act2-s1-refugee-camp-s1-barracks-encounter-s1-q4-squatters)
-
 ## Levels
 
+- **[Couronne](levels/act2_couronne_streets.md)** · 1 Jan 2027<br>13 rooms, 9 cinematics, 4 encounters
+- **[Alainne: arrival](levels/act2_alainne_arrival.md)** · 1 Jan 2027<br>6 rooms, 8 cinematics, 5 encounters
 - **[Valcroix](levels/act2_s4_valcroix.md)** · 31 Dec 2026<br>12 rooms, 5 cinematics, 4 encounters
 - **[Refugee Camp](levels/act2_s1_refugee_camp.md)** · 31 Dec 2026<br>10 rooms, 2 cinematics, 7 encounters
 - **[First Camp](levels/act2_e1_first_camp.md)** · 31 Dec 2026<br>10 rooms, 5 cinematics, 10 encounters
@@ -81,7 +83,6 @@ Encounter · 31 Dec 2026
 - **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 31 Dec 2026<br>5 rooms, 9 cinematics
 - **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 31 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
 - **[Fort Grossir](levels/act2_s3_fort_grossir.md)** · 31 Dec 2026<br>11 rooms, 2 cinematics, 8 encounters
-- **[Couronne](levels/act2_couronne_streets.md)** · 31 Dec 2026<br>4 rooms, 9 cinematics, 1 encounter
 - **[Out of Couronne](levels/act2_couronne_outskirts.md)** · 31 Dec 2026<br>2 rooms, 5 cinematics, 2 encounters
 - **[The Mist](levels/act2_couronne_mist.md)** · 31 Dec 2026<br>4 rooms, 7 cinematics, 2 encounters
 - **[The wreck](levels/act2_blue_rose_wreck.md)** · 31 Dec 2026<br>2 rooms, 3 cinematics
@@ -92,7 +93,6 @@ Encounter · 31 Dec 2026
 - **[Abandoned Geralt Manor](levels/act2_a3_geralt_manor.md)** · 30 Dec 2026<br>9 rooms, 4 cinematics, 4 encounters
 - **[The debrief](levels/act2_xeras_debrief.md)** · 30 Dec 2026<br>1 room, 3 cinematics
 - **[Ardenne](levels/act2_s2_ardenne.md)** · 30 Dec 2026<br>9 rooms, 1 cinematic, 4 encounters
-- **[Alainne: arrival](levels/act2_alainne_arrival.md)** · 30 Dec 2026<br>3 rooms, 8 cinematics
 - **[Level 1: The Errand](levels/level1_errand.md)** · 29 Dec 2026<br>11 rooms, 6 cinematics, 2 encounters
 - **[Haven, early morning](levels/haven_morning.md)** · 29 Dec 2026<br>10 rooms, 4 cinematics, 1 encounter
 - **[Opening](levels/opening.md)** · 27 Dec 2026<br>13 rooms, 13 cinematics

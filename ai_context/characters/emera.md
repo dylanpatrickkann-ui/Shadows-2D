@@ -2,7 +2,7 @@
 
 Kind: hero · master: `content/characters/emera.char.json` · bio: `design/characters/emera.md` · speaker: `emera`
 
-Levels: act2_blue_rose_fall, act2_couronne_mist, act2_couronne_streets, act2_e1_first_camp, act2_e2_ostet, act2_e3_hopes_crossing, act2_e4_fourth_camp, act2_e5_veyrac, act2_tulio_ship_escape, emera_drone_bay, emera_lift_restaurant, fangs_point, level5_the_study, test_utilities · spoken lines: 82 · tracker: type=character, written=yes
+Levels: act2_blue_rose_fall, act2_couronne_mist, act2_couronne_streets, act2_e1_first_camp, act2_e2_ostet, act2_e3_hopes_crossing, act2_e4_fourth_camp, act2_e5_veyrac, act2_tulio_ship_escape, emera_drone_bay, emera_lift_restaurant, fangs_point, level5_the_study, test_utilities · spoken lines: 118 · tracker: type=character, written=yes
 
 Preview (labelled contact sheet, lightweight): `ai_context/previews/characters/emera.webp`
 
@@ -59,7 +59,7 @@ Open visual debt (active records, first items):
 
 ## Dialogue
 
-`a2d_br_arrival`, `a2d_br_coast`, `a2d_br_vow`, `a2d_br_word`, `a2d_cm_mist_call`, `a2d_cm_mist_come`, `a2d_cm_mist_deal`, `a2d_cm_mist_forest`, `a2d_cm_mist_kindred`, `a2d_cs_thief_docks`, `a2d_cs_thief_missing`, `a2d_cs_thief_passage`, `a2d_cs_thief_run`, `a2d_e1_arrival`, `a2d_e1_emera`, `a2d_e1_q0_camp`, `a2d_e1_q0_rainoc`, `a2d_ts_escape_bluff`, `bay_call`, `fp_sea_talk`, `l5_train_opening`
+`a2d_br_arrival`, `a2d_br_coast`, `a2d_br_vow`, `a2d_br_word`, `a2d_cm_mist_call`, `a2d_cm_mist_come`, `a2d_cm_mist_deal`, `a2d_cm_mist_forest`, `a2d_cm_mist_kindred`, `a2d_cs_exp_back_local`, `a2d_cs_exp_culture`, `a2d_cs_exp_docker_b`, `a2d_cs_exp_drug_study`, `a2d_cs_exp_drunk`, `a2d_cs_exp_gate_chain`, `a2d_cs_exp_gretta`, `a2d_cs_exp_nausea`, `a2d_cs_exp_pastor`, `a2d_cs_exp_pedlar`, `a2d_cs_exp_pilgrim_clothes`, `a2d_cs_exp_resident`, `a2d_cs_exp_robber`, `a2d_cs_exp_slums`, `a2d_cs_exp_warehouse_entry`, `a2d_cs_exp_weaver`, `a2d_cs_exp_worshipper`, `a2d_cs_exp_yard_worker`, `a2d_cs_thief_docks`, `a2d_cs_thief_missing`, `a2d_cs_thief_passage`, `a2d_cs_thief_run`, `a2d_e1_arrival`, `a2d_e1_emera`, `a2d_e1_q0_camp`, `a2d_e1_q0_rainoc`, `a2d_ts_escape_bluff`, `bay_call`, `fp_sea_talk`, `l5_train_opening`
 
 
 ## Retrieval
