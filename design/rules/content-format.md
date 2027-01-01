@@ -304,6 +304,10 @@ placeholders. ChatGPT may reference these ids but never sets their numbers.
 ## Ships, ropes and modular people (2026-12-29; all optional, absent = old behaviour; Godot only)
 - Room `vessels`: `[{id, props: ["ts_*"], actors, pivot: {x, y}, sway: {h, rot, period}, rot, scale}]`. All parts and the people aboard share one transform, in play and in scenes.
 - Room `rigging`: `{id, kind, ...}`. `rope`: `from` / `to` are a point `{x, y, h}` or a place on a prop `{prop, x, h}`; `slack`, `width`, `depth`, `water`, `if`.
+- Room `seating` (Godot only, 2027-01-01): where somebody is **drawn** who sits, lies or leans on something. `[{who | prop, frames?, x, y, h, turn, sort, shadow}]`: `who` is a
+  person of the room, `"hero"` or a lead's id (left out: everybody); `frames` the beginning of the drawings' names (`"rose_ai__asleep"`), left out: always. `x`, `y` (nearer), `h` (up) move the drawing in JSON px,
+  `turn` in degrees clockwise, `sort` puts it in front of furniture without moving it, `shadow: false` takes the floor shadow away. The first entry that fits counts. The person's own place, walking, talk and saves do
+  not change; `prop` entries move a chair along with its sitter. Use it to fit a drawing to a seat instead of changing `pos` or a cinematic's `place`. See all of them: `engine/godot/tests/seats.gd`.
   `foam`: a waterline between two points. `prints`: footprints. Ropes end on moving parts and follow them.
 - Prop `cloth`: a sail as a mesh held at its edges; it swells and slackens.
 - NPC and cinematic pose `motion`: a motion of `content/rigs/<rig>.rig.json` for a person of `content/rigs/*.people.json` (body, head, colours, cap, held thing).

@@ -134,7 +134,7 @@ func _init() -> void:
 		var fl: Array = w.flags.keys().filter(func(k): return w.flags[k])
 		fl.sort()
 		var ch: Dictionary = w.chars.get(w.hero, {})
-		var got := [w.level, w.rk, w.p.x, w.p.z, w.p.hp, w.hero, ",".join(w.party), ",".join(fl), ",".join(w.inv.map(func(i): return i["id"])), w.marks, w.goal if w.goal else "",
+		var got := [w.level, w.rk, w.p.x, w.p.z, w.p.hp, w.hero, ",".join(w.party), ",".join(fl), ",".join(w.inv.map(func(i): return i["id"])), w.marks, w.key_text(w.goal) if w.goal else "",
 			",".join(ch.get("loadout", []).map(func(x): return x if x else "-")), ch.get("sanity", 0.0), 1.0 if w.running else 0.0]
 		for i in got.size():
 			var e = q["loaded"][i]

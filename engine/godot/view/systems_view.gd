@@ -10,8 +10,22 @@ const MIST := ["#a4a0c4", "#b89cb4", "#9cb8bc"]
 var w                       ## World
 
 
+var disc: ImageTexture      ## a filled circle: puffs are quads with this picture, which the renderer sends off together
+var view := Rect2()         ## what the camera shows
+
+
 func setup(world) -> void:
 	w = world
+	disc = filled_circle()
+
+
+static func filled_circle(A := 128) -> ImageTexture:      ## A: about the size it is seen at
+	var im := Image.create(A, A, false, Image.FORMAT_RGBA8)
+	for y in A:
+		for x in A:
+			im.set_pixel(x, y, Color(1, 1, 1, clampf((A / 2.0 - 1.0) - Vector2(x + 0.5 - A / 2.0, y + 0.5 - A / 2.0).length() + 0.5, 0, 1)))
+	im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
 
 
 static func _oval(ci: Node2D, x: float, y: float, rx: float, ry: float, col: Color, line := 0.0, rot := 0.0) -> void:
@@ -59,14 +73,19 @@ func _ward(ci: Node2D, f: Dictionary) -> void:
 
 
 func _mist(ci: Node2D, f: Dictionary) -> void:
-	for i in ceili(f["w"] / 46):
+	var wards: bool = w.terrain.fields.any(func(q): return q["kind"] == "chain")
+	var n := ceili(f["w"] / 46)
+	for i in range(maxi(0, floori((view.position.x - f["x"] - 100) / 46)), mini(n, ceili((view.end.x - f["x"] + 100) / 46))):       # it grows far behind the player's back
 		for j in 3:
 			var x: float = f["x"] + minf(f["w"], i * 46 + 23 + sin(w.t * 0.6 + i + j * 2) * 14)
 			var z: float = f["z"] + f["d"] * (j + 0.5) / 3
-			if w.terrain.ward_at(x, z) != null:
+			if wards and w.terrain.ward_at(x, z) != null:
 				continue
 			for q in 2:
-				_oval(ci, x + q * 12, FT + z - (10 + q * 24 + sin(w.t + i + q) * 6), 46 - q * 14, 18 - q * 3, Color(MIST[(i + j) % 3], 0.26), 0.0, sin(w.t * 0.4 + i) * 0.12)
+				var r := Vector2(46 - q * 14, 18 - q * 3) * (64.0 / 63.0)
+				ci.draw_set_transform(Vector2(x + q * 12, FT + z - (10 + q * 24 + sin(w.t + i + q) * 6)), sin(w.t * 0.4 + i) * 0.12)
+				ci.draw_texture_rect(disc, Rect2(-r, 2 * r), false, Color(MIST[(i + j) % 3], 0.26))
+	ci.draw_set_transform(Vector2.ZERO)
 
 
 func _trap(ci: Node2D, h: Dictionary) -> void:

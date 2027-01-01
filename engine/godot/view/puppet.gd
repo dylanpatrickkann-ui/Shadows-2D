@@ -8,9 +8,18 @@ var w
 var assets
 
 
+var disc: ImageTexture
+
+
 func setup(world, a) -> void:
 	w = world
 	assets = a
+	disc = preload("res://view/systems_view.gd").filled_circle(32)
+
+
+func _disc(ci: Node2D, c: Vector2, r: float, col: Color) -> void:
+	r *= 16.0 / 15.0
+	ci.draw_texture_rect(disc, Rect2(c.x - r, c.y - r, 2 * r, 2 * r), false, col)
 
 
 func _frame(ci: Node2D, n: String, T: Transform2D, col: Color) -> void:
@@ -64,17 +73,61 @@ func rope(ci: Node2D, q: Dictionary, tint: Color) -> void:
 		var S := _smooth(L)
 		ci.draw_polyline(S, Color(0.17, 0.1, 0.06, tint.a), wd + 1.2, true)
 		ci.draw_polyline(S, body, wd, true)
-		var gone := 0.0                  # the lay of the strands
-		for i in S.size() - 1:
-			var d := S[i + 1] - S[i]
-			var l := d.length()
-			var u := d / maxf(l, 0.001)
-			var n := Vector2(-u.y, u.x) * wd * 0.42
-			while gone < l:
-				var c := S[i] + u * gone
-				ci.draw_line(c - n - u * wd * 0.35, c + n + u * wd * 0.35, body.darkened(0.42), 0.55)
-				gone += wd * 1.15
-			gone -= l
+		_lay(ci, S, wd, body.darkened(0.42))
+
+
+## The lay of the strands: one strip along the rope with a small picture that repeats. (A line for every strand was several hundred
+## drawing commands for one long rope, in every picture.)
+func _lay(ci: Node2D, S: PackedVector2Array, wd: float, col: Color) -> void:
+	var step := wd * 1.15
+	var half := wd * 0.5 + 0.4
+	var pts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var cols := PackedColorArray()
+	var tri := PackedInt32Array()
+	var gone := 0.0
+	for i in S.size():
+		var u := (S[mini(i + 1, S.size() - 1)] - S[maxi(i - 1, 0)]).normalized()
+		var n := Vector2(-u.y, u.x) * half
+		if i > 0:
+			gone += S[i].distance_to(S[i - 1])
+			var o := i * 2
+			tri.append_array([o - 2, o - 1, o, o - 1, o + 1, o])
+		pts.append(S[i] - n)
+		pts.append(S[i] + n)
+		uvs.append(Vector2(gone / step, 0.0))
+		uvs.append(Vector2(gone / step, 1.0))
+		cols.append(col)
+		cols.append(col)
+	var id := ci.get_canvas_item()
+	RenderingServer.canvas_item_set_default_texture_repeat(id, RenderingServer.CANVAS_ITEM_TEXTURE_REPEAT_ENABLED)
+	RenderingServer.canvas_item_add_triangle_array(id, tri, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), _strand(wd).get_rid())
+
+
+var strands := {}           ## rope width -> one strand crossing the rope, 0.55 px wide, as coverage
+
+
+func _strand(wd: float) -> ImageTexture:
+	if strands.has(wd):
+		return strands[wd]
+	const A := 8                 # about the size it is seen at: a larger picture would blur to an even grey
+	var step := wd * 1.15
+	var half := wd * 0.5 + 0.4
+	var im := Image.create(A, A, false, Image.FORMAT_RGBA8)
+	var d := Vector2(wd * 0.7, wd * 0.84)          # along and across the rope
+	var l := d.length()
+	for y in A:
+		for x in A:
+			var a := 0.0
+			for shift in [-1, 0, 1]:                # its neighbours reach into this picture
+				var q := Vector2((float(x) + 0.5) / A * step - shift * step, ((float(y) + 0.5) / A * 2 - 1) * half)
+				var along := absf(q.dot(d) / l)
+				var off := absf(q.cross(d) / l)
+				var soft := step / A
+				a = maxf(a, clampf((0.275 - off) / soft + 0.5, 0, 1) * clampf((l / 2 - along) / soft + 0.5, 0, 1))
+			im.set_pixel(x, y, Color(1, 1, 1, a))
+	strands[wd] = ImageTexture.create_from_image(im)
+	return strands[wd]
 
 
 static func _smooth(L: PackedVector2Array) -> PackedVector2Array:
@@ -139,8 +192,8 @@ func foam(ci: Node2D, d: Dictionary, A: Vector2, B: Vector2, tint: Color) -> voi
 		var a: float = sin(ph * PI) * w.nn(d.get("alpha"), 0.6)
 		var l: float = (5.0 + 9.0 * absf(sin(i * 3.3))) * (0.6 + 0.6 * ph)
 		ci.draw_set_transform(c, sin(i * 5.1) * 0.12, Vector2(1.0, 0.26))
-		ci.draw_circle(Vector2.ZERO, l, Color(0.80, 0.90, 0.97, a * 0.35) * tint)
-		ci.draw_circle(Vector2(l * 0.15, -l * 0.3), l * 0.62, Color(1, 1, 1, a) * tint)
+		_disc(ci, Vector2.ZERO, l, Color(0.80, 0.90, 0.97, a * 0.35) * tint)
+		_disc(ci, Vector2(l * 0.15, -l * 0.3), l * 0.62, Color(1, 1, 1, a) * tint)
 	ci.draw_set_transform(Vector2.ZERO)
 
 

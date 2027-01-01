@@ -202,6 +202,23 @@ func _posed(sheet: String, po: Dictionary) -> String:
 	return po["n"] + str(mini(i, k - 1) if hold else i % k)
 
 
+## Where somebody is drawn who sits, lies or leans on something: room "seating" (design/rules/content-format.md). The drawing moves, the
+## person does not, so walking, talking and saves know nothing of it. Returns the entry that applies, with its offsets added to `q`.
+func seat(who: String, q: Dictionary) -> Dictionary:
+	if q.is_empty() or not q.has("frame"):
+		return {}
+	for S in w.nn(w.room.data.get("seating"), []):
+		if S.get("prop") or (S.get("who") and S["who"] != who and not (who == "hero" and S["who"] == w.hero)):
+			continue
+		var F = S.get("frames")
+		if F == null or (F.any(func(f): return str(q["frame"]).begins_with(f)) if F is Array else str(q["frame"]).begins_with(F)):
+			q["dx"] = q.get("dx", 0.0) + w.nn(S.get("x"), 0.0) * w.K
+			q["dy"] = q.get("dy", 0.0) + (w.nn(S.get("y"), 0.0) - w.nn(S.get("h"), 0.0)) * w.K
+			q["turn"] = deg_to_rad(w.nn(S.get("turn"), 0.0))
+			return S
+	return {}
+
+
 ## a cinematic pose replaces the actor and brings its own shadow, if any
 func staged(ref) -> bool:
 	var a = w.cinema.actor_for(ref)

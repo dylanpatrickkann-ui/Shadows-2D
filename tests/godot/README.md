@@ -15,7 +15,8 @@ python tests/godot/test_godot.py --strip              # + a full frame of every 
 | Rules | Quest, status, faction and encounter modules without a game (`engine/godot/tests/rules.gd`); every quest walked step by step, and every costume, action, portrait and pair resolved, next to the page's modules | `tests/questfx/vectors.json`, `quest_walk.cjs` (needs node) |
 | Geometry | Depth, elevation, colliders, props, NPCs, spawns, camera targets in 88 rooms | `golden/geometry.json.gz` |
 | Saves | Where each of the page's checkpoint saves leads | `golden/saves.json.gz` |
-| Gamepad | The button map | `design/rules/gamepad.md` |
+| Keys and buttons | The button map, moving keys and buttons, and the real scene with a controller alone | `design/rules/gamepad.md` |
+| Seating | Every room's `seating` names people, props and drawings that exist; ropes come to rest | `design/rules/content-format.md` |
 | Live, build | Recordings as keyboard events into `main.tscn` | the same traces |
 | Pictures | Rooms without HUD and particles; `picture_known.json` | drawn fresh from the page |
 | Strip | Whole frames, HUD included; `strip_known.json` | drawn fresh from the page |
@@ -27,4 +28,5 @@ per second (210 to 211) makes the replay fail at the first step that walks, so t
 Every encounter of Act II is recorded. `oracle.py arena_shots` draws chosen arena steps in both engines, to look at.
 
 `oracle.py moments` with `moments.json` saves full frames, HUD included, for a look by eye. There is no pass limit on them.
+Everybody who sits or lies, as close pictures: `engine/godot/tests/seats.gd`. One scene in milliseconds: `engine/godot/tests/profile.gd`.
 Speed: `engine/godot/tests/bench.gd`, see `design/godot/PERFORMANCE.md`.

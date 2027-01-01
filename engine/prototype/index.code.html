@@ -2965,7 +2965,7 @@ function runEffects(list,src){for(const ef of list||[]){const[k,v]=Object.entrie
   else if(k==='phone'){S.phone=v?{...v,t0:t}:null}   // runtime phone UI over a close-up plate (haven_phone_ui; text is never baked)
   else if(k==='closeup'){const c=typeof v==='string'?{sprite:v}:v;S.closeup=c&&c.sprite?{...c,at:ENTERING,t0:t}:null}   // readable inspection art over the scene while its dialogue node shows
   else if(k==='prop_anim'){const P=(room.props||[]).find(q=>q.id===v.id);if(P&&P.anims){P.animName=v.anim;P.animT=t}}
-  else if(k==='objective'){S.goal=v;toast={t:3.2,s:'Goal: '+v};evHook('objective',{})}
+  else if(k==='objective'){S.goal=v&&keyText(v);toast={t:3.2,s:'Goal: '+S.goal};evHook('objective',{})}
   else if(k==='board'){const b=v===true||v==='on';if(b!==!!p.board)p.boardFx={n:b?'board_set':'board_off',t0:t};p.board=b;if(p.board)S.dis.delete('board')}
   else if(k==='lighting')lfxApply(v,'room');   // presentation only: room-scoped, cleared on room change (design/rules/room-lighting.md)
   else if(k==='perception')pcCue(v);else if(k==='perception_clear')pcClear(v);else if(k==='intrusion')pcIntrusion(v);   // presentation only (rules: animated-backgrounds-and-perception.md)
@@ -6378,7 +6378,7 @@ function drawDialogue(){const d=dlg[0],u=dlgUiScale(),nCh=d.ch?d.ch.length:0,pt=
   const R=x=>Math.round(x*u),narrow=u>1.2,ps=narrow?.78:1,pw=pt?Math.round(PORT.cell[0]*ps):0,ph=pt?Math.round(PORT.cell[1]*ps):0;
   const bx=narrow?14:40,bw=W-bx*2,pad=narrow?14:24,tx=bx+pad+(pt?pw+(narrow?12:18):0),tw=bx+bw-pad-tx-(narrow?0:16);
   const mind=d.voice==='mind',fBody=(d.who&&!mind?'':'italic ')+R(20)+'px Barlow, sans-serif',fCh=on=>(on?'600 ':'')+R(18)+'px Barlow, sans-serif';
-  ctx.font=fBody;const lines=wrap(d.s,tw);const rowH=R(30),lineH=R(26),nameH=d.who?R(28):0;
+  ctx.font=fBody;const lines=wrap(keyText(d.s),tw);const rowH=R(30),lineH=R(26),nameH=d.who?R(28):0;
   ctx.font=fCh(true);const chs=(d.ch||[]).map(c=>wrap((c[3]?'['+c[0]+']':c[0]),tw-R(28)));
   const chH=chs.reduce((a,l)=>a+rowH+(l.length-1)*R(22),0);
   const need=R(32)+nameH+lines.length*lineH+(nCh?R(6)+chH:0)+R(14);

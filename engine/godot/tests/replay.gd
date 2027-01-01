@@ -215,7 +215,7 @@ static func world_state(w) -> Array:
 		w.watchers.watch.keys().map(func(k): return [k, w.watchers.watch[k]["v"], w.watchers.watch[k]["t"]]), Z.plates.keys().map(func(k): return [k, int(Z.plates[k])]), int(Z.in_ward), int(Z.in_mist), int(Z.suppressed()),
 		w.room.props.filter(func(P): return P.hid).map(func(P): return P.id if P.id else ""), C.list.map(func(f): return [f["id"], f["state"], f["room"], f["x"], f["z"], f["face"]]),
 		w.watchers.hold["t"] if w.watchers.hold != null else -1, w.npcs_here().filter(func(n): return n.restrained).map(func(n): return n.id), C.cooldown.keys().map(func(k): return [k, maxf(0.0, C.cooldown[k])]),
-		[R["active"]] + R["leads"].keys().map(func(l): return [l, R["leads"][l]["hub"], int(R["leads"][l]["done"]), int(R["leads"][l]["snap"] != null)]) if R != null else [], w.hero, w.goal if w.goal else "",
+		[R["active"]] + R["leads"].keys().map(func(l): return [l, R["leads"][l]["hub"], int(R["leads"][l]["done"]), int(R["leads"][l]["snap"] != null)]) if R != null else [], w.hero, w.key_text(w.goal) if w.goal else "",
 		w.chars[w.hero]["level"], w.chars[w.hero]["pending"], w.inv.map(func(i): return i["id"]), popup_state(w.popups.open),
 		[] if w.foresight.drill == null else [w.foresight.drill["d"]["id"], w.foresight.drill["i"], w.foresight.drill["n"], w.foresight.drill["t"]], int(w.foresight.blind),
 		[] if w.senses.sweep == null else [w.senses.sweep["t"], w.senses.sweep["r"]], w.popups.waiting, w.utilities.mash.values(),
@@ -265,7 +265,7 @@ static func arena_state(w) -> Array:
 	var st := func(m): return m.keys().map(func(i): return [i, m[i]["t"]])
 	var en = w.enc
 	var q: Dictionary = w.arts.ch()
-	return [[en["id"], en["rt"], en["threat"]] if en != null else null, st.call(w.ailments.by_hero.get(w.hero, {})), w.shots.size(), w.zones.size(), q["sanity"], q["mana"], q["xp"], w.toast["s"] if w.toast["t"] > 0 else "", w.marks,
+	return [[en["id"], en["rt"], en["threat"]] if en != null else null, st.call(w.ailments.by_hero.get(w.hero, {})), w.shots.size(), w.zones.size(), q["sanity"], q["mana"], q["xp"], w.key_text(w.toast["s"]) if w.toast["t"] > 0 else "", w.marks,
 		w.room.enemies.map(func(e): return [e.disp if e.disp else "", st.call(e.status), int(e.hidden), int(e.emerge != null), e.absorb["hp"] if e.absorb != null else 0.0, e.guard_hits, int(e.rally != null), int(e.fly),
 			"" if e.tgt == null else "%s:%s" % [e.tgt["type"], e.tgt["o"].id if e.tgt["type"] == "npc" else w.room.enemies.find(e.tgt["o"])]])]
 
@@ -375,7 +375,7 @@ static func diff(w, T: Dictionary, s: Array):
 			return "%s = %.4f, expected %.4f" % [k, vals[k], s[i]]
 		i += 1
 	var d = w.dlg[0] if not w.dlg.is_empty() else null
-	var line: String = "%s|%s|%s" % [d["who"], d["s"], d.get("sel", "")] if d != null else ""
+	var line: String = "%s|%s|%s" % [d["who"], w.key_text(d["s"]), d.get("sel", "")] if d != null else ""
 	var want: String = T["lines"][int(s[13])] if s[13] >= 0 else ""
 	if line != want:
 		return "line '%s', expected '%s'" % [line, want]
@@ -391,7 +391,7 @@ static func diff(w, T: Dictionary, s: Array):
 		return "attack '%s', expected '%s'" % [atk, s[16]]
 	if (p.dash != null) != (s[17] == 1.0):
 		return "dash"
-	if (w.bcur["s"] if w.bcur != null else "") != (T["barks"][int(s[18])] if s[18] >= 0 else ""):
+	if (w.key_text(w.bcur["s"]) if w.bcur != null else "") != (T["barks"][int(s[18])] if s[18] >= 0 else ""):
 		return "bark '%s', expected '%s'" % [w.bcur["s"] if w.bcur else "", T["barks"][int(s[18])] if s[18] >= 0 else ""]
 	if not near.call(w.pc_fade["v"] if w.pc_fade != null else 0.0, s[19]):
 		return "fade"

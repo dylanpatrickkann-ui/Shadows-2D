@@ -1069,7 +1069,7 @@ func _skate_hit(q: Dictionary) -> void:
 		p.board = false
 		wipes += 1
 		queue_bark(hero, bl[wipes % bl.size()] if not bl.is_empty() else "Ow.")
-		say_toast("B: board back down", 2.2)
+		say_toast("{key:board}: board back down", 2.2)
 
 
 # ------------------------------------------------------------------ exits, triggers, interaction
@@ -1278,6 +1278,7 @@ func _go(o: Dictionary) -> void:
 # ------------------------------------------------------------------ barks, wandering NPCs, followers
 
 
+## {key:<action>} in authored text with the usual keys; the HUD says what the player has chosen
 func key_text(s) -> String:
 	var out := str(s)
 	for k in c.data["KEYNAME"]:
@@ -1286,7 +1287,7 @@ func key_text(s) -> String:
 
 
 func queue_bark(who, s) -> void:
-	bq.append({"who": who, "s": key_text(s)})
+	bq.append({"who": who, "s": str(s)})
 	if bq.size() > 3:
 		bq.pop_front()
 
@@ -1299,7 +1300,7 @@ func _barks(dt: float) -> void:
 			bcur = null
 	if bcur == null and not bq.is_empty():
 		bcur = bq.pop_front()
-		bcur["t"] = 1.3 + utf16_len(bcur["s"]) * 0.042
+		bcur["t"] = 1.3 + utf16_len(key_text(bcur["s"])) * 0.042
 	for n in npcs_here():
 		if n.bub != null:
 			n.bub["t"] -= dt
@@ -1681,7 +1682,7 @@ func add_item(id, name, desc, reward = null) -> void:
 			else:
 				i["name"] = name
 				i["desc"] = desc
-			say_toast("Got: %s  (I for menu)" % name, 2.2)
+			say_toast("Got: %s  ({key:inv} for menu)" % name, 2.2)
 			audio.emit("item")
 			events.hook("item", {"item": id})
 			return
@@ -1690,7 +1691,7 @@ func add_item(id, name, desc, reward = null) -> void:
 		it["rewards"] = [reward]
 	inv.append(it)
 	audio.emit("item")
-	say_toast("Got: %s  (I for menu)" % name, 2.2)
+	say_toast("Got: %s  ({key:inv} for menu)" % name, 2.2)
 	events.hook("item", {"item": id})
 
 

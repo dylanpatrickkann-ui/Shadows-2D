@@ -27,6 +27,9 @@ Author's decision, 2026-12-29: **Godot is the game.** It is the primary gameplay
 | Evan and Alex spare people | Human enemies they beat lie unconscious and stay (`spares` in the character file), unless Alex has Devour on or the encounter is `to_the_death` | They fall and fade like any other |
 | Emphasis | *Words between asterisks* inside a line are italic; a line somebody else calls out carries his name | Shows the asterisks |
 | People who only mind magick | Room `stealth.only: "magick"` (the farm in A1): walking past is fine, telekinesis in sight is not | Anybody in sight is sent back |
+| Keys and buttons | The player can move all of them (menu, tab "Controls"); an Arts bar shows what casts what ([gamepad.md](../rules/gamepad.md)) | Fixed; no bar |
+| People on chairs, beds, benches | Drawn where the room's `seating` puts them | Drawn at their own place, often beside or above the seat |
+| Ropes, foam, Mist | A rope at rest is not worked out; the lay of a rope is a repeating picture; puffs are textured quads | Ropes not drawn; puffs are ovals |
 | Saves | Written by the game; the page's saves load | Its own; a Godot save loses its followers and sound cues there |
 | Followers in a save | Name the level they come from | A copy of the person |
 | Streets and interiors | Drawn from the same recipes; sub-pixel differences | Reference |

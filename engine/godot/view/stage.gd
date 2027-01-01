@@ -170,7 +170,7 @@ func setup(world, a) -> void:
 	for l in [light_floor, light_front]:
 		l.material = CanvasItemMaterial.new()
 		l.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	for l in [fog_back, fog_front, fx_back, fx_front]:
+	for l in [floor_layer, fog_back, fog_front, fx_back, fx_front]:
 		l.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	world_light = _layer(_paint_light)
 	world_light.material = light_mat
@@ -257,6 +257,8 @@ func render() -> void:
 	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if motion.get("dense", false) or (R.painting and R.painting["smooth"]) \
 		else (CanvasItem.TEXTURE_FILTER_NEAREST if R.cam or not R.painting else CanvasItem.TEXTURE_FILTER_LINEAR)
 	lighting.refresh()
+	lighting.begin()
+	view = Rect2(-frame.position / z, Vector2(W, H) / z).grow(24.0)
 	var layered: bool = lighting.layered
 	bg_light.visible = layered and lighting.inf["background"] > 0.02
 	world_light.visible = lighting.screen_model()
@@ -567,6 +569,7 @@ func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, sc
 		q["rig"] = carried
 	var src: Rect2 = q["rect"]
 	var flip: bool = q["flip"]
+	rot += q.get("turn", 0.0)
 	if q.get("left"):
 		var i: Array = assets.cell("nsh", q.get("sheet", ""), q["left"])
 		if not i.is_empty():
@@ -604,12 +607,13 @@ func _put(list: Array, k: float, h: float, q: Dictionary, x: float, y: float, sc
 
 
 ## something that paints itself (a figure, a rope, a sail) at its place in the paint order
-func _own(list: Array, k: float, h: float, at: Vector2, size: Vector2, rot: float, paint: Callable, rig: Variant = null) -> void:
+## `sig`: everything the drawing depends on. While it stays the same the finished drawing is used again; null: it moves all the time
+func _own(list: Array, k: float, h: float, at: Vector2, size: Vector2, rot: float, paint: Callable, rig: Variant = null, sig: Variant = null) -> void:
 	if rig != null:
 		at = rig * at
 		rot += rig.get_rotation()
 		size *= rig.get_scale().x
-	list.append([k, h, list.size(), null, Rect2(), false, size, false, rot, at, Color.WHITE, null, null, paint])
+	list.append([k, h, list.size(), null, Rect2(), false, size, false, rot, at, Color.WHITE, null, null, paint, sig])
 
 
 func _quad(list: Array, k: float, x: float, y: float, a: float, b: float, col: Color) -> void:
@@ -648,9 +652,11 @@ func _show(list: Array, into: Node2D) -> void:
 				own.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 				s.add_child(own)
 				painters[s] = own
-			own.paint = q[13]
 			own.visible = true
-			own.queue_redraw()
+			if q[14] == null or own.sig != q[14]:
+				own.paint = q[13]
+				own.sig = q[14]
+				own.queue_redraw()
 		elif own != null:
 			own.visible = false
 		if q.size() > 12 and q[12] != null:
@@ -669,6 +675,15 @@ func _show(list: Array, into: Node2D) -> void:
 var painters := {}              ## pool sprite -> the self-painting layer hanging under it
 var figures := {}               ## pool sprite -> the code-drawn enemy hanging under it
 var carried: Variant = null     ## rig transform of the prop or actor being placed
+var view := Rect2()             ## what the camera shows, in stage coordinates, with a little room around it
+
+
+## nothing of a drawing that reaches `far` from this point can be in the picture
+func _away(at: Vector2, far: float) -> bool:
+	if carried != null:
+		at = carried * at
+		far *= carried.get_scale().x
+	return not view.grow(far).has_point(at)
 
 
 func _actors() -> void:
@@ -723,9 +738,12 @@ func _actors() -> void:
 			w.audio.frame(n, q["sheet"], q["frame"])
 		if n.clip_below != null:
 			q["clip_y"] = n.clip_below
-		var k: float = n.z + (18 if n.sit else 0) + n.sort_off
+		var seat: Dictionary = pose.seat(n.id, q)
+		var k: float = n.z + (18 if n.sit else 0) + n.sort_off + _nearer(seat)
 		var t: Color = lighting.tint(n.x, y - 30, "characters")
 		if n.sheet and w.rigs.has(n.sheet) and not n.pair_hidden:
+			if _away(Vector2(n.x, y), 150.0 * n.scale):
+				continue
 			var m: Array = w.tackle.motion_of(n)
 			var z: float = n.scale * w.rigs.people[n.sheet]["man"].get("scale", 1.0)
 			_own(list, k, n.y, Vector2(n.x, y), Vector2(-z if n.face <= 0 else z, z), 0.0, puppet.figure.bind(n.sheet, w.rigs.at(n.sheet, m[0], m[1]), t, m[0] in ["aim", "threaten", "drunk"]), carried)
@@ -739,7 +757,8 @@ func _actors() -> void:
 		if q.has("frame"):
 			w.audio.frame(p, q["sheet"], q["frame"])
 		var y: float = FT + p.z - p.y
-		var k: float = p.z
+		var seat: Dictionary = pose.seat("hero", q)
+		var k: float = p.z + _nearer(seat)
 		if p.hide_below != null:
 			k = p.hide_below["z"] + 0.5
 		else:
@@ -767,14 +786,27 @@ func _actors() -> void:
 	_show(list, actors)
 
 
+## how much nearer to the eye an entry of "seating" puts somebody in the paint order
+func _nearer(S: Dictionary) -> float:
+	return (w.nn(S.get("y"), 0.0) + w.nn(S.get("sort"), 0.0)) * RB.K
+
+
+## the entry of "seating" somebody is drawn by now ({} for everybody else): their shadow follows it
+func _seated(who: String, q: Dictionary) -> Dictionary:
+	return pose.seat(who, q) if w.room.data.get("seating") else {}
+
+
 ## ropes and foam of the room and of the running scene
 func _rigging(list: Array) -> void:
 	carried = null
 	for id in w.tackle.ropes:
 		var q: Dictionary = w.tackle.ropes[id]
 		if q["on"] and q["pts"].size() > 0:
+			if not view.intersects(q["box"]):
+				continue
 			var m: Vector2 = q["pts"][q["pts"].size() / 2]
-			_own(list, w.jz(w.nn(q["d"].get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, puppet.rope.bind(q, lighting.tint(m.x, m.y, "props")))
+			var t: Color = lighting.tint(m.x, m.y, "props")
+			_own(list, w.jz(w.nn(q["d"].get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, puppet.rope.bind(q, t), null, [w.room, id, q["rev"], q["cut"], q["d"], t])
 	for b in w.cinema.cine["beams"] if w.cinema.cine != null else []:      # shadow is painted among the people, light over them (_beams)
 		if b["k"] == "strokes" and b["t"] < b["d"] and not b["v"].get("light"):
 			_own(list, w.jz(w.nn(b["v"].get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, _strokes.bind(b))
@@ -782,8 +814,10 @@ func _rigging(list: Array) -> void:
 		if d.get("kind") in ["foam", "prints"] and (d.get("if") == null or w.cond(d["if"])):
 			var A: Variant = w.tackle.spot(d["from"])
 			var B: Variant = w.tackle.spot(d["to"])
-			if A != null and B != null:
-				_own(list, w.jz(w.nn(d.get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, (puppet.foam if d["kind"] == "foam" else puppet.prints).bind(d, A, B, lighting.tint((A.x + B.x) / 2, A.y, "props")))
+			if A != null and B != null and view.grow(40.0).intersects(Rect2(A, Vector2.ZERO).expand(B).grow(1.0)):
+				var t: Color = lighting.tint((A.x + B.x) / 2, A.y, "props")
+				_own(list, w.jz(w.nn(d.get("depth"), 340.0)), 0.0, Vector2.ZERO, Vector2.ONE, 0.0, (puppet.foam if d["kind"] == "foam" else puppet.prints).bind(d, A, B, t), null,
+					null if d["kind"] == "foam" else [d, A, B, t])
 
 
 ## how far a ship under someone's feet has carried them, for their shadow
@@ -805,7 +839,19 @@ func _held(list: Array, k: float, h: float, key: String, q: Dictionary, layer: S
 
 
 func _prop(list: Array, P, k: float) -> void:
+	var moved := Vector2.ZERO        # a chair that goes with the one who sits on it
+	for S in w.nn(w.room.data.get("seating"), []):
+		if S.get("prop") == P.id:
+			moved = Vector2(w.nn(S.get("x"), 0.0), w.nn(S.get("y"), 0.0) - w.nn(S.get("h"), 0.0)) * RB.K
+			k += _nearer(S)
 	var y: float = FT + P.zf - P.elev
+	var n = null if P.composite else pose.prop_sprite(P)
+	var f = w.c.kit_frame(n) if n != null else null
+	var b := Vector2.ZERO
+	if f != null:
+		b = lighting.prop_base(P) + moved
+		if _away(Vector2(b.x, FT + P.zf - P.elev), (f["w"] + f["h"] + absf(b.y - FT - P.zf)) * 2.0 * maxf(1.0, P.scale)):
+			return
 	var tint: Color = Color.WHITE if P.unlit or P.layer == "wall" else lighting.tint(P.cx, y - 12, "props")
 	if P.composite:
 		var tx: ImageTexture = assets.texture(str(P.composite["image"]).trim_prefix("@asset:"))
@@ -824,8 +870,6 @@ func _prop(list: Array, P, k: float) -> void:
 		var dh := RB.jx(C["height"])
 		_put(list, k, 0.0, {"src": str(C["image"]).trim_prefix("@asset:"), "rect": r, "w": dw, "h": dh, "ax": dw / 2, "ay": dh, "flip": RB.yes(C.get("flip_x")), "nearest": not C.get("smooth"), "exact": true}, P.cx, y, 1.0, P.alpha, tint)
 		return
-	var n = pose.prop_sprite(P)
-	var f = w.c.kit_frame(n)
 	if f == null:
 		for part in P.m.get("parts", []):   # legacy prop board
 			var q = w.c.tables["propr"].get("%d_%d" % [part[0], part[1]])
@@ -836,7 +880,6 @@ func _prop(list: Array, P, k: float) -> void:
 				_put(list, k, 0.0, {"src": "art/atlases/prototype/haven_props.png", "rect": Rect2(q[0], q[1], q[2], q[3]), "w": q[2] * s, "h": q[3] * s, "ax": q[2] * s / 2, "ay": q[3] * s, "flip": false, "nearest": false},
 					P.cx + dx, y - P.m.get("lift", 0.0) - P.m.get("pole", 0.0) - dy, 1.0, 1.0, tint)
 		return
-	var b: Vector2 = lighting.prop_base(P)
 	var r: float = w.nn(f.get("res"), 1.0)
 	var ax: float = f["w"] / 2.0
 	var ay: float = f["h"]
@@ -849,7 +892,7 @@ func _prop(list: Array, P, k: float) -> void:
 	if P.data.get("cloth") and f.get("anchors") and f["anchors"].has("clew"):
 		_own(list, k, 0.0, Vector2(b.x, yy), Vector2(P.scale, P.scale), P.rot, puppet.sail.bind(f, P.data["cloth"], Color(tint.r, tint.g, tint.b, P.alpha)), carried)
 		return
-	_put(list, k, 0.0, {"src": w.c.kit_image(f), "rect": Rect2(f["x"], f["y"], f["w"] * r, f["h"] * r), "w": f["w"], "h": f["h"], "ax": ax, "ay": ay, "flip": P.flip_x, "nearest": r == 1.0, "mat": _special(P), "mirror": P.flip_x}, b.x, yy, P.scale, P.alpha, tint, P.rot)
+	_put(list, k, 0.0, {"src": w.c.kit_image(f), "rect": Rect2(f["x"], f["y"], f["w"] * r, f["h"] * r), "w": f["w"], "h": f["h"], "ax": ax, "ay": ay, "flip": P.flip_x, "nearest": r == 1.0, "mat": _special(P), "mirror": P.flip_x}, b.x, yy + (0.0 if P.scale == 1.0 else moved.y * (1 - P.scale)), P.scale, P.alpha, tint, P.rot)
 
 
 var specials := {}
@@ -931,7 +974,10 @@ func _paint_floor(ci: Node2D) -> void:
 		if n.pair_hidden or (n.act != null and not n.act["anim"]["shadow"]):
 			continue
 		if n.clip_below == null and not pose.staged(n.id) and not (M and w.nn(M.get("no_shadow"), []).has(n.anim)):
-			var sea := _afloat(n.id, n.x, FT + n.z - n.y)
+			var seat := _seated(n.id, pose.npc(n)) if w.room.data.get("seating") else {}
+			if seat.get("shadow") == false:
+				continue
+			var sea := _afloat(n.id, n.x, FT + n.z - n.y) + Vector2(w.nn(seat.get("x"), 0.0), w.nn(seat.get("y"), 0.0)) * RB.K
 			if not atmosphere.shadow(ci, n.x + sea.x, n.z + sea.y, n.y, 20.0 if n.sit else 13.0, 4.0):
 				ellipse(ci, n.x + sea.x, FT + n.z - n.y + sea.y, 20.0 if n.sit else 13.0, 4.0, sh)
 	for e in R.enemies:
@@ -946,8 +992,11 @@ func _paint_floor(ci: Node2D) -> void:
 				ellipse(ci, e.x, FT + e.z, maxf(2.0, s - e.y * 0.08), s / 4, sh)
 	if not p.hidden and not R.hide_hero and p.hide_below == null and not pose.staged("hero"):
 		var gy: float = maxf(0.0, w.ground_at(p.x, p.z, p.y + 1))
-		var sea := _afloat("hero", p.x, FT + p.z - gy)
-		if not atmosphere.shadow(ci, p.x + sea.x, p.z + sea.y, gy, 14.0, 4.0, p.y - gy):
+		var seat := _seated("hero", pose.hero()) if w.room.data.get("seating") else {}
+		var sea := _afloat("hero", p.x, FT + p.z - gy) + Vector2(w.nn(seat.get("x"), 0.0), w.nn(seat.get("y"), 0.0)) * RB.K
+		if seat.get("shadow") == false:
+			pass
+		elif not atmosphere.shadow(ci, p.x + sea.x, p.z + sea.y, gy, 14.0, 4.0, p.y - gy):
 			ellipse(ci, p.x + sea.x, FT + p.z - gy + sea.y, 14 - minf(8.0, (p.y - gy) * 0.06), 4.0, Color(sh, 0.35))
 	if w.wardrobe.pair != null and w.wardrobe.pair["plan"]["combined"] != null:
 		var o = w.wardrobe.pair["acts"][w.wardrobe.pair["anchor"]]["o"]
@@ -959,6 +1008,7 @@ func _paint_floor(ci: Node2D) -> void:
 			if P and P.get("shadow"):
 				pose_shadow(ci, q, A["scale"] * (R.hero_scale if q == p else 1.0))
 	arts_view.floor_(ci)
+	systems_view.view = view
 	systems_view.floor_(ci)
 	for P in R.props:        # an object nobody has drawn yet: a labelled box
 		if P.data.get("placeholder_box") and not P.hid and (P.cond == null or w.cond(P.cond)):
@@ -988,7 +1038,10 @@ func _paint_floor(ci: Node2D) -> void:
 
 
 func pose_shadow(ci: Node2D, q, size: float) -> void:
-	ellipse(ci, q.x, FT + q.z - q.y, 16.0 * size, 4.0, Color(0, 0, 0, 0.3))
+	var seat := _seated("hero" if q == w.p else q.id, pose.hero() if q == w.p else pose.npc(q)) if w.room.data.get("seating") else {}
+	if seat.get("shadow") == false:
+		return
+	ellipse(ci, q.x + w.nn(seat.get("x"), 0.0) * RB.K, FT + q.z - q.y + (w.nn(seat.get("y"), 0.0) - w.nn(seat.get("h"), 0.0)) * RB.K, 16.0 * size, 4.0, Color(0, 0, 0, 0.3))
 
 
 func _vfx(ci: Node2D, f: Dictionary) -> void:

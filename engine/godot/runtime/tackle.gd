@@ -7,6 +7,7 @@ extends RefCounted
 const RB := preload("res://runtime/room_builder.gd")
 const N := 18                ## pieces of a rope
 const PULL := 900.0          ## gravity, logical px / s2
+const STILL := 0.06          ## a rope whose pieces and ends move less than this in a step, for half a second, hangs still
 
 var w
 var room = null
@@ -40,7 +41,7 @@ func enter() -> void:
 
 func _new(r: Dictionary) -> Dictionary:
 	ropes[r["id"]] = {"d": r, "pts": PackedVector2Array(), "old": PackedVector2Array(), "cut": -1, "from": r.get("from"), "to": r.get("to"), "slack": w.nn(r.get("slack"), 0.06),
-		"hid": RB.yes(r.get("hidden")), "mv": null, "load": {}, "on": false}
+		"hid": RB.yes(r.get("hidden")), "mv": null, "load": {}, "on": false, "rest": 0.0, "ends": [], "rev": 0, "box": Rect2()}
 	return ropes[r["id"]]
 
 
@@ -197,17 +198,64 @@ func step() -> void:
 		if not q["on"]:
 			q["pts"] = PackedVector2Array()
 			continue
-		if q["pts"].size() != N:         # new: hanging at rest
-			q["pts"].resize(N)
-			var hang: float = sqrt(maxf(0.0, q["slack"]) * 0.375) * E[0].distance_to(E[1])
-			for i in N:
-				var u := float(i) / (N - 1)
-				q["pts"][i] = E[0].lerp(E[1], u) + Vector2(0, 4 * hang * u * (1 - u))
-			q["old"] = q["pts"].duplicate()
+		if q["pts"].size() != N:
+			_hang(q, E)
+		if _unseen(q, E):
+			if q["pts"][0].distance_to(E[0]) > STILL or q["pts"][N - 1].distance_to(E[1]) > STILL:
+				_hang(q, E)
+			continue
+		if _rests(q, E, dt):
+			continue
+		var was: PackedVector2Array = q["pts"].duplicate()
 		var left := dt
 		while left > 0.0001:
 			_swing(q, E, minf(left, 1.0 / 90))
 			left -= 1.0 / 90
+		if dt > 0:
+			var far := 0.0
+			for i in N:
+				far = maxf(far, was[i].distance_squared_to(q["pts"][i]))
+			q["rest"] = q["rest"] + dt if far < (STILL * dt * 60) ** 2 else 0.0
+		_moved(q)
+
+
+func _hang(q: Dictionary, E: Array) -> void:          ## new, or out of sight: at rest between its ends
+	q["pts"].resize(N)
+	var deep: float = sqrt(maxf(0.0, q["slack"]) * 0.375) * E[0].distance_to(E[1])
+	for i in N:
+		var u := float(i) / (N - 1)
+		q["pts"][i] = E[0].lerp(E[1], u) + Vector2(0, 4 * deep * u * (1 - u))
+	q["old"] = q["pts"].duplicate()
+	_moved(q)
+
+
+func _moved(q: Dictionary) -> void:
+	q["rev"] += 1                    # the picture of it is out of date
+	var B := Rect2(q["pts"][0], Vector2.ZERO)
+	for v in q["pts"]:
+		B = B.expand(v)
+	q["box"] = B.grow(6.0)
+
+
+## a whole rope far outside the picture, with nobody on it: nothing to work out
+func _unseen(q: Dictionary, E: Array) -> bool:
+	if q["cut"] >= 0 or not q["load"].is_empty() or q["mv"] != null or q["d"].get("scene"):
+		return false
+	var z: float = w.V["zoom"]
+	var B := Rect2(-w.V["ox"] / z, -w.V["oy"] / z, 960 / z, 544 / z).grow(160.0)
+	return not B.intersects(Rect2(E[0], Vector2.ZERO).expand(E[1]).grow(1.0))
+
+
+## Working out a rope is by far the dearest thing in a harbour or a wreck. One that hangs still and that nobody pulls at is left alone
+## until an end moves, somebody takes hold of it, or it is cut.
+func _rests(q: Dictionary, E: Array, dt: float) -> bool:
+	var now := [E[0], E[1], q["slack"], q["cut"]]
+	var same: bool = q["ends"].size() == 4 and q["ends"][0].distance_to(E[0]) < STILL and q["ends"][1].distance_to(E[1]) < STILL and q["ends"][2] == now[2] and q["ends"][3] == now[3]
+	if not same or not q["load"].is_empty() or q["mv"] != null or q["d"].get("water") != null:
+		q["ends"] = now
+		q["rest"] = 0.0
+		return false
+	return q["rest"] >= 0.5 or dt == 0.0
 
 
 func _swing(q: Dictionary, E: Array, dt: float) -> void:

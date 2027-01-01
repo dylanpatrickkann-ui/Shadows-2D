@@ -1,12 +1,12 @@
 extends RefCounted
 ## The game menu (design/rules/menu.md): tabs, rows, equipment, items, Arts loadout. State and rules only; view/menu.gd draws it.
-## The world waits while it is open. A row is {label, right, dim, hint, pick, alt, detail} or {header}. "Talents" (talents.gd) and "System"
-## are the tabs the page does not have; they show once the program has set up its own rows, so the page's recordings still apply.
+## The world waits while it is open. A row is {label, right, dim, hint, pick, alt, detail} or {header}. "Talents" (talents.gd), "Controls"
+## and "System" are the tabs the page does not have; they show once the program has set up its own rows, so the page's recordings still apply.
 
 const RB := preload("res://runtime/room_builder.gd")
 const Talents := preload("res://runtime/talents.gd")
-const TABS := [["character", "Character"], ["stats", "Stats"], ["equipment", "Equipment"], ["inventory", "Inventory"], ["powers", "Powers"], ["talents", "Talents"], ["quests", "Quests"], ["system", "System"]]
-const OWN := ["talents", "system"]      ## not on the page
+const TABS := [["character", "Character"], ["stats", "Stats"], ["equipment", "Equipment"], ["inventory", "Inventory"], ["powers", "Powers"], ["talents", "Talents"], ["quests", "Quests"], ["controls", "Controls"], ["system", "System"]]
+const OWN := ["talents", "controls", "system"]      ## not on the page
 const KINDS := [["key", "Key items"], ["consumable", "Consumables"], ["weapon", "Weapons"], ["gear", "Gear"], ["material", "Materials"], ["other", "Other"]]
 const KIND := {"active": "Active", "toggle": "Toggle", "passive": "Passive", "utility": "Utility", "basic": "Basic attack", "foundation": "Foundation"}
 
@@ -18,6 +18,7 @@ var sel := {}
 var msg := {"s": "", "t": 0.0}
 var talents := Talents.new()
 var system := []            ## rows the program adds: [{label, right (Callable or text), pick, alt}]
+var controls: Callable      ## the rows of "Controls", from the program
 
 
 func open() -> void:
@@ -144,6 +145,7 @@ func rows() -> Array:
 		"powers": return _powers()
 		"quests": return _quests()
 		"system": return system
+		"controls": return controls.call() if controls.is_valid() else []
 	return []
 
 
@@ -355,7 +357,7 @@ func _powers() -> Array:
 	var out := []
 	var act: Array = of.call(["active"])
 	if not act.is_empty():
-		out.append({"header": true, "label": "Equipped Arts (keys 1–%d)" % q["loadout"].size()})
+		out.append({"header": true, "label": "Equipped Arts"})
 		for i in q["loadout"].size():
 			var aid = q["loadout"][i]
 			var cycle := func():
@@ -367,14 +369,14 @@ func _powers() -> Array:
 				if j >= 0:
 					q["loadout"][j] = aid
 				q["loadout"][i] = n
-			out.append({"label": "%d   %s" % [i + 1, AB[aid]["name"] if aid else "—"], "dim": not aid, "right": cost_line(AB[aid]) if aid else "", "hint": "{use} cycle   {alt} clear", "pick": cycle,
+			out.append({"label": "{key:art%d}   %s" % [i + 1, AB[aid]["name"] if aid else "—"], "dim": not aid, "right": cost_line(AB[aid]) if aid else "", "hint": "{use} cycle   {alt} clear", "pick": cycle,
 				"alt": func():
 					if not _locked(w.c.data["RULES"]["loadout"]):
 						q["loadout"][i] = null,
 				"detail": {"kind": "art", "art": aid} if aid else {"kind": "text", "text": "Empty slot. Press {use} to put a known Art here."}})
 	var tog: Array = of.call(["toggle"])
 	if not tog.is_empty():
-		out.append({"header": true, "label": "Toggles (Q)"})
+		out.append({"header": true, "label": "Toggles ({key:toggle})"})
 		for aid in tog:
 			var on: bool = q["toggles"].has(aid)
 			out.append({"label": AB[aid]["name"], "right": "on" if on else "off", "bright": on, "hint": "{use} toggle" if id == w.hero else "", "pick": w.arts.toggle.bind(aid) if id == w.hero else null, "detail": {"kind": "art", "art": aid}})

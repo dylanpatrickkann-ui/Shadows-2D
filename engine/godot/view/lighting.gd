@@ -18,6 +18,8 @@ var ambient := [1.0, 1.0, 1.0]
 var grad = null
 var authored := []
 var changed := false
+var live := []              ## [light, place, intensity] of the lights that shine in this picture; see begin()
+var lit := false
 
 
 ## what the "lighting" effect has changed in this room, taken over once per frame
@@ -47,7 +49,25 @@ static func rgb(h) -> Array:
 	return [q.r, q.g, q.b]
 
 
+## Once per picture, before anything asks for a tint. Every prop and person asks every light; what a light does is the same for all of them.
+func begin() -> void:
+	live = _live()
+	lit = true
+
+
+func _live() -> Array:
+	var out := []
+	for L in src:
+		var k := level(L)
+		if k > 0:
+			var P = point(L)
+			if P != null:
+				out.append([L, P, k])
+	return out
+
+
 func enter_room() -> void:
+	lit = false
 	src = []
 	emissive = []
 	zones = []
@@ -215,8 +235,10 @@ func apply(mat: ShaderMaterial, kind: String, amount: float) -> void:
 
 func _reach(L: Dictionary, x: float, y: float) -> float:
 	var P = point(L)
-	if P == null:
-		return 0.0
+	return 0.0 if P == null else _falls(L, P, x, y)
+
+
+static func _falls(L: Dictionary, P: Vector2, x: float, y: float) -> float:
 	var dx: float = x - P.x
 	var dy: float = (y - P.y) / L["aspect"]
 	var d := sqrt(dx * dx + dy * dy) / float(L["r"])
@@ -233,8 +255,9 @@ func _reach(L: Dictionary, x: float, y: float) -> float:
 ## brightness of the air at a point (dust shows where light falls)
 func sample(x: float, y: float) -> float:
 	var m: float = (ambient[0] + ambient[1] + ambient[2]) / 3
-	for L in src:
-		var k: float = level(L) * _reach(L, x, y)
+	for q in (live if lit else _live()):
+		var L: Dictionary = q[0]
+		var k: float = q[2] * _falls(L, q[1], x, y)
 		m += -k * m if L["neg"] else (L["col"][0] + L["col"][1] + L["col"][2]) / 3 * k
 	return m
 
@@ -248,9 +271,10 @@ func tint(x: float, y: float, kind: String) -> Color:
 		if kind != "characters" or w.room.painting == null or w.room.painting["lighting"]:
 			return Color.WHITE
 		var m: float = (ambient[0] + ambient[1] + ambient[2]) / 3
-		for L in src:
+		for s in (live if lit else _live()):
+			var L: Dictionary = s[0]
 			if not L["neg"]:
-				m += (L["col"][0] + L["col"][1] + L["col"][2]) / 3 * level(L) * _reach(L, x, y)
+				m += (L["col"][0] + L["col"][1] + L["col"][2]) / 3 * s[2] * _falls(L, s[1], x, y)
 		m = minf(1.06, m)
 		return Color(m, m, m)
 	var q: float = inf[kind]
@@ -266,8 +290,9 @@ func tint(x: float, y: float, kind: String) -> Color:
 		for i in 3:
 			out[i] *= lerpf(grad["top"][i], grad["bottom"][i], u)
 	var neg := 1.0
-	for L in src:
-		var k: float = level(L) * _reach(L, x, y) * L["aff"][kind]
+	for s in (live if lit else _live()):
+		var L: Dictionary = s[0]
+		var k: float = s[2] * _falls(L, s[1], x, y) * L["aff"][kind]
 		if k <= 0:
 			continue
 		if L["neg"]:
