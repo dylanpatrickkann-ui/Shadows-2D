@@ -24,12 +24,12 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `a1_outskirts` | Outskirts | 1200×360 |  | a1_square, a1_fork, a1_road | 10/1 |  |  |
 | `a1_fork` | Woodland fork | 1100×360 | yarth | a1_outskirts, a1_hunt, a1_orepath, a1_cave | 11/1 |  |  |
 | `a1_hunt` | Hunting grounds | 1300×360 |  | a1_fork | 12/2 |  |  |
-| `a1_orepath` | Ore road | 1300×360 |  | a1_fork | 14/5 |  |  |
-| `a1_cave` | Cave | 1100×360 |  | a1_fork | 4/4 |  |  |
+| `a1_orepath` | Ore road | 1300×360 |  | a1_fork | 19/5 |  |  |
+| `a1_cave` | Cave | 1100×360 |  | a1_fork | 21/4 |  |  |
 | `a1_road` | The road northeast | 1500×360 | rose_av, irr_brigand, irr_bandit, irr_bandit_b, irr_bandit, irr_highwayman, irr_highwayman, irr_poacher |  | 12/4 |  |  |
 
 
-## Runtime art loaded for this level (90.0 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (99.61 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -62,6 +62,15 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `art/atlases/prototype/irr_brigand_scene_cast_atlas.webp` | 4080×2730 | 2.52 | not_recorded |
 | `art/atlases/prototype/irr_highwayman_cast_atlas.webp` | 4080×3600 | 2.42 | not_recorded |
 | `art/atlases/prototype/irr_poacher_cast_atlas.webp` | 4080×3680 | 2.45 | not_recorded |
+| `art/atlases/prototype/sub_depth_kit_atlas.webp` | 2624×504 | 0.62 | not_recorded |
+| `art/atlases/prototype/sub_ecology_kit_atlas.webp` | 2187×397 | 0.6 | not_recorded |
+| `art/atlases/prototype/sub_equipment_kit_atlas.webp` | 1791×200 | 0.28 | not_recorded |
+| `art/atlases/prototype/sub_formations_kit_atlas.webp` | 3884×1136 | 3.02 | not_recorded |
+| `art/atlases/prototype/sub_ground_kit_atlas.webp` | 1344×141 | 0.16 | not_recorded |
+| `art/atlases/prototype/sub_rail_kit_atlas.webp` | 1958×214 | 0.42 | not_recorded |
+| `art/atlases/prototype/sub_resources_kit_atlas.webp` | 3328×240 | 0.73 | not_recorded |
+| `art/atlases/prototype/sub_structures_kit_atlas.webp` | 3846×664 | 1.37 | not_recorded |
+| `art/atlases/prototype/sub_surfaces_kit_atlas.webp` | 3839×840 | 2.41 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 3027×1440 | 5.61 | not_recorded |
 | `art/atlases/prototype/wld_trail_kit_atlas.webp` | 3997×473 | 1.66 | not_recorded |
@@ -92,6 +101,15 @@ Preview: `ai_context/previews/scenes/act2_a1_alainne.webp` (all rooms); per room
 | `art/atlases/prototype/imp_shelters_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_shelters_kit_atlas.webp` |
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_storage_kit_atlas.webp` |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_vehicles_kit_atlas.webp` |
+| `art/atlases/prototype/sub_depth_kit_atlas.webp` | 6 | `ai_context/previews/environments/sub_depth_kit_atlas.webp` |
+| `art/atlases/prototype/sub_ecology_kit_atlas.webp` | 6 | `ai_context/previews/environments/sub_ecology_kit_atlas.webp` |
+| `art/atlases/prototype/sub_equipment_kit_atlas.webp` | 9 | `ai_context/previews/environments/sub_equipment_kit_atlas.webp` |
+| `art/atlases/prototype/sub_formations_kit_atlas.webp` | 21 | `ai_context/previews/environments/sub_formations_kit_atlas.webp` |
+| `art/atlases/prototype/sub_ground_kit_atlas.webp` | 3 | `ai_context/previews/environments/sub_ground_kit_atlas.webp` |
+| `art/atlases/prototype/sub_rail_kit_atlas.webp` | 6 | `ai_context/previews/environments/sub_rail_kit_atlas.webp` |
+| `art/atlases/prototype/sub_resources_kit_atlas.webp` | 16 | `ai_context/previews/environments/sub_resources_kit_atlas.webp` |
+| `art/atlases/prototype/sub_structures_kit_atlas.webp` | 13 | `ai_context/previews/environments/sub_structures_kit_atlas.webp` |
+| `art/atlases/prototype/sub_surfaces_kit_atlas.webp` | 12 | `ai_context/previews/environments/sub_surfaces_kit_atlas.webp` |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 20 | `ai_context/previews/environments/wld_ground_kit_atlas.webp` |
 | `art/atlases/prototype/wld_parallax_kit_atlas.webp` | 21 | `ai_context/previews/environments/wld_parallax_kit_atlas.webp` |
 | `art/atlases/prototype/wld_trail_kit_atlas.webp` | 18 | `ai_context/previews/environments/wld_trail_kit_atlas.webp` |

@@ -2,13 +2,13 @@
 
 `act2_a1_alainne` · [← all levels](../README.md) · [scene notes](../../scenes/act2_a1_alainne.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53043355959/artifacts/18364355906)** (10.1 MB, until 30 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53239972377/artifacts/18441444062)** (10.4 MB, until 1 Feb 2027)
 
 <a id="act2-a1-alainne-a1-orepath"></a>
 
 ## Ore road
 
-Room `a1_orepath` · changed 30 Dec 2026
+Room `a1_orepath` · changed 2 Jan 2027
 
 On arrival
 
@@ -39,6 +39,22 @@ Encounter `a1_q4_beast` · changed 26 Dec 2026
 Encounter
 
 ![a1_q4_beast (stoneback), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q4_beast.webp)
+
+<a id="act2-a1-alainne-a1-cave"></a>
+
+## Cave
+
+Room `a1_cave` · changed 2 Jan 2027
+
+On arrival
+
+![Cave, On arrival](../thumbs/act2_a1_alainne/a1_cave.webp)
+
+<details><summary>Whole room</summary>
+
+![Cave, whole room](../../previews/rooms/act2_a1_alainne__a1_cave.webp)
+
+</details>
 
 <a id="act2-a1-alainne-a1-road"></a>
 
@@ -241,22 +257,6 @@ Encounter `a1_q2_game` · changed 26 Dec 2026
 Encounter
 
 ![a1_q2_game (deer, rabbit), Encounter](../thumbs/act2_a1_alainne/encounter--a1_q2_game.webp)
-
-<a id="act2-a1-alainne-a1-cave"></a>
-
-## Cave
-
-Room `a1_cave` · changed 30 Dec 2026
-
-On arrival
-
-![Cave, On arrival](../thumbs/act2_a1_alainne/a1_cave.webp)
-
-<details><summary>Whole room</summary>
-
-![Cave, whole room](../../previews/rooms/act2_a1_alainne__a1_cave.webp)
-
-</details>
 
 <a id="act2-a1-alainne-a1-smithy"></a>
 

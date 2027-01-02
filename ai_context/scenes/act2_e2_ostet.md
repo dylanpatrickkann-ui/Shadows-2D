@@ -25,12 +25,12 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 | `e2_tower` | Wizard tower: lower rooms | 1200×360 |  | e2_fork, e2_stair | 0/1 |  |  |
 | `e2_stair` | Tower stair | 1100×360 |  | e2_tower, e2_top | 1/1 |  |  |
 | `e2_top` | Tower: upper chamber and roof | 1100×360 |  | e2_stair, e2_tower | 4/3 |  |  |
-| `e2_cave` | Ostet cave | 1300×360 |  | e2_fork | 2/3 |  |  |
+| `e2_cave` | Ostet cave | 1300×360 |  | e2_fork | 22/3 |  |  |
 | `e2_relay` | Relay approach | 1400×360 | imperial_guard_c, imperial_guard_d | e2_mast | 11/0 |  |  |
 | `e2_mast` | Imperial relay | 1200×360 |  |  | 12/3 |  |  |
 
 
-## Runtime art loaded for this level (76.91 MB on disk, plus shared boot art)
+## Runtime art loaded for this level (84.46 MB on disk, plus shared boot art)
 
 | asset | px | MB | approval |
 |---|---|---|---|
@@ -53,6 +53,12 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 | `art/atlases/prototype/imperial_guard_march_cast_atlas.webp` | 2048×688 | 0.44 | not_recorded |
 | `art/atlases/prototype/mays_cast_atlas.webp` | 4060×2520 | 1.86 | not_recorded |
 | `art/atlases/prototype/rainoc_cast_atlas.webp` | 3744×1280 | 1.27 | not_recorded |
+| `art/atlases/prototype/sub_depth_kit_atlas.webp` | 2624×504 | 0.62 | not_recorded |
+| `art/atlases/prototype/sub_ecology_kit_atlas.webp` | 2187×397 | 0.6 | not_recorded |
+| `art/atlases/prototype/sub_formations_kit_atlas.webp` | 3884×1136 | 3.02 | not_recorded |
+| `art/atlases/prototype/sub_ground_kit_atlas.webp` | 1344×141 | 0.16 | not_recorded |
+| `art/atlases/prototype/sub_resources_kit_atlas.webp` | 3328×240 | 0.73 | not_recorded |
+| `art/atlases/prototype/sub_surfaces_kit_atlas.webp` | 3839×840 | 2.41 | not_recorded |
 | `art/atlases/prototype/veraken_cast_atlas.webp` | 3840×2448 | 2.73 | not_recorded |
 | `art/atlases/prototype/wld_cliffs_kit_atlas.webp` | 3837×388 | 1.57 | not_recorded |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 3986×596 | 3.14 | not_recorded |
@@ -83,6 +89,12 @@ Preview: `ai_context/previews/scenes/act2_e2_ostet.webp` (all rooms); per room `
 | `art/atlases/prototype/imp_storage_kit_atlas.webp` | 27 | `ai_context/previews/environments/imp_storage_kit_atlas.webp` |
 | `art/atlases/prototype/imp_tents_kit_atlas.webp` | 37 | `ai_context/previews/environments/imp_tents_kit_atlas.webp` |
 | `art/atlases/prototype/imp_vehicles_kit_atlas.webp` | 12 | `ai_context/previews/environments/imp_vehicles_kit_atlas.webp` |
+| `art/atlases/prototype/sub_depth_kit_atlas.webp` | 6 | `ai_context/previews/environments/sub_depth_kit_atlas.webp` |
+| `art/atlases/prototype/sub_ecology_kit_atlas.webp` | 6 | `ai_context/previews/environments/sub_ecology_kit_atlas.webp` |
+| `art/atlases/prototype/sub_formations_kit_atlas.webp` | 21 | `ai_context/previews/environments/sub_formations_kit_atlas.webp` |
+| `art/atlases/prototype/sub_ground_kit_atlas.webp` | 3 | `ai_context/previews/environments/sub_ground_kit_atlas.webp` |
+| `art/atlases/prototype/sub_resources_kit_atlas.webp` | 16 | `ai_context/previews/environments/sub_resources_kit_atlas.webp` |
+| `art/atlases/prototype/sub_surfaces_kit_atlas.webp` | 12 | `ai_context/previews/environments/sub_surfaces_kit_atlas.webp` |
 | `art/atlases/prototype/wld_cliffs_kit_atlas.webp` | 18 | `ai_context/previews/environments/wld_cliffs_kit_atlas.webp` |
 | `art/atlases/prototype/wld_ground_kit_atlas.webp` | 20 | `ai_context/previews/environments/wld_ground_kit_atlas.webp` |
 | `art/atlases/prototype/wld_magick_kit_atlas.webp` | 12 | `ai_context/previews/environments/wld_magick_kit_atlas.webp` |

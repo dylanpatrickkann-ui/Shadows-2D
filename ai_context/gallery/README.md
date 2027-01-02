@@ -6,6 +6,21 @@ Every level, room, cinematic and encounter at gameplay scale, newest changes fir
 
 ## Recent changes
 
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-cave) · Cave**  
+Room · 2 Jan 2027
+
+[![Cave](thumbs/act2_a1_alainne/a1_cave.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-cave)
+
+**[Alainne](levels/act2_a1_alainne.md#act2-a1-alainne-a1-orepath) · Ore road**  
+Room · 2 Jan 2027
+
+[![Ore road](thumbs/act2_a1_alainne/a1_orepath.webp)](levels/act2_a1_alainne.md#act2-a1-alainne-a1-orepath)
+
+**[Second Camp, near Ostet](levels/act2_e2_ostet.md#act2-e2-ostet-e2-cave) · Ostet cave**  
+Room · 2 Jan 2027
+
+[![Ostet cave](thumbs/act2_e2_ostet/e2_cave.webp)](levels/act2_e2_ostet.md#act2-e2-ostet-e2-cave)
+
 **[Fang's Point](levels/fangs_point.md#fangs-point-fp-checkpoint) · Checkpoint**  
 Room · 1 Jan 2027
 
@@ -51,23 +66,10 @@ Room · 1 Jan 2027
 
 [![Alainne: inn room, night](thumbs/act2_alainne_inn/ai_room.webp)](levels/act2_alainne_inn.md#act2-alainne-inn-ai-room)
 
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-cell) · A private chamber**  
-Room · 1 Jan 2027
-
-[![A private chamber](thumbs/act2_alex_cell/ac_cell.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-cell)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-roserm) · Rose's room**  
-Room · 1 Jan 2027
-
-[![Rose's room](thumbs/act2_alex_cell/ac_roserm.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-roserm)
-
-**[The Crow](levels/act2_alex_cell.md#act2-alex-cell-ac-skatepark) · The skatepark**  
-Room · 1 Jan 2027
-
-[![The skatepark](thumbs/act2_alex_cell/ac_skatepark.webp)](levels/act2_alex_cell.md#act2-alex-cell-ac-skatepark)
-
 ## Levels
 
+- **[Second Camp, near Ostet](levels/act2_e2_ostet.md)** · 2 Jan 2027<br>12 rooms, 3 cinematics, 7 encounters
+- **[Alainne](levels/act2_a1_alainne.md)** · 2 Jan 2027<br>11 rooms, 3 cinematics, 4 encounters
 - **[Fang's Point](levels/fangs_point.md)** · 1 Jan 2027<br>9 rooms, 15 cinematics, 1 encounter
 - **[Haven: Skyway Bar](levels/skyway_bar.md)** · 1 Jan 2027<br>1 room, 1 cinematic
 - **[Haven: Maintenance room](levels/maintenance_room.md)** · 1 Jan 2027<br>1 room, 12 cinematics
@@ -86,11 +88,9 @@ Room · 1 Jan 2027
 - **[First Camp](levels/act2_e1_first_camp.md)** · 31 Dec 2026<br>10 rooms, 5 cinematics, 10 encounters
 - **[Mireval](levels/act2_a5_mireval.md)** · 31 Dec 2026<br>7 rooms, 4 cinematics, 3 encounters
 - **[Calais](levels/act2_a2_calais.md)** · 31 Dec 2026<br>10 rooms, 3 cinematics, 8 encounters
-- **[Alainne](levels/act2_a1_alainne.md)** · 31 Dec 2026<br>11 rooms, 3 cinematics, 4 encounters
 - **[Fifth Camp, near Veyrac](levels/act2_e5_veyrac.md)** · 31 Dec 2026<br>9 rooms, 8 cinematics, 4 encounters
 - **[Fourth Camp](levels/act2_e4_fourth_camp.md)** · 31 Dec 2026<br>11 rooms, 4 cinematics, 4 encounters
 - **[Third Camp, near Hope's Crossing](levels/act2_e3_hopes_crossing.md)** · 31 Dec 2026<br>11 rooms, 3 cinematics, 8 encounters
-- **[Second Camp, near Ostet](levels/act2_e2_ostet.md)** · 31 Dec 2026<br>12 rooms, 3 cinematics, 7 encounters
 - **[Off Tulio's ship](levels/act2_tulio_ship_escape.md)** · 31 Dec 2026<br>5 rooms, 9 cinematics
 - **[Captain Monte's Encampment](levels/act2_s5_monte.md)** · 31 Dec 2026<br>9 rooms, 4 cinematics, 2 encounters
 - **[Fort Grossir](levels/act2_s3_fort_grossir.md)** · 31 Dec 2026<br>11 rooms, 2 cinematics, 8 encounters
@@ -113,6 +113,7 @@ Room · 1 Jan 2027
 
 ## Test levels
 
+- **[Test: Subterranean kit](levels/test_subterranean.md)** · 2 Jan 2027<br>7 rooms
 - **[Test: Act II systems](levels/test_act2_systems.md)** · 31 Dec 2026<br>29 rooms, 22 encounters
 - **[Test: enemy AI and boss](levels/test_enemy_ai.md)** · 31 Dec 2026<br>3 rooms, 5 encounters
 - **[Test: innate utilities](levels/test_utilities.md)** · 29 Dec 2026<br>1 room, 1 encounter

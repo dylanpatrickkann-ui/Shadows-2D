@@ -2,7 +2,33 @@
 
 `act2_e2_ostet` · [← all levels](../README.md) · [scene notes](../../scenes/act2_e2_ostet.md)
 
-**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53122784128/artifacts/18395023858)** (10.8 MB, until 31 Jan 2027)
+**[Open full-resolution screenshots](https://github.com/dylanpatrickkann-ui/Shadows-2D/actions/runs/53239972377/artifacts/18442805280)** (11.4 MB, until 1 Feb 2027)
+
+<a id="act2-e2-ostet-e2-cave"></a>
+
+## Ostet cave
+
+Room `e2_cave` · changed 2 Jan 2027
+
+On arrival
+
+![Ostet cave, On arrival](../thumbs/act2_e2_ostet/e2_cave.webp)
+
+<details><summary>Whole room</summary>
+
+![Ostet cave, whole room](../../previews/rooms/act2_e2_ostet__e2_cave.webp)
+
+</details>
+
+<a id="act2-e2-ostet-e2-cave-encounter-e2-q5-beast"></a>
+
+### e2_q5_beast (giant_spider)
+
+Encounter `e2_q5_beast` · changed 26 Dec 2026
+
+Encounter
+
+![e2_q5_beast (giant_spider), Encounter](../thumbs/act2_e2_ostet/encounter--e2_q5_beast.webp)
 
 <a id="act2-e2-ostet-e2-camp"></a>
 
@@ -241,32 +267,6 @@ On arrival
 ![Tower stair, whole room](../../previews/rooms/act2_e2_ostet__e2_stair.webp)
 
 </details>
-
-<a id="act2-e2-ostet-e2-cave"></a>
-
-## Ostet cave
-
-Room `e2_cave` · changed 26 Dec 2026
-
-On arrival
-
-![Ostet cave, On arrival](../thumbs/act2_e2_ostet/e2_cave.webp)
-
-<details><summary>Whole room</summary>
-
-![Ostet cave, whole room](../../previews/rooms/act2_e2_ostet__e2_cave.webp)
-
-</details>
-
-<a id="act2-e2-ostet-e2-cave-encounter-e2-q5-beast"></a>
-
-### e2_q5_beast (giant_spider)
-
-Encounter `e2_q5_beast` · changed 26 Dec 2026
-
-Encounter
-
-![e2_q5_beast (giant_spider), Encounter](../thumbs/act2_e2_ostet/encounter--e2_q5_beast.webp)
 
 <a id="act2-e2-ostet-e2-mast"></a>
 
