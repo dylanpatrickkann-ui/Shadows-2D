@@ -39,7 +39,7 @@ blocks. A room dressed before needs `--force`. Painted plates are refused.
 
 ## Limits
 - Empire and wilderness only. Haven's rooms are painted plates and facade recipes, which this does not make.
-- No cave, crypt, temple, stone hall or ship interior: there is no approved kit to build them from. Interiors all have the timber shell.
+- No cave, crypt, temple, stone hall or ship interior. Caves have an approved kit since 2027-01-01 (`tools/cave_look.py` composes them by hand), not yet a rule here; for the others there is none. Interiors all have the timber shell.
 - No dialogue, quest, enemy, reward or combat number. Residents are placed without lines.
 - Story people stay where they stood, so an innkeeper may not be behind the new bar. Move him in the Studio.
 - The pictures of `render_room.py` show dusk and night brighter on props than the game does; judge light in Godot.

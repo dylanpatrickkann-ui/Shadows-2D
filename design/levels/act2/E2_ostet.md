@@ -35,7 +35,7 @@ XP counts the quest and its fights together.
 | `e2_tower` | Wizard tower: lower rooms | 1200 | **needs a set** | none |
 | `e2_stair` | Tower stair | 1100 | **needs a set** | none |
 | `e2_top` | Tower: upper chamber and roof | 1100 | **needs a set** | none |
-| `e2_cave` | Ostet cave | 1300 | **needs a set** | none |
+| `e2_cave` | Ostet cave | 1300 | Subterranean EDK (tools/cave_look.py) | none: staged, author review pending |
 | `e2_relay` | Relay approach | 1400 | approved kits, laid out like `test_imperial:imp_garrison` | a dressing pass of its own |
 | `e2_mast` | Imperial relay | 1200 | approved kits, laid out like `test_imperial:imp_garrison` | a dressing pass of its own |
 

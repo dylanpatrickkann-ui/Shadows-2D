@@ -3491,8 +3491,7 @@
     {
      "placeholder": {
       "kind": "panel",
-      "color": "#1d1b22",
-      "stripe": "#26232c"
+      "color": "#1b1a20"
      },
      "pos": {
       "x": 0,
@@ -3502,17 +3501,337 @@
       "w": 1300,
       "h": 196
      },
-     "notes": "greybox wall"
+     "notes": "behind everything; covered by rock"
     },
     {
-     "placeholder": {
-      "kind": "floor",
-      "color": "#322d30"
+     "sprite": "sub_wall_strip",
+     "pos": {
+      "x": -190,
+      "y": 128
      },
-     "notes": "greybox floor"
+     "motion": {
+      "id": "px_sub_wall_strip_128",
+      "travel_factor": 0,
+      "camera_factor": 0.06,
+      "repeat_x": true,
+      "alpha": 0.55
+     }
+    },
+    {
+     "sprite": "sub_wall_strip",
+     "pos": {
+      "x": -40,
+      "y": 197
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": 0,
+      "y": 73.69
+     },
+     "motion": {
+      "id": "px_ceiling_73",
+      "travel_factor": 0,
+      "camera_factor": 0.1,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_tile_damp",
+     "floor": true
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 120,
+      "y": 214
+     }
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 560,
+      "y": 212
+     }
+    },
+    {
+     "sprite": "sub_decal_bedrock",
+     "pos": {
+      "x": 700,
+      "y": 300
+     }
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 960,
+      "y": 216
+     }
+    },
+    {
+     "sprite": "sub_decal_bedrock",
+     "pos": {
+      "x": 1130,
+      "y": 328
+     }
     }
    ],
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "lighting": {
+    "ambient": "#8d8799",
+    "sources": [
+     {
+      "id": "daylight",
+      "at": {
+       "x": 20,
+       "y": 260,
+       "h": 50
+      },
+      "radius": 190,
+      "color": "#c9d6e6",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0
+     },
+     {
+      "id": "fungi_a",
+      "prop": "e2_cave_bg_fungi_a",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 8
+      },
+      "radius": 75,
+      "color": "#7fe6d6",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.22
+     },
+     {
+      "id": "fungi_b",
+      "prop": "e2_cave_bg_fungi_b",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 8
+      },
+      "radius": 80,
+      "color": "#7fe6d6",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.22
+     },
+     {
+      "id": "lair",
+      "at": {
+       "x": 860,
+       "y": 280,
+       "h": 40
+      },
+      "radius": 230,
+      "color": "#b9a9c4",
+      "intensity": 0.28,
+      "falloff": "smooth",
+      "glow": 0
+     }
+    ],
+    "notes": "DRAFT: day from the mouth, the glow of ordinary fungi, a faint pool so the fight stays readable"
+   },
    "props": [
+    {
+     "id": "e2_cave_bg_mouth",
+     "sprite": "sub_entrance_tunnel",
+     "pos": {
+      "x": 40,
+      "y": 200
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_teeth",
+     "sprite": "sub_ceiling_teeth",
+     "layer": "wall",
+     "pos": {
+      "x": 250,
+      "y": 64.77
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_curtain",
+     "sprite": "sub_ceiling_curtain",
+     "layer": "wall",
+     "pos": {
+      "x": 640,
+      "y": 61.36
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_deep",
+     "sprite": "sub_ceiling_deep",
+     "layer": "wall",
+     "pos": {
+      "x": 905,
+      "y": 64.77
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_triple",
+     "sprite": "sub_ceiling_triple",
+     "layer": "wall",
+     "pos": {
+      "x": 1210,
+      "y": 61.36
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_mites_a",
+     "sprite": "sub_stalagmite_low",
+     "pos": {
+      "x": 170,
+      "y": 210
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_column",
+     "sprite": "sub_column_narrow",
+     "pos": {
+      "x": 420,
+      "y": 206
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_boulders",
+     "sprite": "sub_boulder_cluster",
+     "pos": {
+      "x": 560,
+      "y": 208
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_fungi_a",
+     "sprite": "sub_fungi_turquoise",
+     "pos": {
+      "x": 486,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_bones_a",
+     "sprite": "sub_animal_bones",
+     "pos": {
+      "x": 720,
+      "y": 218
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_mites_b",
+     "sprite": "sub_stalagmite_triple",
+     "pos": {
+      "x": 810,
+      "y": 207
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_web_wall",
+     "sprite": "sub_web_barrier",
+     "pos": {
+      "x": 930,
+      "y": 200
+     },
+     "solid": false,
+     "elev": 14
+    },
+    {
+     "id": "e2_cave_bg_eggs_a",
+     "sprite": "sub_egg_sacs",
+     "pos": {
+      "x": 1010,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_burrow",
+     "sprite": "sub_burrow",
+     "pos": {
+      "x": 1120,
+      "y": 205
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_eggs_b",
+     "sprite": "sub_egg_sacs",
+     "pos": {
+      "x": 1210,
+      "y": 222
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_bones_b",
+     "sprite": "sub_animal_bones",
+     "pos": {
+      "x": 1075,
+      "y": 234
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_fungi_b",
+     "sprite": "sub_fungi_turquoise",
+     "pos": {
+      "x": 1265,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_web_top",
+     "sprite": "sub_web_corner",
+     "layer": "wall",
+     "pos": {
+      "x": 465.07,
+      "y": 110.73
+     },
+     "solid": false
+    },
+    {
+     "id": "e2_cave_bg_fg_ridge",
+     "sprite": "sub_fg_ridge",
+     "pos": {
+      "x": 620,
+      "y": 372
+     },
+     "solid": false,
+     "notes": "foreground, no collision"
+    },
+    {
+     "id": "e2_cave_bg_fg_right",
+     "sprite": "sub_fg_right",
+     "pos": {
+      "x": 1262,
+      "y": 372
+     },
+     "solid": false,
+     "notes": "foreground, no collision"
+    },
     {
      "id": "e2_disc_011",
      "pos": {
@@ -3717,7 +4036,7 @@
      "to_spawn": "from_cave"
     }
    ],
-   "notes": "GREYBOX (E2). Scenery: greybox (cave). Generated by tools/layout_act2_campaign.py."
+   "notes": "GREYBOX (E2). Scenery: Subterranean EDK (tools/cave_look.py). Generated by tools/layout_act2_campaign.py."
   },
   {
    "id": "e2_relay",

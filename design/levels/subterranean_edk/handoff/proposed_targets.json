@@ -1,0 +1,2285 @@
+{
+  "casts": [],
+  "kits": [
+    {
+      "id": "sub_walls_kit",
+      "atlas": "art/atlases/prototype/sub_walls_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_walls_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_wall_straight_a",
+          "source": "sub_01",
+          "rect": [
+            47,
+            67,
+            695,
+            385
+          ],
+          "role": "wall",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "walls",
+            "not_beyond"
+          ],
+          "family": "walls",
+          "asset": "sub_wall_straight_a",
+          "notes": "Placement: back_base; collision: none. Verify horizontal join; use overlap masks or derived seam corrections if needed.",
+          "height": 140
+        },
+        {
+          "id": "sub_wall_straight_b",
+          "source": "sub_01",
+          "rect": [
+            795,
+            69,
+            698,
+            383
+          ],
+          "role": "wall",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "walls",
+            "not_beyond"
+          ],
+          "family": "walls",
+          "asset": "sub_wall_straight_b",
+          "notes": "Placement: back_base; collision: none. Verify horizontal join; use overlap masks or derived seam corrections if needed.",
+          "scale_of": "sub_wall_straight_a"
+        },
+        {
+          "id": "sub_wall_left_end",
+          "source": "sub_01",
+          "rect": [
+            17,
+            543,
+            725,
+            393
+          ],
+          "role": "wall",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "walls",
+            "not_beyond"
+          ],
+          "family": "walls",
+          "asset": "sub_wall_left_end",
+          "notes": "Placement: back_base; collision: none. Verify horizontal join; use overlap masks or derived seam corrections if needed.",
+          "scale_of": "sub_wall_straight_a"
+        },
+        {
+          "id": "sub_wall_right_end",
+          "source": "sub_01",
+          "rect": [
+            794,
+            545,
+            726,
+            391
+          ],
+          "role": "wall",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "walls",
+            "not_beyond"
+          ],
+          "family": "walls",
+          "asset": "sub_wall_right_end",
+          "notes": "Placement: back_base; collision: none. Verify horizontal join; use overlap masks or derived seam corrections if needed.",
+          "scale_of": "sub_wall_straight_a"
+        },
+        {
+          "id": "sub_entrance_fissure",
+          "source": "sub_03",
+          "rect": [
+            29,
+            65,
+            374,
+            613
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "walls",
+            "not_beyond"
+          ],
+          "family": "walls",
+          "asset": "sub_entrance_fissure",
+          "notes": "Placement: threshold; collision: jambs only.",
+          "height": 140
+        },
+        {
+          "id": "sub_entrance_tunnel",
+          "source": "sub_03",
+          "rect": [
+            421,
+            70,
+            638,
+            608
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "walls",
+            "not_beyond"
+          ],
+          "family": "walls",
+          "asset": "sub_entrance_tunnel",
+          "notes": "Placement: threshold; collision: jambs only.",
+          "height": 140
+        },
+        {
+          "id": "sub_entrance_chamber",
+          "source": "sub_03",
+          "rect": [
+            1077,
+            71,
+            1067,
+            607
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "walls",
+            "not_beyond"
+          ],
+          "family": "walls",
+          "asset": "sub_entrance_chamber",
+          "notes": "Placement: threshold; collision: jambs only.",
+          "height": 140
+        }
+      ]
+    },
+    {
+      "id": "sub_ground_kit",
+      "atlas": "art/atlases/prototype/sub_ground_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_ground_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_floor_dust",
+          "source": "sub_02",
+          "rect": [
+            40,
+            95,
+            461,
+            461
+          ],
+          "role": "floor",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ground",
+            "not_beyond"
+          ],
+          "family": "ground",
+          "asset": "sub_floor_dust",
+          "notes": "Placement: floor; collision: none. Verify tile seams; derive repeatable texture if needed.",
+          "width": 95
+        },
+        {
+          "id": "sub_floor_bedrock",
+          "source": "sub_02",
+          "rect": [
+            538,
+            95,
+            461,
+            461
+          ],
+          "role": "floor",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ground",
+            "not_beyond"
+          ],
+          "family": "ground",
+          "asset": "sub_floor_bedrock",
+          "notes": "Placement: floor; collision: none. Verify tile seams; derive repeatable texture if needed.",
+          "width": 95
+        },
+        {
+          "id": "sub_floor_damp",
+          "source": "sub_02",
+          "rect": [
+            1035,
+            95,
+            461,
+            461
+          ],
+          "role": "floor",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ground",
+            "not_beyond"
+          ],
+          "family": "ground",
+          "asset": "sub_floor_damp",
+          "notes": "Placement: floor; collision: none. Verify tile seams; derive repeatable texture if needed.",
+          "width": 95
+        },
+        {
+          "id": "sub_decal_wall_rubble",
+          "source": "sub_02",
+          "rect": [
+            31,
+            734,
+            478,
+            127
+          ],
+          "role": "decal",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ground",
+            "not_beyond"
+          ],
+          "family": "ground",
+          "asset": "sub_decal_wall_rubble",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 110
+        },
+        {
+          "id": "sub_decal_scree",
+          "source": "sub_02",
+          "rect": [
+            533,
+            740,
+            463,
+            120
+          ],
+          "role": "decal",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ground",
+            "not_beyond"
+          ],
+          "family": "ground",
+          "asset": "sub_decal_scree",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 110
+        },
+        {
+          "id": "sub_decal_bedrock",
+          "source": "sub_02",
+          "rect": [
+            1034,
+            731,
+            468,
+            143
+          ],
+          "role": "decal",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ground",
+            "not_beyond"
+          ],
+          "family": "ground",
+          "asset": "sub_decal_bedrock",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 110
+        }
+      ]
+    },
+    {
+      "id": "sub_formations_kit",
+      "atlas": "art/atlases/prototype/sub_formations_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_formations_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_ceiling_stalactite",
+          "source": "sub_04",
+          "rect": [
+            82,
+            67,
+            359,
+            429
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_ceiling_stalactite",
+          "notes": "Placement: top_mount; collision: none.",
+          "height": 92,
+          "layer": "overhead"
+        },
+        {
+          "id": "sub_ceiling_triple",
+          "source": "sub_04",
+          "rect": [
+            572,
+            68,
+            338,
+            412
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_ceiling_triple",
+          "notes": "Placement: top_mount; collision: none.",
+          "height": 90,
+          "layer": "overhead"
+        },
+        {
+          "id": "sub_ceiling_curtain",
+          "source": "sub_04",
+          "rect": [
+            994,
+            66,
+            510,
+            411
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_ceiling_curtain",
+          "notes": "Placement: top_mount; collision: none.",
+          "height": 90,
+          "layer": "overhead"
+        },
+        {
+          "id": "sub_ceiling_shallow",
+          "source": "sub_04",
+          "rect": [
+            33,
+            560,
+            455,
+            149
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_ceiling_shallow",
+          "notes": "Placement: top_mount; collision: none.",
+          "width": 125,
+          "layer": "overhead"
+        },
+        {
+          "id": "sub_ceiling_deep",
+          "source": "sub_04",
+          "rect": [
+            529,
+            560,
+            444,
+            385
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_ceiling_deep",
+          "notes": "Placement: top_mount; collision: none.",
+          "height": 95,
+          "layer": "overhead"
+        },
+        {
+          "id": "sub_ceiling_teeth",
+          "source": "sub_04",
+          "rect": [
+            1014,
+            559,
+            489,
+            386
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_ceiling_teeth",
+          "notes": "Placement: top_mount; collision: none.",
+          "height": 95,
+          "layer": "overhead"
+        },
+        {
+          "id": "sub_stalagmite_single",
+          "source": "sub_05",
+          "rect": [
+            117,
+            35,
+            303,
+            379
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_stalagmite_single",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 70
+        },
+        {
+          "id": "sub_stalagmite_triple",
+          "source": "sub_05",
+          "rect": [
+            554,
+            32,
+            369,
+            382
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_stalagmite_triple",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 78
+        },
+        {
+          "id": "sub_stalagmite_low",
+          "source": "sub_05",
+          "rect": [
+            996,
+            176,
+            488,
+            229
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_stalagmite_low",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 38
+        },
+        {
+          "id": "sub_column_narrow",
+          "source": "sub_05",
+          "rect": [
+            86,
+            477,
+            330,
+            496
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_column_narrow",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 140
+        },
+        {
+          "id": "sub_column_buttress",
+          "source": "sub_05",
+          "rect": [
+            478,
+            476,
+            505,
+            499
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_column_buttress",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 140
+        },
+        {
+          "id": "sub_column_double",
+          "source": "sub_05",
+          "rect": [
+            1033,
+            478,
+            417,
+            497
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_column_double",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 140
+        },
+        {
+          "id": "sub_boulder_single",
+          "source": "sub_06",
+          "rect": [
+            35,
+            92,
+            457,
+            352
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_boulder_single",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 56
+        },
+        {
+          "id": "sub_boulder_cluster",
+          "source": "sub_06",
+          "rect": [
+            539,
+            191,
+            444,
+            247
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_boulder_cluster",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 43
+        },
+        {
+          "id": "sub_rubble_small",
+          "source": "sub_06",
+          "rect": [
+            1031,
+            316,
+            472,
+            121
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_rubble_small",
+          "notes": "Placement: ground_base; collision: none.",
+          "height": 18
+        },
+        {
+          "id": "sub_cavein_mound",
+          "source": "sub_06",
+          "rect": [
+            14,
+            570,
+            506,
+            366
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_cavein_mound",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 112
+        },
+        {
+          "id": "sub_cavein_plug",
+          "source": "sub_06",
+          "rect": [
+            532,
+            487,
+            461,
+            450
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_cavein_plug",
+          "notes": "Placement: ground_base; collision: base/block.",
+          "height": 132
+        },
+        {
+          "id": "sub_cavein_slope",
+          "source": "sub_06",
+          "rect": [
+            1008,
+            742,
+            518,
+            193
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "formations",
+            "not_beyond"
+          ],
+          "family": "formations",
+          "asset": "sub_cavein_slope",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 48
+        }
+      ]
+    },
+    {
+      "id": "sub_resources_kit",
+      "atlas": "art/atlases/prototype/sub_resources_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_resources_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_ore_iron_full",
+          "source": "sub_07",
+          "rect": [
+            15,
+            120,
+            364,
+            345
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_ore_iron_full",
+          "notes": "Placement: ground_base; collision: base. Use paired shared canvas; no material/gathering mechanic implied.",
+          "height": 58,
+          "pair": "sub_ore_iron",
+          "align": "register",
+          "stable_band": 0.3
+        },
+        {
+          "id": "sub_ore_copper_full",
+          "source": "sub_07",
+          "rect": [
+            392,
+            205,
+            369,
+            261
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_ore_copper_full",
+          "notes": "Placement: ground_base; collision: base. Use paired shared canvas; no material/gathering mechanic implied.",
+          "height": 44,
+          "pair": "sub_ore_copper",
+          "align": "register",
+          "stable_band": 0.3
+        },
+        {
+          "id": "sub_ore_silver_full",
+          "source": "sub_07",
+          "rect": [
+            775,
+            118,
+            362,
+            347
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_ore_silver_full",
+          "notes": "Placement: ground_base; collision: base. Use paired shared canvas; no material/gathering mechanic implied.",
+          "height": 58,
+          "pair": "sub_ore_silver",
+          "align": "register",
+          "stable_band": 0.3
+        },
+        {
+          "id": "sub_ore_gold_full",
+          "source": "sub_07",
+          "rect": [
+            1151,
+            202,
+            371,
+            265
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_ore_gold_full",
+          "notes": "Placement: ground_base; collision: base. Use paired shared canvas; no material/gathering mechanic implied.",
+          "height": 44,
+          "pair": "sub_ore_gold",
+          "align": "register",
+          "stable_band": 0.3
+        },
+        {
+          "id": "sub_ore_iron_depleted",
+          "source": "sub_07",
+          "rect": [
+            15,
+            568,
+            364,
+            345
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_ore_iron_depleted",
+          "notes": "Placement: ground_base; collision: base. Use paired shared canvas; no material/gathering mechanic implied.",
+          "pair": "sub_ore_iron",
+          "align": "register",
+          "stable_band": 0.3,
+          "scale_of": "sub_ore_iron_full"
+        },
+        {
+          "id": "sub_ore_copper_depleted",
+          "source": "sub_07",
+          "rect": [
+            392,
+            653,
+            369,
+            261
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_ore_copper_depleted",
+          "notes": "Placement: ground_base; collision: base. Use paired shared canvas; no material/gathering mechanic implied.",
+          "pair": "sub_ore_copper",
+          "align": "register",
+          "stable_band": 0.3,
+          "scale_of": "sub_ore_copper_full"
+        },
+        {
+          "id": "sub_ore_silver_depleted",
+          "source": "sub_07",
+          "rect": [
+            775,
+            567,
+            362,
+            347
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_ore_silver_depleted",
+          "notes": "Placement: ground_base; collision: base. Use paired shared canvas; no material/gathering mechanic implied.",
+          "pair": "sub_ore_silver",
+          "align": "register",
+          "stable_band": 0.3,
+          "scale_of": "sub_ore_silver_full"
+        },
+        {
+          "id": "sub_ore_gold_depleted",
+          "source": "sub_07",
+          "rect": [
+            1152,
+            651,
+            370,
+            264
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_ore_gold_depleted",
+          "notes": "Placement: ground_base; collision: base. Use paired shared canvas; no material/gathering mechanic implied.",
+          "pair": "sub_ore_gold",
+          "align": "register",
+          "stable_band": 0.3,
+          "scale_of": "sub_ore_gold_full"
+        },
+        {
+          "id": "sub_crystal_calcite",
+          "source": "sub_08",
+          "rect": [
+            24,
+            111,
+            343,
+            345
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_crystal_calcite",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 47,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_crystal_quartz",
+          "source": "sub_08",
+          "rect": [
+            397,
+            80,
+            350,
+            375
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_crystal_quartz",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 55,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_crystal_amethyst_geode",
+          "source": "sub_08",
+          "rect": [
+            779,
+            125,
+            357,
+            330
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_crystal_amethyst_geode",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 48,
+          "matte_opts": {
+            "keep_violet": true,
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_crystal_blue_luminous",
+          "source": "sub_08",
+          "rect": [
+            1166,
+            154,
+            335,
+            300
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_crystal_blue_luminous",
+          "notes": "Placement: ground_base; collision: base. Glow optional and separate engine light; ordinary/Imperial magick, not Beyond.",
+          "height": 40,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_fungi_turquoise",
+          "source": "sub_08",
+          "rect": [
+            37,
+            643,
+            308,
+            257
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_fungi_turquoise",
+          "notes": "Placement: ground_base; collision: none. Glow optional and separate engine light; ordinary/Imperial magick, not Beyond.",
+          "height": 19,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_fungi_gold",
+          "source": "sub_08",
+          "rect": [
+            416,
+            617,
+            317,
+            283
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_fungi_gold",
+          "notes": "Placement: ground_base; collision: none. Glow optional and separate engine light; ordinary/Imperial magick, not Beyond.",
+          "height": 21,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_fungi_shelf",
+          "source": "sub_08",
+          "rect": [
+            779,
+            561,
+            336,
+            340
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_fungi_shelf",
+          "notes": "Placement: ground_base; collision: base. Glow optional and separate engine light; ordinary/Imperial magick, not Beyond.",
+          "height": 43,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_fungi_ochre",
+          "source": "sub_08",
+          "rect": [
+            1162,
+            691,
+            349,
+            210
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "resources",
+            "not_beyond"
+          ],
+          "family": "resources",
+          "asset": "sub_fungi_ochre",
+          "notes": "Placement: ground_base; collision: none.",
+          "height": 16,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sub_water_kit",
+      "atlas": "art/atlases/prototype/sub_water_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_water_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_water_pond_static",
+          "source": "sub_09",
+          "rect": [
+            19,
+            187,
+            487,
+            258
+          ],
+          "role": "decal",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_water_pond_static",
+          "notes": "Placement: floor; collision: authored region. Baked water only; no animation or collision authored in sprite.",
+          "width": 200
+        },
+        {
+          "id": "sub_water_stream_static",
+          "source": "sub_09",
+          "rect": [
+            533,
+            235,
+            470,
+            176
+          ],
+          "role": "decal",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_water_stream_static",
+          "notes": "Placement: floor; collision: authored region. Verify horizontal join; use overlap masks or derived seam corrections if needed. Baked water only; no animation or collision authored in sprite.",
+          "width": 200
+        },
+        {
+          "id": "sub_bank_curved",
+          "source": "sub_09",
+          "rect": [
+            1032,
+            240,
+            485,
+            197
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_bank_curved",
+          "notes": "Placement: ground_base; collision: authored region.",
+          "width": 200
+        },
+        {
+          "id": "sub_bank_straight",
+          "source": "sub_09",
+          "rect": [
+            19,
+            698,
+            487,
+            89
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_bank_straight",
+          "notes": "Placement: ground_base; collision: authored region. Verify horizontal join; use overlap masks or derived seam corrections if needed.",
+          "width": 200
+        },
+        {
+          "id": "sub_bank_end",
+          "source": "sub_09",
+          "rect": [
+            596,
+            689,
+            373,
+            139
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_bank_end",
+          "notes": "Placement: ground_base; collision: authored region. Verify horizontal join; use overlap masks or derived seam corrections if needed.",
+          "scale_of": "sub_bank_straight"
+        },
+        {
+          "id": "sub_stepstone_a",
+          "source": "sub_09",
+          "rect": [
+            1059,
+            759,
+            85,
+            39
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_stepstone_a",
+          "notes": "Placement: ground_base; collision: none. Independent stepping stone; author any traversal separately.",
+          "width": 21
+        },
+        {
+          "id": "sub_stepstone_b",
+          "source": "sub_09",
+          "rect": [
+            1154,
+            741,
+            97,
+            45
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_stepstone_b",
+          "notes": "Placement: ground_base; collision: none. Independent stepping stone; author any traversal separately.",
+          "width": 24
+        },
+        {
+          "id": "sub_stepstone_c",
+          "source": "sub_09",
+          "rect": [
+            1262,
+            714,
+            127,
+            59
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_stepstone_c",
+          "notes": "Placement: ground_base; collision: none. Independent stepping stone; author any traversal separately.",
+          "width": 32
+        },
+        {
+          "id": "sub_stepstone_d",
+          "source": "sub_09",
+          "rect": [
+            1395,
+            740,
+            96,
+            40
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "water",
+            "not_beyond"
+          ],
+          "family": "water",
+          "asset": "sub_stepstone_d",
+          "notes": "Placement: ground_base; collision: none. Independent stepping stone; author any traversal separately.",
+          "width": 24
+        }
+      ]
+    },
+    {
+      "id": "sub_structures_kit",
+      "atlas": "art/atlases/prototype/sub_structures_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_structures_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_support_square",
+          "source": "sub_10",
+          "rect": [
+            46,
+            50,
+            450,
+            424
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_support_square",
+          "notes": "Placement: ground_base; collision: posts only. Do not use full bounding box as collision.",
+          "height": 110,
+          "pair": "sub_support_square",
+          "align": "bottom_center"
+        },
+        {
+          "id": "sub_support_log",
+          "source": "sub_10",
+          "rect": [
+            552,
+            57,
+            441,
+            417
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_support_log",
+          "notes": "Placement: ground_base; collision: posts only. Do not use full bounding box as collision.",
+          "height": 110
+        },
+        {
+          "id": "sub_support_damaged",
+          "source": "sub_10",
+          "rect": [
+            1040,
+            54,
+            461,
+            420
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_support_damaged",
+          "notes": "Placement: ground_base; collision: posts only. Do not use full bounding box as collision.",
+          "pair": "sub_support_square",
+          "align": "bottom_center",
+          "scale_of": "sub_support_square"
+        },
+        {
+          "id": "sub_support_post",
+          "source": "sub_10",
+          "rect": [
+            197,
+            528,
+            96,
+            457
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_support_post",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 110
+        },
+        {
+          "id": "sub_support_header",
+          "source": "sub_10",
+          "rect": [
+            461,
+            579,
+            498,
+            95
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_support_header",
+          "notes": "Placement: top_mount; collision: none.",
+          "width": 116,
+          "layer": "overhead"
+        },
+        {
+          "id": "sub_support_brace",
+          "source": "sub_10",
+          "rect": [
+            601,
+            728,
+            208,
+            209
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_support_brace",
+          "notes": "Placement: top_mount; collision: none.",
+          "width": 48,
+          "layer": "overhead"
+        },
+        {
+          "id": "sub_support_debris",
+          "source": "sub_10",
+          "rect": [
+            966,
+            743,
+            533,
+            199
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_support_debris",
+          "notes": "Placement: ground_base; collision: base.",
+          "width": 115
+        },
+        {
+          "id": "sub_walkway_straight",
+          "source": "sub_12",
+          "rect": [
+            21,
+            176,
+            461,
+            165
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_walkway_straight",
+          "notes": "Placement: deck; collision: authored traversal. Artwork does not grant climbing or elevated movement; author traversal using supported systems. Do not use full bounding box as collision.",
+          "width": 130
+        },
+        {
+          "id": "sub_bridge_rope_intact",
+          "source": "sub_12",
+          "rect": [
+            510,
+            137,
+            488,
+            232
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_bridge_rope_intact",
+          "notes": "Placement: deck; collision: authored traversal. Artwork does not grant climbing or elevated movement; author traversal using supported systems. Do not use full bounding box as collision.",
+          "width": 152,
+          "pair": "sub_bridge_rope",
+          "align": "register",
+          "stable_band": 0.3
+        },
+        {
+          "id": "sub_bridge_rope_broken",
+          "source": "sub_12",
+          "rect": [
+            1039,
+            137,
+            474,
+            241
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_bridge_rope_broken",
+          "notes": "Placement: deck; collision: authored traversal. Artwork does not grant climbing or elevated movement; author traversal using supported systems. Do not use full bounding box as collision.",
+          "pair": "sub_bridge_rope",
+          "align": "register",
+          "stable_band": 0.3,
+          "scale_of": "sub_bridge_rope_intact"
+        },
+        {
+          "id": "sub_ladder",
+          "source": "sub_12",
+          "rect": [
+            168,
+            484,
+            154,
+            480
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_ladder",
+          "notes": "Placement: ground_base; collision: authored traversal. Artwork does not grant climbing or elevated movement; author traversal using supported systems. Do not use full bounding box as collision.",
+          "height": 120
+        },
+        {
+          "id": "sub_scaffold",
+          "source": "sub_12",
+          "rect": [
+            488,
+            529,
+            481,
+            423
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_scaffold",
+          "notes": "Placement: deck; collision: authored traversal. Artwork does not grant climbing or elevated movement; author traversal using supported systems. Do not use full bounding box as collision.",
+          "height": 110
+        },
+        {
+          "id": "sub_stairs_landing",
+          "source": "sub_12",
+          "rect": [
+            996,
+            548,
+            495,
+            407
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "structures",
+            "not_beyond"
+          ],
+          "family": "structures",
+          "asset": "sub_stairs_landing",
+          "notes": "Placement: deck; collision: authored traversal. Artwork does not grant climbing or elevated movement; author traversal using supported systems. Do not use full bounding box as collision.",
+          "height": 105
+        }
+      ]
+    },
+    {
+      "id": "sub_rail_kit",
+      "atlas": "art/atlases/prototype/sub_rail_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_rail_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_cart_empty",
+          "source": "sub_11",
+          "rect": [
+            47,
+            181,
+            435,
+            322
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "rail",
+            "not_beyond"
+          ],
+          "family": "rail",
+          "asset": "sub_cart_empty",
+          "notes": "Placement: wheel_contact; collision: base. Align rails, gauge and cart wheels in engine; wheels are not separate original sprites.",
+          "width": 59,
+          "pair": "sub_cart",
+          "align": "register",
+          "stable_band": 0.3
+        },
+        {
+          "id": "sub_cart_loaded",
+          "source": "sub_11",
+          "rect": [
+            559,
+            122,
+            425,
+            381
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "rail",
+            "not_beyond"
+          ],
+          "family": "rail",
+          "asset": "sub_cart_loaded",
+          "notes": "Placement: wheel_contact; collision: base. Align rails, gauge and cart wheels in engine; wheels are not separate original sprites.",
+          "pair": "sub_cart",
+          "align": "register",
+          "stable_band": 0.3,
+          "scale_of": "sub_cart_empty"
+        },
+        {
+          "id": "sub_cart_overturned",
+          "source": "sub_11",
+          "rect": [
+            1013,
+            148,
+            489,
+            366
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "rail",
+            "not_beyond"
+          ],
+          "family": "rail",
+          "asset": "sub_cart_overturned",
+          "notes": "Placement: ground_base; collision: base. Align rails, gauge and cart wheels in engine; wheels are not separate original sprites.",
+          "width": 67
+        },
+        {
+          "id": "sub_rail_straight",
+          "source": "sub_11",
+          "rect": [
+            18,
+            712,
+            530,
+            183
+          ],
+          "role": "decal",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "rail",
+            "not_beyond"
+          ],
+          "family": "rail",
+          "asset": "sub_rail_straight",
+          "notes": "Placement: floor; collision: none. Align rails, gauge and cart wheels in engine; wheels are not separate original sprites.",
+          "width": 110
+        },
+        {
+          "id": "sub_rail_stop",
+          "source": "sub_11",
+          "rect": [
+            592,
+            669,
+            366,
+            226
+          ],
+          "role": "decal",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "rail",
+            "not_beyond"
+          ],
+          "family": "rail",
+          "asset": "sub_rail_stop",
+          "notes": "Placement: floor; collision: authored stop. Align rails, gauge and cart wheels in engine; wheels are not separate original sprites.",
+          "scale_of": "sub_rail_straight"
+        },
+        {
+          "id": "sub_rail_broken",
+          "source": "sub_11",
+          "rect": [
+            1010,
+            710,
+            511,
+            194
+          ],
+          "role": "decal",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "rail",
+            "not_beyond"
+          ],
+          "family": "rail",
+          "asset": "sub_rail_broken",
+          "notes": "Placement: floor; collision: none. Align rails, gauge and cart wheels in engine; wheels are not separate original sprites.",
+          "scale_of": "sub_rail_straight"
+        }
+      ]
+    },
+    {
+      "id": "sub_equipment_kit",
+      "atlas": "art/atlases/prototype/sub_equipment_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_equipment_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_tool_pickaxe",
+          "source": "sub_13",
+          "rect": [
+            90,
+            19,
+            358,
+            319
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_tool_pickaxe",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 43
+        },
+        {
+          "id": "sub_tool_shovel",
+          "source": "sub_13",
+          "rect": [
+            566,
+            14,
+            369,
+            322
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_tool_shovel",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 44
+        },
+        {
+          "id": "sub_hoist_windlass",
+          "source": "sub_13",
+          "rect": [
+            1016,
+            29,
+            498,
+            295
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_hoist_windlass",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 48
+        },
+        {
+          "id": "sub_wheelbarrow",
+          "source": "sub_13",
+          "rect": [
+            36,
+            391,
+            498,
+            261
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_wheelbarrow",
+          "notes": "Placement: ground_base; collision: base.",
+          "width": 73
+        },
+        {
+          "id": "sub_lantern_miner",
+          "source": "sub_13",
+          "rect": [
+            676,
+            339,
+            181,
+            329
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_lantern_miner",
+          "notes": "Placement: ground_base; collision: none. Preserve glass details; check pink tint and matte by hand.",
+          "height": 13
+        },
+        {
+          "id": "sub_ore_sort_box",
+          "source": "sub_13",
+          "rect": [
+            1030,
+            395,
+            440,
+            243
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_ore_sort_box",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 32
+        },
+        {
+          "id": "sub_ore_sort_trough",
+          "source": "sub_13",
+          "rect": [
+            42,
+            698,
+            456,
+            303
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_ore_sort_trough",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 37
+        },
+        {
+          "id": "sub_rope_hook_coil",
+          "source": "sub_13",
+          "rect": [
+            555,
+            725,
+            418,
+            267
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_rope_hook_coil",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 26
+        },
+        {
+          "id": "sub_ore_crusher",
+          "source": "sub_13",
+          "rect": [
+            1029,
+            688,
+            470,
+            313
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "equipment",
+            "not_beyond"
+          ],
+          "family": "equipment",
+          "asset": "sub_ore_crusher",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 45
+        }
+      ]
+    },
+    {
+      "id": "sub_ecology_kit",
+      "atlas": "art/atlases/prototype/sub_ecology_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_ecology_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_web_corner",
+          "source": "sub_14",
+          "rect": [
+            53,
+            88,
+            443,
+            419
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ecology",
+            "not_beyond"
+          ],
+          "family": "ecology",
+          "asset": "sub_web_corner",
+          "notes": "Placement: top_mount; collision: none. Thin strands need manual matte QC; tight neighboring bounds, check isolation.",
+          "height": 92,
+          "layer": "overhead",
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_web_barrier",
+          "source": "sub_14",
+          "rect": [
+            497,
+            104,
+            557,
+            385
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ecology",
+            "not_beyond"
+          ],
+          "family": "ecology",
+          "asset": "sub_web_barrier",
+          "notes": "Placement: wall_mount; collision: authored barrier. Thin strands need manual matte QC; tight neighboring bounds, check isolation.",
+          "height": 105,
+          "layer": "wall",
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_egg_sacs",
+          "source": "sub_14",
+          "rect": [
+            1077,
+            133,
+            418,
+            333
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ecology",
+            "not_beyond"
+          ],
+          "family": "ecology",
+          "asset": "sub_egg_sacs",
+          "notes": "Placement: ground_base; collision: base.",
+          "height": 52,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_burrow",
+          "source": "sub_14",
+          "rect": [
+            18,
+            634,
+            548,
+            270
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ecology",
+            "not_beyond"
+          ],
+          "family": "ecology",
+          "asset": "sub_burrow",
+          "notes": "Placement: threshold; collision: jambs only.",
+          "width": 110,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_nest",
+          "source": "sub_14",
+          "rect": [
+            574,
+            682,
+            429,
+            219
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ecology",
+            "not_beyond"
+          ],
+          "family": "ecology",
+          "asset": "sub_nest",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 55,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        },
+        {
+          "id": "sub_animal_bones",
+          "source": "sub_14",
+          "rect": [
+            1028,
+            678,
+            485,
+            216
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "ecology",
+            "not_beyond"
+          ],
+          "family": "ecology",
+          "asset": "sub_animal_bones",
+          "notes": "Placement: ground_base; collision: none.",
+          "width": 68,
+          "matte_opts": {
+            "despill_edge": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "sub_depth_kit",
+      "atlas": "art/atlases/prototype/sub_depth_kit_atlas.webp",
+      "json": "art/atlases/prototype/sub_depth_kit.json",
+      "density": 1,
+      "native_max": 4.0,
+      "notes": "Proposed source extraction and scale hints; manually review before integration. Assign a current free im slot.",
+      "pieces": [
+        {
+          "id": "sub_fg_left",
+          "source": "sub_15",
+          "rect": [
+            39,
+            25,
+            316,
+            496
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_fg_left",
+          "notes": "Placement: screen_left; collision: none. Non-colliding foreground; optional occlusion fade if supported.",
+          "height": 220,
+          "occlusion_only": true
+        },
+        {
+          "id": "sub_fg_right",
+          "source": "sub_15",
+          "rect": [
+            555,
+            26,
+            357,
+            495
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_fg_right",
+          "notes": "Placement: screen_right; collision: none. Non-colliding foreground; optional occlusion fade if supported.",
+          "height": 220,
+          "occlusion_only": true
+        },
+        {
+          "id": "sub_fg_ceiling",
+          "source": "sub_15",
+          "rect": [
+            945,
+            93,
+            566,
+            240
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_fg_ceiling",
+          "notes": "Placement: top_mount; collision: none. Non-colliding foreground; optional occlusion fade if supported.",
+          "width": 245,
+          "layer": "overhead",
+          "occlusion_only": true
+        },
+        {
+          "id": "sub_fg_ridge",
+          "source": "sub_15",
+          "rect": [
+            20,
+            774,
+            491,
+            178
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_fg_ridge",
+          "notes": "Placement: screen_bottom; collision: none. Non-colliding foreground; optional occlusion fade if supported.",
+          "width": 210,
+          "occlusion_only": true
+        },
+        {
+          "id": "sub_fg_boulder",
+          "source": "sub_15",
+          "rect": [
+            525,
+            587,
+            538,
+            365
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_fg_boulder",
+          "notes": "Placement: ground_base; collision: none. Non-colliding foreground; optional occlusion fade if supported.",
+          "width": 180,
+          "occlusion_only": true
+        },
+        {
+          "id": "sub_fg_column",
+          "source": "sub_15",
+          "rect": [
+            1143,
+            541,
+            315,
+            420
+          ],
+          "role": "prop",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_fg_column",
+          "notes": "Placement: ground_base; collision: none. Non-colliding foreground; optional occlusion fade if supported.",
+          "height": 220,
+          "occlusion_only": true
+        },
+        {
+          "id": "sub_parallax_far",
+          "source": "sub_16",
+          "rect": [
+            8,
+            80,
+            1521,
+            249
+          ],
+          "role": "background",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_parallax_far",
+          "notes": "Placement: back_base; collision: none. Verify horizontal join; use overlap masks or derived seam corrections if needed. Parallax layer; intended repeat not verified.",
+          "width": 760
+        },
+        {
+          "id": "sub_parallax_mid",
+          "source": "sub_16",
+          "rect": [
+            8,
+            389,
+            1521,
+            254
+          ],
+          "role": "background",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_parallax_mid",
+          "notes": "Placement: back_base; collision: none. Verify horizontal join; use overlap masks or derived seam corrections if needed. Parallax layer; intended repeat not verified.",
+          "width": 760
+        },
+        {
+          "id": "sub_parallax_ceiling",
+          "source": "sub_16",
+          "rect": [
+            8,
+            749,
+            1521,
+            220
+          ],
+          "role": "background",
+          "keep": "all",
+          "tags": [
+            "subterranean",
+            "depth",
+            "not_beyond"
+          ],
+          "family": "depth",
+          "asset": "sub_parallax_ceiling",
+          "notes": "Placement: top_mount; collision: none. Verify horizontal join; use overlap masks or derived seam corrections if needed. Parallax layer; intended repeat not verified.",
+          "width": 760,
+          "layer": "overhead"
+        }
+      ]
+    }
+  ]
+}

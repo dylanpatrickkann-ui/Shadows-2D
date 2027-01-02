@@ -32,9 +32,13 @@ side above 16384 px, duplicate paths or keys, frames naming an unknown file key,
 
 Matte options (2026-12-12, opt-in): `holes: true` (backdrop matte) keys small see-through gaps in foliage on near-white
 boards; `despill_edge: n` (magenta matte) neutralises magenta baked into opaque outline pixels within n px of the edge.
+`solid_core: n` (magenta matte, 2027-01-01) keeps everything deeper than n px inside the silhouette opaque and in its own colour, for
+subjects as violet as the backing (amethyst); `spill_ref: [r, g, b]` makes `despill_edge` measure the tint against the subject's own
+colour (cream silk, brown earth), which the neutral limit misses.
 Per kit piece: `matte_opts` overrides the source's options (e.g. `{"holes": false}` for white bark or petals), `erase`
 boxes remove separators or neighbours. Per kit: `native_max: N` keeps each piece's native source density up to N
-(never upscaled; frame `res` per piece). Example: `art/requests/wilderness_edk_v1.board_atlas.json`.
+(never upscaled; frame `res` per piece). Per kit piece: `wrap: "x"|"xy"` (repeating strips and tiles) fills the atlas margin with the piece's
+other end, so no hairline shows at the repeats. Example: `art/requests/wilderness_edk_v1.board_atlas.json`.
 
 ## The 14 steps (`build/art_staging/<id>/`)
 
