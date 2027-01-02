@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How a cave is put together from the Subterranean EDK, once, for the demonstration level and for the campaign's caves.
 
-    shell()      back to front: darkness, far caverns (parallax), the wall, the ceiling, the floor tile
+    shell()      back to front: rock further back (or far caverns), the wall, the ceiling, the floor tile
     dress()      the look of one campaign cave: background, scenery, lighting; decoration only, nothing in it is solid, so nothing that should be
                  (rocks, track, water) may stand below the walk line (y 242)
     python tools/cave_look.py apply            # the two hand-owned Alainne rooms; act2_e2_ostet/e2_cave is written by tools/layout_act2_campaign.py
@@ -29,27 +29,30 @@ def size(f):
     return KIT[f]['w'] / K, KIT[f]['h'] / K
 
 
-def layer(f, x, y, parallax=None, **k):
+def layer(f, x, y, parallax=None, alpha=None, **k):
     """A background entry; parallax: share of the camera's movement it makes (1 = fixed to the room)."""
     b = {'sprite': f, 'pos': {'x': r2(x), 'y': r2(y)}, **k}
     if parallax is not None and parallax != 1:
         b['motion'] = {'id': f"px_{f.removeprefix('sub_backdrop_')}_{int(y)}", 'travel_factor': 0, 'camera_factor': r2(1 - parallax), 'repeat_x': True}
+        if alpha is not None:
+            b['motion']['alpha'] = alpha          # over the dark panel: further back, less light
         b.pop('repeat_x', None)
     return b
 
 
-def shell(w, tile='sub_tile_dust', wall=True, far=True, mid=False, ends=(False, False), dark='#0f0d13', ceiling=.9, start=0, closed=False):
-    """wall: the cave wall along the whole back (False: an open cavern); ends: the painted wall ends at the left / right, a cavern behind them;
-    closed: a second run of ceiling behind the first meets the wall, for a small cave (no far cavern)."""
-    bg = [{'placeholder': {'kind': 'panel', 'color': dark}, 'pos': {'x': 0, 'y': 196}, 'size': {'w': w, 'h': 196}, 'notes': 'darkness behind everything'}]
-    if far and not closed:
-        bg.append(layer('sub_backdrop_far', 0, 196 if not wall else 112, .3))
-    if any(ends):
-        bg.append({'placeholder': {'kind': 'panel', 'color': '#43495c'}, 'pos': {'x': 0, 'y': 196}, 'size': {'w': w, 'h': 85}, 'notes': 'the far cavern goes on down behind the wall ends'})
-    if closed:
-        bg.append(layer('sub_backdrop_ceiling', -210, 94, .8))
-    if mid or any(ends):
-        bg.append(layer('sub_backdrop_mid', 0, 197, .6))
+def shell(w, tile='sub_tile_dust', wall=True, ends=(False, False), ceiling=.9, start=0):
+    """wall: the cave wall along the whole back; above its ledge the same rock goes on, further back and darker, up behind the ceiling, so no bare
+    backdrop shows between the two (author, 2027-01-01). False: an open cavern, far layers up to the ceiling. ends: the painted wall ends left / right."""
+    bg = [{'placeholder': {'kind': 'panel', 'color': '#1b1a20' if wall else '#20232d'}, 'pos': {'x': 0, 'y': 196}, 'size': {'w': w, 'h': 196}, 'notes': 'behind everything; covered by rock'}]
+    if wall:
+        bg.append(layer('sub_wall_strip', start - 150, 128, .94, alpha=.55))
+        if any(ends):
+            bg.append(layer('sub_wall_strip', start - 260, 197, .97, alpha=.7))
+    else:
+        far = [layer('sub_wall_strip', -150, 128, .15, alpha=.4), layer('sub_wall_strip', -420, 197, .2, alpha=.5)]
+        for q in far:
+            q['motion']['tint'] = {'amount': .45}         # the colour of distance, as on the painted far strip
+        bg += [*far, layer('sub_backdrop_far', 0, 196, .3), layer('sub_backdrop_mid', 0, 197, .6)]
     if wall:
         L, R = (size('sub_wall_left_join')[0] if ends[0] else 0), (size('sub_wall_right_join')[0] if ends[1] else 0)
         bg.append(layer('sub_wall_strip', start + (L - 60 if L else 0), 197, repeat_x=True, **({'to_x': r2(w - R + 60)} if R else {})))
@@ -86,7 +89,7 @@ BLUE, TURQ, AMBER = '#7fd4ff', '#7fe6d6', '#ffc27a'
 def e2_cave():
     """Ostet cave (Haunter of the Dark): the lair of something that spins. The fight's floor, x 286 to 936, stays open."""
     w, n = 1300, 'e2_cave_bg_'
-    bg = shell(w, 'sub_tile_damp', start=-40, closed=True)
+    bg = shell(w, 'sub_tile_damp', start=-40)
     bg += [decal('sub_decal_wall_rubble', 120, 214), decal('sub_decal_scree', 560, 212), decal('sub_decal_bedrock', 700, 300), decal('sub_decal_wall_rubble', 960, 216),
            decal('sub_decal_bedrock', 1130, 328)]
     p = [scenery(n + 'mouth', 'sub_entrance_tunnel', 40, 200), hang(n + 'teeth', 'sub_ceiling_teeth', 250), hang(n + 'curtain', 'sub_ceiling_curtain', 640), hang(n + 'deep', 'sub_ceiling_deep', 905),
@@ -108,7 +111,7 @@ def e2_cave():
 def a1_cave():
     """Alainne's cave (the thing that is not what they think): dry, old, quiet; a nest at the far end, no web and no teeth in the way."""
     w, n = 1100, 'a1_cave_bg_'
-    bg = shell(w, 'sub_tile_dust', start=-170, closed=True)
+    bg = shell(w, 'sub_tile_dust', start=-170)
     bg += [decal('sub_decal_scree', 110, 212), decal('sub_decal_bedrock', 400, 334), decal('sub_decal_wall_rubble', 590, 214), decal('sub_decal_bedrock', 800, 300)]
     p = [scenery(n + 'mouth', 'sub_entrance_tunnel', 40, 200), hang(n + 'shallow', 'sub_ceiling_shallow', 300), hang(n + 'stal', 'sub_ceiling_stalactite', 560), hang(n + 'curtain', 'sub_ceiling_curtain', 760),
          scenery(n + 'mites', 'sub_stalagmite_triple', 180, 208), scenery(n + 'quartz', 'sub_crystal_quartz', 352, 209), scenery(n + 'column', 'sub_column_double', 520, 205),

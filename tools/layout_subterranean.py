@@ -8,7 +8,7 @@ one local test flag swaps every state pair. Nothing here climbs, mines, rides or
   cave_mine     timber supports whole and broken, track, carts, tools, scaffold, ladder, both bridges
   cave_den      webs, eggs, burrow, nest, bones
   cave_water    the painted pond, the stream, loose banks and the four stepping stones on a flat floor
-  cave_deep     an open cavern: three parallax layers, foreground on every side
+  cave_deep     an open cavern: parallax layers up to the ceiling, foreground on every side
 
 Composition: tools/cave_look.py. Helpers: tools/layout_imperial.py (coordinates JSON px, kit sizes logical px). Writes through generated_guard.
 Record: design/levels/subterranean_edk/INTEGRATION.md.
@@ -104,7 +104,7 @@ def natural():
 
 def ore():
     w = 1400
-    bg = C.shell(w, 'sub_tile_bedrock', start=-200, closed=True) + [C.decal('sub_decal_scree', 240, 218), C.decal('sub_decal_wall_rubble', 560, 216), C.decal('sub_decal_scree', 1060, 330)]
+    bg = C.shell(w, 'sub_tile_bedrock', start=-200) + [C.decal('sub_decal_scree', 240, 218), C.decal('sub_decal_wall_rubble', 560, 216), C.decal('sub_decal_scree', 1060, 330)]
     p = [S('tunnel', 'entrance_tunnel', 110, 204), S('iron', 'ore_iron_full', 250, 222), S('copper', 'ore_copper_full', 340, 226), S('silver', 'ore_silver_full', 430, 222), S('gold', 'ore_gold_full', 520, 226),
          S('calcite', 'crystal_calcite', 640, 222), S('quartz', 'crystal_quartz', 720, 220), S('geode', 'crystal_amethyst_geode', 810, 222), S('blue', 'crystal_blue_luminous', 900, 224),
          S('turq', 'fungi_turquoise', 980, 226), S('gold_f', 'fungi_gold', 1040, 226), S('shelf', 'fungi_shelf', 1100, 218), S('ochre', 'fungi_ochre', 1170, 228), S('col', 'column_double', 1270, 212),
@@ -123,7 +123,7 @@ def mine():
     w, track = 1700, 300
     cell = C.size('sub_rail_strip')[0]
     end = 4 + cell * 10
-    bg = C.shell(w, 'sub_tile_dust', start=-310, closed=True) + [C.layer('sub_rail_strip', 4 - cell, track, repeat_x=True, to_x=r2(end - 1)), C.decal('sub_rail_broken', end, track + 1),
+    bg = C.shell(w, 'sub_tile_dust', start=-310) + [C.layer('sub_rail_strip', 4 - cell, track, repeat_x=True, to_x=r2(end - 1)), C.decal('sub_rail_broken', end, track + 1),
                                                    C.layer('sub_rail_straight', end + 72.4, track), C.layer('sub_rail_stop', end + 72.4 + 75, track), C.decal('sub_decal_scree', 420, 222), C.decal('sub_decal_wall_rubble', 1250, 220)]
     stop = end + 72.4 + 75
     p = [S('chamber', 'entrance_chamber', 130, 204), S('sup_a', 'support_square', 300, 212), S('sup_log', 'support_log', 470, 212), S('sup_b', 'support_damaged', 640, 212, states=[]),
@@ -147,7 +147,7 @@ def mine():
 
 def den():
     w = 1200
-    bg = C.shell(w, 'sub_tile_damp', start=-60, closed=True) + [C.decal('sub_decal_wall_rubble', 200, 214), C.decal('sub_decal_bedrock', 620, 320)]
+    bg = C.shell(w, 'sub_tile_damp', start=-60) + [C.decal('sub_decal_wall_rubble', 200, 214), C.decal('sub_decal_bedrock', 620, 320)]
     p = [S('burrow', 'burrow', 330, 212), S('web', 'web_barrier', 560, 202, elev=10), S('eggs', 'egg_sacs', 560, 236), S('eggs_b', 'egg_sacs', 820, 226), S('nest', 'nest', 700, 240), S('bones', 'animal_bones', 430, 250),
          S('bones_b', 'animal_bones', 960, 236), S('mites', 'stalagmite_triple', 210, 214), S('col', 'column_narrow', 900, 208), S('turq', 'fungi_turquoise', 760, 212), S('mound', 'cavein_mound', 1080, 214),
          C.hang('web_c', 'sub_web_corner', 900 + 12 + C.size('sub_web_corner')[0] / 2, 48), C.hang('h_teeth', 'sub_ceiling_teeth', 420), C.hang('h_deep', 'sub_ceiling_deep', 980)]
@@ -176,7 +176,7 @@ def water():
 
 def deep():
     w = 2000
-    bg = C.shell(w, 'sub_tile_bedrock', wall=False, mid=True, ceiling=.75) + [C.decal('sub_decal_wall_rubble', 150, 208), C.decal('sub_decal_wall_rubble', 520, 208), C.decal('sub_decal_scree', 900, 208), C.decal('sub_decal_wall_rubble', 1350, 208),
+    bg = C.shell(w, 'sub_tile_bedrock', wall=False, ceiling=.75) + [C.decal('sub_decal_wall_rubble', 150, 208), C.decal('sub_decal_wall_rubble', 520, 208), C.decal('sub_decal_scree', 900, 208), C.decal('sub_decal_wall_rubble', 1350, 208),
                                                                               C.decal('sub_decal_scree', 1700, 208), C.decal('sub_decal_bedrock', 700, 300)]
     p = [S('col_a', 'column_buttress', 420, 212), S('col_b', 'column_narrow', 980, 210), S('col_c', 'column_double', 1560, 212), S('mite_a', 'stalagmite_triple', 640, 214), S('mite_b', 'stalagmite_single', 1230, 216),
          S('quartz', 'crystal_quartz', 800, 218), S('blue', 'crystal_blue_luminous', 1360, 222), S('fungi', 'fungi_shelf', 1060, 216), S('mound', 'cavein_mound', 1800, 216),
@@ -184,7 +184,7 @@ def deep():
          D('fg_ceiling', 'fg_ceiling', 1480, 372, elev=306)]
     return room('cave_deep', 'Subterranean test: deep cavern', w, [4, 1], bg, p, {'from_water': {'x': 60, 'y': 306}, 'from_mine': {'x': w - 60, 'y': 306}},
                 L.exits(w, ('cave_water', 'from_deep'), ('cave_mine', 'from_deep')),
-                lighting={'ambient': '#8e8c9c', 'sources': [C.glow('blue', 'blue', 18, 150, C.BLUE, .6, .35)]}, notes='No wall: three parallax layers. Foreground pieces never collide. fg_column stands at the back: its flat top has to meet the ceiling.')
+                lighting={'ambient': '#8e8c9c', 'sources': [C.glow('blue', 'blue', 18, 150, C.BLUE, .6, .35)]}, notes='No wall: parallax layers up to the ceiling. Foreground pieces never collide. fg_column stands at the back: its flat top has to meet the ceiling.')
 
 
 def build():

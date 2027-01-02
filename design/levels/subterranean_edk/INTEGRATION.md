@@ -74,6 +74,9 @@ Scale and pairs; natural cave; ore cavern; abandoned mine; creature den; water c
 - Ladder, stairs, scaffold, walkway and bridges are pictures against the wall. **Capability gap:** no raised walking or climbing on them exists, and none was added.
 - Crystals and fungi that glow have a room light. They are ordinary, tagged `not_beyond`.
 
+- **Above the wall (author, 2027-01-01: no black gap under the ceiling):** the same rock goes on behind the ledge, darker and a little slower, up into the ceiling. In all walled caves, here and in
+  the campaign; no new art. The open cavern has dim, blue-tinted rock behind its far layers. Its parallax strips are now shown only there.
+
 ## Campaign rooms (`tools/cave_look.py`)
 
 **Only the look changed.** Triggers, fights, exits, spawns, people, quest places, sizes and walk lines equal `main` field by field. All scenery is non-solid and behind the walk line, except the foreground.
@@ -103,8 +106,8 @@ Godot 4.7.2, headless or software-drawn; no graphics card, no person playing.
 
 | Check | Result |
 |---|---|
-| `python tests/godot/test_godot.py --tables` | OK. Every recorded fight of E2 and A1 replays step for step; every Alainne quest on foot; both engines register the same 53 levels and 100 kits. The same suite was green on `main` before. Afterwards only the backdrop of the demo room `cave_natural` changed; `subterranean.gd` was run again |
-| `engine/godot/tests/subterranean.gd` (new, in the suite) | 437 checks, 0 failed: every way, jambs, water, buffer, pairs there and back, scenery that never blocks, nothing of it in front of the walk line |
+| `python tests/godot/test_godot.py --tables` | OK. Every recorded fight of E2 and A1 replays step for step; every Alainne quest on foot; both engines register the same 53 levels and 100 kits. The same suite was green on `main` before. Run again, without `--tables`, after the gap above the walls was closed: OK |
+| `engine/godot/tests/subterranean.gd` (new, in the suite) | 439 checks, 0 failed: every way, jambs, water, buffer, pairs there and back, scenery that never blocks, nothing of it in front of the walk line |
 | Gameplay data of the three campaign rooms against `main` | equal, except the picture of `a1_q4_ore` |
 | `./shadows test` | 18 of 19 suites at first. The art-ingest example used kit number 90, which is taken now; moved to 990, its suite then passed 70 of 70 |
 | `python tests/regression/harness.py run` | OK, 0 unexpected differences |
