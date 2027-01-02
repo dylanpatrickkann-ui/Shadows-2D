@@ -245,9 +245,16 @@ def apply_matte(sub, S):
             core = ndi.distance_transform_edt(a > .06) > 1.5     # the antialiased rim next to the backing stays keyed
             v = core & (a > .3) & (px[..., 2] - px[..., 0] > S['keep_violet'])
             rgb, a = np.where(v[..., None], px, rgb), np.where(v, 1.0, a).astype(np.float32)
+        if S.get('solid_core'):          # opt-in (Subterranean EDK 2027-01-01): paint as violet as the backing itself (an amethyst geode)
+            core = ndi.distance_transform_edt(a > .06) > S['solid_core']     # deeper than n px inside the silhouette nothing is backing
+            rgb, a = np.where(core[..., None], sub[..., :3].astype(np.float32), rgb), np.where(core, 1.0, a).astype(np.float32)
         if S.get('despill_edge'):        # opt-in: magenta baked into opaque outline pixels of downscaled boards
             band = (ndi.distance_transform_edt(a > .5) <= S['despill_edge']) & (a > 0)
             ex = np.clip(np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1] - 6, 0, None) * band
+            if S.get('spill_ref'):       # opt-in (Subterranean EDK 2027-01-01): the subject's own colour (cream silk, brown earth) has less
+                fr, fg, fb = S['spill_ref']       # blue than green, so a tint of the backing hides below the neutral limit above
+                ex = np.clip(rgb[..., 2] - rgb[..., 1] * fb / fg, 0, None) * band
+                ex = np.minimum(ex, np.clip(rgb[..., 0] - rgb[..., 1] * min(1.0, fr / fg), 0, None))
             rgb[..., 0] -= ex
             rgb[..., 2] -= ex
         return rgb, a
@@ -698,6 +705,12 @@ def build_kit(M, K, check, report):
         s = sprites[P['id']]
         x, y = pos[P['id']]
         atlas.paste(s, (x + APAD, y + APAD))
+        if P.get('wrap'):                      # opt-in (Subterranean EDK 2027-01-01): a repeating piece ("x" or "xy") carries its own other end
+            a = np.pad(np.asarray(s), ((APAD, APAD), (APAD, APAD), (0, 0)), 'wrap')        # in the margin: mipmaps blend across the edge, and
+            if P['wrap'] == 'x':               # a transparent margin draws a hairline at every repeat
+                a = a.copy()
+                a[:APAD], a[-APAD:] = 0, 0
+            atlas.paste(Image.fromarray(a, 'RGBA'), (x, y))
         Dp = round(res_of[P['id']], 4) if nat else D
         f = dict(x=x + APAD, y=y + APAD, w=round(s.width / Dp, 2), h=round(s.height / Dp, 2), res=Dp, im=K['im'],
                  role=P.get('role', 'prop'))

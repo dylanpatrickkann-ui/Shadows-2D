@@ -90,6 +90,8 @@ def uniq(seq):
     return list(OrderedDict.fromkeys(seq))
 
 
+# hand-owned rooms that got scenery of their own after the generator: what the page says instead of the greybox
+HAND = {"a1_cave": "Subterranean EDK (tools/cave_look.py)", "a1_orepath": "approved kits like `test_wilderness:wild_clearing`, the mine from the Subterranean EDK (tools/cave_look.py)"}
 # greyboxes whose approved art has been staged by hand since: what is written here is the generator's starting point
 STAGED = {i: "**Approved art staged in Godot 2026-12-29** ([record](TULIO_SHIP_INTEGRATION.md)). The lists below describe the greybox this level started from; its words are still placeholders."
           for i in ("act2_tulio_ship_escape", "act2_blue_rose_wreck")}
@@ -107,8 +109,9 @@ def level_doc(L, fr):
     rows = []
     for r in L.rooms.values():
         src = r["src"]
+        src = HAND.get(r["R"]["id"], src)
         g = src[9:-1] if src.startswith("greybox") else None
-        rows.append((f"`{r['R']['id']}`", r["R"]["name"], r["w"], "**needs a set**" if g else f"approved kits, laid out like `{src}`", (SETS.get(g, "none") if g else "a dressing pass of its own")))
+        rows.append((f"`{r['R']['id']}`", r["R"]["name"], r["w"], "**needs a set**" if g else src if "EDK" in src else f"approved kits, laid out like `{src}`", (SETS.get(g, "none") if g else "none: staged, author review pending" if "EDK" in src else "a dressing pass of its own")))
     o += table(["Room", "Name", "Width", "Now", "Existing request to use"], rows)
     o += ["## Art still needed", "", "Everything here is missing from the asset registry today. Use the ids given before opening a new request.", ""]
     ppl = uniq((n, s) for k, n, s, ok in L.art if k == "character" and ok is False)
@@ -151,7 +154,7 @@ def write(levels):
         keep.add(name)
         (OUT / name).write_text(level_doc(L, fr), encoding="utf-8")
     for p in OUT.glob("*.md"):
-        if p.name not in keep:
+        if p.name not in keep and p.read_text(encoding="utf-8").startswith(GEN):      # only its own pages: somebody's notes are never removed
             p.unlink()
     who, foe_use = OrderedDict(), OrderedDict()
     for L in levels:

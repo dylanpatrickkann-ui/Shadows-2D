@@ -1,6 +1,6 @@
 # Current art objectives
 
-**Last reviewed:** 2026-12-31 (package A11, Imperial irregulars, integrated; author review pending. 2026-12-25: Act I plays end to end; visible gaps in play order: [polish backlog](design/levels/act_one_polish_backlog.md), section 2. 2026-12-24: Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
+**Last reviewed:** 2027-01-01 (Subterranean EDK v1 integrated; author review pending. 2026-12-31: package A11, Imperial irregulars, integrated; author review pending. 2026-12-25: Act I plays end to end; visible gaps in play order: [polish backlog](design/levels/act_one_polish_backlog.md), section 2. 2026-12-24: Fang's Point finale staged to the sea, its art production closed; maintenance room with its supplement and Emera's lift and Uncle Pai's merged to `main`, PR #38 and #39; Haven slice audit).
 **Current focus:** Act II / the Empire; the author accepted the end-to-end Act I pre-alpha vertical slice and deferred broader sprite-style normalization until pose coverage is known. Retain outstanding Act I polish and existing art approvals below.
 **Purpose:** Read this first when asked what art we need, what to generate next, or where art production left off. This is a short, living priority list, not a duplicate asset registry or a claim that every listed proposal is author-approved.
 
@@ -17,6 +17,14 @@
 Update this file whenever the author changes priorities, approves a sheet, packages a handoff, or an integration lands. Mark approved originals **PROCESS** until the relevant runtime/approval tracks are verified; record the package, PR/commit and remaining gaps. Move genuinely completed work into the DONE section. Do not infer approval from a file's existence. For specific tasks use the normal task router and relevant context pack; do not re-audit the entire repository at the start of every new art conversation.
 
 All character art must match the approved illustrated Evan benchmark (`art/source/haven_illustrated_2026-12-03/approved_evan_style_v1.png`) in the project sources, plus the character's own approved identity, clothing, scale and palette. Full bodies, clear separation, clean transparent backgrounds, consistent anchors, separate effect layers where appropriate. Generate one requested animation sheet at a time for author approval; package approved sheets with manifests/instructions. Keep original bytes intact. No new combat stats or unapproved story beats.
+
+## Caves and mines: Subterranean EDK v1 (2027-01-01)
+
+- [x] **INTEGRATED, REVIEW PENDING: SUB-01 to SUB-16.** 99 pieces, walls to parallax, plus repeating surfaces; the Ostet cave, the Alainne cave and the mine mouth on the ore road; demonstration level `test_subterranean` ([record](design/levels/subterranean_edk/INTEGRATION.md)). Do not generate again.
+- [ ] **AUTHOR REVIEW:** light, wall and column size, and the three questions in the record.
+- [ ] **STAGE, later:** the smugglers' hideout (A2 Calais), the predator den in the Alainne forest, natural passages in Ardenne's catacombs and Fort Grossir's tunnels. No new art needed.
+- [ ] **DRAW, later, if wanted:** crypt and catacomb masonry, fort masonry, Mist-changed caves. Separate packages; not approved here.
+- [ ] **STILL A BOX in these rooms:** the cave treasure (E2), the abandoned gear and the creature (A1). The creature waits for the author's choice.
 
 ## Act II: Tulio's ship and the wreck (2026-12-29)
 

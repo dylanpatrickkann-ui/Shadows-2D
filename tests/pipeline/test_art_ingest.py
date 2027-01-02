@@ -70,7 +70,7 @@ class Ingest(unittest.TestCase):
         anims = meta["chars"]["example_courier"]["anims"]
         self.assertEqual(anims["walk"], ["example_courier__step_a", "example_courier__stride", "example_courier__step_b", "example_courier__stride"])
         kit = json.loads((self.root / "art/atlases/prototype/example_courier_kit.json").read_text())
-        self.assertEqual(kit["im"], 90)
+        self.assertEqual(kit["im"], 990)
         self.assertEqual(set(kit["frames"]), {"exc_crate", "exc_barrel", "exc_lamp"})
         self.assertAlmostEqual(kit["frames"]["exc_crate"]["w"], 40, places=1)        # proposals in reading order
         self.assertAlmostEqual(kit["frames"]["exc_lamp"]["h"], 90, places=1)

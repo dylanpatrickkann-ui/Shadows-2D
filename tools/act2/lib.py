@@ -91,6 +91,10 @@ _DROP = ("solid", "height", "footprint", "blocks_drone", "examine", "states", "i
 
 def scenery(key, rid, w):
     """Look of a room. Returns (dict of room fields, props, source label). Borrowed scenery is decoration only: never solid."""
+    if key == "ostet_cave":      # approved scenery composed for this one room (Subterranean EDK, 2027-01-01); decoration only
+        from cave_look import e2_cave
+        look_, props = e2_cave()
+        return look_, props, "Subterranean EDK (tools/cave_look.py)"
     if key in GREY:
         wall, stripe, floor = GREY[key]
         return ({"style": {"d": "kit", "grid": [0, 0]}, "background": [

@@ -9,6 +9,20 @@ Record the implementing commit and checks before marking integrated. Move comple
 
 ## Pending
 
+### Subterranean EDK v1, 16 approved boards, 99 pieces (2027-01-01)
+
+- Status: in_progress (processed, staged in Godot and tested; author review of cuts, sizes, light and rooms pending).
+- Source: `Subterranean_EDK_v1_Approved_Art.zip`, filed in `art/source/subterranean_edk_2027_01_01/` (16 originals); its instructions in `design/levels/subterranean_edk/handoff/`.
+- Record: `design/levels/subterranean_edk/INTEGRATION.md`; per piece `design/levels/subterranean_edk/asset_map.csv`.
+- Staged: level `test_subterranean`; `e2_cave` (Ostet), `a1_cave` and `a1_orepath` (Alainne), look only.
+- Done when: the author has looked at the rooms and answered the three questions in the record.
+
+### Hairlines between ground tiles (2027-01-01)
+
+- Status: queued (found during the Subterranean integration, not fixed there).
+- What: the older ground tiles (`wld_ground_*`) show a dark line at every repeat in Godot, for example in `wild_clearing` and `set_calais`. Cause and remedy (builder option `wrap`) are in `design/levels/subterranean_edk/INTEGRATION.md`.
+- Done when: the tiles and repeating decals of the wilderness kit carry the option and the rooms are compared before and after.
+
 ### Act II, Imperial irregulars, package A11, 38 approved boards and two replacements (2026-12-31)
 
 - Status: in_progress (processed, staged in Godot and tested; author review of the staging pending).

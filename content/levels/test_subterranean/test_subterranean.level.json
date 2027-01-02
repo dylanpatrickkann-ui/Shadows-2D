@@ -1,0 +1,3364 @@
+{
+ "format": "shadows2d.level/1",
+ "id": "test_subterranean",
+ "title": "Test: Subterranean kit",
+ "order": "test",
+ "summary": "Subterranean EDK v1: scale and state pairs, natural cave, ore cavern, abandoned mine, creature den, water chamber, deep cavern.",
+ "goal": "Walk the seven cave rooms.",
+ "player": {
+  "party": [
+   "evan"
+  ],
+  "start_room": "cave_scale",
+  "start_spawn": "start",
+  "disabled": [
+   "attack",
+   "board",
+   "powers"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "cave_scale",
+   "name": "Subterranean test: scale and state pairs",
+   "style": {
+    "d": "kit",
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "size": {
+    "w": 1760,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "start": {
+     "x": 300,
+     "y": 306
+    },
+    "from_natural": {
+     "x": 1720,
+     "y": 306
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#0f0d13"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1760,
+      "h": 196
+     },
+     "notes": "darkness behind everything"
+    },
+    {
+     "sprite": "sub_backdrop_far",
+     "pos": {
+      "x": 0,
+      "y": 112
+     },
+     "motion": {
+      "id": "px_far_112",
+      "travel_factor": 0,
+      "camera_factor": 0.7,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_wall_strip",
+     "pos": {
+      "x": -90,
+      "y": 197
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": 0,
+      "y": 73.69
+     },
+     "motion": {
+      "id": "px_ceiling_73",
+      "travel_factor": 0,
+      "camera_factor": 0.1,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_tile_bedrock",
+     "floor": true
+    }
+   ],
+   "props": [
+    {
+     "id": "cave_scale_pair_ore_iron_full",
+     "sprite": "sub_ore_iron_full",
+     "pos": {
+      "x": 80.88,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 62.37,
+      "y": 247.41,
+      "w": 37.02,
+      "h": 14.59
+     },
+     "height": 39.54,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_iron_depleted"
+      }
+     ]
+    },
+    {
+     "id": "cave_scale_pair_ore_copper_full",
+     "sprite": "sub_ore_copper_full",
+     "pos": {
+      "x": 136.9,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 118.01,
+      "y": 247.41,
+      "w": 37.77,
+      "h": 14.59
+     },
+     "height": 30.0,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_copper_depleted"
+      }
+     ]
+    },
+    {
+     "id": "cave_scale_pair_ore_silver_full",
+     "sprite": "sub_ore_silver_full",
+     "pos": {
+      "x": 192.66,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 174.35,
+      "y": 247.41,
+      "w": 36.61,
+      "h": 14.59
+     },
+     "height": 39.54,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_silver_depleted"
+      }
+     ]
+    },
+    {
+     "id": "cave_scale_pair_ore_gold_full",
+     "sprite": "sub_ore_gold_full",
+     "pos": {
+      "x": 248.25,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 229.57,
+      "y": 247.41,
+      "w": 37.36,
+      "h": 14.59
+     },
+     "height": 30.0,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_gold_depleted"
+      }
+     ]
+    },
+    {
+     "id": "cave_scale_pair_support_square",
+     "sprite": "sub_support_square",
+     "pos": {
+      "x": 325.62,
+      "y": 262
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_support_damaged"
+      }
+     ]
+    },
+    {
+     "id": "cave_scale_pair_cart_loaded",
+     "sprite": "sub_cart_loaded",
+     "pos": {
+      "x": 402.14,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 386.32,
+      "y": 248.77,
+      "w": 31.64,
+      "h": 13.23
+     },
+     "height": 35.11,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_cart_empty"
+      }
+     ]
+    },
+    {
+     "id": "cave_scale_pair_bridge_rope_intact",
+     "sprite": "sub_bridge_rope_intact",
+     "pos": {
+      "x": 488.18,
+      "y": 262
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_bridge_rope_broken"
+      }
+     ]
+    },
+    {
+     "id": "cave_scale_s_support_post",
+     "sprite": "sub_support_post",
+     "pos": {
+      "x": 581.77,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 574.65,
+      "y": 252.73,
+      "w": 14.25,
+      "h": 9.27
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_scale_s_ladder",
+     "sprite": "sub_ladder",
+     "pos": {
+      "x": 612.39,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_scale_s_lantern_miner",
+     "sprite": "sub_lantern_miner",
+     "pos": {
+      "x": 637.73,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_scale_s_tool_pickaxe",
+     "sprite": "sub_tool_pickaxe",
+     "pos": {
+      "x": 664.77,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_scale_s_tool_shovel",
+     "sprite": "sub_tool_shovel",
+     "pos": {
+      "x": 704.43,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_scale_s_ore_sort_box",
+     "sprite": "sub_ore_sort_box",
+     "pos": {
+      "x": 740.34,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_scale_s_rope_hook_coil",
+     "sprite": "sub_rope_hook_coil",
+     "pos": {
+      "x": 770.11,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_scale_s_wheelbarrow",
+     "sprite": "sub_wheelbarrow",
+     "pos": {
+      "x": 813.86,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 796.34,
+      "y": 251.43,
+      "w": 35.04,
+      "h": 10.57
+     },
+     "height": 26.08
+    },
+    {
+     "id": "cave_scale_s_stalagmite_single",
+     "sprite": "sub_stalagmite_single",
+     "pos": {
+      "x": 867.84,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 854.37,
+      "y": 250.07,
+      "w": 26.93,
+      "h": 11.93
+     },
+     "height": 47.73
+    },
+    {
+     "id": "cave_scale_s_boulder_single",
+     "sprite": "sub_boulder_single",
+     "pos": {
+      "x": 921.9,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 900.66,
+      "y": 246.11,
+      "w": 42.48,
+      "h": 15.89
+     },
+     "height": 38.18
+    },
+    {
+     "id": "cave_scale_s_cavein_mound",
+     "sprite": "sub_cavein_mound",
+     "pos": {
+      "x": 1009.63,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 961.74,
+      "y": 243.45,
+      "w": 95.79,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_scale_s_fungi_ochre",
+     "sprite": "sub_fungi_ochre",
+     "pos": {
+      "x": 1081.43,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_scale_s_egg_sacs",
+     "sprite": "sub_egg_sacs",
+     "pos": {
+      "x": 1122.62,
+      "y": 262
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1103.53,
+      "y": 248.77,
+      "w": 38.18,
+      "h": 13.23
+     },
+     "height": 35.45
+    },
+    {
+     "id": "cave_scale_s_nest",
+     "sprite": "sub_nest",
+     "pos": {
+      "x": 1173.53,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_scale_s_walkway_straight",
+     "sprite": "sub_walkway_straight",
+     "pos": {
+      "x": 1246.59,
+      "y": 262
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cave_natural",
+     "kind": "edge",
+     "area": {
+      "x": 1750,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_natural",
+     "to_spawn": "from_scale"
+    }
+   ],
+   "notes": "One ground line beside Evan (68 logical px = 1.75 m). The pairs must not move when they swap.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "triggers": [
+    {
+     "id": "pairs_on_300",
+     "area": {
+      "x": 276,
+      "y": 286,
+      "w": 48,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "if": {
+      "not_flag": "test_subterranean_worked"
+     },
+     "label": "Other state",
+     "effects": [
+      {
+       "set_flag": "test_subterranean_worked"
+      }
+     ]
+    },
+    {
+     "id": "pairs_off_300",
+     "area": {
+      "x": 276,
+      "y": 286,
+      "w": 48,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "if": {
+      "flag": "test_subterranean_worked"
+     },
+     "label": "First state",
+     "effects": [
+      {
+       "clear_flag": "test_subterranean_worked"
+      }
+     ]
+    }
+   ],
+   "lighting": {
+    "ambient": "#cfc9cc",
+    "notes": "DRAFT"
+   }
+  },
+  {
+   "id": "cave_natural",
+   "name": "Subterranean test: natural cave",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     0
+    ]
+   },
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_scale": {
+     "x": 40,
+     "y": 306
+    },
+    "from_ore": {
+     "x": 560,
+     "y": 232
+    },
+    "from_mine": {
+     "x": 1120,
+     "y": 232
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#0f0d13"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1500,
+      "h": 196
+     },
+     "notes": "darkness behind everything"
+    },
+    {
+     "sprite": "sub_backdrop_far",
+     "pos": {
+      "x": 0,
+      "y": 112
+     },
+     "motion": {
+      "id": "px_far_112",
+      "travel_factor": 0,
+      "camera_factor": 0.7,
+      "repeat_x": true
+     }
+    },
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#43495c"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1500,
+      "h": 85
+     },
+     "notes": "the far cavern goes on down behind the wall ends"
+    },
+    {
+     "sprite": "sub_backdrop_mid",
+     "pos": {
+      "x": 0,
+      "y": 197
+     },
+     "motion": {
+      "id": "px_mid_197",
+      "travel_factor": 0,
+      "camera_factor": 0.4,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_wall_strip",
+     "pos": {
+      "x": 176.74,
+      "y": 197
+     },
+     "repeat_x": true,
+     "to_x": 1322.92
+    },
+    {
+     "sprite": "sub_wall_left_join",
+     "pos": {
+      "x": 0,
+      "y": 197
+     }
+    },
+    {
+     "sprite": "sub_wall_right_join",
+     "pos": {
+      "x": 1262.92,
+      "y": 197
+     }
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": 0,
+      "y": 73.69
+     },
+     "motion": {
+      "id": "px_ceiling_73",
+      "travel_factor": 0,
+      "camera_factor": 0.1,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_tile_dust",
+     "floor": true
+    },
+    {
+     "sprite": "sub_decal_bedrock",
+     "pos": {
+      "x": 300,
+      "y": 300
+     }
+    },
+    {
+     "sprite": "sub_decal_bedrock",
+     "pos": {
+      "x": 372,
+      "y": 318
+     }
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 620,
+      "y": 214
+     }
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 980,
+      "y": 216
+     }
+    },
+    {
+     "sprite": "sub_decal_bedrock",
+     "pos": {
+      "x": 1180,
+      "y": 290
+     }
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 120,
+      "y": 330
+     }
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 820,
+      "y": 340
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "cave_natural_fissure",
+     "sprite": "sub_entrance_fissure",
+     "pos": {
+      "x": 250,
+      "y": 204
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_tunnel",
+     "sprite": "sub_entrance_tunnel",
+     "pos": {
+      "x": 560,
+      "y": 204
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_chamber",
+     "sprite": "sub_entrance_chamber",
+     "pos": {
+      "x": 1120,
+      "y": 204
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_mite_low",
+     "sprite": "sub_stalagmite_low",
+     "pos": {
+      "x": 380,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 356.24,
+      "y": 204.73,
+      "w": 47.52,
+      "h": 9.27
+     },
+     "height": 25.91
+    },
+    {
+     "id": "cave_natural_mite_one",
+     "sprite": "sub_stalagmite_single",
+     "pos": {
+      "x": 700,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 686.53,
+      "y": 204.07,
+      "w": 26.93,
+      "h": 11.93
+     },
+     "height": 47.73
+    },
+    {
+     "id": "cave_natural_mite_three",
+     "sprite": "sub_stalagmite_triple",
+     "pos": {
+      "x": 800,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 779.27,
+      "y": 198.77,
+      "w": 41.45,
+      "h": 13.23
+     },
+     "height": 53.18
+    },
+    {
+     "id": "cave_natural_col",
+     "sprite": "sub_column_buttress",
+     "pos": {
+      "x": 930,
+      "y": 210
+     },
+     "solid": true,
+     "footprint": {
+      "x": 856.84,
+      "y": 194.11,
+      "w": 146.31,
+      "h": 15.89
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_natural_boulder",
+     "sprite": "sub_boulder_single",
+     "pos": {
+      "x": 180,
+      "y": 258
+     },
+     "solid": true,
+     "footprint": {
+      "x": 158.76,
+      "y": 242.11,
+      "w": 42.48,
+      "h": 15.89
+     },
+     "height": 38.18
+    },
+    {
+     "id": "cave_natural_cluster",
+     "sprite": "sub_boulder_cluster",
+     "pos": {
+      "x": 1330,
+      "y": 244
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1307.33,
+      "y": 230.77,
+      "w": 45.34,
+      "h": 13.23
+     },
+     "height": 29.32
+    },
+    {
+     "id": "cave_natural_rubble",
+     "sprite": "sub_rubble_small",
+     "pos": {
+      "x": 470,
+      "y": 262
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_slope",
+     "sprite": "sub_cavein_slope",
+     "pos": {
+      "x": 1290,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1252.09,
+      "y": 198.77,
+      "w": 75.82,
+      "h": 13.23
+     },
+     "height": 32.73
+    },
+    {
+     "id": "cave_natural_plug",
+     "sprite": "sub_cavein_plug",
+     "pos": {
+      "x": 1410,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1368.24,
+      "y": 195.45,
+      "w": 83.52,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_natural_h_stal",
+     "sprite": "sub_ceiling_stalactite",
+     "layer": "wall",
+     "pos": {
+      "x": 330,
+      "y": 62.73
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_h_shallow",
+     "sprite": "sub_ceiling_shallow",
+     "layer": "wall",
+     "pos": {
+      "x": 480,
+      "y": 27.29
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_h_triple",
+     "sprite": "sub_ceiling_triple",
+     "layer": "wall",
+     "pos": {
+      "x": 740,
+      "y": 61.36
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_h_curtain",
+     "sprite": "sub_ceiling_curtain",
+     "layer": "wall",
+     "pos": {
+      "x": 840,
+      "y": 61.36
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_h_deep",
+     "sprite": "sub_ceiling_deep",
+     "layer": "wall",
+     "pos": {
+      "x": 1260,
+      "y": 64.77
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_natural_h_teeth",
+     "sprite": "sub_ceiling_teeth",
+     "layer": "wall",
+     "pos": {
+      "x": 1010,
+      "y": 64.77
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cave_scale",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_scale",
+     "to_spawn": "from_natural"
+    },
+    {
+     "id": "to_ore",
+     "kind": "door",
+     "area": {
+      "x": 544,
+      "y": 196,
+      "w": 32,
+      "h": 22
+     },
+     "to_room": "cave_ore",
+     "to_spawn": "from_natural",
+     "label": "Tunnel"
+    },
+    {
+     "id": "to_mine",
+     "kind": "door",
+     "area": {
+      "x": 1104,
+      "y": 196,
+      "w": 32,
+      "h": 22
+     },
+     "to_room": "cave_mine",
+     "to_spawn": "from_natural",
+     "label": "Chamber"
+    }
+   ],
+   "notes": "Portals: the jambs block, the threshold is the way through. The fissure is a picture and leads nowhere.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "colliders": [
+    {
+     "id": "fissure_jamb_0",
+     "x": 221.11,
+     "y": 192,
+     "w": 20.8,
+     "d": 12,
+     "h": 70,
+     "art": "cave_natural_fissure"
+    },
+    {
+     "id": "fissure_jamb_1",
+     "x": 261.56,
+     "y": 192,
+     "w": 17.33,
+     "d": 12,
+     "h": 70,
+     "art": "cave_natural_fissure"
+    },
+    {
+     "id": "tunnel_jamb_0",
+     "x": 509.97,
+     "y": 192,
+     "w": 22.01,
+     "d": 12,
+     "h": 70,
+     "art": "cave_natural_tunnel"
+    },
+    {
+     "id": "tunnel_jamb_1",
+     "x": 588.02,
+     "y": 192,
+     "w": 22.01,
+     "d": 12,
+     "h": 70,
+     "art": "cave_natural_tunnel"
+    },
+    {
+     "id": "chamber_jamb_0",
+     "x": 1036.05,
+     "y": 192,
+     "w": 33.58,
+     "d": 12,
+     "h": 70,
+     "art": "cave_natural_chamber"
+    },
+    {
+     "id": "chamber_jamb_1",
+     "x": 1177.08,
+     "y": 192,
+     "w": 26.86,
+     "d": 12,
+     "h": 70,
+     "art": "cave_natural_chamber"
+    }
+   ],
+   "lighting": {
+    "ambient": "#a59da8",
+    "notes": "DRAFT"
+   }
+  },
+  {
+   "id": "cave_ore",
+   "name": "Subterranean test: ore, crystal, fungi",
+   "style": {
+    "d": "kit",
+    "grid": [
+     2,
+     0
+    ]
+   },
+   "size": {
+    "w": 1400,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_natural": {
+     "x": 110,
+     "y": 232
+    },
+    "from_den": {
+     "x": 1360,
+     "y": 306
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#0f0d13"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1400,
+      "h": 196
+     },
+     "notes": "darkness behind everything"
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": -210,
+      "y": 94
+     },
+     "motion": {
+      "id": "px_ceiling_94",
+      "travel_factor": 0,
+      "camera_factor": 0.2,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_wall_strip",
+     "pos": {
+      "x": -200,
+      "y": 197
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": 0,
+      "y": 73.69
+     },
+     "motion": {
+      "id": "px_ceiling_73",
+      "travel_factor": 0,
+      "camera_factor": 0.1,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_tile_bedrock",
+     "floor": true
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 240,
+      "y": 218
+     }
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 560,
+      "y": 216
+     }
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 1060,
+      "y": 330
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "cave_ore_tunnel",
+     "sprite": "sub_entrance_tunnel",
+     "pos": {
+      "x": 110,
+      "y": 204
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_ore_iron",
+     "sprite": "sub_ore_iron_full",
+     "pos": {
+      "x": 250,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 231.49,
+      "y": 207.41,
+      "w": 37.02,
+      "h": 14.59
+     },
+     "height": 39.54,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_iron_depleted"
+      }
+     ]
+    },
+    {
+     "id": "cave_ore_copper",
+     "sprite": "sub_ore_copper_full",
+     "pos": {
+      "x": 340,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 321.11,
+      "y": 211.41,
+      "w": 37.77,
+      "h": 14.59
+     },
+     "height": 30.0,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_copper_depleted"
+      }
+     ]
+    },
+    {
+     "id": "cave_ore_silver",
+     "sprite": "sub_ore_silver_full",
+     "pos": {
+      "x": 430,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 411.69,
+      "y": 207.41,
+      "w": 36.61,
+      "h": 14.59
+     },
+     "height": 39.54,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_silver_depleted"
+      }
+     ]
+    },
+    {
+     "id": "cave_ore_gold",
+     "sprite": "sub_ore_gold_full",
+     "pos": {
+      "x": 520,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 501.32,
+      "y": 211.41,
+      "w": 37.36,
+      "h": 14.59
+     },
+     "height": 30.0,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_gold_depleted"
+      }
+     ]
+    },
+    {
+     "id": "cave_ore_calcite",
+     "sprite": "sub_crystal_calcite",
+     "pos": {
+      "x": 640,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 626.33,
+      "y": 210.07,
+      "w": 27.34,
+      "h": 11.93
+     },
+     "height": 32.04
+    },
+    {
+     "id": "cave_ore_quartz",
+     "sprite": "sub_crystal_quartz",
+     "pos": {
+      "x": 720,
+      "y": 220
+     },
+     "solid": true,
+     "footprint": {
+      "x": 705.0,
+      "y": 208.07,
+      "w": 30.0,
+      "h": 11.93
+     },
+     "height": 37.5
+    },
+    {
+     "id": "cave_ore_geode",
+     "sprite": "sub_crystal_amethyst_geode",
+     "pos": {
+      "x": 810,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 794.28,
+      "y": 208.77,
+      "w": 31.43,
+      "h": 13.23
+     },
+     "height": 32.73
+    },
+    {
+     "id": "cave_ore_blue",
+     "sprite": "sub_crystal_blue_luminous",
+     "pos": {
+      "x": 900,
+      "y": 224
+     },
+     "solid": true,
+     "footprint": {
+      "x": 886.91,
+      "y": 213.43,
+      "w": 26.18,
+      "h": 10.57
+     },
+     "height": 27.27
+    },
+    {
+     "id": "cave_ore_turq",
+     "sprite": "sub_fungi_turquoise",
+     "pos": {
+      "x": 980,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_ore_gold_f",
+     "sprite": "sub_fungi_gold",
+     "pos": {
+      "x": 1040,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_ore_shelf",
+     "sprite": "sub_fungi_shelf",
+     "pos": {
+      "x": 1100,
+      "y": 218
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1089.02,
+      "y": 207.43,
+      "w": 21.95,
+      "h": 10.57
+     },
+     "height": 29.32
+    },
+    {
+     "id": "cave_ore_ochre",
+     "sprite": "sub_fungi_ochre",
+     "pos": {
+      "x": 1170,
+      "y": 228
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_ore_col",
+     "sprite": "sub_column_double",
+     "pos": {
+      "x": 1270,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1209.35,
+      "y": 197.41,
+      "w": 121.29,
+      "h": 14.59
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_ore_blue_front",
+     "sprite": "sub_crystal_blue_luminous",
+     "pos": {
+      "x": 1220,
+      "y": 322
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1206.91,
+      "y": 311.43,
+      "w": 26.18,
+      "h": 10.57
+     },
+     "height": 27.27
+    },
+    {
+     "id": "cave_ore_turq_front",
+     "sprite": "sub_fungi_turquoise",
+     "pos": {
+      "x": 880,
+      "y": 330
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_ore_h_curtain",
+     "sprite": "sub_ceiling_curtain",
+     "layer": "wall",
+     "pos": {
+      "x": 600,
+      "y": 61.36
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_ore_h_triple",
+     "sprite": "sub_ceiling_triple",
+     "layer": "wall",
+     "pos": {
+      "x": 900,
+      "y": 61.36
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_ore_h_teeth",
+     "sprite": "sub_ceiling_teeth",
+     "layer": "wall",
+     "pos": {
+      "x": 1120,
+      "y": 64.77
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_natural",
+     "kind": "door",
+     "area": {
+      "x": 94,
+      "y": 196,
+      "w": 32,
+      "h": 22
+     },
+     "to_room": "cave_natural",
+     "to_spawn": "from_ore",
+     "label": "Tunnel"
+    },
+    {
+     "id": "to_cave_den",
+     "kind": "edge",
+     "area": {
+      "x": 1390,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_den",
+     "to_spawn": "from_ore"
+    }
+   ],
+   "notes": "The swap is a picture only: nothing is mined (cave_ore_*).",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "triggers": [
+    {
+     "id": "pairs_on_385",
+     "area": {
+      "x": 361,
+      "y": 286,
+      "w": 48,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "if": {
+      "not_flag": "test_subterranean_worked"
+     },
+     "label": "Other state",
+     "effects": [
+      {
+       "set_flag": "test_subterranean_worked"
+      }
+     ]
+    },
+    {
+     "id": "pairs_off_385",
+     "area": {
+      "x": 361,
+      "y": 286,
+      "w": 48,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "if": {
+      "flag": "test_subterranean_worked"
+     },
+     "label": "First state",
+     "effects": [
+      {
+       "clear_flag": "test_subterranean_worked"
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "id": "tunnel_jamb_0",
+     "x": 59.97,
+     "y": 192,
+     "w": 22.01,
+     "d": 12,
+     "h": 70,
+     "art": "cave_ore_tunnel"
+    },
+    {
+     "id": "tunnel_jamb_1",
+     "x": 138.02,
+     "y": 192,
+     "w": 22.01,
+     "d": 12,
+     "h": 70,
+     "art": "cave_ore_tunnel"
+    }
+   ],
+   "lighting": {
+    "ambient": "#9c95a0",
+    "sources": [
+     {
+      "id": "blue",
+      "prop": "cave_ore_blue",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 18
+      },
+      "radius": 110,
+      "color": "#7fd4ff",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "blue_front",
+      "prop": "cave_ore_blue_front",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 18
+      },
+      "radius": 110,
+      "color": "#7fd4ff",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "turq",
+      "prop": "cave_ore_turq",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 8
+      },
+      "radius": 70,
+      "color": "#7fe6d6",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.25
+     },
+     {
+      "id": "turq_front",
+      "prop": "cave_ore_turq_front",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 8
+      },
+      "radius": 70,
+      "color": "#7fe6d6",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.25
+     },
+     {
+      "id": "gold_f",
+      "prop": "cave_ore_gold_f",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 9
+      },
+      "radius": 70,
+      "color": "#ffc27a",
+      "intensity": 0.5,
+      "falloff": "smooth",
+      "glow": 0.25
+     }
+    ],
+    "notes": "DRAFT: crystals and fungi are ordinary, not the Beyond; no bloom is painted in"
+   }
+  },
+  {
+   "id": "cave_mine",
+   "name": "Subterranean test: abandoned mine",
+   "style": {
+    "d": "kit",
+    "grid": [
+     1,
+     1
+    ]
+   },
+   "size": {
+    "w": 1700,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_natural": {
+     "x": 130,
+     "y": 232
+    },
+    "from_deep": {
+     "x": 1660,
+     "y": 306
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#0f0d13"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1700,
+      "h": 196
+     },
+     "notes": "darkness behind everything"
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": -210,
+      "y": 94
+     },
+     "motion": {
+      "id": "px_ceiling_94",
+      "travel_factor": 0,
+      "camera_factor": 0.2,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_wall_strip",
+     "pos": {
+      "x": -310,
+      "y": 197
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": 0,
+      "y": 73.69
+     },
+     "motion": {
+      "id": "px_ceiling_73",
+      "travel_factor": 0,
+      "camera_factor": 0.1,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_tile_dust",
+     "floor": true
+    },
+    {
+     "sprite": "sub_rail_strip",
+     "pos": {
+      "x": -51.23,
+      "y": 300
+     },
+     "repeat_x": true,
+     "to_x": 555.26
+    },
+    {
+     "sprite": "sub_rail_broken",
+     "pos": {
+      "x": 556.26,
+      "y": 301
+     }
+    },
+    {
+     "sprite": "sub_rail_straight",
+     "pos": {
+      "x": 628.66,
+      "y": 300
+     }
+    },
+    {
+     "sprite": "sub_rail_stop",
+     "pos": {
+      "x": 703.66,
+      "y": 300
+     }
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 420,
+      "y": 222
+     }
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 1250,
+      "y": 220
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "cave_mine_chamber",
+     "sprite": "sub_entrance_chamber",
+     "pos": {
+      "x": 130,
+      "y": 204
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_sup_a",
+     "sprite": "sub_support_square",
+     "pos": {
+      "x": 300,
+      "y": 212
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_support_damaged"
+      }
+     ]
+    },
+    {
+     "id": "cave_mine_sup_log",
+     "sprite": "sub_support_log",
+     "pos": {
+      "x": 470,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_sup_b",
+     "sprite": "sub_support_damaged",
+     "pos": {
+      "x": 640,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_cart_a",
+     "sprite": "sub_cart_loaded",
+     "pos": {
+      "x": 360,
+      "y": 296
+     },
+     "solid": true,
+     "footprint": {
+      "x": 344.18,
+      "y": 282.77,
+      "w": 31.64,
+      "h": 13.23
+     },
+     "height": 35.11,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_cart_empty"
+      }
+     ]
+    },
+    {
+     "id": "cave_mine_cart_b",
+     "sprite": "sub_cart_empty",
+     "pos": {
+      "x": 620,
+      "y": 296
+     },
+     "solid": true,
+     "footprint": {
+      "x": 603.81,
+      "y": 282.77,
+      "w": 32.39,
+      "h": 13.23
+     },
+     "height": 35.11
+    },
+    {
+     "id": "cave_mine_cart_c",
+     "sprite": "sub_cart_overturned",
+     "pos": {
+      "x": 606.26,
+      "y": 334
+     },
+     "solid": true,
+     "footprint": {
+      "x": 586.73,
+      "y": 320.77,
+      "w": 39.07,
+      "h": 13.23
+     },
+     "height": 34.26
+    },
+    {
+     "id": "cave_mine_debris",
+     "sprite": "sub_support_debris",
+     "pos": {
+      "x": 730,
+      "y": 236
+     },
+     "solid": true,
+     "footprint": {
+      "x": 696.49,
+      "y": 222.77,
+      "w": 67.02,
+      "h": 13.23
+     },
+     "height": 29.15
+    },
+    {
+     "id": "cave_mine_windlass",
+     "sprite": "sub_hoist_windlass",
+     "pos": {
+      "x": 800,
+      "y": 228
+     },
+     "solid": true,
+     "footprint": {
+      "x": 777.67,
+      "y": 214.77,
+      "w": 44.66,
+      "h": 13.23
+     },
+     "height": 32.73
+    },
+    {
+     "id": "cave_mine_trough",
+     "sprite": "sub_ore_sort_trough",
+     "pos": {
+      "x": 560,
+      "y": 230
+     },
+     "solid": true,
+     "footprint": {
+      "x": 543.7,
+      "y": 216.77,
+      "w": 32.59,
+      "h": 13.23
+     },
+     "height": 25.23
+    },
+    {
+     "id": "cave_mine_crusher",
+     "sprite": "sub_ore_crusher",
+     "pos": {
+      "x": 880,
+      "y": 234
+     },
+     "solid": true,
+     "footprint": {
+      "x": 860.23,
+      "y": 220.77,
+      "w": 39.54,
+      "h": 13.23
+     },
+     "height": 30.68
+    },
+    {
+     "id": "cave_mine_barrow",
+     "sprite": "sub_wheelbarrow",
+     "pos": {
+      "x": 240,
+      "y": 250
+     },
+     "solid": true,
+     "footprint": {
+      "x": 222.48,
+      "y": 239.43,
+      "w": 35.04,
+      "h": 10.57
+     },
+     "height": 26.08
+    },
+    {
+     "id": "cave_mine_pick",
+     "sprite": "sub_tool_pickaxe",
+     "pos": {
+      "x": 410,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_shovel",
+     "sprite": "sub_tool_shovel",
+     "pos": {
+      "x": 268,
+      "y": 268
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_box",
+     "sprite": "sub_ore_sort_box",
+     "pos": {
+      "x": 930,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_rope",
+     "sprite": "sub_rope_hook_coil",
+     "pos": {
+      "x": 830,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_lamp",
+     "sprite": "sub_lantern_miner",
+     "pos": {
+      "x": 520,
+      "y": 232
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_lamp_b",
+     "sprite": "sub_lantern_miner",
+     "pos": {
+      "x": 950,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_scaffold",
+     "sprite": "sub_scaffold",
+     "pos": {
+      "x": 1040,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_ladder",
+     "sprite": "sub_ladder",
+     "pos": {
+      "x": 1105,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_stairs",
+     "sprite": "sub_stairs_landing",
+     "pos": {
+      "x": 1190,
+      "y": 216
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_walkway",
+     "sprite": "sub_walkway_straight",
+     "pos": {
+      "x": 1300,
+      "y": 214
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_bridge",
+     "sprite": "sub_bridge_rope_intact",
+     "pos": {
+      "x": 1420,
+      "y": 226
+     },
+     "solid": false,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_bridge_rope_broken"
+      }
+     ]
+    },
+    {
+     "id": "cave_mine_bridge_b",
+     "sprite": "sub_bridge_rope_broken",
+     "pos": {
+      "x": 1540,
+      "y": 226
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_mine_post_l",
+     "sprite": "sub_support_post",
+     "pos": {
+      "x": 1606,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1598.88,
+      "y": 206.73,
+      "w": 14.25,
+      "h": 9.27
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_mine_post_r",
+     "sprite": "sub_support_post",
+     "pos": {
+      "x": 1664,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1656.88,
+      "y": 206.73,
+      "w": 14.25,
+      "h": 9.27
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_mine_header",
+     "sprite": "sub_support_header",
+     "pos": {
+      "x": 1635,
+      "y": 216.5
+     },
+     "solid": false,
+     "elev": 75
+    },
+    {
+     "id": "cave_mine_brace",
+     "sprite": "sub_support_brace",
+     "pos": {
+      "x": 1629,
+      "y": 216.6
+     },
+     "solid": false,
+     "elev": 45
+    },
+    {
+     "id": "cave_mine_ore",
+     "sprite": "sub_ore_iron_full",
+     "pos": {
+      "x": 980,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 961.49,
+      "y": 207.41,
+      "w": 37.02,
+      "h": 14.59
+     },
+     "height": 39.54,
+     "states": [
+      {
+       "if": {
+        "flag": "test_subterranean_worked"
+       },
+       "sprite": "sub_ore_iron_depleted"
+      }
+     ]
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_natural",
+     "kind": "door",
+     "area": {
+      "x": 114,
+      "y": 196,
+      "w": 32,
+      "h": 22
+     },
+     "to_room": "cave_natural",
+     "to_spawn": "from_mine",
+     "label": "Chamber"
+    },
+    {
+     "id": "to_cave_deep",
+     "kind": "edge",
+     "area": {
+      "x": 1690,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_deep",
+     "to_spawn": "from_mine"
+    }
+   ],
+   "notes": "Scaffold, ladder, stairs, walkway and bridges are pictures against the wall: the engine has no raised walking there and none is added.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "triggers": [
+    {
+     "id": "pairs_on_470",
+     "area": {
+      "x": 446,
+      "y": 302,
+      "w": 48,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "if": {
+      "not_flag": "test_subterranean_worked"
+     },
+     "label": "Other state",
+     "effects": [
+      {
+       "set_flag": "test_subterranean_worked"
+      }
+     ]
+    },
+    {
+     "id": "pairs_off_470",
+     "area": {
+      "x": 446,
+      "y": 302,
+      "w": 48,
+      "h": 40
+     },
+     "on": "interact",
+     "once": false,
+     "if": {
+      "flag": "test_subterranean_worked"
+     },
+     "label": "First state",
+     "effects": [
+      {
+       "clear_flag": "test_subterranean_worked"
+      }
+     ]
+    }
+   ],
+   "colliders": [
+    {
+     "id": "chamber_jamb_0",
+     "x": 46.05,
+     "y": 192,
+     "w": 33.58,
+     "d": 12,
+     "h": 70,
+     "art": "cave_mine_chamber"
+    },
+    {
+     "id": "chamber_jamb_1",
+     "x": 187.08,
+     "y": 192,
+     "w": 26.86,
+     "d": 12,
+     "h": 70,
+     "art": "cave_mine_chamber"
+    },
+    {
+     "id": "sup_a_jamb_0",
+     "x": 257.59,
+     "y": 204,
+     "w": 16.96,
+     "d": 8,
+     "h": 70,
+     "art": "cave_mine_sup_a"
+    },
+    {
+     "id": "sup_a_jamb_1",
+     "x": 326.29,
+     "y": 204,
+     "w": 16.12,
+     "d": 8,
+     "h": 70,
+     "art": "cave_mine_sup_a"
+    },
+    {
+     "id": "sup_log_jamb_0",
+     "x": 430.33,
+     "y": 204,
+     "w": 14.28,
+     "d": 8,
+     "h": 70,
+     "art": "cave_mine_sup_log"
+    },
+    {
+     "id": "sup_log_jamb_1",
+     "x": 495.39,
+     "y": 204,
+     "w": 14.28,
+     "d": 8,
+     "h": 70,
+     "art": "cave_mine_sup_log"
+    },
+    {
+     "id": "sup_b_jamb_0",
+     "x": 597.59,
+     "y": 204,
+     "w": 14.42,
+     "d": 8,
+     "h": 70,
+     "art": "cave_mine_sup_b"
+    },
+    {
+     "id": "sup_b_jamb_1",
+     "x": 656.96,
+     "y": 204,
+     "w": 17.81,
+     "d": 8,
+     "h": 70,
+     "art": "cave_mine_sup_b"
+    },
+    {
+     "id": "rail_end",
+     "x": 743.65,
+     "y": 280,
+     "w": 12,
+     "d": 20,
+     "h": 30,
+     "notes": "the buffer post"
+    }
+   ],
+   "lighting": {
+    "ambient": "#8c8484",
+    "sources": [
+     {
+      "id": "lamp",
+      "prop": "cave_mine_lamp",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6
+      },
+      "radius": 130,
+      "color": "#ffc27a",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     },
+     {
+      "id": "lamp_b",
+      "prop": "cave_mine_lamp_b",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 6
+      },
+      "radius": 130,
+      "color": "#ffc27a",
+      "intensity": 0.75,
+      "falloff": "smooth",
+      "glow": 0.35
+     }
+    ],
+    "notes": "DRAFT"
+   }
+  },
+  {
+   "id": "cave_den",
+   "name": "Subterranean test: creature den",
+   "style": {
+    "d": "kit",
+    "grid": [
+     3,
+     0
+    ]
+   },
+   "size": {
+    "w": 1200,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_ore": {
+     "x": 40,
+     "y": 306
+    },
+    "from_water": {
+     "x": 1160,
+     "y": 306
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#0f0d13"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1200,
+      "h": 196
+     },
+     "notes": "darkness behind everything"
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": -210,
+      "y": 94
+     },
+     "motion": {
+      "id": "px_ceiling_94",
+      "travel_factor": 0,
+      "camera_factor": 0.2,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_wall_strip",
+     "pos": {
+      "x": -60,
+      "y": 197
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": 0,
+      "y": 73.69
+     },
+     "motion": {
+      "id": "px_ceiling_73",
+      "travel_factor": 0,
+      "camera_factor": 0.1,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_tile_damp",
+     "floor": true
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 200,
+      "y": 214
+     }
+    },
+    {
+     "sprite": "sub_decal_bedrock",
+     "pos": {
+      "x": 620,
+      "y": 320
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "cave_den_burrow",
+     "sprite": "sub_burrow",
+     "pos": {
+      "x": 330,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_den_web",
+     "sprite": "sub_web_barrier",
+     "pos": {
+      "x": 560,
+      "y": 202
+     },
+     "solid": false,
+     "elev": 10
+    },
+    {
+     "id": "cave_den_eggs",
+     "sprite": "sub_egg_sacs",
+     "pos": {
+      "x": 560,
+      "y": 236
+     },
+     "solid": true,
+     "footprint": {
+      "x": 540.91,
+      "y": 222.77,
+      "w": 38.18,
+      "h": 13.23
+     },
+     "height": 35.45
+    },
+    {
+     "id": "cave_den_eggs_b",
+     "sprite": "sub_egg_sacs",
+     "pos": {
+      "x": 820,
+      "y": 226
+     },
+     "solid": true,
+     "footprint": {
+      "x": 800.91,
+      "y": 212.77,
+      "w": 38.18,
+      "h": 13.23
+     },
+     "height": 35.45
+    },
+    {
+     "id": "cave_den_nest",
+     "sprite": "sub_nest",
+     "pos": {
+      "x": 700,
+      "y": 240
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_den_bones",
+     "sprite": "sub_animal_bones",
+     "pos": {
+      "x": 430,
+      "y": 250
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_den_bones_b",
+     "sprite": "sub_animal_bones",
+     "pos": {
+      "x": 960,
+      "y": 236
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_den_mites",
+     "sprite": "sub_stalagmite_triple",
+     "pos": {
+      "x": 210,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 189.27,
+      "y": 200.77,
+      "w": 41.45,
+      "h": 13.23
+     },
+     "height": 53.18
+    },
+    {
+     "id": "cave_den_col",
+     "sprite": "sub_column_narrow",
+     "pos": {
+      "x": 900,
+      "y": 208
+     },
+     "solid": true,
+     "footprint": {
+      "x": 860.39,
+      "y": 194.77,
+      "w": 79.23,
+      "h": 13.23
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_den_turq",
+     "sprite": "sub_fungi_turquoise",
+     "pos": {
+      "x": 760,
+      "y": 212
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_den_mound",
+     "sprite": "sub_cavein_mound",
+     "pos": {
+      "x": 1080,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1032.1,
+      "y": 195.45,
+      "w": 95.79,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_den_web_c",
+     "sprite": "sub_web_corner",
+     "layer": "wall",
+     "pos": {
+      "x": 945.07,
+      "y": 110.73
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_den_h_teeth",
+     "sprite": "sub_ceiling_teeth",
+     "layer": "wall",
+     "pos": {
+      "x": 420,
+      "y": 64.77
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_den_h_deep",
+     "sprite": "sub_ceiling_deep",
+     "layer": "wall",
+     "pos": {
+      "x": 980,
+      "y": 64.77
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cave_ore",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_ore",
+     "to_spawn": "from_den"
+    },
+    {
+     "id": "to_cave_water",
+     "kind": "edge",
+     "area": {
+      "x": 1190,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_water",
+     "to_spawn": "from_den"
+    }
+   ],
+   "notes": "No creature is placed. The web is a picture; it holds nobody.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "colliders": [
+    {
+     "id": "burrow_jamb_0",
+     "x": 292.5,
+     "y": 202,
+     "w": 31.5,
+     "d": 10,
+     "h": 30,
+     "art": "cave_den_burrow"
+    },
+    {
+     "id": "burrow_jamb_1",
+     "x": 346.5,
+     "y": 202,
+     "w": 21.0,
+     "d": 10,
+     "h": 30,
+     "art": "cave_den_burrow"
+    }
+   ],
+   "lighting": {
+    "ambient": "#857e92",
+    "sources": [
+     {
+      "id": "turq",
+      "prop": "cave_den_turq",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 8
+      },
+      "radius": 90,
+      "color": "#7fe6d6",
+      "intensity": 0.55,
+      "falloff": "smooth",
+      "glow": 0.25
+     }
+    ],
+    "notes": "DRAFT"
+   }
+  },
+  {
+   "id": "cave_water",
+   "name": "Subterranean test: water chamber",
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     0
+    ]
+   },
+   "size": {
+    "w": 1500,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_den": {
+     "x": 40,
+     "y": 320
+    },
+    "from_deep": {
+     "x": 1460,
+     "y": 306
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#0f0d13"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 1500,
+      "h": 196
+     },
+     "notes": "darkness behind everything"
+    },
+    {
+     "sprite": "sub_backdrop_far",
+     "pos": {
+      "x": 0,
+      "y": 112
+     },
+     "motion": {
+      "id": "px_far_112",
+      "travel_factor": 0,
+      "camera_factor": 0.7,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_wall_strip",
+     "pos": {
+      "x": -140,
+      "y": 197
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": 0,
+      "y": 73.69
+     },
+     "motion": {
+      "id": "px_ceiling_73",
+      "travel_factor": 0,
+      "camera_factor": 0.1,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_tile_damp",
+     "floor": true
+    },
+    {
+     "sprite": "sub_stream_strip",
+     "pos": {
+      "x": -20,
+      "y": 246
+     },
+     "repeat_x": true
+    },
+    {
+     "sprite": "sub_water_pond_static",
+     "pos": {
+      "x": 190,
+      "y": 326
+     }
+    },
+    {
+     "sprite": "sub_decal_bedrock",
+     "pos": {
+      "x": 420,
+      "y": 300
+     }
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 760,
+      "y": 338
+     }
+    },
+    {
+     "sprite": "sub_bank_end",
+     "pos": {
+      "x": 560,
+      "y": 322
+     }
+    },
+    {
+     "sprite": "sub_bank_strip",
+     "pos": {
+      "x": 663.03,
+      "y": 320
+     },
+     "repeat_x": true,
+     "to_x": 917.71
+    }
+   ],
+   "props": [
+    {
+     "id": "cave_water_bank_curve",
+     "sprite": "sub_bank_curved",
+     "pos": {
+      "x": 1210,
+      "y": 318
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_water_bank_line",
+     "sprite": "sub_bank_straight",
+     "pos": {
+      "x": 1410,
+      "y": 334
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_water_st_a",
+     "sprite": "sub_stepstone_a",
+     "pos": {
+      "x": 1150,
+      "y": 300
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_water_st_b",
+     "sprite": "sub_stepstone_b",
+     "pos": {
+      "x": 1176,
+      "y": 296
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_water_st_c",
+     "sprite": "sub_stepstone_c",
+     "pos": {
+      "x": 1208,
+      "y": 291
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_water_st_d",
+     "sprite": "sub_stepstone_d",
+     "pos": {
+      "x": 1240,
+      "y": 285
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_water_blue",
+     "sprite": "sub_crystal_blue_luminous",
+     "pos": {
+      "x": 1390,
+      "y": 270
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1376.91,
+      "y": 259.43,
+      "w": 26.18,
+      "h": 10.57
+     },
+     "height": 27.27
+    },
+    {
+     "id": "cave_water_boulders",
+     "sprite": "sub_boulder_cluster",
+     "pos": {
+      "x": 460,
+      "y": 268
+     },
+     "solid": true,
+     "footprint": {
+      "x": 437.33,
+      "y": 254.77,
+      "w": 45.34,
+      "h": 13.23
+     },
+     "height": 29.32
+    },
+    {
+     "id": "cave_water_mites",
+     "sprite": "sub_stalagmite_low",
+     "pos": {
+      "x": 980,
+      "y": 268
+     },
+     "solid": true,
+     "footprint": {
+      "x": 956.24,
+      "y": 258.73,
+      "w": 47.52,
+      "h": 9.27
+     },
+     "height": 25.91
+    },
+    {
+     "id": "cave_water_h_curtain",
+     "sprite": "sub_ceiling_curtain",
+     "layer": "wall",
+     "pos": {
+      "x": 250,
+      "y": 61.36
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_water_h_triple",
+     "sprite": "sub_ceiling_triple",
+     "layer": "wall",
+     "pos": {
+      "x": 620,
+      "y": 61.36
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_water_h_stal",
+     "sprite": "sub_ceiling_stalactite",
+     "layer": "wall",
+     "pos": {
+      "x": 1120,
+      "y": 62.73
+     },
+     "solid": false
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cave_den",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_den",
+     "to_spawn": "from_water"
+    },
+    {
+     "id": "to_cave_deep",
+     "kind": "edge",
+     "area": {
+      "x": 1490,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_deep",
+     "to_spawn": "from_water"
+    }
+   ],
+   "notes": "Static pictures; banks and stones are loose pieces for a later water surface (85.23 px per bank).",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "colliders": [
+    {
+     "id": "pond_water",
+     "x": 206,
+     "y": 266,
+     "w": 104,
+     "d": 46,
+     "h": 200,
+     "notes": "authored water region: the picture itself never blocks"
+    },
+    {
+     "id": "stream_water",
+     "x": 0,
+     "y": 190,
+     "w": 1500,
+     "d": 50,
+     "h": 200,
+     "notes": "authored water region"
+    }
+   ],
+   "lighting": {
+    "ambient": "#8f93a0",
+    "sources": [
+     {
+      "id": "blue",
+      "prop": "cave_water_blue",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 18
+      },
+      "radius": 130,
+      "color": "#7fd4ff",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.35
+     }
+    ],
+    "notes": "DRAFT"
+   }
+  },
+  {
+   "id": "cave_deep",
+   "name": "Subterranean test: deep cavern",
+   "style": {
+    "d": "kit",
+    "grid": [
+     4,
+     1
+    ]
+   },
+   "size": {
+    "w": 2000,
+    "h": 360
+   },
+   "floor": {
+    "top": 190,
+    "bottom": 345
+   },
+   "camera": {
+    "mode": "follow",
+    "zoom": 1,
+    "outside_fill": "#0d0c10"
+   },
+   "spawns": {
+    "from_water": {
+     "x": 60,
+     "y": 306
+    },
+    "from_mine": {
+     "x": 1940,
+     "y": 306
+    }
+   },
+   "background": [
+    {
+     "placeholder": {
+      "kind": "panel",
+      "color": "#0f0d13"
+     },
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "size": {
+      "w": 2000,
+      "h": 196
+     },
+     "notes": "darkness behind everything"
+    },
+    {
+     "sprite": "sub_backdrop_far",
+     "pos": {
+      "x": 0,
+      "y": 196
+     },
+     "motion": {
+      "id": "px_far_196",
+      "travel_factor": 0,
+      "camera_factor": 0.7,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_backdrop_mid",
+     "pos": {
+      "x": 0,
+      "y": 197
+     },
+     "motion": {
+      "id": "px_mid_197",
+      "travel_factor": 0,
+      "camera_factor": 0.4,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_backdrop_ceiling",
+     "pos": {
+      "x": 0,
+      "y": 73.69
+     },
+     "motion": {
+      "id": "px_ceiling_73",
+      "travel_factor": 0,
+      "camera_factor": 0.25,
+      "repeat_x": true
+     }
+    },
+    {
+     "sprite": "sub_tile_bedrock",
+     "floor": true
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 150,
+      "y": 208
+     }
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 520,
+      "y": 208
+     }
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 900,
+      "y": 208
+     }
+    },
+    {
+     "sprite": "sub_decal_wall_rubble",
+     "pos": {
+      "x": 1350,
+      "y": 208
+     }
+    },
+    {
+     "sprite": "sub_decal_scree",
+     "pos": {
+      "x": 1700,
+      "y": 208
+     }
+    },
+    {
+     "sprite": "sub_decal_bedrock",
+     "pos": {
+      "x": 700,
+      "y": 300
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "cave_deep_col_a",
+     "sprite": "sub_column_buttress",
+     "pos": {
+      "x": 420,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 346.84,
+      "y": 196.11,
+      "w": 146.31,
+      "h": 15.89
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_deep_col_b",
+     "sprite": "sub_column_narrow",
+     "pos": {
+      "x": 980,
+      "y": 210
+     },
+     "solid": true,
+     "footprint": {
+      "x": 940.39,
+      "y": 196.77,
+      "w": 79.23,
+      "h": 13.23
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_deep_col_c",
+     "sprite": "sub_column_double",
+     "pos": {
+      "x": 1560,
+      "y": 212
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1499.35,
+      "y": 197.41,
+      "w": 121.29,
+      "h": 14.59
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_deep_mite_a",
+     "sprite": "sub_stalagmite_triple",
+     "pos": {
+      "x": 640,
+      "y": 214
+     },
+     "solid": true,
+     "footprint": {
+      "x": 619.27,
+      "y": 200.77,
+      "w": 41.45,
+      "h": 13.23
+     },
+     "height": 53.18
+    },
+    {
+     "id": "cave_deep_mite_b",
+     "sprite": "sub_stalagmite_single",
+     "pos": {
+      "x": 1230,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1216.53,
+      "y": 204.07,
+      "w": 26.93,
+      "h": 11.93
+     },
+     "height": 47.73
+    },
+    {
+     "id": "cave_deep_quartz",
+     "sprite": "sub_crystal_quartz",
+     "pos": {
+      "x": 800,
+      "y": 218
+     },
+     "solid": true,
+     "footprint": {
+      "x": 785.0,
+      "y": 206.07,
+      "w": 30.0,
+      "h": 11.93
+     },
+     "height": 37.5
+    },
+    {
+     "id": "cave_deep_blue",
+     "sprite": "sub_crystal_blue_luminous",
+     "pos": {
+      "x": 1360,
+      "y": 222
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1346.91,
+      "y": 211.43,
+      "w": 26.18,
+      "h": 10.57
+     },
+     "height": 27.27
+    },
+    {
+     "id": "cave_deep_fungi",
+     "sprite": "sub_fungi_shelf",
+     "pos": {
+      "x": 1060,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1049.02,
+      "y": 205.43,
+      "w": 21.95,
+      "h": 10.57
+     },
+     "height": 29.32
+    },
+    {
+     "id": "cave_deep_mound",
+     "sprite": "sub_cavein_mound",
+     "pos": {
+      "x": 1800,
+      "y": 216
+     },
+     "solid": true,
+     "footprint": {
+      "x": 1752.1,
+      "y": 197.45,
+      "w": 95.79,
+      "h": 18.55
+     },
+     "height": 60
+    },
+    {
+     "id": "cave_deep_fg_left",
+     "sprite": "sub_fg_left",
+     "pos": {
+      "x": 30,
+      "y": 374
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_deep_fg_right",
+     "sprite": "sub_fg_right",
+     "pos": {
+      "x": 1970,
+      "y": 374
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_deep_fg_ridge",
+     "sprite": "sub_fg_ridge",
+     "pos": {
+      "x": 560,
+      "y": 376
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_deep_fg_boulder",
+     "sprite": "sub_fg_boulder",
+     "pos": {
+      "x": 1180,
+      "y": 384
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_deep_fg_column",
+     "sprite": "sub_fg_column",
+     "pos": {
+      "x": 220,
+      "y": 203
+     },
+     "solid": false
+    },
+    {
+     "id": "cave_deep_fg_ceiling",
+     "sprite": "sub_fg_ceiling",
+     "pos": {
+      "x": 1480,
+      "y": 372
+     },
+     "solid": false,
+     "elev": 306
+    }
+   ],
+   "exits": [
+    {
+     "id": "to_cave_water",
+     "kind": "edge",
+     "area": {
+      "x": 0,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_water",
+     "to_spawn": "from_deep"
+    },
+    {
+     "id": "to_cave_mine",
+     "kind": "edge",
+     "area": {
+      "x": 1990,
+      "y": 250,
+      "w": 10,
+      "h": 70
+     },
+     "to_room": "cave_mine",
+     "to_spawn": "from_deep"
+    }
+   ],
+   "notes": "No wall: three parallax layers. Foreground pieces never collide. fg_column stands at the back: its flat top has to meet the ceiling.",
+   "background_motion": {
+    "speed": 0,
+    "in_dialogue": "move",
+    "notes": "parallax only (camera_factor)"
+   },
+   "lighting": {
+    "ambient": "#8e8c9c",
+    "sources": [
+     {
+      "id": "blue",
+      "prop": "cave_deep_blue",
+      "at": {
+       "x": 0,
+       "y": 0,
+       "h": 18
+      },
+      "radius": 150,
+      "color": "#7fd4ff",
+      "intensity": 0.6,
+      "falloff": "smooth",
+      "glow": 0.35
+     }
+    ],
+    "notes": "DRAFT"
+   }
+  }
+ ],
+ "notes": "Generated by tools/layout_subterranean.py. Test content only: no story, items or progression (one local test flag)."
+}

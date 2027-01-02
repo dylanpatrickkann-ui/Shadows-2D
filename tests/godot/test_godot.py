@@ -94,7 +94,7 @@ def main():
     if not GODOT:
         raise SystemExit("Godot not found: set GODOT to the program (4.7 or later)")
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json", "ships.json", "talents.json", "spares.json", "pad.json", "seating.json"):
+    for f in ("replay.json", "geometry.json", "play.json", "saves.json", "controls.json", "rules.json", "ships.json", "talents.json", "spares.json", "pad.json", "seating.json", "subterranean.json"):
         (OUT / f).unlink(missing_ok=True)
     r = subprocess.run([sys.executable, str(ROOT / "tools/godot/build_content.py")], capture_output=True, text=True)
     check("bundle", r.returncode == 0, (r.stdout or r.stderr).strip().splitlines()[-1])
@@ -176,6 +176,10 @@ def main():
     godot("seating.gd", OUT / "seating.json")
     g = result(OUT / "seating.json")
     check("who sits and lies where, ropes at rest", g.get("failed") == 0 and g.get("checks", 0) > 40, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
+
+    godot("subterranean.gd", OUT / "subterranean.json")
+    g = result(OUT / "subterranean.json")
+    check("caves: ways, jambs, water, state pairs, scenery", g.get("failed") == 0 and g.get("checks", 0) > 150, f"{g.get('checks')} checks, {g.get('failed')} failed {g.get('first') or ''}"[:600])
 
     if a.tables:
         tables()
